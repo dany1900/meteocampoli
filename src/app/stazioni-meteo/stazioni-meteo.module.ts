@@ -25,6 +25,8 @@ import {StazioniCalabriaComponent} from './sud-italia/stazioni-calabria/stazioni
 import {StazioniBasilicataComponent} from './sud-italia/stazioni-basilicata/stazioni-basilicata.component';
 import {StazioniPugliaComponent} from './sud-italia/stazioni-puglia/stazioni-puglia.component';
 import {StazioniCampaniaComponent} from './sud-italia/stazioni-campania/stazioni-campania.component';
+import {ItaliaMeteoStazioniComponent} from './italia-meteo/italiameteo-stazioni.component';
+import {MeteoregioneAbruzzoStazioniComponent} from './centro-italia/meteoregione-abruzzo-stazioni/meteoregione-abruzzo-stazioni.component';
 
 
 @NgModule({
@@ -57,7 +59,9 @@ import {StazioniCampaniaComponent} from './sud-italia/stazioni-campania/stazioni
     StazioniCalabriaComponent,
     StazioniBasilicataComponent,
     StazioniPugliaComponent,
-    StazioniCampaniaComponent
+    StazioniCampaniaComponent,
+    ItaliaMeteoStazioniComponent,
+    MeteoregioneAbruzzoStazioniComponent
   ],
   exports: []
 })

@@ -1,291 +1,205 @@
-<br>
-<!--<div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
-    <span><b class="title-molise-sticker"><h2>1573mt</h2></b><a
-      href="https://www.meteoisernia.net/rete-di-monitoraggio/rete-meteo-molise/stazione-meteo-di-capracotta-prato-gentile.html"
-      target="_blank" rel="noopener"><img
-      [src]="'http://www.centrometeomolise.it/pratogentile/banner/specchietto.php?v=' + preventCache"
-      alt="Meteo Capracotta Prato Gentile"
-      class="molise-sticker" width="190" height="100%"/></a></span>
-  <br>
-  <br>
-</div>-->
-<table>
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/mls071"
-                  target="_blank" rel="noopener"><img style="border:none;"
-                                                      [src]="'https://my.meteonetwork.it/station/mls071/sticker-oriz1?v=' + preventCache"
-                                                      class="meteonetwork-sticker" width="524"
-                                                      height="155"
-                                                      alt="Stazione meteo di Capracotta"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/mls036" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/mls036/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155"
-      alt="Stazione meteo di San Pietro Avellana"/></a></span>
-    </td>
-  </tr>
-</table>
+<div class="scroll-view"></div>
 
+<section
+  class="mc-stazioni-live"
+  aria-label="Stazioni Meteo Molise - Protezione Civile e MeteoNetwork">
 
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/mls026"
-                  target="_blank" rel="noopener"><img style="border:none;"
-                                                      [src]="'https://my.meteonetwork.it/station/mls026/sticker-oriz1?v=' + preventCache"
-                                                      class="meteonetwork-sticker" width="524"
-                                                      height="155"
-                                                      alt="Stazione meteo di Agnone"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/mls027"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/mls027/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524"
-                                                     height="155"
-                                                     alt="Stazione meteo di Castel San Vincenzo"/></a></span>
-    </td>
-  </tr>
-</table>
+  <!-- FILTRI PRINCIPALI -->
+  <div class="mc-filtri">
+    <label>
+      Cerca stazione
+      <input
+        type="search"
+        placeholder="Nome, comune, provincia o codice"
+        [value]="ricercaStazione"
+        (input)="ricercaStazione = $any($event.target).value; aggiornaFiltri()">
+    </label>
 
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/mls049"
-                  target="_blank" rel="noopener"><img style="border:none;"
-                                                      [src]="'https://my.meteonetwork.it/station/mls049/sticker-oriz1?v=' + preventCache"
-                                                      class="meteonetwork-sticker" width="524"
-                                                      height="155"
-                                                      alt="Stazione meteo di Roccamandolfi"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/mls058"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/mls058/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524"
-                                                     height="155"
-                                                     alt="Stazione meteo di Fornelli"/></a></span>
-    </td>
-  </tr>
-</table>
+    <label>
+      Provincia
+      <select (change)="cambiaProvincia($any($event.target).value)">
+        <option value="Tutte" [selected]="provinciaSelezionata === 'Tutte'">
+          Tutte le province ({{ totaleStazioniRete }})
+        </option>
+        <option
+          *ngFor="let p of provinceDisponibili"
+          [value]="p.valore"
+          [selected]="provinciaSelezionata === p.valore">
+          {{ p.nome }} ({{ p.numero }})
+        </option>
+      </select>
+    </label>
 
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/mls025"
-                  target="_blank" rel="noopener"><img style="border:none;"
-                                                      [src]="'https://my.meteonetwork.it/station/mls025/sticker-oriz1?v=' + preventCache"
-                                                      class="meteonetwork-sticker" width="524"
-                                                      height="155"
-                                                      alt="Stazione meteo di Frosolone"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/mls010"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/mls010/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524"
-                                                     height="155"
-                                                     alt="Stazione meteo di Isernia"/></a></span>
-    </td>
-  </tr>
-</table>
+    <label>
+      Rete
+      <select (change)="cambiaRete($any($event.target).value)">
+        <option value="Tutte" [selected]="reteSelezionata === 'Tutte'">
+          Tutte le reti
+        </option>
+        <option
+          value="ItaliaMeteo Molise"
+          [selected]="reteSelezionata === 'ItaliaMeteo Molise'">
+          Protezione Civile
+        </option>
+        <option
+          value="MeteoNetwork"
+          [selected]="reteSelezionata === 'MeteoNetwork'">
+          MeteoNetwork
+        </option>
+      </select>
+    </label>
 
+    <label class="mc-check">
+      <input
+        type="checkbox"
+        [checked]="soloRecenti"
+        (change)="soloRecenti = $any($event.target).checked; aggiornaFiltri()">
+      Solo rilievi entro {{ sogliaMinuti }} minuti
+    </label>
+  </div>
 
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/mls044"
-                  target="_blank" rel="noopener"><img style="border:none;"
-                                                      [src]="'https://my.meteonetwork.it/station/mls044/sticker-oriz1?v=' + preventCache"
-                                                      class="meteonetwork-sticker" width="524"
-                                                      height="155"
-                                                      alt="Stazione meteo di Pietrabbondante"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/mls040"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/mls040/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524"
-                                                     height="155"
-                                                     alt="Stazione meteo di Santa Maria del Molise"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td><span><a href="https://my.meteonetwork.it/station/mls057"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/mls057/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524"
-                                                     height="155"
-                                                     alt="Stazione meteo di Forli del sannio"/></a></span>
-    </td>
-  </tr>
-</table>
+  <!-- ORDINAMENTO -->
+  <div class="mc-filtri mc-filtri-misure">
+    <label>
+      Ordina le stazioni
+      <select
+        [value]="ordinamento"
+        (change)="ordinamento = $any($event.target).value; aggiornaFiltri()">
+        <option *ngFor="let o of ordinamenti" [value]="o.valore">
+          {{ o.etichetta }}
+        </option>
+      </select>
+    </label>
+  </div>
 
-<hr>
+  <!-- RIEPILOGO -->
+  <div
+    class="mc-summary-panel"
+    *ngIf="rispostaRicevuta || tutteLeStazioni.length">
 
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/mls001"
-                  target="_blank" rel="noopener"><img style="border:none;"
-                                                      [src]="'https://my.meteonetwork.it/station/mls001/sticker-oriz1?v=' + preventCache"
-                                                      class="meteonetwork-sticker" width="524"
-                                                      height="155"
-                                                      alt="Stazione meteo di Campobasso"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/mls006"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/mls006/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524"
-                                                     height="155"
-                                                     alt="Stazione meteo di Campitello Matese"/></a></span>
-    </td>
-  </tr>
-</table>
+    <div class="mc-summary-main">
+      <span class="mc-summary-eyebrow">STAZIONI DISPONIBILI</span>
+      <div class="mc-summary-number">{{ stazioniFiltrate.length }}</div>
+      <div class="mc-summary-label">stazioni trovate</div>
+      <div class="mc-summary-subtitle">
+        {{ conteggioDpcn }} Protezione Civile ·
+        {{ conteggioMeteoNetwork }} MeteoNetwork
+      </div>
+      <div class="mc-summary-subtitle">{{ ultimeRecenti }} recenti</div>
+    </div>
 
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/mls073"
-                  target="_blank" rel="noopener"><img style="border:none;"
-                                                      [src]="'https://my.meteonetwork.it/station/mls073/sticker-oriz1?v=' + preventCache"
-                                                      class="meteonetwork-sticker" width="524"
-                                                      height="155"
-                                                      alt="Stazione meteo di Campochiaro"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/mls014"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/mls014/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524"
-                                                     height="155"
-                                                     alt="Stazione meteo di Campodipietra"/></a></span>
-    </td>
-  </tr>
-</table>
+    <div class="mc-summary-info">
+      <div class="mc-summary-tags">
+        <span class="mc-summary-tag">
+          <strong>Provincia:</strong> {{ provinciaTesto }}
+        </span>
+        <span class="mc-summary-tag">
+          <strong>Rete:</strong>
+          {{ reteSelezionata === 'Tutte'
+          ? 'Tutte le reti'
+          : reteSelezionata === 'ItaliaMeteo Molise'
+            ? 'Protezione Civile'
+            : reteSelezionata }}
+        </span>
+        <span class="mc-summary-tag" *ngIf="soloRecenti">
+          <strong>Rilievi:</strong> ultimi {{ sogliaMinuti }} minuti
+        </span>
+        <span class="mc-summary-tag">
+          <strong>Ordine:</strong> {{ ordinamentoTesto }}
+        </span>
+      </div>
 
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/mls007"
-                  target="_blank" rel="noopener"><img style="border:none;"
-                                                      [src]="'https://my.meteonetwork.it/station/mls007/sticker-oriz1?v=' + preventCache"
-                                                      class="meteonetwork-sticker" width="524"
-                                                      height="155"
-                                                      alt="Stazione meteo di Baranello"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/mls011"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/mls011/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524"
-                                                     height="155"
-                                                     alt="Stazione meteo di Colletorto"/></a></span>
-    </td>
-  </tr>
-</table>
+      <div class="mc-azioni">
+        <button type="button" class="mc-reset" (click)="resetFiltri()">
+          Azzera filtri
+        </button>
+        <button
+          type="button"
+          (click)="caricaStazioni()"
+          [disabled]="caricamentoStazioni">
+          {{ caricamentoStazioni ? 'Aggiornamento...' : 'Aggiorna dati' }}
+        </button>
+      </div>
+    </div>
+  </div>
 
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/mls033"
-                  target="_blank" rel="noopener"><img style="border:none;"
-                                                      [src]="'https://my.meteonetwork.it/station/mls033/sticker-oriz1?v=' + preventCache"
-                                                      class="meteonetwork-sticker" width="524"
-                                                      height="155"
-                                                      alt="Stazione meteo di Gambatesa"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/mls048"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/mls048/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524"
-                                                     height="155"
-                                                     alt="Stazione meteo di Castelmauro"/></a></span>
-    </td>
-  </tr>
-</table>
+  <!-- LOADER STILIZZATO CONDIVISO -->
+  <app-meteo-loading
+    [loading]="caricamentoStazioni"
+    rete="Protezione Civile · MeteoNetwork Molise"
+    titolo="Caricamento stazioni in corso"
+    descrizione="Recupero le osservazioni della Protezione Civile e di MeteoNetwork e preparo le stazioni ordinate e filtrabili.">
+  </app-meteo-loading>
 
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/mls039"
-                  target="_blank" rel="noopener"><img style="border:none;"
-                                                      [src]="'https://my.meteonetwork.it/station/mls039/sticker-oriz1?v=' + preventCache"
-                                                      class="meteonetwork-sticker" width="524"
-                                                      height="155"
-                                                      alt="Stazione meteo di Riccia"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/mls028"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/mls028/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524"
-                                                     height="155"
-                                                     alt="Stazione meteo di Ripalimosani"/></a></span>
-    </td>
-  </tr>
-</table>
+  <!-- ERRORI -->
+  <p
+    class="mc-status-note mc-errore"
+    *ngIf="erroreStazioni"
+    role="alert">
+    {{ erroreStazioni }}
+  </p>
 
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/mls024"
-                  target="_blank" rel="noopener"><img style="border:none;"
-                                                      [src]="'https://my.meteonetwork.it/station/mls024/sticker-oriz1?v=' + preventCache"
-                                                      class="meteonetwork-sticker" width="524"
-                                                      height="155"
-                                                      alt="Stazione meteo di Trivento"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/mls034"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/mls034/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524"
-                                                     height="155"
-                                                     alt="Stazione meteo di Vinchiaturo"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/mls022"
-                  target="_blank" rel="noopener"><img style="border:none;"
-                                                      [src]="'https://my.meteonetwork.it/station/mls022/sticker-oriz1?v=' + preventCache"
-                                                      class="meteonetwork-sticker" width="524"
-                                                      height="155"
-                                                      alt="Stazione meteo di Ururi"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/mls017"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/mls017/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524"
-                                                     height="155"
-                                                     alt="Stazione meteo di Termoli"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/mls065"
-                  target="_blank" rel="noopener"><img style="border:none;"
-                                                      [src]="'https://my.meteonetwork.it/station/mls065/sticker-oriz1?v=' + preventCache"
-                                                      class="meteonetwork-sticker" width="524"
-                                                      height="155"
-                                                      alt="Stazione meteo di Loc.Massari - Bojano"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/mls046"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/mls046/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524"
-                                                     height="155"
-                                                     alt="Stazione meteo di Bonefro"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/mls061"
-                  target="_blank" rel="noopener"><img style="border:none;"
-                                                      [src]="'https://my.meteonetwork.it/station/mls061/sticker-oriz1?v=' + preventCache"
-                                                      class="meteonetwork-sticker" width="524"
-                                                      height="155"
-                                                      alt="Stazione meteo di Mafalda"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/mls042"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/mls042/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524"
-                                                     height="155"
-                                                     alt="Stazione meteo di Palata"/></a></span>
-    </td>
-  </tr>
-</table>
+  <!-- AVVISI -->
+  <p
+    class="mc-status-note"
+    *ngIf="avvisoStazioni"
+    role="status">
+    {{ avvisoStazioni }}
+  </p>
 
+  <!-- MODALITÀ LOCALE -->
+  <div
+    class="mc-info-note mc-info-note-local"
+    *ngIf="locale"
+    role="status">
+    <span class="mc-info-note-title">Modalità locale</span>
+    Sono caricati gli snapshot di test delle reti Protezione Civile Molise
+    e MeteoNetwork. Le osservazioni sono storiche, non in tempo reale.
+  </div>
 
+  <!-- NESSUN RISULTATO: non mostrare mentre è in corso il primo caricamento -->
+  <p
+    class="mc-status-note"
+    *ngIf="rispostaRicevuta && !caricamentoStazioni && !stazioniFiltrate.length">
+    Nessuna stazione corrisponde ai filtri selezionati.
+  </p>
 
+  <!-- STICKER: rimangono visibili anche durante gli aggiornamenti -->
+  <div
+    class="mc-sticker-grid"
+    *ngIf="stazioniVisibili.length > 0">
+    <app-sticker-meteo
+      *ngFor="let stazione of stazioniVisibili; trackBy: trackStazione"
+      [stazione]="stazione"
+      [sogliaMinuti]="sogliaMinuti">
+    </app-sticker-meteo>
+  </div>
 
+  <!-- PAGINAZIONE -->
+  <div
+    class="mc-more"
+    *ngIf="stazioniFiltrate.length > limiteVisualizzazione">
+    <button type="button" (click)="mostraAltre()">
+      Mostra altre 24 stazioni
+    </button>
+  </div>
 
+  <!-- FONTI -->
+  <p class="mc-fonte">
+    Fonti:
+    <a
+      href="https://meteohub.agenziaitaliameteo.it/app/maps/observations"
+      target="_blank"
+      rel="noopener noreferrer">
+      Protezione Civile Molise tramite MeteoHub
+    </a>
+    e
+    <a
+      href="https://my.meteonetwork.it/"
+      target="_blank"
+      rel="noopener noreferrer">
+      MeteoNetwork
+    </a>.
+    Ogni scheda conserva il proprio orario di osservazione e la fonte originale.
+  </p>
+</section>

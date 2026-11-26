@@ -1,0 +1,160 @@
+
+<article *ngIf="stazione as s" class="nm-card"
+         [class.nm-card-old]="!recente"
+         [class.nm-card-meteo]="s.tipo === 'meteo'">
+
+  <!-- Neve: struttura e dimensioni originali -->
+  <header *ngIf="s.tipo === 'neve'; else intestazioneMeteo" class="nm-card-head">
+    <div class="nm-card-name">
+      <h3>{{ s.nome }}</h3>
+      <p>
+        <ng-container *ngIf="s.comune">{{ s.comune }}</ng-container>
+        <ng-container *ngIf="s.provincia"> ({{ s.provincia }})</ng-container>
+        <ng-container *ngIf="s.quotaM != null"> · {{ s.quotaM | number:'1.0-0' }} m</ng-container>
+      </p>
+    </div>
+    <span class="nm-recency" [class.nm-recency-fresh]="recente">
+      {{ recente ? 'Recente' : 'Datato' }}
+    </span>
+  </header>
+
+  <!-- Meteo: nome leggibile, località e quota su righe distinte -->
+  <ng-template #intestazioneMeteo>
+    <header class="nm-card-head nm-card-head-meteo">
+      <div class="nm-meteo-top-badge">
+        <span class="nm-recency" [class.nm-recency-fresh]="recente">
+          {{ recente ? 'Recente' : 'Datato' }}
+        </span>
+      </div>
+      <div class="nm-card-name">
+        <h3 [title]="s.nome">{{ nomeMeteo(s) }}</h3>
+        <p *ngIf="localitaMeteo(s)" class="nm-meteo-localita">
+          {{ localitaMeteo(s) }}
+        </p>
+        <p *ngIf="s.quotaM != null" class="nm-meteo-altitudine">
+          <span aria-hidden="true">⛰</span> {{ s.quotaM | number:'1.0-0' }} m s.l.m.
+        </p>
+      </div>
+    </header>
+  </ng-template>
+
+  <ng-container *ngIf="s.tipo === 'neve'; else dettagliMeteo">
+    <div class="nm-snow-row">
+      <div class="nm-snow-main">
+        <span class="nm-label">Neve suolo</span>
+        <strong>{{ centimetri(s.neveCm) }}</strong>
+      </div>
+      <div class="nm-snow-fresh">
+        <span class="nm-label">Neve 24 ore</span>
+        <strong>{{ centimetri(s.neve24hCm) }}</strong>
+      </div>
+    </div>
+    <div class="nm-temps">
+      <div>
+        <span class="nm-label">Minima</span>
+        <strong [ngClass]="classeTermica(s.minimaC)">
+          {{ temperatura(s.minimaC) }}
+        </strong>
+      </div>
+      <div>
+        <span class="nm-label">Massima</span>
+        <strong [ngClass]="classeTermica(s.massimaC)">
+          {{ temperatura(s.massimaC) }}
+        </strong>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #dettagliMeteo>
+
+    <!-- Temperatura attuale: tutte le fonti -->
+    <div class="nm-snow-row nm-meteo-current">
+      <div class="nm-meteo-temp">
+        <span class="nm-label">Temperatura attuale</span>
+        <strong [ngClass]="classeTermica(s.temperaturaC)">
+          {{ temperatura(s.temperaturaC) }}
+        </strong>
+      </div>
+    </div>
+
+    <!-- Minima e massima: tutte le fonti -->
+    <div class="nm-temps nm-meteo-pair">
+      <div>
+        <span class="nm-label">Minima</span>
+        <strong [ngClass]="classeTermica(s.minimaC)">
+          {{ temperatura(s.minimaC) }}
+        </strong>
+      </div>
+      <div>
+        <span class="nm-label">Massima</span>
+        <strong [ngClass]="classeTermica(s.massimaC)">
+          {{ temperatura(s.massimaC) }}
+        </strong>
+      </div>
+    </div>
+
+    <!-- Umidità esclusa per Meteo Lazio; pioggia sempre presente -->
+    <div class="nm-temps nm-meteo-extra">
+      <div *ngIf="s.fonte !== 'Meteo Lazio'">
+        <span class="nm-label">Umidità</span>
+        <strong>{{ numero(s.umiditaPct, '%', 0) }}</strong>
+      </div>
+      <div>
+        <span class="nm-label">Pioggia</span>
+        <strong>{{ numero(s.pioggiaOggiMm, 'mm', 1) }}</strong>
+      </div>
+    </div>
+
+    <!--
+      Pressione e raffica:
+      - MeteoNetwork: non visualizzate
+      - Meteo Lazio: non visualizzate
+      - Protezione Civile: visualizzate
+    -->
+    <div
+      *ngIf="s.fonte !== 'MeteoNetwork' && s.fonte !== 'Meteo Lazio'"
+      class="nm-temps nm-meteo-extra nm-meteo-pressure-gust">
+      <div>
+        <span class="nm-label">
+          {{ s.pressioneLivelloMareStimataHpa != null
+          ? 'Pressione'
+          : 'Pressione' }}
+        </span>
+        <strong>
+          {{ numero(
+          s.pressioneLivelloMareStimataHpa != null
+            ? s.pressioneLivelloMareStimataHpa
+            : s.pressioneHpa,
+          'hPa',
+          1
+        ) }}
+        </strong>
+      </div>
+      <div>
+        <span class="nm-label">Raffica Max</span>
+        <strong>{{ numero(s.rafficaMassimaOggiKmh, 'km/h', 1) }}</strong>
+      </div>
+    </div>
+
+  </ng-template>
+
+  <!-- Footer condiviso -->
+  <footer class="nm-card-foot nm-meteo-foot">
+    <div class="nm-meteo-foot-line">
+      <span>
+        <strong>Ultimo rilievo:</strong> {{ dataTesto(s) }}
+      </span>
+    </div>
+    <div class="nm-meteo-foot-line nm-meteo-source-line">
+      <span>Fonte: <strong>{{ s.fonte }}</strong></span>
+      <a
+        *ngIf="s.paginaFonte"
+        [href]="s.paginaFonte"
+        target="_blank"
+        rel="noopener noreferrer">
+        {{ s.tipo === 'neve' ? 'Mappa' : 'Apri' }}
+      </a>
+    </div>
+  </footer>
+
+</article>

@@ -1,0 +1,8 @@
+/* Solo sezioni storiche MeteoNetwork Nord Ovest. */
+.mc-meteonetwork { width:95%; max-width:1250px; margin:48px auto 36px; padding-top:26px; border-top:3px solid #b3ccdc; box-sizing:border-box; }
+.mc-section-heading { text-align:center; margin:0 auto 25px; }
+.mc-section-heading p { color:#506b80; font-size:19px; }
+.mc-meteonetwork > table { margin:0 auto 14px; max-width:100%; }
+.mc-meteonetwork td { padding:5px; vertical-align:top; }
+.mc-meteonetwork img { max-width:100%; height:auto; }
+@media(max-width:680px) { .mc-meteonetwork { width:98%; margin-top:35px; } .mc-section-heading p{font-size:16px} .mc-meteonetwork td{padding:2px} }

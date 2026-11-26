@@ -1,0 +1,145 @@
+<section class="mc-stazioni-live" [attr.aria-label]="titolo">
+
+  <!--<h2 class="title-micro-section">{{ titolo }}</h2>
+  <p class="mc-description">
+    Osservazioni della rete {{ rete }}
+    ({{ regione === 'NordOvest' ? 'Nord Ovest' : regione }}).
+    L'aggiornamento dipende dalle estrazioni completate su MeteoHub.
+  </p>-->
+
+  <div class="mc-filtri">
+    <label>
+      Cerca stazione
+      <input type="search" [value]="ricercaStazione" placeholder="Nome o località"
+             (input)="ricercaStazione = $any($event.target).value; aggiornaFiltri()">
+    </label>
+
+    <!-- Filtro regione visibile solo nella pagina Nord-Est -->
+    <label *ngIf="mostraFiltroRegione">
+      Regione
+      <select [value]="regioneSelezionata"
+              (change)="cambiaRegione($any($event.target).value)">
+        <option value="Tutte" [selected]="regioneSelezionata === 'Tutte'">
+          Tutte le regioni
+        </option>
+        <option *ngFor="let r of regioniDisponibili"
+                [value]="r" [selected]="regioneSelezionata === r">{{ r }}</option>
+      </select>
+    </label>
+
+    <label *ngIf="mostraFiltroProvincia">
+      Provincia
+      <select [value]="provinciaSelezionata"
+              (change)="cambiaProvincia($any($event.target).value)">
+        <option value="Tutte" [selected]="provinciaSelezionata === 'Tutte'">
+          Tutte le province ({{ totaleRegione }})
+        </option>
+        <option *ngFor="let p of provinceDisponibili"
+                [value]="p.valore" [selected]="provinciaSelezionata === p.valore">
+          {{ p.nome }} ({{ p.numero }})
+        </option>
+      </select>
+    </label>
+
+    <label class="mc-check">
+      <input type="checkbox" [checked]="soloRecenti"
+             (change)="soloRecenti = $any($event.target).checked; aggiornaFiltri()">
+      Solo rilievi entro {{ sogliaEffettivaMinuti }} minuti
+    </label>
+  </div>
+
+  <div class="mc-filtri mc-filtri-misure">
+    <label>
+      Ordina le stazioni
+      <select [value]="ordinamento"
+              (change)="ordinamento = $any($event.target).value; aggiornaFiltri()">
+        <option *ngFor="let o of ordinamenti" [value]="o.valore">
+          {{ o.etichetta }}
+        </option>
+      </select>
+    </label>
+  </div>
+
+  <div class="mc-summary-panel" *ngIf="rispostaRicevuta || tutteLeStazioni.length">
+    <div class="mc-summary-main">
+      <span class="mc-summary-eyebrow">STAZIONI DISPONIBILI</span>
+      <div class="mc-summary-number">{{ stazioniFiltrate.length }}</div>
+      <div class="mc-summary-label">stazioni trovate</div>
+      <div class="mc-summary-subtitle">{{ ultimeRecenti }} recenti · rete {{ rete }}</div>
+    </div>
+
+    <div class="mc-summary-info">
+      <div class="mc-summary-tags">
+        <span class="mc-summary-tag" *ngIf="mostraFiltroRegione">
+          <strong>Regione:</strong> {{ regioneTesto }}
+        </span>
+        <span class="mc-summary-tag" *ngIf="mostraFiltroProvincia">
+          <strong>Provincia:</strong> {{ provinciaTesto }}
+        </span>
+        <span class="mc-summary-tag" *ngIf="soloRecenti">
+          <strong>Rilievi:</strong> ultimi {{ sogliaEffettivaMinuti }} minuti
+        </span>
+        <span class="mc-summary-tag">
+          <strong>Ordine:</strong> {{ ordinamentoTesto }}
+        </span>
+        <!--<span class="mc-summary-tag">
+          <strong>Cache:</strong> {{ cacheUsata ? 'riutilizzata' : 'controllata' }}
+        </span>-->
+        <span class="mc-summary-tag" *ngIf="ultimoAggiornamento">
+          <strong>Ultimo controllo:</strong> {{ aggiornamentoTesto }}
+        </span>
+      </div>
+
+      <div class="mc-azioni">
+        <button class="mc-reset" type="button" (click)="resetFiltri()">Azzera filtri</button>
+        <button type="button" (click)="caricaStazioni()" [disabled]="caricamentoStazioni">
+          {{ caricamentoStazioni ? 'Aggiornamento...' : 'Aggiorna dati' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <app-meteo-loading
+    [loading]="caricamentoStazioni"
+    [rete]="titolo"
+    descrizione="Recupero le osservazioni disponibili e preparo le stazioni ordinate e filtrabili.">
+  </app-meteo-loading>
+  <p class="mc-status-note mc-errore" *ngIf="erroreStazioni" role="alert">
+    {{ erroreStazioni }}
+  </p>
+  <p class="mc-info-note mc-info-note-warning" *ngIf="usaCacheObsoleta" role="status">
+    Mostro gli ultimi dati salvati: controlla l'orario di ciascuna stazione.
+  </p>
+  <p class="mc-status-note" *ngIf="avviso">{{ avviso }}</p>
+  <p class="mc-status-note" *ngIf="locale && usaSnapshotLocale">
+    MODALITÀ TEST: dati storici dallo snapshot locale della rete {{ rete }}.
+    Non sono osservazioni in tempo reale.
+  </p>
+  <p class="mc-status-note" *ngIf="rispostaRicevuta && !stazioniFiltrate.length">
+    Nessuna stazione trovata per i filtri selezionati,
+    oppure la rete non è ancora disponibile.
+  </p>
+
+  <div class="mc-sticker-grid" *ngIf="stazioniVisibili.length">
+    <app-sticker-meteo
+      *ngFor="let s of stazioniVisibili; trackBy: trackStazione"
+      [stazione]="s"
+      [sogliaMinuti]="sogliaEffettivaMinuti">
+    </app-sticker-meteo>
+  </div>
+
+  <div class="mc-more" *ngIf="stazioniFiltrate.length > limiteVisualizzazione">
+    <button type="button" (click)="mostraAltre()">Mostra altre 24 stazioni</button>
+  </div>
+
+  <p class="mc-fonte">
+    Fonte:
+    {{ rete === 'mnw' ? 'MeteoNetwork (dati distribuiti da MeteoHub)' : 'Protezione Civile / MeteoHub' }}
+    —
+    <a href="https://meteohub.agenziaitaliameteo.it/app/maps/observations"
+       target="_blank" rel="noopener noreferrer">ItaliaMeteo — MeteoHub</a>.
+    Minime e massime: estremi delle misure giornaliere disponibili.
+    Pioggia oggi: somma degli intervalli non sovrapposti;
+    i valori possono essere parziali.
+  </p>
+</section>

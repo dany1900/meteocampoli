@@ -1,6 +1,16 @@
 <br>
-<mat-spinner *ngIf="imageLoader" mode="indeterminate"></mat-spinner>
+<app-meteo-loading
+  [loading]="imageLoader"
+  rete="MeteoNetwork Sicilia"
+  titolo="Caricamento stazioni in corso"
+  descrizione="Carico gli sticker meteorologici della Sicilia.">
+</app-meteo-loading>
 <div class="scroll-view"></div>
+<br>
+<app-italiameteo-stazioni
+  rete="mnw"
+  regione="Sicilia">
+</app-italiameteo-stazioni>
 <br>
 <table border="0">
   <tr>

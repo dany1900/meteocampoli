@@ -1,16 +1,58 @@
-<mat-spinner *ngIf="imageLoader" mode="indeterminate"></mat-spinner>
 <div class="scroll-view"></div>
+
+<!--
+  STAZIONI METEONETWORK BASILICATA
+
+  Il componente condiviso gestisce autonomamente:
+  - Caricamento dei dati dinamici
+  - Loader delle stazioni dinamiche
+  - Filtri e ordinamento
+  - Schede delle stazioni
+-->
+<app-italiameteo-stazioni
+  rete="mnw"
+  regione="Basilicata">
+</app-italiameteo-stazioni>
+
+<!--
+  LOADER STILIZZATO PER GLI STICKER STORICI
+  imageLoader deve essere definito nel TypeScript della pagina.
+-->
+<app-meteo-loading
+  [loading]="imageLoader"
+  rete="MeteoNetwork Basilicata"
+  titolo="Caricamento stazioni in corso"
+  descrizione="Carico gli sticker meteorologici della Basilicata.">
+</app-meteo-loading>
+
+<!-- STICKER STORICI METEONETWORK -->
 <br>
+
 <table border="0">
   <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/bsl023" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/bsl023/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Castelluccio Inferiore" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/bsl020" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/bsl020/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di lagonegro"/></a></span>
+    <td>
+      <a href="https://my.meteonetwork.it/station/bsl023" target="_blank" rel="noopener noreferrer">
+        <img
+          [src]="'https://my.meteonetwork.it/station/bsl023/sticker-oriz1?v=' + preventCache"
+          class="meteonetwork-sticker"
+          width="524"
+          height="155"
+          alt="Stazione meteo di Castelluccio Inferiore"
+          (load)="imageLoader = false"
+          (error)="imageLoader = false">
+      </a>
+    </td>
+    <td>
+      <a href="https://my.meteonetwork.it/station/bsl020" target="_blank" rel="noopener noreferrer">
+        <img
+          [src]="'https://my.meteonetwork.it/station/bsl020/sticker-oriz1?v=' + preventCache"
+          class="meteonetwork-sticker"
+          width="524"
+          height="155"
+          loading="lazy"
+          decoding="async"
+          alt="Stazione meteo di Lagonegro">
+      </a>
     </td>
   </tr>
 </table>
@@ -19,40 +61,87 @@
 
 <table border="0">
   <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/bsl026" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/bsl026/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Grassano Nord" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/bsl008" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/bsl008/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Miglionico,via Aldo Moro"/></a></span>
+    <td>
+      <a href="https://my.meteonetwork.it/station/bsl026" target="_blank" rel="noopener noreferrer">
+        <img
+          [src]="'https://my.meteonetwork.it/station/bsl026/sticker-oriz1?v=' + preventCache"
+          class="meteonetwork-sticker"
+          width="524"
+          height="155"
+          loading="lazy"
+          decoding="async"
+          alt="Stazione meteo di Grassano Nord">
+      </a>
+    </td>
+    <td>
+      <a href="https://my.meteonetwork.it/station/bsl008" target="_blank" rel="noopener noreferrer">
+        <img
+          [src]="'https://my.meteonetwork.it/station/bsl008/sticker-oriz1?v=' + preventCache"
+          class="meteonetwork-sticker"
+          width="524"
+          height="155"
+          loading="lazy"
+          decoding="async"
+          alt="Stazione meteo di Miglionico, via Aldo Moro">
+      </a>
     </td>
   </tr>
 </table>
+
 <table border="0">
   <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/bsl031" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/bsl031/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Corso Metaponto, Pisticci Sud" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/bsl030" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/bsl030/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Contrada Piani Sottani - Tricarico"/></a></span>
+    <td>
+      <a href="https://my.meteonetwork.it/station/bsl031" target="_blank" rel="noopener noreferrer">
+        <img
+          [src]="'https://my.meteonetwork.it/station/bsl031/sticker-oriz1?v=' + preventCache"
+          class="meteonetwork-sticker"
+          width="524"
+          height="155"
+          loading="lazy"
+          decoding="async"
+          alt="Stazione meteo di Corso Metaponto, Pisticci Sud">
+      </a>
+    </td>
+    <td>
+      <a href="https://my.meteonetwork.it/station/bsl030" target="_blank" rel="noopener noreferrer">
+        <img
+          [src]="'https://my.meteonetwork.it/station/bsl030/sticker-oriz1?v=' + preventCache"
+          class="meteonetwork-sticker"
+          width="524"
+          height="155"
+          loading="lazy"
+          decoding="async"
+          alt="Stazione meteo di Contrada Piani Sottani - Tricarico">
+      </a>
     </td>
   </tr>
 </table>
+
 <table border="0">
   <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/bsl032" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/bsl032/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di calo Grassano-Valle Basento - Garaguso" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/bsl014" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/bsl014/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Marconia in Contrada Pucchieta - Pisticci"/></a></span>
+    <td>
+      <a href="https://my.meteonetwork.it/station/bsl032" target="_blank" rel="noopener noreferrer">
+        <img
+          [src]="'https://my.meteonetwork.it/station/bsl032/sticker-oriz1?v=' + preventCache"
+          class="meteonetwork-sticker"
+          width="524"
+          height="155"
+          loading="lazy"
+          decoding="async"
+          alt="Stazione meteo di Scalo Grassano-Valle Basento - Garaguso">
+      </a>
+    </td>
+    <td>
+      <a href="https://my.meteonetwork.it/station/bsl014" target="_blank" rel="noopener noreferrer">
+        <img
+          [src]="'https://my.meteonetwork.it/station/bsl014/sticker-oriz1?v=' + preventCache"
+          class="meteonetwork-sticker"
+          width="524"
+          height="155"
+          loading="lazy"
+          decoding="async"
+          alt="Stazione meteo di Marconia in Contrada Pucchieta - Pisticci">
+      </a>
     </td>
   </tr>
 </table>

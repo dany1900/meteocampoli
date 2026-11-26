@@ -1,0 +1,83 @@
+<section class="mc-stazioni-live" [attr.aria-label]="titolo">
+  <h2 class="title-micro-section">{{ titolo }}</h2>
+  <p class="mc-description">
+    Osservazioni della rete Meteo Regione Abruzzo. Dati per singola stazione;
+    controlla sempre l'orario dell'ultimo rilievo.
+  </p>
+
+  <div class="mc-filtri">
+    <label>
+      Cerca stazione
+      <input type="search" [value]="ricerca" placeholder="Nome, località o codice"
+             (input)="ricerca = $any($event.target).value; aggiornaFiltri()">
+    </label>
+    <label>
+      Provincia
+      <select [value]="provincia"
+              (change)="provincia = $any($event.target).value; aggiornaFiltri()">
+        <option value="Tutte">Tutte le province ({{ tutte.length }})</option>
+        <option *ngFor="let p of province" [value]="p.valore">
+          {{ p.nome }} ({{ contaProvincia(p.valore) }})
+        </option>
+      </select>
+    </label>
+    <label class="mc-check">
+      <input type="checkbox" [checked]="soloRecenti"
+             (change)="soloRecenti = $any($event.target).checked; aggiornaFiltri()">
+      Solo rilievi entro {{ sogliaMinuti }} minuti
+    </label>
+  </div>
+
+  <div class="mc-filtri mc-filtri-misure">
+    <label>
+      Ordina le stazioni
+      <select [value]="ordine" (change)="ordine = $any($event.target).value; aggiornaFiltri()">
+        <option *ngFor="let o of ordinamenti" [value]="o.valore">{{ o.nome }}</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="mc-summary-panel" *ngIf="rispostaRicevuta || tutte.length">
+    <div class="mc-summary-main">
+      <span class="mc-summary-eyebrow">STAZIONI DISPONIBILI</span>
+      <div class="mc-summary-number">{{ filtrate.length }}</div>
+      <div class="mc-summary-label">stazioni trovate</div>
+      <div class="mc-summary-subtitle">{{ recenti }} recenti · rete Abruzzo</div>
+    </div>
+    <div class="mc-summary-info">
+      <div class="mc-summary-tags">
+        <span class="mc-summary-tag"><strong>Provincia:</strong> {{ provincia }}</span>
+        <span class="mc-summary-tag"><strong>Ordine:</strong> {{ ordineTesto }}</span>
+<!--
+        <span class="mc-summary-tag" *ngIf="aggiornatoAlle"><strong>Controllo:</strong> {{ dataAggiornamento }}</span>
+-->
+      </div>
+      <div class="mc-azioni">
+        <button class="mc-reset" type="button" (click)="resetFiltri()">Azzera filtri</button>
+        <button type="button" (click)="caricaStazioni()" [disabled]="caricamento">
+          {{ caricamento ? 'Aggiornamento...' : 'Aggiorna dati' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <p class="mc-status-note" *ngIf="caricamento" role="status">Caricamento stazioni Abruzzo...</p>
+  <p class="mc-status-note mc-errore" *ngIf="errore" role="alert">{{ errore }}</p>
+  <p class="mc-status-note" *ngIf="messaggio">{{ messaggio }}</p>
+  <p class="mc-status-note" *ngIf="rispostaRicevuta && !filtrate.length">
+    Nessuna stazione per i filtri selezionati.
+  </p>
+
+  <div class="mc-sticker-grid" *ngIf="visibili.length">
+    <app-sticker-meteo *ngFor="let s of visibili; trackBy: trackStazione"
+                       [stazione]="s" [sogliaMinuti]="sogliaMinuti">
+    </app-sticker-meteo>
+  </div>
+  <div class="mc-more" *ngIf="filtrate.length > limite">
+    <button type="button" (click)="mostraAltre()">Mostra altre 24 stazioni</button>
+  </div>
+  <p class="mc-fonte">
+    Fonte: <a href="https://www.meteoregioneabruzzo.it/rete-meteo/"
+              target="_blank" rel="noopener noreferrer">Meteo Regione Abruzzo</a>.
+  </p>
+</section>

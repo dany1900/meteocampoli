@@ -1,222 +1,277 @@
-<mat-spinner *ngIf="imageLoader" mode="indeterminate"></mat-spinner>
+
 <div class="scroll-view"></div>
-<br>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/abr007" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/abr007/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Avezzano" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/abr034" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/abr034/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di L'Aquila"/></a></span>
-    </td>
-  </tr>
-</table>
 
+<section
+  class="mc-stazioni-live"
+  aria-label="Stazioni meteo Abruzzo - Meteo Regione Abruzzo e MeteoNetwork">
 
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/abr086" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/abr086/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Pizzoli"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/abr074"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/abr074/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di L'Aquila"/></a></span>
-    </td>
-  </tr>
-</table>
+  <!-- FILTRI PRINCIPALI -->
+  <div class="mc-filtri">
 
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/abr108" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/abr108/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Roccaraso" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/abr075" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/abr075/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155"
-      alt="Stazione meteo di San Demetrio ne' Vestini"/></a></span>
-    </td>
-  </tr>
-</table>
+    <label>
+      Cerca stazione
+      <input
+        type="search"
+        placeholder="Nome, comune, provincia o codice"
+        [value]="ricercaStazione"
+        (input)="ricercaStazione = $any($event.target).value; aggiornaFiltri()">
+    </label>
 
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/abr111" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/abr111/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Montereale"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/abr115"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/abr115/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Oricola"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/abr087"
-                  target="_blank" rel="noopener"><img style="border:none;"
-                                                      [src]="'https://my.meteonetwork.it/station/abr087/sticker-oriz1?v=' + preventCache"
-                                                      class="meteonetwork-sticker" width="524" height="155"
-                                                      alt="Stazione meteo di Loreto Amiterno"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/abr089" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/abr089/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Preturo"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/abr120"
-                  target="_blank" rel="noopener"><img style="border:none;"
-                                                      [src]="'https://my.meteonetwork.it/station/abr120/sticker-oriz1?v=' + preventCache"
-                                                      class="meteonetwork-sticker" width="524" height="155"
-                                                      alt="Stazione meteo di I Pantani - Villetta Barrea"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/abr121" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/abr121/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Corfinio"/></a></span>
-    </td>
-  </tr>
-</table>
+    <label>
+      Provincia
+      <select
+        [value]="provinciaSelezionata"
+        (change)="cambiaProvincia($any($event.target).value)">
 
-<hr>
+        <option
+          value="Tutte"
+          [selected]="provinciaSelezionata === 'Tutte'">
+          Tutte le province ({{ totaleStazioni }})
+        </option>
 
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/abr070" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/abr070/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Chieti - Zona Tricalle"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/abr018"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/abr018/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Chieti Scalo"/></a></span>
-    </td>
-  </tr>
-</table>
+        <option
+          *ngFor="let p of provinceDisponibili"
+          [value]="p.valore"
+          [selected]="provinciaSelezionata === p.valore">
+          {{ p.nome }} ({{ p.numero }})
+        </option>
 
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/abr050" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/abr050/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di San Salvo"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/abr063"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/abr063/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Fara San Martino"/></a></span>
-    </td>
-  </tr>
-</table>
+      </select>
+    </label>
 
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/abr117" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/abr117/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Scerni"/></a>
-</span></td>
-    <td>
-    </td>
-  </tr>
-</table>
+    <label>
+      Rete
+      <select
+        [value]="reteSelezionata"
+        (change)="cambiaRete($any($event.target).value)">
 
+        <option value="Tutte">
+          Tutte le reti
+        </option>
 
+        <option value="Meteo Abruzzo">
+          Meteo Regione Abruzzo
+        </option>
 
-<hr>
+        <option value="MeteoNetwork">
+          MeteoNetwork
+        </option>
 
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/abr030"
-                  target="_blank" rel="noopener"><img style="border:none;"
-                                                      [src]="'https://my.meteonetwork.it/station/abr030/sticker-oriz1?v=' + preventCache"
-                                                      class="meteonetwork-sticker" width="524" height="155"
-                                                      alt="Stazione meteo di Controguerra"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/abr052" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/abr052/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Nereto"/></a></span>
-    </td>
-  </tr>
-</table>
+      </select>
+    </label>
 
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/abr032" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/abr032/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Tortoreto"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/abr105" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/abr105/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Tortoreto"/></a></span>
-    </td>
-  </tr>
-</table>
+    <label class="mc-check">
+      <input
+        type="checkbox"
+        [checked]="soloRecenti"
+        (change)="soloRecenti = $any($event.target).checked; aggiornaFiltri()">
 
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/abr119" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/abr119/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Silvi"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/abr066" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/abr066/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Scerne"/></a></span>
-    </td>
-  </tr>
-</table>
+      Solo rilievi entro {{ sogliaMinuti }} minuti
+    </label>
 
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/abr112" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/abr112/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Canzano"/></a>
-</span></td>
-    <td>
-    </td>
-  </tr>
-</table>
+  </div>
 
-<hr>
+  <!-- ORDINAMENTO -->
+  <div class="mc-filtri mc-filtri-misure">
 
+    <label>
+      Ordina le stazioni
+      <select
+        [value]="ordinamento"
+        (change)="ordinamento = $any($event.target).value; aggiornaFiltri()">
 
-<table border="0">
-  <tr>
-    <td><span><a href="https://my.meteonetwork.it/station/abr047" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/abr047/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Pescara"/></a></span>
-    </td>
-    <td> <span><a href="https://my.meteonetwork.it/station/abr107"
-                  target="_blank" rel="noopener"><img style="border:none;"
-                                                      [src]="'https://my.meteonetwork.it/station/abr107/sticker-oriz1?v=' + preventCache"
-                                                      class="meteonetwork-sticker" width="524" height="155"
-                                                      alt="Stazione meteo di Montesilvano"/></a>
-</span></td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td><span><a href="https://my.meteonetwork.it/station/abr043" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/abr043/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Frazione Vallemare - Cepagatti"/></a></span>
-    </td>
-    <td> <span><a href="https://my.meteonetwork.it/station/abr106"
-                  target="_blank" rel="noopener"><img style="border:none;"
-                                                      [src]="'https://my.meteonetwork.it/station/abr106/sticker-oriz1?v=' + preventCache"
-                                                      class="meteonetwork-sticker" width="524" height="155"
-                                                      alt="Stazione meteo di Contrada galliano - Loreto Aprutino"/></a>
-</span></td>
-  </tr>
-</table>
+        <option
+          *ngFor="let o of ordinamenti"
+          [value]="o.valore">
+          {{ o.etichetta }}
+        </option>
 
+      </select>
+    </label>
+
+  </div>
+
+  <!-- RIEPILOGO -->
+  <div
+    class="mc-summary-panel"
+    *ngIf="rispostaRicevuta || tutteLeStazioni.length">
+
+    <div class="mc-summary-main">
+
+      <span class="mc-summary-eyebrow">
+        STAZIONI DISPONIBILI
+      </span>
+
+      <div class="mc-summary-number">
+        {{ stazioniFiltrate.length }}
+      </div>
+
+      <div class="mc-summary-label">
+        stazioni trovate
+      </div>
+
+      <div class="mc-summary-subtitle">
+        {{ conteggioMeteoAbruzzo }} Meteo Abruzzo ·
+        {{ conteggioMeteoNetwork }} MeteoNetwork
+      </div>
+
+      <div class="mc-summary-subtitle">
+        {{ ultimeRecenti }} recenti
+      </div>
+
+    </div>
+
+    <div class="mc-summary-info">
+
+      <div class="mc-summary-tags">
+
+        <span class="mc-summary-tag">
+          <strong>Provincia:</strong>
+          {{ provinciaTesto }}
+        </span>
+
+        <span class="mc-summary-tag">
+          <strong>Rete:</strong>
+          {{ reteSelezionata === 'Tutte'
+          ? 'Tutte le reti'
+          : reteSelezionata }}
+        </span>
+
+        <span
+          class="mc-summary-tag"
+          *ngIf="soloRecenti">
+          <strong>Rilievi:</strong>
+          ultimi {{ sogliaMinuti }} minuti
+        </span>
+
+        <span class="mc-summary-tag">
+          <strong>Ordine:</strong>
+          {{ ordinamentoTesto }}
+        </span>
+
+      </div>
+
+      <div class="mc-azioni">
+
+        <button
+          class="mc-reset"
+          type="button"
+          (click)="resetFiltri()">
+          Azzera filtri
+        </button>
+
+        <button
+          type="button"
+          (click)="caricaStazioni()"
+          [disabled]="caricamentoStazioni">
+          {{ caricamentoStazioni
+          ? 'Aggiornamento...'
+          : 'Aggiorna dati' }}
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- CARICAMENTO CENTRALIZZATO -->
+  <app-meteo-loading
+    [loading]="caricamentoStazioni"
+    rete="Meteo Abruzzo · MeteoNetwork"
+    titolo="Caricamento stazioni in corso"
+    descrizione="Recupero le osservazioni di Meteo Regione Abruzzo e MeteoNetwork e preparo le stazioni ordinate e filtrabili.">
+  </app-meteo-loading>
+
+  <!-- ERRORI -->
+  <p
+    class="mc-status-note mc-errore"
+    *ngIf="erroreStazioni"
+    role="alert">
+    {{ erroreStazioni }}
+  </p>
+
+  <!-- AVVISI -->
+  <p
+    class="mc-status-note"
+    *ngIf="avvisoStazioni">
+    {{ avvisoStazioni }}
+  </p>
+
+  <!-- CACHE OBSOLETA -->
+  <div
+    class="mc-info-note mc-info-note-warning"
+    *ngIf="cacheObsoleta">
+    Alcuni dati provengono da una cache precedente.
+    Controlla l'orario del rilievo.
+  </div>
+
+  <!-- MODALITÀ LOCALE -->
+  <div
+    class="mc-info-note mc-info-note-local"
+    *ngIf="locale">
+
+    In locale MeteoNetwork utilizza uno snapshot storico.
+    Meteo Regione Abruzzo richiede il relativo endpoint PHP.
+    I dati locali non sono necessariamente in tempo reale.
+
+  </div>
+
+  <!-- NESSUN RISULTATO -->
+  <p
+    class="mc-status-note"
+    *ngIf="rispostaRicevuta && !caricamentoStazioni && !stazioniFiltrate.length">
+    Nessuna stazione corrisponde ai filtri selezionati.
+  </p>
+
+  <!-- GRIGLIA STAZIONI -->
+  <div
+    class="mc-sticker-grid"
+    *ngIf="!caricamentoStazioni && stazioniVisibili.length">
+
+    <app-sticker-meteo
+      *ngFor="let s of stazioniVisibili; trackBy: trackStazione"
+      [stazione]="s"
+      [sogliaMinuti]="sogliaMinuti">
+    </app-sticker-meteo>
+
+  </div>
+
+  <!-- PAGINAZIONE -->
+  <div
+    class="mc-more"
+    *ngIf="stazioniFiltrate.length > limiteVisualizzazione">
+
+    <button
+      type="button"
+      (click)="mostraAltre()">
+      Mostra altre 24 stazioni
+    </button>
+
+  </div>
+
+  <!-- FONTI -->
+  <p class="mc-fonte">
+    Fonti:
+
+    <a
+      href="https://www.meteoregioneabruzzo.it/"
+      target="_blank"
+      rel="noopener noreferrer">
+      Meteo Regione Abruzzo
+    </a>
+
+    e
+
+    <a
+      href="https://meteohub.agenziaitaliameteo.it/app/maps/observations"
+      target="_blank"
+      rel="noopener noreferrer">
+      MeteoNetwork tramite MeteoHub
+    </a>.
+
+    Ogni stazione mantiene il proprio orario di osservazione,
+    il nome della rete e il collegamento alla fonte originale.
+  </p>
+
+</section>

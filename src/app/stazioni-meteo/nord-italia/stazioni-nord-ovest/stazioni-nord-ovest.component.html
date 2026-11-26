@@ -1,175 +1,123 @@
-<br>
-<mat-spinner *ngIf="imageLoader" mode="indeterminate"></mat-spinner>
 <div class="scroll-view"></div>
-<br>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/vda006" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/vda006/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Vaud - Ollomont" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/vda010" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/vda010/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Hameau Voix, 1 - Rhemes-Saint-Georges"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/vda012" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/vda012/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Jovencan" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/vda010" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/vda010/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Hameau Voix, 1 - Rhemes-Saint-Georges"/></a></span>
-    </td>
-  </tr>
-</table>
+<section class="mc-stazioni-live" aria-label="Stazioni Nord Ovest TorinoMeteo e MeteoNetwork">
+  <h2 class="title-micro-section">Stazioni meteo Nord Ovest in tempo reale</h2>
+  <p class="mc-description">Osservazioni TorinoMeteo e MeteoNetwork in un unico elenco, con filtri condivisi.</p>
 
-<hr>
+  <div class="mc-filtri">
+    <label>
+      Regione
+      <select [value]="regioneSelezionata" (change)="cambiaRegione($any($event.target).value)">
+        <option *ngFor="let regione of regioni" [value]="regione" [selected]="regioneSelezionata === regione">
+          {{ regione === 'Tutte' ? 'Tutte le regioni' : regione }}
+        </option>
+      </select>
+    </label>
 
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/pmn457" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/pmn457/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di bardonecchia" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/pmn375" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/pmn375/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Cesana Thuras - Cesana Torinese"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/pmn031" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/pmn031/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Castagneto Po" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/pmn173" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/pmn173/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Castellamonte"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/pmn234" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/pmn234/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Chiomonte-Finiere" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/pmn042" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/pmn042/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Corio Canavese"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/pmn212" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/pmn212/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Venaria la Mandria - Druento" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/pmn191" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/pmn191/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Pra' Catinat - Fenestrelle"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/pmn227" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/pmn227/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Locana-Bertodasco" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/pmn422" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/pmn422/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Massello-Porte"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/pmn305" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/pmn305/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Susa-Pietrastretta - Mompantero" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/pmn482" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/pmn482/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di fraz. Urbiano - Mompantero"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/pmn405" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/pmn405/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Noasca" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/pmn219" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/pmn219/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Oulx-Gad"/></a></span>
-    </td>
-  </tr>
-</table>
-<hr>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/lmb308" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/lmb308/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Albosaggia, via giugni" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/lmb402" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/lmb402/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Motta di Sotto - Campodolcino"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/lmb344" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/lmb344/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Rifugio Longoni - CAI Seregno - Chiesa in Valmalenco" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/lmb042" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/lmb042/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Sondrio "/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/lmb138" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/lmb138/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di F.ne al Piano - Montagna in Valtellina" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/lmb404" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/lmb404/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Morbegno"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/lmb255" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/lmb255/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di S. Antonio - Valfurva" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-  </tr>
-</table>
-<br>
-<h2 class="red">{{ utilityService.messageStazioni }}</h2>
+    <label>
+      Provincia
+      <select [value]="provinciaSelezionata" (change)="cambiaProvincia($any($event.target).value)">
+        <option value="Tutte" [selected]="provinciaSelezionata === 'Tutte'">Tutte le province ({{ numeroRegione }})</option>
+        <option *ngFor="let p of provinceDisponibili" [value]="p.valore" [selected]="provinciaSelezionata === p.valore">
+          {{ p.nome }} ({{ p.numero }})
+        </option>
+      </select>
+    </label>
+
+    <label>
+      Rete
+      <select [value]="reteSelezionata" (change)="reteSelezionata = $any($event.target).value; aggiornaFiltri()">
+        <option value="Tutte">Tutte le reti</option>
+        <option value="TorinoMeteo">TorinoMeteo</option>
+        <option value="MeteoNetwork">MeteoNetwork</option>
+      </select>
+    </label>
+
+    <label>
+      Cerca stazione
+      <input type="search" placeholder="Località, comune, provincia o codice" [value]="ricercaStazione"
+             (input)="ricercaStazione = $any($event.target).value; aggiornaFiltri()">
+    </label>
+
+    <label class="mc-check">
+      <input type="checkbox" [checked]="soloRecenti"
+             (change)="soloRecenti = $any($event.target).checked; aggiornaFiltri()">
+      Solo rilievi entro 60 minuti
+    </label>
+  </div>
+
+  <div class="mc-filtri mc-filtri-misure">
+    <label>
+      Ordina le stazioni
+      <select [value]="ordinamento" (change)="ordinamento = $any($event.target).value; aggiornaFiltri()">
+        <option *ngFor="let o of ordinamenti" [value]="o.valore">{{ o.etichetta }}</option>
+      </select>
+    </label>
+  </div>
+
+  <p class="mc-filtri-spiegazione">
+    I limiti numerici eventualmente impostati si applicano a entrambe le reti;
+    le stazioni senza il dato vengono escluse soltanto quando il limite è attivo.
+  </p>
+
+  <div class="mc-summary-panel" *ngIf="!caricamentoStazioni">
+    <div class="mc-summary-main">
+      <span class="mc-summary-eyebrow">RISULTATI DELLA RICERCA</span>
+      <div class="mc-summary-number">{{ stazioniFiltrate.length }}</div>
+      <div class="mc-summary-label">stazioni trovate</div>
+      <div class="mc-summary-subtitle">
+        {{ conteggioTorino }} TorinoMeteo · {{ conteggioMeteoNetwork }} MeteoNetwork
+      </div>
+    </div>
+    <div class="mc-summary-info">
+      <div class="mc-summary-tags">
+        <span class="mc-summary-tag"><strong>Regione:</strong> {{ nomeRegioneSelezionata }}</span>
+        <span class="mc-summary-tag"><strong>Provincia:</strong> {{ provinciaTesto }}</span>
+        <span class="mc-summary-tag"><strong>Rete:</strong> {{ reteSelezionata === 'Tutte' ? 'Tutte le reti' : reteSelezionata }}</span>
+        <span class="mc-summary-tag" *ngIf="soloRecenti"><strong>Rilevazioni:</strong> ultimi 60 minuti</span>
+        <span class="mc-summary-tag"><strong>Ordine:</strong> {{ etichettaOrdinamento }}</span>
+        <span class="mc-summary-tag" *ngIf="filtroNumericoImpostato"><strong>Intervallo:</strong> {{ etichettaFiltroNumerico }}</span>
+      </div>
+      <div class="mc-azioni">
+        <button type="button" class="mc-reset" (click)="resetFiltri()">Azzera filtri</button>
+        <button type="button" (click)="caricaStazioni()" [disabled]="caricamentoStazioni">Aggiorna dati</button>
+      </div>
+    </div>
+  </div>
+
+  <app-meteo-loading
+    [loading]="caricamentoStazioni"
+    rete="Nord-Ovest · due reti"
+    descrizione="Recupero i dati disponibili e preparo le stazioni ordinate e filtrabili.">
+  </app-meteo-loading>
+  <p class="mc-status-note mc-errore" *ngIf="erroreStazioni" role="alert">{{ erroreStazioni }}</p>
+  <p class="mc-status-note" *ngIf="avvisoStazioni" role="status">{{ avvisoStazioni }}</p>
+  <div class="mc-info-note mc-info-note-local" *ngIf="locale">
+    <span class="mc-info-note-title">Modalità locale</span> Snapshot storici di entrambe le reti, non osservazioni in tempo reale.
+  </div>
+  <div class="mc-info-note mc-info-note-warning" *ngIf="usaCacheObsoleta">
+    <span class="mc-info-note-title">Cache obsoleta</span> Verifica l'orario del rilievo di ciascuna stazione.
+  </div>
+  <div class="mc-info-note mc-info-note-warning" *ngIf="!soloRecenti && !locale">
+    <span class="mc-info-note-title">Rilievi storici inclusi</span> Alcune rilevazioni potrebbero essere datate.
+  </div>
+
+  <p *ngIf="!caricamentoStazioni && !erroreStazioni && !stazioniFiltrate.length">
+    Nessuna stazione corrisponde ai filtri selezionati.
+  </p>
+
+  <div class="mc-sticker-grid" *ngIf="!caricamentoStazioni && stazioniVisibili.length">
+    <app-sticker-meteo *ngFor="let stazione of stazioniVisibili; trackBy: trackStazione"
+                       [stazione]="stazione" [sogliaMinuti]="60">
+    </app-sticker-meteo>
+  </div>
+
+  <div class="mc-more" *ngIf="stazioniFiltrate.length > limiteVisualizzazione">
+    <button type="button" (click)="mostraAltre()">Mostra altre 24 stazioni</button>
+  </div>
+
+  <p class="mc-fonte">
+    Fonti: <a href="https://www.torinometeo.org/" target="_blank" rel="noopener noreferrer">TorinoMeteo</a>
+    e <a href="https://meteohub.agenziaitaliameteo.it/app/maps/observations" target="_blank" rel="noopener noreferrer">MeteoNetwork tramite MeteoHub</a>.
+    I due feed mantengono il proprio orario di osservazione e la propria fonte.
+  </p>
+</section>

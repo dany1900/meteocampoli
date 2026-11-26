@@ -1,8 +1,15 @@
-<br>
-<mat-spinner *ngIf="imageLoader" mode="indeterminate"></mat-spinner>
+<app-meteo-loading
+  [loading]="imageLoader"
+  rete="MeteoNetwork Sardegna"
+  descrizione="Recupero i dati disponibili e preparo le stazioni ordinate e filtrabili.">
+</app-meteo-loading>
 <div class="scroll-view"></div>
 <br>
-
+<app-italiameteo-stazioni
+  rete="mnw"
+  regione="Sardegna">
+</app-italiameteo-stazioni>
+<br>
 <table border="0">
   <tr>
     <td> <span> <a href="https://my.meteonetwork.it/station/srd057" target="_blank" rel="noopener"><img

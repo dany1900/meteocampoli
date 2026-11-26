@@ -1,0 +1,3 @@
+/* Il layout riprende le classi ItaliaMeteo già esistenti nel sito.
+   Verifica che src/assets/css/stazioni-meteo-live.css sia caricato globalmente. */
+:host { display: block; }

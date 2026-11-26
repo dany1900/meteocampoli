@@ -20,6 +20,7 @@ import {StatisticheStazioneSanPancrazioComponent} from './statistiche-stazione-s
 import {MatExpansionModule} from '@angular/material/expansion';
 import {StatisticheStazioneTreoComponent} from './statistiche-stazione-treo/statistiche-stazione-treo.component';
 import {NeveMontagnaComponent} from './neve-montagna/neve-montagna.component';
+import {StickerMeteoComponent} from '../shared/sticker-meteo/sticker-meteo.component';
 
 
 @NgModule({

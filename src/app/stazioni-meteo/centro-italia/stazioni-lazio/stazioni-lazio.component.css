@@ -1,0 +1,39 @@
+/* Solo MeteoNetwork storico: gli stili delle stazioni live sono globali. */
+/* SEZIONI SEPARATE: AUTOMATICHE PRIMA, METEONETWORK DOPO */
+.lazio-meteonetwork {
+  width: 95%;
+  max-width: 1250px;
+  margin: 48px auto 36px;
+  padding-top: 26px;
+  border-top: 3px solid #b3ccdc;
+  box-sizing: border-box;
+}
+.lazio-section-heading {
+  margin: 0 auto 25px;
+  text-align: center;
+}
+.lazio-section-heading h2 {
+  margin-bottom: 12px;
+}
+.lazio-section-heading p {
+  color: #506b80;
+  font-size: 19px;
+}
+.lazio-meteonetwork > table {
+  margin: 0 auto 14px;
+  max-width: 100%;
+}
+.lazio-meteonetwork td {
+  padding: 5px;
+  vertical-align: top;
+}
+.lazio-meteonetwork img {
+  max-width: 100%;
+  height: auto;
+}
+@media screen and (max-width: 680px) {
+  .lazio-meteonetwork { width: 98%; margin-top: 35px; }
+  .lazio-section-heading p { font-size: 16px; }
+  .lazio-meteonetwork td { padding: 2px; }
+}
+

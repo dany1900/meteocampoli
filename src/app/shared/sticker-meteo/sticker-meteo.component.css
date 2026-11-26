@@ -1,0 +1,858 @@
+/* UNICA FONTE CSS per card neve e card delle stazioni meteo */
+:host { display:block; height:100%; min-width:0; }
+.nm-card {display:flex; flex-direction:column; overflow:hidden; background:#fff; border:1px solid #d3e2ec; border-radius:15px; box-shadow:0 5px 16px rgba(24,72,113,.08); min-width:0;}
+.nm-card-old {border-color:#dce1e6;}
+.nm-card-head {padding:15px 16px 12px; display:flex; gap:10px; justify-content:space-between; align-items:flex-start;}
+.nm-card-name {flex:1; min-width:0;}
+.nm-card-name h3 {font-size:23px; color:#233f5b; margin:0 0 4px; line-height:1.25; font-weight:800; overflow-wrap:anywhere;}
+.nm-card-name p {margin:0; font-size:21px; color:#718395;}
+.nm-recency {white-space:nowrap; background:#f1f3f5; color:#6c7885; padding:5px 7px; border-radius:7px; font-size:18px; font-weight:800;}
+.nm-recency-fresh {background:#e8f6ed; color:#20744b;}
+.nm-snow-row {display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:13px 16px; background:#f1f8fe; border-top:1px solid #e1edf5; border-bottom:1px solid #e1edf5;}
+.nm-label {display:block; color:#637b8e; font-size:21px; font-weight:700; margin-bottom:5px;}
+.nm-snow-row strong {font-size:27px; color:#1769aa; font-weight:800;}
+.nm-snow-fresh strong {font-size:24px;}
+.nm-temps {display:grid; grid-template-columns:1fr 1fr; gap:9px; padding:14px 16px 13px;}
+.nm-temps strong {font-size:26px; font-weight:800; color:#7a8996;}
+.nm-temps strong.nm-temp-warm {color:#d3653c;}
+.nm-temps strong.nm-temp-cold {color:#1769aa;}
+.nm-card-foot {border-top:1px solid #e7eef4; margin-top:auto; padding:10px 16px; display:flex; align-items:center; gap:10px; justify-content:space-between; color:#677d91; font-size:18px;}
+.nm-card-foot strong {color:#435e75;}
+.nm-card-foot a {color:#1769aa; font-weight:700; text-decoration:none;}
+.nm-card-foot a:hover {text-decoration:underline;}
+@media screen and (max-width: 1025px) and (orientation: portrait) {
+  .nm-card {min-width: 0;
+    width: 100%;
+    box-sizing: border-box;}
+  .nm-card-head {padding: 14px 10px;
+    gap: 5px;
+    flex-wrap: wrap;}
+  .nm-card-name {min-width: 0;
+    text-align: center;}
+  .nm-card-name h3 {font-size: 35px !important;
+    line-height: 1.3;}
+  .nm-card-name p {font-size: 32px !important;
+    line-height: 1.35;
+    overflow-wrap: anywhere;}
+  .nm-recency {font-size: 31px !important;
+    line-height: 1.3;
+    white-space: normal;
+    padding: 6px 8px;
+    text-align: center;}
+  .nm-snow-row {grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    padding: 17px 8px;
+    text-align: center;}
+  .nm-label {font-size: 34px !important;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    margin-bottom: 7px;}
+  .nm-snow-row strong {font-size: 40px !important;
+    line-height: 1.2;
+    white-space: nowrap;}
+  .nm-snow-fresh strong {font-size: 33px !important;}
+  .nm-temps {grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    padding: 18px 8px;
+    text-align: center;}
+  .nm-temps strong {font-size: 40px !important;
+    line-height: 1.2;
+    white-space: nowrap;}
+  .nm-temps strong.nm-temp-warm {color: #d3653c !important;}
+  .nm-temps strong.nm-temp-cold {color: #1769aa !important;}
+  .nm-card-foot {padding: 13px 9px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 31px !important;
+    line-height: 1.4;}
+  .nm-card-foot strong, .nm-card-foot span, .nm-card-foot a {font-size: 31px !important;
+    line-height: 1.4;}
+}
+@media screen and (max-width: 390px) {
+  .nm-card-name p {font-size: 32px !important;}
+  .nm-label {font-size: 31px !important;}
+  .nm-snow-row strong, .nm-temps strong {font-size: 31px !important;}
+  .nm-card-foot, .nm-card-foot strong, .nm-card-foot span, .nm-card-foot a {font-size: 31px !important;}
+}
+
+/* Varianti dati meteo: stessi colori, bordo e tipografia delle card neve */
+.nm-card {height:100%;box-sizing:border-box;}
+.nm-meteo-current {grid-template-columns:minmax(0,1fr);text-align:center;}
+.nm-meteo-temp {min-width:0;}
+.nm-meteo-current strong {font-size:36px;line-height:1.2;}
+.nm-meteo-current strong.nm-temp-warm {color:#d3653c;}
+.nm-meteo-current strong.nm-temp-cold {color:#1769aa;}
+.nm-meteo-current strong.nm-temp-missing {color:#7a8996;}
+.nm-meteo-extra {border-top:1px solid #e7eef4;}
+.nm-meteo-extra strong {color:#435e75;}
+.nm-temps strong.nm-temp-missing {color:#7a8996;}
+.nm-card-foot span {min-width:0;overflow-wrap:anywhere;}
+.nm-card-foot small {display:block;font-size:.8em;opacity:.8;}
+@media screen and (max-width:1025px) and (orientation:portrait) {
+  .nm-meteo-current strong {font-size:40px !important;}
+  .nm-meteo-extra strong {font-size:34px !important;}
+}
+@media screen and (max-width:390px) {
+  .nm-meteo-current strong {font-size:31px !important;}
+  .nm-meteo-extra strong {font-size:31px !important;}
+}
+
+/* ============================================================
+   METEO: SOLO IMPAGINAZIONE - FONT ORIGINALI CONSERVATI
+   Nome, localita, quota e fonte separati.
+   Non modifica gli stili delle card neve.
+   ============================================================ */
+.nm-card-meteo .nm-card-head-meteo {
+  display: block;
+  text-align: center;
+  padding: 15px 12px 12px;
+}
+.nm-card-meteo .nm-card-name {
+  width: 100%;
+  min-width: 0;
+}
+.nm-card-meteo .nm-card-name h3 {
+  line-height: 1.3;
+  margin-bottom: 5px;
+  overflow-wrap: break-word;
+}
+.nm-card-meteo .nm-card-name .nm-meteo-localita {
+  line-height: 1.35;
+  margin-bottom: 7px;
+  overflow-wrap: break-word;
+}
+.nm-card-meteo .nm-card-name .nm-meteo-altitudine {
+  font-size:24px;
+  color: #52718a;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-top: 7px;
+}
+.nm-card-meteo .nm-meteo-current {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  text-align: center;
+}
+.nm-card-meteo .nm-meteo-temp { min-width: 0; }
+.nm-card-meteo .nm-meteo-pair,
+.nm-card-meteo .nm-meteo-extra {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  text-align: center;
+}
+.nm-card-meteo .nm-meteo-pair > div,
+.nm-card-meteo .nm-meteo-extra > div { min-width: 0; }
+.nm-card-meteo .nm-meteo-extra { border-top: 1px solid #e7eef4; }
+.nm-card-meteo .nm-meteo-extra strong { color: #435e75; }
+.nm-card-meteo .nm-meteo-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+.nm-card-meteo .nm-meteo-foot-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.nm-card-meteo .nm-meteo-foot-line > span:first-child {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.nm-card-meteo .nm-meteo-foot .nm-recency {
+  flex: 0 0 auto;
+}
+.nm-card-meteo .nm-meteo-source-line {
+  border-top: 1px solid #edf1f5;
+  padding-top: 10px;
+}
+.nm-card-meteo .nm-meteo-source-line a {
+  font-weight: 700;
+}
+
+/* MOBILE: regole di impaginazione, senza ridurre i font */
+@media screen and (max-width: 1025px) and (orientation: portrait) {
+  .nm-card-meteo .nm-card-head-meteo { padding: 14px 10px; }
+  .nm-card-meteo .nm-meteo-current { padding: 17px 8px; }
+  .nm-card-meteo .nm-meteo-pair,
+  .nm-card-meteo .nm-meteo-extra { gap: 5px; padding: 18px 8px; }
+  .nm-card-meteo .nm-meteo-foot { padding: 13px 9px; }
+}
+
+
+/* Dimensioni originali richieste: mantenute su PC, tablet e telefono. */
+.nm-card-name h3 { font-size: 23px; }
+.nm-card-name p { font-size: 21px; }
+.nm-recency { font-size: 18px; }
+.nm-label { font-size: 21px; }
+.nm-snow-row strong { font-size: 27px; }
+.nm-snow-fresh strong { font-size: 24px; }
+.nm-temps strong { font-size: 26px; }
+.nm-card-foot { font-size: 18px; }
+.nm-card-meteo .nm-card-name .nm-meteo-altitudine { font-size: 24px; }
+.nm-card-meteo .nm-meteo-current strong { font-size: 36px; }
+@media screen and (max-width:1025px) and (orientation:portrait) {
+  .nm-card-name h3 { font-size:35px !important; }
+  .nm-card-name p { font-size:32px !important; }
+  .nm-recency { font-size:31px !important; }
+  .nm-card-meteo .nm-meteo-top-badge .nm-recency,
+  .nm-card-meteo .nm-top-badge .nm-recency { font-size:24px !important; }
+  .nm-label { font-size:34px !important; }
+  .nm-snow-row strong { font-size:40px !important; }
+  .nm-snow-fresh strong { font-size:33px !important; }
+  .nm-temps strong { font-size:40px !important; }
+  .nm-card-foot, .nm-card-foot strong, .nm-card-foot span, .nm-card-foot a { font-size:31px !important; }
+  .nm-card-meteo .nm-card-name .nm-meteo-altitudine { font-size:36px !important; }
+  .nm-card-meteo .nm-meteo-current strong { font-size:40px !important; }
+  .nm-card-meteo .nm-meteo-extra strong { font-size:34px !important; }
+}
+@media screen and (max-width:390px) {
+  .nm-card-name p { font-size:32px !important; }
+  .nm-label { font-size:31px !important; }
+  .nm-snow-row strong, .nm-temps strong { font-size:31px !important; }
+  .nm-card-foot, .nm-card-foot strong, .nm-card-foot span, .nm-card-foot a { font-size:31px !important; }
+  .nm-card-meteo .nm-meteo-current strong,
+  .nm-card-meteo .nm-meteo-extra strong { font-size:31px !important; }
+  .nm-card-meteo .nm-card-name .nm-meteo-altitudine { font-size:33px !important; }
+  .nm-card-meteo .nm-meteo-top-badge .nm-recency,
+  .nm-card-meteo .nm-top-badge .nm-recency { font-size:18px !important; }
+}
+.nm-meteo-extra.nm-meteo-extra-single,
+.nm-card-meteo .nm-meteo-extra-single { grid-template-columns:minmax(0,1fr); }
+.nm-card-meteo .nm-meteo-extra { justify-items:center; }
+.nm-card-meteo .nm-meteo-extra > div { min-width:0; width:100%; text-align:center; }
+
+
+/* ============================================================
+   METEO CAMPOLI — SKY DIGITAL / CELESTE FUTURISTICO
+   Solo gli sticker METEO: le card Neve Montagna restano uguali.
+   I font e la disposizione dati del componente sono conservati.
+   ============================================================ */
+:host { isolation: isolate; }
+
+.nm-card.nm-card-meteo {
+  position: relative;
+  isolation: isolate;
+  border: 2px solid rgba(255, 255, 255, .92);
+  border-radius: 23px;
+  background:
+    radial-gradient(ellipse at 89% 8%, rgba(255,255,255,.85), transparent 37%),
+    radial-gradient(ellipse at 6% 52%, rgba(147,230,255,.24), transparent 58%),
+    linear-gradient(155deg, rgba(226,249,255,.96) 0%, rgba(193,234,252,.93) 49%, rgba(231,248,255,.97) 100%);
+  color: #103e69;
+  box-shadow: 0 13px 30px rgba(30, 121, 176, .19),
+  0 0 0 1px rgba(255,255,255,.78) inset,
+  0 0 22px rgba(34,213,249,.18);
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+
+/* Linee di una console digitale, solo decorative. */
+.nm-card.nm-card-meteo::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: 17px;
+  top: 15px;
+  width: 72px;
+  height: 23px;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, transparent 0 24%, #26cbed 25% 28%, transparent 29%) left top / 30px 23px no-repeat,
+    linear-gradient(90deg, #26cbed, rgba(38,203,237,0)) right top / 48px 2px no-repeat;
+  opacity: .85;
+}
+.nm-card.nm-card-meteo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 28%, rgba(255,255,255,.42), transparent 45%),
+    repeating-linear-gradient(0deg, transparent 0 35px, rgba(17,137,194,.022) 36px 37px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nm-card.nm-card-meteo:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(26,116,171,.25),
+    0 0 26px rgba(32,214,248,.28),
+    0 0 0 1px rgba(255,255,255,.85) inset;
+  }
+}
+
+/* Testata con leggera sfumatura, senza cambiare l'ordine dei dati. */
+.nm-card-meteo .nm-card-head-meteo {
+  position: relative;
+  padding: 19px 12px 17px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.68), transparent 62%),
+    linear-gradient(180deg, rgba(139,219,253,.39), rgba(215,243,255,.11));
+  border-bottom: 1px solid rgba(100,190,228,.42);
+}
+.nm-card-meteo .nm-meteo-top-badge,
+.nm-card-meteo .nm-top-badge {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 9px;
+}
+.nm-card-meteo .nm-recency {
+  display: inline-block;
+  padding: 5px 14px;
+  border: 1px solid #9bbfdb;
+  border-radius: 999px;
+  color: #496a84;
+  background: linear-gradient(180deg, #e4f1fa, #bdd8ea);
+  box-shadow: 0 3px 9px rgba(42,104,146,.12), inset 0 1px 0 #fff;
+}
+.nm-card-meteo .nm-recency.nm-recency-fresh {
+  color: #006b6d;
+  border-color: #4edcce;
+  background: linear-gradient(180deg, #b7fff0, #77e7d7);
+}
+.nm-card-meteo .nm-card-name h3 {
+  color: #0c376a;
+  text-shadow: 0 1px 0 rgba(255,255,255,.78);
+}
+.nm-card-meteo .nm-card-name p,
+.nm-card-meteo .nm-card-name .nm-meteo-localita { color: #3c6484; }
+.nm-card-meteo .nm-card-name .nm-meteo-altitudine {
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
+  padding: 2px 12px;
+  box-sizing: border-box;
+  color: #0b5a88;
+  background: rgba(231,255,255,.6);
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: 999px;
+  box-shadow: 0 4px 13px rgba(20,128,187,.09);
+  font-weight: 800;
+}
+
+/* Il display della temperatura è un pannello luminoso celeste. */
+.nm-card-meteo .nm-meteo-current {
+  position: relative;
+  margin: 8px 8px 3px;
+  padding: 15px 10px;
+  border: 1px solid rgba(255,255,255,.98);
+  border-radius: 19px;
+  background: linear-gradient(135deg, rgba(245,253,255,.8), rgba(149,241,251,.64) 53%, rgba(227,252,255,.78));
+  box-shadow: 0 0 0 1px rgba(57,206,237,.15) inset, 0 6px 18px rgba(20,145,197,.11);
+}
+.nm-card-meteo .nm-meteo-current .nm-label { color: #124974; }
+.nm-card-meteo .nm-meteo-current strong {
+  display: block;
+  letter-spacing: .012em;
+  text-shadow: 0 1px 0 rgba(255,255,255,.72);
+}
+
+/* Regola fondamentale: sopra 0 arancione/rosso, sotto 0 blu. */
+.nm-card-meteo .nm-meteo-current strong.nm-temp-warm,
+.nm-card-meteo .nm-meteo-pair strong.nm-temp-warm,
+.nm-card-meteo .nm-temps strong.nm-temp-warm { color: #e24625 !important; }
+.nm-card-meteo .nm-meteo-current strong.nm-temp-cold,
+.nm-card-meteo .nm-meteo-pair strong.nm-temp-cold,
+.nm-card-meteo .nm-temps strong.nm-temp-cold { color: #126acb !important; }
+.nm-card-meteo .nm-temps strong.nm-temp-missing,
+.nm-card-meteo .nm-meteo-current strong.nm-temp-missing { color: #698498 !important; }
+
+/* Minime, massime e dati secondari restano nello stesso ordine. */
+.nm-card-meteo .nm-label { color: #406984; }
+.nm-card-meteo .nm-meteo-pair,
+.nm-card-meteo .nm-meteo-extra { background: transparent; }
+.nm-card-meteo .nm-meteo-pair > div + div,
+.nm-card-meteo .nm-meteo-extra > div + div {
+  border-left: 1px solid rgba(44,159,206,.42);
+}
+.nm-card-meteo .nm-meteo-extra {
+  border-top: 1px solid rgba(46,159,205,.32);
+}
+.nm-card-meteo .nm-temps strong,
+.nm-card-meteo .nm-meteo-extra strong { color: #17496f; }
+.nm-card-meteo .nm-meteo-extra-single { grid-template-columns: minmax(0,1fr); }
+.nm-card-meteo .nm-meteo-extra-single > div + div { border-left: 0; }
+
+/* Footer vetrato con pulsante Apri digitale. */
+.nm-card-meteo .nm-card-foot,
+.nm-card-meteo .nm-meteo-foot {
+  color: #366383;
+  background: linear-gradient(180deg, rgba(242,253,255,.14), rgba(234,251,255,.60));
+  border-top: 1px solid rgba(53,165,209,.30);
+}
+.nm-card-meteo .nm-card-foot strong { color: #14446c; }
+.nm-card-meteo .nm-meteo-source-line { border-top-color: rgba(52,166,207,.27); }
+.nm-card-meteo .nm-card-foot a {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 50px;
+  padding: 5px 13px;
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(135deg, #21d0ed, #0079c2);
+  box-shadow: 0 4px 12px rgba(0,145,204,.26), inset 0 1px 0 rgba(255,255,255,.45);
+  text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .nm-card-meteo .nm-card-foot a:hover {
+    background: linear-gradient(135deg, #4ce8f6, #006aa8);
+    box-shadow: 0 6px 19px rgba(0,145,204,.32);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nm-card.nm-card-meteo { transition: none; }
+}
+
+/* ============================================================
+   SKY DIGITAL UNIFICATO — STICKER NEVE MONTAGNA
+   Stessa estetica delle card METEO, dati neve invariati.
+   I font originali (23/21/18/27/26px e mobile 35/32/31/40px)
+   restano gestiti dalle regole precedenti senza riduzioni.
+   ============================================================ */
+.nm-card:not(.nm-card-meteo) {
+  position: relative;
+  isolation: isolate;
+  border: 2px solid rgba(94,224,253,.92);
+  border-radius: 23px;
+  background:
+    radial-gradient(ellipse at 89% 8%, rgba(255,255,255,.85), transparent 37%),
+    radial-gradient(ellipse at 6% 52%, rgba(147,230,255,.24), transparent 58%),
+    linear-gradient(155deg, rgba(226,249,255,.96) 0%, rgba(193,234,252,.93) 49%, rgba(231,248,255,.97) 100%);
+  color: #103e69;
+  box-shadow: 0 13px 30px rgba(30,121,176,.19),
+  0 0 0 1px rgba(255,255,255,.78) inset,
+  0 0 22px rgba(34,213,249,.18);
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+.nm-card:not(.nm-card-meteo)::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 15px;
+  left: 17px;
+  width: 72px;
+  height: 23px;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, transparent 0 24%, #26cbed 25% 28%, transparent 29%) left top / 30px 23px no-repeat,
+    linear-gradient(90deg, #26cbed, rgba(38,203,237,0)) right top / 48px 2px no-repeat;
+  opacity: .85;
+}
+.nm-card:not(.nm-card-meteo)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 28%, rgba(255,255,255,.42), transparent 45%),
+    repeating-linear-gradient(0deg, transparent 0 35px, rgba(17,137,194,.022) 36px 37px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nm-card:not(.nm-card-meteo):hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(26,116,171,.25),
+    0 0 26px rgba(32,214,248,.28),
+    0 0 0 1px rgba(255,255,255,.85) inset;
+  }
+}
+/* Testata neve: stessi colori e vetro digitale della testata meteo. */
+.nm-card:not(.nm-card-meteo) .nm-card-head {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.68), transparent 62%),
+    linear-gradient(180deg, rgba(139,219,253,.39), rgba(215,243,255,.11));
+  border-bottom: 1px solid rgba(100,190,228,.42);
+}
+.nm-card:not(.nm-card-meteo) .nm-card-head-stacked { text-align: center; }
+.nm-card:not(.nm-card-meteo) .nm-card-name h3 {
+  color: #0c376a;
+  text-shadow: 0 1px 0 rgba(255,255,255,.78);
+}
+.nm-card:not(.nm-card-meteo) .nm-card-name p { color: #3c6484; }
+.nm-card:not(.nm-card-meteo) .nm-recency {
+  border: 1px solid #9bbfdb;
+  border-radius: 999px;
+  color: #496a84;
+  background: linear-gradient(180deg, #e4f1fa, #bdd8ea);
+  box-shadow: 0 3px 9px rgba(42,104,146,.12), inset 0 1px 0 #fff;
+}
+.nm-card:not(.nm-card-meteo) .nm-recency.nm-recency-fresh {
+  color: #006b6d;
+  border-color: #4edcce;
+  background: linear-gradient(180deg, #b7fff0, #77e7d7);
+}
+/* Neve al suolo / neve 24h: due valori, in un display celeste. */
+.nm-card:not(.nm-card-meteo) .nm-snow-row {
+  position: relative;
+  margin: 8px 8px 3px;
+  padding-top: 15px;
+  padding-bottom: 15px;
+  border: 1px solid rgba(255,255,255,.98);
+  border-radius: 19px;
+  background: linear-gradient(135deg, rgba(245,253,255,.8), rgba(149,241,251,.64) 53%, rgba(227,252,255,.78));
+  box-shadow: 0 0 0 1px rgba(57,206,237,.15) inset, 0 6px 18px rgba(20,145,197,.11);
+  text-align: center;
+}
+.nm-card:not(.nm-card-meteo) .nm-snow-row > div { min-width: 0; }
+.nm-card:not(.nm-card-meteo) .nm-snow-row > div + div { border-left: 1px solid rgba(44,159,206,.42); }
+.nm-card:not(.nm-card-meteo) .nm-label { color: #406984; }
+.nm-card:not(.nm-card-meteo) .nm-snow-row strong { color: #0d6098; }
+/* Le minime e massime conservano le classi termiche Angular. */
+.nm-card:not(.nm-card-meteo) .nm-temps {
+  background: transparent;
+  text-align: center;
+}
+.nm-card:not(.nm-card-meteo) .nm-temps > div { min-width: 0; }
+.nm-card:not(.nm-card-meteo) .nm-temps > div + div { border-left: 1px solid rgba(44,159,206,.42); }
+.nm-card:not(.nm-card-meteo) .nm-temps strong.nm-temp-warm { color: #e24625 !important; }
+.nm-card:not(.nm-card-meteo) .nm-temps strong.nm-temp-cold { color: #126acb !important; }
+.nm-card:not(.nm-card-meteo) .nm-temps strong.nm-temp-missing { color: #698498 !important; }
+/* Footer neve: aspetto identico al footer dei meteo. */
+.nm-card:not(.nm-card-meteo) .nm-card-foot {
+  color: #366383;
+  background: linear-gradient(180deg, rgba(242,253,255,.14), rgba(234,251,255,.60));
+  border-top: 1px solid rgba(53,165,209,.30);
+}
+.nm-card:not(.nm-card-meteo) .nm-card-foot strong { color: #14446c; }
+.nm-card:not(.nm-card-meteo) .nm-card-foot a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 5px 13px;
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(135deg, #21d0ed, #0079c2);
+  box-shadow: 0 4px 12px rgba(0,145,204,.26), inset 0 1px 0 rgba(255,255,255,.45);
+  text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .nm-card:not(.nm-card-meteo) .nm-card-foot a:hover {
+    background: linear-gradient(135deg, #4ce8f6, #006aa8);
+    box-shadow: 0 6px 19px rgba(0,145,204,.32);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nm-card:not(.nm-card-meteo) { transition: none; }
+}
+
+
+/* ============================================================
+   SKY DIGITAL - BADGE NEVE SU RIGA AUTONOMA, SOPRA IL NOME
+   Non modifica font, dati o layout delle schede meteo.
+   ============================================================ */
+.nm-card:not(.nm-card-meteo) .nm-card-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  text-align: center;
+}
+
+.nm-card:not(.nm-card-meteo) .nm-card-head > .nm-recency,
+.nm-card:not(.nm-card-meteo) .nm-card-head > .nm-top-badge {
+  order: -1;
+  align-self: center;
+  flex: 0 0 auto;
+  max-width: 100%;
+}
+
+.nm-card:not(.nm-card-meteo) .nm-card-head > .nm-recency {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: auto;
+}
+
+.nm-card:not(.nm-card-meteo) .nm-card-head .nm-card-name {
+  order: 0;
+  flex: 0 1 auto;
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+}
+
+.nm-card:not(.nm-card-meteo) .nm-card-head .nm-card-name h3 {
+  margin-top: 0;
+}
+
+
+/* ==================================================================
+   METEO CAMPOLI — SKY DIGITAL 2.0 / CELESTE HOLOGRAPHIC
+   Evoluzione grafica dei due sticker: meteo + neve.
+   Nessuna nuova dimensione font. Nessun cambio ordine dei dati.
+   ================================================================== */
+
+/* Cornice futuristica chiara, con riflessi di vetro e profondità. */
+.nm-card {
+  position: relative;
+  isolation: isolate;
+  border: 2px solid rgba(69, 218, 252, .96);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(255,255,255,.98), transparent 42%),
+    radial-gradient(ellipse at 95% 65%, rgba(120,230,255,.22), transparent 52%),
+    linear-gradient(157deg, rgba(224,250,255,.98), rgba(176,226,250,.94) 53%, rgba(233,250,255,.98));
+  box-shadow:
+    0 14px 30px rgba(5,102,177,.19),
+    0 0 0 1px rgba(255,255,255,.94) inset,
+    0 0 23px rgba(10,209,250,.20),
+    inset 0 -5px 16px rgba(31,169,231,.07);
+  transition: box-shadow .22s ease, transform .22s ease;
+}
+
+/* Linee angolari HUD, senza la vecchia trama a quadratini. */
+.nm-card::before,
+.nm-card.nm-card-meteo::before,
+.nm-card:not(.nm-card-meteo)::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 11px;
+  width: 68px;
+  height: 24px;
+  z-index: 3;
+  pointer-events: none;
+  opacity: .92;
+  background:
+    linear-gradient(135deg, transparent 43%, #00b6e9 44% 49%, transparent 50%) left top / 29px 24px no-repeat,
+    linear-gradient(90deg, #14cef2, transparent) right 0 top 1px / 51px 2px no-repeat;
+  filter: drop-shadow(0 0 3px rgba(0,190,237,.5));
+}
+.nm-card::after,
+.nm-card.nm-card-meteo::after,
+.nm-card:not(.nm-card-meteo)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse at 50% 18%, rgba(255,255,255,.52), transparent 49%),
+    linear-gradient(135deg,rgba(255,255,255,.25),transparent 46%,rgba(47,195,249,.05));
+}
+
+/* Testata: translucenza e separazione luminosa. */
+.nm-card .nm-card-head,
+.nm-card-meteo .nm-card-head-meteo,
+.nm-card:not(.nm-card-meteo) .nm-card-head {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.83), transparent 67%),
+    linear-gradient(180deg, rgba(93,197,241,.38), rgba(223,250,255,.16));
+  border-bottom: 1px solid rgba(66,181,229,.52);
+  box-shadow: inset 0 -1px 0 rgba(255,255,255,.55);
+}
+.nm-card .nm-card-name h3 { color:#083a6b; text-shadow:0 1px 0 #fff; }
+.nm-card .nm-card-name p { color:#2e688b; }
+
+/* Stato come piccolo display luminoso. */
+.nm-card .nm-recency {
+  border: 1px solid rgba(121,175,208,.82);
+  border-radius: 999px;
+  color:#345c7a;
+  background:linear-gradient(180deg,#effaff,#bbdbef);
+  box-shadow:0 2px 9px rgba(13,113,174,.18),inset 0 1px 0 white;
+  text-shadow:0 1px 0 rgba(255,255,255,.85);
+}
+.nm-card .nm-recency-fresh {
+  color:#00696a;
+  border-color:#39d9ce;
+  background:linear-gradient(180deg,#c4fff2,#75e9db);
+  box-shadow:0 0 11px rgba(33,212,190,.29),inset 0 1px 0 #fff;
+}
+
+/* Altitudine evidenziata, stessa dimensione originale. */
+.nm-card-meteo .nm-card-name .nm-meteo-altitudine {
+  border:1px solid rgba(255,255,255,.96);
+  border-radius:999px;
+  background:linear-gradient(130deg,rgba(248,255,255,.88),rgba(187,246,255,.68));
+  color:#075d8e;
+  box-shadow:0 4px 12px rgba(25,136,181,.10),inset 0 1px 0 #fff;
+}
+
+/* Display principale: bordo illuminato, superficie acquamarina. */
+.nm-card-meteo .nm-meteo-current,
+.nm-card:not(.nm-card-meteo) .nm-snow-row {
+  position: relative;
+  overflow:hidden;
+  border:1px solid #fff;
+  border-radius:17px;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.92),transparent 70%),
+    linear-gradient(130deg,rgba(234,253,255,.94),rgba(139,234,248,.82) 55%,rgba(215,251,255,.97));
+  box-shadow:
+    0 0 0 1px rgba(30,207,242,.27) inset,
+    0 7px 17px rgba(10,137,190,.12),
+    0 0 13px rgba(40,209,251,.15);
+}
+.nm-card-meteo .nm-meteo-current::after,
+.nm-card:not(.nm-card-meteo) .nm-snow-row::after {
+  content:"";
+  position:absolute;
+  top:0; left:12%; right:12%; height:2px;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,1),rgba(46,228,255,.76),transparent);
+}
+
+/* Etichette leggibili su sfondo celeste. */
+.nm-card .nm-label { color:#285f82; }
+.nm-card .nm-temps,
+.nm-card-meteo .nm-meteo-pair,
+.nm-card-meteo .nm-meteo-extra { background:rgba(246,254,255,.04); }
+.nm-card .nm-temps > div + div,
+.nm-card-meteo .nm-meteo-extra > div + div {
+  border-left:1px solid rgba(11,164,215,.40);
+}
+.nm-card-meteo .nm-meteo-extra-single > div + div { border-left:0; }
+
+/* Temperature: rossi sopra 0, blu sotto 0, N/D neutro. */
+.nm-card .nm-meteo-current strong.nm-temp-warm,
+.nm-card .nm-temps strong.nm-temp-warm { color:#e74728 !important; }
+.nm-card .nm-meteo-current strong.nm-temp-cold,
+.nm-card .nm-temps strong.nm-temp-cold { color:#086bc5 !important; }
+.nm-card .nm-meteo-current strong.nm-temp-missing,
+.nm-card .nm-temps strong.nm-temp-missing { color:#617e92 !important; }
+.nm-card-meteo .nm-meteo-current strong {text-shadow:0 1px 0 white, 0 0 12px rgba(255,255,255,.55);}
+
+/* Footer e azione "Apri/Mappa": pulsante digitale brillante. */
+.nm-card .nm-card-foot {
+  border-top:1px solid rgba(32,167,224,.39);
+  background:linear-gradient(180deg,rgba(241,252,255,.26),rgba(223,247,255,.77));
+  color:#2c5f82;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.58);
+}
+.nm-card .nm-card-foot strong {color:#144772;}
+.nm-card .nm-card-foot a {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  border:1px solid #fff;
+  border-radius:999px;
+  padding:5px 13px;
+  color:#fff;
+  text-decoration:none;
+  background:linear-gradient(115deg,#3ae4f4,#019ccd 55%,#0877c0);
+  box-shadow:0 0 0 1px rgba(9,175,225,.2),0 5px 15px rgba(0,134,205,.31),inset 0 1px 0 rgba(255,255,255,.5);
+  text-shadow:0 1px 1px rgba(0,68,110,.26);
+}
+.nm-card .nm-card-foot a:focus-visible {outline:3px solid #006bac;outline-offset:2px;}
+
+@media (hover:hover) and (pointer:fine) {
+  .nm-card:hover {
+    transform:translateY(-4px);
+    box-shadow:0 20px 36px rgba(5,108,172,.23),0 0 27px rgba(16,217,251,.32),inset 0 0 0 1px #fff;
+  }
+  .nm-card .nm-card-foot a:hover {background:linear-gradient(115deg,#5ef4ff,#06b3de 55%,#0876b8);}
+}
+@media (prefers-reduced-motion:reduce) {.nm-card {transition:none!important;transform:none!important;}}
+
+
+/* ==========================================================
+   SKY DIGITAL 3.0 - RIFINITURA LETTURA
+   - Badge staccato dal nome
+   - Display temperatura opaco/riposante
+   - Cornici HUD perfettamente speculari su tutti i 4 angoli
+   - Font-size originali INVARIATI
+   ========================================================== */
+
+/* Spazio extra SOLO nella testata: nessuna modifica ai font. */
+.nm-card.nm-card-meteo .nm-card-head-meteo {
+  padding-top: 20px;
+}
+.nm-card.nm-card-meteo .nm-meteo-top-badge,
+.nm-card.nm-card-meteo .nm-top-badge {
+  margin-bottom: 16px;
+}
+.nm-card.nm-card-meteo .nm-card-name h3 {
+  margin-top: 3px;
+}
+
+/* Anche gli sticker neve hanno il badge su una riga dedicata. */
+.nm-card:not(.nm-card-meteo) .nm-card-head > .nm-recency,
+.nm-card:not(.nm-card-meteo) .nm-card-head > .nm-top-badge {
+  margin-bottom: 13px;
+}
+.nm-card:not(.nm-card-meteo) .nm-card-head > .nm-card-name h3 {
+  margin-top: 3px;
+}
+
+/* Display temperatura: azzurro più uniforme, senza alone, più delicato. */
+.nm-card.nm-card-meteo .nm-meteo-current {
+  background: linear-gradient(180deg, #d7edf8 0%, #c4e5f3 100%);
+  border: 1px solid rgba(73, 157, 197, .43);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.43);
+}
+.nm-card.nm-card-meteo .nm-meteo-current::after {
+  content: none;
+}
+.nm-card.nm-card-meteo .nm-meteo-current strong {
+  text-shadow: none;
+}
+/* Stesso trattamento sulla fascia neve, per coerenza visuale. */
+.nm-card:not(.nm-card-meteo) .nm-snow-row {
+  background: linear-gradient(180deg, #d7edf8 0%, #c4e5f3 100%);
+  border: 1px solid rgba(73, 157, 197, .43);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.43);
+}
+.nm-card:not(.nm-card-meteo) .nm-snow-row::after {
+  content: none;
+}
+
+/* 4 ANGOLI identici: 2 segmenti per ciascuno.
+   Un unico pseudo-elemento esteso all'intera card, perche' i 4
+   segmenti restino ancorati alla card (non all'header).
+   Evita traslazioni o rotazioni e quindi mantiene spessori nitidi. */
+.nm-card::before,
+.nm-card.nm-card-meteo::before,
+.nm-card:not(.nm-card-meteo)::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  width: auto;
+  height: auto;
+  z-index: 5;
+  opacity: .9;
+  border: 0;
+  border-radius: 0;
+  pointer-events: none;
+  filter: none;
+  background:
+    /* alto sx */
+    linear-gradient(#079ac9,#079ac9) top left 13px / 18px 1px no-repeat,
+    linear-gradient(#079ac9,#079ac9) top 13px left / 1px 18px no-repeat,
+      /* alto dx */
+    linear-gradient(#079ac9,#079ac9) top right 13px / 18px 1px no-repeat,
+    linear-gradient(#079ac9,#079ac9) top 13px right / 1px 18px no-repeat,
+      /* basso sx */
+    linear-gradient(#079ac9,#079ac9) bottom left 13px / 18px 1px no-repeat,
+    linear-gradient(#079ac9,#079ac9) bottom 13px left / 1px 18px no-repeat,
+      /* basso dx */
+    linear-gradient(#079ac9,#079ac9) bottom right 13px / 18px 1px no-repeat,
+    linear-gradient(#079ac9,#079ac9) bottom 13px right / 1px 18px no-repeat;
+}
+
+/* Lascia gli angoli davanti agli sfondi, senza coprire i controlli. */
+.nm-card > * { position: relative; z-index: 1; }
+
+@media screen and (max-width: 1025px) and (orientation: portrait) {
+  .nm-card.nm-card-meteo .nm-meteo-top-badge,
+  .nm-card.nm-card-meteo .nm-top-badge { margin-bottom: 16px; }
+  .nm-card:not(.nm-card-meteo) .nm-card-head > .nm-recency,
+  .nm-card:not(.nm-card-meteo) .nm-card-head > .nm-top-badge { margin-bottom: 13px; }
+}

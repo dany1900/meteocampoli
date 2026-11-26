@@ -1,0 +1,42 @@
+{
+  "fonte": "Esempio locale Meteo Campoli (non dati in diretta)",
+  "aggiornatoAlle": "2026-11-15T11:30:00+01:00",
+  "stazioni": [
+    {
+      "id": "test-alagna", "tipo": "meteo",
+      "nome": "Alagna Valsesia - fraz. Riva Valdobbia (VC) 1110 m",
+      "comune": "Alagna Valsesia", "provincia": "Vercelli", "regione": "Piemonte",
+      "quotaM": 1110, "temperaturaC": 3.6, "minimaC": 0.7, "massimaC": 3.6,
+      "umiditaPct": 89, "pioggiaOggiMm": 0.8,
+      "rilevazione": "2026-11-15T12:22:00+01:00", "recente": true,
+      "fonte": "TorinoMeteo", "paginaFonte": "https://www.torinometeo.org/"
+    },
+    {
+      "id": "test-nole", "tipo": "meteo",
+      "nome": "Nole (TO) 368 m", "comune": "Nole", "provincia": "Torino",
+      "regione": "Piemonte", "quotaM": 368,
+      "temperaturaC": -2.4, "minimaC": -4.1, "massimaC": 6.5,
+      "umiditaPct": 94, "pioggiaOggiMm": 0,
+      "rilevazione": "2026-11-15T07:12:00+01:00", "recente": false,
+      "fonte": "TorinoMeteo", "paginaFonte": "https://www.torinometeo.org/"
+    },
+    {
+      "id": "test-imperia", "tipo": "meteo",
+      "nome": "Imperia (IM) 85 m", "comune": "Imperia", "provincia": "Imperia",
+      "regione": "Liguria", "quotaM": 85,
+      "temperaturaC": 15.5, "minimaC": 14.3, "massimaC": 16.3,
+      "umiditaPct": 94, "pioggiaOggiMm": 9.8,
+      "rilevazione": "2026-11-15T12:18:00+01:00", "recente": true,
+      "fonte": "TorinoMeteo", "paginaFonte": "https://www.torinometeo.org/"
+    },
+    {
+      "id": "test-novalesa", "tipo": "meteo",
+      "nome": "Novalesa - Abbazia (TO) 835 m", "comune": "Novalesa", "provincia": "Torino",
+      "regione": "Piemonte", "quotaM": 835,
+      "temperaturaC": null, "minimaC": 5.2, "massimaC": 7.6,
+      "umiditaPct": null, "pioggiaOggiMm": 0,
+      "rilevazione": "2026-11-15T12:15:00+01:00", "recente": true,
+      "fonte": "TorinoMeteo", "paginaFonte": "https://www.torinometeo.org/"
+    }
+  ]
+}

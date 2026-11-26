@@ -1,552 +1,600 @@
-<mat-spinner *ngIf="imageLoader" mode="indeterminate"></mat-spinner>
 <div class="scroll-view"></div>
+<section class="mc-stazioni-live" aria-label="Stazioni Meteo Marche - ItaliaMeteo e MeteoNetwork">
+  <!-- <h2 class="title-micro-section">Stazioni meteo Marche in tempo reale</h2> -->
+  <div class="mc-filtri">
+    <label>Cerca stazione
+      <input type="search" placeholder="Nome, comune, provincia o codice" [value]="ricercaStazione"
+             (input)="ricercaStazione = $any($event.target).value; aggiornaFiltri()">
+    </label>
+    <label>Provincia
+      <select (change)="cambiaProvincia($any($event.target).value)">
+        <option value="Tutte" [selected]="provinciaSelezionata === 'Tutte'">Tutte le province ({{  tutteLeStazioni.length }})</option>
+        <option *ngFor="let p of provinceDisponibili" [value]="p.valore" [selected]="provinciaSelezionata === p.valore">{{ p.nome }} ({{ p.numero }})</option>
+      </select>
+    </label>
+    <label class="mc-check">
+      <input type="checkbox" [checked]="soloRecenti" (change)="soloRecenti = $any($event.target).checked; aggiornaFiltri()">
+      Solo rilievi entro {{ sogliaMinuti }} minuti
+    </label>
+  </div>
+  <div class="mc-filtri mc-filtri-misure">
+    <label>Ordina le stazioni
+      <select [value]="ordinamento" (change)="ordinamento = $any($event.target).value; aggiornaFiltri()">
+        <option *ngFor="let o of ordinamenti" [value]="o.valore">{{ o.etichetta }}</option>
+      </select>
+    </label>
+  </div>
+  <div class="mc-summary-panel" *ngIf="rispostaRicevuta || tutteLeStazioni.length">
+    <div class="mc-summary-main">
+      <span class="mc-summary-eyebrow">STAZIONI DISPONIBILI</span>
+      <div class="mc-summary-number">{{ stazioniFiltrate.length }}</div>
+      <div class="mc-summary-label">stazioni trovate</div>
+      <div class="mc-summary-subtitle">{{ ultimeRecenti }} recenti</div>
+    </div>
+    <div class="mc-summary-info">
+      <div class="mc-summary-tags">
+        <span class="mc-summary-tag"><strong>Provincia:</strong> {{ provinciaTesto }}</span>
+        <span class="mc-summary-tag" *ngIf="soloRecenti"><strong>Rilievi:</strong> ultimi {{ sogliaMinuti }} minuti</span>
+        <span class="mc-summary-tag"><strong>Ordine:</strong> {{ ordinamentoTesto }}</span>
+<!--        <span class="mc-summary-tag" *ngIf="ultimoAggiornamento"><strong>Ultimo controllo:</strong> {{ aggiornamentoTesto }}</span>-->
+      </div>
+      <div class="mc-azioni">
+        <button type="button" class="mc-reset" (click)="resetFiltri()">Azzera filtri</button>
+        <button type="button" (click)="caricaStazioni()" [disabled]="caricamentoStazioni">{{ caricamentoStazioni ? 'Aggiornamento...' : 'Aggiorna dati' }}</button>
+      </div>
+    </div>
+  </div>
+  <app-meteo-loading
+    [loading]="caricamentoStazioni"
+    rete="Toscana"
+    descrizione="Recupero i dati disponibili e preparo le stazioni ordinate e filtrabili.">
+  </app-meteo-loading>
+  <p class="mc-status-note mc-errore" *ngIf="erroreStazioni" role="alert">{{ erroreStazioni }}</p>
+  <p class="mc-status-note" *ngIf="avvisoStazioni">{{ avvisoStazioni }}</p>
+  <div class="mc-info-note mc-info-note-warning" *ngIf="usaCacheObsoleta">Alcuni dati sono in cache: controlla l'orario del rilievo.</div>
+  <div class="mc-info-note mc-info-note-local" *ngIf="locale">Modalità locale: snapshot storici delle reti, non dati in tempo reale.</div>
+  <p class="mc-status-note" *ngIf="rispostaRicevuta && !caricamentoStazioni && !stazioniFiltrate.length">Nessuna stazione corrisponde ai filtri selezionati.</p>
+  <div class="mc-sticker-grid" *ngIf="!caricamentoStazioni && stazioniVisibili.length">
+    <app-sticker-meteo *ngFor="let s of stazioniVisibili; trackBy: trackStazione" [stazione]="s" [sogliaMinuti]="sogliaMinuti"></app-sticker-meteo>
+  </div>
+  <div class="mc-more" *ngIf="stazioniFiltrate.length > limiteVisualizzazione">
+    <button type="button" (click)="mostraAltre()">Mostra altre 24 stazioni</button>
+  </div>
+  <p class="mc-fonte">Fonti: <a href="https://meteohub.agenziaitaliameteo.it/app/maps/observations" target="_blank" rel="noopener noreferrer">ItaliaMeteo / MeteoHub</a> e <a href="https://my.meteonetwork.it/" target="_blank" rel="noopener noreferrer">MeteoNetwork</a>. Le schede mantengono la fonte e l'orario originale.</p>
+</section>
+
+<hr>
+<h2 class="title-micro-section">Sticker MeteoNetwork orizzontali — archivio originale</h2>
+<!-- Sezione originale conservata integralmente. Gli sticker sottostanti non partecipano ai filtri della griglia sopra. -->
+<h1>Stazioni Meteo Marche - Temperature e Storico Dati
+</h1>
 <br>
-<table border="0">
+<table>
   <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/tsc264" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc264/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Abetone rifugio le terrazze" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc120"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc120/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di Fiastra Tribbio"/></a>
 </span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc238" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc238/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Val di Luce"/></a></span>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc168" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc168/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Città di Fiuminata Spindoli"/></a></span>
     </td>
   </tr>
 </table>
-<table border="0">
+<table>
   <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc240" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc240/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Pracchia Pistoia"/></a>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc107"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc107/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di Loro Piceno"/></a>
 </span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc246"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc246/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Sambuca pistoiese"/></a></span>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc119" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc119/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Città di Monte Cavallo"/></a></span>
     </td>
   </tr>
 </table>
-<table border="0">
+<table>
   <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc126" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc126/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Via Campania 21 - Montecatini-Terme"/></a>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc151" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc151/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Città di Gualdo"/></a></span>
+    </td>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc130"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc130/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di poggio san vicino"/></a>
 </span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc169"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc169/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Candeglia"/></a></span>
+  </tr>
+</table>
+<table>
+  <tr>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc157"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc157/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di Bolognola monte valvasseto"/></a>
+</span></td>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc088" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc088/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Camerino"/></a></span>
     </td>
   </tr>
 </table>
-<table border="0">
+<table>
   <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc042" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc042/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Pescia"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc126"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc126/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di montecatini terme"/></a></span>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc175" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc175/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Città di Ponte Tavola"/></a></span>
+    </td>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc087" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc087/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Città di Monte Prata"/></a></span>
     </td>
   </tr>
 </table>
-<table border="0">
+<table>
   <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc195" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc195/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Caserana - Quarrata"/></a>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc124"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc124/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di Cingoli"/></a>
 </span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc220"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc220/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di lamporecchio"/></a></span>
-    </td>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc164"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc164/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di Esanatoglia"/></a>
+</span></td>
   </tr>
 </table>
-
-<hr>
-
-<table border="0">
+<table>
   <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc254" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc254/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Empoli"/></a>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc159"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc159/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di Ussita "/></a>
 </span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc110"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc110/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Picille - Bagno a Ripoli"/></a></span>
-    </td>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc082"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc082/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di Pizzo Tre Vescovi - Ussita"/></a>
+</span></td>
   </tr>
 </table>
-<table border="0">
+<table>
   <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc077" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc077/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di San Donnino - Campi Bisenzio"/></a>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc125"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc125/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di Macerata"/></a>
 </span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc128"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc128/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Limite sull'Arno - Capraia e Limite "/></a></span>
-    </td>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc107"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc107/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di Loro Piceno"/></a>
+</span></td>
   </tr>
 </table>
-
-<table border="0">
+<table>
   <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc103" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc103/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Stabbia - Cerreto Guidi"/></a>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc113"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc113/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di Montefano"/></a>
 </span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc007"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc007/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Gavinana - Firenze "/></a></span>
-    </td>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc143"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc143/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di Pievebovigliana"/></a>
+</span></td>
   </tr>
 </table>
-
-<table border="0">
+<table>
   <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc100" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc100/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Fucecchio "/></a>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc162"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc162/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di Recanati"/></a>
 </span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc101"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc101/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Molino del Piano - Pontassieve "/></a></span>
-    </td>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc127"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc127/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di Sorti - Sefro"/></a>
+</span></td>
   </tr>
 </table>
-
-<table border="0">
+<table>
   <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc179" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc179/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Reggello paese "/></a>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc091"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc091/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di Centro Storico - San Severino Marche"/></a>
 </span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc009"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc009/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Rignano Sull'Arno "/></a></span>
-    </td>
-  </tr>
-</table>
-
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc163" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc163/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di San Casciano in Val di Pesa"/></a>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc123"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc123/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di Pian di Pieca - San Ginesio"/></a>
 </span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc281"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc281/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Vaglia"/></a></span>
-    </td>
-  </tr>
-</table>
-
-
-<hr>
-
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc035" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc035/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Ponte alla chiassa - Arezzo"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc210"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc210/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di bibbiena"/></a></span>
-    </td>
-  </tr>
-</table>
-
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc161" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc161/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Pratarutoli - Castel San Niccolò"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc276"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc276/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Prato di Strada - Castel San Niccolò"/></a></span>
-    </td>
-  </tr>
-</table>
-
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc070" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc070/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Localita' Neri - Cavriglia"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc111"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc111/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Foiano della Chiana"/></a></span>
-    </td>
-  </tr>
-</table>
-
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc036" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc036/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Loro Ciuffenna"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc111"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc111/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Foiano della Chiana"/></a></span>
-    </td>
-  </tr>
-</table>
-
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc260" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc260/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Bani - San Giovanni Valdarno"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc258"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc258/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Colcellalto - Sestino"/></a></span>
-    </td>
   </tr>
 </table>
 
 <hr>
-
-<table border="0">
+<table>
   <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc114" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc114/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Calci Santo Pietro"/></a>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc148"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc148/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di Frontino"/></a>
 </span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc224"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc224/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Cascina "/></a></span>
+
+    <td><span><a href="https://my.meteonetwork.it/station/mrc112" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc112/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Città di Cesane Foresta Fossombrone"/></a></span>
+    </td>
+  </tr>
+</table>
+<table>
+  <tr>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc103"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc103/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di Fonte Avellana"/></a>
+</span></td>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc103"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc103/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di Fonte Avellana"/></a>
+</span></td>
+  </tr>
+</table>
+<table>
+  <tr>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc154" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc154/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Città di Carda"/></a></span>
+    </td>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc101"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc101/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di Acqualagna"/></a>
+</span></td>
+
+  </tr>
+</table>
+<table>
+  <tr>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc155"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc155/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di Monte Petrano"/></a>
+</span></td>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc083" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc083/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Monte nerone"/></a></span>
+    </td>
+  </tr>
+</table>
+<table>
+  <tr>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc084" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc084/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Urbino"/></a></span>
+    </td>
+
+    <td><span><a href="https://my.meteonetwork.it/station/mrc100" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc100/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Gallo - Petriano"/></a></span>
+    </td>
+  </tr>
+</table>
+<table>
+  <tr>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc039"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc039/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di Gabicce Mare"/></a>
+</span></td>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc094" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc094/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Cesano - Mondavio"/></a></span>
+    </td>
+  </tr>
+</table>
+<table>
+  <tr>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc039"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc039/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di Gabicce Mare"/></a>
+</span></td>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc028" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc028/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Ca' Gallo - Montecalvo in Foglia"/></a></span>
     </td>
   </tr>
 </table>
 
-<table border="0">
+<table>
   <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc218" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc218/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Castelfranco di Sotto"/></a>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc131"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc131/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di Piagge"/></a>
 </span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc002"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc002/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Castelnuovo di Val di Cecina "/></a></span>
-    </td>
-  </tr>
-</table>
-
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc119" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc119/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di FAUGLIA"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc273"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc273/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Castelnuovo di Montopoli in Val d'Arno "/></a></span>
-    </td>
-  </tr>
-</table>
-
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc039" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc039/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Pisa Sant'Antonio"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc026"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc026/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Castelnuovo di Valdera - Ponsacco "/></a></span>
-    </td>
-  </tr>
-</table>
-
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc156" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc156/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Metato - San Giuliano Terme"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc263"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc263/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Le Colonne - San Miniato"/></a></span>
-    </td>
-  </tr>
-</table>
-
-
-
-<hr>
-
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc221" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc221/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Migliana - Cantagallo"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc031"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc031/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Comeana - Carmignano"/></a></span>
-    </td>
-  </tr>
-</table>
-
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc199" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc199/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Poggio a Caiano"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc268"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc268/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Galciana - Prato"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc138" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc138/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di La Tignamica - Ecoparco - Vaiano"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc105"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc105/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Sofignano - Il Poderino - Vaiano"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc189" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc189/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Mercatale - Vernio"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc133"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc133/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Montepiano - Vernio"/></a></span>
-    </td>
-  </tr>
-</table>
-
-
-
-
-<hr>
-
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc158" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc158/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di San Ginese Di C.to - Capannori"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc249"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc249/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Passo delle Radici - Castiglione di Garfagnana"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc186" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc186/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Lucca Acquacalda"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc257"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc257/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Massarosa"/></a></span>
-    </td>
-  </tr>
-</table>
-
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc180" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc180/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di San Martino in Freddana - Pescaglia"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc069"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc069/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Marco Polo - Viareggio"/></a></span>
-    </td>
-  </tr>
-</table>
-
-
-<hr>
-
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc205" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc205/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Badia D'ombrone - Castelnuovo Berardenga"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc239"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc239/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Fondovalle - Cetona"/></a></span>
-    </td>
-  </tr>
-</table>
-
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc162" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc162/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Chianciano Terme"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc204"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc204/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Avioclub Pian di feccia - Chiusdino"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc113" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc113/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Lago di Chiusi"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc185"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc185/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Montepulciano P.za Grande"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc237" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc237/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Loc.Miralaghi - Sarteano"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc236"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc236/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Podere Beccacervelli - Loc. Trinoro - Sarteano"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc207" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc207/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Liceo Scientifico Galilei - Siena"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc208"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc208/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di San Rocco a Pilli - Località Le Corneta - Sovicille"/></a></span>
-    </td>
-  </tr>
-</table>
-
-
-
-<hr>
-
-<table border="0">
-  <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc107" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc107/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Vaticino - Castiglione della Pescaia"/></a>
-</span></td>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc222" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc222/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Scansano"/></a>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc065"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc065/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di Celletta / Pentagono - Pesaro"/></a>
 </span></td>
   </tr>
 </table>
 
 <hr>
 
-<table border="0">
+<table>
   <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc118" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc118/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Nugola - Collesalvetti"/></a>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc080"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc080/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di Monte Monaco"/></a>
 </span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc265"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc265/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Calignaia - Livorno"/></a></span>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc081" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc081/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Città di isola san biagio monte monaco"/></a></span>
     </td>
   </tr>
 </table>
-<table border="0">
+
+<table>
   <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc228" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc228/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Borgata Poggetto - Piombino"/></a>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc108"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc108/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di Force"/></a>
 </span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc004"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc004/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Rosignano Solvay - Rosignano Marittimo"/></a></span>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc141" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc141/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Città di ripatransone"/></a></span>
+    </td>
+  </tr>
+</table>
+<table>
+  <tr>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc137"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc137/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di Acquasanta terme"/></a>
+</span></td>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc145"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc145/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di Arcquata del tronto"/></a>
+</span></td>
+
+  </tr>
+</table>
+<table>
+  <tr>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc165"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc165/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di Umito"/></a>
+</span></td>
+
+    <td><span><a href="https://my.meteonetwork.it/station/mrc146" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc146/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Città di Comunanza"/></a></span>
+    </td>
+  </tr>
+</table>
+<table>
+  <tr>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc118"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc118/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di Mozzano - Ascoli Piceno"/></a>
+</span></td>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc096" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc096/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Tronto - Ascoli Piceno"/></a></span>
+    </td>
+  </tr>
+</table>
+<table>
+  <tr>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc200"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc200/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di Cossignano"/></a>
+</span></td>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc060" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc060/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Grottammare - zona Ischia I"/></a></span>
+    </td>
+  </tr>
+</table>
+<table>
+  <tr>
+    <td> <span><a href="https://my.meteonetwork.it/station/mrc089"
+                  target="_blank" rel="noopener"><img style="border:none;"
+                                                      [src]="'https://my.meteonetwork.it/station/mrc089/sticker-oriz1?v=' + preventCache"
+                                                      class="meteonetwork-sticker" width="524"
+                                                      height="155"
+                                                      alt="Stazione meteo di San Benedetto - San Benedetto del Tronto"/></a>
+</span></td>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc136" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc136/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Carassai "/></a></span>
+    </td>
+  </tr>
+</table>
+<hr>
+
+
+<table>
+  <tr>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc078" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc078/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Città di Ancona"/></a></span>
+    </td>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc199" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc199/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Città di  Castelfilardo"/></a></span>
+    </td>
+  </tr>
+</table>
+<table>
+  <tr>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc106" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc106/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Città di Arcevia"/></a></span>
+    </td>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc191" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc191/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Città di Agugliano"/></a></span>
+    </td>
+  </tr>
+</table>
+<table>
+  <tr>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc086" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc086/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Monte Carotto"/></a></span>
+    </td>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc069" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc069/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Città di Fabriano Mergo "/></a></span>
+    </td>
+  </tr>
+</table>
+<table>
+  <tr>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc121" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc121/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Fabriano Centro"/></a></span>
+    </td>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc115" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc115/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Città di Fabriano San Giovanni"/></a></span>
+    </td>
+  </tr>
+</table>
+<table>
+  <tr>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc104" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc104/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Jesi"/></a></span>
+    </td>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc072" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc072/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Città di Falconara Marittima"/></a></span>
+    </td>
+  </tr>
+</table>
+<table>
+  <tr>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc070" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc070/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Senigallia"/></a></span>
+    </td>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc140" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc140/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Città di Sassoferrato "/></a></span>
     </td>
   </tr>
 </table>
@@ -554,18 +602,48 @@
 
 <hr>
 
-<table border="0">
+<table>
   <tr>
-    <td> <span><a href="https://my.meteonetwork.it/station/tsc248" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc248/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Lago Paduli - Comano"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc132"
-                 target="_blank" rel="noopener"><img style="border:none;"
-                                                     [src]="'https://my.meteonetwork.it/station/tsc132/sticker-oriz1?v=' + preventCache"
-                                                     class="meteonetwork-sticker" width="524" height="155"
-                                                     alt="Stazione meteo di Ronchi - Massa"/></a></span>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc109" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc109/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Città di Fermo"/></a></span>
     </td>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc147" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc147/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Città di Amandola"/></a></span>
+    </td>
+
   </tr>
 </table>
+<table>
+  <tr>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc150" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc150/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Città di Tenna - Falerone"/></a></span>
+    </td>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc158" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc158/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Città di Grottazzolina "/></a></span>
+    </td>
 
+  </tr>
+</table>
+<table>
+  <tr>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc064" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc064/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Città di Porto San Giorgio"/></a></span>
+    </td>
+    <td><span><a href="https://my.meteonetwork.it/station/mrc054" target="_blank" rel="noopener"><img
+      style="border:none;" [src]="'https://my.meteonetwork.it/station/mrc054/sticker-oriz1?v=' + preventCache"
+      class="meteonetwork-sticker" width="524" height="155"
+      alt="Stazione meteo di Città di Via Pirandello - Porto Sant'Elpidio "/></a></span>
+    </td>
+
+  </tr>
+</table>

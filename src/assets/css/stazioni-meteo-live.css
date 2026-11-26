@@ -1,0 +1,1480 @@
+/* =========================================================
+   METEO CAMPOLI - STAZIONI METEO LIVE
+   Stile condiviso per Lazio e Nord Ovest.
+   Importare UNA SOLA VOLTA da src/assets/css/styles.css:
+   @import './stazioni-meteo-live.css';
+   ========================================================= */
+
+.mc-stazioni-live {
+  width: 95%;
+  max-width: 1250px;
+  margin: 36px auto 24px;
+  color: #25394d;
+  box-sizing: border-box;
+}
+
+.mc-description,
+.mc-fonte {
+  font-size: 19px;
+  line-height: 1.55;
+  color: #506b80;
+  text-align: center;
+}
+
+/* FILTRI */
+.mc-filtri {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+  margin: 20px 0 14px;
+}
+
+.mc-filtri label {
+  display: flex;
+  flex: 1 1 210px;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #36566f;
+}
+
+.mc-filtri select,
+.mc-filtri input[type="search"],
+.mc-filtri input[type="number"] {
+  width: 100%;
+  min-width: 0;
+  height: 43px;
+  padding: 8px 11px;
+  border: 1px solid #c6d6e1;
+  border-radius: 8px;
+  background: #fff;
+  color: #263f55;
+  font-family: inherit;
+  font-size: 17px;
+  box-sizing: border-box;
+}
+
+.mc-filtri .mc-check {
+  flex: 1 1 240px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+  min-height: 43px;
+  cursor: pointer;
+}
+
+.mc-check input {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
+  accent-color: #1769aa;
+}
+
+/* FILTRI MISURE / ORDINAMENTO */
+.mc-filtri-misure {
+  padding: 15px;
+  border: 1px solid #d4e2eb;
+  border-radius: 12px;
+  background: #f5f9fc;
+  margin-top: 6px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.mc-filtri-misure label { flex: 1 1 170px; }
+
+.mc-filtri-spiegazione {
+  margin: 4px 0 16px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #62798c;
+}
+
+/* AZIONI */
+.mc-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 15px 0;
+  font-size: 17px;
+  color: #526a7d;
+}
+
+.mc-azioni {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mc-toolbar button,
+.mc-more button {
+  padding: 10px 19px;
+  border: 0;
+  border-radius: 8px;
+  background: #1769aa;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.mc-toolbar button:disabled { opacity: .55; cursor: not-allowed; }
+.mc-toolbar .mc-reset { background: #e8eef3; color: #34546d; }
+.mc-toolbar .mc-reset:hover { background: #dbe6ee; }
+
+/* GRIGLIA STICKER */
+.mc-sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.mc-sticker-grid app-sticker-meteo {
+  display: block;
+  min-width: 0;
+}
+
+.mc-more { text-align: center; margin: 23px 0; }
+.mc-errore { color: #a02f2f; font-weight: 700; }
+.mc-avviso { color: #8a5b00; font-size: 17px; }
+.mc-fonte a { color: #1769aa; }
+
+/* RIEPILOGO RISULTATI */
+.mc-summary-panel {
+  display: grid;
+  grid-template-columns: minmax(190px, .75fr) minmax(0, 1.65fr);
+  gap: 24px;
+  align-items: center;
+  margin: 20px 0 14px;
+  padding: 22px 26px;
+  background: rgba(255, 255, 255, .93);
+  border: 1px solid #d5e3ee;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(27, 72, 111, .09);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.mc-summary-main {
+  text-align: center;
+  padding-right: 22px;
+  border-right: 1px solid #dce8f1;
+}
+
+.mc-summary-eyebrow {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .09em;
+  color: #67849b;
+}
+
+.mc-summary-number {
+  margin: 4px 0 1px;
+  font-size: clamp(40px, 5vw, 58px);
+  line-height: 1.05;
+  font-weight: 700;
+  color: #1769aa;
+  font-variant-numeric: tabular-nums;
+}
+
+.mc-summary-label {
+  font-size: 21px;
+  font-weight: 800;
+  color: #244d6b;
+}
+
+.mc-summary-subtitle {
+  margin-top: 5px;
+  font-size: 14px;
+  color: #637f94;
+}
+
+.mc-summary-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: flex-end;
+}
+
+.mc-summary-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mc-summary-tag {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 8px 11px;
+  border: 1px solid #dae8f2;
+  border-radius: 9px;
+  background: #eff6fb;
+  font-size: 14px;
+  color: #345c77;
+  line-height: 1.3;
+}
+
+.mc-summary-tag strong { color: #234b6b; }
+
+.mc-summary-info .mc-azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mc-summary-info .mc-azioni button {
+  padding: 10px 17px;
+  border: 0;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  background: #1769aa;
+  color: #fff;
+}
+
+.mc-summary-info .mc-azioni .mc-reset {
+  background: #e8eef3;
+  color: #34546d;
+}
+
+.mc-summary-info .mc-azioni button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+/* NOTE E MESSAGGI */
+.mc-info-note {
+  margin: 12px 0;
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 12px;
+  border-radius: 11px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.mc-info-note-local {
+  background: #fff8e9;
+  color: #73551c;
+  border-left: 4px solid #d39a31;
+}
+
+.mc-info-note-warning {
+  background: #fff5ef;
+  color: #7a4b2d;
+  border-left: 4px solid #d88f5a;
+}
+
+.mc-info-note-title {
+  display: inline-block;
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, .72);
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.mc-status-note {
+  text-align: center;
+  font-size: 17px;
+  margin: 16px 0;
+}
+
+.mc-info-note + .mc-sticker-grid { margin-top: 12px; }
+
+/* STICKER METEONETWORK ESTERNI */
+.mc-meteonetwork .meteonetwork-sticker {
+  display: block;
+  width: 100%;
+  max-width: 524px;
+  height: auto;
+  margin: 0 auto;
+  border: none;
+  border-radius: 8px;
+}
+
+.mc-meteonetwork td { vertical-align: top; }
+
+/* TABLET E SCHERMI INTERMEDI */
+@media (max-width: 1000px) {
+  .mc-sticker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .mc-summary-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+    padding: 18px 14px;
+  }
+
+  .mc-summary-main {
+    padding: 0 0 14px;
+    border-right: 0;
+    border-bottom: 1px solid #dce8f1;
+  }
+
+  .mc-summary-info { align-items: center; }
+
+  .mc-summary-tags,
+  .mc-summary-info .mc-azioni { justify-content: center; }
+}
+
+/* =========================================================
+   MOBILE - include viewport stretti e dispositivi touch.
+   La seconda condizione copre smartphone con viewport
+   virtuale largo o modalità di visualizzazione particolare.
+   Il meta viewport corretto in index.html rimane necessario.
+   ========================================================= */
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+  .mc-stazioni-live {
+    width: 98%;
+    margin-top: 20px;
+  }
+
+  .mc-filtri { gap: 12px; margin: 16px 0 12px; }
+
+  .mc-filtri label,
+  .mc-filtri-misure label {
+    flex: 1 1 100%;
+    min-width: 0;
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  .mc-filtri select,
+  .mc-filtri input[type="search"],
+  .mc-filtri input[type="number"] {
+    min-height: 56px;
+    height: auto;
+    padding: 12px 14px;
+    font-size: 21px;
+    line-height: 1.3;
+    border-radius: 10px;
+  }
+
+  .mc-filtri .mc-check {
+    flex: 1 1 100%;
+    min-height: 54px;
+    font-size: 22px;
+    line-height: 1.35;
+    gap: 12px;
+  }
+
+  .mc-check input { width: 24px; height: 24px; }
+
+  .mc-filtri-misure { padding: 14px; }
+
+  .mc-filtri-spiegazione {
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  .mc-summary-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 22px 16px;
+  }
+
+  .mc-summary-main {
+    padding: 0 0 17px;
+    border-right: 0;
+    border-bottom: 1px solid #dce8f1;
+  }
+
+  .mc-summary-eyebrow {
+    font-size: 17px;
+    letter-spacing: .055em;
+  }
+
+  .mc-summary-number { font-size: 60px; }
+  .mc-summary-label { font-size: 26px; }
+
+  .mc-summary-subtitle {
+    font-size: 19px;
+    line-height: 1.45;
+  }
+
+  .mc-summary-info {
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .mc-summary-tags {
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .mc-summary-tag,
+  .mc-summary-tag strong {
+    font-size: 19px;
+    line-height: 1.4;
+  }
+
+  .mc-summary-tag { padding: 10px 12px; }
+
+  .mc-summary-info .mc-azioni {
+    width: 100%;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .mc-summary-info .mc-azioni button {
+    flex: 1 1 140px;
+    min-height: 54px;
+    padding: 12px 14px;
+    font-size: 20px;
+  }
+
+  .mc-toolbar,
+  .mc-status-note,
+  .mc-info-note,
+  .mc-filtri-spiegazione { font-size: 18px; }
+
+  .mc-info-note-title { font-size: 16px; }
+
+  .mc-more button {
+    min-height: 54px;
+    padding: 12px 18px;
+    font-size: 20px;
+  }
+
+  .mc-description,
+  .mc-fonte { font-size: 18px; }
+
+  .mc-sticker-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+}
+
+/* SCHERMI MOLTO STRETTI - i chip possono andare a capo */
+@media (max-width: 380px) {
+  .mc-summary-tag,
+  .mc-summary-tag strong { font-size: 17px; }
+
+  .mc-summary-info .mc-azioni button { font-size: 18px; }
+  .mc-filtri label { font-size: 21px; }
+}
+
+/* =============================================================
+   METEO CAMPOLI · ATMOSPHERE UI 2026
+   Refinement desktop + mobile del CSS originale.
+   Non cambia dati, componenti, markup o comportamento Angular.
+   ============================================================= */
+.mc-stazioni-live {
+  --atm-ink: #153a58;
+  --atm-subtle: #5a7790;
+  --atm-blue: #126eae;
+  --atm-cyan: #26b8d9;
+  --atm-line: rgba(116, 170, 205, .30);
+  --atm-shadow: 0 16px 38px rgba(25, 73, 108, .11);
+  --atm-radius: 22px;
+  width: min(94%, 1260px);
+  margin: 36px auto 44px;
+  color: var(--atm-ink);
+  isolation: isolate;
+}
+
+/* Titolo e sottotitolo: gerarchia pulita */
+.mc-stazioni-live > .title-micro-section {
+  margin-bottom: 10px;
+  letter-spacing: -.018em;
+  text-wrap: balance;
+}
+.mc-stazioni-live .mc-description {
+  max-width: 880px;
+  margin: 0 auto 26px;
+  font-size: clamp(15px, 1.35vw, 18px);
+  color: #54738b;
+}
+
+/* Gruppo filtri: effetto vetro tenue, nessun blur oneroso */
+.mc-stazioni-live > .mc-filtri:not(.mc-filtri-misure) {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: end;
+  gap: 18px;
+  margin: 0 0 0;
+  padding: 25px 25px 19px;
+  background:
+    radial-gradient(ellipse at 3% 0%, rgba(53, 185, 223, .15), transparent 50%),
+    linear-gradient(139deg, rgba(255,255,255,.97), rgba(235,247,255,.94));
+  border: 1px solid var(--atm-line);
+  border-bottom: none;
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 8px 28px rgba(24, 74, 115, .075);
+}
+.mc-stazioni-live .mc-filtri label {
+  gap: 9px;
+  font-size: clamp(15px, 1.3vw, 18px);
+  font-weight: 760;
+  color: #315873;
+}
+.mc-stazioni-live .mc-filtri select,
+.mc-stazioni-live .mc-filtri input[type="search"],
+.mc-stazioni-live .mc-filtri input[type="number"] {
+  height: 48px;
+  min-height: 48px;
+  padding: 9px 14px;
+  border: 1px solid #bdd8e9;
+  border-radius: 12px;
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 3px 9px rgba(38, 91, 131, .045);
+  color: #24485f;
+  font-weight: 600;
+  line-height: 1.3;
+  font-family: inherit;
+  font-size: 16px;
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.mc-stazioni-live .mc-filtri :is(select,input):focus-visible {
+  outline: 2px solid rgba(19, 126, 181, .38);
+  outline-offset: 2px;
+  border-color: #55abd0;
+  box-shadow: 0 0 0 5px rgba(44, 177, 210, .09);
+}
+.mc-stazioni-live .mc-filtri .mc-check {
+  flex: 1 1 100%;
+  min-height: 26px;
+  font-size: 20px;
+  font-weight: 650;
+  color: #42647d;
+  gap: 10px;
+  margin-top: 5px;
+}
+.mc-stazioni-live .mc-check input {
+  width: 19px;
+  height: 19px;
+  accent-color: #147cb7;
+}
+.mc-stazioni-live > .mc-filtri-misure {
+  margin: 0 0 24px;
+  padding: 3px 25px 24px;
+  border: 1px solid var(--atm-line);
+  border-top: 0;
+  border-radius: 0 0 24px 24px;
+  background: linear-gradient(152deg, rgba(255,255,255,.97), rgba(235,247,255,.94));
+  box-shadow: 0 12px 27px rgba(24,74,115,.065);
+}
+.mc-stazioni-live > .mc-filtri-misure label {flex:1 1 100%;}
+
+/* Pannello risultati: elemento indipendente dai filtri */
+.mc-stazioni-live .mc-summary-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(230px,.7fr) minmax(0,1.5fr);
+  gap: 26px;
+  align-items: center;
+  overflow: hidden;
+  margin: 30px 0 32px;
+  padding: 28px 30px;
+  border: 1px solid rgba(112, 183, 219, .44);
+  border-radius: var(--atm-radius);
+  background:
+    radial-gradient(circle at 90% -35%, rgba(47, 186, 221, .20), transparent 43%),
+    radial-gradient(circle at -12% 115%, rgba(68, 137, 223, .12), transparent 45%),
+    linear-gradient(130deg, rgba(255,255,255,.99), rgba(241,249,255,.98));
+  box-shadow: var(--atm-shadow);
+}
+.mc-stazioni-live .mc-summary-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, #1672ad, #36c5df, #729ce5, #1672ad);
+  pointer-events: none;
+}
+.mc-stazioni-live .mc-summary-main {
+  padding: 2px 25px 2px 0;
+  border-right: 1px solid rgba(105,155,188,.25);
+}
+.mc-stazioni-live .mc-summary-eyebrow {
+  font-size: 12px;
+  letter-spacing: .15em;
+  font-weight: 850;
+  color: #5c839d;
+}
+.mc-stazioni-live .mc-summary-number {
+  margin: 8px 0 0;
+  font-size: clamp(52px, 5.5vw, 76px);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -.045em;
+  color: #1375b4;
+  text-shadow: 0 4px 18px rgba(29,158,207,.14);
+}
+.mc-stazioni-live .mc-summary-label {
+  margin-top: 6px;
+  font-size: clamp(17px, 1.75vw, 22px);
+  color: #1f4e70;
+}
+.mc-stazioni-live .mc-summary-subtitle {
+  font-size: 15px;
+  color: #62849c;
+}
+.mc-stazioni-live .mc-summary-info {align-items: stretch; gap: 20px;}
+.mc-stazioni-live .mc-summary-tags {justify-content: flex-start; gap: 8px;}
+.mc-stazioni-live .mc-summary-tag,
+.mc-stazioni-live .mc-summary-tag strong {
+  font-size: 18px !important;
+  line-height: 1.4;
+}
+.mc-stazioni-live .mc-summary-tag {
+  max-width: 100%;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid #d2e6f3;
+  background: rgba(231, 244, 253, .88);
+  color: #416883;
+  overflow-wrap: anywhere;
+}
+.mc-stazioni-live .mc-summary-info .mc-azioni {
+  width: 100%;
+  justify-content: flex-start;
+  gap: 11px;
+}
+.mc-stazioni-live .mc-summary-info .mc-azioni button {
+  min-height: 46px;
+  flex: 1 1 155px;
+  padding: 11px 17px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .005em;
+  background: linear-gradient(135deg, #1885c4, #1764a0);
+  box-shadow: 0 7px 15px rgba(20,101,163,.17);
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+.mc-stazioni-live .mc-summary-info .mc-azioni button:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(20,101,163,.22);
+  filter: brightness(1.05);
+}
+.mc-stazioni-live .mc-summary-info .mc-azioni .mc-reset {
+  background: #e7f0f8;
+  border: 1px solid #cedeea;
+  box-shadow: none;
+  color: #2f607f;
+}
+.mc-stazioni-live .mc-summary-info .mc-azioni button:focus-visible {
+  outline: 3px solid rgba(29,159,208,.38);
+  outline-offset: 3px;
+}
+
+/* Schede indipendenti: spaziature, contorni e ombre uniformi */
+.mc-stazioni-live .mc-sticker-grid {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 22px;
+  margin-top: 28px;
+  align-items: stretch;
+}
+.mc-stazioni-live .mc-sticker-grid app-sticker-meteo {min-width:0;}
+.mc-stazioni-live .mc-sticker-grid .nm-card {
+  border: 1px solid rgba(132,177,205,.52);
+  border-radius: 19px;
+  box-shadow: 0 8px 24px rgba(19,69,107,.105);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.mc-stazioni-live .mc-sticker-grid .nm-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(36,149,200,.52);
+  box-shadow: 0 16px 32px rgba(19,69,107,.15);
+}
+.mc-stazioni-live .mc-status-note {font-size: 17px;}
+.mc-stazioni-live .mc-info-note {font-size: 15px;}
+.mc-stazioni-live .mc-more button {border-radius: 12px;}
+
+/* Tablet: due schede leggibili e riepilogo non affollato */
+@media (max-width: 1050px) {
+  .mc-stazioni-live .mc-sticker-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+  .mc-stazioni-live .mc-summary-panel {grid-template-columns:minmax(195px,.7fr) minmax(0,1fr);gap:19px;}
+}
+
+/* Smartphone e touch: layout spazioso, evita font giganti del vecchio CSS */
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+  .mc-stazioni-live {width:calc(100% - 24px);max-width:100%;margin:22px auto 36px;}
+  .mc-stazioni-live .mc-description {font-size:15px;line-height:1.5;margin-bottom:20px;}
+  .mc-stazioni-live > .mc-filtri:not(.mc-filtri-misure) {
+    padding:20px 15px 14px; gap:13px;
+    border-radius:19px 19px 0 0;
+  }
+  .mc-stazioni-live > .mc-filtri-misure {
+    margin:0 0 24px;padding:2px 15px 19px;
+    border-radius:0 0 19px 19px;
+  }
+  .mc-stazioni-live .mc-filtri label,
+  .mc-stazioni-live .mc-filtri-misure label,
+  .mc-stazioni-live > .mc-filtri:first-of-type > label:not(.mc-check) {
+    flex:1 1 calc(50% - 8px);width:auto;min-width:0;
+    font-size:15px;line-height:1.35;gap:7px;
+  }
+  .mc-stazioni-live .mc-filtri select,
+  .mc-stazioni-live .mc-filtri input[type="search"],
+  .mc-stazioni-live .mc-filtri input[type="number"],
+  .mc-stazioni-live > .mc-filtri:first-of-type > label:not(.mc-check) select,
+  .mc-stazioni-live > .mc-filtri:first-of-type > label:not(.mc-check) input {
+    box-sizing:border-box; width:100%;min-width:0;height:46px;min-height:46px;
+    padding:9px 10px;font-size:15px;line-height:1.3;border-radius:11px;
+  }
+  .mc-stazioni-live .mc-filtri .mc-check,
+  .mc-stazioni-live > .mc-filtri:first-of-type > .mc-check {
+    flex:1 1 100%;width:100%;min-height:34px;
+    margin-top:4px;gap:10px;font-size:15px;line-height:1.4;
+  }
+  .mc-stazioni-live .mc-check input {width:18px;height:18px;}
+  .mc-stazioni-live > .mc-filtri-misure > label {flex:1 1 100%;width:100%;}
+  .mc-stazioni-live .mc-summary-panel {
+    grid-template-columns:minmax(0,1fr);gap:18px;
+    padding:23px 17px 20px;margin:28px 0 27px;border-radius:20px;
+  }
+  .mc-stazioni-live .mc-summary-main {
+    padding:0 0 17px;border-right:0;
+    border-bottom:1px solid rgba(105,155,188,.25);
+  }
+  .mc-stazioni-live .mc-summary-eyebrow {font-size:11px;}
+  .mc-stazioni-live .mc-summary-number {font-size:58px;}
+  .mc-stazioni-live .mc-summary-label {font-size:19px;}
+  .mc-stazioni-live .mc-summary-subtitle {font-size:14px;line-height:1.4;}
+  .mc-stazioni-live .mc-summary-info {align-items:stretch;gap:16px;}
+  .mc-stazioni-live .mc-summary-tags {justify-content:center;gap:7px;}
+  .mc-stazioni-live .mc-summary-tag,
+  .mc-stazioni-live .mc-summary-tag strong {font-size:12px !important;}
+  .mc-stazioni-live .mc-summary-tag {padding:7px 10px;}
+  .mc-stazioni-live .mc-summary-info .mc-azioni {justify-content:stretch;gap:9px;}
+  .mc-stazioni-live .mc-summary-info .mc-azioni button {
+    flex:1 1 135px;min-height:45px;padding:10px 12px;
+    font-size:14px;border-radius:11px;
+  }
+  .mc-stazioni-live .mc-toolbar,
+  .mc-stazioni-live .mc-status-note,
+  .mc-stazioni-live .mc-info-note,
+  .mc-stazioni-live .mc-filtri-spiegazione,
+  .mc-stazioni-live .mc-description,
+  .mc-stazioni-live .mc-fonte {font-size:15px;}
+  .mc-stazioni-live .mc-info-note-title {font-size:13px;}
+  .mc-stazioni-live .mc-more button {font-size:15px;min-height:45px;}
+  .mc-stazioni-live .mc-sticker-grid {gap:13px;margin-top:25px;}
+}
+
+/* Phone stretti: una scheda per riga, finalmente leggibile */
+@media (max-width: 590px) {
+  .mc-stazioni-live .mc-sticker-grid {grid-template-columns:minmax(0,1fr);gap:17px;}
+  .mc-stazioni-live .mc-sticker-grid .nm-card {border-radius:18px;}
+}
+@media (max-width: 380px) {
+  .mc-stazioni-live {width:calc(100% - 16px);}
+  .mc-stazioni-live .mc-filtri label,
+  .mc-stazioni-live > .mc-filtri:first-of-type > label:not(.mc-check) {font-size:14px;}
+  .mc-stazioni-live .mc-filtri select,
+  .mc-stazioni-live .mc-filtri input[type="search"],
+  .mc-stazioni-live > .mc-filtri:first-of-type > label:not(.mc-check) select,
+  .mc-stazioni-live > .mc-filtri:first-of-type > label:not(.mc-check) input {font-size:14px;}
+}
+@media (prefers-reduced-motion: reduce) {
+  .mc-stazioni-live .mc-sticker-grid .nm-card,
+  .mc-stazioni-live .mc-summary-info .mc-azioni button {transition:none;}
+  .mc-stazioni-live .mc-sticker-grid .nm-card:hover,
+  .mc-stazioni-live .mc-summary-info .mc-azioni button:hover {transform:none;}
+}
+
+/* ==========================================================
+   RIPRISTINO DIMENSIONI FONT ORIGINALI (richiesta utente)
+   Solo tipografia: mantiene la nuova grafica Atmosphere UI.
+   Non tocca lo sticker-meteo.component.css.
+   ========================================================== */
+.mc-stazioni-live .mc-description,
+.mc-stazioni-live .mc-fonte { font-size:19px; }
+.mc-stazioni-live .mc-filtri label { font-size:23px; }
+.mc-stazioni-live .mc-filtri select,
+.mc-stazioni-live .mc-filtri input[type="search"],
+.mc-stazioni-live .mc-filtri input[type="number"] { font-size:19px; }
+.mc-stazioni-live .mc-summary-eyebrow { font-size:19px; }
+.mc-stazioni-live .mc-summary-number { font-size:clamp(40px,5vw,58px); }
+.mc-stazioni-live .mc-summary-label { font-size:25px; }
+.mc-stazioni-live .mc-summary-subtitle { font-size:19px; }
+.mc-stazioni-live .mc-summary-tag,
+.mc-stazioni-live .mc-summary-tag strong { font-size:22px !important; }
+.mc-stazioni-live .mc-summary-info .mc-azioni button { font-size:18px; }
+.mc-stazioni-live .mc-status-note { font-size:27px; }
+.mc-stazioni-live .mc-info-note { font-size:15px; }
+
+@media (max-width:900px), (hover:none) and (pointer:coarse) {
+  .mc-stazioni-live .mc-filtri label,
+  .mc-stazioni-live .mc-filtri-misure label { font-size:28px; }
+  .mc-stazioni-live .mc-filtri select,
+  .mc-stazioni-live .mc-filtri input[type="search"],
+  .mc-stazioni-live .mc-filtri input[type="number"] { font-size:32px; }
+  .mc-stazioni-live .mc-filtri .mc-check,
+  .mc-stazioni-live > .mc-filtri:first-of-type > .mc-check { font-size:32px; }
+  .mc-stazioni-live .mc-filtri-spiegazione { font-size:32px; }
+  .mc-stazioni-live .mc-summary-eyebrow { font-size:22px; }
+  .mc-stazioni-live .mc-summary-number { font-size:60px; }
+  .mc-stazioni-live .mc-summary-label { font-size:31px; }
+  .mc-stazioni-live .mc-summary-subtitle { font-size:32px; }
+  .mc-stazioni-live .mc-summary-tag,
+  .mc-stazioni-live .mc-summary-tag strong { font-size:24px !important; }
+  .mc-stazioni-live .mc-summary-info .mc-azioni button { font-size:32px; }
+  .mc-stazioni-live .mc-toolbar,
+  .mc-stazioni-live .mc-status-note,
+  .mc-stazioni-live .mc-info-note,
+  .mc-stazioni-live .mc-description,
+  .mc-stazioni-live .mc-fonte { font-size:32px; }
+  .mc-stazioni-live .mc-info-note-title { font-size:32px; }
+  .mc-stazioni-live .mc-more button { font-size:32px; }
+  .mc-stazioni-live > .mc-filtri:first-of-type > label:not(.mc-check) { font-size:32px; }
+  .mc-stazioni-live > .mc-filtri:first-of-type > label:not(.mc-check) select,
+  .mc-stazioni-live > .mc-filtri:first-of-type > label:not(.mc-check) input { font-size:32px; }
+}
+@media (max-width:380px) {
+  .mc-stazioni-live .mc-summary-tag,
+  .mc-stazioni-live .mc-summary-tag strong { font-size:22px !important; }
+  .mc-stazioni-live .mc-summary-info .mc-azioni button { font-size:18px; }
+  .mc-stazioni-live .mc-filtri label { font-size:21px; }
+  /* Mantieni la specifica regola da 32px sui due filtri principali. */
+  .mc-stazioni-live > .mc-filtri:first-of-type > label:not(.mc-check) { font-size:32px; }
+  .mc-stazioni-live > .mc-filtri:first-of-type > label:not(.mc-check) select,
+  .mc-stazioni-live > .mc-filtri:first-of-type > label:not(.mc-check) input { font-size:32px; }
+}
+
+
+/* ================================================================
+   SKY DIGITAL — FILTRI E RIEPILOGO METEO CONDIVISO
+   Coerente con Neve Montagna e sticker celesti.
+   SOLO colori, superfici, bordi e spaziature: non modifica font-size.
+   ================================================================ */
+
+.mc-stazioni-live {
+  --mc-cyan: #00bce8;
+  --mc-blue: #0875b7;
+  --mc-dark-blue: #114e79;
+}
+
+/* Il gruppo ricerca / filtri appare come un unico pannello di vetro */
+.mc-stazioni-live > .mc-filtri:not(.mc-filtri-misure) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-bottom: 0;
+  padding: 23px 22px 15px;
+  border: 1px solid rgba(91,208,245,.84);
+  border-bottom: 0;
+  border-radius: 23px 23px 0 0;
+  background:
+    radial-gradient(ellipse at 8% 3%, rgba(255,255,255,.98), transparent 58%),
+    radial-gradient(ellipse at 98% 98%,rgba(74,207,253,.20),transparent 50%),
+    linear-gradient(130deg,rgba(239,252,255,.96),rgba(204,239,255,.9) 55%,rgba(236,250,255,.96));
+  box-shadow: 0 8px 22px rgba(20,111,169,.09), inset 0 1px 0 rgba(255,255,255,.95);
+}
+/* Griglia decorativa rimossa: pannello uniforme senza quadretti. */
+.mc-stazioni-live > .mc-filtri-misure {
+  position:relative;
+  overflow:hidden;
+  margin:0 0 25px;
+  padding: 8px 22px 22px;
+  border:1px solid rgba(91,208,245,.84);
+  border-top:0;
+  border-radius:0 0 23px 23px;
+  background:linear-gradient(125deg,rgba(239,252,255,.96),rgba(209,239,255,.93));
+  box-shadow:0 13px 28px rgba(20,111,169,.12),inset 0 -1px 0 rgba(255,255,255,.85);
+}
+.mc-stazioni-live > .mc-filtri-misure::after {
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:14%;
+  width:72%;
+  height:2px;
+  background:linear-gradient(90deg,transparent,#56e4ff,transparent);
+  box-shadow:0 0 11px rgba(25,201,239,.5);
+  pointer-events:none;
+}
+.mc-stazioni-live .mc-filtri label {
+  color:#1b5b86;
+  text-shadow:0 1px 0 rgba(255,255,255,.62);
+}
+.mc-stazioni-live .mc-filtri input[type="search"],
+.mc-stazioni-live .mc-filtri input[type="number"],
+.mc-stazioni-live .mc-filtri select {
+  color:#163f61;
+  border:1px solid #9bd8f0;
+  border-radius:12px;
+  background:linear-gradient(180deg,#fff,#effaff);
+  box-shadow:inset 0 1px 2px rgba(26,100,145,.05),0 3px 10px rgba(33,135,180,.07);
+  transition:border-color .2s,box-shadow .2s;
+}
+.mc-stazioni-live .mc-filtri input:focus,
+.mc-stazioni-live .mc-filtri select:focus {
+  outline:none;
+  border-color:#00aee9;
+  box-shadow:0 0 0 3px rgba(40,201,239,.21),0 4px 18px rgba(17,149,207,.14);
+}
+.mc-stazioni-live .mc-check input {accent-color:#009dce;}
+
+/* Scheda risultati indipendente, bagliore ciano come il pannello Neve */
+.mc-stazioni-live .mc-summary-panel {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  margin-top:32px;
+  margin-bottom:32px;
+  border:1px solid rgba(95,208,248,.88);
+  border-radius:22px;
+  background:
+    radial-gradient(ellipse at 7% 0%,rgba(255,255,255,.96),transparent 60%),
+    radial-gradient(ellipse at 98% 90%,rgba(83,214,253,.18),transparent 52%),
+    linear-gradient(132deg,rgba(239,251,255,.97),rgba(199,236,255,.93) 52%,rgba(232,249,255,.96));
+  box-shadow:0 14px 34px rgba(16,101,158,.15),0 0 0 3px rgba(230,251,255,.36),inset 0 1px 0 #fff;
+}
+.mc-stazioni-live .mc-summary-panel::before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:11%;
+  right:11%;
+  height:2px;
+  background:linear-gradient(90deg,transparent,#47e6ff,#fff,#3fcded,transparent);
+  box-shadow:0 0 13px rgba(11,196,235,.65);
+  pointer-events:none;
+}
+.mc-stazioni-live .mc-summary-main {
+  border-color:rgba(78,168,207,.25);
+}
+.mc-stazioni-live .mc-summary-eyebrow {color:#497c9f;}
+.mc-stazioni-live .mc-summary-number {
+  color:#087cbd;
+  text-shadow:0 2px 0 rgba(255,255,255,.85),0 0 17px rgba(26,179,234,.19);
+}
+.mc-stazioni-live .mc-summary-label {color:#164e78;}
+.mc-stazioni-live .mc-summary-subtitle {color:#487c9d;}
+.mc-stazioni-live .mc-summary-tag {
+  border:1px solid rgba(116,199,234,.6);
+  border-radius:999px;
+  background:linear-gradient(150deg,rgba(255,255,255,.85),rgba(210,241,255,.87));
+  color:#245f85;
+  box-shadow:inset 0 1px 0 #fff;
+}
+.mc-stazioni-live .mc-summary-tag strong {color:#0d598b;}
+.mc-stazioni-live .mc-summary-info .mc-azioni button:not(.mc-reset) {
+  border:1px solid #56cbf0;
+  background:linear-gradient(110deg,#087ac3,#00b8e7);
+  color:#fff;
+  box-shadow:0 5px 16px rgba(0,155,211,.27),inset 0 1px 0 rgba(255,255,255,.36);
+}
+.mc-stazioni-live .mc-summary-info .mc-azioni .mc-reset {
+  border:1px solid #a4d2e9;
+  background:linear-gradient(180deg,#fafdff,#def2fc);
+  color:#275e83;
+  box-shadow:inset 0 1px 0 #fff;
+}
+.mc-stazioni-live .mc-more button {
+  border:1px solid #63d3f3;
+  background:linear-gradient(110deg,#0875b7,#00b6e5);
+  box-shadow:0 6px 16px rgba(0,160,217,.2);
+}
+
+/* Coerenza con lo sticker Sky Digital senza toccarne tipografia e contenuto */
+.mc-stazioni-live .mc-sticker-grid .nm-card {
+  border-color:rgba(92,215,248,.9);
+  box-shadow:0 9px 26px rgba(16,105,159,.16),0 0 0 2px rgba(236,252,255,.45);
+}
+.mc-stazioni-live .mc-sticker-grid .nm-card:hover {
+  border-color:#52dfff;
+  box-shadow:0 16px 34px rgba(6,133,193,.22),0 0 18px rgba(30,201,247,.19);
+}
+
+/* Avvisi e stato leggibili sul tema azzurro */
+.mc-stazioni-live .mc-info-note-local {
+  border:1px solid #f7d596;
+  border-left:4px solid #d79b30;
+  background:linear-gradient(110deg,#fff9ea,#fff2d8);
+}
+.mc-stazioni-live .mc-info-note-warning {
+  border:1px solid #efc2a3;
+  border-left:4px solid #cd8054;
+  background:linear-gradient(110deg,#fff8ed,#ffece2);
+}
+
+/* Responsive: esclusivamente superfici e spazi, font originali intatti */
+@media (max-width:760px), (hover:none) and (pointer:coarse) {
+  .mc-stazioni-live > .mc-filtri:not(.mc-filtri-misure) {
+    padding:20px 15px 14px;
+    border-radius:19px 19px 0 0;
+    margin-bottom:0;
+  }
+  .mc-stazioni-live > .mc-filtri-misure {
+    padding:8px 15px 19px;
+    border-radius:0 0 19px 19px;
+    margin:0 0 25px;
+  }
+  .mc-stazioni-live .mc-summary-panel {
+    margin:31px 0 32px;
+    border-radius:20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mc-stazioni-live .mc-filtri input,
+  .mc-stazioni-live .mc-filtri select {transition:none;}
+}
+
+
+/* ================================================================
+   METEO CAMPOLI — DEEP SKY CONSOLE / MATTE TECH 2026
+   Riprogettazione filtri e riepilogo, senza riflessi abbaglianti.
+   Non ridefinisce alcun font-size, né il layout degli sticker.
+   Le regole mobile originali rimangono integralmente attive.
+   ================================================================ */
+.mc-stazioni-live {
+  --mc-tech-ink: #133d61;
+  --mc-tech-edge: #65b2d8;
+  --mc-tech-line: rgba(43,126,177,.28);
+  --mc-tech-soft: rgba(220,240,251,.96);
+  --mc-tech-shadow: 0 12px 26px rgba(16,73,116,.13);
+}
+
+/* Contenitore filtri: colorazione più profonda, opaca, tech */
+.mc-stazioni-live > .mc-filtri:not(.mc-filtri-misure) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-color: #78badf;
+  background: linear-gradient(132deg, #e3f2fc 0%, #c8e5f6 54%, #d5eaf8 100%);
+  box-shadow: 0 8px 21px rgba(16,79,121,.12), inset 0 1px 0 rgba(255,255,255,.72);
+}
+/* Un singolo indicatore tecnico centrale, senza griglia o bagliori */
+.mc-stazioni-live > .mc-filtri:not(.mc-filtri-misure)::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(210px,45%);
+  height: 3px;
+  background: linear-gradient(90deg,transparent,#287dad 24%,#236d9c 76%,transparent);
+  opacity: .7;
+}
+.mc-stazioni-live > .mc-filtri:not(.mc-filtri-misure) > * { position: relative; z-index: 1; }
+
+.mc-stazioni-live > .mc-filtri-misure {
+  border-color: #78badf;
+  background: linear-gradient(120deg,#d6eaf7,#c8e3f3 55%,#d9edf9);
+  box-shadow: var(--mc-tech-shadow), inset 0 -1px 0 rgba(255,255,255,.58);
+}
+.mc-stazioni-live > .mc-filtri-misure::after {
+  background: linear-gradient(90deg,transparent,#337fae,transparent);
+  box-shadow: none;
+  opacity: .65;
+}
+
+.mc-stazioni-live .mc-filtri label {
+  color: #17496e;
+  text-shadow: none;
+}
+.mc-stazioni-live .mc-filtri input[type="search"],
+.mc-stazioni-live .mc-filtri input[type="number"],
+.mc-stazioni-live .mc-filtri select {
+  border: 1px solid #8cbdd7;
+  color: #153f62;
+  background: linear-gradient(180deg, #f9fcff,#ebf5fb);
+  box-shadow: inset 0 1px 2px rgba(18,77,121,.06);
+}
+.mc-stazioni-live .mc-filtri input:focus,
+.mc-stazioni-live .mc-filtri select:focus {
+  border-color:#247dab;
+  outline: 2px solid rgba(26,105,160,.27);
+  outline-offset:1px;
+  box-shadow: 0 0 0 3px rgba(31,116,174,.08);
+}
+.mc-stazioni-live .mc-check input { accent-color: #146ea7; }
+
+/* Riepilogo: dashboard con divisorio e display numerico opaco */
+.mc-stazioni-live .mc-summary-panel {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #75b7da;
+  background: linear-gradient(132deg,#e5f2fb 0%,#c9e6f6 59%,#d9edf9 100%);
+  box-shadow: 0 13px 28px rgba(18,75,116,.15), inset 0 1px 0 rgba(255,255,255,.78);
+}
+.mc-stazioni-live .mc-summary-panel::before {
+  top:0;
+  left:17%;
+  right:17%;
+  height:3px;
+  background:linear-gradient(90deg,transparent,#267ea9 24%,#136e9e 76%,transparent);
+  box-shadow:none;
+}
+/* Piccolo marker di stato sul bordo inferiore, non una griglia */
+.mc-stazioni-live .mc-summary-panel::after {
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:80px;
+  height:3px;
+  border-radius:3px 3px 0 0;
+  background:rgba(29,117,164,.56);
+  pointer-events:none;
+}
+.mc-stazioni-live .mc-summary-main { border-color:rgba(45,116,161,.29); }
+.mc-stazioni-live .mc-summary-eyebrow { color:#426c89; }
+.mc-stazioni-live .mc-summary-number {
+  color:#086da5;
+  text-shadow:none;
+  font-variant-numeric:tabular-nums;
+}
+.mc-stazioni-live .mc-summary-label { color:#153e62; }
+.mc-stazioni-live .mc-summary-subtitle { color:#4c718d; }
+.mc-stazioni-live .mc-summary-tag {
+  background:rgba(231,244,252,.86);
+  border-color:#9bc8e1;
+  color:#285c80;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65);
+}
+.mc-stazioni-live .mc-summary-tag strong { color:#11517b; }
+.mc-stazioni-live .mc-summary-info .mc-azioni button:not(.mc-reset) {
+  border:1px solid #227eaf;
+  background:linear-gradient(110deg,#11679e,#158cbb);
+  box-shadow:0 4px 12px rgba(12,91,144,.21), inset 0 1px 0 rgba(255,255,255,.21);
+}
+.mc-stazioni-live .mc-summary-info .mc-azioni .mc-reset {
+  border-color:#a6c6d9;
+  background:linear-gradient(180deg,#f3f8fc,#dcebf5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
+  color:#245779;
+}
+.mc-stazioni-live .mc-summary-info .mc-azioni button:not(:disabled):hover { filter:brightness(1.025); }
+
+/* Hover delicato e motion accessibile */
+@media (prefers-reduced-motion:reduce) {
+  .mc-stazioni-live .mc-summary-info .mc-azioni button,
+  .mc-stazioni-live .mc-filtri input,
+  .mc-stazioni-live .mc-filtri select { transition:none; }
+}
+
+
+/* =====================================================================
+   DEEP SKY CONSOLE — CORREZIONE RESPONSIVE (25/11/2026)
+   - Niente testo tagliato nei select / input su mobile
+   - Dimensioni tipografiche grandi originali conservate
+   - Titoli globali allineati a Neve e Temperature Monti
+   - No modifica dati, griglia sticker o servizi
+   ===================================================================== */
+
+/* Titolo delle pagine: azzurro, grassetto, non corsivo.
+   Il foglio viene importato globalmente una sola volta. */
+h1.header-macro-section,
+h2.title-micro-section {
+  font-style: normal !important;
+  font-size: 27px !important;
+  font-weight: 800 !important;
+  line-height: 1.35 !important;
+  text-align: center !important;
+  color: #287fbd !important;
+  text-shadow: 0 1px 0 rgba(255,255,255,.48);
+}
+
+/* I riquadri non devono tagliare i controlli quando il testo cresce. */
+.mc-stazioni-live > .mc-filtri:not(.mc-filtri-misure),
+.mc-stazioni-live > .mc-filtri-misure {
+  overflow: visible;
+}
+
+/* Non fissare l'altezza dei campi in modo che possa tagliare il testo.
+   Manteniamo la stessa estetica Deep Sky e la larghezza intera. */
+.mc-stazioni-live .mc-filtri select,
+.mc-stazioni-live .mc-filtri input[type="search"],
+.mc-stazioni-live .mc-filtri input[type="number"] {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+/* Correzione mobile anche su dispositivi touch con viewport virtuale largo. */
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+  h1.header-macro-section,
+  h2.title-micro-section {
+    font-size: 36px !important;
+    font-weight: 800 !important;
+    font-style: normal !important;
+    padding-left: 10px;
+    padding-right: 10px;
+    overflow-wrap: break-word;
+  }
+
+  /* Ogni filtro ha la propria riga: niente ricerca o regioni compresse. */
+  .mc-stazioni-live > .mc-filtri:not(.mc-filtri-misure) {
+    gap: 18px;
+    align-items: stretch;
+    padding: 22px 18px 18px;
+  }
+
+  .mc-stazioni-live > .mc-filtri:not(.mc-filtri-misure) > label,
+  .mc-stazioni-live > .mc-filtri:first-of-type > label:not(.mc-check),
+  .mc-stazioni-live .mc-filtri-misure > label {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    gap: 10px;
+  }
+
+  /* 32px + line-height + padding richiedono più spazio di 46px.
+     Non riduciamo i tuoi font: aumentiamo il campo. */
+  .mc-stazioni-live .mc-filtri select,
+  .mc-stazioni-live .mc-filtri input[type="search"],
+  .mc-stazioni-live .mc-filtri input[type="number"],
+  .mc-stazioni-live > .mc-filtri:first-of-type > label:not(.mc-check) select,
+  .mc-stazioni-live > .mc-filtri:first-of-type > label:not(.mc-check) input {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 74px;
+    padding: 12px 14px;
+    font-size: 32px;
+    line-height: 1.3;
+    border-radius: 12px;
+    overflow: visible;
+    text-overflow: ellipsis;
+  }
+
+  .mc-stazioni-live .mc-filtri .mc-check,
+  .mc-stazioni-live > .mc-filtri:first-of-type > .mc-check {
+    flex: 1 1 100%;
+    width: 100%;
+    min-height: 48px;
+    gap: 12px;
+  }
+
+  /* L'ordinamento ha un'altezza sufficiente anche per le opzioni lunghe. */
+  .mc-stazioni-live > .mc-filtri-misure {
+    padding: 14px 18px 22px;
+  }
+
+  /* Lascia respirare le statistiche senza sacrificare i font. */
+  .mc-stazioni-live .mc-summary-panel {
+    margin-top: 30px;
+  }
+}
+
+/* Mantieni le eccezioni originali sui telefoni molto stretti;
+   migliora soltanto la leggibilità del campo, senza cambiare font-size. */
+@media (max-width: 380px) {
+  .mc-stazioni-live .mc-filtri select,
+  .mc-stazioni-live .mc-filtri input[type="search"],
+  .mc-stazioni-live .mc-filtri input[type="number"] {
+    min-height: 74px;
+  }
+}
+
+
+/* =====================================================================
+   DEEP SKY CONSOLE — FILTRI MOBILE SU DUE COLONNE
+   - 3 campi: Cerca su prima riga, Regione + Provincia affiancate
+   - 2 campi: Cerca + Provincia affiancate
+   - Ordinamento: sempre una riga intera
+   - Checkbox: riga autonoma
+   - Dimensioni tipografiche inalterate
+   ===================================================================== */
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+  /* Due colonne reali, con il gap incluso nel calcolo della larghezza. */
+  .mc-stazioni-live > .mc-filtri:not(.mc-filtri-misure) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    column-gap: 12px;
+    row-gap: 18px;
+  }
+
+  /* Regola generale: i campi non-checkbox occupano metà riga. */
+  .mc-stazioni-live > .mc-filtri:not(.mc-filtri-misure) > label:not(.mc-check),
+  .mc-stazioni-live > .mc-filtri:first-of-type > label:not(.mc-check) {
+    flex: 0 0 calc((100% - 12px) / 2);
+    width: calc((100% - 12px) / 2);
+    max-width: calc((100% - 12px) / 2);
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  /* Quando ci sono almeno TRE campi, il primo (Cerca) è a riga intera.
+     Il secondo e il terzo (Regione e Provincia) restano affiancati. */
+  .mc-stazioni-live > .mc-filtri:not(.mc-filtri-misure):has(> label:not(.mc-check):nth-child(3)) > label:not(.mc-check):first-child {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Il checkbox non viene mai stretto in una delle due colonne. */
+  .mc-stazioni-live > .mc-filtri:not(.mc-filtri-misure) > label.mc-check {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Il gruppo Ordinamento resta SEMPRE in un'unica riga piena. */
+  .mc-stazioni-live > .mc-filtri-misure,
+  .mc-stazioni-live > .mc-filtri-misure > label {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .mc-stazioni-live > .mc-filtri-misure > label {
+    flex: 1 1 100%;
+  }
+
+  /* Campi abbastanza alti da non tagliare le scritte da 32px. */
+  .mc-stazioni-live > .mc-filtri:not(.mc-filtri-misure) select,
+  .mc-stazioni-live > .mc-filtri:not(.mc-filtri-misure) input[type="search"],
+  .mc-stazioni-live > .mc-filtri-misure select {
+    min-height: 74px;
+    height: auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+
+/* ===================================================================
+   METEO CAMPOLI — BLUE COMMAND CENTER
+   Variante più blu e distinguibile dagli sticker, senza effetti neon.
+   SOLO colori, bordi, ombre e superfici: nessun font-size modificato.
+   Tutta la logica responsive e i filtri rimangono quelli preesistenti.
+   =================================================================== */
+
+/* FILTRI — modulo blu profondo, superfici opache */
+.mc-stazioni-live > .mc-filtri:not(.mc-filtri-misure) {
+  border-color: #255e8b;
+  background: linear-gradient(125deg, #174b75 0%, #25638d 55%, #2c739c 100%);
+  box-shadow: 0 14px 28px rgba(11, 49, 82, .20), inset 0 1px 0 rgba(255,255,255,.15);
+}
+
+.mc-stazioni-live > .mc-filtri:not(.mc-filtri-misure)::before {
+  width: min(240px, 38%);
+  background: linear-gradient(90deg, transparent, #9dccdf 28%, #c7e2f1 50%, #9dccdf 72%, transparent);
+  height: 2px;
+  opacity: .65;
+}
+
+/* Il pannello ordinamento continua naturalmente la stessa console */
+.mc-stazioni-live > .mc-filtri-misure {
+  border-color: #255e8b;
+  background: linear-gradient(115deg, #1a507b 0%, #27688f 100%);
+  box-shadow: 0 13px 26px rgba(11, 49, 82, .19), inset 0 -1px 0 rgba(255,255,255,.13);
+}
+
+.mc-stazioni-live > .mc-filtri-misure::after {
+  width: 42%;
+  left: 29%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(188,224,241,.75), transparent);
+  box-shadow: none;
+}
+
+/* Etichette bianche morbide, leggibili su blu */
+.mc-stazioni-live .mc-filtri label,
+.mc-stazioni-live .mc-filtri .mc-check {
+  color: #edf7ff;
+  text-shadow: none;
+}
+
+/* Input chiari e netti: contrasto con pannello blu senza abbagliare */
+.mc-stazioni-live .mc-filtri input[type="search"],
+.mc-stazioni-live .mc-filtri input[type="number"],
+.mc-stazioni-live .mc-filtri select {
+  color: #173d5c;
+  border: 1px solid #abcbdc;
+  background: #e7f2fa;
+  box-shadow: inset 0 1px 2px rgba(15,55,87,.08);
+}
+.mc-stazioni-live .mc-filtri input[type="search"]::placeholder,
+.mc-stazioni-live .mc-filtri input[type="number"]::placeholder {
+  color: #577990;
+  opacity: 1;
+}
+.mc-stazioni-live .mc-filtri :is(input[type="search"],input[type="number"],select):focus-visible {
+  outline: 2px solid #b6dcea;
+  outline-offset: 2px;
+  border-color: #79b4d2;
+  box-shadow: 0 0 0 3px rgba(202,233,246,.16);
+}
+.mc-stazioni-live .mc-check input { accent-color: #9dd0ed; }
+
+/* RIEPILOGO — secondo display blu, distinto dalle card azzurre */
+.mc-stazioni-live .mc-summary-panel {
+  border-color: #245f8c;
+  background:
+    linear-gradient(128deg, #173f67 0%, #1d5781 52%, #296f96 100%);
+  box-shadow: 0 15px 31px rgba(10,48,80,.23), inset 0 1px 0 rgba(255,255,255,.12);
+  color: #f2f8fc;
+}
+.mc-stazioni-live .mc-summary-panel::before {
+  left: 18%;
+  right: 18%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(199,230,244,.82), transparent);
+  box-shadow: none;
+}
+.mc-stazioni-live .mc-summary-panel::after {
+  background: #79aeca;
+  opacity: .7;
+}
+.mc-stazioni-live .mc-summary-main {
+  border-color: rgba(221,240,250,.23);
+}
+.mc-stazioni-live .mc-summary-eyebrow { color: #c3e1f2; }
+.mc-stazioni-live .mc-summary-number {
+  color: #f7fbff;
+  text-shadow: none;
+}
+.mc-stazioni-live .mc-summary-label { color: #f1f8fd; }
+.mc-stazioni-live .mc-summary-subtitle { color: #c5e1f0; }
+
+/* Tags come piccoli display azzurri opachi */
+.mc-stazioni-live .mc-summary-tag {
+  background: rgba(220,240,250,.14);
+  border: 1px solid rgba(187,221,239,.42);
+  color: #edf7fc;
+  box-shadow: none;
+}
+.mc-stazioni-live .mc-summary-tag strong { color: #ffffff; }
+
+/* Pulsanti ben distinti, senza glow */
+.mc-stazioni-live .mc-summary-info .mc-azioni button:not(.mc-reset) {
+  color: #113957;
+  background: linear-gradient(180deg, #c3e9fa 0%, #96cce8 100%);
+  border: 1px solid #b8dce9;
+  box-shadow: 0 3px 9px rgba(7,33,57,.22);
+  text-shadow: none;
+}
+.mc-stazioni-live .mc-summary-info .mc-azioni .mc-reset {
+  color: #edf7fd;
+  border: 1px solid rgba(185,220,237,.54);
+  background: rgba(214,236,248,.13);
+  box-shadow: none;
+}
+.mc-stazioni-live .mc-summary-info .mc-azioni button:not(:disabled):hover {
+  filter: none;
+  box-shadow: 0 4px 12px rgba(7,33,57,.23);
+}
+
+/* La grafica delle schede sotto non viene modificata da questa variante. */

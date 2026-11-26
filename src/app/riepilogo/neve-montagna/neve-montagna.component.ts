@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { SEOService } from '../../service/seoservice.service';
 import { Router } from '@angular/router';
 import { UtiliyService } from '../../service/utiliy.service';
+import { StazioneMeteoSticker } from '../../shared/sticker-meteo/sticker-meteo.model';
 
 interface StazioneMeteomontRaw {
   id_staz?: string;
@@ -16,8 +17,8 @@ interface StazioneMeteomontRaw {
   temp_min?: string | number | null;
   temp_max?: string | number | null;
   dataUltimoRilievo?: string | null;
-  geo_n_y?: number | null; // ATTENZIONE: e' LONGITUDINE nel JSON Meteomont
-  geo_e_x?: number | null; // ATTENZIONE: e' LATITUDINE nel JSON Meteomont
+  geo_n_y?: number | null; // Longitudine nel JSON originale
+  geo_e_x?: number | null; // Latitudine nel JSON originale
 }
 
 interface RispostaMeteomont {
@@ -29,6 +30,7 @@ interface RispostaMeteomont {
 
 type Zona = 'centro' | 'nord' | 'sud';
 
+/** Dati del catalogo Meteomont, separati dal modello comune dello sticker. */
 interface StazioneMeteomont {
   id: string;
   nome: string;
@@ -44,6 +46,7 @@ interface StazioneMeteomont {
   rilievoTesto: string;
   latitudine: number | null;
   longitudine: number | null;
+  sticker: StazioneMeteoSticker;
 }
 
 @Component({
@@ -76,7 +79,6 @@ export class NeveMontagnaComponent implements OnInit {
   visualizzate: StazioneMeteomont[] = [];
   ultimoCaricamento: Date | null = null;
   readonly finestraRecenteOre = 48;
-  // Il componente non conosce la quota altimetrica della stazione: non inventarla.
 
   constructor(
     private seo: SEOService,
@@ -100,7 +102,7 @@ export class NeveMontagnaComponent implements OnInit {
     this.errore = '';
     this.http.get<RispostaMeteomont | StazioneMeteomontRaw[]>('/assets/php/meteomont-stazioni.php')
       .subscribe({
-        next: (risposta) => {
+        next: risposta => {
           const dati = Array.isArray(risposta) ? risposta : risposta.stazioni;
           if (!Array.isArray(dati) || !dati.length) {
             this.caricaDatiDiRiserva('La sorgente Meteomont non ha restituito stazioni.');
@@ -116,7 +118,7 @@ export class NeveMontagnaComponent implements OnInit {
     this.errore = messaggio;
     this.http.get<StazioneMeteomontRaw[]>('/assets/data/meteomont-stazioni-snapshot.json')
       .subscribe({
-        next: (dati) => this.applicaDati(dati, true),
+        next: dati => this.applicaDati(dati, true),
         error: () => {
           this.caricamento = false;
           this.caricate = [];
@@ -137,21 +139,33 @@ export class NeveMontagnaComponent implements OnInit {
 
   private normalizza(dato: StazioneMeteomontRaw, index: number): StazioneMeteomont {
     const data = this.leggiData(dato.dataUltimoRilievo);
+    const id = dato.id_staz || String(index);
+    const nome = dato.campo_ril || 'Stazione senza nome';
+    const comune = dato.desc_comu || '';
+    const provincia = dato.codi_sigl_prov || '';
+    const neveCm = this.numero(dato.alt_tot_neve_cm);
+    const neve24hCm = this.numero(dato.alt_neve_24hh_cm);
+    const minima = this.numero(dato.temp_min);
+    const massima = this.numero(dato.temp_max);
+    const longitudine = typeof dato.geo_n_y === 'number' ? dato.geo_n_y : null;
+    const latitudine = typeof dato.geo_e_x === 'number' ? dato.geo_e_x : null;
+    const rilievoTesto = dato.dataUltimoRilievo || 'Non disponibile';
+    // La data Meteomont contiene solo il giorno, non l'ora: preserviamo il criterio originale.
+    const sticker: StazioneMeteoSticker = {
+      id, tipo: 'neve', nome, comune, provincia,
+      fonte: 'METEOMONT',
+      recente: this.eRecenteData(data),
+      rilevazioneTesto: rilievoTesto,
+      neveCm, neve24hCm, minimaC: minima, massimaC: massima,
+      paginaFonte: latitudine !== null && longitudine !== null
+        ? 'https://www.google.com/maps?q=' + latitudine + ',' + longitudine : null,
+      testoLink: 'Mappa'
+    };
     return {
-      id: dato.id_staz || String(index),
-      nome: dato.campo_ril || 'Stazione senza nome',
-      comune: dato.desc_comu || '',
-      provincia: dato.codi_sigl_prov || '',
-      settore: dato.deno_sett || '',
-      zona: this.zonaDaRegione(dato.codiRegi),
-      neveCm: this.numero(dato.alt_tot_neve_cm),
-      neve24hCm: this.numero(dato.alt_neve_24hh_cm),
-      minima: this.numero(dato.temp_min),
-      massima: this.numero(dato.temp_max),
-      rilievo: data,
-      rilievoTesto: dato.dataUltimoRilievo || 'Non disponibile',
-      longitudine: typeof dato.geo_n_y === 'number' ? dato.geo_n_y : null,
-      latitudine: typeof dato.geo_e_x === 'number' ? dato.geo_e_x : null
+      id, nome, comune, provincia,
+      settore: dato.deno_sett || '', zona: this.zonaDaRegione(dato.codiRegi),
+      neveCm, neve24hCm, minima, massima, rilievo: data,
+      rilievoTesto, longitudine, latitudine, sticker
     };
   }
 
@@ -167,7 +181,7 @@ export class NeveMontagnaComponent implements OnInit {
     const testo = String(valore).trim().replace(',', '.');
     if (!testo || testo.toUpperCase() === 'N.P.') { return null; }
     const numero = Number(testo);
-    return isFinite(numero) ? numero : null;
+    return Number.isFinite(numero) ? numero : null;
   }
 
   private leggiData(valore?: string | null): Date | null {
@@ -203,9 +217,7 @@ export class NeveMontagnaComponent implements OnInit {
       if (this.ordinamento === 'neve') {
         return (b.neveCm === null ? -1 : b.neveCm) - (a.neveCm === null ? -1 : a.neveCm);
       }
-      if (this.ordinamento === 'nome') {
-        return a.nome.localeCompare(b.nome, 'it');
-      }
+      if (this.ordinamento === 'nome') { return a.nome.localeCompare(b.nome, 'it'); }
       return (b.rilievo ? b.rilievo.getTime() : 0) - (a.rilievo ? a.rilievo.getTime() : 0);
     });
   }
@@ -219,30 +231,18 @@ export class NeveMontagnaComponent implements OnInit {
   }
 
   get rilievoPiuRecente(): Date | null {
-    return this.visualizzate.reduce<Date | null>((ultimo, stazione) => {
-      return stazione.rilievo && (!ultimo || stazione.rilievo > ultimo) ? stazione.rilievo : ultimo;
-    }, null);
+    return this.visualizzate.reduce<Date | null>((ultimo, stazione) =>
+      stazione.rilievo && (!ultimo || stazione.rilievo > ultimo) ? stazione.rilievo : ultimo, null);
   }
 
-  eRecente(stazione: StazioneMeteomont): boolean {
-    if (!stazione.rilievo) { return false; }
-    // dataUltimoRilievo fornisce solo il giorno, quindi tolleranza di 1 giorno.
-    const ore = (Date.now() - stazione.rilievo.getTime()) / 3600000;
+  private eRecenteData(data: Date | null): boolean {
+    if (!data) { return false; }
+    const ore = (Date.now() - data.getTime()) / 3600000;
     return ore >= -24 && ore <= this.finestraRecenteOre + 24;
   }
 
-  temperatura(valore: number | null): string {
-    if (valore === null) { return 'N/D'; }
-    return (valore > 0 ? '+' : '') + String(valore).replace('.', ',') + ' °C';
-  }
-
-  cm(valore: number | null): string {
-    return valore === null ? 'N/D' : String(valore).replace('.', ',') + ' cm';
-  }
-
-  linkMappa(stazione: StazioneMeteomont): string | null {
-    if (stazione.latitudine === null || stazione.longitudine === null) { return null; }
-    return 'https://www.google.com/maps?q=' + stazione.latitudine + ',' + stazione.longitudine;
+  eRecente(stazione: StazioneMeteomont): boolean {
+    return this.eRecenteData(stazione.rilievo);
   }
 
   trackStazione(_indice: number, stazione: StazioneMeteomont): string {
