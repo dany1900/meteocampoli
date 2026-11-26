@@ -1,0 +1,230 @@
+/* METEO CAMPOLI · TELEVIDEO RAI PREMIUM v4
+   v4: recupera le proporzioni VISIVE del Televideo originale (529x430)
+   per evitare il testo schiacciato; sempre 2 card affiancate anche su mobile.
+   Da AGGIUNGERE alla fine del CSS del componente che contiene
+   <div class="bg_clouds"> (es. app.component.css), SENZA cancellare
+   le regole già presenti. Classi isolate: mc-teletext__*.
+   Font Awesome 4 già presente nel sito; nessun TS o pacchetto aggiuntivo. */
+
+.mc-teletext {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 12px 14px;
+  margin: 4px auto 16px;
+  border: 1px solid rgba(217, 240, 255, .76);
+  border-radius: 20px;
+  background: linear-gradient(125deg, rgba(7, 42, 94, .94), rgba(20, 91, 169, .93) 52%, rgba(9, 52, 121, .95));
+  box-shadow: 0 12px 30px rgba(4, 36, 90, .22), inset 0 1px 0 rgba(255,255,255,.25);
+  color: #f3f3f3;
+  position: relative;
+  isolation: isolate;
+}
+
+.mc-teletext::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 18px;
+  right: 18px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(225, 246, 255, .75), transparent);
+  pointer-events: none;
+}
+
+.mc-teletext__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+.mc-teletext__card,
+.mc-teletext__card:link,
+.mc-teletext__card:visited {
+  min-width: 0;
+  display: block;
+  overflow: hidden;
+  border: 1px solid rgba(207, 238, 255, .43);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(10, 48, 101, .84), rgba(5, 33, 75, .87));
+  box-shadow: 0 7px 17px rgba(0, 16, 49, .19), inset 0 1px 0 rgba(255,255,255,.13);
+  color: #f3f3f3 !important;
+  text-decoration: none !important;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.mc-teletext__card:hover,
+.mc-teletext__card:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(212, 244, 255, .92);
+  box-shadow: 0 12px 26px rgba(0, 20, 58, .34), 0 0 0 1px rgba(176, 229, 255, .25);
+  color: #f3f3f3 !important;
+}
+
+.mc-teletext__card:focus-visible {
+  outline: 2px solid #d5f2ff;
+  outline-offset: 3px;
+}
+
+.mc-teletext__card-header,
+.mc-teletext__card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: left;
+}
+
+.mc-teletext__card-name {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.mc-teletext__card-name .fa {
+  margin-right: 5px;
+  color: #bee9ff;
+}
+
+.mc-teletext__page {
+  flex-shrink: 0;
+  padding: 4px 7px;
+  border: 1px solid rgba(209, 239, 255, .35);
+  border-radius: 7px;
+  background: rgba(234, 249, 255, .10);
+  color: #e5f4ff;
+  font: 700 12px/1 Arial, Helvetica, sans-serif;
+  letter-spacing: .5px;
+}
+
+.mc-teletext__image-wrap {
+  position: relative;
+  margin: 0 8px;
+  padding: 0;
+  /* La visualizzazione originale era alta 430px su 529px di larghezza.
+     Le immagini Rai 16_9, lasciate a height:auto, appiattiscono i caratteri. */
+  aspect-ratio: 529 / 430;
+  border: 3px solid rgba(202, 233, 255, .27);
+  border-radius: 8px;
+  background: rgba(0, 12, 31, .75);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Imponiamo il formato di visualizzazione originale 529x430: non taglia
+   il testo, ma lo riallunga verticalmente come nel Televideo precedente. */
+.mc-teletext .mc-teletext__image {
+  position: absolute !important;
+  inset: 0;
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 3px;
+  box-shadow: none !important;
+  object-fit: fill !important;
+  aspect-ratio: auto !important;
+}
+
+.mc-teletext__card-footer {
+  padding: 9px 12px 11px;
+  color: #d9eafb;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.mc-teletext__link-text {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mc-teletext__link-text .fa {
+  margin-left: 4px;
+}
+
+@media (max-width: 700px) {
+  .mc-teletext {
+    padding: 10px 8px 12px;
+    border-radius: 16px;
+  }
+
+  .mc-teletext__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .mc-teletext__card-header {
+    padding: 7px 7px 6px;
+    gap: 5px;
+  }
+
+  .mc-teletext__card-name {
+    font-size: 13px;
+    line-height: 1.15;
+  }
+
+  .mc-teletext__page {
+    font-size: 9px;
+    padding: 3px 4px;
+  }
+
+  .mc-teletext__image-wrap {
+    margin: 0 4px;
+    border-width: 2px;
+    aspect-ratio: 529 / 430;
+  }
+
+  .mc-teletext__card-footer {
+    padding: 7px 7px 8px;
+    font-size: 10px;
+    gap: 6px;
+  }
+
+  .mc-teletext__link-text {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .mc-teletext__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .mc-teletext__card-header {
+    padding: 6px 6px 5px;
+  }
+
+  .mc-teletext__card-name {
+    font-size: 12px;
+  }
+
+  .mc-teletext__page {
+    font-size: 8px;
+    padding: 2px 3px;
+  }
+
+  .mc-teletext__card-footer {
+    padding: 6px;
+    font-size: 9px;
+  }
+
+  .mc-teletext__link-text {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-teletext__card {
+    transition: none;
+  }
+
+  .mc-teletext__card:hover,
+  .mc-teletext__card:focus-visible {
+    transform: none;
+  }
+}

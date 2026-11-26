@@ -1,71 +1,164 @@
-<div class="header">
-  <div class="slider">
-   <!-- <ngb-carousel
-      [showNavigationArrows]="true"
-      [showNavigationIndicators]="false"
-      [interval]="5000"
-      [keyboard]="false"
-      [pauseOnHover]="false"
-      [wrap]="true"
-      [activeId]="'slide1'">
-      <ng-template ngbSlide class="slider">
-        <img src="../../assets/img/campoli-verde-min.jpg" loading="lazy" class="img-slider" alt="campoli verde"
-             id="slide1" width="950"
-             height="330">
-      </ng-template>
-      <ng-template ngbSlide>
-        <img src="../../assets/img/campoli-neve-min.jpg" loading="lazy" class="img-slider" alt="campoli neve"
-             id="slide2"
-             width="950" height="330">
-      </ng-template>
-      <ng-template ngbSlide>
-        <img src="../../assets/img/dolina-alto-min.jpg" loading="lazy" class="img-slider" alt="campoli dolina"
-             id="slide4"
-             width="950" height="330">
-      </ng-template>
-      <ng-template ngbSlide>
-        <img src="../../assets/img/tartufi-min.jpg" loading="lazy" class="img-slider" alt="campoli tartufi"
-             id="slide5" width="950"
-             height="330">
-      </ng-template>
-      <ng-template ngbSlide>
-        <img src="../../assets/img/dolina-neve-min.jpg" loading="lazy" class="img-slider" alt="campoli dolina neve"
-             id="slide6"
-             width="950" height="330">
-      </ng-template>
-    </ngb-carousel>-->
-    <mdb-carousel [controls]="true" [animation]="'fade'" [interval]="5000">
+<!-- Meteo Campoli · Slider Futuristico v1.7
+     Mantiene MDB Carousel, 8 immagini e cambio automatico ogni 5000 ms.
+     Nessuna modifica a TypeScript o librerie. -->
+<section class="mc-slider-shell" aria-label="Panorami di Campoli Appennino">
+  <div class="mc-slider-frame">
+    <div class="mc-slider-topline" aria-hidden="true"></div>
+
+    <mdb-carousel
+      class="mc-future-carousel"
+      [controls]="true"
+      [animation]="'fade'"
+      [interval]="5000">
+
       <mdb-carousel-item>
-        <img
-          src="../../assets/img/campoli-verde-min.jpg"
-          class="img-slider" alt="campoli verde" width="950" height="330"
-        />
+        <div class="mc-slide">
+          <img
+            src="../../assets/img/campoli-verde-min.jpg"
+            class="img-slider"
+            alt="Panorama verde di Campoli Appennino"
+            width="950"
+            height="330"
+            fetchpriority="high">
+          <div class="mc-slide-shade" aria-hidden="true"></div>
+          <div class="mc-slide-caption">
+            <span class="mc-slide-kicker"><span class="mc-status-dot"></span> PAESAGGI · CAMPOLI APPENNINO</span>
+            <span class="mc-slide-title">La natura di Campoli</span>
+          </div>
+        </div>
       </mdb-carousel-item>
+
       <mdb-carousel-item>
-        <img
-          src="../../assets/img/campoli-neve-min.jpg"
-          class="img-slider" alt="campoli neve"
-          width="950" height="330"
-        />
+        <div class="mc-slide">
+          <img
+            src="../../assets/img/campoli-neve-min.jpg"
+            loading="lazy"
+            class="img-slider"
+            alt="Campoli Appennino con la neve"
+            width="950"
+            height="330">
+          <div class="mc-slide-shade" aria-hidden="true"></div>
+          <div class="mc-slide-caption">
+            <span class="mc-slide-kicker"><span class="mc-status-dot"></span> INVERNO · CAMPOLI APPENNINO</span>
+            <span class="mc-slide-title">Campoli sotto la neve</span>
+          </div>
+        </div>
       </mdb-carousel-item>
+
+
       <mdb-carousel-item>
-        <img
-          src="../../assets/img/dolina-alto-min.jpg" loading="lazy"  alt="campoli dolina"
-          width="950" height="330" class="img-slider"
-        />
+        <div class="mc-slide">
+          <img
+            src="../../assets/img/rifugio-neve-vicino.png"
+            loading="lazy"
+            class="img-slider"
+            alt="Rifugio tra gli alberi innevati e le montagne"
+            width="1080"
+            height="608">
+          <div class="mc-slide-shade" aria-hidden="true"></div>
+          <div class="mc-slide-caption">
+            <span class="mc-slide-kicker"><span class="mc-status-dot"></span> INVERNO · PAESAGGI INNEVATI</span>
+            <span class="mc-slide-title">Il rifugio sotto la neve</span>
+          </div>
+        </div>
       </mdb-carousel-item>
+
       <mdb-carousel-item>
-        <img
-          src="../../assets/img/tartufi-min.jpg" loading="lazy" class="img-slider" alt="campoli tartufi"
-          width="950"  height="330"
-        />
+        <div class="mc-slide">
+          <img
+            src="../../assets/img/dolina-alto-min.jpg"
+            loading="lazy"
+            class="img-slider"
+            alt="Panorama della dolina dall'alto"
+            width="950"
+            height="330">
+          <div class="mc-slide-shade" aria-hidden="true"></div>
+          <div class="mc-slide-caption">
+            <span class="mc-slide-kicker"><span class="mc-status-dot"></span> TERRITORIO · PANORAMI</span>
+            <span class="mc-slide-title">La dolina dall'alto</span>
+          </div>
+        </div>
       </mdb-carousel-item>
+
       <mdb-carousel-item>
-      <img src="../../assets/img/dolina-neve-min.jpg" loading="lazy" class="img-slider" alt="campoli dolina neve"
-           width="950" height="330">
+        <div class="mc-slide">
+          <img
+            src="../../assets/img/tartufi-min.jpg"
+            loading="lazy"
+            class="img-slider"
+            alt="Tartufi del territorio di Campoli Appennino"
+            width="950"
+            height="330">
+          <div class="mc-slide-shade" aria-hidden="true"></div>
+          <div class="mc-slide-caption">
+            <span class="mc-slide-kicker"><span class="mc-status-dot"></span> TERRITORIO · TRADIZIONI</span>
+            <span class="mc-slide-title">I tesori del territorio</span>
+          </div>
+        </div>
+      </mdb-carousel-item>
+
+
+      <mdb-carousel-item>
+        <div class="mc-slide">
+          <img
+            src="../../assets/img/campoli-notturna-2.png"
+            loading="lazy"
+            class="img-slider"
+            alt="Panorama notturno di Campoli Appennino con il borgo illuminato"
+            width="950"
+            height="678">
+
+          <div class="mc-slide-shade" aria-hidden="true"></div>
+
+          <div class="mc-slide-caption">
+      <span class="mc-slide-kicker">
+        <span class="mc-status-dot"></span>
+        NOTTE · CAMPOLI APPENNINO
+      </span>
+            <span class="mc-slide-title">
+        Il borgo illuminato sotto la luna
+      </span>
+          </div>
+        </div>
+      </mdb-carousel-item>
+
+
+      <!-- Settima slide: nuova foto panoramica orizzontale, senza effetto sfocato -->
+      <mdb-carousel-item>
+        <div class="mc-slide">
+          <img
+            src="../../assets/img/big-bench-panoramica.png"
+            class="img-slider"
+            loading="lazy"
+            alt="Big Bench verde affacciata sul panorama della valle e delle montagne"
+            width="2048"
+            height="682">
+          <div class="mc-slide-shade" aria-hidden="true"></div>
+          <div class="mc-slide-caption">
+            <span class="mc-slide-kicker"><span class="mc-status-dot"></span> TERRITORIO · PANORAMI</span>
+            <span class="mc-slide-title">La Big Bench panoramica</span>
+          </div>
+        </div>
+      </mdb-carousel-item>
+      <!-- Ottava slide: fotogramma reale fornito dall’utente delle Gole del Lacerno. -->
+      <mdb-carousel-item>
+        <div class="mc-slide mc-slide--lacerno">
+          <img
+            src="../../assets/img/lacerno-cascata-reale.jpg"
+            class="img-slider"
+            loading="lazy"
+            alt="Cascata del Cuccetto dell’Inferno tra le pareti rocciose delle Gole del Lacerno"
+            width="950"
+            height="330">
+          <div class="mc-slide-shade" aria-hidden="true"></div>
+          <div class="mc-slide-caption">
+            <span class="mc-slide-kicker"><span class="mc-status-dot"></span> NATURA · GOLE DEL LACERNO</span>
+            <span class="mc-slide-title">La cascata del Cuccetto dell’Inferno</span>
+          </div>
+        </div>
       </mdb-carousel-item>
     </mdb-carousel>
+
+    <div class="mc-slider-bottomline" aria-hidden="true"></div>
   </div>
-</div>
-
-
+</section>

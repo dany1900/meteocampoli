@@ -1,0 +1,285 @@
+/* ============================================================
+   METEO CAMPOLI · SLIDER FUTURISTICO v1.5
+   CSS esclusivo del componente <slider>.
+   Mantiene MDB Carousel, le immagini e il cambio ogni 5 secondi.
+   Nessuna modifica necessaria a styles.css o a TypeScript.
+   ============================================================ */
+
+:host {
+  display: block;
+  position: relative;
+  z-index: 1; /* Il menu Premium ha z-index superiore: dropdown in primo piano */
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+.mc-slider-shell {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto 20px;
+  padding: 8px;
+  border: 1px solid rgba(222, 243, 255, .86);
+  border-radius: 22px;
+  background:
+    linear-gradient(155deg, rgba(255,255,255,.82), rgba(207,233,255,.24) 51%, rgba(245,251,255,.66)),
+    rgba(235,246,255,.16);
+  box-shadow:
+    0 14px 36px rgba(5,35,86,.23),
+    0 0 0 1px rgba(33,114,199,.08),
+    inset 0 1px 0 rgba(255,255,255,.96);
+  -webkit-backdrop-filter: blur(8px) saturate(115%);
+  backdrop-filter: blur(8px) saturate(115%);
+  overflow: visible;
+}
+
+.mc-slider-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  isolation: isolate;
+  background: #10366a;
+  box-shadow: inset 0 0 0 1px rgba(240,251,255,.32);
+}
+
+.mc-slider-topline {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(183,232,255,.96), transparent);
+  pointer-events: none;
+}
+
+.mc-slider-bottomline {
+  position: absolute;
+  z-index: 4;
+  bottom: 0;
+  left: 25%;
+  right: 25%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(124,209,255,.85), transparent);
+  pointer-events: none;
+}
+
+.mc-future-carousel {
+  display: block;
+  width: 100%;
+}
+
+.mc-slide {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 950 / 330;
+  min-height: 210px;
+  max-height: 440px;
+  overflow: hidden;
+  background: #0c2d59;
+}
+
+.mc-slide .img-slider {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  object-fit: cover;
+  object-position: center center;
+  filter: saturate(1.06) contrast(1.035);
+  transition: transform 7s ease;
+}
+
+.mc-slider-frame:hover .mc-slide .img-slider {
+  transform: scale(1.025);
+}
+
+.mc-slide-shade {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(4,23,54,.54), rgba(4,23,54,.08) 56%, transparent),
+    linear-gradient(0deg, rgba(3,19,45,.75), transparent 49%);
+  pointer-events: none;
+}
+
+.mc-slide-caption {
+  position: absolute;
+  z-index: 2;
+  left: clamp(18px, 3.2vw, 42px);
+  right: 70px;
+  bottom: clamp(18px, 2.7vw, 34px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  color: #f3f3f3;
+  text-shadow: 0 2px 12px rgba(1,17,45,.65);
+  pointer-events: none;
+}
+
+.mc-slide-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(14px, 1.45vw, 17px);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #d7efff;
+}
+
+.mc-status-dot {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #9de2ff;
+  box-shadow: 0 0 8px rgba(155,226,255,.7);
+}
+
+.mc-slide-title {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(19px, 2.5vw, 34px);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -.5px;
+  color: #f3f3f3;
+}
+
+/* Componenti generati internamente da MDB Carousel.
+   ::ng-deep è limitato a :host per evitare effetti sugli altri caroselli. */
+:host ::ng-deep .mc-future-carousel .carousel,
+:host ::ng-deep .mc-future-carousel .carousel-inner,
+:host ::ng-deep .mc-future-carousel .carousel-item {
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+:host ::ng-deep .mc-future-carousel .carousel-item {
+  overflow: hidden;
+}
+
+:host ::ng-deep .mc-future-carousel .carousel-control-prev,
+:host ::ng-deep .mc-future-carousel .carousel-control-next {
+  top: 50%;
+  bottom: auto;
+  width: 38px;
+  height: 46px;
+  margin-top: -23px;
+  opacity: .8;
+  border: 1px solid rgba(236,248,255,.35);
+  border-radius: 12px;
+  background: rgba(5,36,81,.34);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: opacity .2s ease, background .2s ease;
+}
+
+:host ::ng-deep .mc-future-carousel .carousel-control-prev { left: 12px; }
+:host ::ng-deep .mc-future-carousel .carousel-control-next { right: 12px; }
+
+:host ::ng-deep .mc-future-carousel .carousel-control-prev:hover,
+:host ::ng-deep .mc-future-carousel .carousel-control-next:hover,
+:host ::ng-deep .mc-future-carousel .carousel-control-prev:focus,
+:host ::ng-deep .mc-future-carousel .carousel-control-next:focus {
+  opacity: 1;
+  background: rgba(8,67,133,.78);
+}
+
+:host ::ng-deep .mc-future-carousel .carousel-control-prev-icon,
+:host ::ng-deep .mc-future-carousel .carousel-control-next-icon {
+  width: 18px;
+  height: 18px;
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,.4));
+}
+
+:host ::ng-deep .mc-future-carousel .carousel-indicators {
+  z-index: 5;
+  justify-content: flex-end;
+  right: 16px;
+  left: auto;
+  bottom: 9px;
+  margin: 0;
+}
+
+:host ::ng-deep .mc-future-carousel .carousel-indicators [data-mdb-target],
+:host ::ng-deep .mc-future-carousel .carousel-indicators button {
+  width: 7px;
+  height: 7px;
+  margin: 0 3px;
+  border: none;
+  border-radius: 50%;
+  background: #dcefff;
+  opacity: .45;
+}
+
+:host ::ng-deep .mc-future-carousel .carousel-indicators .active {
+  opacity: 1;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(178,228,255,.22);
+}
+
+@media (max-width: 700px) {
+  .mc-slider-shell {
+    padding: 5px;
+    margin-bottom: 14px;
+    border-radius: 15px;
+  }
+  .mc-slider-frame { border-radius: 11px; }
+  .mc-slide {
+    aspect-ratio: 16 / 8;
+    min-height: 155px;
+    max-height: none;
+  }
+  .mc-slide-caption { left: 14px; right: 52px; bottom: 14px; gap: 5px; }
+  .mc-slide-kicker { font-size: 13px; letter-spacing: .65px; }
+  .mc-slide-title { font-size: 18px; }
+  :host ::ng-deep .mc-future-carousel .carousel-control-prev,
+  :host ::ng-deep .mc-future-carousel .carousel-control-next {
+    width: 26px;
+    height: 35px;
+    margin-top: -17px;
+    border-radius: 9px;
+  }
+  :host ::ng-deep .mc-future-carousel .carousel-control-prev { left: 6px; }
+  :host ::ng-deep .mc-future-carousel .carousel-control-next { right: 6px; }
+  :host ::ng-deep .mc-future-carousel .carousel-indicators { right: 10px; bottom: 5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-slide .img-slider,
+  :host ::ng-deep .mc-future-carousel .carousel-control-prev,
+  :host ::ng-deep .mc-future-carousel .carousel-control-next { transition: none !important; }
+  .mc-slider-frame:hover .mc-slide .img-slider { transform: none; }
+}
+
+/* PREMIUM 1.7 · Fotogramma REALE della cascata delle Gole del Lacerno.
+   Nessuno stiramento, nessun riempimento artificiale o sfocato.
+   L'originale è più alto del riquadro panoramico: la vista viene ritagliata
+   verticalmente con object-fit: cover, mantenendo invariata la proporzione. */
+.mc-slide--lacerno {
+  background: #152d2b;
+}
+
+.mc-slide--lacerno > .img-slider {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 58% !important;
+}

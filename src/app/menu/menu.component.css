@@ -724,3 +724,101 @@
     font-size: 26px !important;
   }
 }
+
+
+/* ============================================================
+   METEO CAMPOLI PREMIUM 4.5 - MENU MOBILE PIU' USABILE
+   Desktop invariato (24px); smartphone e tablet fino a 1000px.
+   Mantiene otto voci in riga e dropdown senza scroll interno.
+   ============================================================ */
+@media (max-width: 1000px) {
+  /* Voci principali più leggibili, senza toccare la versione desktop */
+  .mc-nav-v2 .btn-group-vertical > .btn-pulup,
+  .mc-nav-v2 .mc-menu-label {
+    font-size: 27px !important;
+  }
+
+  .mc-nav-v2 .mc-menu-icon {
+    font-size: 28px !important;
+  }
+
+  /* Maggiore separazione testo/freccia e area di tocco più alta */
+  .mc-nav-v2 .btn-group-vertical > .btn-puldown {
+    margin-top: 13px !important;
+    min-height: 42px;
+    height: 42px;
+    padding-bottom: 4px;
+    touch-action: manipulation;
+  }
+
+  .mc-nav-v2 .btn-puldown .arrow {
+    font-size: 30px !important;
+  }
+
+  .mc-nav-v2 .btn-group-vertical > .btn-pulup {
+    gap: 8px;
+    touch-action: manipulation;
+  }
+
+  /* Sottomenu: voce intera più facile da selezionare col dito */
+  .mc-nav-v2 .dropdown-menu > li > a {
+    font-size: 26px !important;
+    min-height: 50px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    touch-action: manipulation;
+  }
+}
+
+/* La vecchia media query da 560px non deve rimpicciolire il menu. */
+@media (max-width: 560px) {
+  .mc-nav-v2 .btn-group-vertical > .btn-pulup,
+  .mc-nav-v2 .mc-menu-label { font-size: 27px !important; }
+  .mc-nav-v2 .mc-menu-icon { font-size: 28px !important; }
+  .mc-nav-v2 .btn-puldown .arrow { font-size: 30px !important; }
+  .mc-nav-v2 .btn-group-vertical > .btn-puldown {
+    margin-top: 13px !important;
+    height: 42px;
+    min-height: 42px;
+  }
+  .mc-nav-v2 .dropdown-menu > li > a { font-size: 26px !important; }
+}
+
+/* ============================================================
+   METEO CAMPOLI PREMIUM 4.6 - PULSANTE MOBILE PIU' ALTO
+   Espande la zona superiore del pulsante: più respiro sopra
+   l'icona, lasciando IDENTICA la distanza testo/freccia (13px).
+   Desktop e dimensioni dei caratteri rimangono invariati.
+   ============================================================ */
+@media (max-width: 1000px) {
+  .mc-nav-v2 .btn-group-vertical > .btn-pulup {
+    min-height: 94px;
+    padding-top: 15px;
+    padding-bottom: 3px;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 560px) {
+  .mc-nav-v2 .btn-group-vertical > .btn-pulup {
+    min-height: 94px;
+    padding-top: 15px;
+    padding-bottom: 3px;
+  }
+}
+
+/* ============================================================
+   PREMIUM 4.7 - MOBILE: +1px SULLE VOCI E SULLE ICONE
+   Schermi fino a 1000px: testo menu 28px, icone 29px.
+   Desktop, frecce, dropdown e spaziature invariati.
+   ============================================================ */
+@media (max-width: 1000px) {
+  .mc-nav-v2 .btn-group-vertical > .btn-pulup,
+  .mc-nav-v2 .mc-menu-label {
+    font-size: 28px !important;
+  }
+
+  .mc-nav-v2 .mc-menu-icon {
+    font-size: 29px !important;
+  }
+}
