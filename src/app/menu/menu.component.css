@@ -1,4 +1,726 @@
+/* METEO CAMPOLI · NAV 3.3 PREMIUM - GLASS BLU, TESTI GRANDI, DROPDOWN COERENTI
+   Solo per il componente menu. Angular 14, Bootstrap dropdown e FA4.
+   Non modifica styles.css, html { zoom }, header o altri componenti. */
 
-.arrow {
-  font-size: 24px;
+/* Il menu deve stare in un livello superiore allo slider che segue.
+   Senza questo, il backdrop-filter/isolation della barra crea un contesto
+   di sovrapposizione e il dropdown viene coperto dalle immagini. */
+:host {
+  display: block;
+  position: relative;
+  z-index: 5000;
+  overflow: visible;
+}
+
+.mc-nav-v2.menu {
+  width: 100%;
+  height: auto !important;
+  min-height: 110px;
+  padding: 8px 10px;
+  margin: 0 auto 18px;
+  box-sizing: border-box;
+  border: 1px solid rgba(255,255,255,.88);
+  border-radius: 16px;
+  background: linear-gradient(115deg, rgba(11,55,117,.96), rgba(26,100,183,.96) 50%, rgba(13,66,143,.96));
+  box-shadow: 0 7px 22px rgba(5,43,102,.20), inset 0 1px 0 rgba(255,255,255,.22);
+  overflow: visible;
+  cursor: default;
+}
+
+.mc-nav-v2 .mc-nav-items {
+  display: grid;
+  grid-template-columns: 1.15fr 1.19fr 1.29fr 1.07fr .98fr .93fr 1fr .99fr;
+  gap: 2px;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+.mc-nav-v2 .btn-group-vertical {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  margin: 0 !important;
+  border-radius: 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  transition: background-color .16s ease, border-color .16s ease;
+}
+
+.mc-nav-v2 .btn-group-vertical + .btn-group-vertical::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: -3px;
+  width: 1px;
+  background: rgba(234,249,255,.19);
+  pointer-events: none;
+}
+
+.mc-nav-v2 .btn-group-vertical:hover,
+.mc-nav-v2 .btn-group-vertical:focus-within,
+.mc-nav-v2 .btn-group-vertical.open,
+.mc-nav-v2 .btn-group-vertical.show {
+  z-index: 30;
+  border-color: rgba(179,224,255,.33);
+  background: rgba(255,255,255,.12);
+}
+
+.mc-nav-v2 .btn-group-vertical > .btn-pulup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 76px;
+  margin: 0;
+  padding: 10px 1px 3px;
+  border: 0 !important;
+  border-radius: 9px 9px 0 0;
+  background: transparent !important;
+  box-shadow: none;
+  color: #fff !important;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 23px !important;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.35px;
+  text-decoration: none !important;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.mc-nav-v2 .mc-menu-icon {
+  flex: 0 0 auto;
+  font-size: 27px !important;
+  line-height: 1.1;
+  color: #bfeaff;
+  text-shadow: 0 1px 6px rgba(0,0,0,.12);
+}
+
+/* Il carattere deve rimanere dentro ciascuna sezione anche con lo zoom globale a 0.7. */
+.mc-nav-v2 .mc-menu-label {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  text-align: center;
+  font-size: 23px !important;
+  line-height: 1.15;
+  white-space: nowrap;
+  letter-spacing: -.55px;
+}
+
+.mc-nav-v2 .btn-group-vertical > .btn-puldown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 25px;
+  min-height: 25px;
+  margin: 0 !important;
+  padding: 0 0 5px;
+  border: 0 !important;
+  border-radius: 0 0 9px 9px;
+  background: transparent !important;
+  box-shadow: none;
+  color: #ccecff;
+  transition: color .15s ease;
+}
+
+.mc-nav-v2 .btn-group-vertical > .btn-puldown:hover { color: #fff; }
+.mc-nav-v2 .btn-puldown .arrow { font-size: 28px !important; line-height: 1; transition: transform .16s ease; }
+.mc-nav-v2 .btn-group-vertical.open .arrow,
+.mc-nav-v2 .btn-group-vertical.show .arrow { transform: rotate(180deg); }
+
+/* Sottomenu: stesso gradiente della barra principale e testi bianchi */
+.mc-nav-v2 .btn-group-vertical > .dropdown-menu {
+  top: calc(100% + 8px);
+  left: 0;
+  right: auto;
+  min-width: 335px;
+  max-width: min(445px, 86vw);
+  max-height: min(66vh, 650px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(210,239,255,.85) rgba(12,56,117,.28);
+  margin: 0;
+  padding: 10px;
+  border: 1px solid rgba(201,233,255,.38);
+  border-radius: 14px;
+  background: linear-gradient(115deg, rgba(11,55,117,.98), rgba(26,100,183,.98) 50%, rgba(13,66,143,.98));
+  box-shadow: 0 18px 38px rgba(6,34,78,.34), inset 0 1px 0 rgba(255,255,255,.15);
+  color: #fff;
+  z-index: 1060;
+}
+
+.mc-nav-v2 .btn-group-vertical > .dropdown-menu::-webkit-scrollbar { width: 10px; }
+.mc-nav-v2 .btn-group-vertical > .dropdown-menu::-webkit-scrollbar-track { background: rgba(255,255,255,.08); border-radius: 20px; }
+.mc-nav-v2 .btn-group-vertical > .dropdown-menu::-webkit-scrollbar-thumb { background: rgba(208,238,255,.70); border-radius: 20px; border: 2px solid transparent; background-clip: padding-box; }
+
+.mc-nav-v2 .dropdown-menu::before {
+  content: '';
+  display: block;
+  height: 9px;
+  margin: -10px -10px 8px;
+  border-radius: 14px 14px 0 0;
+  background: linear-gradient(90deg, rgba(173,231,255,.9), rgba(255,255,255,.42), rgba(173,231,255,.9));
+  opacity: .55;
+}
+
+.mc-nav-v2 .dropdown-menu > li:not(.divider) { position: relative; }
+.mc-nav-v2 .dropdown-menu > li:not(.divider)::before {
+  content: '';
+  position: absolute;
+  left: 13px;
+  top: 21px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #9edcff;
+  box-shadow: 0 0 8px rgba(158,220,255,.45);
+  pointer-events: none;
+}
+.mc-nav-v2 .dropdown-menu > li:hover::before,
+.mc-nav-v2 .dropdown-menu > li:focus-within::before { background: #fff; box-shadow: 0 0 10px rgba(255,255,255,.55); }
+
+.mc-nav-v2 .dropdown-menu > li > a {
+  display: block;
+  height: auto !important;
+  min-height: 44px;
+  padding: 11px 12px 11px 26px;
+  border-radius: 9px;
+  background: transparent !important;
+  color: #fff !important;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 22px !important;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-decoration: none;
+  text-align: left;
+  transition: background-color .16s ease, padding-left .16s ease;
+}
+.mc-nav-v2 .dropdown-menu > li > a:hover,
+.mc-nav-v2 .dropdown-menu > li > a:focus {
+  background: rgba(255,255,255,.14) !important;
+  color: #fff !important;
+  padding-left: 30px;
+}
+.mc-nav-v2 .dropdown-menu .divider { height: 1px; margin: 4px 10px; background: rgba(227,244,255,.18); }
+.mc-nav-v2 .dropdown-menu .img-new { margin-left: 6px; vertical-align: middle; }
+
+.mc-nav-v2 a:focus-visible,
+.mc-nav-v2 button:focus-visible { outline: 2px solid #b8efff !important; outline-offset: 1px; }
+
+/* Gli ultimi menu si aprono verso sinistra per non uscire dal layout */
+.mc-nav-v2 .btn-group-vertical:nth-last-child(-n+3) > .dropdown-menu { left: auto; right: 0; }
+
+/* Sotto ~1000px del layout effettivo: due righe leggibili */
+@media (max-width: 1000px) {
+  .mc-nav-v2 .mc-nav-items { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+  .mc-nav-v2 .btn-group-vertical:nth-child(4n+1) > .dropdown-menu { left: 0; right: auto; }
+  .mc-nav-v2 .btn-group-vertical:nth-child(4n) > .dropdown-menu { left: auto; right: 0; }
+  .mc-nav-v2 .btn-group-vertical:nth-child(5)::before { display: none; }
+}
+
+@media (max-width: 560px) {
+  .mc-nav-v2.menu { padding: 7px; border-radius: 12px; }
+  .mc-nav-v2 .mc-nav-items { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .mc-nav-v2 .btn-group-vertical:nth-child(odd) > .dropdown-menu { left: 0; right: auto; }
+  .mc-nav-v2 .btn-group-vertical:nth-child(even) > .dropdown-menu { left: auto; right: 0; }
+  .mc-nav-v2 .btn-group-vertical:nth-child(odd)::before { display: none; }
+  .mc-nav-v2 .btn-group-vertical > .btn-pulup,
+  .mc-nav-v2 .mc-menu-label { font-size: 23px !important; }
+  .mc-nav-v2 .btn-group-vertical > .dropdown-menu {
+    min-width: 0;
+    width: min(390px, 90vw);
+    max-width: 90vw;
+    max-height: 58vh;
+  }
+  .mc-nav-v2 .dropdown-menu > li > a { font-size: 19px !important; }
+}
+
+@media (min-width: 1001px) and (max-width: 1160px) {
+  .mc-nav-v2 .mc-menu-label { font-size: 23px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-nav-v2 .btn-group-vertical,
+  .mc-nav-v2 .btn-puldown { transition: none; }
+}
+
+
+/* ==========================================================
+   PREMIUM 3.3 - FINITURE GLASS & INTERAZIONI
+   Sovrascrive SOLO il componente menu, NON il CSS globale.
+   Mantiene: etichette 23px desktop, icone 27px, frecce 21px,
+   sottomenu blu e tutti i breakpoint della versione 3.2.
+   ========================================================== */
+
+/* Vetro satinato e luce interna molto leggera */
+.mc-nav-v2.menu {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.105), transparent 47%),
+    linear-gradient(115deg, rgba(9,51,109,.96), rgba(22,96,178,.95) 50%, rgba(9,58,132,.97));
+  border-color: rgba(222,246,255,.82);
+  box-shadow: 0 12px 28px rgba(4,31,79,.24),
+  inset 0 1px 0 rgba(255,255,255,.36),
+  inset 0 -1px 0 rgba(5,29,76,.22);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  backdrop-filter: blur(10px) saturate(120%);
+}
+
+/* Sottile riflesso nella parte alta della navigazione */
+.mc-nav-v2.menu::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  top: 3px;
+  left: 19px;
+  right: 19px;
+  height: 1px;
+  background: linear-gradient(90deg,transparent,rgba(215,247,255,.68),transparent);
+  pointer-events: none;
+}
+.mc-nav-v2 .mc-nav-items { position: relative; z-index: 1; }
+
+/* Hover e menu aperto: illuminazione elegante ma contenuta */
+.mc-nav-v2 .btn-group-vertical:hover,
+.mc-nav-v2 .btn-group-vertical:focus-within {
+  background: linear-gradient(180deg,rgba(191,235,255,.17),rgba(255,255,255,.055));
+  border-color: rgba(197,241,255,.36);
+  box-shadow: inset 0 1px 0 rgba(245,253,255,.2);
+}
+.mc-nav-v2 .btn-group-vertical.open,
+.mc-nav-v2 .btn-group-vertical.show {
+  background: linear-gradient(180deg,rgba(115,205,255,.28),rgba(40,132,222,.14));
+  border-color: rgba(198,241,255,.72);
+  box-shadow: 0 0 0 1px rgba(149,218,255,.16),
+  inset 0 -3px 0 rgba(190,237,255,.9),
+  0 0 18px rgba(80,182,249,.16);
+}
+.mc-nav-v2 .btn-group-vertical > .btn-pulup,
+.mc-nav-v2 .mc-menu-label { color: #fff !important; }
+.mc-nav-v2 .mc-menu-label { font-size: 23px !important; }
+.mc-nav-v2 .mc-menu-icon {
+  color: #cdf1ff;
+  text-shadow: 0 0 9px rgba(150,224,255,.36);
+  transition: color .18s ease, transform .18s ease;
+}
+.mc-nav-v2 .btn-group-vertical:hover .mc-menu-icon,
+.mc-nav-v2 .btn-group-vertical.open .mc-menu-icon,
+.mc-nav-v2 .btn-group-vertical.show .mc-menu-icon {
+  color: #fff;
+  transform: translateY(-1px);
+}
+.mc-nav-v2 .btn-puldown .arrow {
+  color: #d2efff;
+  filter: drop-shadow(0 0 4px rgba(120,215,255,.28));
+}
+
+/* Dropdown dello stesso blu, con riflesso e bordo satinato */
+.mc-nav-v2 .btn-group-vertical > .dropdown-menu {
+  border: 1px solid rgba(205,239,255,.62);
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.12),transparent 34%),
+    linear-gradient(120deg,rgba(9,49,108,.985),rgba(23,99,181,.985) 52%,rgba(11,59,135,.985));
+  box-shadow: 0 22px 46px rgba(3,29,75,.37),
+  0 4px 10px rgba(3,29,75,.16),
+  inset 0 1px 0 rgba(255,255,255,.30);
+  -webkit-backdrop-filter: blur(12px) saturate(125%);
+  backdrop-filter: blur(12px) saturate(125%);
+}
+.mc-nav-v2 .dropdown-menu > li > a {
+  color: #fff !important;
+  text-shadow: 0 1px 0 rgba(4,29,72,.18);
+  transition: background .16s ease, padding-left .16s ease, box-shadow .16s ease;
+}
+.mc-nav-v2 .dropdown-menu > li > a:hover,
+.mc-nav-v2 .dropdown-menu > li > a:focus {
+  color: #fff !important;
+  background: linear-gradient(90deg,rgba(153,219,255,.23),rgba(255,255,255,.10)) !important;
+  box-shadow: inset 3px 0 0 #b8efff;
+}
+.mc-nav-v2 .dropdown-menu > li:not(.divider)::before {
+  background: #9be5ff;
+}
+.mc-nav-v2 .dropdown-menu .divider {
+  background: rgba(225,246,255,.20);
+}
+
+/* Specificità mobile: non rimpicciolire il menu rispetto alla 3.2 */
+@media (max-width: 1000px) {
+  .mc-nav-v2 .mc-menu-label { font-size: 23px !important; }
+}
+@media (max-width: 560px) {
+  .mc-nav-v2 .mc-menu-label { font-size: 23px !important; }
+  .mc-nav-v2 .btn-group-vertical > .dropdown-menu {
+    max-width: calc(100vw - 24px);
+    width: min(390px, calc(100vw - 24px));
+  }
+}
+@media (min-width: 1001px) and (max-width: 1160px) {
+  .mc-nav-v2 .mc-menu-label { font-size: 23px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mc-nav-v2 .mc-menu-icon,
+  .mc-nav-v2 .dropdown-menu > li > a { transition: none; }
+}
+
+
+/* ==========================================================
+   FIX PREMIUM 3.4 - MENU SOPRA SLIDER / CAROUSEL
+   ========================================================== */
+.mc-nav-v2.menu {
+  position: relative;
+  z-index: 5001;
+  overflow: visible !important;
+}
+.mc-nav-v2 .mc-nav-items {
+  position: relative;
+  z-index: 1;
+  overflow: visible !important;
+}
+.mc-nav-v2 .btn-group-vertical.open,
+.mc-nav-v2 .btn-group-vertical.show,
+.mc-nav-v2 .btn-group-vertical:focus-within {
+  z-index: 5002;
+}
+.mc-nav-v2 .btn-group-vertical > .dropdown-menu {
+  z-index: 5003 !important;
+}
+
+
+/* ==========================================================
+   PREMIUM 3.5 - SPAZIO FRA ETICHETTA E FRECCIA
+   Stesse proporzioni e lo stesso stile su desktop e mobile.
+   Mantiene tutte le correzioni z-index della 3.4.
+   ========================================================== */
+.mc-nav-v2 .btn-group-vertical > .btn-puldown {
+  /* Distanzia la freccia dalla scritta senza spostare l'icona sopra */
+  margin-top: 9px !important;
+  height: 29px;
+  min-height: 29px;
+  padding: 0 0 5px;
+}
+
+.mc-nav-v2 .btn-puldown .arrow {
+  font-size: 28px !important;
+}
+
+/* Evita il rimpicciolimento delle etichette negli stili responsive precedenti. */
+@media (max-width: 1000px) {
+  .mc-nav-v2 .mc-menu-label { font-size: 23px !important; }
+  .mc-nav-v2 .btn-group-vertical > .btn-puldown {
+    margin-top: 9px !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .mc-nav-v2 .mc-menu-label { font-size: 23px !important; }
+  .mc-nav-v2 .mc-menu-icon { font-size: 27px !important; }
+  .mc-nav-v2 .btn-puldown .arrow { font-size: 28px !important; }
+  .mc-nav-v2 .btn-group-vertical > .btn-puldown {
+    margin-top: 9px !important;
+    height: 29px;
+    min-height: 29px;
+  }
+}
+
+/* ==========================================================
+   PREMIUM 3.6 - TUTTE LE VOCI DEL SOTTOMENU VISIBILI
+   Niente scroll dentro i dropdown, anche su tablet/mobile.
+   Se un sottomenu supera l'altezza dello schermo, si scorre
+   normalmente la pagina (non il riquadro del sottomenu).
+   ========================================================== */
+.mc-nav-v2 .btn-group-vertical > .dropdown-menu {
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible !important;
+  scrollbar-width: none;
+}
+
+/* Mantiene il menu aperto al di sopra di slider e contenuti. */
+.mc-nav-v2 .btn-group-vertical.open,
+.mc-nav-v2 .btn-group-vertical.show,
+.mc-nav-v2 .btn-group-vertical:focus-within {
+  z-index: 5002;
+}
+
+@media (max-width: 1000px) {
+  .mc-nav-v2 .btn-group-vertical > .dropdown-menu {
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .mc-nav-v2 .btn-group-vertical > .dropdown-menu {
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+}
+
+/* ============================================================
+   PREMIUM 3.7 · MOBILE COME DESKTOP: SEMPRE OTTO VOCI IN RIGA
+   Sostituisce i vecchi breakpoint 4/2 colonne senza modificare
+   il layout globale di Meteo Campoli o le dimensioni desktop.
+   ============================================================ */
+
+@media (max-width: 1000px) {
+  .mc-nav-v2.menu {
+    width: 100%;
+    min-width: 0;
+    height: auto !important;
+    min-height: 0;
+    padding: 6px 5px;
+    overflow: visible !important;
+  }
+
+  .mc-nav-v2 .mc-nav-items {
+    /* Anche tablet e smartphone: medesimo ordine in UNA riga. */
+    grid-template-columns: 1.15fr 1.19fr 1.29fr 1.07fr .98fr .93fr 1fr .99fr !important;
+    gap: 1px;
+    width: 100%;
+  }
+
+  .mc-nav-v2 .btn-group-vertical {
+    min-width: 0;
+    margin: 0 !important;
+  }
+
+  .mc-nav-v2 .btn-group-vertical + .btn-group-vertical::before {
+    display: block;
+    top: 12%;
+    bottom: 12%;
+    left: -1px;
+  }
+
+  .mc-nav-v2 .btn-group-vertical:nth-child(5)::before,
+  .mc-nav-v2 .btn-group-vertical:nth-child(odd)::before {
+    display: block;
+  }
+
+  .mc-nav-v2 .btn-group-vertical > .btn-pulup {
+    min-height: 0;
+    padding: 6px 0 2px;
+    gap: 4px;
+    line-height: 1.12;
+    font-size: 23px !important;
+    white-space: nowrap;
+  }
+
+  .mc-nav-v2 .mc-menu-label {
+    width: 100%;
+    font-size: 23px !important;
+    letter-spacing: -0.35px;
+    white-space: nowrap;
+  }
+
+  .mc-nav-v2 .mc-menu-icon {
+    font-size: clamp(14px, 2.6vw, 27px) !important;
+  }
+
+  .mc-nav-v2 .btn-group-vertical > .btn-puldown {
+    height: clamp(15px, 2.9vw, 29px);
+    min-height: clamp(15px, 2.9vw, 29px);
+    margin-top: 5px !important;
+    padding-bottom: 2px;
+  }
+
+  .mc-nav-v2 .btn-puldown .arrow {
+    font-size: 28px !important;
+  }
+
+  /* Ripristina i dropdown blu originali: nessuno scroll interno. */
+  .mc-nav-v2 .btn-group-vertical > .dropdown-menu {
+    min-width: 0;
+    width: min(335px, calc(100vw - 20px));
+    max-width: calc(100vw - 20px);
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    transform: none !important;
+    font-size: 22px;
+  }
+
+  /* I primi menu si allineano a sinistra, gli ultimi a destra. */
+  .mc-nav-v2 .btn-group-vertical:nth-child(-n+4) > .dropdown-menu {
+    left: 0 !important;
+    right: auto !important;
+  }
+  .mc-nav-v2 .btn-group-vertical:nth-child(n+5) > .dropdown-menu {
+    left: auto !important;
+    right: 0 !important;
+  }
+
+  .mc-nav-v2 .dropdown-menu > li > a {
+    font-size: 22px !important; /* Dimensione che hai scelto tu. */
+  }
+}
+
+/* Schermi telefonici: sempre 8 colonne, non 2. */
+@media (max-width: 560px) {
+  .mc-nav-v2 .mc-nav-items {
+    grid-template-columns: 1.15fr 1.19fr 1.29fr 1.07fr .98fr .93fr 1fr .99fr !important;
+    gap: 0;
+  }
+  .mc-nav-v2 .mc-menu-label {
+    font-size: 23px !important;
+    letter-spacing: -0.45px;
+  }
+  .mc-nav-v2 .btn-group-vertical > .btn-pulup {
+    font-size: 23px !important;
+  }
+  .mc-nav-v2 .mc-menu-icon {
+    font-size: clamp(14px, 3.8vw, 20px) !important;
+  }
+  .mc-nav-v2 .btn-group-vertical > .btn-puldown {
+    margin-top: 9px !important;
+    height: 34px;
+    min-height: 34px;
+    padding-bottom: 3px;
+  }
+  .mc-nav-v2 .btn-puldown .arrow {
+    font-size: 28px !important;
+  }
+  .mc-nav-v2 .btn-group-vertical > .dropdown-menu {
+    width: min(335px, calc(100vw - 20px));
+    max-width: calc(100vw - 20px);
+    max-height: none !important;
+    transform: none !important;
+    overflow: visible !important;
+  }
+  .mc-nav-v2 .dropdown-menu > li > a {
+    font-size: 22px !important;
+  }
+}
+
+/* ==========================================================
+   PREMIUM 3.8 - CARATTERI E FRECCE FISSI SU OGNI SCHERMO
+   Le 8 sezioni restano su una sola riga come nella 3.7.
+   Non modifica la dimensione delle voci dei sottomenu (22px).
+   ========================================================== */
+.mc-nav-v2 .btn-group-vertical > .btn-pulup,
+.mc-nav-v2 .mc-menu-label {
+  font-size: 23px !important;
+}
+.mc-nav-v2 .btn-puldown .arrow {
+  font-size: 28px !important;
+}
+@media (max-width: 1000px) {
+  .mc-nav-v2 .btn-group-vertical > .btn-pulup,
+  .mc-nav-v2 .mc-menu-label { font-size: 23px !important; }
+  .mc-nav-v2 .btn-puldown .arrow { font-size: 28px !important; }
+  .mc-nav-v2 .btn-group-vertical > .btn-puldown {
+    min-height: 34px;
+    height: 34px;
+    margin-top: 9px !important;
+  }
+}
+
+/* ============================================================
+   METEO CAMPOLI PREMIUM 4.0 - DIMENSIONI UNIFORMI
+   Etichette principali e sottomenu: 25px su desktop e mobile.
+   Icone sopra: 26px su desktop e mobile.
+   Frecce: 28px (come la versione 3.8).
+   Queste regole prevalgono sulle media query precedenti senza
+   modificare disposizione, sfondo, colori o comportamento dropdown.
+   ============================================================ */
+.mc-nav-v2 .btn-group-vertical > .btn-pulup,
+.mc-nav-v2 .mc-menu-label {
+  font-size: 25px !important;
+}
+
+.mc-nav-v2 .mc-menu-icon {
+  font-size: 26px !important;
+}
+
+.mc-nav-v2 .dropdown-menu > li > a {
+  font-size: 25px !important;
+}
+
+.mc-nav-v2 .btn-puldown .arrow {
+  font-size: 28px !important;
+}
+
+/* Evita che la vecchia riduzione delle icone in mobile vinca
+   e mantiene le stesse misure a tutte le larghezze. */
+@media (max-width: 1000px) {
+  .mc-nav-v2 .btn-group-vertical > .btn-pulup,
+  .mc-nav-v2 .mc-menu-label,
+  .mc-nav-v2 .dropdown-menu > li > a {
+    font-size: 25px !important;
+  }
+  .mc-nav-v2 .mc-menu-icon {
+    font-size: 26px !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .mc-nav-v2 .btn-group-vertical > .btn-pulup,
+  .mc-nav-v2 .mc-menu-label,
+  .mc-nav-v2 .dropdown-menu > li > a {
+    font-size: 25px !important;
+  }
+  .mc-nav-v2 .mc-menu-icon {
+    font-size: 26px !important;
+  }
+}
+
+/* PREMIUM 4.1 - SOLO MOBILE: +3px TRA ICONA E TESTO.
+   Non modifica la distanza dalla freccia e nessun'altra misura. */
+@media (max-width: 1000px) {
+  .mc-nav-v2 .btn-group-vertical > .btn-pulup {
+    gap: 7px;
+  }
+}
+
+/* ============================================================
+   PREMIUM 4.2 - BIANCO MORBIDO, PIU' RIPOSANTE
+   Solo colore del testo: proporzioni e layout 4.1 invariati.
+   ============================================================ */
+.mc-nav-v2 .btn-group-vertical > .btn-pulup,
+.mc-nav-v2 .mc-menu-label,
+.mc-nav-v2 .btn-group-vertical > .btn-pulup:hover,
+.mc-nav-v2 .btn-group-vertical > .btn-pulup:focus,
+.mc-nav-v2 .btn-group-vertical > .btn-pulup:active {
+  color: #f3f3f3 !important;
+}
+
+.mc-nav-v2 .dropdown-menu > li > a,
+.mc-nav-v2 .dropdown-menu > li > a:hover,
+.mc-nav-v2 .dropdown-menu > li > a:focus,
+.mc-nav-v2 .dropdown-menu > li > a:active {
+  color: #f3f3f3 !important;
+}
+
+/* ============================================================
+   METEO CAMPOLI PREMIUM 4.4 - FONT MENU PRINCIPALE
+   Base: CSS personale allegato il 26/11/2026.
+   PC: 24px (-1px). Mobile/tablet: 26px (+1px).
+   Solo voci del menu principale: dropdown 25px invariati.
+   ============================================================ */
+@media (min-width: 1001px) {
+  .mc-nav-v2 .btn-group-vertical > .btn-pulup,
+  .mc-nav-v2 .mc-menu-label {
+    font-size: 24px !important;
+  }
+}
+
+@media (max-width: 1000px) {
+  .mc-nav-v2 .btn-group-vertical > .btn-pulup,
+  .mc-nav-v2 .mc-menu-label {
+    font-size: 26px !important;
+  }
 }

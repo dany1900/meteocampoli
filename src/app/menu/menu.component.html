@@ -1,8 +1,8 @@
-<div class="menu">
-  <div class="col-sm-12 col-md-12 col-lg-12 col-xs-12">
+<nav class="menu mc-nav-v2" aria-label="Navigazione principale Meteo Campoli">
+  <div class="mc-nav-items">
     <div class="btn-group-vertical">
-      <a type="button" class="btn btn-pulup" routerLink="dati-attuali/stazione-prato" title="Dati Attuali">Dati Attuali</a>
-      <button type="button" class="btn btn-puldown" aria-label="dropdown" data-toggle="dropdown" data-display="static">
+      <a type="button" class="btn btn-pulup" routerLink="dati-attuali/stazione-prato" title="Dati Attuali"><i class="fa fa-thermometer-half mc-menu-icon" aria-hidden="true"></i><span class="mc-menu-label">Dati Attuali</span></a>
+      <button type="button" class="btn btn-puldown" aria-label="Apri sottomenu Dati Attuali" data-toggle="dropdown" data-display="static">
         <i class="fa fa-caret-down arrow"></i>
       </button>
       <ul class="dropdown-menu" role="menu">
@@ -65,8 +65,8 @@
     <!-- Large button group -->
     <div class="btn-group-vertical">
       <a type="button" class="btn btn-pulup" routerLink="riepilogo"
-         title="Statistiche Complessive">Statistiche</a>
-      <button type="button" class="btn btn-puldown" aria-label="dropdown" data-display="static" data-toggle="dropdown">
+         title="Statistiche Complessive"><i class="fa fa-bar-chart mc-menu-icon" aria-hidden="true"></i><span class="mc-menu-label">Statistiche</span></a>
+      <button type="button" class="btn btn-puldown" aria-label="Apri sottomenu Statistiche" data-display="static" data-toggle="dropdown">
         <i class="fa fa-caret-down arrow"></i>
       </button>
       <ul class="dropdown-menu" role="menu">
@@ -139,8 +139,8 @@
     <!-- Large button group -->
     <div class="btn-group-vertical">
       <a type="button" class="btn btn-pulup " [routerLink]="['/stazioni-meteo/generale']"
-         title="Temperature Limitrofe">Temperature </a>
-      <button type="button" class="btn btn-puldown" aria-label="dropdown" data-display="static" data-toggle="dropdown">
+         title="Temperature Limitrofe"><i class="fa fa-sun-o mc-menu-icon" aria-hidden="true"></i><span class="mc-menu-label">Temperature</span></a>
+      <button type="button" class="btn btn-puldown" aria-label="Apri sottomenu Temperature" data-display="static" data-toggle="dropdown">
         <i class="fa fa-caret-down arrow"></i>
       </button>
       <ul class="dropdown-menu" role="menu">
@@ -177,8 +177,8 @@
 
     <!-- Large button group -->
     <div class="btn-group-vertical">
-      <a type="button" class="btn btn-pulup " routerLink="previsioni" title="Previsioni Meteo">Previsioni </a>
-      <button type="button" class="btn btn-puldown " aria-label="dropdown" data-display="static" data-toggle="dropdown">
+      <a type="button" class="btn btn-pulup " routerLink="previsioni" title="Previsioni Meteo"><i class="fa fa-cloud mc-menu-icon" aria-hidden="true"></i><span class="mc-menu-label">Previsioni</span></a>
+      <button type="button" class="btn btn-puldown " aria-label="Apri sottomenu Previsioni" data-display="static" data-toggle="dropdown">
         <i class="fa fa-caret-down arrow"></i>
       </button>
       <ul class="dropdown-menu" role="menu">
@@ -211,7 +211,7 @@
                title="carte anomalie" target="_blank" rel="noreferrer">Anomalie ISAC</a></li>
         <li class="divider"></li>
         <li><a  routerLink="previsioni/gfs/500Hpa"
-               title="confronto modelli"  rel="noreferrer">Confronto Modelli</a></li>
+                title="confronto modelli"  rel="noreferrer">Confronto Modelli</a></li>
         <li class="divider"></li>
         <li><a routerLink="previsioni/bollettino-meteo" title="bollettino meteo">Bollettino Meteo <img
           src="../../assets/img/new.gif"
@@ -226,8 +226,8 @@
 
     <!-- Large button group -->
     <div class="btn-group-vertical">
-      <a type="button" class="btn btn-pulup " routerLink="webcam/montagna/lazio" title="WebCam">WebCam</a>
-      <button type="button" class="btn btn-puldown " aria-label="dropdown" data-display="static" data-toggle="dropdown">
+      <a type="button" class="btn btn-pulup " routerLink="webcam/montagna/lazio" title="WebCam"><i class="fa fa-video-camera mc-menu-icon" aria-hidden="true"></i><span class="mc-menu-label">WebCam</span></a>
+      <button type="button" class="btn btn-puldown " aria-label="Apri sottomenu WebCam" data-display="static" data-toggle="dropdown">
         <i class="fa fa-caret-down arrow"></i>
       </button>
       <ul class="dropdown-menu" role="menu">
@@ -249,8 +249,8 @@
 
     <!-- Large button group -->
     <div class="btn-group-vertical">
-      <a type="button" class="btn btn-pulup " routerLink="satellite/generale" title="Satellite">Satellite</a>
-      <button type="button" class="btn btn-puldown " aria-label="dropdown" data-display="static" data-toggle="dropdown">
+      <a type="button" class="btn btn-pulup " routerLink="satellite/generale" title="Satellite"><i class="fa fa-globe mc-menu-icon" aria-hidden="true"></i><span class="mc-menu-label">Satellite</span></a>
+      <button type="button" class="btn btn-puldown " aria-label="Apri sottomenu Satellite" data-display="static" data-toggle="dropdown">
         <i class="fa fa-caret-down arrow"></i>
       </button>
       <ul class="dropdown-menu" role="menu">
@@ -276,8 +276,8 @@
 
     <!-- Large button group -->
     <div class="btn-group-vertical">
-      <a type="button" class="btn btn-pulup " routerLink="terremoti/italia" title="Terremoti">Terremoti</a>
-      <button type="button" class="btn btn-puldown" aria-label="dropdown" data-display="static" data-toggle="dropdown">
+      <a type="button" class="btn btn-pulup " routerLink="terremoti/italia" title="Terremoti"><i class="fa fa-bolt mc-menu-icon" aria-hidden="true"></i><span class="mc-menu-label">Terremoti</span></a>
+      <button type="button" class="btn btn-puldown" aria-label="Apri sottomenu Terremoti" data-display="static" data-toggle="dropdown">
         <i class="fa fa-caret-down arrow"></i>
       </button>
       <ul class="dropdown-menu" role="menu">
@@ -292,8 +292,8 @@
     <!-- Large button group -->
     <div class="btn-group-vertical">
       <a type="button" class="btn btn-pulup " routerLink="info/articoli/meteo"
-         title="Info & Curiosita">Curiosita</a>
-      <button type="button" class="btn btn-puldown " aria-label="dropdown" data-display="static" data-toggle="dropdown">
+         title="Info & Curiosita"><i class="fa fa-lightbulb-o mc-menu-icon" aria-hidden="true"></i><span class="mc-menu-label">Curiosita</span></a>
+      <button type="button" class="btn btn-puldown " aria-label="Apri sottomenu Curiosita" data-display="static" data-toggle="dropdown">
         <i class="fa fa-caret-down arrow"></i>
       </button>
       <ul class="dropdown-menu" role="menu">
@@ -310,4 +310,4 @@
       </ul>
     </div>
   </div>
-</div>
+</nav>
