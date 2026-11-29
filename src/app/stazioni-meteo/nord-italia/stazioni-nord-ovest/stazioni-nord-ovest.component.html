@@ -41,7 +41,7 @@
     <label class="mc-check">
       <input type="checkbox" [checked]="soloRecenti"
              (change)="soloRecenti = $any($event.target).checked; aggiornaFiltri()">
-      Solo rilievi entro 60 minuti
+      Solo rilievi entro {{ sogliaMinuti }} minuti
     </label>
   </div>
 
@@ -73,7 +73,7 @@
         <span class="mc-summary-tag"><strong>Regione:</strong> {{ nomeRegioneSelezionata }}</span>
         <span class="mc-summary-tag"><strong>Provincia:</strong> {{ provinciaTesto }}</span>
         <span class="mc-summary-tag"><strong>Rete:</strong> {{ reteSelezionata === 'Tutte' ? 'Tutte le reti' : reteSelezionata }}</span>
-        <span class="mc-summary-tag" *ngIf="soloRecenti"><strong>Rilevazioni:</strong> ultimi 60 minuti</span>
+        <span class="mc-summary-tag" *ngIf="soloRecenti"><strong>Rilevazioni:</strong> ultimi {{ sogliaMinuti }} minuti</span>
         <span class="mc-summary-tag"><strong>Ordine:</strong> {{ etichettaOrdinamento }}</span>
         <span class="mc-summary-tag" *ngIf="filtroNumericoImpostato"><strong>Intervallo:</strong> {{ etichettaFiltroNumerico }}</span>
       </div>
@@ -90,13 +90,12 @@
     descrizione="Recupero i dati disponibili e preparo le stazioni ordinate e filtrabili.">
   </app-meteo-loading>
   <p class="mc-status-note mc-errore" *ngIf="erroreStazioni" role="alert">{{ erroreStazioni }}</p>
-  <p class="mc-status-note" *ngIf="avvisoStazioni" role="status">{{ avvisoStazioni }}</p>
   <div class="mc-info-note mc-info-note-local" *ngIf="locale">
     <span class="mc-info-note-title">Modalità locale</span> Snapshot storici di entrambe le reti, non osservazioni in tempo reale.
   </div>
-  <div class="mc-info-note mc-info-note-warning" *ngIf="usaCacheObsoleta">
+  <!--<div class="mc-info-note mc-info-note-warning" *ngIf="usaCacheObsoleta">
     <span class="mc-info-note-title">Cache obsoleta</span> Verifica l'orario del rilievo di ciascuna stazione.
-  </div>
+  </div>-->
   <div class="mc-info-note mc-info-note-warning" *ngIf="!soloRecenti && !locale">
     <span class="mc-info-note-title">Rilievi storici inclusi</span> Alcune rilevazioni potrebbero essere datate.
   </div>
@@ -105,7 +104,7 @@
     Nessuna stazione corrisponde ai filtri selezionati.
   </p>
 
-  <div class="mc-sticker-grid" *ngIf="!caricamentoStazioni && stazioniVisibili.length">
+  <div class="mc-sticker-grid" *ngIf="stazioniVisibili.length">
     <app-sticker-meteo *ngFor="let stazione of stazioniVisibili; trackBy: trackStazione"
                        [stazione]="stazione" [sogliaMinuti]="60">
     </app-sticker-meteo>

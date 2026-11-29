@@ -1,362 +1,117 @@
-<br>
-<app-meteo-loading
-  [loading]="imageLoader"
-  rete="MeteoNetwork Sicilia"
-  titolo="Caricamento stazioni in corso"
-  descrizione="Carico gli sticker meteorologici della Sicilia.">
-</app-meteo-loading>
 <div class="scroll-view"></div>
-<br>
-<app-italiameteo-stazioni
-  rete="mnw"
-  regione="Sicilia">
-</app-italiameteo-stazioni>
-<br>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/scl201" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl201/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Etna Nord " [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/scl200" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl200/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Linguaglossa SIAS"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/scl004" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl004/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Belpasso  " [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/scl085" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl085/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Catania zona industriale"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/scl176" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl176/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Caltagirone " [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/scl241" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl241/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Mineo SIAS"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/scl071" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl071/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Mirabella Imbaccari " [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/scl046" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl046/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Catania - Nicolosi"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/scl405" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl405/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Acireale" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/scl218" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl218/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Paternò"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/scl242" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl242/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Pedara" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/scl224" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl224/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Ramacca"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/scl174" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl174/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Bronte Sias" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/scl228" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl228/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Riposto"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/scl291" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl291/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Zafferana Etnea" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/scl241" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl241/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Mineo Sias"/></a></span>
-    </td>
-  </tr>
-</table>
-<hr>
+<section class="mc-stazioni-live" aria-label="Stazioni Meteo Sicilia">
+  <div class="mc-filtri">
+    <label>Cerca stazione
+      <input type="search" placeholder="Nome, comune, provincia o codice"
+             [value]="ricercaStazione"
+             (input)="ricercaStazione = $any($event.target).value; aggiornaFiltri()">
+    </label>
+    <label>Provincia
+      <select (change)="cambiaProvincia($any($event.target).value)">
+        <option value="Tutte" [selected]="provinciaSelezionata === 'Tutte'">
+          Tutte le province ({{ tutteLeStazioni.length }})
+        </option>
+        <option *ngFor="let p of provinceDisponibili" [value]="p.valore"
+                [selected]="provinciaSelezionata === p.valore">
+          {{ p.nome }} ({{ p.numero }})
+        </option>
+      </select>
+    </label>
+    <label>Rete
+      <select (change)="cambiaRete($any($event.target).value)">
+        <option value="Tutte" [selected]="reteSelezionata === 'Tutte'">Tutte le reti</option>
+        <option value="MeteoNetwork" [selected]="reteSelezionata === 'MeteoNetwork'">MeteoNetwork</option>
+        <option value="Protezione Civile" [selected]="reteSelezionata === 'Protezione Civile'">Protezione Civile</option>
+      </select>
+    </label>
+    <label class="mc-check">
+      <input type="checkbox" [checked]="soloRecenti"
+             (change)="soloRecenti = $any($event.target).checked; aggiornaFiltri()">
+      Solo rilievi entro {{ sogliaMinuti }} minuti
+    </label>
+  </div>
 
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/scl165" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl165/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Contrada Chianchitelle - Alia" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/scl012" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl012/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di carini"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/scl093" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl093/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Bagheria Centro" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/scl037" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl037/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Capaci "/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/scl181" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl181/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Castelbuono SIAS" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/scl150" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl150/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Cinisi - Via Mulinazzo "/></a></span>
-    </td>
-  </tr>
-</table>
-<hr>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/scl190" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl190/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Enna" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/scl210" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl210/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Nicosia "/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/scl399" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl399/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Piazza Armerina" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/scl168" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl168/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Agira "/></a></span>
-    </td>
-  </tr>
-</table>
-<hr>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/scl398" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl398/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Aragona" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/scl090" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl090/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Caltabellotta"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/scl094" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl094/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Monti Sicani - Cammarata" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/scl178" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl178/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Canicattu00ec SIAS"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/scl162" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl162/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Lampedusa" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/scl406" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl406/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Porto Palo - Menfi"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/scl226" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl226/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Ribera SIAS" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/scl172" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl172/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Aragona SIas"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/scl054" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl054/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Marineo" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/scl267" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl267/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Geraci Siculo"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/scl381" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl381/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Camporeale SIAS - Monreale" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/scl040" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl040/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Piazza Villagrazia di Palermo"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/scl320" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl320/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Maganoce Diga" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/scl157" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl157/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Contrada Fontana Murata"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/scl073" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl073/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Termini Imerese Sud" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/scl139" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl139/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Ustica"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/scl163" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl163/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Valledolmo" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/scl396" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl396/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Villabate"/></a></span>
-    </td>
-  </tr>
-</table>
-<hr>
+  <div class="mc-filtri mc-filtri-misure">
+    <label>Ordina le stazioni
+      <select [value]="ordinamento"
+              (change)="ordinamento = $any($event.target).value; aggiornaFiltri()">
+        <option *ngFor="let o of ordinamenti" [value]="o.valore">{{ o.etichetta }}</option>
+      </select>
+    </label>
+  </div>
 
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/scl182" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl182/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Castellammare del Golfo SIAS" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/scl183" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl183/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Castelvetrano SIAS"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/scl202" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl202/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Marsala" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/scl203" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl203/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Mazara del Vallo SIAS"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/scl216" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl216/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Pantelleria" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/scl007" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl007/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Partanna"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/scl229" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl229/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Salemia" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/scl238" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/scl238/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Trapani Fulgatore"/></a></span>
-    </td>
-  </tr>
-</table>
-<hr>
+  <div class="mc-summary-panel" *ngIf="rispostaRicevuta || tutteLeStazioni.length">
+    <div class="mc-summary-main">
+      <span class="mc-summary-eyebrow">STAZIONI DISPONIBILI</span>
+      <div class="mc-summary-number">{{ stazioniFiltrate.length }}</div>
+      <div class="mc-summary-label">stazioni trovate</div>
+      <div class="mc-summary-subtitle">
+        {{ conteggioMeteoNetwork }} MeteoNetwork · {{ conteggioDpcn }} Protezione Civile
+      </div>
+      <div class="mc-summary-subtitle">{{ numeroRecenti }} recenti</div>
+    </div>
+    <div class="mc-summary-info">
+      <div class="mc-summary-tags">
+        <span class="mc-summary-tag"><strong>Provincia:</strong> {{ nomeProvinciaSelezionata }}</span>
+        <span class="mc-summary-tag"><strong>Rete:</strong> {{ reteSelezionata === 'Tutte' ? 'Tutte le reti' : reteSelezionata }}</span>
+        <span class="mc-summary-tag" *ngIf="soloRecenti"><strong>Rilievi:</strong> ultimi {{ sogliaMinuti }} minuti</span>
+        <span class="mc-summary-tag"><strong>Ordine:</strong> {{ etichettaOrdinamento }}</span>
+      </div>
+      <div class="mc-azioni">
+        <button type="button" class="mc-reset" (click)="resetFiltri()">Azzera filtri</button>
+        <button type="button" (click)="caricaStazioni()" [disabled]="caricamentoStazioni">
+          {{ caricamentoStazioni ? 'Aggiornamento...' : 'Aggiorna dati' }}
+        </button>
+      </div>
+    </div>
+  </div>
 
-<br>
-<h2 class="red">{{ utilityService.messageStazioni }}</h2>
+  <app-meteo-loading [loading]="caricamentoStazioni"
+                     rete="Sicilia · MeteoNetwork e Protezione Civile"
+                     descrizione="Recupero le osservazioni e preparo le stazioni ordinate e filtrabili.">
+  </app-meteo-loading>
+  <p *ngIf="erroreStazioni" class="mc-status-note mc-errore" role="alert">{{ erroreStazioni }}</p>
+  <div *ngIf="locale" class="mc-info-note mc-info-note-local" role="status">
+    <span class="mc-info-note-title">Modalità locale</span>
+    In locale vengono richiesti gli snapshot delle reti. I dati potrebbero essere storici.
+  </div>
+  <div *ngIf="!soloRecenti && !locale" class="mc-info-note mc-info-note-warning">
+    <span class="mc-info-note-title">Rilievi storici inclusi</span>
+    Il filtro temporale è disattivato: alcune schede possono mostrare dati datati.
+  </div>
+  <p class="mc-status-note" *ngIf="rispostaRicevuta && !caricamentoStazioni && !stazioniFiltrate.length">
+    Nessuna stazione corrisponde ai filtri selezionati.
+  </p>
+  <div class="mc-sticker-grid" *ngIf="stazioniVisibili.length">
+    <app-sticker-meteo *ngFor="let stazione of stazioniVisibili; trackBy: trackStazione"
+                       [stazione]="stazione" [sogliaMinuti]="sogliaMinuti">
+    </app-sticker-meteo>
+  </div>
+  <div class="mc-more" *ngIf="stazioniFiltrate.length > limiteVisualizzazione">
+    <button type="button" (click)="mostraAltre()">Mostra altre 24 stazioni</button>
+  </div>
+  <p class="mc-fonte">
+    Fonti: <a href="https://my.meteonetwork.it/" target="_blank" rel="noopener noreferrer">MeteoNetwork</a>
+    e Protezione Civile tramite ItaliaMeteo. Ogni scheda riporta l'orario della rilevazione e la fonte.
+  </p>
+</section>
+
+<!-- Sticker MeteoNetwork originali, come nella pagina Lazio -->
+<section class="lazio-meteonetwork" aria-label="Sticker MeteoNetwork Sicilia">
+  <div class="lazio-section-heading">
+    <h2 class="title-micro-section">Altre stazioni meteo Sicilia — MeteoNetwork</h2>
+    <p>Consulta gli sticker originali MeteoNetwork, suddivisi per località.</p>
+  </div>
+  <table border="0" *ngFor="let coppia of stickerStoriciRighe">
+    <tr>
+      <td *ngFor="let codice of coppia">
+        <a [href]="'https://my.meteonetwork.it/station/' + codice"
+           target="_blank" rel="noopener noreferrer">
+          <img class="meteonetwork-sticker" loading="lazy" decoding="async"
+               [src]="'https://my.meteonetwork.it/station/' + codice + '/sticker-oriz1?v=' + preventCache"
+               width="524" height="155" [alt]="'Stazione MeteoNetwork ' + codice">
+        </a>
+      </td>
+    </tr>
+  </table>
+</section>

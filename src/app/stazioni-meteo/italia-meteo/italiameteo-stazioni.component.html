@@ -1,11 +1,13 @@
 <section class="mc-stazioni-live" [attr.aria-label]="titolo">
 
-  <!--<h2 class="title-micro-section">{{ titolo }}</h2>
+  <!--
+  <h2 class="title-micro-section">{{ titolo }}</h2>
   <p class="mc-description">
     Osservazioni della rete {{ rete }}
     ({{ regione === 'NordOvest' ? 'Nord Ovest' : regione }}).
     L'aggiornamento dipende dalle estrazioni completate su MeteoHub.
-  </p>-->
+  </p>
+  -->
 
   <div class="mc-filtri">
     <label>
@@ -82,9 +84,11 @@
         <span class="mc-summary-tag">
           <strong>Ordine:</strong> {{ ordinamentoTesto }}
         </span>
-        <!--<span class="mc-summary-tag">
+        <!--
+        <span class="mc-summary-tag">
           <strong>Cache:</strong> {{ cacheUsata ? 'riutilizzata' : 'controllata' }}
-        </span>-->
+        </span>
+        -->
         <span class="mc-summary-tag" *ngIf="ultimoAggiornamento">
           <strong>Ultimo controllo:</strong> {{ aggiornamentoTesto }}
         </span>
@@ -104,13 +108,13 @@
     [rete]="titolo"
     descrizione="Recupero le osservazioni disponibili e preparo le stazioni ordinate e filtrabili.">
   </app-meteo-loading>
+
   <p class="mc-status-note mc-errore" *ngIf="erroreStazioni" role="alert">
     {{ erroreStazioni }}
   </p>
   <p class="mc-info-note mc-info-note-warning" *ngIf="usaCacheObsoleta" role="status">
     Mostro gli ultimi dati salvati: controlla l'orario di ciascuna stazione.
   </p>
-  <p class="mc-status-note" *ngIf="avviso">{{ avviso }}</p>
   <p class="mc-status-note" *ngIf="locale && usaSnapshotLocale">
     MODALITÀ TEST: dati storici dallo snapshot locale della rete {{ rete }}.
     Non sono osservazioni in tempo reale.

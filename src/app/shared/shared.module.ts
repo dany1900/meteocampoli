@@ -14,6 +14,7 @@ import {MatDatepickerModule} from '@angular/material/datepicker';
 import {MatNativeDateModule} from '@angular/material/core';
 import {StickerMeteoComponent} from './sticker-meteo/sticker-meteo.component';
 import {MeteoLoadingComponent} from './meteo-loading/meteo-loading/meteo-loading.component';
+import {StickerEcowittComponent} from './sticker-ecowitt/sticker-ecowitt.component';
 
 
 @NgModule({
@@ -35,7 +36,8 @@ import {MeteoLoadingComponent} from './meteo-loading/meteo-loading/meteo-loading
   declarations: [
     ModalComponent,
     StickerMeteoComponent,
-    MeteoLoadingComponent
+    MeteoLoadingComponent,
+    StickerEcowittComponent
   ],
   exports: [
     MatTabsModule,
@@ -50,7 +52,8 @@ import {MeteoLoadingComponent} from './meteo-loading/meteo-loading/meteo-loading
     MatNativeDateModule,
     MatDatepickerModule,
     StickerMeteoComponent,
-    MeteoLoadingComponent]
+    MeteoLoadingComponent,
+    StickerEcowittComponent]
 })
 export class SharedModule {
 

@@ -1,0 +1,1307 @@
+/* =====================================================
+   STICKER ECOWITT 10.7 - METEO CAMPOLI
+   Mobile ottimizzato: tutto più grande e più pieno
+   ===================================================== */
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+:host,
+:host * {
+  box-sizing: border-box;
+}
+
+/* =====================================================
+   1. DIMENSIONI BASE DESKTOP / TABLET
+   ===================================================== */
+
+.se-name { font-size: 4cqw; }
+.se-alt-value { font-size: 4cqw; }
+.se-alt-unit { font-size: 2.5cqw; }
+.se-alt-icon { width: 4cqw; height: 4cqw; }
+
+.se-temp { font-size: 8cqw; }
+.se-temp-unit { font-size: 3.3cqw; }
+.se-min { font-size: 3.5cqw; }
+.se-max { font-size: 3.15cqw; }
+
+.se-dewpoint-label { font-size: 2.5cqw; }
+.se-dewpoint-value { font-size: 3cqw; }
+
+.se-humidity-label { font-size: 3.2cqw; }
+.se-humidity-value { font-size: 4cqw; }
+.se-humidity-unit { font-size: 4cqw; }
+
+.se-pressure-value { font-size: 3.6cqw; }
+.se-pressure-unit { font-size: 3cqw; }
+
+.se-rain-value { font-size: 4cqw; }
+.se-rain-unit { font-size: 3cqw; }
+.se-rain-icon { font-size: 4.4cqw; }
+
+.se-rainrate-value { font-size: 4cqw; }
+.se-rainrate-unit { font-size: 3cqw; }
+.se-rainrate-icon { font-size: 4cqw; }
+
+.se-wind-value { font-size: 4cqw; }
+.se-wind-unit { font-size: 3cqw; }
+.se-wind-icon { font-size: 3cqw; }
+.se-dir { font-size: 3cqw; }
+
+.se-gust-value { font-size: 4cqw; }
+.se-gust-unit { font-size: 3cqw; }
+.se-gust-icon { font-size: 4cqw; }
+
+.se-source { font-size: 3.05cqw; }
+.se-brand { font-size: 3.85cqw; }
+
+.se-update-value { font-size: 3.35cqw; }
+.se-update-icon { width: 4cqw; height: 4cqw; }
+
+/* =====================================================
+   2. CONTENITORE
+   ===================================================== */
+
+.se-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  gap: clamp(3px, .7vw, 10px);
+  margin: 7px 0 10px;
+}
+
+/* =====================================================
+   3. CARD
+   ===================================================== */
+
+.se-card {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  padding: clamp(2px, .45vw, 7px);
+  border: 2px solid #37dfff;
+  border-radius: clamp(5px, .8vw, 12px);
+  color: #fff;
+  background: linear-gradient(
+    140deg,
+    #074b79 0%,
+    #043150 44%,
+    #00162d 100%
+  );
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  line-height: 1.05;
+  box-shadow:
+    0 0 0 1px #075386,
+    inset 0 1px 0 #d3faff,
+    inset 0 0 14px #00bbff25,
+    0 3px 8px #0018294d;
+}
+
+.se-card::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  border: 1px solid #82e8ff80;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.se-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 5%;
+  width: 90%;
+  height: 16px;
+  background: linear-gradient(#b3f6ff23, transparent);
+  pointer-events: none;
+}
+
+/* =====================================================
+   4. HEADER
+   ===================================================== */
+
+.se-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  min-width: 0;
+  gap: .8cqw;
+  padding: .7cqw .5cqw 1.1cqw;
+  border-bottom: 1px solid #3ad0f5a0;
+}
+
+.se-name {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.se-head-info {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: .8cqw;
+}
+
+/* =====================================================
+   5. DOT STATO
+   ===================================================== */
+
+.se-dot {
+  width: 2.4cqw;
+  height: 2.4cqw;
+  border-radius: 50%;
+  flex: none;
+}
+
+/* =====================================================
+   6. ALTITUDINE
+   ===================================================== */
+
+.se-alt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: .45cqw;
+  padding: .45cqw .8cqw;
+  border: 1px solid #65cdeb90;
+  border-radius: .9cqw;
+  background: linear-gradient(180deg, #17627d, #08394f);
+  color: #b9f1ff;
+  white-space: nowrap;
+}
+
+.se-alt-icon {
+  flex: none;
+  color: #a9edff;
+}
+
+.se-alt-value {
+  color: #e3faff;
+  font-weight: 900;
+}
+
+.se-alt-unit {
+  color: #a9edff;
+  font-weight: 800;
+}
+
+/* =====================================================
+   7. MAIN
+   ===================================================== */
+
+.se-main {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.45fr)
+    minmax(0, .95fr)
+    minmax(0, 1fr)
+    minmax(0, 1.22fr);
+  align-items: stretch;
+  min-width: 0;
+  min-height: 16.5cqw;
+  gap: 1cqw;
+  margin: 1.3cqw 0;
+}
+
+/* =====================================================
+   8. TEMPERATURA
+   ===================================================== */
+
+.se-thermal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  min-width: 0;
+  padding: .6cqw .8cqw;
+  border: 1px solid #36d9ff;
+  border-radius: 1.5cqw;
+  background: linear-gradient(
+    115deg,
+    #0b719b77,
+    #062d4e88
+  );
+  box-shadow: inset 0 0 12px #6ae9ff18;
+}
+
+.se-thermal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-width: 0;
+  width: 100%;
+  gap: .35cqw;
+  line-height: 1;
+}
+
+.se-temp {
+  display: block;
+  align-self: center;
+  justify-self: center;
+  white-space: nowrap;
+  color: #fff;
+  font-weight: 900;
+  line-height: .95;
+  letter-spacing: -.35cqw;
+  text-shadow: 0 0 2cqw #6de7ff70;
+}
+
+.se-temp-unit {
+  margin-left: .15cqw;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.se-max {
+  align-self: center;
+  justify-self: start;
+  flex: none;
+  color: #ffc46c;
+  font-weight: 900;
+  line-height: 1;
+  white-space: nowrap;
+  letter-spacing: -.12cqw;
+}
+
+.se-min {
+  align-self: start;
+  justify-self: start;
+  color: #68e9ff;
+  font-weight: 900;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* DEW POINT */
+
+.se-dewpoint {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  justify-self: end;
+  flex: none;
+  gap: .15cqw;
+  min-width: 0;
+  line-height: 1;
+  font-weight: 900;
+  white-space: nowrap;
+  letter-spacing: -.12cqw;
+  color: #a5ffd8;
+  text-shadow:
+    0 0 .9cqw #65ffb83b;
+}
+
+.se-dewpoint-label {
+  color: #79eac3;
+  font-weight: 800;
+}
+
+.se-dewpoint-value {
+  color: #b5ffe1;
+  font-weight: 900;
+}
+
+/* =====================================================
+   9. PARAMETRI GENERICI
+   ===================================================== */
+
+.se-pair {
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  min-width: 0;
+  gap: 1cqw;
+}
+
+.se-metric {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  gap: .45cqw;
+  padding: .7cqw .2cqw;
+  border: 1px solid #35d6f7;
+  border-radius: 1.4cqw;
+  background: linear-gradient(180deg, #09658d, #073554);
+  box-shadow: inset 0 1px 3px #bbf8ff2e;
+  white-space: nowrap;
+}
+
+.se-metric strong {
+  flex: none;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.1cqw;
+}
+
+.se-metric small {
+  margin-left: .25cqw;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.se-glyph {
+  flex: none;
+  line-height: 1;
+}
+
+/* =====================================================
+   10. UMIDITA
+   ===================================================== */
+
+.se-metric.se-humidity {
+  border-color: #5edeb0;
+  background: linear-gradient(180deg, #176a61, #0b393e);
+  box-shadow: inset 0 1px 3px #9dffdd25;
+  gap: .65cqw;
+}
+
+.se-humidity-label {
+  flex: none;
+  color: #74f0c2;
+  font-weight: 900;
+  line-height: 1;
+  white-space: nowrap;
+  letter-spacing: -.1cqw;
+}
+
+.se-humidity-value {
+  color: #b0ffe1;
+}
+
+.se-humidity-unit {
+  color: #90ebcb;
+}
+
+/* =====================================================
+   11. PRESSIONE
+   ===================================================== */
+
+.se-metric.se-pressure {
+  border-color: #c2a2ff;
+  background: linear-gradient(180deg, #59417e, #282343);
+  box-shadow:
+    inset 0 1px 3px #d9bfff30,
+    inset 0 0 8px #a983ff12;
+}
+
+.se-pressure-value {
+  color: #eadbff;
+}
+
+.se-pressure-unit {
+  color: #d0b6fa;
+}
+
+/* =====================================================
+   12. PIOGGIA
+   ===================================================== */
+
+.se-pair--rain .se-metric {
+  border-color: #71aaff;
+  background: linear-gradient(180deg, #245d9b, #132d58);
+  box-shadow: inset 0 1px 3px #bbd5ff30;
+}
+
+.se-rain-value,
+.se-rainrate-value {
+  color: #d7eaff;
+}
+
+.se-rain-unit,
+.se-rainrate-unit {
+  color: #b9d6ff;
+}
+
+.se-rain-icon,
+.se-rainrate-icon {
+  color: #86c1ff;
+}
+
+/* =====================================================
+   13. VENTO
+   ===================================================== */
+
+.se-pair--wind .se-metric {
+  border-color: #ffce62;
+  background: linear-gradient(180deg, #384a4d, #163343);
+  box-shadow: inset 0 1px 3px #ffe38c25;
+}
+
+.se-wind-value,
+.se-gust-value {
+  color: #ffe38c;
+}
+
+.se-wind-unit,
+.se-gust-unit {
+  color: #f6d67d;
+}
+
+.se-wind-icon,
+.se-gust-icon {
+  color: #ffe38c;
+}
+
+.se-dir {
+  flex: none;
+  color: #ffb45d;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+/* =====================================================
+   14. FOOTER
+   ===================================================== */
+
+.se-footer {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.2fr) auto;
+  align-items: center;
+  min-width: 0;
+  gap: .7cqw;
+  padding: 1cqw .5cqw .2cqw;
+  border-top: 1px solid #35cef0ac;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.se-source {
+  position: relative;
+  display: inline-block;
+  justify-self: start;
+  font-family: "Arial Black", Arial, Helvetica, sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -.08cqw;
+  line-height: 1.15;
+  white-space: nowrap;
+  background-image: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #d5fff1 35%,
+    #8af4ce 70%,
+    #4bcdb3 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter:
+    drop-shadow(0 0 .5cqw #52efb54d)
+    drop-shadow(0 1px 0 #00162d);
+}
+
+.se-brand {
+  position: relative;
+  display: inline-block;
+  justify-self: center;
+  font-family: "Arial Black", Arial, Helvetica, sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: .02cqw;
+  line-height: 1.15;
+  white-space: nowrap;
+  background-image: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #c5f8ff 25%,
+    #7be9ff 48%,
+    #35cfff 52%,
+    #009bdc 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter:
+    drop-shadow(0 0 .65cqw #00d9ff65)
+    drop-shadow(0 1px 0 #00273c);
+}
+
+.se-brand::after {
+  content: "";
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  bottom: -.5cqw;
+  height: .35cqw;
+  border-radius: 50%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #24c8ff 20%,
+    #b7f9ff 50%,
+    #24c8ff 80%,
+    transparent 100%
+  );
+  box-shadow: 0 0 .7cqw #00d9ff80;
+  pointer-events: none;
+}
+
+.se-update {
+  display: flex;
+  justify-self: end;
+  align-items: center;
+  justify-content: center;
+  gap: .45cqw;
+  padding: .45cqw .7cqw;
+  border: 1px solid #4295b780;
+  border-radius: .8cqw;
+  background: linear-gradient(180deg, #12536e, #082d44);
+  white-space: nowrap;
+}
+
+.se-update-icon {
+  flex: none;
+  color: #8de7ff;
+}
+
+.se-update-value {
+  color: #f0fbff;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =====================================================
+   15. TABLET / SCHERMI STRETTI
+   ===================================================== */
+
+@media (max-width: 900px) {
+
+  .se-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    margin: 4px 0 6px;
+  }
+
+  .se-card {
+    padding: 2px 2px 3px;
+    border-width: 1px;
+    border-radius: 7px;
+  }
+
+  .se-card::before {
+    inset: 1px;
+    border-radius: 5px;
+  }
+
+  .se-head {
+    gap: .7cqw;
+    padding: .9cqw .55cqw 1.15cqw;
+  }
+
+  .se-main {
+    grid-template-columns:
+      minmax(0, 1.52fr)
+      minmax(0, .98fr)
+      minmax(0, 1.02fr)
+      minmax(0, 1.20fr);
+    min-height: 18.2cqw;
+    gap: .8cqw;
+    margin: 1.1cqw 0;
+  }
+
+  .se-pair {
+    gap: .8cqw;
+  }
+
+  .se-thermal {
+    padding: .8cqw .75cqw;
+  }
+
+  .se-metric {
+    padding: .78cqw .18cqw;
+  }
+
+  .se-footer {
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.22fr) auto;
+    gap: .5cqw;
+    padding: 1cqw .45cqw .25cqw;
+  }
+
+  .se-update {
+    padding: .42cqw .55cqw;
+  }
+}
+
+/* =====================================================
+   16. MOBILE
+   Più grande, più pieno, più simile al desktop
+   ===================================================== */
+
+@media (max-width: 700px) {
+
+  .se-name { font-size: 4.7cqw; }
+  .se-alt-value { font-size: 4.45cqw; }
+  .se-alt-unit { font-size: 2.95cqw; }
+  .se-alt-icon { width: 4.3cqw; height: 4.3cqw; }
+
+  .se-temp {
+    font-size: 10.1cqw;
+    letter-spacing: -.42cqw;
+  }
+
+  .se-temp-unit { font-size: 4.15cqw; }
+
+  .se-max { font-size: 3.95cqw; }
+  .se-min { font-size: 3.95cqw; }
+
+  .se-dewpoint-label { font-size: 3.05cqw; }
+  .se-dewpoint-value { font-size: 3.55cqw; }
+
+  .se-humidity-label { font-size: 3.6cqw; }
+  .se-humidity-value { font-size: 4.55cqw; }
+  .se-humidity-unit { font-size: 4.15cqw; }
+
+  .se-pressure-value { font-size: 4.05cqw; }
+  .se-pressure-unit { font-size: 3.35cqw; }
+
+  .se-rain-value { font-size: 4.45cqw; }
+  .se-rain-unit { font-size: 3.35cqw; }
+  .se-rain-icon { font-size: 4.75cqw; }
+
+  .se-rainrate-value { font-size: 4.4cqw; }
+  .se-rainrate-unit { font-size: 3.15cqw; }
+  .se-rainrate-icon { font-size: 4.5cqw; }
+
+  .se-wind-value { font-size: 4.45cqw; }
+  .se-wind-unit { font-size: 3.25cqw; }
+  .se-wind-icon { font-size: 3.35cqw; }
+  .se-dir { font-size: 3.25cqw; }
+
+  .se-gust-value { font-size: 4.4cqw; }
+  .se-gust-unit { font-size: 3.25cqw; }
+  .se-gust-icon { font-size: 4.15cqw; }
+
+  .se-source { font-size: 3.35cqw; }
+  .se-brand { font-size: 4.15cqw; }
+
+  .se-update-value { font-size: 4cqw; }
+  .se-update-icon { width: 4.5cqw; height: 4.5cqw; }
+
+  .se-head {
+    gap: .65cqw;
+    padding: 1cqw .6cqw 1.2cqw;
+  }
+
+  .se-alt {
+    gap: .42cqw;
+    padding: .52cqw .82cqw;
+    border-radius: 1.0cqw;
+  }
+
+  .se-main {
+    grid-template-columns:
+      minmax(0, 1.60fr)
+      minmax(0, .96fr)
+      minmax(0, 1.00fr)
+      minmax(0, 1.18fr);
+    min-height: 20.8cqw;
+    gap: .9cqw;
+    margin: 1.25cqw 0 1.1cqw;
+  }
+
+  .se-thermal {
+    padding: .95cqw .82cqw;
+    border-radius: 1.65cqw;
+  }
+
+  .se-thermal-top {
+    gap: .25cqw;
+  }
+
+  .se-pair {
+    gap: .9cqw;
+  }
+
+  .se-metric {
+    gap: .4cqw;
+    padding: .85cqw .15cqw;
+    border-radius: 1.55cqw;
+  }
+
+  .se-metric.se-humidity {
+    gap: .45cqw;
+  }
+
+  .se-footer {
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.28fr) auto;
+    gap: .45cqw;
+    padding: 1.15cqw .45cqw .28cqw;
+  }
+
+  .se-update {
+    gap: .35cqw;
+    padding: .42cqw .55cqw;
+    border-radius: .9cqw;
+  }
+}
+
+/* =====================================================
+   17. MOBILE PICCOLO
+   ===================================================== */
+
+@media (max-width: 520px) {
+
+  .se-name { font-size: 4.85cqw; }
+  .se-temp { font-size: 10.6cqw; }
+  .se-temp-unit { font-size: 4.25cqw; }
+
+  .se-max,
+  .se-min { font-size: 4.05cqw; }
+
+  .se-dewpoint-label { font-size: 3.15cqw; }
+  .se-dewpoint-value { font-size: 4cqw; }
+
+  .se-humidity-label { font-size: 3.7cqw; }
+  .se-humidity-value,
+  .se-rain-value,
+  .se-rainrate-value,
+  .se-wind-value,
+  .se-gust-value { font-size: 4.65cqw; }
+
+  .se-pressure-value { font-size: 4.15cqw; }
+
+  .se-source { font-size: 3.45cqw; }
+  .se-brand { font-size: 4.3cqw; }
+  .se-update-value { font-size: 3.75cqw; }
+
+  .se-main {
+    min-height: 21.6cqw;
+    gap: .82cqw;
+  }
+
+  .se-pair {
+    gap: .82cqw;
+  }
+}
+
+/* =====================================================
+   18. CARD MOLTO PICCOLE
+   ===================================================== */
+
+@container (max-width: 230px) {
+
+  .se-head {
+    gap: .5cqw;
+  }
+
+  .se-head-info {
+    gap: .5cqw;
+  }
+
+  .se-alt {
+    gap: .3cqw;
+    padding: .35cqw .5cqw;
+    border-width: .5px;
+  }
+
+  .se-main,
+  .se-pair {
+    gap: .75cqw;
+  }
+
+  .se-thermal {
+    padding-inline: .58cqw;
+    border-width: .5px;
+  }
+
+  .se-thermal-top {
+    gap: .15cqw;
+  }
+
+  .se-max {
+    font-size: 3.2cqw;
+  }
+
+  .se-min {
+    font-size: 3.2cqw;
+  }
+
+  .se-dewpoint-label {
+    font-size: 2.45cqw;
+  }
+
+  .se-dewpoint-value {
+    font-size: 3cqw;
+  }
+
+  .se-dewpoint {
+    gap: .08cqw;
+  }
+
+  .se-metric {
+    border-width: .5px;
+    gap: .28cqw;
+    padding-inline: .08cqw;
+  }
+
+  .se-metric.se-humidity {
+    gap: .35cqw;
+  }
+
+  .se-footer {
+    gap: .25cqw;
+  }
+
+  .se-update {
+    gap: .25cqw;
+    padding: .25cqw .4cqw;
+    border-width: .5px;
+  }
+}
+
+/* =====================================================
+   19. HOVER
+   ===================================================== */
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+
+  .se-card {
+    transition: box-shadow .2s ease, transform .2s ease;
+  }
+
+  .se-card:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      0 0 0 2px #0c6cac,
+      0 0 13px #00d4ff65,
+      inset 0 1px 0 #d3faff,
+      0 5px 13px #00182959;
+  }
+}
+
+/* =====================================================
+   20. FALLBACK GRADIENTI TESTO
+   ===================================================== */
+
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+
+  .se-source {
+    color: #a4fbe0;
+    -webkit-text-fill-color: currentColor;
+  }
+
+  .se-brand {
+    color: #55e5ff;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+/* =====================================================
+   21. LOADER INIZIALE ECOWITT
+   ===================================================== */
+
+.se-initial-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 125px;
+  gap: 6px;
+  padding: 12px;
+  margin: 6px 0 10px;
+  box-sizing: border-box;
+  background: linear-gradient(
+    140deg,
+    #074b79 0%,
+    #043150 44%,
+    #00162d 100%
+  );
+  border: 2px solid #37dfff;
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 1px #075386,
+    inset 0 1px 0 #d3faff,
+    inset 0 0 18px #00bbff25,
+    0 3px 8px #0018294d;
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+}
+
+.se-initial-spinner {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border: 3px solid #ffffff20;
+  border-top-color: #5eeaff;
+  border-right-color: #00a9e8;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #00d9ff35;
+  animation: seInitialSpin .8s linear infinite;
+}
+
+.se-initial-title {
+  color: #e3faff;
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.15;
+  text-shadow: 0 0 8px #00d9ff40;
+}
+
+.se-initial-description {
+  color: #a6d3e9;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.se-initial-brand {
+  margin-top: 2px;
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: .5px;
+  color: #55e5ff;
+  text-shadow: 0 0 8px #00d9ff60;
+}
+
+@keyframes seInitialSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 600px) {
+
+  .se-initial-loader {
+    min-height: 100px;
+    padding: 8px;
+    gap: 4px;
+    border-width: 1px;
+    border-radius: 7px;
+  }
+
+  .se-initial-spinner {
+    width: 25px;
+    height: 25px;
+    border-width: 2px;
+  }
+
+  .se-initial-title {
+    font-size: 14px;
+  }
+
+  .se-initial-description {
+    font-size: 11px;
+  }
+
+  .se-initial-brand {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .se-initial-spinner {
+    animation: none;
+  }
+}
+
+
+/* =====================================================
+   STICKER ECOWITT 10.8
+   MOBILE - DIMENSIONI MAGGIORATE
+   Override CSS globale Meteo Campoli
+   ===================================================== */
+
+@media only screen and (max-width: 1025px) and (orientation: portrait) {
+
+  /* INTESTAZIONE */
+
+  .se-card .se-name {
+    font-size: 4.5cqw !important;
+  }
+
+  .se-card .se-alt-value {
+    font-size: 4.4cqw !important;
+  }
+
+  .se-card .se-alt-unit {
+    font-size: 2.65cqw !important;
+  }
+
+  .se-card .se-alt-icon {
+    width: 4.5cqw;
+    height: 4.5cqw;
+  }
+
+  .se-card .se-head {
+    gap: .45cqw;
+    padding-inline: .3cqw;
+  }
+
+  /* TEMPERATURA PRINCIPALE */
+
+  .se-card .se-temp {
+    font-size: 9.5cqw !important;
+    letter-spacing: -.4cqw;
+  }
+
+  .se-card .se-temp-unit {
+    font-size: 3.8cqw !important;
+  }
+
+  /* MASSIMA E MINIMA */
+
+  .se-card .se-max {
+    font-size: 4cqw !important;
+  }
+
+  .se-card .se-min {
+    font-size: 4cqw !important;
+  }
+
+  /* DEW POINT */
+
+  .se-card .se-dewpoint {
+    font-size: 3.3cqw !important;
+  }
+
+  .se-card .se-dewpoint-label {
+    font-size: 3cqw !important;
+  }
+
+  .se-card .se-dewpoint-value {
+    font-size: 3.3cqw !important;
+  }
+
+  .se-card .se-dewpoint {
+    gap: .1cqw;
+  }
+
+  /* UMIDITA */
+
+  .se-card .se-humidity-label {
+    font-size: 3.5cqw !important;
+  }
+
+  .se-card .se-humidity-value {
+    font-size: 4.6cqw !important;
+  }
+
+  .se-card .se-humidity-unit {
+    font-size: 4.3cqw !important;
+  }
+
+  /* PRESSIONE */
+
+  .se-card .se-pressure-value {
+    font-size: 4.15cqw !important;
+  }
+
+  .se-card .se-pressure-unit {
+    font-size: 2.9cqw !important;
+  }
+
+  /* PIOGGIA */
+
+  .se-card .se-rain-value {
+    font-size: 4.55cqw !important;
+  }
+
+  .se-card .se-rain-unit {
+    font-size: 3.15cqw !important;
+  }
+
+  .se-card .se-rain-icon {
+    font-size: 5cqw !important;
+  }
+
+  /* RAIN RATE */
+
+  .se-card .se-rainrate-value {
+    font-size: 4.5cqw !important;
+  }
+
+  .se-card .se-rainrate-unit {
+    font-size: 3.05cqw !important;
+  }
+
+  .se-card .se-rainrate-icon {
+    font-size: 4.5cqw !important;
+  }
+
+  /* VENTO */
+
+  .se-card .se-wind-value {
+    font-size: 4.45cqw !important;
+  }
+
+  .se-card .se-wind-unit {
+    font-size: 3cqw !important;
+  }
+
+  .se-card .se-wind-icon {
+    font-size: 3.3cqw !important;
+  }
+
+  .se-card .se-dir {
+    font-size: 3.15cqw !important;
+  }
+
+  /* RAFFICA */
+
+  .se-card .se-gust-value {
+    font-size: 4.55cqw !important;
+  }
+
+  .se-card .se-gust-unit {
+    font-size: 3.15cqw !important;
+  }
+
+  .se-card .se-gust-icon {
+    font-size: 4.3cqw !important;
+  }
+
+  /* FASCIA CENTRALE */
+
+  .se-card .se-main {
+    grid-template-columns:
+      minmax(0, 1.48fr)
+      minmax(0, .95fr)
+      minmax(0, 1fr)
+      minmax(0, 1.24fr);
+
+    min-height: 18.5cqw;
+    gap: .65cqw;
+    margin: 1cqw 0;
+  }
+
+  .se-card .se-pair {
+    gap: .65cqw;
+  }
+
+  .se-card .se-thermal {
+    padding: .65cqw .45cqw;
+  }
+
+  .se-card .se-thermal-top {
+    gap: .1cqw;
+  }
+
+  .se-card .se-metric {
+    padding: .5cqw .1cqw;
+    gap: .2cqw;
+  }
+
+  .se-card .se-metric small {
+    margin-left: .1cqw;
+  }
+
+  /* FOOTER */
+
+  .se-card .se-source {
+    font-size: 3.2cqw !important;
+  }
+
+  .se-card .se-brand {
+    font-size: 4.15cqw !important;
+  }
+
+  .se-card .se-update-value {
+    font-size: 4cqw !important;
+  }
+
+  .se-card .se-update-icon {
+    width: 4.5cqw;
+    height: 4.5cqw;
+  }
+
+  .se-card .se-footer {
+    gap: .25cqw;
+    padding-inline: .2cqw;
+  }
+
+  .se-card .se-update {
+    gap: .25cqw;
+    padding: .3cqw .35cqw;
+  }
+
+  /* LOADER INIZIALE */
+
+  .se-initial-loader .se-initial-title {
+    font-size: 16px !important;
+  }
+
+  .se-initial-loader .se-initial-brand {
+    font-size: 14px !important;
+  }
+}
+
+
+/* =====================================================
+   STICKER ECOWITT 10.9
+   COLLEGAMENTO ALLA PAGINA DELLA STAZIONE
+   ===================================================== */
+
+a.se-card.se-card-link,
+a.se-card.se-card-link:link,
+a.se-card.se-card-link:visited,
+a.se-card.se-card-link:hover,
+a.se-card.se-card-link:active {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: #fff;
+  text-decoration: none !important;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Mantiene invariati i colori dei parametri */
+
+.se-card-link strong,
+.se-card-link span,
+.se-card-link small,
+.se-card-link b,
+.se-card-link time {
+  text-decoration: none !important;
+}
+
+/* EFFETTO HOVER DESKTOP */
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+
+  a.se-card.se-card-link:hover {
+    transform: translateY(-2px);
+    border-color: #a5f5ff;
+
+    box-shadow:
+      0 0 0 2px #0c6cac,
+      0 0 16px #00d4ff85,
+      inset 0 1px 0 #d3faff,
+      0 5px 13px #00182959;
+  }
+
+}
+
+/* FEEDBACK AL CLICK / TOUCH */
+
+a.se-card.se-card-link:active {
+  filter: brightness(1.12);
+}
+
+/* ACCESSIBILITA DA TASTIERA */
+
+a.se-card.se-card-link:focus-visible {
+  outline: 2px solid #a5f5ff;
+  outline-offset: 2px;
+}
+

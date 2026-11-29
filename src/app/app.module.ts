@@ -25,6 +25,7 @@ import {GtagModule} from 'angular-gtag';
 import {MainPipe} from './utils/pipe/main-pipe.module';
 import {MdbCarouselModule} from 'mdb-angular-ui-kit/carousel';
 import {NgxGoogleAnalyticsModule} from 'ngx-google-analytics';
+import {SharedModule} from './shared/shared.module';
 
 @NgModule({
 
@@ -39,30 +40,31 @@ import {NgxGoogleAnalyticsModule} from 'ngx-google-analytics';
     PageErrorComponent,
     FbLikeComponent
   ],
-  imports: [
-    CommonModule,
-    AppRoutingModule,
-    BrowserModule.withServerTransition({appId: 'meteocampoli'}),
-    NgxGoogleAnalyticsModule.forRoot('UA-85484839-1'),
-    HttpClientModule,
-    FormsModule,
-    MainPipe,
-    BrowserAnimationsModule,
-    NgbModule,
-    GtagModule.forRoot({trackingId: 'UA-85484839-1', trackPageviews: true}),
-    BreadcrumbModule,
-    MdbCarouselModule,
-    ReactiveFormsModule,
-    AdsenseModule.forRoot({
-      adClient: 'ca-pub-6215193089819382'
-    }),
-    ServiceWorkerModule.register('ngsw-worker.js', {
-      enabled: environment.production,
-      // Register the ServiceWorker as soon as the app is stable
-      // or after 30 seconds (whichever comes first).
-      registrationStrategy: 'registerWhenStable:30000'
-    }),
-  ],
+    imports: [
+        CommonModule,
+        AppRoutingModule,
+        BrowserModule.withServerTransition({appId: 'meteocampoli'}),
+        NgxGoogleAnalyticsModule.forRoot('UA-85484839-1'),
+        HttpClientModule,
+        FormsModule,
+        MainPipe,
+        BrowserAnimationsModule,
+        NgbModule,
+        GtagModule.forRoot({trackingId: 'UA-85484839-1', trackPageviews: true}),
+        BreadcrumbModule,
+        MdbCarouselModule,
+        ReactiveFormsModule,
+        AdsenseModule.forRoot({
+            adClient: 'ca-pub-6215193089819382'
+        }),
+        ServiceWorkerModule.register('ngsw-worker.js', {
+            enabled: environment.production,
+            // Register the ServiceWorker as soon as the app is stable
+            // or after 30 seconds (whichever comes first).
+            registrationStrategy: 'registerWhenStable:30000'
+        }),
+        SharedModule,
+    ],
   exports: [
     PublicitaComponent
   ],

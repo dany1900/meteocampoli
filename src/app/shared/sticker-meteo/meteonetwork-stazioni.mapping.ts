@@ -1,4 +1,20 @@
 /**
+ * Verifica anagrafica 26/11/2026
+ *
+ * Questo file conserva l'anagrafica derivata da stations (23/11/2026).
+ * Integrazioni verificate:
+ * - ero308: Stazione meteorologica di Aguscello, Ferrara (FE).
+ *   Fonte: Comune di Ferrara, che cita la scheda ufficiale
+ *   https://meteonetwork.eu/it/weather-station/ero308-stazione-meteorologica-di-aguscello
+ * - laz033: Ferentino (FR), da HTML storico Meteo Campoli.
+ *
+ * ATTENZIONE: la lista METEONETWORK_CODICI_DA_VERIFICARE qui sotto
+ * contiene 15 identificativi NON associati a località. Non associare
+ * arbitrariamente nomi / comuni / province sulla base del prefisso.
+ * Il portale https://www.meteonetwork.eu/it mostra le stazioni,
+ * ma non è stato possibile estrarre le loro anagrafiche specifiche.
+ */
+/**
  * Anagrafica MeteoNetwork per Meteo Campoli.
  * Generata dal file stations fornito il 23/11/2026.
  * Mappatura: codice stazione -> [nome postazione, comune].
@@ -231,6 +247,7 @@ export const METEONETWORK_STAZIONI: Readonly<Record<string, readonly [string, st
   "clb308": ["Piazza Duomo", "Rosarno"],
   "clb310": ["", "Pentone"],
   "clb311": ["Cosenza Vaglio Lise", "Cosenza"],
+  "clb312": ["Basilicò", "Reggio di Calabria"],
   "clb323": ["Sant'Eufemia Lamezia", "Lamezia Terme"],
   "clb326": ["", "Palmi"],
   "clb331": ["", "San Demetrio Corone"],
@@ -507,6 +524,7 @@ export const METEONETWORK_STAZIONI: Readonly<Record<string, readonly [string, st
   "ero183": ["Trarivi", "Montescudo"],
   "ero185": ["Gambulaga", "Portomaggiore"],
   "ero188": ["Niviano", "Rivergaro"],
+  "ero191": ["Centro", "Ferriere"],
   "ero195": ["Casola - Località Lughero", "Terenzo"],
   "ero196": ["", "Ponte dell'Olio"],
   "ero197": ["", "Pontenure"],
@@ -570,6 +588,7 @@ export const METEONETWORK_STAZIONI: Readonly<Record<string, readonly [string, st
   "ero305": ["Dosso", "Sant'Agostino"],
   "ero306": ["Corte Centrale", "Massa Fiscaglia"],
   "ero307": ["Final di Rero", "Tresigallo"],
+  "ero308": ["Stazione meteorologica di Aguscello", "Ferrara"],
   "ero309": ["Contane", "Jolanda di Savoia"],
   "ero312": ["Giralda", "Codigoro"],
   "ero314": ["Lagosanto", "Lagosanto"],
@@ -2024,6 +2043,7 @@ export const METEONETWORK_STAZIONI: Readonly<Record<string, readonly [string, st
   "laz013": ["Latina Nord", "Latina"],
   "laz021": ["", "Ceccano"],
   "laz026": ["", "Marta"],
+  "laz033": ["Ferentino", "Ferentino"],
   "laz036": ["Ferentino Piazza Gramsci", "Ferentino"],
   "laz039": ["", "Sora"],
   "laz041": ["Isola del Liri Sup.", "Isola del Liri"],
@@ -5701,6 +5721,7 @@ export const METEONETWORK_STAZIONI: Readonly<Record<string, readonly [string, st
   "vnt246": ["Biadene", "Montebelluna"],
   "vnt251": ["Santa Maria Maddalena", "Occhiobello"],
   "vnt255": ["Signoressa", "Trevignano"],
+  "vnt259": ["Peschiera del Garda", "Peschiera del Garda"],
   "vnt263": ["Abano Terme - Quartiere S. Lorenzo", "Abano Terme"],
   "vnt266": ["San Biagio di Callalta - Via Molino Soligon", "San Biagio di Callalta"],
   "vnt276": ["", "Montorso Vicentino"],
@@ -5963,3 +5984,23 @@ export function nomeStazioneMeteoNetwork(codice: string | null | undefined): str
   }
   return comune || postazione;
 }
+
+/**
+ * Identificativi osservati nei dati, ma ancora assenti dall'anagrafica verificata.
+ * Sono intenzionalmente esclusi da METEONETWORK_STAZIONI per evitare
+ * associazioni non verificate. Possono essere verificati sul portale.
+ */
+export const METEONETWORK_CODICI_DA_VERIFICARE: ReadonlyArray<string> = [
+  'clb236',
+  'clb250',
+  'ero665',
+  'lmb191',
+  'pgl006',
+  'pgl309',
+  'pgl349',
+  'scl418',
+  'tsc119',
+  'tsc147',
+  'vnt394',
+  'vnt475',
+];

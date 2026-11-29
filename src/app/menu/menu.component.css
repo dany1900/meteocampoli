@@ -822,3 +822,18 @@
     font-size: 29px !important;
   }
 }
+
+/* ============================================================
+   PREMIUM 4.8 - MOBILE: ICONE 33px E MAGGIORE RESPIRO
+   Solo <= 1000px: nessuna modifica a PC, frecce o dropdown.
+   ============================================================ */
+@media (max-width: 1000px) {
+  .mc-nav-v2 .mc-menu-icon {
+    font-size: 33px !important;
+  }
+
+  /* Spazio icona -> scritta: 8px -> 12px */
+  .mc-nav-v2 .btn-group-vertical > .btn-pulup {
+    gap: 20px;
+  }
+}

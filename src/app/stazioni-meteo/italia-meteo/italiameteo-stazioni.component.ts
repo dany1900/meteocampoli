@@ -1,4 +1,3 @@
-
 import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Subscription } from 'rxjs';
@@ -248,7 +247,7 @@ export class ItaliaMeteoStazioniComponent
           this.ultimoFile = data.ultimoFile || null;
           this.cacheUsata = !!data.cache;
           this.usaCacheObsoleta = !!data.cacheObsoleta;
-          this.avviso = data.messaggio || '';
+          this.avviso = this.filtraMessaggioBackend(data.messaggio);
 
           this.aggiornaFiltri();
         },
@@ -262,6 +261,20 @@ export class ItaliaMeteoStazioniComponent
             'ItaliaMeteo non disponibile. Controlla la richiesta SUCCESS e il log PHP.';
         }
       });
+  }
+
+  /**
+   * Non mostra l'avviso ordinario sull'aggiornamento da cronjob.
+   * Mantiene tutti gli altri messaggi del backend.
+   */
+  private filtraMessaggioBackend(
+    messaggio: string | null | undefined
+  ): string {
+    const testo = String(messaggio || '').trim();
+    if (/^Ultimi dati in cache\s*;\s*aggiornamento gestito dai cronjob\.?$/i.test(testo)) {
+      return '';
+    }
+    return testo;
   }
 
   private applicaAnagraficaMeteoNetwork(
@@ -353,6 +366,9 @@ export class ItaliaMeteoStazioniComponent
         ero191: 'PC',
         ero665: 'FE',
         ero614: 'RE',
+
+        // VENETO
+        vnt394: 'VE', // Stra (Venezia)
 
         // PUGLIA
         pgl309: 'LE',
@@ -750,3 +766,4 @@ export class ItaliaMeteoStazioniComponent
     return s.id;
   }
 }
+

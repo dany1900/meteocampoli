@@ -1,9 +1,10 @@
+```
 <div class="scroll-view"></div>
 
-<section class="mc-stazioni-live" aria-label="Stazioni Meteo Lazio, MeteoNetwork e ItaliaMeteo DPCN Lazio">
+<section class="mc-stazioni-live" aria-label="Stazioni Meteo Lazio, MeteoNetwork e Protezione Civile">
   <!--
   <h2 class="title-micro-section">Stazioni meteo Lazio in tempo reale</h2>
-  <p class="mc-description">Osservazioni di Meteo Regione Lazio, MeteoNetwork e ItaliaMeteo DPCN Lazio.</p>
+  <p class="mc-description">Osservazioni di Meteo Regione Lazio, MeteoNetwork e Protezione Civile.</p>
   -->
 
   <div class="mc-filtri">
@@ -33,7 +34,7 @@
         <option value="Tutte" [selected]="reteSelezionata === 'Tutte'">Tutte le reti</option>
         <option value="Meteo Lazio" [selected]="reteSelezionata === 'Meteo Lazio'">Meteo Regione Lazio</option>
         <option value="MeteoNetwork" [selected]="reteSelezionata === 'MeteoNetwork'">MeteoNetwork</option>
-        <option value="ItaliaMeteo DPCN Lazio" [selected]="reteSelezionata === 'DPCN Lazio'">ItaliaMeteo DPCN Lazio</option>
+        <option value="Protezione Civile" [selected]="reteSelezionata === 'Protezione Civile'">Protezione Civile</option>
       </select>
     </label>
 
@@ -64,7 +65,7 @@
       <div class="mc-summary-subtitle">
         {{ conteggioMeteoLazio }} Meteo Lazio ·
         {{ conteggioMeteoNetwork }} MeteoNetwork ·
-        {{ conteggioDpcnLazio }} ItaliaMeteo DPCN Lazio
+        {{ conteggioDpcnLazio }} Protezione Civile
       </div>
       <div class="mc-summary-subtitle">{{ numeroRecenti }} recenti</div>
     </div>
@@ -101,14 +102,11 @@
 
   <app-meteo-loading
     [loading]="caricamentoStazioni"
-    rete="Lazio · Meteo Regione Lazio, MeteoNetwork e ItaliaMeteo DPCN"
+    rete="Lazio · Meteo Regione Lazio, MeteoNetwork e Protezione Civile"
     descrizione="Recupero le osservazioni delle tre reti e preparo le stazioni ordinate e filtrabili.">
   </app-meteo-loading>
   <p *ngIf="erroreStazioni" class="mc-status-note mc-errore" role="alert">
     {{ erroreStazioni }}
-  </p>
-  <p *ngIf="avvisoStazioni" class="mc-status-note" role="status">
-    {{ avvisoStazioni }}
   </p>
 
   <!--<div *ngIf="usaCacheObsoleta" class="mc-info-note mc-info-note-warning" role="status">
@@ -122,17 +120,17 @@
     e una fonte senza file snapshot non sarà disponibile.
   </div>
 
-  <div *ngIf="!soloRecenti && !locale" class="mc-info-note mc-info-note-warning">
+  <!--<div *ngIf="!soloRecenti && !locale" class="mc-info-note mc-info-note-warning">
     <span class="mc-info-note-title">Rilievi storici inclusi</span>
     Il filtro temporale è disattivato: alcune schede possono mostrare dati datati.
-  </div>
+  </div>-->
 
   <p class="mc-status-note"
      *ngIf="rispostaRicevuta && !caricamentoStazioni && !stazioniFiltrate.length">
     Nessuna stazione corrisponde ai filtri selezionati.
   </p>
 
-  <div class="mc-sticker-grid" *ngIf="!caricamentoStazioni && stazioniVisibili.length">
+  <div class="mc-sticker-grid" *ngIf="stazioniVisibili.length">
     <app-sticker-meteo
       *ngFor="let stazione of stazioniVisibili; trackBy: trackStazione"
       [stazione]="stazione" [sogliaMinuti]="sogliaMinuti">
@@ -148,7 +146,7 @@
     <a href="https://www.meteoregionelazio.it/stazioni/tabella_stazioni.php"
        target="_blank" rel="noopener noreferrer">Meteo Regione Lazio</a>,
     <a href="https://meteohub.agenziaitaliameteo.it/app/maps/observations"
-       target="_blank" rel="noopener noreferrer">ItaliaMeteo DPCN Lazio tramite ItaliaMeteo</a>
+       target="_blank" rel="noopener noreferrer">Protezione Civile tramite ItaliaMeteo</a>
     e
     <a href="https://my.meteonetwork.it/" target="_blank" rel="noopener noreferrer">MeteoNetwork</a>.
     Ogni scheda mantiene l'orario della rilevazione, la rete di provenienza e
@@ -928,3 +926,5 @@
     </tr>
   </table>
 </section>
+
+```

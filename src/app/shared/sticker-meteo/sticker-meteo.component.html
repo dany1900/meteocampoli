@@ -1,4 +1,3 @@
-
 <article *ngIf="stazione as s" class="nm-card"
          [class.nm-card-old]="!recente"
          [class.nm-card-meteo]="s.tipo === 'meteo'">
@@ -39,62 +38,53 @@
   </ng-template>
 
   <ng-container *ngIf="s.tipo === 'neve'; else dettagliMeteo">
-    <div class="nm-snow-row">
-      <div class="nm-snow-main">
-        <span class="nm-label">Neve suolo</span>
+    <div *ngIf="datoPresente(s.neveCm) || datoPresente(s.neve24hCm)"
+         class="nm-snow-row" [class.nm-data-single]="!datoPresente(s.neveCm) || !datoPresente(s.neve24hCm)">
+      <div *ngIf="datoPresente(s.neveCm)" class="nm-snow-main">
+        <span class="nm-label">Neve al suolo</span>
         <strong>{{ centimetri(s.neveCm) }}</strong>
       </div>
-      <div class="nm-snow-fresh">
+      <div *ngIf="datoPresente(s.neve24hCm)" class="nm-snow-fresh">
         <span class="nm-label">Neve 24 ore</span>
         <strong>{{ centimetri(s.neve24hCm) }}</strong>
       </div>
     </div>
-    <div class="nm-temps">
-      <div>
+    <div *ngIf="datoPresente(s.minimaC) || datoPresente(s.massimaC)"
+         class="nm-temps" [class.nm-data-single]="!datoPresente(s.minimaC) || !datoPresente(s.massimaC)">
+      <div *ngIf="datoPresente(s.minimaC)">
         <span class="nm-label">Minima</span>
-        <strong [ngClass]="classeTermica(s.minimaC)">
-          {{ temperatura(s.minimaC) }}
-        </strong>
+        <strong [ngClass]="classeTermica(s.minimaC)">{{ temperatura(s.minimaC) }}</strong>
       </div>
-      <div>
+      <div *ngIf="datoPresente(s.massimaC)">
         <span class="nm-label">Massima</span>
-        <strong [ngClass]="classeTermica(s.massimaC)">
-          {{ temperatura(s.massimaC) }}
-        </strong>
+        <strong [ngClass]="classeTermica(s.massimaC)">{{ temperatura(s.massimaC) }}</strong>
       </div>
     </div>
   </ng-container>
 
   <ng-template #dettagliMeteo>
-
-    <!-- Temperatura attuale: tutte le fonti -->
-    <div class="nm-snow-row nm-meteo-current">
+    <div *ngIf="datoPresente(s.temperaturaC)" class="nm-snow-row nm-meteo-current">
       <div class="nm-meteo-temp">
         <span class="nm-label">Temperatura attuale</span>
-        <strong [ngClass]="classeTermica(s.temperaturaC)">
-          {{ temperatura(s.temperaturaC) }}
-        </strong>
+        <strong [ngClass]="classeTermica(s.temperaturaC)">{{ temperatura(s.temperaturaC) }}</strong>
       </div>
     </div>
-
-    <!-- Minima e massima: tutte le fonti -->
-    <div class="nm-temps nm-meteo-pair">
-      <div>
+    <div *ngIf="datoPresente(s.minimaC) || datoPresente(s.massimaC)"
+         class="nm-temps nm-meteo-pair"
+         [class.nm-data-single]="!datoPresente(s.minimaC) || !datoPresente(s.massimaC)">
+      <div *ngIf="datoPresente(s.minimaC)">
         <span class="nm-label">Minima</span>
-        <strong [ngClass]="classeTermica(s.minimaC)">
-          {{ temperatura(s.minimaC) }}
-        </strong>
+        <strong [ngClass]="classeTermica(s.minimaC)">{{ temperatura(s.minimaC) }}</strong>
       </div>
-      <div>
+      <div *ngIf="datoPresente(s.massimaC)">
         <span class="nm-label">Massima</span>
-        <strong [ngClass]="classeTermica(s.massimaC)">
-          {{ temperatura(s.massimaC) }}
-        </strong>
+        <strong [ngClass]="classeTermica(s.massimaC)">{{ temperatura(s.massimaC) }}</strong>
       </div>
     </div>
-
-    <!-- Umidità esclusa per Meteo Lazio; pioggia sempre presente -->
-    <div class="nm-temps nm-meteo-extra">
+    <!-- La pioggia e sempre mostrata; l'umidita nelle fonti che la prevedono.
+         Se la misura manca, numero() mostra N/D senza nascondere la riga. -->
+    <div class="nm-temps nm-meteo-extra nm-meteo-rain-humidity"
+         [class.nm-data-single]="s.fonte === 'Meteo Lazio'">
       <div *ngIf="s.fonte !== 'Meteo Lazio'">
         <span class="nm-label">Umidità</span>
         <strong>{{ numero(s.umiditaPct, '%', 0) }}</strong>
@@ -105,56 +95,52 @@
       </div>
     </div>
 
-    <!--
-      Pressione e raffica:
-      - MeteoNetwork: non visualizzate
-      - Meteo Lazio: non visualizzate
-      - Protezione Civile: visualizzate
-    -->
-    <div
-      *ngIf="s.fonte !== 'MeteoNetwork' && s.fonte !== 'Meteo Lazio'"
-      class="nm-temps nm-meteo-extra nm-meteo-pressure-gust">
-      <div>
-        <span class="nm-label">
-          {{ s.pressioneLivelloMareStimataHpa != null
-          ? 'Pressione'
-          : 'Pressione' }}
-        </span>
-        <strong>
-          {{ numero(
-          s.pressioneLivelloMareStimataHpa != null
-            ? s.pressioneLivelloMareStimataHpa
-            : s.pressioneHpa,
-          'hPa',
-          1
-        ) }}
-        </strong>
+    <!-- Mostra il pannello Vento solo con almeno una misura disponibile. -->
+    <section
+      *ngIf="datoPresente(s.ventoKmh) || datoPresente(s.direzioneVentoGradi) || datoPresente(s.rafficaMassimaOggiKmh)"
+      class="nm-temps nm-meteo-extra nm-meteo-wind"
+      aria-label="Vento">
+      <div class="nm-wind-heading"><span>Vento</span></div>
+      <div class="nm-wind-data"
+           [class.nm-wind-data-single]="!datoPresente(s.ventoKmh) || !datoPresente(s.direzioneVentoGradi)">
+        <div *ngIf="datoPresente(s.ventoKmh)" class="nm-wind-metric">
+          <span class="nm-label">Velocità</span>
+          <strong>{{ numero(s.ventoKmh, 'km/h', 1) }}</strong>
+        </div>
+        <div *ngIf="datoPresente(s.direzioneVentoGradi)" class="nm-wind-metric">
+          <span class="nm-label">Direzione</span>
+          <strong>{{ direzioneVento(s.direzioneVentoGradi) }}</strong>
+        </div>
       </div>
-      <div>
-        <span class="nm-label">Raffica Max</span>
+      <div *ngIf="datoPresente(s.rafficaMassimaOggiKmh)" class="nm-wind-gust">
+        <span class="nm-label">Raffica massima</span>
         <strong>{{ numero(s.rafficaMassimaOggiKmh, 'km/h', 1) }}</strong>
       </div>
-    </div>
+    </section>
 
+    <!-- Pressione separata: nascondi del tutto quando non disponibile. -->
+    <div *ngIf="datoPresente(s.pressioneLivelloMareStimataHpa) || datoPresente(s.pressioneHpa)"
+         class="nm-temps nm-meteo-extra nm-meteo-pressure-single">
+      <div>
+        <span class="nm-label">Pressione</span>
+        <strong>{{ numero(datoPresente(s.pressioneLivelloMareStimataHpa) ? s.pressioneLivelloMareStimataHpa : s.pressioneHpa, 'hPa', 1) }}</strong>
+      </div>
+    </div>
   </ng-template>
 
-  <!-- Footer condiviso -->
+  <!-- Footer condiviso: rilievo sopra, fonte e collegamento sotto -->
   <footer class="nm-card-foot nm-meteo-foot">
-    <div class="nm-meteo-foot-line">
-      <span>
-        <strong>Ultimo rilievo:</strong> {{ dataTesto(s) }}
-      </span>
+    <div *ngIf="s.rilevazione || s.rilevazioneTesto" class="nm-meteo-foot-line">
+      <span><strong>Ultimo rilievo:</strong> {{ dataTesto(s) }}</span>
     </div>
     <div class="nm-meteo-foot-line nm-meteo-source-line">
       <span>Fonte: <strong>{{ s.fonte }}</strong></span>
-      <a
-        *ngIf="s.paginaFonte"
-        [href]="s.paginaFonte"
-        target="_blank"
-        rel="noopener noreferrer">
+      <a *ngIf="s.paginaFonte"
+         [href]="s.paginaFonte"
+         target="_blank"
+         rel="noopener noreferrer">
         {{ s.tipo === 'neve' ? 'Mappa' : 'Apri' }}
       </a>
     </div>
   </footer>
-
 </article>

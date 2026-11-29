@@ -71,7 +71,6 @@
     descrizione="Recupero i dati disponibili e preparo le stazioni ordinate e filtrabili.">
   </app-meteo-loading>
   <p class="mc-status-note mc-errore" *ngIf="erroreStazioni" role="alert">{{ erroreStazioni }}</p>
-  <p class="mc-status-note" *ngIf="avvisoStazioni">{{ avvisoStazioni }}</p>
   <div class="mc-info-note mc-info-note-warning" *ngIf="usaCacheObsoleta">
     <span class="mc-info-note-title">Cache precedente</span>
     Controlla l'ora reale della rilevazione su ogni scheda.

@@ -1,5 +1,3 @@
-
-
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Router } from '@angular/router';
@@ -28,7 +26,7 @@ import {
   provinceDellaRegione
 } from '../../italia-meteo/province-italia.mapping';
 
-type ReteLazio = 'Tutte' | 'Meteo Lazio' | 'MeteoNetwork' | 'DPCN Lazio';
+type ReteLazio = 'Tutte' | 'Meteo Lazio' | 'MeteoNetwork' | 'Protezione Civile';
 
 type ParametroMeteo =
   | 'temperaturaC'
@@ -191,7 +189,7 @@ export class StazioniLazioComponent implements OnInit, OnDestroy {
   valoreMinimo = '';
   valoreMassimo = '';
 
-  soloRecenti = !this.locale;
+  soloRecenti = false;
   ordinamento: OrdinamentoLazio = 'quota-desc';
   limiteVisualizzazione = 24;
 
@@ -219,12 +217,12 @@ export class StazioniLazioComponent implements OnInit, OnDestroy {
 
     this.description =
       'Stazioni meteo Lazio: temperatura attuale, minime, massime, ' +
-      'pioggia e altitudine delle reti Meteo Regione Lazio, MeteoNetwork e DPCN Lazio. ' +
+      'pioggia e altitudine delle reti Meteo Regione Lazio, MeteoNetwork e Protezione Civile. ' +
       'Ricerca, filtri e ordinamento condivisi.';
 
     this.keywords =
       'temperature Lazio, stazioni meteo Lazio, Meteo Regione Lazio, ' +
-      'MeteoNetwork, DPCN Lazio, stazioni meteo Frosinone, Roma, Rieti, ' +
+      'MeteoNetwork, Protezione Civile, stazioni meteo Frosinone, Roma, Rieti, ' +
       'Latina, Viterbo, Meteo Campoli';
 
     this.ogUrl =
@@ -364,10 +362,245 @@ export class StazioniLazioComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Converte le stazioni Protezione Civile / DPCN Lazio.
+   * Converte le stazioni DPCN della Protezione Civile Lazio.
    * Usa la provincia del feed quando disponibile;
    * in alternativa prova il comune del dato stesso.
    */
+  private readonly provinceStazioniDpcn: Readonly<Record<string, string>> = {
+    'abbaziatrisulti': 'FR', // Abbazia Trisulti
+    'acilia': 'RM', // Acilia
+    'acquaacetosa': 'RM', // Acqua Acetosa
+    'allumiere': 'RM', // Allumiere
+    'amasenoafossanova': 'LT', // Amaseno a Fossanova
+    'amatrice': 'RI', // Amatrice
+    'anienealunghezza': 'RM', // Aniene a Lunghezza
+    'anieneamaranoequo': 'RM', // Aniene a Marano Equo
+    'anieneapontesalario': 'RM', // Aniene a Ponte Salario
+    'anieneasubiaco': 'RM', // Aniene a Subiaco
+    'anzio': 'RM', // Anzio
+    'aprilia': 'LT', // Aprilia
+    'ardea': 'RM', // Ardea
+    'arroneamaccarese': 'RM', // Arrone a Maccarese
+    'arsoli': 'RM', // Arsoli
+    'aurelio': 'RM', // Aurelio
+    'baccano': 'RM', // Baccano
+    'bagnoregio': 'VT', // Bagnoregio
+    'barbarano': 'VT', // Barbarano
+    'bolsena': 'VT', // Bolsena
+    'borgomontello': 'LT', // Borgo Montello
+    'borgosmaria': 'LT', // Borgo S.Maria
+    'borgorose': 'RI', // Borgorose
+    'bracciano': 'RM', // Bracciano
+    'brusciano': 'RI', // Brusciano
+    'campaegli': 'RM', // Campaegli
+    'campodicarne': 'LT', // Campo di Carne
+    'campodimele': 'LT', // Campodimele
+    'campoliappennino': 'FR', // Campoli Appennino
+    'caninorlazio': 'VT', // Canino rlazio
+    'capannacce': 'RM', // Capannacce
+    'cassiodoro': 'RM', // Cassiodoro
+    'castelcellesi': 'VT', // Castel Cellesi
+    'castellovici': 'RM', // Castello Vici
+    'ceccanorlazio': 'FR', // Ceccano rlazio
+    'cecchina': 'RM', // Cecchina
+    'cervaro': 'FR', // Cervaro
+    'cerveteri': 'RM', // Cerveteri
+    'cimino': 'VT', // Cimino
+    'cisternadilatina': 'LT', // Cisterna di Latina
+    'cittaducale': 'RI', // Cittaducale
+    'cittareale': 'RI', // Cittareale
+    'civitellacesi': 'VT', // Civitella Cesi
+    'collaltosabino': 'RI', // Collalto Sabino
+    'collesanmagno': 'FR', // Colle San Magno
+    'collelacroce': 'RI', // Colle la Croce
+    'collegioromano': 'RM', // Collegio Romano
+    'collisulvelino': 'RI', // Colli sul Velino
+    'configni': 'RI', // Configni
+    'corchiano': 'VT', // Corchiano
+    'cori': 'LT', // Cori
+    'cosaadalatri': 'FR', // Cosa ad Alatri
+    'eleniano': 'RM', // Eleniano
+    'esperia': 'FR', // Esperia
+    'falcognana': 'RM', // Falcognana
+    'ferentino': 'FR', // Ferentino
+    'fianello': 'RI', // Fianello
+    'fianoromano': 'RM', // Fiano Romano
+    'filettino': 'FR', // Filettino
+    'fioraamontaltodicastro': 'VT', // Fiora a Montalto di Castro
+    'fioraavulci': 'VT', // Fiora a Vulci
+    'fiuggi': 'FR', // Fiuggi
+    'flaminio': 'RM', // Flaminio
+    'fondi': 'LT', // Fondi
+    'fontanalirisuperiore': 'FR', // Fontana Liri Superiore
+    'formello': 'RM', // Formello
+    'fossodipantanelloadostia': 'RM', // Fosso di Pantanello ad Ostia
+    'fossodipratolungo': 'RM', // Fosso di Pratolungo
+    'frascati': 'RM', // Frascati
+    'fregene': 'RM', // Fregene
+    'frosinone': 'FR', // Frosinone
+    'gaeta': 'LT', // Gaeta
+    'giulianodiroma': 'FR', // Giuliano di Roma
+    'graffignano': 'VT', // Graffignano
+    'guidonia': 'RM', // Guidonia
+    'ischiadicastro': 'VT', // Ischia di Castro
+    'isolasacra': 'RM', // Isola Sacra
+    'itri': 'LT', // Itri
+    'lastorta': 'RM', // La Storta
+    'lagodialbano': 'RM', // Lago di Albano
+    'lagodinemi': 'RM', // Lago di Nemi
+    'lanuvio': 'RM', // Lanuvio
+    'latina': 'LT', // Latina
+    'lenola': 'LT', // Lenola
+    'licenza': 'RM', // Licenza
+    'liriaceprano': 'FR', // Liri a Ceprano
+    'liriapontecorvo': 'FR', // Liri a Pontecorvo
+    'lugnano': 'RI', // Lugnano
+    'maccareserlazio': 'RM', // Maccarese rlazio
+    'mandrione': 'RM', // Mandrione
+    'manziana': 'RM', // Manziana
+    'marta': 'VT', // Marta
+    'martaatarquinia': 'VT', // Marta a Tarquinia
+    'massimina': 'RM', // Massimina
+    'melfaaroccasecca': 'FR', // Melfa a Roccasecca
+    'melfaadatina': 'FR', // Melfa ad Atina
+    'micigliano': 'RI', // Micigliano
+    'mignonessaurelia': 'VT', // Mignone SS Aurelia
+    'montaltodicastrometeo': 'VT', // Montalto di Castro meteo
+    'montasola': 'RI', // Montasola
+    'montemario': 'RM', // Monte Mario
+    'monteromano': 'VT', // Monte Romano
+    'monteterminillo': 'RI', // Monte Terminillo
+    'montefiascone': 'VT', // Montefiascone
+    'montelibretti': 'RM', // Montelibretti
+    'monterotondoetg': 'RM', // Monterotondo ETG
+    'moricone': 'RM', // Moricone
+    'morlupo': 'RM', // Morlupo
+    'nepi': 'VT', // Nepi
+    'nerola': 'RM', // Nerola
+    'norma': 'LT', // Norma
+    'osterianuova': 'RM', // Osteria Nuova
+    'osteriadicastro': 'VT', // Osteria di Castro
+    'ostia': 'RM', // Ostia
+    'ostiense': 'RM', // Ostiense
+    'ottavia': 'RM', // Ottavia
+    'pagliaaproceno': 'VT', // Paglia a Proceno
+    'palestrina': 'RM', // Palestrina
+    'paliano': 'FR', // Paliano
+    'palombarasabina': 'RM', // Palombara Sabina
+    'passocoreseetg': 'RI', // Passo Corese ETG
+    'pianetto': 'VT', // Pianetto
+    'piedimontesangermano': 'FR', // Piedimonte San Germano
+    'poggiomirteto': 'RI', // Poggio Mirteto
+    'poggiomoiano': 'RI', // Poggio Moiano
+    'poggioperugino': 'RI', // Poggio Perugino
+    'pomezia': 'RM', // Pomezia
+    'pontegaleria': 'RM', // Ponte Galeria
+    'ponza': 'LT', // Ponza
+    'posta': 'RI', // Posta
+    'posticciola': 'RI', // Posticciola
+    'priverno': 'LT', // Priverno
+    'rapidoacassino': 'FR', // Rapido a Cassino
+    'regillo': 'RM', // Regillo
+    'riano': 'RM', // Riano
+    'rignanoflaminio': 'RM', // Rignano Flaminio
+    'riocassano': 'LT', // Rio Cassano
+    'ripi': 'FR', // Ripi
+    'rivodutri': 'RI', // Rivodutri
+    'roccarespampani': 'VT', // Rocca Respampani
+    'roccasantostefano': 'RM', // Rocca Santo Stefano
+    'roccadipapa': 'RM', // Rocca di Papa
+    'romabufalotta': 'RM', // Roma Bufalotta
+    'romaeur': 'RM', // Roma EUR
+    'romaest': 'RM', // Roma Est
+    'romaflaminio': 'RM', // Roma Flaminio
+    'romamacao': 'RM', // Roma Macao
+    'romamontemario': 'RM', // Roma Monte Mario
+    'romanord': 'RM', // Roma Nord
+    'romasud': 'RM', // Roma Sud
+    'ronciglionerlazio': 'VT', // Ronciglione rlazio
+    'rosolinopilo': 'RM', // Rosolino Pilo
+    'rota': 'RM', // Rota
+    'sangelotheodice': 'FR', // S.Angelo Theodice
+    'sapollinare': 'FR', // S.Apollinare
+    'svitoromano': 'RM', // S.Vito Romano
+    'sscosmaedamiano': 'LT', // SS.Cosma e Damiano
+    'sabaudia': 'LT', // Sabaudia
+    'saccoacolleferro': 'RM', // Sacco a Colleferro
+    'salisano': 'RI', // Salisano
+    'salone': 'RM', // Salone
+    'saltoasanmartino': 'RI', // Salto a San Martino
+    'sambuci': 'RM', // Sambuci
+    'sanbiagiosaracinisco': 'FR', // San Biagio Saracinisco
+    'sanmarino': 'FR', // San Marino
+    'santasevera': 'RM', // Santa Severa
+    'sassofurbara': 'RM', // Sasso Furbara
+    'settefrati': 'FR', // Settefrati
+    'sezze': 'LT', // Sezze
+    'sgurgola': 'FR', // Sgurgola
+    'sora': 'FR', // Sora
+    'sorgenticapore': 'RI', // Sorgenti Capore
+    'sorgentipeschiera': 'RI', // Sorgenti Peschiera
+    'sorianonelcimino': 'VT', // Soriano nel Cimino
+    'spignosaturnia': 'LT', // Spigno Saturnia
+    'subiacoscolastica': 'RM', // Subiaco (Scolastica)
+    'supino': 'FR', // Supino
+    'sutri': 'VT', // Sutri
+    'terracina': 'LT', // Terracina
+    'tevereacastelgiubileo': 'RM', // Tevere a Castelgiubileo
+    'tevereafidene': 'RM', // Tevere a Fidene
+    'tevereaortescalo': 'VT', // Tevere a Orte Scalo
+    'tevereapontefelice': 'VT', // Tevere a Ponte Felice
+    'tevereaportaportese': 'RM', // Tevere a Porta Portese
+    'tevereastimigliano': 'RI', // Tevere a Stimigliano
+    'tivoli': 'RM', // Tivoli
+    'tormarancia': 'RM', // Tor Marancia
+    'torvergata': 'RM', // Tor Vergata
+    'torrentetafone': 'VT', // Torrente Tafone
+    'torritatiberina': 'RM', // Torrita Tiberina
+    'tragliatellarlazio': 'RM', // Tragliatella rlazio
+    'treiaacivitacastellana': 'VT', // Treia a Civita Castellana
+    'trevinellazio': 'FR', // Trevi nel Lazio
+    'trevignanoromano': 'RM', // Trevignano Romano
+    'turanoaroccasinibalda': 'RI', // Turano a Rocca Sinibalda
+    'tuscania': 'VT', // Tuscania
+    'ufenteaponteferraioli': 'LT', // Ufente a Ponte Ferraioli
+    'valentano': 'VT', // Valentano
+    'valledelrio': 'FR', // Valle del Rio
+    'vallecorsa': 'FR', // Vallecorsa
+    'velinoarieti': 'RI', // Velino a Rieti
+    'velletri': 'RM', // Velletri
+    'veroli': 'FR', // Veroli
+    'vetrallarlazio': 'VT', // Vetralla Rlazio
+    'viamarchi': 'RM', // Via Marchi
+    'viconellazio': 'FR', // Vico nel Lazio
+    'viterbo': 'VT', // Viterbo
+    'vivaroromano': 'RM', // Vivaro Romano
+    'zagarolo': 'RM', // Zagarolo
+  };
+
+  /** Risolve le province DPCN: prima il dato del feed, poi i comuni e le postazioni censite. */
+  private risolviProvinciaDpcn(s: StazioneLazio): string | null {
+    const daFeed = codiceProvinciaItalia(s.provincia, 'Lazio');
+    if (daFeed) return daFeed;
+
+    const comune = String(s.comune || '').trim();
+    if (comune) {
+      const daComune = codiceProvinciaItalia(
+        provinciaComuneMNW(comune, 'Lazio'), 'Lazio'
+      );
+      if (daComune) return daComune;
+    }
+
+    const nome = String(s.nome || '').trim();
+    const dalNomeComune = codiceProvinciaItalia(
+      provinciaComuneMNW(nome, 'Lazio'), 'Lazio'
+    );
+    if (dalNomeComune) return dalNomeComune;
+
+    const daStazione = this.provinceStazioniDpcn[this.normalizza(nome)];
+    return codiceProvinciaItalia(daStazione || null, 'Lazio');
+  }
+
   private adattaDpcnLazio(
     s: StazioneLazio
   ): StazioneLazio | null {
@@ -375,13 +608,7 @@ export class StazioniLazioComponent implements OnInit, OnDestroy {
       return null;
     }
 
-    const comune = String(s.comune || '').trim();
-    const provincia =
-      codiceProvinciaItalia(s.provincia, 'Lazio') ||
-      codiceProvinciaItalia(
-        provinciaComuneMNW(comune, 'Lazio'),
-        'Lazio'
-      ) || null;
+    const provincia = this.risolviProvinciaDpcn(s);
 
     return {
       ...s,
@@ -400,7 +627,7 @@ export class StazioniLazioComponent implements OnInit, OnDestroy {
    */
   private caricaFonte(
     url: string,
-    rete: 'Meteo Lazio' | 'MeteoNetwork' | 'DPCN Lazio'
+    rete: 'Meteo Lazio' | 'MeteoNetwork' | 'Protezione Civile'
   ) {
     let params = new HttpParams()
       .set('_', String(Date.now()));
@@ -437,7 +664,7 @@ export class StazioniLazioComponent implements OnInit, OnDestroy {
           .map(s =>
             rete === 'MeteoNetwork'
               ? this.adattaMeteoNetwork(s)
-              : rete === 'DPCN Lazio'
+              : rete === 'Protezione Civile'
                 ? this.adattaDpcnLazio(s)
                 : this.adattaMeteoLazio(s)
           )
@@ -473,7 +700,7 @@ export class StazioniLazioComponent implements OnInit, OnDestroy {
 
 
   /**
-   * Carica Meteo Lazio, MeteoNetwork e DPCN Lazio in parallelo.
+   * Carica Meteo Lazio, MeteoNetwork e Protezione Civile in parallelo.
    *
    * Le stazioni vengono:
    * 1. recuperate dalle rispettive API;
@@ -484,108 +711,58 @@ export class StazioniLazioComponent implements OnInit, OnDestroy {
    *
    * Se una fonte fallisce, l'altra rimane disponibile.
    */
+  /** Esegue tre chiamate parallele e unisce i dati solo dopo tutte le risposte. */
   caricaStazioni(): void {
     this.richiesta?.unsubscribe();
-
     this.caricamentoStazioni = true;
+    this.rispostaRicevuta = false;
     this.erroreStazioni = '';
     this.avvisoStazioni = '';
+    this.tutteLeStazioni = [];
+    this.stazioniFiltrate = [];
+    this.ultimoAggiornamento = null;
+    this.usaCacheObsoleta = false;
 
     this.richiesta = forkJoin({
-      meteoLazio: this.caricaFonte(
-        this.urlMeteoLazio,
-        'Meteo Lazio'
-      ),
-      meteonetwork: this.caricaFonte(
-        this.urlMeteoNetwork,
-        'MeteoNetwork'
-      ),
-      dpcnLazio: this.caricaFonte(
-        this.urlDpcnLazio,
-        'DPCN Lazio'
-      )
-    }).subscribe(({ meteoLazio, meteonetwork, dpcnLazio }) => {
+      meteoLazio: this.caricaFonte(this.urlMeteoLazio, 'Meteo Lazio'),
+      meteonetwork: this.caricaFonte(this.urlMeteoNetwork, 'MeteoNetwork'),
+      dpcnLazio: this.caricaFonte(this.urlDpcnLazio, 'Protezione Civile')
+    }).subscribe({
+      next: ({ meteoLazio, meteonetwork, dpcnLazio }) => {
+        const originali: StazioneLazio[] = [
+          ...meteoLazio.stazioni,
+          ...meteonetwork.stazioni,
+          ...dpcnLazio.stazioni
+        ];
+        this.tutteLeStazioni = this.rimuoviDoppioni(originali);
 
-      this.caricamentoStazioni = false;
-      this.rispostaRicevuta = true;
+        const esiti: EsitoFonteLazio[] = [meteoLazio, meteonetwork, dpcnLazio];
+        this.usaCacheObsoleta = esiti.some(x => x.cacheObsoleta);
+        const date = esiti.map(x => x.aggiornatoAlle)
+          .filter((x): x is string => !!x && Number.isFinite(Date.parse(x)))
+          .sort((a, b) => Date.parse(b) - Date.parse(a));
+        this.ultimoAggiornamento = date[0] || null;
 
-      // Tutte le osservazioni prima della deduplicazione.
-      const stazioniOriginali: StazioneLazio[] = [
-        ...meteoLazio.stazioni,
-        ...meteonetwork.stazioni,
-        ...dpcnLazio.stazioni
-      ];
-
-      // Una sola osservazione per nome + altitudine,
-      // privilegiando quella più aggiornata.
-      this.tutteLeStazioni =
-        this.rimuoviDoppioni(stazioniOriginali);
-
-      this.usaCacheObsoleta =
-        meteoLazio.cacheObsoleta ||
-        meteonetwork.cacheObsoleta ||
-        dpcnLazio.cacheObsoleta;
-
-      const date = [
-        meteoLazio.aggiornatoAlle,
-        meteonetwork.aggiornatoAlle,
-        dpcnLazio.aggiornatoAlle
-      ]
-        .filter(
-          (d): d is string =>
-            !!d && Number.isFinite(Date.parse(d))
-        )
-        .sort(
-          (a, b) =>
-            Date.parse(b) - Date.parse(a)
-        );
-
-      this.ultimoAggiornamento =
-        date[0] || null;
-
-      const errori = [
-        meteoLazio.errore,
-        meteonetwork.errore,
-        dpcnLazio.errore
-      ].filter(Boolean);
-
-      const messaggi = [
-        meteoLazio.messaggio,
-        meteonetwork.messaggio,
-        dpcnLazio.messaggio
-      ].filter(Boolean);
-
-      if (errori.length === 3) {
-        this.erroreStazioni =
-          'Tutte e tre le reti sono temporaneamente non disponibili.';
-      } else if (errori.length > 0) {
-        this.avvisoStazioni =
-          errori.join(' · ') +
-          ': visualizzo le stazioni delle reti disponibili.';
-      }
-
-      if (messaggi.length) {
-        this.avvisoStazioni +=
-          (this.avvisoStazioni ? ' ' : '') +
-          messaggi.join(' · ');
-      }
-
-      const duplicatiRimossi =
-        stazioniOriginali.length -
-        this.tutteLeStazioni.length;
-
-      console.info(
-        '[Stazioni Lazio] Deduplicazione:',
-        {
-          originali: stazioniOriginali.length,
-          uniche: this.tutteLeStazioni.length,
-          duplicatiRimossi
+        const errori = esiti.map(x => x.errore).filter(Boolean);
+        const messaggi = esiti.map(x => x.messaggio).filter(Boolean);
+        if (errori.length === esiti.length) {
+          this.erroreStazioni = 'Tutte e tre le reti sono temporaneamente non disponibili.';
+        } else if (errori.length) {
+          this.avvisoStazioni = errori.join(' · ') + '. Mostro le stazioni disponibili.';
         }
-      );
-
-      // Tutti i filtri e i conteggi partono
-      // esclusivamente dalle stazioni uniche.
-      this.aggiornaFiltri();
+        if (messaggi.length) {
+          this.avvisoStazioni += (this.avvisoStazioni ? ' ' : '') + messaggi.join(' · ');
+        }
+        this.aggiornaFiltri();
+        this.rispostaRicevuta = true;
+        this.caricamentoStazioni = false;
+      },
+      error: error => {
+        console.error('[Stazioni Lazio] Errore caricamento', error);
+        this.erroreStazioni = 'Impossibile completare il caricamento delle reti.';
+        this.rispostaRicevuta = true;
+        this.caricamentoStazioni = false;
+      }
     });
   }
 
@@ -701,6 +878,15 @@ export class StazioniLazioComponent implements OnInit, OnDestroy {
    * Elenco province con conteggio delle stazioni
    * di entrambe le reti.
    */
+  /** Allinea le etichette della select alla fonte effettiva delle stazioni. */
+  private coincideRete(stazione: StazioneLazio): boolean {
+    if (this.reteSelezionata === 'Tutte') return true;
+    if (this.reteSelezionata === 'Protezione Civile') {
+      return stazione.fonte === 'Protezione Civile';
+    }
+    return stazione.fonte === this.reteSelezionata;
+  }
+
   get provinceDisponibili(): Array<{
     valore: string;
     nome: string;
@@ -711,8 +897,7 @@ export class StazioniLazioComponent implements OnInit, OnDestroy {
 
     for (const s of this.tutteLeStazioni) {
       if (
-        this.reteSelezionata !== 'Tutte' &&
-        s.fonte !== this.reteSelezionata
+        !this.coincideRete(s)
       ) {
         continue;
       }
@@ -750,8 +935,7 @@ export class StazioniLazioComponent implements OnInit, OnDestroy {
   get numeroProvincia(): number {
     return this.tutteLeStazioni.filter(s => {
       if (
-        this.reteSelezionata !== 'Tutte' &&
-        s.fonte !== this.reteSelezionata
+        !this.coincideRete(s)
       ) {
         return false;
       }
@@ -795,7 +979,7 @@ export class StazioniLazioComponent implements OnInit, OnDestroy {
 
   get conteggioDpcnLazio(): number {
     return this.stazioniFiltrate.filter(
-      s => s.fonte === 'DPCN Lazio'
+      s =>  s.fonte === 'Protezione Civile'
     ).length;
   }
 
@@ -819,7 +1003,7 @@ export class StazioniLazioComponent implements OnInit, OnDestroy {
     this.reteSelezionata =
       value === 'Meteo Lazio' ||
       value === 'MeteoNetwork' ||
-      value === 'DPCN Lazio'
+      (value === 'Protezione Civile')
         ? value
         : 'Tutte';
 
@@ -954,7 +1138,7 @@ export class StazioniLazioComponent implements OnInit, OnDestroy {
 
   /**
    * Filtra contemporaneamente le stazioni
-   * Meteo Lazio, MeteoNetwork e DPCN Lazio.
+   * Meteo Lazio, MeteoNetwork e Protezione Civile.
    */
   aggiornaFiltri(): void {
     this.limiteVisualizzazione =
@@ -980,8 +1164,7 @@ export class StazioniLazioComponent implements OnInit, OnDestroy {
       this.tutteLeStazioni
         .filter(s => {
           if (
-            this.reteSelezionata !== 'Tutte' &&
-            s.fonte !== this.reteSelezionata
+            !this.coincideRete(s)
           ) {
             return false;
           }
@@ -1072,7 +1255,7 @@ export class StazioniLazioComponent implements OnInit, OnDestroy {
     this.reteSelezionata = 'Tutte';
     this.ricercaStazione = '';
 
-    this.soloRecenti = !this.locale;
+    this.soloRecenti = false;
 
     this.parametroFiltro = 'temperaturaC';
     this.valoreMinimo = '';
@@ -1176,5 +1359,3 @@ export class StazioniLazioComponent implements OnInit, OnDestroy {
     return s.id;
   }
 }
-
-

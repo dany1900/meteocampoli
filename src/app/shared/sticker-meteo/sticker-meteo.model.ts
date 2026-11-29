@@ -29,7 +29,10 @@ export interface StazioneMeteoSticker {
   /** Picco massimo osservato durante il giorno locale italiano. */
   rafficaMassimaOggiKmh?: number | null;
   rafficaMassimaOggiOra?: string | null;
+  /** Velocita' vento misurata, km/h (BUFR B11002). */
   ventoKmh?: number | null;
+  /** Direzione di provenienza vento, gradi veri da Nord (BUFR B11001). */
+  direzioneVentoGradi?: number | null;
   neveCm?: number | null;
   neve24hCm?: number | null;
 }

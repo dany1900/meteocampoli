@@ -1,8 +1,7 @@
-
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { Subscription, forkJoin, of } from 'rxjs';
+import { Subscription, merge, of } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
 
 import { SEOService } from '../../../service/seoservice.service';
@@ -29,7 +28,7 @@ import {
 
 type ReteUmbria =
   | 'Tutte'
-  | 'ItaliaMeteo Umbria'
+  | 'Protezione Civile'
   | 'MeteoNetwork';
 
 type OrdinamentoUmbria =
@@ -243,40 +242,122 @@ export class StazioniUmbriaComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Determina la provincia PG/TR:
-   * 1. eventuale sigla del backend
-   * 2. comune ufficiale
-   * 3. sigla riportata nel nome
+   * Anagrafica delle localita MeteoHub Umbria.
+   * Fonte principale: Regione Umbria - 'Stazioni Umbre in ordine alfabetico per stazione'.
+   * Alcune abbreviazioni, valichi e stazioni aggiuntive sono state
+   * controllate con l'elenco regionale delle coordinate/localita.
+   * Le assegnazioni sono esplicite: nessuna ricerca per sottostringhe.
+   * 'comune' vuoto significa che non va dedotto senza dati certi.
+   */
+  private readonly anagraficaStazioniUmbria: Readonly<
+    Record<string, { comune: string; provincia: 'PG' | 'TR' }>
+  > = {
+    ancaiano: { comune: 'Spoleto', provincia: 'PG' },
+    armenzano: { comune: 'Assisi', provincia: 'PG' },
+    aviglianoumbro: { comune: 'Avigliano Umbro', provincia: 'TR' },
+    azzano: { comune: 'Spoleto', provincia: 'PG' },
+    bastardo: { comune: 'Giano dell\'Umbria', provincia: 'PG' },
+    bastiaumbra: { comune: 'Bastia Umbra', provincia: 'PG' },
+    boccaserriola: { comune: 'Città di Castello', provincia: 'PG' },
+    branca: { comune: 'Gualdo Tadino', provincia: 'PG' },
+    campogrande: { comune: 'Città della Pieve', provincia: 'PG' },
+    carestellometeo: { comune: 'Gubbio', provincia: 'PG' },
+    casacastalda: { comune: 'Valfabbrica', provincia: 'PG' },
+    casanuova: { comune: 'Valfabbrica', provincia: 'PG' },
+    casigliano: { comune: 'Acquasparta', provincia: 'TR' },
+    cassamolinodibagni: { comune: 'Orvieto', provincia: 'TR' },
+    castagnacupa: { comune: 'Spoleto', provincia: 'PG' },
+    cerbara: { comune: 'San Giustino', provincia: 'PG' },
+    cittadicastello: { comune: 'Città di Castello', provincia: 'PG' },
+    collepepe: { comune: 'Collazzone', provincia: 'PG' },
+    compignano: { comune: 'Marsciano', provincia: 'PG' },
+    compresso: { comune: 'Perugia', provincia: 'PG' },
+    corbara: { comune: 'Orvieto', provincia: 'TR' },
+    forcacanapine: { comune: 'Norcia', provincia: 'PG' },
+    forsivo: { comune: 'Norcia', provincia: 'PG' },
+    labolsella: { comune: 'Assisi', provincia: 'PG' },
+    labruna: { comune: 'Castel Ritaldi', provincia: 'PG' },
+    massamartana: { comune: 'Massa Martana', provincia: 'PG' },
+    melezzole: { comune: 'Montecchio', provincia: 'TR' },
+    moiano: { comune: 'Città della Pieve', provincia: 'PG' },
+    montecucco: { comune: 'Costacciaro', provincia: 'PG' },
+    monteleonedispoleto: { comune: 'Monteleone di Spoleto', provincia: 'PG' },
+    montemartano: { comune: 'Spoleto', provincia: 'PG' },
+    narniscalo: { comune: 'Narni', provincia: 'TR' },
+    noceraumbra: { comune: 'Nocera Umbra', provincia: 'PG' },
+    orvietoscalo: { comune: 'Orvieto', provincia: 'TR' },
+    palazzetta: { comune: '', provincia: 'PG' },
+    passignanoalta: { comune: 'Passignano sul Trasimeno', provincia: 'PG' },
+    perugiacamposportivo: { comune: 'Perugia', provincia: 'PG' },
+    perugiasantagiuliana: { comune: 'Perugia', provincia: 'PG' },
+    perugiasede: { comune: 'Perugia', provincia: 'PG' },
+    petrelle: { comune: 'Città di Castello', provincia: 'PG' },
+    petrignano: { comune: 'Assisi', provincia: 'PG' },
+    pianello: { comune: 'Valfabbrica', provincia: 'PG' },
+    piediluco: { comune: 'Terni', provincia: 'TR' },
+    pierantonio: { comune: 'Umbertide', provincia: 'PG' },
+    pievedisaddi: { comune: 'Pietralunga', provincia: 'PG' },
+    pistrino: { comune: 'Città di Castello', provincia: 'PG' },
+    polvese1: { comune: 'Castiglione del Lago', provincia: 'PG' },
+    polvese2lavilla: { comune: 'Castiglione del Lago', provincia: 'PG' },
+    ponteadunata: { comune: 'Orvieto', provincia: 'TR' },
+    pontebuggianino: { comune: '', provincia: 'PG' },
+    pontefelcino: { comune: 'Perugia', provincia: 'PG' },
+    pontenuovoditorg: { comune: 'Torgiano', provincia: 'PG' },
+    pontesmaria: { comune: 'Monteleone d\'Orvieto', provincia: 'TR' },
+    ponticelli: { comune: 'Città della Pieve', provincia: 'PG' },
+    pornello: { comune: 'San Venanzo', provincia: 'TR' },
+    ripalvella: { comune: 'San Venanzo', provincia: 'TR' },
+    sbenedettovecchio: { comune: 'Gubbio', provincia: 'PG' },
+    sbiagiodellavalle: { comune: 'Marsciano', provincia: 'PG' },
+    scheggia: { comune: 'Scheggia e Pascelupo', provincia: 'PG' },
+    sgemini: { comune: 'San Gemini', provincia: 'TR' },
+    ssavino: { comune: 'Magione', provincia: 'PG' },
+    ssilvestro: { comune: 'Spoleto', provincia: 'PG' },
+    stradaprov302: { comune: 'Castiglione del Lago', provincia: 'PG' },
+    torredellolmo: { comune: 'Gubbio', provincia: 'PG' },
+    tresa: { comune: 'Castiglione del Lago', provincia: 'PG' },
+    trestina: { comune: 'Umbertide', provincia: 'PG' }
+  };
+
+  /**
+   * Ricava la provincia in ordine di affidabilita:
+   * 1. dato esplicito del backend;
+   * 2. comune fornito dal backend (anagrafica nazionale);
+   * 3. sigla (PG)/(TR) nel nome;
+   * 4. nome esatto della stazione come comune ufficiale;
+   * 5. eccezioni puntuali per localita e denominazioni abbreviate.
+   * Lascia ND quando non si puo attribuire con sicurezza.
    */
   private risolviProvincia(
     s: StazioneUmbria,
     comune: string,
     nome: string
   ): string | null {
+    const provinciaAPI = this.codiceProvincia(s.provincia);
+    if (provinciaAPI) return provinciaAPI;
 
-    const provinciaAPI =
-      this.codiceProvincia(s.provincia);
-
-    if (provinciaAPI) {
-      return provinciaAPI;
-    }
-
-    const provinciaComune =
-      this.codiceProvincia(
-        provinciaComuneMNW(comune, 'Umbria')
-      );
-
-    if (provinciaComune) {
-      return provinciaComune;
-    }
+    const provinciaComune = this.codiceProvincia(
+      provinciaComuneMNW(comune, 'Umbria')
+    );
+    if (provinciaComune) return provinciaComune;
 
     const match = /\(([A-Z]{2})\)\s*$/.exec(nome);
-
     if (match) {
-      return this.codiceProvincia(match[1]);
+      const codice = this.codiceProvincia(match[1]);
+      if (codice) return codice;
     }
 
-    return null;
+    // Regressione corretta: i record DPCN spesso hanno comune=null,
+    // ma riportano il comune ufficiale direttamente nel nome.
+    const provinciaDalNome = this.codiceProvincia(
+      provinciaComuneMNW(nome, 'Umbria')
+    );
+    if (provinciaDalNome) return provinciaDalNome;
+
+    return this.codiceProvincia(
+      this.anagraficaStazioniUmbria[this.normalizza(nome)]?.provincia || null
+    );
   }
 
   /**
@@ -345,12 +426,17 @@ export class StazioniUmbriaComponent implements OnInit, OnDestroy {
       return null;
     }
 
-    const comune = String(s.comune || '').trim();
+    const anagrafica = this.anagraficaStazioniUmbria[
+      this.normalizza(s.nome)
+      ];
+    const comuneOriginale = String(s.comune || '').trim();
+    const comune = comuneOriginale || anagrafica?.comune || '';
 
     return {
       ...s,
       id: 'dpcn-umbria-' + s.id,
       regione: 'Umbria',
+      comune: comune || s.comune,
       provincia: this.risolviProvincia(
         s,
         comune,
@@ -410,9 +496,16 @@ export class StazioniUmbriaComponent implements OnInit, OnDestroy {
                 s !== null
             );
 
+          if (rete === 'ItaliaMeteo Umbria' && risposta.stazioni.length && !stazioni.length) {
+            console.warn('[Stazioni Umbria] Backend con stazioni, ma nessuna accettata dal frontend', {
+              ricevute: risposta.stazioni.length,
+              esempi: risposta.stazioni.slice(0, 3)
+            });
+          }
+
           return {
             stazioni,
-            errore: '',
+            errore: risposta.errore || '',
             cacheObsoleta:
               !!risposta.cacheObsoleta,
             aggiornatoAlle:
@@ -586,91 +679,80 @@ export class StazioniUmbriaComponent implements OnInit, OnDestroy {
    * Carica ItaliaMeteo Umbria e MeteoNetwork,
    * unisce e deduplica prima dei filtri.
    */
+  /** Caricamento progressivo: i feed partono in parallelo e ogni risposta aggiorna le schede. */
   caricaStazioni(): void {
     this.richiesta?.unsubscribe();
-
     this.caricamentoStazioni = true;
+    this.rispostaRicevuta = false;
     this.erroreStazioni = '';
     this.avvisoStazioni = '';
+    this.tutteLeStazioni = [];
+    this.stazioniFiltrate = [];
+    this.ultimoAggiornamento = null;
+    this.usaCacheObsoleta = false;
+    this.duplicatiRimossi = 0;
 
-    this.richiesta = forkJoin({
-      italiaMeteo: this.caricaFonte(
-        this.urlUmbria,
-        'ItaliaMeteo Umbria'
+    const risultati: Record<string, EsitoFonteUmbria> = {};
+    const totaleFonti = 2;
+    let risposteCompletate = 0;
+
+    this.richiesta = merge(
+      this.caricaFonte(this.urlUmbria, 'ItaliaMeteo Umbria').pipe(
+        map(esito => ({ fonte: 'italiaMeteo', esito }))
       ),
-      meteonetwork: this.caricaFonte(
-        this.urlMeteoNetwork,
-        'MeteoNetwork'
+      this.caricaFonte(this.urlMeteoNetwork, 'MeteoNetwork').pipe(
+        map(esito => ({ fonte: 'meteonetwork', esito }))
       )
-    }).subscribe(({ italiaMeteo, meteonetwork }) => {
-      this.caricamentoStazioni = false;
+    ).subscribe(({ fonte, esito }) => {
+      risultati[fonte] = esito;
+      risposteCompletate++;
       this.rispostaRicevuta = true;
+      // Mantiene lo spinner fino a quando tutte le reti hanno risposto.
+      this.caricamentoStazioni = risposteCompletate < totaleFonti;
 
       const originali: StazioneUmbria[] = [
-        ...italiaMeteo.stazioni,
-        ...meteonetwork.stazioni
+        ...(risultati['italiaMeteo']?.stazioni || []),
+        ...(risultati['meteonetwork']?.stazioni || []),
       ];
+      this.tutteLeStazioni = this.rimuoviDoppioni(originali);
+      this.duplicatiRimossi = originali.length - this.tutteLeStazioni.length;
 
-      this.tutteLeStazioni =
-        this.rimuoviDoppioni(originali);
+      const esiti = [
+        risultati['italiaMeteo'],
+        risultati['meteonetwork'],
+      ].filter((x): x is EsitoFonteUmbria => x !== undefined);
+      this.usaCacheObsoleta = esiti.some(x => x.cacheObsoleta);
+      const date = esiti.map(x => x.aggiornatoAlle)
+        .filter((x): x is string => !!x && Number.isFinite(Date.parse(x)))
+        .sort((a, b) => Date.parse(b) - Date.parse(a));
+      this.ultimoAggiornamento = date[0] || null;
 
-      this.duplicatiRimossi =
-        originali.length -
-        this.tutteLeStazioni.length;
-
-      this.usaCacheObsoleta =
-        italiaMeteo.cacheObsoleta ||
-        meteonetwork.cacheObsoleta;
-
-      const date = [
-        italiaMeteo.aggiornatoAlle,
-        meteonetwork.aggiornatoAlle
-      ]
-        .filter(
-          (d): d is string =>
-            !!d && Number.isFinite(Date.parse(d))
-        )
-        .sort(
-          (a, b) =>
-            Date.parse(b) - Date.parse(a)
-        );
-
-      this.ultimoAggiornamento =
-        date[0] || null;
-
-      const errori = [
-        italiaMeteo.errore,
-        meteonetwork.errore
-      ].filter(Boolean);
-
-      const messaggi = [
-        italiaMeteo.messaggio,
-        meteonetwork.messaggio
-      ].filter(Boolean);
-
-      if (errori.length === 2) {
-        this.erroreStazioni =
-          'Entrambe le reti sono temporaneamente non disponibili.';
-      } else if (errori.length === 1) {
-        this.avvisoStazioni =
-          errori[0] +
-          ': mostro le stazioni della rete disponibile.';
+      const errori = esiti.map(x => x.errore).filter(Boolean);
+      const messaggi = esiti.map(x => ('messaggio' in x ? (x as EsitoFonteUmbria & { messaggio?: string }).messaggio : '')).filter(Boolean);
+      this.erroreStazioni = '';
+      this.avvisoStazioni = '';
+      if (risposteCompletate === totaleFonti && errori.length === totaleFonti) {
+        this.erroreStazioni = 'Entrambe le reti sono temporaneamente non disponibili.';
+      } else if (errori.length) {
+        this.avvisoStazioni = errori.join(' · ') + '. Mostro le stazioni disponibili.';
       }
-
       if (messaggi.length) {
-        this.avvisoStazioni +=
-          (this.avvisoStazioni ? ' ' : '') +
-          messaggi.join(' · ');
+        this.avvisoStazioni += (this.avvisoStazioni ? ' ' : '') + messaggi.join(' · ');
       }
-
-      console.info('[Umbria] Unione reti', {
-        originali: originali.length,
-        uniche: this.tutteLeStazioni.length,
-        duplicatiRimossi: this.duplicatiRimossi
-      });
-
       this.aggiornaFiltri();
     });
+  }
+
+  /**
+   * Il filtro mostra "Protezione Civile" e accetta anche la precedente
+   * etichetta "ItaliaMeteo Umbria" presente in eventuali dati storici.
+   */
+  private corrispondeRete(s: StazioneUmbria): boolean {
+    if (this.reteSelezionata === 'Tutte') return true;
+    if (this.reteSelezionata === 'Protezione Civile') {
+      return s.fonte === 'Protezione Civile' || s.fonte === 'ItaliaMeteo Umbria';
+    }
+    return s.fonte === this.reteSelezionata;
   }
 
   /**
@@ -687,10 +769,7 @@ export class StazioniUmbriaComponent implements OnInit, OnDestroy {
 
     for (const s of this.tutteLeStazioni) {
 
-      if (
-        this.reteSelezionata !== 'Tutte' &&
-        s.fonte !== this.reteSelezionata
-      ) {
+      if (!this.corrispondeRete(s)) {
         continue;
       }
 
@@ -725,9 +804,7 @@ export class StazioniUmbriaComponent implements OnInit, OnDestroy {
 
   get totaleStazioniRete(): number {
     return this.tutteLeStazioni.filter(
-      s =>
-        this.reteSelezionata === 'Tutte' ||
-        s.fonte === this.reteSelezionata
+      s => this.corrispondeRete(s)
     ).length;
   }
 
@@ -743,7 +820,7 @@ export class StazioniUmbriaComponent implements OnInit, OnDestroy {
 
   get conteggioItaliaMeteo(): number {
     return this.stazioniFiltrate.filter(
-      s => s.fonte === 'ItaliaMeteo Umbria'
+      s => s.fonte === 'Protezione Civile' || s.fonte === 'ItaliaMeteo Umbria'
     ).length;
   }
 
@@ -859,10 +936,7 @@ export class StazioniUmbriaComponent implements OnInit, OnDestroy {
     this.stazioniFiltrate = this.tutteLeStazioni
       .filter(s => {
 
-        if (
-          this.reteSelezionata !== 'Tutte' &&
-          s.fonte !== this.reteSelezionata
-        ) {
+        if (!this.corrispondeRete(s)) {
           return false;
         }
 
@@ -935,7 +1009,7 @@ export class StazioniUmbriaComponent implements OnInit, OnDestroy {
 
   cambiaRete(value: string): void {
     this.reteSelezionata =
-      value === 'ItaliaMeteo Umbria' ||
+      value === 'Protezione Civile' ||
       value === 'MeteoNetwork'
         ? value
         : 'Tutte';

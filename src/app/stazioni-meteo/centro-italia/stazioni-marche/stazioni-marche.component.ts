@@ -10,7 +10,7 @@ import { METEONETWORK_STAZIONI, nomeStazioneMeteoNetwork } from '../../../shared
 import { provinciaComuneMNW } from '../../italia-meteo/meteonetwork-province.mapping';
 import { codiceProvinciaItalia, provinceDellaRegione } from '../../italia-meteo/province-italia.mapping';
 
-type ReteMarche = 'Tutte' | 'ItaliaMeteo Marche' | 'MeteoNetwork';
+type ReteMarche = 'Tutte' | 'Protezione Civile' | 'MeteoNetwork';
 type OrdineMarche = 'quota-desc' | 'quota-asc' | 'temperaturaC-desc' | 'temperaturaC-asc' | 'minimaC-desc' | 'minimaC-asc' | 'massimaC-desc' | 'massimaC-asc' | 'pioggiaOggiMm-desc' | 'pioggiaOggiMm-asc' | 'nome-asc' | 'nome-desc';
 type Campo = 'quotaM' | 'temperaturaC' | 'minimaC' | 'massimaC' | 'pioggiaOggiMm';
 interface StazioneMarche extends StazioneMeteoSticker { codiceStazione?: string; }
@@ -85,14 +85,120 @@ export class StazioniMarcheComponent implements OnInit, OnDestroy {
     return String(v || '').trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('it-IT').replace(/[^a-z0-9]/g, '');
   }
   private codiceProvincia(v: string | null | undefined): string | null { return codiceProvinciaItalia(v, 'Marche'); }
+  /** Provincia delle postazioni DPCN il cui nome non coincide con il comune.
+   * Le località ambigue e le stazioni fuori Marche restano ND.
+   */
+  private readonly provinceStazioniDpcn: Readonly<Record<string, string>> = {
+    // Anagrafiche integrative verificate sul catasto stazioni Regione Marche.
+    // Le coordinate MeteoHub di Colle ricadono nella provincia di Ancona.
+    'colle': 'AN',
+    // Cesano (Senigallia), provincia di Ancona.
+    'cesano': 'AN',
+    // Endesa e' la postazione presso Visso (MC).
+    'endesa': 'MC',
+    'bronzo': 'PU',
+    'conca1': 'PU',
+    'conca2': 'PU',
+    'montevalvasseto': 'MC',
+    'sangiovanni': 'AN',
+    'sorti': 'MC',
+    'svarchi': 'AN',
+    'anconaregione': 'AN',
+    'anconatorrette': 'AN',
+    'arzilla': 'PU',
+    'baraccola': 'AN',
+    'biscubio': 'PU',
+    'caglicivita': 'PU',
+    'campodiegoli': 'AN',
+    'camponocecchio': 'AN',
+    'capodacqua': 'AP',
+    'cesaneforesta': 'PU',
+    'chienti2': 'MC',
+    'colleponi': 'AN',
+    'esanatoglia2': 'MC',
+    'etevivo': 'FM',
+    'fabrianocentro': 'AN',
+    'fiastratribbio': 'MC',
+    'fiumesino': 'AN',
+    'focecesano': 'AN',
+    'focechienti': 'FM',
+    'focemetauro': 'PU',
+    'focetesino': 'AP',
+    'foglia1': 'PU',
+    'foglia2': 'PU',
+    'foglia3': 'PU',
+    'fonteavellana': 'PU',
+    'illice': 'AP',
+    'isolasanbiagio': 'AP',
+    'maceratamontalbano': 'MC',
+    'marinadimontemarciano': 'AN',
+    'metauro': 'PU',
+    'misa': 'AN',
+    'moie': 'AN',
+    'montebovesud': 'MC',
+    'montecarpegna': 'PU',
+    'montenerone': 'PU',
+    'montepaganuccio': 'PU',
+    'montepetrano': 'PU',
+    'monteprata': 'MC',
+    'mozzano': 'AP',
+    'musone': 'AN',
+    'osimomonteragolo': 'AN',
+    'passatempo': 'AN',
+    'piagge': 'PU',
+    'piandipieca': 'MC',
+    'pianellodicagli': 'PU',
+    'pievebovigliana': 'MC',
+    'pinturadibolognola': 'MC',
+    'pioraco2': 'MC',
+    'piscinaacquasantaterme': 'AP',
+    'pizzotrevescovi': 'MC',
+    'poggiosanvicino': 'MC',
+    'portoselpidio': 'FM',
+    'potenza1': 'MC',
+    'rostighello': 'PU',
+    'sanbenedetto': 'AP',
+    'santangeloinvado': 'PU',
+    'sassotetto': 'MC',
+    'serralta': 'MC',
+    'serravalledicarda': 'PU',
+    'sibilla': 'AP',
+    'spindoli': 'MC',
+    'tesino': 'AP',
+    'tronto': 'AP',
+    'umito': 'AP',
+    'villafastiggi': 'PU',
+    'villapotenza': 'MC',
+  };
+
   private risolviProvincia(s: StazioneMarche, comune: string, nome: string): string | null {
     const api = this.codiceProvincia(s.provincia);
     if (api) return api;
-    const comuneProvincia = this.codiceProvincia(provinciaComuneMNW(comune, 'Marche'));
-    if (comuneProvincia) return comuneProvincia;
+
+    const daComune = this.codiceProvincia(provinciaComuneMNW(comune, 'Marche'));
+    if (daComune) return daComune;
+
     const match = /\(([A-Z]{2})\)\s*$/.exec(nome);
-    return match ? this.codiceProvincia(match[1]) : null;
+    if (match) {
+      const daNomeEsplicito = this.codiceProvincia(match[1]);
+      if (daNomeEsplicito) return daNomeEsplicito;
+    }
+
+    // Il nome della stazione può essere quello del comune (es. Urbino, Jesi).
+    const daNomeComune = this.codiceProvincia(provinciaComuneMNW(nome, 'Marche'));
+    if (daNomeComune) return daNomeComune;
+
+    return this.codiceProvincia(this.provinceStazioniDpcn[this.normalizza(nome)] || null);
   }
+
+  private coincideRete(s: StazioneMarche): boolean {
+    if (this.reteSelezionata === 'Tutte') return true;
+    if (this.reteSelezionata === 'Protezione Civile') {
+      return s.fonte === 'ItaliaMeteo Marche' || s.fonte === 'Protezione Civile';
+    }
+    return s.fonte === this.reteSelezionata;
+  }
+
   private adattaMNW(s: StazioneMarche): StazioneMarche | null {
     const codice = String(s.codiceStazione || s.nome || '').trim().toLowerCase();
     if (this.normalizza(s.regione) !== 'marche' && !codice.startsWith('mrc')) return null;
@@ -109,6 +215,10 @@ export class StazioniMarcheComponent implements OnInit, OnDestroy {
   }
   private adattaDPCN(s: StazioneMarche): StazioneMarche | null {
     if (s.regione && this.normalizza(s.regione) !== 'marche') return null;
+    // Le reti storiche DPCN includono stazioni dell'Alta Valmarecchia
+    // oggi nella provincia di Rimini: non mostrarle come stazioni Marche.
+    const localita = this.normalizza(s.nome);
+    if (localita === 'casteldelci' || localita === 'pennabilli') return null;
     const comune = String(s.comune || '').trim();
     return { ...s, id: 'dpcn-marche-' + s.id, regione: 'Marche', provincia: this.risolviProvincia(s, comune, s.nome), fonte: 'Protezione Civile' };
   }
@@ -165,37 +275,65 @@ export class StazioniMarcheComponent implements OnInit, OnDestroy {
     }
     return Array.from(uniche.values());
   }
+  /** Avvia le due reti in parallelo e aggiorna la griglia solo alla fine. */
   caricaStazioni(): void {
     this.richiesta?.unsubscribe();
     this.caricamentoStazioni = true;
+    this.rispostaRicevuta = false;
     this.erroreStazioni = '';
     this.avvisoStazioni = '';
+    this.tutteLeStazioni = [];
+    this.stazioniFiltrate = [];
+    this.ultimoAggiornamento = null;
+    this.usaCacheObsoleta = false;
+    this.duplicatiRimossi = 0;
+
     this.richiesta = forkJoin({
       dpcn: this.caricaFonte(this.urlMarche, 'ItaliaMeteo Marche'),
       mnw: this.caricaFonte(this.urlMeteoNetwork, 'MeteoNetwork')
-    }).subscribe(({ dpcn, mnw }) => {
-      this.caricamentoStazioni = false;
-      this.rispostaRicevuta = true;
-      const originali = [...dpcn.stazioni, ...mnw.stazioni];
-      this.tutteLeStazioni = this.rimuoviDoppioni(originali);
-      this.duplicatiRimossi = originali.length - this.tutteLeStazioni.length;
-      this.usaCacheObsoleta = dpcn.cacheObsoleta || mnw.cacheObsoleta;
-      const date = [dpcn.aggiornatoAlle, mnw.aggiornatoAlle].filter((x): x is string => !!x && Number.isFinite(Date.parse(x))).sort((a, b) => Date.parse(b) - Date.parse(a));
-      this.ultimoAggiornamento = date[0] || null;
-      const errori = [dpcn.errore, mnw.errore].filter(Boolean);
-      const messaggi = [dpcn.messaggio, mnw.messaggio].filter(Boolean);
-      if (errori.length === 2) this.erroreStazioni = 'Entrambe le reti sono temporaneamente non disponibili.';
-      else if (errori.length) this.avvisoStazioni = errori.join(' · ') + ': mostro le stazioni della rete disponibile.';
-      if (messaggi.length) this.avvisoStazioni += (this.avvisoStazioni ? ' ' : '') + messaggi.join(' · ');
-      console.info('[Marche] Unione reti', { originali: originali.length, uniche: this.tutteLeStazioni.length, duplicatiRimossi: this.duplicatiRimossi });
-      this.aggiornaFiltri();
+    }).subscribe({
+      next: ({ dpcn, mnw }) => {
+        const originali: StazioneMarche[] = [
+          ...dpcn.stazioni,
+          ...mnw.stazioni
+        ];
+        this.tutteLeStazioni = this.rimuoviDoppioni(originali);
+        this.duplicatiRimossi = originali.length - this.tutteLeStazioni.length;
+
+        const esiti: Esito[] = [dpcn, mnw];
+        this.usaCacheObsoleta = esiti.some(x => x.cacheObsoleta);
+        const date = esiti.map(x => x.aggiornatoAlle)
+          .filter((x): x is string => !!x && Number.isFinite(Date.parse(x)))
+          .sort((a, b) => Date.parse(b) - Date.parse(a));
+        this.ultimoAggiornamento = date[0] || null;
+        const errori = esiti.map(x => x.errore).filter(Boolean);
+        const messaggi = esiti.map(x => x.messaggio).filter(Boolean);
+        if (errori.length === esiti.length) {
+          this.erroreStazioni = 'Entrambe le reti sono temporaneamente non disponibili.';
+        } else if (errori.length) {
+          this.avvisoStazioni = errori.join(' · ') + '. Mostro le stazioni disponibili.';
+        }
+        if (messaggi.length) {
+          this.avvisoStazioni += (this.avvisoStazioni ? ' ' : '') + messaggi.join(' · ');
+        }
+        this.aggiornaFiltri();
+        this.rispostaRicevuta = true;
+        this.caricamentoStazioni = false;
+      },
+      error: error => {
+        console.error('[Stazioni Marche] Errore caricamento', error);
+        this.erroreStazioni = 'Impossibile completare il caricamento delle reti.';
+        this.rispostaRicevuta = true;
+        this.caricamentoStazioni = false;
+      }
     });
   }
+
   get provinceDisponibili(): Array<{ valore: string; nome: string; numero: number }> {
     const conteggi: Record<string, number> = {};
     let nd = 0;
     for (const s of this.tutteLeStazioni) {
-      if (this.reteSelezionata !== 'Tutte' && s.fonte !== this.reteSelezionata) continue;
+      if (!this.coincideRete(s)) continue;
       const p = this.codiceProvincia(s.provincia);
       if (p) conteggi[p] = (conteggi[p] || 0) + 1;
       else nd++;
@@ -205,12 +343,12 @@ export class StazioniMarcheComponent implements OnInit, OnDestroy {
     return lista;
   }
   get totaleStazioniRete(): number {
-    return this.tutteLeStazioni.filter(s => this.reteSelezionata === 'Tutte' || s.fonte === this.reteSelezionata).length;
+    return this.tutteLeStazioni.filter(s => this.coincideRete(s)).length;
   }
   get provinciaTesto(): string {
     return this.provinciaSelezionata === 'Tutte' ? 'Tutte le province' : this.provinceDisponibili.find(p => p.valore === this.provinciaSelezionata)?.nome || 'Tutte le province';
   }
-  get conteggioItaliaMeteo(): number { return this.stazioniFiltrate.filter(s => s.fonte === 'ItaliaMeteo Marche').length; }
+  get conteggioItaliaMeteo(): number { return this.stazioniFiltrate.filter(s => s.fonte === 'Protezione Civile' || s.fonte === 'ItaliaMeteo Marche').length; }
   get conteggioMeteoNetwork(): number { return this.stazioniFiltrate.filter(s => s.fonte === 'MeteoNetwork').length; }
   get ultimeRecenti(): number { return this.stazioniFiltrate.filter(s => this.isRecente(s)).length; }
   get ordinamentoTesto(): string { return this.ordinamenti.find(o => o.valore === this.ordinamento)?.etichetta || ''; }
@@ -239,7 +377,7 @@ export class StazioniMarcheComponent implements OnInit, OnDestroy {
     this.limiteVisualizzazione = this.passoVisualizzazione;
     const ricerca = this.ricercaStazione.trim().toLocaleLowerCase('it-IT');
     this.stazioniFiltrate = this.tutteLeStazioni.filter(s => {
-      if (this.reteSelezionata !== 'Tutte' && s.fonte !== this.reteSelezionata) return false;
+      if (!this.coincideRete(s)) return false;
       const provincia = this.codiceProvincia(s.provincia);
       if (this.provinciaSelezionata === 'ND' && provincia !== null) return false;
       if (this.provinciaSelezionata !== 'Tutte' && this.provinciaSelezionata !== 'ND' && provincia !== this.provinciaSelezionata) return false;
@@ -254,7 +392,7 @@ export class StazioniMarcheComponent implements OnInit, OnDestroy {
     this.aggiornaFiltri();
   }
   cambiaRete(value: string): void {
-    this.reteSelezionata = value === 'ItaliaMeteo Marche' || value === 'MeteoNetwork' ? value : 'Tutte';
+    this.reteSelezionata = value === 'Protezione Civile' || value === 'MeteoNetwork' ? value : 'Tutte';
     this.provinciaSelezionata = 'Tutte';
     this.aggiornaFiltri();
   }

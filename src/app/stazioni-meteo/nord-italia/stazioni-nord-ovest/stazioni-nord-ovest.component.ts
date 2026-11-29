@@ -1,4 +1,3 @@
-
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Router } from '@angular/router';
@@ -325,24 +324,64 @@ export class StazioniNordOvestComponent implements OnInit, OnDestroy {
     };
   }
 
+  /**
+   * Attribuzione mirata delle stazioni TorinoMeteo del Verbano-Cusio-Ossola.
+   * Non attribuisce VB a tutte le stazioni piemontesi senza provincia.
+   */
+  private provinciaTorinoMeteo(
+    s: StazioneNordOvest,
+    regione: string
+  ): string | null {
+    const provinciaDiretta = codiceProvinciaItalia(s.provincia, regione);
+    if (provinciaDiretta) return provinciaDiretta;
+
+    if (regione !== 'Piemonte') return null;
+
+    const indicazioni = this.normale(String(s.provincia || ''));
+    if (
+      indicazioni === 'verbania' ||
+      indicazioni === 'verbano' ||
+      indicazioni === 'verbanocusioossola' ||
+      indicazioni === 'vb'
+    ) return 'VB';
+
+    // Comune e nome possono contenere località e note come "(VB)".
+    const comune = this.normale(s.comune);
+    const nome = this.normale(s.nome);
+    const comuniVB = [
+      'macugnaga', 'craveggia', 'gurro', 'bognanco', 'malesco',
+      'crodo', 'domodossola', 'ornavasso', 'gravellonatoce',
+      'baveno', 'belgirate'
+    ];
+
+    const riconosciComune = (testo: string): boolean =>
+      comuniVB.some(c => testo === c || testo.startsWith(c));
+
+    if (riconosciComune(comune) || riconosciComune(nome)) return 'VB';
+
+    // Belvedere è un nome generico: usarlo soltanto con il comune
+    // Macugnaga o l'identificazione della postazione a circa 1950 m.
+    if (
+      nome === 'belvedere' &&
+      typeof s.quotaM === 'number' &&
+      s.quotaM >= 1900 && s.quotaM <= 2000
+    ) return 'VB';
+
+    return null;
+  }
+
   private adattaTorino(
     s: StazioneNordOvest
   ): StazioneNordOvest | null {
-
     const regione = this.normalizzaArea(s.regione);
 
-    if (!this.regioneValida(regione)) {
-      return null;
-    }
+    if (!this.regioneValida(regione)) return null;
 
     return {
       ...s,
       id: 'torino-' + s.id,
       regione,
-      provincia:
-        codiceProvinciaItalia(s.provincia, regione) ||
-        s.provincia ||
-        null,
+      provincia: this.provinciaTorinoMeteo(s, regione),
       fonte: 'TorinoMeteo'
     };
   }
@@ -928,3 +967,4 @@ export class StazioniNordOvestComponent implements OnInit, OnDestroy {
     return s.id;
   }
 }
+

@@ -1,6 +1,6 @@
 /* UNICA FONTE CSS per card neve e card delle stazioni meteo */
-:host { display:block; height:100%; min-width:0; }
-.nm-card {display:flex; flex-direction:column; overflow:hidden; background:#fff; border:1px solid #d3e2ec; border-radius:15px; box-shadow:0 5px 16px rgba(24,72,113,.08); min-width:0;}
+:host { display:block; height:auto; min-width:0; align-self:start; }
+.nm-card {display:flex; flex-direction:column; overflow:hidden; background:#fff; border:1px solid #d3e2ec; border-radius:15px; box-shadow:0 5px 16px rgba(24,72,113,.08); min-width:0; height:auto; align-self:start;}
 .nm-card-old {border-color:#dce1e6;}
 .nm-card-head {padding:15px 16px 12px; display:flex; gap:10px; justify-content:space-between; align-items:flex-start;}
 .nm-card-name {flex:1; min-width:0;}
@@ -16,7 +16,7 @@
 .nm-temps strong {font-size:26px; font-weight:800; color:#7a8996;}
 .nm-temps strong.nm-temp-warm {color:#d3653c;}
 .nm-temps strong.nm-temp-cold {color:#1769aa;}
-.nm-card-foot {border-top:1px solid #e7eef4; margin-top:auto; padding:10px 16px; display:flex; align-items:center; gap:10px; justify-content:space-between; color:#677d91; font-size:18px;}
+.nm-card-foot {border-top:1px solid #e7eef4; margin-top:0; padding:10px 16px; display:flex; align-items:center; gap:10px; justify-content:space-between; color:#677d91; font-size:18px;}
 .nm-card-foot strong {color:#435e75;}
 .nm-card-foot a {color:#1769aa; font-weight:700; text-decoration:none;}
 .nm-card-foot a:hover {text-decoration:underline;}
@@ -855,4 +855,360 @@
   .nm-card.nm-card-meteo .nm-top-badge { margin-bottom: 16px; }
   .nm-card:not(.nm-card-meteo) .nm-card-head > .nm-recency,
   .nm-card:not(.nm-card-meteo) .nm-card-head > .nm-top-badge { margin-bottom: 13px; }
+}
+
+
+/* ========================================================================
+   METEO CAMPOLI — SKY DIGITAL 4.0 / DEEP BLUE GLASS
+   Estensione della base originale 3.0: conserva font, layout neve,
+   cornici HUD sui 4 angoli e badge separati. Nessuna libreria esterna.
+   Include la nuova riga .nm-meteo-wind del template aggiornato.
+   ======================================================================== */
+
+:host {
+  --nm-blue-deep: #083d71;
+  --nm-blue-main: #086cae;
+  --nm-blue-cyan: #16bfe5;
+  --nm-blue-ink: #143e66;
+  --nm-blue-line: rgba(15, 124, 193, .37);
+}
+
+/* Blu più deciso, ma sempre luminoso: contenuti leggibili. */
+.nm-card,
+.nm-card.nm-card-meteo,
+.nm-card:not(.nm-card-meteo) {
+  border-color: rgba(10, 155, 218, .78);
+  background:
+    radial-gradient(ellipse at 14% 0%, rgba(255, 255, 255, .97), transparent 43%),
+    radial-gradient(ellipse at 100% 87%, rgba(72, 168, 238, .23), transparent 53%),
+    linear-gradient(154deg, #ecfaff 0%, #cce8fa 45%, #b7dcf3 77%, #d9f2ff 100%);
+  box-shadow:
+    0 14px 29px rgba(6, 75, 143, .20),
+    inset 0 0 0 1px rgba(255, 255, 255, .93),
+    inset 0 -9px 22px rgba(14, 118, 196, .075),
+    0 0 23px rgba(0, 167, 238, .13);
+}
+
+/* Nessuna pseudo-trama a puntini, solo riflessi morbidi. */
+.nm-card::after,
+.nm-card.nm-card-meteo::after,
+.nm-card:not(.nm-card-meteo)::after {
+  background:
+    radial-gradient(ellipse at 50% 7%, rgba(255, 255, 255, .56), transparent 53%),
+    linear-gradient(130deg, transparent 38%, rgba(34, 143, 217, .055) 64%, transparent);
+}
+
+/* Accentua gli HUD, conservando perfetta simmetria dei quattro angoli. */
+.nm-card::before,
+.nm-card.nm-card-meteo::before,
+.nm-card:not(.nm-card-meteo)::before {
+  opacity: 1;
+  background:
+    linear-gradient(#0385c8, #0385c8) top left 13px / 18px 2px no-repeat,
+    linear-gradient(#0385c8, #0385c8) top 13px left / 2px 18px no-repeat,
+    linear-gradient(#0385c8, #0385c8) top right 13px / 18px 2px no-repeat,
+    linear-gradient(#0385c8, #0385c8) top 13px right / 2px 18px no-repeat,
+    linear-gradient(#0385c8, #0385c8) bottom left 13px / 18px 2px no-repeat,
+    linear-gradient(#0385c8, #0385c8) bottom 13px left / 2px 18px no-repeat,
+    linear-gradient(#0385c8, #0385c8) bottom right 13px / 18px 2px no-repeat,
+    linear-gradient(#0385c8, #0385c8) bottom 13px right / 2px 18px no-repeat;
+}
+
+.nm-card .nm-card-head,
+.nm-card-meteo .nm-card-head-meteo,
+.nm-card:not(.nm-card-meteo) .nm-card-head {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, .83), transparent 73%),
+    linear-gradient(180deg, rgba(71, 165, 227, .39), rgba(208, 237, 253, .17));
+  border-bottom-color: rgba(11, 130, 195, .45);
+}
+.nm-card .nm-card-name h3 { color: var(--nm-blue-deep); }
+.nm-card .nm-card-name p { color: #315f85; }
+
+/* Stato recente e datato leggibili, meno fluorescenti. */
+.nm-card .nm-recency { color: #315979; border-color: #8fb7d5; }
+.nm-card .nm-recency-fresh {
+  color: #006b75;
+  border-color: #57cdc7;
+  background: linear-gradient(180deg, #d4fff6, #8ae8df);
+}
+.nm-card.nm-card-old { border-color: #9caebe; filter: saturate(.85); }
+
+/* Display principale: azzurro profondo e satinato, senza alone bianco. */
+.nm-card.nm-card-meteo .nm-meteo-current,
+.nm-card:not(.nm-card-meteo) .nm-snow-row {
+  border: 1px solid rgba(15, 115, 187, .43);
+  background: linear-gradient(172deg, #b8ddf4 0%, #a9d3ee 52%, #cae8f8 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.73),
+    inset 0 -1px 0 rgba(11, 121, 202, .17),
+    0 5px 16px rgba(13, 98, 162, .12);
+}
+.nm-card .nm-label { color: #255778; }
+.nm-card-meteo .nm-temps strong,
+.nm-card-meteo .nm-meteo-extra strong { color: var(--nm-blue-ink); }
+.nm-card-meteo .nm-meteo-extra,
+.nm-card .nm-card-foot { border-top-color: var(--nm-blue-line); }
+.nm-card-meteo .nm-meteo-extra > div + div,
+.nm-card .nm-temps > div + div { border-left-color: var(--nm-blue-line); }
+
+/* NUOVO: velocità e direzione del vento, in una fascia azzurra digitale. */
+.nm-card-meteo .nm-meteo-wind {
+  position: relative;
+  margin: 6px 9px 9px;
+  padding: 15px 9px;
+  width: auto;
+  border: 1px solid rgba(9, 125, 194, .48);
+  border-radius: 15px;
+  background:
+    linear-gradient(145deg, rgba(216, 246, 255, .91), rgba(134, 201, 240, .60));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.84),
+    0 5px 13px rgba(8, 108, 168, .10);
+  align-items: center;
+}
+.nm-card-meteo .nm-meteo-wind > div { min-width: 0; text-align: center; }
+.nm-card-meteo .nm-meteo-wind > div + div {
+  border-left: 1px solid rgba(7, 111, 177, .40);
+}
+.nm-card-meteo .nm-meteo-wind .nm-label {
+  color: #0c5d91;
+  font-weight: 800;
+}
+.nm-card-meteo .nm-meteo-wind strong {
+  display: block;
+  color: #073e70;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 0 rgba(255,255,255,.65);
+}
+
+/* Altri dati: leggibili, separazione fine come una console. */
+.nm-card-meteo .nm-meteo-pressure-gust { background: rgba(227, 246, 255, .20); }
+.nm-card-meteo .nm-meteo-foot,
+.nm-card:not(.nm-card-meteo) .nm-card-foot {
+  background: linear-gradient(180deg, rgba(229,247,255,.64), rgba(181,218,242,.72));
+  color: #225477;
+}
+.nm-card .nm-card-foot strong { color: #0b4679; }
+.nm-card .nm-card-foot a {
+  background: linear-gradient(120deg, #21b6df, #087fbe 59%, #075991);
+  box-shadow: 0 3px 13px rgba(0, 99, 166, .29), inset 0 1px 0 rgba(255,255,255,.52);
+}
+.nm-card .nm-card-foot a:hover {
+  background: linear-gradient(120deg, #40d0ec, #0790cc 59%, #07588e);
+}
+
+/* Mantiene le dimensioni originali grandi su dispositivi portrait.
+   Evita che la riga vento allarghi la card quando i valori sono lunghi. */
+@media screen and (max-width: 1025px) and (orientation: portrait) {
+  .nm-card-meteo .nm-meteo-wind { margin: 7px 7px 9px; padding: 18px 6px; }
+  .nm-card-meteo .nm-meteo-wind > div { padding: 0 3px; }
+  .nm-card-meteo .nm-meteo-wind strong { white-space: normal; }
+}
+@media screen and (max-width: 390px) {
+  .nm-card-meteo .nm-meteo-wind { column-gap: 2px; }
+  .nm-card-meteo .nm-meteo-wind .nm-label { line-height: 1.25; }
+  .nm-card-meteo .nm-meteo-wind strong { line-height: 1.25; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nm-card, .nm-card.nm-card-meteo, .nm-card:not(.nm-card-meteo) {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ================================================================
+   SKY DIGITAL 4.1 — VENTO: TITOLO CENTRALE + DUE COLONNE
+   Sovrascrive solo il layout del pannello vento.
+   Mantiene la base Sky Digital 4.0 e gli sticker neve invariati.
+   ================================================================ */
+.nm-card-meteo .nm-meteo-wind {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 11px 9px 13px;
+  align-items: stretch;
+}
+.nm-card-meteo .nm-meteo-wind .nm-wind-heading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  width: 100%;
+  padding: 0 0 7px;
+  border-bottom: 1px solid rgba(15, 118, 183, .28);
+  border-left: 0;
+  color: #075589;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: .045em;
+  line-height: 1.25;
+  text-align: center;
+  text-shadow: 0 1px 0 rgba(255,255,255,.85);
+}
+.nm-card-meteo .nm-meteo-wind .nm-wind-data {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+  gap: 0;
+  border-left: 0;
+}
+.nm-card-meteo .nm-meteo-wind .nm-wind-metric {
+  min-width: 0;
+  padding: 2px 5px 0;
+  text-align: center;
+}
+.nm-card-meteo .nm-meteo-wind .nm-wind-metric + .nm-wind-metric {
+  border-left: 1px solid rgba(7, 111, 177, .40);
+}
+.nm-card-meteo .nm-meteo-wind .nm-wind-metric .nm-label {
+  margin-bottom: 5px;
+  line-height: 1.2;
+}
+.nm-card-meteo .nm-meteo-wind .nm-wind-metric strong {
+  display: block;
+  min-width: 0;
+  line-height: 1.2;
+  overflow-wrap: normal;
+  word-break: normal;
+  white-space: normal;
+}
+@media screen and (max-width: 1025px) and (orientation: portrait) {
+  .nm-card-meteo .nm-meteo-wind { gap: 9px; padding: 14px 7px 16px; }
+  .nm-card-meteo .nm-meteo-wind .nm-wind-heading { font-size: 31px; }
+  .nm-card-meteo .nm-meteo-wind .nm-wind-metric .nm-label { font-size: 29px !important; }
+  .nm-card-meteo .nm-meteo-wind .nm-wind-metric strong { font-size: 31px !important; }
+}
+@media screen and (max-width: 390px) {
+  .nm-card-meteo .nm-meteo-wind .nm-wind-heading { font-size: 27px; }
+  .nm-card-meteo .nm-meteo-wind .nm-wind-metric { padding-left: 2px; padding-right: 2px; }
+  .nm-card-meteo .nm-meteo-wind .nm-wind-metric .nm-label { font-size: 23px !important; }
+  .nm-card-meteo .nm-meteo-wind .nm-wind-metric strong { font-size: 25px !important; }
+}
+
+/* ================================================================
+   SKY DIGITAL 4.2 — VENTO E PRESSIONE SOLO SE PRESENTI
+   Il blocco Vento contiene velocità, direzione e raffica massima.
+   Il titolo resta centrato. Nessuno spazio vuoto se manca il dato.
+   ================================================================ */
+.nm-card-meteo .nm-meteo-wind .nm-wind-data-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+.nm-card-meteo .nm-meteo-wind .nm-wind-data-single .nm-wind-metric {
+  border-left: 0;
+}
+.nm-card-meteo .nm-meteo-wind .nm-wind-data:empty {
+  display: none;
+}
+.nm-card-meteo .nm-meteo-wind .nm-wind-gust {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 4px 2px;
+  border-left: 0;
+  border-top: 1px solid rgba(15, 118, 183, .28);
+  text-align: center;
+}
+.nm-card-meteo .nm-meteo-wind .nm-wind-gust .nm-label {
+  margin-bottom: 5px;
+}
+.nm-card-meteo .nm-meteo-wind .nm-wind-gust strong {
+  color: #075589;
+  overflow-wrap: anywhere;
+}
+.nm-card-meteo .nm-meteo-pressure-single {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  text-align: center;
+  border-top: 1px solid rgba(46,159,205,.32);
+}
+.nm-card-meteo .nm-meteo-pressure-single > div {
+  width: 100%;
+  min-width: 0;
+  border-left: 0;
+}
+
+/* SKY DIGITAL 4.3 — nascondi singoli dati assenti e centra quelli disponibili. */
+.nm-card .nm-data-single,
+.nm-card-meteo .nm-data-single {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+.nm-card .nm-data-single > div,
+.nm-card-meteo .nm-data-single > div {
+  width: 100%;
+  min-width: 0;
+  border-left: 0 !important;
+  text-align: center;
+}
+.nm-card-meteo .nm-meteo-wind .nm-wind-data-single {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+.nm-card-meteo .nm-meteo-wind .nm-wind-data-single .nm-wind-metric {
+  border-left: 0 !important;
+}
+
+
+/* =============================================================
+   SKY DIGITAL 4.4 — CARD COMPATTE SENZA VUOTI
+   Override finale intenzionale: alcune regole precedenti
+   impostano height:100%, che stirava le card fino alla riga.
+   ============================================================= */
+:host {
+  display: block;
+  height: auto !important;
+  min-height: 0 !important;
+  align-self: start !important;
+}
+.nm-card,
+.nm-card.nm-card-meteo,
+.nm-card:not(.nm-card-meteo) {
+  height: auto !important;
+  min-height: 0 !important;
+  align-self: flex-start;
+}
+.nm-card .nm-card-foot,
+.nm-card .nm-meteo-foot {
+  margin-top: 0 !important;
+}
+/* Pioggia e umidita rimangono affiancate: N/D non nasconde il dato. */
+.nm-card-meteo .nm-meteo-extra.nm-meteo-rain-humidity {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.nm-card-meteo .nm-meteo-extra.nm-meteo-rain-humidity.nm-data-single {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+/* =============================================================
+   SKY DIGITAL 4.5 — TIPOGRAFIA PANNELLO VENTO
+   Desktop: titolo Vento, label Velocita/Direzione, valori 24px.
+   Mobile: font leggermente maggiorati, senza cambiare layout.
+   ============================================================= */
+.nm-card-meteo .nm-meteo-wind .nm-wind-heading,
+.nm-card-meteo .nm-meteo-wind .nm-wind-metric .nm-label,
+.nm-card-meteo .nm-meteo-wind .nm-wind-metric strong,
+.nm-card-meteo .nm-meteo-wind .nm-wind-gust .nm-label,
+.nm-card-meteo .nm-meteo-wind .nm-wind-gust strong {
+  font-size: 24px;
+}
+@media screen and (max-width: 1025px) and (orientation: portrait) {
+  .nm-card-meteo .nm-meteo-wind .nm-wind-heading { font-size: 34px !important; }
+  .nm-card-meteo .nm-meteo-wind .nm-wind-metric .nm-label,
+  .nm-card-meteo .nm-meteo-wind .nm-wind-gust .nm-label { font-size: 32px !important; }
+  .nm-card-meteo .nm-meteo-wind .nm-wind-metric strong,
+  .nm-card-meteo .nm-meteo-wind .nm-wind-gust strong { font-size: 34px !important; }
+}
+@media screen and (max-width: 390px) {
+  .nm-card-meteo .nm-meteo-wind .nm-wind-heading { font-size: 30px !important; }
+  .nm-card-meteo .nm-meteo-wind .nm-wind-metric .nm-label,
+  .nm-card-meteo .nm-meteo-wind .nm-wind-gust .nm-label { font-size: 27px !important; }
+  .nm-card-meteo .nm-meteo-wind .nm-wind-metric strong,
+  .nm-card-meteo .nm-meteo-wind .nm-wind-gust strong { font-size: 28px !important; }
 }

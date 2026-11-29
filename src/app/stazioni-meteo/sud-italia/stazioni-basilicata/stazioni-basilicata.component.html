@@ -1,147 +1,117 @@
 <div class="scroll-view"></div>
+<section class="mc-stazioni-live" aria-label="Stazioni Meteo Basilicata">
+  <div class="mc-filtri">
+    <label>Cerca stazione
+      <input type="search" placeholder="Nome, comune, provincia o codice"
+             [value]="ricercaStazione"
+             (input)="ricercaStazione = $any($event.target).value; aggiornaFiltri()">
+    </label>
+    <label>Provincia
+      <select (change)="cambiaProvincia($any($event.target).value)">
+        <option value="Tutte" [selected]="provinciaSelezionata === 'Tutte'">
+          Tutte le province ({{ tutteLeStazioni.length }})
+        </option>
+        <option *ngFor="let p of provinceDisponibili" [value]="p.valore"
+                [selected]="provinciaSelezionata === p.valore">
+          {{ p.nome }} ({{ p.numero }})
+        </option>
+      </select>
+    </label>
+    <label>Rete
+      <select (change)="cambiaRete($any($event.target).value)">
+        <option value="Tutte" [selected]="reteSelezionata === 'Tutte'">Tutte le reti</option>
+        <option value="MeteoNetwork" [selected]="reteSelezionata === 'MeteoNetwork'">MeteoNetwork</option>
+        <option value="Protezione Civile" [selected]="reteSelezionata === 'Protezione Civile'">Protezione Civile</option>
+      </select>
+    </label>
+    <label class="mc-check">
+      <input type="checkbox" [checked]="soloRecenti"
+             (change)="soloRecenti = $any($event.target).checked; aggiornaFiltri()">
+      Solo rilievi entro {{ sogliaMinuti }} minuti
+    </label>
+  </div>
 
-<!--
-  STAZIONI METEONETWORK BASILICATA
+  <div class="mc-filtri mc-filtri-misure">
+    <label>Ordina le stazioni
+      <select [value]="ordinamento"
+              (change)="ordinamento = $any($event.target).value; aggiornaFiltri()">
+        <option *ngFor="let o of ordinamenti" [value]="o.valore">{{ o.etichetta }}</option>
+      </select>
+    </label>
+  </div>
 
-  Il componente condiviso gestisce autonomamente:
-  - Caricamento dei dati dinamici
-  - Loader delle stazioni dinamiche
-  - Filtri e ordinamento
-  - Schede delle stazioni
--->
-<app-italiameteo-stazioni
-  rete="mnw"
-  regione="Basilicata">
-</app-italiameteo-stazioni>
+  <div class="mc-summary-panel" *ngIf="rispostaRicevuta || tutteLeStazioni.length">
+    <div class="mc-summary-main">
+      <span class="mc-summary-eyebrow">STAZIONI DISPONIBILI</span>
+      <div class="mc-summary-number">{{ stazioniFiltrate.length }}</div>
+      <div class="mc-summary-label">stazioni trovate</div>
+      <div class="mc-summary-subtitle">
+        {{ conteggioMeteoNetwork }} MeteoNetwork · {{ conteggioDpcn }} Protezione Civile
+      </div>
+      <div class="mc-summary-subtitle">{{ numeroRecenti }} recenti</div>
+    </div>
+    <div class="mc-summary-info">
+      <div class="mc-summary-tags">
+        <span class="mc-summary-tag"><strong>Provincia:</strong> {{ nomeProvinciaSelezionata }}</span>
+        <span class="mc-summary-tag"><strong>Rete:</strong> {{ reteSelezionata === 'Tutte' ? 'Tutte le reti' : reteSelezionata }}</span>
+        <span class="mc-summary-tag" *ngIf="soloRecenti"><strong>Rilievi:</strong> ultimi {{ sogliaMinuti }} minuti</span>
+        <span class="mc-summary-tag"><strong>Ordine:</strong> {{ etichettaOrdinamento }}</span>
+      </div>
+      <div class="mc-azioni">
+        <button type="button" class="mc-reset" (click)="resetFiltri()">Azzera filtri</button>
+        <button type="button" (click)="caricaStazioni()" [disabled]="caricamentoStazioni">
+          {{ caricamentoStazioni ? 'Aggiornamento...' : 'Aggiorna dati' }}
+        </button>
+      </div>
+    </div>
+  </div>
 
-<!--
-  LOADER STILIZZATO PER GLI STICKER STORICI
-  imageLoader deve essere definito nel TypeScript della pagina.
--->
-<app-meteo-loading
-  [loading]="imageLoader"
-  rete="MeteoNetwork Basilicata"
-  titolo="Caricamento stazioni in corso"
-  descrizione="Carico gli sticker meteorologici della Basilicata.">
-</app-meteo-loading>
+  <app-meteo-loading [loading]="caricamentoStazioni"
+                     rete="Basilicata · MeteoNetwork e Protezione Civile"
+                     descrizione="Recupero le osservazioni e preparo le stazioni ordinate e filtrabili.">
+  </app-meteo-loading>
+  <p *ngIf="erroreStazioni" class="mc-status-note mc-errore" role="alert">{{ erroreStazioni }}</p>
+  <div *ngIf="locale" class="mc-info-note mc-info-note-local" role="status">
+    <span class="mc-info-note-title">Modalità locale</span>
+    In locale vengono richiesti gli snapshot delle reti. I dati potrebbero essere storici.
+  </div>
+  <div *ngIf="!soloRecenti && !locale" class="mc-info-note mc-info-note-warning">
+    <span class="mc-info-note-title">Rilievi storici inclusi</span>
+    Il filtro temporale è disattivato: alcune schede possono mostrare dati datati.
+  </div>
+  <p class="mc-status-note" *ngIf="rispostaRicevuta && !caricamentoStazioni && !stazioniFiltrate.length">
+    Nessuna stazione corrisponde ai filtri selezionati.
+  </p>
+  <div class="mc-sticker-grid" *ngIf="stazioniVisibili.length">
+    <app-sticker-meteo *ngFor="let stazione of stazioniVisibili; trackBy: trackStazione"
+                       [stazione]="stazione" [sogliaMinuti]="sogliaMinuti">
+    </app-sticker-meteo>
+  </div>
+  <div class="mc-more" *ngIf="stazioniFiltrate.length > limiteVisualizzazione">
+    <button type="button" (click)="mostraAltre()">Mostra altre 24 stazioni</button>
+  </div>
+  <p class="mc-fonte">
+    Fonti: <a href="https://my.meteonetwork.it/" target="_blank" rel="noopener noreferrer">MeteoNetwork</a>
+    e Protezione Civile tramite ItaliaMeteo. Ogni scheda riporta l'orario della rilevazione e la fonte.
+  </p>
+</section>
 
-<!-- STICKER STORICI METEONETWORK -->
-<br>
-
-<table border="0">
-  <tr>
-    <td>
-      <a href="https://my.meteonetwork.it/station/bsl023" target="_blank" rel="noopener noreferrer">
-        <img
-          [src]="'https://my.meteonetwork.it/station/bsl023/sticker-oriz1?v=' + preventCache"
-          class="meteonetwork-sticker"
-          width="524"
-          height="155"
-          alt="Stazione meteo di Castelluccio Inferiore"
-          (load)="imageLoader = false"
-          (error)="imageLoader = false">
-      </a>
-    </td>
-    <td>
-      <a href="https://my.meteonetwork.it/station/bsl020" target="_blank" rel="noopener noreferrer">
-        <img
-          [src]="'https://my.meteonetwork.it/station/bsl020/sticker-oriz1?v=' + preventCache"
-          class="meteonetwork-sticker"
-          width="524"
-          height="155"
-          loading="lazy"
-          decoding="async"
-          alt="Stazione meteo di Lagonegro">
-      </a>
-    </td>
-  </tr>
-</table>
-
-<hr>
-
-<table border="0">
-  <tr>
-    <td>
-      <a href="https://my.meteonetwork.it/station/bsl026" target="_blank" rel="noopener noreferrer">
-        <img
-          [src]="'https://my.meteonetwork.it/station/bsl026/sticker-oriz1?v=' + preventCache"
-          class="meteonetwork-sticker"
-          width="524"
-          height="155"
-          loading="lazy"
-          decoding="async"
-          alt="Stazione meteo di Grassano Nord">
-      </a>
-    </td>
-    <td>
-      <a href="https://my.meteonetwork.it/station/bsl008" target="_blank" rel="noopener noreferrer">
-        <img
-          [src]="'https://my.meteonetwork.it/station/bsl008/sticker-oriz1?v=' + preventCache"
-          class="meteonetwork-sticker"
-          width="524"
-          height="155"
-          loading="lazy"
-          decoding="async"
-          alt="Stazione meteo di Miglionico, via Aldo Moro">
-      </a>
-    </td>
-  </tr>
-</table>
-
-<table border="0">
-  <tr>
-    <td>
-      <a href="https://my.meteonetwork.it/station/bsl031" target="_blank" rel="noopener noreferrer">
-        <img
-          [src]="'https://my.meteonetwork.it/station/bsl031/sticker-oriz1?v=' + preventCache"
-          class="meteonetwork-sticker"
-          width="524"
-          height="155"
-          loading="lazy"
-          decoding="async"
-          alt="Stazione meteo di Corso Metaponto, Pisticci Sud">
-      </a>
-    </td>
-    <td>
-      <a href="https://my.meteonetwork.it/station/bsl030" target="_blank" rel="noopener noreferrer">
-        <img
-          [src]="'https://my.meteonetwork.it/station/bsl030/sticker-oriz1?v=' + preventCache"
-          class="meteonetwork-sticker"
-          width="524"
-          height="155"
-          loading="lazy"
-          decoding="async"
-          alt="Stazione meteo di Contrada Piani Sottani - Tricarico">
-      </a>
-    </td>
-  </tr>
-</table>
-
-<table border="0">
-  <tr>
-    <td>
-      <a href="https://my.meteonetwork.it/station/bsl032" target="_blank" rel="noopener noreferrer">
-        <img
-          [src]="'https://my.meteonetwork.it/station/bsl032/sticker-oriz1?v=' + preventCache"
-          class="meteonetwork-sticker"
-          width="524"
-          height="155"
-          loading="lazy"
-          decoding="async"
-          alt="Stazione meteo di Scalo Grassano-Valle Basento - Garaguso">
-      </a>
-    </td>
-    <td>
-      <a href="https://my.meteonetwork.it/station/bsl014" target="_blank" rel="noopener noreferrer">
-        <img
-          [src]="'https://my.meteonetwork.it/station/bsl014/sticker-oriz1?v=' + preventCache"
-          class="meteonetwork-sticker"
-          width="524"
-          height="155"
-          loading="lazy"
-          decoding="async"
-          alt="Stazione meteo di Marconia in Contrada Pucchieta - Pisticci">
-      </a>
-    </td>
-  </tr>
-</table>
+<!-- Sticker MeteoNetwork originali, come nella pagina Lazio -->
+<section class="lazio-meteonetwork" aria-label="Sticker MeteoNetwork Basilicata">
+  <div class="lazio-section-heading">
+    <h2 class="title-micro-section">Altre stazioni meteo Basilicata — MeteoNetwork</h2>
+    <p>Consulta gli sticker originali MeteoNetwork, suddivisi per località.</p>
+  </div>
+  <table border="0" *ngFor="let coppia of stickerStoriciRighe">
+    <tr>
+      <td *ngFor="let codice of coppia">
+        <a [href]="'https://my.meteonetwork.it/station/' + codice"
+           target="_blank" rel="noopener noreferrer">
+          <img class="meteonetwork-sticker" loading="lazy" decoding="async"
+               [src]="'https://my.meteonetwork.it/station/' + codice + '/sticker-oriz1?v=' + preventCache"
+               width="524" height="155" [alt]="'Stazione MeteoNetwork ' + codice">
+        </a>
+      </td>
+    </tr>
+  </table>
+</section>

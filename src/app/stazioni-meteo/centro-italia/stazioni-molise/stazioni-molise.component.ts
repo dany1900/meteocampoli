@@ -1,8 +1,7 @@
-
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { Subscription, forkJoin, of } from 'rxjs';
+import { Subscription, merge, of } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
 
 import { SEOService } from '../../../service/seoservice.service';
@@ -166,6 +165,20 @@ export class StazioniMoliseComponent implements OnInit, OnDestroy {
    */
   private readonly provinceDpcn:
     Readonly<Record<string, string>> = {
+    // Postazioni idrometriche/pluviometriche prive di provincia nel backend.
+    // Associazioni verificate sul territorio; nessuna attribuzione automatica
+    // per localita' non identificate con certezza.
+    pontebarrea: 'CB',                 // Tufara (CB), fiume Fortore
+    ponteventicinquearchi: 'IS',       // area Montaquila (IS), Volturno
+    ponte25archi: 'IS',                // denominazione alternativa DPCN
+    ponteliscione: 'CB',               // Guardialfiera (CB), Biferno
+    pontecaprafica: 'CB',              // fiume Trigno, Molise
+    tappinoagambatesa: 'CB',          // Gambatesa (CB)
+    tappinogambatesa: 'CB',
+    castropignanoidro: 'CB',
+    sanmartinoinpensilis: 'CB',
+    santamartinoinpensilis: 'CB',
+
     bonefro: 'CB',
     campobasso: 'CB',
     campochiaro: 'CB',
@@ -626,8 +639,12 @@ export class StazioniMoliseComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Unisce i feed e deduplica prima di applicare
-   * i filtri, così anche i conteggi sono coerenti.
+   * Avvia entrambe le chiamate in parallelo e pubblica i risultati
+   * non appena una delle reti risponde, senza attendere l'altra.
+   *
+   * Quando arriva la seconda risposta esegue nuovamente merge,
+   * deduplicazione, filtri e ordinamento. Il loader rimane visibile
+   * fino al completamento di entrambe le richieste (anche in errore).
    */
   caricaStazioni(): void {
     this.richiesta?.unsubscribe();
@@ -636,83 +653,112 @@ export class StazioniMoliseComponent implements OnInit, OnDestroy {
     this.erroreStazioni = '';
     this.avvisoStazioni = '';
 
-    this.richiesta = forkJoin({
-      dpcn: this.caricaFonte(
-        this.urlMolise,
-        'ItaliaMeteo Molise'
-      ),
-      mnw: this.caricaFonte(
-        this.urlMeteoNetwork,
-        'MeteoNetwork'
-      )
-    }).subscribe(({ dpcn, mnw }) => {
-      this.caricamentoStazioni = false;
-      this.rispostaRicevuta = true;
+    let dpcn: EsitoFonteMolise | null = null;
+    let mnw: EsitoFonteMolise | null = null;
+    let risposteCompletate = 0;
 
-      const originali: StazioneMolise[] = [
-        ...dpcn.stazioni,
-        ...mnw.stazioni
-      ];
+    const richiestaDpcn = this.caricaFonte(
+      this.urlMolise,
+      'ItaliaMeteo Molise'
+    ).pipe(
+      map(esito => ({ rete: 'dpcn' as const, esito }))
+    );
 
-      this.tutteLeStazioni =
-        this.rimuoviDoppioni(originali);
+    const richiestaMnw = this.caricaFonte(
+      this.urlMeteoNetwork,
+      'MeteoNetwork'
+    ).pipe(
+      map(esito => ({ rete: 'mnw' as const, esito }))
+    );
 
-      this.duplicatiRimossi =
-        originali.length -
-        this.tutteLeStazioni.length;
+    // merge emette alla prima risposta, a differenza di forkJoin.
+    this.richiesta = merge(richiestaDpcn, richiestaMnw)
+      .subscribe(({ rete, esito }) => {
+        if (rete === 'dpcn') {
+          dpcn = esito;
+        } else {
+          mnw = esito;
+        }
 
-      this.usaCacheObsoleta =
-        dpcn.cacheObsoleta ||
-        mnw.cacheObsoleta;
+        risposteCompletate++;
+        const completato = risposteCompletate === 2;
 
-      const date = [
-        dpcn.aggiornatoAlle,
-        mnw.aggiornatoAlle
-      ]
-        .filter(
-          (d): d is string =>
+        const originali: StazioneMolise[] = [
+          ...(dpcn?.stazioni || []),
+          ...(mnw?.stazioni || [])
+        ];
+
+        this.tutteLeStazioni = this.rimuoviDoppioni(originali);
+        this.duplicatiRimossi =
+          originali.length - this.tutteLeStazioni.length;
+
+        this.usaCacheObsoleta =
+          !!dpcn?.cacheObsoleta || !!mnw?.cacheObsoleta;
+
+        const date = [
+          dpcn?.aggiornatoAlle,
+          mnw?.aggiornatoAlle
+        ]
+          .filter((d): d is string =>
             !!d && Number.isFinite(Date.parse(d))
-        )
-        .sort(
-          (a, b) => Date.parse(b) - Date.parse(a)
-        );
+          )
+          .sort((a, b) => Date.parse(b) - Date.parse(a));
 
-      this.ultimoAggiornamento =
-        date[0] || null;
+        this.ultimoAggiornamento = date[0] || null;
 
-      const errori = [
-        dpcn.errore,
-        mnw.errore
-      ].filter(Boolean);
+        const errori = [dpcn?.errore, mnw?.errore]
+          .filter((errore): errore is string => !!errore);
 
-      const messaggi = [
-        dpcn.messaggio,
-        mnw.messaggio
-      ].filter(Boolean);
+        const messaggi = [dpcn?.messaggio, mnw?.messaggio]
+          .filter((messaggio): messaggio is string => !!messaggio);
 
-      if (errori.length === 2) {
-        this.erroreStazioni =
-          'Entrambe le reti sono temporaneamente non disponibili.';
-      } else if (errori.length === 1) {
-        this.avvisoStazioni =
-          errori[0] +
-          ': mostro le stazioni della rete disponibile.';
-      }
+        this.erroreStazioni = '';
+        this.avvisoStazioni = '';
 
-      if (messaggi.length) {
-        this.avvisoStazioni +=
-          (this.avvisoStazioni ? ' ' : '') +
-          messaggi.join(' · ');
-      }
+        if (completato && errori.length === 2) {
+          this.erroreStazioni =
+            'Entrambe le reti sono temporaneamente non disponibili.';
+        } else if (errori.length > 0) {
+          this.avvisoStazioni = completato
+            ? errori.join(' · ') +
+              ': mostro le stazioni della rete disponibile.'
+            : errori.join(' · ') +
+              ': attendo ancora la risposta dell’altra rete.';
+        }
 
-      console.info('[Molise] Unione delle reti', {
-        originali: originali.length,
-        uniche: this.tutteLeStazioni.length,
-        duplicatiRimossi: this.duplicatiRimossi
+        if (messaggi.length > 0) {
+          this.avvisoStazioni +=
+            (this.avvisoStazioni ? ' ' : '') + messaggi.join(' · ');
+        }
+
+        this.rispostaRicevuta = true;
+        this.caricamentoStazioni = !completato;
+
+        // Aggiorna subito le schede e i conteggi, anche durante il loader.
+        this.aggiornaFiltri();
+
+        console.info('[Molise] Aggiornamento progressivo reti', {
+          reteRicevuta: rete,
+          richiesteCompletate: risposteCompletate,
+          originali: originali.length,
+          uniche: this.tutteLeStazioni.length,
+          duplicatiRimossi: this.duplicatiRimossi
+        });
       });
+  }
 
-      this.aggiornaFiltri();
-    });
+  /**
+   * Il filtro usa il nome visualizzato della rete, mentre il backend
+   * identifica correttamente la fonte DPCN come Protezione Civile.
+   * Manteniamo entrambi i nomi per compatibilità con vecchie cache.
+   */
+  private corrispondeRete(s: StazioneMolise): boolean {
+    if (this.reteSelezionata === 'Tutte') return true;
+    if (this.reteSelezionata === 'ItaliaMeteo Molise') {
+      return s.fonte === 'Protezione Civile' ||
+        s.fonte === 'ItaliaMeteo Molise';
+    }
+    return s.fonte === this.reteSelezionata;
   }
 
   /**
@@ -728,8 +774,7 @@ export class StazioniMoliseComponent implements OnInit, OnDestroy {
 
     for (const s of this.tutteLeStazioni) {
       if (
-        this.reteSelezionata !== 'Tutte' &&
-        s.fonte !== this.reteSelezionata
+        !this.corrispondeRete(s)
       ) {
         continue;
       }
@@ -766,8 +811,7 @@ export class StazioniMoliseComponent implements OnInit, OnDestroy {
   get totaleStazioniRete(): number {
     return this.tutteLeStazioni.filter(
       s =>
-        this.reteSelezionata === 'Tutte' ||
-        s.fonte === this.reteSelezionata
+        this.corrispondeRete(s)
     ).length;
   }
 
@@ -783,7 +827,7 @@ export class StazioniMoliseComponent implements OnInit, OnDestroy {
 
   get conteggioDpcn(): number {
     return this.stazioniFiltrate.filter(
-      s => s.fonte === 'ItaliaMeteo Molise'
+      s => s.fonte === 'Protezione Civile' || s.fonte === 'ItaliaMeteo Molise'
     ).length;
   }
 
@@ -896,8 +940,7 @@ export class StazioniMoliseComponent implements OnInit, OnDestroy {
     this.stazioniFiltrate = this.tutteLeStazioni
       .filter(s => {
         if (
-          this.reteSelezionata !== 'Tutte' &&
-          s.fonte !== this.reteSelezionata
+          !this.corrispondeRete(s)
         ) {
           return false;
         }
@@ -1010,3 +1053,4 @@ export class StazioniMoliseComponent implements OnInit, OnDestroy {
     return s.id;
   }
 }
+

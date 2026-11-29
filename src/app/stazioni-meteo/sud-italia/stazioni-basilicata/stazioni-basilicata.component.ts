@@ -1,21 +1,99 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Subscription, forkJoin, of } from 'rxjs';
-import { catchError, switchMap, map } from 'rxjs/operators';
-import { SEOService } from '../../../service/seoservice.service';
 import { Router } from '@angular/router';
+import { Subscription, merge, of } from 'rxjs';
+import { catchError, map, switchMap } from 'rxjs/operators';
+import { SEOService } from '../../../service/seoservice.service';
 import { UtiliyService } from '../../../service/utiliy.service';
-import {StazioneMeteoSticker} from '../../../shared/sticker-meteo/sticker-meteo.model';
-import {METEONETWORK_STAZIONI, nomeStazioneMeteoNetwork} from '../../../shared/sticker-meteo/meteonetwork-stazioni.mapping';
-import {provinciaComuneMNW} from '../../italia-meteo/meteonetwork-province.mapping';
-import {codiceProvinciaItalia} from '../../italia-meteo/province-italia.mapping';
-
+import { StazioneMeteoSticker, StazioniMeteoRisposta } from '../../../shared/sticker-meteo/sticker-meteo.model';
+import { METEONETWORK_STAZIONI, nomeStazioneMeteoNetwork } from '../../../shared/sticker-meteo/meteonetwork-stazioni.mapping';
+import { provinciaComuneMNW } from '../../italia-meteo/meteonetwork-province.mapping';
+import { codiceProvinciaItalia, provinceDellaRegione } from '../../italia-meteo/province-italia.mapping';
 
 type ReteFiltro = 'Tutte' | 'MeteoNetwork' | 'Protezione Civile';
-type Ordine = 'quota-desc' | 'quota-asc' | 'temperatura-desc' | 'temperatura-asc' | 'nome-asc' | 'nome-desc';
-type Stazione = StazioneMeteoSticker & { codiceStazione?: string; rete?: string };
-interface RispostaRete { stazioni?: Stazione[]; errore?: string; messaggio?: string; }
-interface Esito { rete: string; dati: RispostaRete | null; errore: string; }
+type Ordinamento = 'quota-desc' | 'quota-asc' | 'temperaturaC-desc' | 'temperaturaC-asc' |
+  'minimaC-desc' | 'minimaC-asc' | 'massimaC-desc' | 'massimaC-asc' |
+  'pioggiaOggiMm-desc' | 'pioggiaOggiMm-asc' | 'nome-asc' | 'nome-desc';
+type CampoMisura = 'temperaturaC' | 'minimaC' | 'massimaC' | 'pioggiaOggiMm' | 'quotaM';
+interface Stazione extends StazioneMeteoSticker { codiceStazione?: string; }
+interface Risposta extends StazioniMeteoRisposta { errore?: string; messaggio?: string | null; }
+interface Esito { stazioni: Stazione[]; errore: string; messaggio: string; }
+
+/**
+ * Mapping locale per le stazioni della rete Protezione Civile Basilicata.
+ * Le sigle sono assegnate a stazioni identificate, non ai toponimi generici
+ * in altre regioni. Il campo `provincia` dell'API resta prioritario.
+ */
+const PROVINCE_STAZIONI_BASILICATA: Readonly<Record<string, string>> = {
+  // Associazioni geografiche delle stazioni Protezione Civile Basilicata.
+  // Nomi normalizzati: rimangono validi anche con punti, trattini o spazi diversi.
+  // Provincia di Potenza (PZ)
+  'abriolaasellatapierfaone': 'PZ',
+  'terranovadipollino': 'PZ',
+  'castelsaraceno': 'PZ',
+  'anzi': 'PZ',
+  'vagliodibasilicata': 'PZ',
+  'pescopagano': 'PZ',
+  'tramutola': 'PZ',
+  'sanfele': 'PZ',
+  'albanodilucania': 'PZ',
+  'snicola': 'PZ',
+  'brienza': 'PZ',
+  'lagonegro': 'PZ',
+  'guardiaperticara': 'PZ',
+  'laurenzana': 'PZ',
+  'avigliano': 'PZ',
+  'lagopesole': 'PZ',
+  'forenza': 'PZ',
+  'tito': 'PZ',
+  'murolucano': 'PZ',
+  'bellasantoniocasalini': 'PZ',
+  'picerno': 'PZ',
+  'potenzaqa': 'PZ',
+  'marsiconuovo': 'PZ',
+  'monticchiobagni': 'PZ',
+  'rotonda': 'PZ',
+  'potenza': 'PZ',
+  'vietri': 'PZ',
+  'roccanova': 'PZ',
+  'noepoli': 'PZ',
+  'ripacandida': 'PZ',
+  'grumentopontelamarmora': 'PZ',
+  'mtevulture': 'PZ',
+  'melfi': 'PZ',
+  'oppidolucano': 'PZ',
+  'palazzosgervasio': 'PZ',
+  'tatella': 'PZ',
+  'episcopiapizzutello': 'PZ',
+  'fmelandrosangelolefratte': 'PZ',
+  'venosa': 'PZ',
+  'venosaetg': 'PZ',
+  'montemilone': 'PZ',
+  'lavello': 'PZ',
+  'castrocucco': 'PZ',
+  'maratea': 'PZ',
+  // Provincia di Matera (MT)
+  'gorgoglione': 'MT',
+  'tricarico': 'MT',
+  'salandra': 'MT',
+  'grassano': 'MT',
+  'irsina': 'MT',
+  'ferrandina': 'MT',
+  'matera': 'MT',
+  'tursi': 'MT',
+  'smauroforte': 'MT',
+  'sinniavalsinni': 'MT',
+  'cracopeschiera': 'MT',
+  'montescaglioso': 'MT',
+  'bradanopontecolonna': 'MT',
+  'sgiuliano': 'MT',
+  'torreaccio': 'MT',
+  'cavoness106': 'MT',
+  'sinniss106': 'MT',
+  'pontebradano': 'MT',
+  'bradanofreatimetro': 'MT',
+  'terramontonata': 'MT',
+};
 
 @Component({
   selector: 'stazioni-basilicata',
@@ -23,260 +101,275 @@ interface Esito { rete: string; dati: RispostaRete | null; errore: string; }
   styleUrls: ['./stazioni-basilicata.component.css']
 })
 export class StazioniBasilicataComponent implements OnInit, OnDestroy {
-  imageLoader = false; // Mantenuto per compatibilità, non controlla più gli sticker.
+  imageLoader = false;
   preventCache = Math.random();
+  readonly locale = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  readonly sogliaMinuti = 120;
+  readonly passoVisualizzazione = 24;
+  readonly province = provinceDellaRegione('Basilicata');
+  readonly stickerStorici: string[] = [
+    'bsl023', 'bsl020', 'bsl026', 'bsl008', 'bsl031', 'bsl030', 'bsl032', 'bsl014'
+  ];
+  get stickerStoriciRighe(): string[][] {
+    const righe: string[][] = [];
+    for (let i = 0; i < this.stickerStorici.length; i += 2) righe.push(this.stickerStorici.slice(i, i + 2));
+    return righe;
+  }
+  readonly ordinamenti: Array<{ valore: Ordinamento; etichetta: string }> = [
+    { valore: 'quota-desc', etichetta: 'Altitudine: più alte prima' },
+    { valore: 'quota-asc', etichetta: 'Altitudine: più basse prima' },
+    { valore: 'temperaturaC-desc', etichetta: 'Temperatura: più calde prima' },
+    { valore: 'temperaturaC-asc', etichetta: 'Temperatura: più fredde prima' },
+    { valore: 'minimaC-desc', etichetta: 'Minima: più alta prima' },
+    { valore: 'minimaC-asc', etichetta: 'Minima: più bassa prima' },
+    { valore: 'massimaC-desc', etichetta: 'Massima: più alta prima' },
+    { valore: 'massimaC-asc', etichetta: 'Massima: più bassa prima' },
+    { valore: 'pioggiaOggiMm-desc', etichetta: 'Pioggia: più piovose prima' },
+    { valore: 'pioggiaOggiMm-asc', etichetta: 'Pioggia: meno piovose prima' },
+    { valore: 'nome-asc', etichetta: 'Nome: A–Z' },
+    { valore: 'nome-desc', etichetta: 'Nome: Z–A' }
+  ];
+  provinciaSelezionata = 'Tutte';
+  reteSelezionata: ReteFiltro = 'Tutte';
+  ricercaStazione = '';
+  soloRecenti = !this.locale;
+  ordinamento: Ordinamento = 'quota-desc';
+  limiteVisualizzazione = this.passoVisualizzazione;
   caricamentoStazioni = false;
   rispostaRicevuta = false;
   erroreStazioni = '';
   avvisoStazioni = '';
-  ricercaStazione = '';
-  provinciaSelezionata = 'Tutte';
-  reteSelezionata: ReteFiltro = 'Tutte';
-  soloRecenti = false;
-  sogliaMinuti = 120;
-  ordinamento: Ordine = 'quota-desc';
-  limiteVisualizzazione = 24;
-  mostraStickerStorici = false;
   tutteLeStazioni: Stazione[] = [];
   stazioniFiltrate: Stazione[] = [];
-  stazioniVisibili: Stazione[] = [];
-  provinceDisponibili: Array<{ valore: string; nome: string; numero: number }> = [];
-  conteggioMeteoNetwork = 0;
-  conteggioDpcn = 0;
-  ultimeRecenti = 0;
-  readonly ordinamenti: Array<{ valore: Ordine; etichetta: string }> = [
-    { valore: 'quota-desc', etichetta: 'Altitudine: più alte prima' },
-    { valore: 'quota-asc', etichetta: 'Altitudine: più basse prima' },
-    { valore: 'temperatura-desc', etichetta: 'Temperatura: più calde prima' },
-    { valore: 'temperatura-asc', etichetta: 'Temperatura: più fredde prima' },
-    { valore: 'nome-asc', etichetta: 'Nome: A–Z' },
-    { valore: 'nome-desc', etichetta: 'Nome: Z–A' }
-  ];
-  readonly stickerStorici = [
-    { id: 'bsl023', nome: 'Castelluccio Inferiore' },
-    { id: 'bsl020', nome: 'Lagonegro' },
-    { id: 'bsl026', nome: 'Grassano Nord' },
-    { id: 'bsl008', nome: 'Miglionico, via Aldo Moro' },
-    { id: 'bsl031', nome: 'Pisticci Sud, Corso Metaponto' },
-    { id: 'bsl030', nome: 'Tricarico, Contrada Piani Sottani' },
-    { id: 'bsl032', nome: 'Grassano–Valle Basento, Garaguso' },
-    { id: 'bsl014', nome: 'Marconia, Contrada Pucchieta' }
-  ];
   private richiesta?: Subscription;
 
-  constructor(
-    private seo: SEOService,
-    protected router: Router,
-    public utilityService: UtiliyService,
-    private http: HttpClient
-  ) {
+  constructor(private seo: SEOService, protected router: Router,
+              public utilityService: UtiliyService, private http: HttpClient) {
     this.seo.updateMetaInfo(
       'Stazioni Meteo Basilicata - Meteo Campoli',
-      'Stazioni meteo della Basilicata: Protezione Civile e MeteoNetwork, temperature, estremi, ricerca e filtri.',
-      'stazioni meteo basilicata, temperatura basilicata, protezione civile basilicata, meteonetwork basilicata',
-      'https://meteocampoli.altervista.org/stazioni-meteo/basilicata',
-      ''
+      'Stazioni meteo Basilicata: temperatura, minime, massime, pioggia e altitudine di MeteoNetwork e Protezione Civile.',
+      'stazioni meteo basilicata, temperature basilicata, meteonetwork basilicata, protezione civile basilicata',
+      'https://meteocampoli.altervista.org/stazioni-meteo/basilicata', ''
     );
     this.seo.cleanCanonicalUrl();
     this.seo.setCanonicalURL();
   }
+  ngOnInit(): void { this.utilityService.scrollToSpecifyPosition(); this.caricaStazioni(); }
+  ngOnDestroy(): void { this.richiesta?.unsubscribe(); }
+  private normalizza(v: unknown): string {
+    return String(v ?? '').trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase().replace(/[^a-z0-9]/g, '');
+  }
+  private codiceMnw(s: Stazione): string {
+    const valori = [s.codiceStazione, s.nome, s.id];
+    for (const valore of valori) {
+      const m = String(valore || '').toLowerCase().match(/bsl\d+/);
+      if (m) return m[0];
+    }
+    return '';
+  }
+  /** Cerca la provincia dalla risposta, dall'anagrafica nazionale e dal catalogo regionale. */
+  private risolviProvincia(s: Stazione, comune: string, nome: string): string | null {
+    const daApi = codiceProvinciaItalia(s.provincia, 'Basilicata');
+    if (daApi) return daApi;
 
-  ngOnInit(): void {
-    this.utilityService.scrollToSpecifyPosition();
-    this.caricaStazioni();
+    const daComune = codiceProvinciaItalia(
+      provinciaComuneMNW(comune, 'Basilicata'), 'Basilicata'
+    );
+    if (daComune) return daComune;
+
+    // Alcune reti riportano esplicitamente la sigla tra parentesi nel nome.
+    const sigla = /\(([A-Z]{2})\)\s*$/.exec(nome || '');
+    if (sigla) {
+      const daSigla = codiceProvinciaItalia(sigla[1], 'Basilicata');
+      if (daSigla) return daSigla;
+    }
+
+    // Una stazione può chiamarsi esattamente come il comune (Matera, Potenza...).
+    const daNome = codiceProvinciaItalia(
+      provinciaComuneMNW(nome, 'Basilicata'), 'Basilicata'
+    );
+    if (daNome) return daNome;
+
+    // Stazioni con nome abbreviato, località o denominazione del sensore.
+    return codiceProvinciaItalia(
+      PROVINCE_STAZIONI_BASILICATA[this.normalizza(nome)] || null,
+      'Basilicata'
+    );
   }
 
-  ngOnDestroy(): void {
-    this.richiesta?.unsubscribe();
+  private adatta(s: Stazione, rete: 'mnw' | 'dpcn'): Stazione | null {
+    if (s.regione && this.normalizza(s.regione) !== 'basilicata' &&
+      !(rete === 'mnw' && this.codiceMnw(s))) return null;
+
+    if (rete === 'mnw') {
+      const codice = this.codiceMnw(s);
+      if (!codice && this.normalizza(s.regione) !== 'basilicata') return null;
+      const info = METEONETWORK_STAZIONI[codice];
+      const comune = String(info?.[1] || s.comune || '').trim();
+      const nome = nomeStazioneMeteoNetwork(codice) || s.nome;
+      const provincia = this.risolviProvincia(s, comune, nome);
+      return { ...s, id: 'mnw-' + (codice || s.id), codiceStazione: codice,
+        nome, comune: comune || s.comune, provincia, regione: 'Basilicata', fonte: 'MeteoNetwork',
+        paginaFonte: codice ? 'https://my.meteonetwork.it/station/' + encodeURIComponent(codice) : s.paginaFonte,
+        testoLink: codice ? 'Scheda stazione' : s.testoLink };
+    }
+
+    // Castellaneta si trova in provincia di Taranto (Puglia): non è una
+    // stazione lucana, anche se presente nell'estrazione dpcn-basilicata.
+    if (this.normalizza(s.nome) === 'castellaneta') return null;
+
+    const comune = String(s.comune || '').trim();
+    const provincia = this.risolviProvincia(s, comune, s.nome);
+    return { ...s, id: 'dpcn-basilicata-' + s.id,
+      regione: 'Basilicata', fonte: 'Protezione Civile', provincia };
   }
 
+  private caricaFonte(rete: 'mnw' | 'dpcn') {
+    const retePhp = rete === 'mnw' ? 'mnw' : 'dpcn-basilicata';
+    const url = this.locale
+      ? (rete === 'mnw' ? '/assets/data/italiameteo-mnw-snapshot.json' : '/assets/data/italiameteo-basilicata-snapshot.json')
+      : '/assets/php/italiameteo.php';
+    let params = new HttpParams().set('_', String(Date.now()));
+    if (!this.locale) params = params.set('rete', retePhp).set('regione', 'Basilicata');
+    const richiesta = () => this.http.get<Risposta>(url, { params });
+    const risposta$ = rete === 'mnw' && !this.locale
+      ? richiesta().pipe(switchMap(r => {
+        if (Array.isArray(r.stazioni) && r.stazioni.some(s => this.codiceMnw(s as Stazione) ||
+          this.normalizza(s.regione) === 'basilicata')) return of(r);
+        return this.http.get<Risposta>('/assets/php/italiameteo.php', {
+          params: new HttpParams().set('rete', 'mnw').set('_', String(Date.now()))
+        });
+      }))
+      : richiesta();
+    return risposta$.pipe(map(r => {
+      if (!r || !Array.isArray(r.stazioni)) throw new Error('Risposta non valida');
+      if (r.errore && !r.stazioni.length) throw new Error(r.errore);
+      const stazioni = r.stazioni.filter(s => !!s && (!s.tipo || s.tipo === 'meteo'))
+        .map(s => this.adatta(s as Stazione, rete))
+        .filter((s): s is Stazione => s !== null);
+      return { stazioni, errore: '', messaggio: r.messaggio || '' } as Esito;
+    }), catchError(err => {
+      console.error('[Stazioni Basilicata]', rete, err);
+      return of({ stazioni: [], errore: (rete === 'mnw' ? 'MeteoNetwork' : 'Protezione Civile') +
+          ' non disponibile', messaggio: '' } as Esito);
+    }));
+  }
   caricaStazioni(): void {
     this.richiesta?.unsubscribe();
     this.caricamentoStazioni = true;
+    this.rispostaRicevuta = false;
     this.erroreStazioni = '';
     this.avvisoStazioni = '';
-    const endpoint = '/assets/php/italiameteo.php';
-    const recupera = (rete: string, regione?: string) => {
-      let params = new HttpParams().set('rete', rete);
-      if (regione) params = params.set('regione', regione);
-      return this.http.get<RispostaRete>(endpoint, { params });
-    };
-
-    // Alcune versioni del PHP restituiscono zero stazioni quando il filtro
-    // regione non corrisponde all'anagrafica salvata nella cache nazionale.
-    // In tal caso riprova MNW senza regione e filtra localmente i codici bsl*.
-    const meteoNetwork = recupera('mnw', 'Basilicata').pipe(
-      switchMap(risposta => {
-        if (Array.isArray(risposta.stazioni) && risposta.stazioni.length > 0) {
-          return of(risposta);
-        }
-        return recupera('mnw').pipe(
-          map(nazionale => ({
-            ...nazionale,
-            stazioni: (nazionale.stazioni || []).filter(stazione =>
-              this.eBasilicataMeteoNetwork(stazione)
-            ),
-            messaggio: 'Filtro regionale MNW non disponibile: utilizzato il dataset nazionale.'
-          }))
-        );
-      }),
-      catchError(error => of({
-        stazioni: [],
-        errore: 'MeteoNetwork: ' + String(error?.error?.errore || error?.message || 'Richiesta non riuscita')
-      } as RispostaRete))
-    );
-
-    const protezioneCivile = recupera('dpcn-basilicata', 'Basilicata').pipe(
-      catchError(error => of({
-        stazioni: [],
-        errore: 'Protezione Civile: ' + String(error?.error?.errore || error?.message || 'Rete non configurata')
-      } as RispostaRete))
-    );
-
-    this.richiesta = forkJoin({
-      mnw: meteoNetwork,
-      dpcn: protezioneCivile
-    }).subscribe({
-      next: ({ mnw, dpcn }) => {
-        const messaggi: string[] = [];
-        const validi: Stazione[] = [];
-        ([{ rete: 'mnw', dati: mnw }, { rete: 'dpcn-basilicata', dati: dpcn }] as Array<{ rete: string; dati: RispostaRete }>).forEach(({ rete, dati }) => {
-          const stazioni = Array.isArray(dati.stazioni) ? dati.stazioni : [];
-          if (dati.errore) {
-            messaggi.push((rete === 'mnw' ? 'MeteoNetwork' : 'Protezione Civile') + ': ' + dati.errore);
-          } else if (!stazioni.length) {
-            messaggi.push((rete === 'mnw' ? 'MeteoNetwork' : 'Protezione Civile') + ': nessuna stazione restituita dal PHP');
-          }
-          // Accetta anche payload storici dove tipo non è valorizzato.
-          validi.push(...stazioni.filter(s => !!s && (!s.tipo || s.tipo === 'meteo'))
-            .filter(s => rete !== 'mnw' || this.eBasilicataMeteoNetwork(s))
-            .map(s => this.normalizzaStazione(s, rete)));
-        });
-        const senzaDuplicati = new Map<string, Stazione>();
-        validi.forEach(s => {
-          // Evita duplicati della stessa rete: stessa postazione + stessa quota.
-          const key = [s.rete || '', this.normalizza(s.nome || ''), s.quotaM ?? 'ND'].join('|');
-          const precedente = senzaDuplicati.get(key);
-          const attuale = s.rilevazione ? Date.parse(s.rilevazione) : NaN;
-          const vecchio = precedente?.rilevazione ? Date.parse(precedente.rilevazione) : NaN;
-          if (!precedente || (Number.isFinite(attuale) && (!Number.isFinite(vecchio) || attuale > vecchio))) {
-            senzaDuplicati.set(key, s);
-          }
-        });
-        this.tutteLeStazioni = [...senzaDuplicati.values()];
-        this.rispostaRicevuta = true;
-        this.caricamentoStazioni = false;
-        this.avvisoStazioni = messaggi.join(' · ');
-        if (!this.tutteLeStazioni.length) this.erroreStazioni = 'Nessuna delle due reti ha restituito stazioni disponibili.';
-        this.preparaProvince();
-        this.aggiornaFiltri();
-      },
-      error: () => {
-        this.caricamentoStazioni = false;
-        this.rispostaRicevuta = true;
-        this.erroreStazioni = 'Errore durante il caricamento delle reti.';
-      }
+    this.tutteLeStazioni = [];
+    this.stazioniFiltrate = [];
+    const risultati: { mnw?: Esito; dpcn?: Esito } = {};
+    let completate = 0;
+    this.richiesta = merge(
+      this.caricaFonte('mnw').pipe(map(esito => ({ rete: 'mnw' as const, esito }))),
+      this.caricaFonte('dpcn').pipe(map(esito => ({ rete: 'dpcn' as const, esito })))
+    ).subscribe(({ rete, esito }) => {
+      risultati[rete] = esito;
+      completate++;
+      this.rispostaRicevuta = true;
+      this.caricamentoStazioni = completate < 2;
+      const tutte = [...(risultati.mnw?.stazioni || []), ...(risultati.dpcn?.stazioni || [])];
+      const uniche = new Map<string, Stazione>();
+      tutte.forEach(s => {
+        const key = s.fonte + '|' + (s.codiceStazione || this.normalizza(s.nome) + '|' + String(s.quotaM ?? 'ND'));
+        const precedente = uniche.get(key);
+        if (!precedente || ((Date.parse(s.rilevazione || '') || 0) > (Date.parse(precedente.rilevazione || '') || 0)))
+          uniche.set(key, s);
+      });
+      this.tutteLeStazioni = Array.from(uniche.values());
+      const esiti = [risultati.mnw, risultati.dpcn].filter((x): x is Esito => !!x);
+      const errori = esiti.map(x => x.errore).filter(Boolean);
+      const messaggi = esiti.map(x => x.messaggio).filter(Boolean);
+      this.erroreStazioni = completate === 2 && errori.length === 2
+        ? 'Entrambe le reti sono temporaneamente non disponibili.' : '';
+      this.avvisoStazioni = [...errori, ...messaggi].join(' · ');
+      this.aggiornaFiltri();
     });
   }
-
-  private eBasilicataMeteoNetwork(s: Stazione): boolean {
-    const codice = String(s.codiceStazione || s.nome || '').trim().toLowerCase();
-    if (/^bsl[0-9]+$/.test(codice)) return true;
-    // Può arrivare un identificativo interno con prefisso e suffisso.
-    if (/\bbsl[0-9]+\b/.test(String(s.id || '').toLowerCase())) return true;
-    return String((s as Stazione & { regione?: string }).regione || '')
-      .trim().toLowerCase() === 'basilicata';
+  get provinceDisponibili(): Array<{ valore: string; nome: string; numero: number }> {
+    const conteggi: Record<string, number> = {};
+    let nd = 0;
+    this.tutteLeStazioni.filter(s => this.reteSelezionata === 'Tutte' ||
+      s.fonte === this.reteSelezionata).forEach(s => {
+      const p = codiceProvinciaItalia(s.provincia, 'Basilicata');
+      if (p) conteggi[p] = (conteggi[p] || 0) + 1;
+      else nd++;
+    });
+    const lista = this.province.map(p => ({ valore: p.codice,
+      nome: p.nome + ' (' + p.codice + ')', numero: conteggi[p.codice] || 0 }));
+    if (nd) lista.push({ valore: 'ND', nome: 'Provincia non determinata', numero: nd });
+    return lista;
   }
-
-  private normalizza(value: string): string {
-    return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  get nomeProvinciaSelezionata(): string {
+    return this.provinciaSelezionata === 'Tutte' ? 'Tutte le province' :
+      this.provinceDisponibili.find(p => p.valore === this.provinciaSelezionata)?.nome || 'Tutte le province';
   }
-
-  private normalizzaStazione(s: Stazione, rete: string): Stazione {
-    const copia: Stazione = { ...s, rete };
-    if (rete === 'mnw') {
-      const codice = String(s.codiceStazione || s.nome || '').trim().toLowerCase();
-      const anagrafica = METEONETWORK_STAZIONI[codice];
-      copia.codiceStazione = codice;
-      copia.nome = nomeStazioneMeteoNetwork(codice) || s.nome;
-      copia.comune = anagrafica?.[1] || s.comune;
-      copia.fonte = 'MeteoNetwork';
-      copia.paginaFonte = codice ? 'https://my.meteonetwork.it/station/' + encodeURIComponent(codice) : s.paginaFonte;
-    } else {
-      copia.fonte = 'Protezione Civile';
-    }
-    // Nessuna provincia indovinata: usa solo mapping verificati o dato API.
-    copia.provincia = codiceProvinciaItalia(copia.provincia, 'Basilicata') ||
-      (rete === 'mnw' ? provinciaComuneMNW(copia.comune || '', 'Basilicata') : null) || undefined;
-    return copia;
+  get conteggioMeteoNetwork(): number { return this.stazioniFiltrate.filter(s => s.fonte === 'MeteoNetwork').length; }
+  get conteggioDpcn(): number { return this.stazioniFiltrate.filter(s => s.fonte === 'Protezione Civile').length; }
+  get numeroRecenti(): number { return this.stazioniFiltrate.filter(s => this.isRecente(s)).length; }
+  isRecente(s: StazioneMeteoSticker): boolean {
+    const ts = Date.parse(s.rilevazione || '');
+    return Number.isFinite(ts) && ts >= Date.UTC(2000, 0, 1) &&
+      (Date.now() - ts) / 60000 >= -5 && (Date.now() - ts) / 60000 <= this.sogliaMinuti;
   }
-
-  private preparaProvince(): void {
-    const nomi: Record<string, string> = { MT: 'Matera', PZ: 'Potenza' };
-    const contatori: Record<string, number> = { MT: 0, PZ: 0, ND: 0 };
-    this.tutteLeStazioni.forEach(s => contatori[s.provincia || 'ND'] = (contatori[s.provincia || 'ND'] || 0) + 1);
-    this.provinceDisponibili = ['MT', 'PZ', 'ND']
-      .filter(k => k !== 'ND' || contatori.ND > 0)
-      .map(k => ({ valore: k, nome: nomi[k] || 'Provincia non determinata', numero: contatori[k] || 0 }));
-    this.conteggioMeteoNetwork = this.tutteLeStazioni.filter(s => s.rete === 'mnw').length;
-    this.conteggioDpcn = this.tutteLeStazioni.filter(s => s.rete === 'dpcn-basilicata').length;
+  private misura(s: StazioneMeteoSticker, campo: CampoMisura): number | null {
+    const v: unknown = s[campo];
+    if (typeof v === 'number') return Number.isFinite(v) ? v : null;
+    if (typeof v !== 'string') return null;
+    const t = v.trim().replace(/\s*(m|mm|°C|%)\s*$/i, '').replace(',', '.');
+    const n = Number(t);
+    return t !== '' && Number.isFinite(n) ? n : null;
   }
-
-  isRecente(s: Stazione): boolean {
-    const t = s.rilevazione ? Date.parse(s.rilevazione) : NaN;
-    const minuti = (Date.now() - t) / 60000;
-    return Number.isFinite(minuti) && minuti >= -5 && minuti <= this.sogliaMinuti;
+  cambiaProvincia(v: string): void {
+    this.provinciaSelezionata = v === 'Tutte' || this.provinceDisponibili.some(p => p.valore === v) ? v : 'Tutte';
+    this.aggiornaFiltri();
   }
-
+  cambiaRete(v: string): void {
+    this.reteSelezionata = v === 'MeteoNetwork' || v === 'Protezione Civile' ? v : 'Tutte';
+    this.provinciaSelezionata = 'Tutte';
+    this.aggiornaFiltri();
+  }
   aggiornaFiltri(): void {
-    this.limiteVisualizzazione = 24;
-    const cerca = this.ricercaStazione.trim().toLowerCase();
+    this.limiteVisualizzazione = this.passoVisualizzazione;
+    const ricerca = this.normalizza(this.ricercaStazione);
     this.stazioniFiltrate = this.tutteLeStazioni.filter(s => {
-      const rete = s.rete === 'mnw' ? 'MeteoNetwork' : 'Protezione Civile';
-      return (this.reteSelezionata === 'Tutte' || rete === this.reteSelezionata) &&
-        (this.provinciaSelezionata === 'Tutte' || (s.provincia || 'ND') === this.provinciaSelezionata) &&
+      const p = codiceProvinciaItalia(s.provincia, 'Basilicata');
+      return (this.reteSelezionata === 'Tutte' || s.fonte === this.reteSelezionata) &&
+        (this.provinciaSelezionata === 'Tutte' || (this.provinciaSelezionata === 'ND'
+          ? !p : p === this.provinciaSelezionata)) &&
         (!this.soloRecenti || this.isRecente(s)) &&
-        (!cerca || [s.nome, s.comune, s.provincia, s.codiceStazione].some(v => String(v || '').toLowerCase().includes(cerca)));
-    });
-    const ordinaNumero = (a: number | null | undefined, b: number | null | undefined, asc: boolean): number => {
-      const va = typeof a === 'number' && Number.isFinite(a) ? a : null;
-      const vb = typeof b === 'number' && Number.isFinite(b) ? b : null;
-      if (va === null) return vb === null ? 0 : 1;
-      if (vb === null) return -1;
-      return (asc ? 1 : -1) * (va - vb);
-    };
+        (!ricerca || [s.nome, s.comune, s.provincia, s.codiceStazione, s.fonte]
+          .some(v => this.normalizza(v).includes(ricerca)));
+    }).map(s => ({ ...s, recente: this.isRecente(s) }));
+    const separator = this.ordinamento.lastIndexOf('-');
+    const campo = this.ordinamento.slice(0, separator);
+    const dir = this.ordinamento.endsWith('-asc') ? 1 : -1;
     this.stazioniFiltrate.sort((a, b) => {
-      let risultato = 0;
-      if (this.ordinamento.startsWith('nome')) {
-        risultato = a.nome.localeCompare(b.nome, 'it') * (this.ordinamento.endsWith('asc') ? 1 : -1);
-      } else if (this.ordinamento.startsWith('quota')) {
-        risultato = ordinaNumero(a.quotaM, b.quotaM, this.ordinamento.endsWith('asc'));
-      } else {
-        risultato = ordinaNumero(a.temperaturaC, b.temperaturaC, this.ordinamento.endsWith('asc'));
-      }
-      return risultato || a.nome.localeCompare(b.nome, 'it');
+      if (campo === 'nome') return dir * a.nome.localeCompare(b.nome, 'it');
+      const k = (campo === 'quota' ? 'quotaM' : campo) as CampoMisura;
+      const na = this.misura(a, k), nb = this.misura(b, k);
+      if (na === null) return nb === null ? a.nome.localeCompare(b.nome, 'it') : 1;
+      if (nb === null) return -1;
+      return (na - nb) * dir || a.nome.localeCompare(b.nome, 'it');
     });
-    this.ultimeRecenti = this.stazioniFiltrate.filter(s => this.isRecente(s)).length;
-    this.aggiornaVisibili();
   }
-
-  private aggiornaVisibili(): void {
-    this.stazioniVisibili = this.stazioniFiltrate.slice(0, this.limiteVisualizzazione)
-      .map(s => ({ ...s, recente: this.isRecente(s) }));
-  }
-
-  cambiaProvincia(v: string): void { this.provinciaSelezionata = v; this.aggiornaFiltri(); }
-  cambiaRete(v: string): void { this.reteSelezionata = v as ReteFiltro; this.aggiornaFiltri(); }
-  mostraAltre(): void { this.limiteVisualizzazione += 24; this.aggiornaVisibili(); }
   resetFiltri(): void {
-    this.ricercaStazione = '';
     this.provinciaSelezionata = 'Tutte';
     this.reteSelezionata = 'Tutte';
-    this.soloRecenti = false;
+    this.ricercaStazione = '';
+    this.soloRecenti = !this.locale;
     this.ordinamento = 'quota-desc';
     this.aggiornaFiltri();
   }
-  trackStazione(_i: number, s: Stazione): string { return (s.rete || '') + ':' + (s.id || s.codiceStazione || s.nome); }
-  get ordinamentoTesto(): string { return this.ordinamenti.find(o => o.valore === this.ordinamento)?.etichetta || ''; }
-  get provinciaTesto(): string { return this.provinceDisponibili.find(p => p.valore === this.provinciaSelezionata)?.nome || 'Tutte'; }
+  get stazioniVisibili(): Stazione[] { return this.stazioniFiltrate.slice(0, this.limiteVisualizzazione); }
+  get etichettaOrdinamento(): string {
+    return this.ordinamenti.find(o => o.valore === this.ordinamento)?.etichetta || 'Altitudine: più alte prima';
+  }
+  mostraAltre(): void { this.limiteVisualizzazione += this.passoVisualizzazione; }
+  trackStazione(_i: number, s: StazioneMeteoSticker): string { return s.id; }
 }

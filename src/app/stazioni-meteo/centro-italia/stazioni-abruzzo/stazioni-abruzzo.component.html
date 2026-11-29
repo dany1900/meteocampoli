@@ -191,13 +191,6 @@
     {{ erroreStazioni }}
   </p>
 
-  <!-- AVVISI -->
-  <p
-    class="mc-status-note"
-    *ngIf="avvisoStazioni">
-    {{ avvisoStazioni }}
-  </p>
-
   <!-- CACHE OBSOLETA -->
   <div
     class="mc-info-note mc-info-note-warning"
@@ -227,7 +220,7 @@
   <!-- GRIGLIA STAZIONI -->
   <div
     class="mc-sticker-grid"
-    *ngIf="!caricamentoStazioni && stazioniVisibili.length">
+    *ngIf="stazioniVisibili.length">
 
     <app-sticker-meteo
       *ngFor="let s of stazioniVisibili; trackBy: trackStazione"

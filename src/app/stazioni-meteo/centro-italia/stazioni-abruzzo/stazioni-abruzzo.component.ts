@@ -1,8 +1,7 @@
-
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { Subscription, forkJoin, of } from 'rxjs';
+import { Subscription, merge, of } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 
 import { SEOService } from '../../../service/seoservice.service';
@@ -306,58 +305,66 @@ export class StazioniAbruzzoComponent implements OnInit, OnDestroy {
     );
   }
 
+  /** Caricamento progressivo: i feed partono in parallelo e ogni risposta aggiorna le schede. */
   caricaStazioni(): void {
     this.richiesta?.unsubscribe();
-
     this.caricamentoStazioni = true;
+    this.rispostaRicevuta = false;
     this.erroreStazioni = '';
     this.avvisoStazioni = '';
+    this.tutteLeStazioni = [];
+    this.stazioniFiltrate = [];
+    this.ultimoAggiornamento = null;
+    this.cacheObsoleta = false;
 
-    this.richiesta = forkJoin({
-      mra: this.caricaFonte(
-        this.urlMeteoAbruzzo,
-        'Meteo Abruzzo'
+
+    const risultati: Record<string, EsitoFonteAbruzzo> = {};
+    const totaleFonti = 2;
+    let risposteCompletate = 0;
+
+    this.richiesta = merge(
+      this.caricaFonte(this.urlMeteoAbruzzo, 'Meteo Abruzzo').pipe(
+        map(esito => ({ fonte: 'mra', esito }))
       ),
-      mnw: this.caricaFonte(
-        this.urlMeteoNetwork,
-        'MeteoNetwork'
+      this.caricaFonte(this.urlMeteoNetwork, 'MeteoNetwork').pipe(
+        map(esito => ({ fonte: 'mnw', esito }))
       )
-    }).subscribe(({ mra, mnw }) => {
-      this.caricamentoStazioni = false;
+    ).subscribe(({ fonte, esito }) => {
+      risultati[fonte] = esito;
+      risposteCompletate++;
       this.rispostaRicevuta = true;
+      // Mantiene lo spinner fino a quando tutte le reti hanno risposto.
+      this.caricamentoStazioni = risposteCompletate < totaleFonti;
 
-      this.tutteLeStazioni = [
-        ...mra.stazioni,
-        ...mnw.stazioni
+      const originali: StazioneAbruzzo[] = [
+        ...(risultati['mra']?.stazioni || []),
+        ...(risultati['mnw']?.stazioni || []),
       ];
+      this.tutteLeStazioni = originali;
 
-      this.cacheObsoleta =
-        mra.cacheObsoleta || mnw.cacheObsoleta;
 
-      const date = [
-        mra.aggiornatoAlle,
-        mnw.aggiornatoAlle
-      ].filter(
-        (x): x is string =>
-          !!x && Number.isFinite(Date.parse(x))
-      ).sort(
-        (a, b) => Date.parse(b) - Date.parse(a)
-      );
-
+      const esiti = [
+        risultati['mra'],
+        risultati['mnw'],
+      ].filter((x): x is EsitoFonteAbruzzo => x !== undefined);
+      this.cacheObsoleta = esiti.some(x => x.cacheObsoleta);
+      const date = esiti.map(x => x.aggiornatoAlle)
+        .filter((x): x is string => !!x && Number.isFinite(Date.parse(x)))
+        .sort((a, b) => Date.parse(b) - Date.parse(a));
       this.ultimoAggiornamento = date[0] || null;
 
-      const problemi = [mra.errore, mnw.errore]
-        .filter(Boolean);
-
-      if (problemi.length === 2) {
-        this.erroreStazioni =
-          'Entrambe le reti sono temporaneamente non disponibili.';
-      } else if (problemi.length) {
-        this.avvisoStazioni =
-          problemi.join(' · ') +
-          '. Mostro le stazioni della rete disponibile.';
+      const errori = esiti.map(x => x.errore).filter(Boolean);
+      const messaggi = esiti.map(x => ('messaggio' in x ? (x as EsitoFonteAbruzzo & { messaggio?: string }).messaggio : '')).filter(Boolean);
+      this.erroreStazioni = '';
+      this.avvisoStazioni = '';
+      if (risposteCompletate === totaleFonti && errori.length === totaleFonti) {
+        this.erroreStazioni = 'Entrambe le reti sono temporaneamente non disponibili.';
+      } else if (errori.length) {
+        this.avvisoStazioni = errori.join(' · ') + '. Mostro le stazioni disponibili.';
       }
-
+      if (messaggi.length) {
+        this.avvisoStazioni += (this.avvisoStazioni ? ' ' : '') + messaggi.join(' · ');
+      }
       this.aggiornaFiltri();
     });
   }

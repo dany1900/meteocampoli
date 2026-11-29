@@ -1,624 +1,117 @@
-<br>
-<mat-spinner *ngIf="imageLoader" mode="indeterminate"></mat-spinner>
 <div class="scroll-view"></div>
-<br>
-<!-- EMILIA-ROMAGNA -->
-<app-italiameteo-stazioni
-  rete="mnw"
-  regione="Emilia-Romagna"
-  titolo="Stazioni meteo Emilia-Romagna">
-</app-italiameteo-stazioni>
-<br>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero174" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero174/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Bora del Musso - Castelnovo ne' Monti" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/ero614" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero614/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Casale di Rivalta - RE - Reggio Emilia"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero521" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero521/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Ramiseto" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/ero245" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero245/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Via Braglia Pantano - Carpineti"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero608" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero608/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Rifugio Segheria - Villa Minozzo" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/ero512" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero512/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Febbio - Villa Minozzo "/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero064" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero064/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Albinea " [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero174" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero174/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Bora del Musso - Castelnovo ne' Monti " [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-  </tr>
-</table>
+<section class="mc-stazioni-live" aria-label="Stazioni Meteo Emilia-Romagna">
+  <div class="mc-filtri">
+    <label>Cerca stazione
+      <input type="search" placeholder="Nome, comune, provincia o codice"
+             [value]="ricercaStazione"
+             (input)="ricercaStazione = $any($event.target).value; aggiornaFiltri()">
+    </label>
+    <label>Provincia
+      <select (change)="cambiaProvincia($any($event.target).value)">
+        <option value="Tutte" [selected]="provinciaSelezionata === 'Tutte'">
+          Tutte le province ({{ tutteLeStazioni.length }})
+        </option>
+        <option *ngFor="let p of provinceDisponibili" [value]="p.valore"
+                [selected]="provinciaSelezionata === p.valore">
+          {{ p.nome }} ({{ p.numero }})
+        </option>
+      </select>
+    </label>
+    <label>Rete
+      <select (change)="cambiaRete($any($event.target).value)">
+        <option value="Tutte" [selected]="reteSelezionata === 'Tutte'">Tutte le reti</option>
+        <option value="MeteoNetwork" [selected]="reteSelezionata === 'MeteoNetwork'">MeteoNetwork</option>
+        <option value="Rete locali" [selected]="reteSelezionata === 'Rete locali'">Rete locali</option>
+      </select>
+    </label>
+    <label class="mc-check">
+      <input type="checkbox" [checked]="soloRecenti"
+             (change)="soloRecenti = $any($event.target).checked; aggiornaFiltri()">
+      Solo rilievi entro {{ sogliaMinuti }} minuti
+    </label>
+  </div>
 
+  <div class="mc-filtri mc-filtri-misure">
+    <label>Ordina le stazioni
+      <select [value]="ordinamento"
+              (change)="ordinamento = $any($event.target).value; aggiornaFiltri()">
+        <option *ngFor="let o of ordinamenti" [value]="o.valore">{{ o.etichetta }}</option>
+      </select>
+    </label>
+  </div>
 
+  <div class="mc-summary-panel" *ngIf="rispostaRicevuta || tutteLeStazioni.length">
+    <div class="mc-summary-main">
+      <span class="mc-summary-eyebrow">STAZIONI DISPONIBILI</span>
+      <div class="mc-summary-number">{{ stazioniFiltrate.length }}</div>
+      <div class="mc-summary-label">stazioni trovate</div>
+      <div class="mc-summary-subtitle">
+        {{ conteggioMeteoNetwork }} MeteoNetwork · {{ conteggioSecondaRete }} Rete locali
+      </div>
+      <div class="mc-summary-subtitle">{{ numeroRecenti }} recenti</div>
+    </div>
+    <div class="mc-summary-info">
+      <div class="mc-summary-tags">
+        <span class="mc-summary-tag"><strong>Provincia:</strong> {{ nomeProvinciaSelezionata }}</span>
+        <span class="mc-summary-tag"><strong>Rete:</strong> {{ reteSelezionata === 'Tutte' ? 'Tutte le reti' : reteSelezionata }}</span>
+        <span class="mc-summary-tag" *ngIf="soloRecenti"><strong>Rilievi:</strong> ultimi {{ sogliaMinuti }} minuti</span>
+        <span class="mc-summary-tag"><strong>Ordine:</strong> {{ etichettaOrdinamento }}</span>
+      </div>
+      <div class="mc-azioni">
+        <button type="button" class="mc-reset" (click)="resetFiltri()">Azzera filtri</button>
+        <button type="button" (click)="caricaStazioni()" [disabled]="caricamentoStazioni">
+          {{ caricamentoStazioni ? 'Aggiornamento...' : 'Aggiorna dati' }}
+        </button>
+      </div>
+    </div>
+  </div>
 
+  <app-meteo-loading [loading]="caricamentoStazioni"
+                     rete="Emilia-Romagna · MeteoNetwork e Rete locali"
+                     descrizione="Recupero le osservazioni e preparo le stazioni ordinate e filtrabili.">
+  </app-meteo-loading>
+  <p *ngIf="erroreStazioni" class="mc-status-note mc-errore" role="alert">{{ erroreStazioni }}</p>
+  <div *ngIf="locale" class="mc-info-note mc-info-note-local" role="status">
+    <span class="mc-info-note-title">Modalità locale</span>
+    In locale vengono richiesti gli snapshot delle reti. I dati potrebbero essere storici.
+  </div>
+  <div *ngIf="!soloRecenti && !locale" class="mc-info-note mc-info-note-warning">
+    <span class="mc-info-note-title">Rilievi storici inclusi</span>
+    Il filtro temporale è disattivato: alcune schede possono mostrare dati datati.
+  </div>
+  <p class="mc-status-note" *ngIf="rispostaRicevuta && !caricamentoStazioni && !stazioniFiltrate.length">
+    Nessuna stazione corrisponde ai filtri selezionati.
+  </p>
+  <div class="mc-sticker-grid" *ngIf="stazioniVisibili.length">
+    <app-sticker-meteo *ngFor="let stazione of stazioniVisibili; trackBy: trackStazione"
+                       [stazione]="stazione" [sogliaMinuti]="sogliaMinuti">
+    </app-sticker-meteo>
+  </div>
+  <div class="mc-more" *ngIf="stazioniFiltrate.length > limiteVisualizzazione">
+    <button type="button" (click)="mostraAltre()">Mostra altre 24 stazioni</button>
+  </div>
+  <p class="mc-fonte">
+    Fonti: <a href="https://my.meteonetwork.it/" target="_blank" rel="noopener noreferrer">MeteoNetwork</a>
+    e Rete locali tramite ItaliaMeteo. Ogni scheda riporta l'orario della rilevazione e la fonte.
+  </p>
+</section>
 
-<hr>
-
-
-
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/tsc238" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc238/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Val di Luce - Abetone" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc109" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc109/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Campotizzoro - San Marcello Pistoiese"/></a></span>
-    </td>
-
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/tsc195" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc195/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Caserana - Quarrata" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/tsc200" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/tsc200/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Pistoia"/></a></span>
-    </td>
-  </tr>
-</table>
-<hr>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero536" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero536/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Lago Pratignano - Fanano" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/ero514" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero514/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Montese "/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero480" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero480/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di sestola" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/ero519" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero519/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di serramazzoni"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero001" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero001/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Frassinoro " [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/ero560" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero560/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Guiglia "/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero232" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero232/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Enrico Cialdini - Modena " [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/ero246" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero246/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Montefiorino  "/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero130" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero130/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Prignano sulla Secchia " [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/ero068" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero068/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Novi di Modena  "/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero206" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero206/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Via Piega - Carpi" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero019" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero019/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di San Possidonio - Mirandola" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-  </tr>
-</table>
-
-
-
-
-<hr>
-
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero506" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero506/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Montegroppo - Albareto" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/ero559" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero559/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Frassineto - Bardi"/></a></span>
-    </td>
-
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero552" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero552/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Casalporino - Bedonia" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/ero526" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero526/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Casaselvatica - Berceto"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero558" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero558/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Valdena - Borgo Val di Taro" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/ero508" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero508/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Bosco di Corniglio - Corniglio "/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero202" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero202/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Belforte - Parma" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/ero153" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero153/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Bosco di Centro - Fidenza "/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero607" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero607/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Felino " [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-  </tr>
-</table>
-
-<hr>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero122" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero122/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Filo di Argenta" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/ero292" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero292/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Bosco di Ospitalmonacale - Argenta"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero299" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero299/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di San Biagio - Argenta" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/ero396" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero396/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di UMANA - Argenta"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero303" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero303/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Burana - Bondeno" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero170" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero170/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Dosso Bianco (Mezzogoro) - Codigoro" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero312" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero312/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Giralda - Codigoro" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero354" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero354/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Italba - Codigoro" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero312" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero312/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Giralda - Codigoro" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero288" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero288/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Copparo" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero308" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero308/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Aguscello - Ferrara" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero298" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero298/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Quartesana - Ferrara" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero309" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero309/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Contane - Jolanda di Savoia" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero314" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero314/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Lagosanto" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero306" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero306/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Corte Centrale - Massa Fiscaglia" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero291" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero291/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Bosco Mesola" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-  </tr>
-</table>
-
-
-<hr>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero573" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero573/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Capaccio - Bagno di Romagna" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/ero572" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero572/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Diga di Ridracoli - Bagno di Romagna"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero629" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero629/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Tribola - Borghi" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero268" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero268/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Calisese - Cesena" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero237" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero237/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Piazza Edoardo Fabbri - Cesena" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero321" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero321/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di San Vittore - Cesena" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero251" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero251/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Civitella di Romagna" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero113" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero113/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Forlì centro" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero002" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero002/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Gambettola" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero198" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero198/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Gatteo a Mare" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-  </tr>
-</table>
-
-
-<hr>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero077" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero077/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Bellaria Igea Marina" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero049" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero049/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Via Viole - Cattolica" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero257" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero257/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Via Agello - Coriano" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero049" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero049/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Via Viole - Cattolica" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-  </tr>
-</table>
-
-
-
-
-<hr>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero621" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero621/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Piccoli di calenzano - Bettola" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero368" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero368/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Ospedale - Borgonovo Val Tidone" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero191" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero191/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di centro - Ferriere" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-  </tr>
-</table>
-
-
-
-<hr>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero431" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero431/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Bologna idrografico" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/ero275" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero275/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="tsc238" alt="Stazione meteo di Bologna Quartiere Savena"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero152" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero152/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Bologna S. Stefano (Murri Sterlino)" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero239" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero239/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Via Ronchi - Budrio" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero388" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero388/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Diga di Brasimone - Camugnano" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero382" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero382/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Diga di Suviana - Camugnano" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero383" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero383/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Diga di Pavana - Castel di Casio" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero241" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero241/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Via San Carlo - Castel San Pietro Terme" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero110" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero110/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Bergullo - Imola" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero367" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero367/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Altedo - Malalbergo" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero363" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero363/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Minerbio" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-
-  </tr>
-</table>
-
-
-
-
-<hr>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero262" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero262/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Puriva - Brisighella" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero341" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero341/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Monte Della Tesa - Casola Valsenio" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero338" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero338/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Castel Bolognese" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero317" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero317/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Faenza" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero115" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero115/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Faenza San Biagio" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-    <td> <span> <a href="https://my.meteonetwork.it/station/ero394" target="_blank" rel="noopener"><img
-      style="border:none;" [src]="'https://my.meteonetwork.it/station/ero394/sticker-oriz1?v=' + preventCache"
-      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Granarolo Faentino - Faenza" [hidden]="imageLoader"
-      (load)="imageLoader = false;"/></a>
-</span></td>
-  </tr>
-</table>
-<br>
-<h2 class="red">{{ utilityService.messageStazioni }}</h2>
-
-<!-- fatto fino a pagina 4 compresa -->
+<!-- Sticker MeteoNetwork originali, come nella pagina Lazio -->
+<section class="lazio-meteonetwork" aria-label="Sticker MeteoNetwork Emilia-Romagna">
+  <div class="lazio-section-heading">
+    <h2 class="title-micro-section">Altre stazioni meteo Emilia-Romagna — MeteoNetwork</h2>
+    <p>Consulta gli sticker originali MeteoNetwork, suddivisi per località.</p>
+  </div>
+  <table border="0" *ngFor="let coppia of stickerStoriciRighe">
+    <tr>
+      <td *ngFor="let codice of coppia">
+        <a [href]="'https://my.meteonetwork.it/station/' + codice"
+           target="_blank" rel="noopener noreferrer">
+          <img class="meteonetwork-sticker" loading="lazy" decoding="async"
+               [src]="'https://my.meteonetwork.it/station/' + codice + '/sticker-oriz1?v=' + preventCache"
+               width="524" height="155" [alt]="'Stazione MeteoNetwork ' + codice">
+        </a>
+      </td>
+    </tr>
+  </table>
+</section>

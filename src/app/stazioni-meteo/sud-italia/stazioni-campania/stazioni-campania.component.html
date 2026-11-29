@@ -1,318 +1,117 @@
 <div class="scroll-view"></div>
+<section class="mc-stazioni-live" aria-label="Stazioni Meteo Campania">
+  <div class="mc-filtri">
+    <label>Cerca stazione
+      <input type="search" placeholder="Nome, comune, provincia o codice"
+             [value]="ricercaStazione"
+             (input)="ricercaStazione = $any($event.target).value; aggiornaFiltri()">
+    </label>
+    <label>Provincia
+      <select (change)="cambiaProvincia($any($event.target).value)">
+        <option value="Tutte" [selected]="provinciaSelezionata === 'Tutte'">
+          Tutte le province ({{ tutteLeStazioni.length }})
+        </option>
+        <option *ngFor="let p of provinceDisponibili" [value]="p.valore"
+                [selected]="provinciaSelezionata === p.valore">
+          {{ p.nome }} ({{ p.numero }})
+        </option>
+      </select>
+    </label>
+    <label>Rete
+      <select (change)="cambiaRete($any($event.target).value)">
+        <option value="Tutte" [selected]="reteSelezionata === 'Tutte'">Tutte le reti</option>
+        <option value="MeteoNetwork" [selected]="reteSelezionata === 'MeteoNetwork'">MeteoNetwork</option>
+        <option value="Protezione Civile" [selected]="reteSelezionata === 'Protezione Civile'">Protezione Civile</option>
+      </select>
+    </label>
+    <label class="mc-check">
+      <input type="checkbox" [checked]="soloRecenti"
+             (change)="soloRecenti = $any($event.target).checked; aggiornaFiltri()">
+      Solo rilievi entro {{ sogliaMinuti }} minuti
+    </label>
+  </div>
 
-<app-italiameteo-stazioni
-  rete="mnw"
-  regione="Campania"
-  titolo="Stazioni MeteoNetwork Campania">
-</app-italiameteo-stazioni>
-<br>
-<!-- Sticker storici MeteoNetwork: caricamento immagini differito -->
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/cmp033" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                        style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp033/sticker-oriz1?v=' + preventCache"
-                                                                                                        class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Buonabitacolo "/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/cmp095" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                      style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp095/sticker-oriz1?v=' + preventCache"
-                                                                                                      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Castiglione del Genovesi"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/cmp096" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                        style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp096/sticker-oriz1?v=' + preventCache"
-                                                                                                        class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Fisciano "/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/cmp073" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                      style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp073/sticker-oriz1?v=' + preventCache"
-                                                                                                      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Oliveto Citra - località Acquara - Oliveto Citra"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/cmp078" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                        style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp078/sticker-oriz1?v=' + preventCache"
-                                                                                                        class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Altavilla Capoluogo (centro storico) - Altavilla Silentina"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/cmp149" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                      style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp149/sticker-oriz1?v=' + preventCache"
-                                                                                                      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Positano "/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/cmp116" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                        style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp116/sticker-oriz1?v=' + preventCache"
-                                                                                                        class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Postiglione"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/cmp168" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                      style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp168/sticker-oriz1?v=' + preventCache"
-                                                                                                      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Ravello "/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/cmp085" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                        style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp085/sticker-oriz1?v=' + preventCache"
-                                                                                                        class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Ascea"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/cmp180" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                      style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp180/sticker-oriz1?v=' + preventCache"
-                                                                                                      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Auletta "/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/cmp125" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                        style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp125/sticker-oriz1?v=' + preventCache"
-                                                                                                        class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Contursi Terme"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/cmp082" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                      style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp082/sticker-oriz1?v=' + preventCache"
-                                                                                                      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Controne"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/cmp091" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                        style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp091/sticker-oriz1?v=' + preventCache"
-                                                                                                        class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Roccadaspide"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/cmp291" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                      style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp291/sticker-oriz1?v=' + preventCache"
-                                                                                                      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Roccapiemonte"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/cmp074" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                        style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp074/sticker-oriz1?v=' + preventCache"
-                                                                                                        class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Roscigno"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/cmp142" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                      style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp142/sticker-oriz1?v=' + preventCache"
-                                                                                                      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di  Sala Consilina"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/cmp094" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                        style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp094/sticker-oriz1?v=' + preventCache"
-                                                                                                        class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di  San Giovanni a Piro"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/cmp155" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                      style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp155/sticker-oriz1?v=' + preventCache"
-                                                                                                      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di  San Mauro La Bruca"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/cmp151" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                        style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp094/sticker-oriz1?v=' + preventCache"
-                                                                                                        class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Sanza"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/cmp293" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                      style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp293/sticker-oriz1?v=' + preventCache"
-                                                                                                      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Scafati "/></a></span>
-    </td>
-  </tr>
-</table>
-<hr>
+  <div class="mc-filtri mc-filtri-misure">
+    <label>Ordina le stazioni
+      <select [value]="ordinamento"
+              (change)="ordinamento = $any($event.target).value; aggiornaFiltri()">
+        <option *ngFor="let o of ordinamenti" [value]="o.valore">{{ o.etichetta }}</option>
+      </select>
+    </label>
+  </div>
 
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/cmp057" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                        style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp057/sticker-oriz1?v=' + preventCache"
-                                                                                                        class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Napoli Rione Alto"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/cmp292" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                      style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp292/sticker-oriz1?v=' + preventCache"
-                                                                                                      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Chiaia - Napoli "/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/cmp272" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                        style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp272/sticker-oriz1?v=' + preventCache"
-                                                                                                        class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Pozzuoli "/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/cmp134" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                      style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp134/sticker-oriz1?v=' + preventCache"
-                                                                                                      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Pompei "/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/cmp016" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                        style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp016/sticker-oriz1?v=' + preventCache"
-                                                                                                        class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Sorrento Priora "/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/cmp249" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                      style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp249/sticker-oriz1?v=' + preventCache"
-                                                                                                      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Capri "/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/cmp059" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                        style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp059/sticker-oriz1?v=' + preventCache"
-                                                                                                        class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Boscoreale  "/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/cmp289" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                      style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp289/sticker-oriz1?v=' + preventCache"
-                                                                                                      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Caivano"/></a></span>
-    </td>
-  </tr>
-</table>
+  <div class="mc-summary-panel" *ngIf="rispostaRicevuta || tutteLeStazioni.length">
+    <div class="mc-summary-main">
+      <span class="mc-summary-eyebrow">STAZIONI DISPONIBILI</span>
+      <div class="mc-summary-number">{{ stazioniFiltrate.length }}</div>
+      <div class="mc-summary-label">stazioni trovate</div>
+      <div class="mc-summary-subtitle">
+        {{ conteggioMeteoNetwork }} MeteoNetwork · {{ conteggioDpcn }} Protezione Civile
+      </div>
+      <div class="mc-summary-subtitle">{{ numeroRecenti }} recenti</div>
+    </div>
+    <div class="mc-summary-info">
+      <div class="mc-summary-tags">
+        <span class="mc-summary-tag"><strong>Provincia:</strong> {{ nomeProvinciaSelezionata }}</span>
+        <span class="mc-summary-tag"><strong>Rete:</strong> {{ reteSelezionata === 'Tutte' ? 'Tutte le reti' : reteSelezionata }}</span>
+        <span class="mc-summary-tag" *ngIf="soloRecenti"><strong>Rilievi:</strong> ultimi {{ sogliaMinuti }} minuti</span>
+        <span class="mc-summary-tag"><strong>Ordine:</strong> {{ etichettaOrdinamento }}</span>
+      </div>
+      <div class="mc-azioni">
+        <button type="button" class="mc-reset" (click)="resetFiltri()">Azzera filtri</button>
+        <button type="button" (click)="caricaStazioni()" [disabled]="caricamentoStazioni">
+          {{ caricamentoStazioni ? 'Aggiornamento...' : 'Aggiorna dati' }}
+        </button>
+      </div>
+    </div>
+  </div>
 
-<hr>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/cmp099" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                        style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp099/sticker-oriz1?v=' + preventCache"
-                                                                                                        class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Caserta"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/cmp150" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                      style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp150/sticker-oriz1?v=' + preventCache"
-                                                                                                      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Letino"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/cmp173" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                        style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp173/sticker-oriz1?v=' + preventCache"
-                                                                                                        class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Roccamonfina"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/cmp063" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                      style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp063/sticker-oriz1?v=' + preventCache"
-                                                                                                      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Alife"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/cmp185" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                        style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp185/sticker-oriz1?v=' + preventCache"
-                                                                                                        class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Alvignano"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/cmp101" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                      style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp101/sticker-oriz1?v=' + preventCache"
-                                                                                                      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Caiazzo"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/cmp110" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                        style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp110/sticker-oriz1?v=' + preventCache"
-                                                                                                        class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Cellole"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/cmp015" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                      style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp015/sticker-oriz1?v=' + preventCache"
-                                                                                                      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Pignataro maggiore"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/cmp062" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                        style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp062/sticker-oriz1?v=' + preventCache"
-                                                                                                        class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di santa maria a vico"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/cmp129" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                      style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp129/sticker-oriz1?v=' + preventCache"
-                                                                                                      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Sant'Angelo d'Alife"/></a></span>
-    </td>
-  </tr>
-</table>
+  <app-meteo-loading [loading]="caricamentoStazioni"
+                     rete="Campania · MeteoNetwork e Protezione Civile"
+                     descrizione="Recupero le osservazioni e preparo le stazioni ordinate e filtrabili.">
+  </app-meteo-loading>
+  <p *ngIf="erroreStazioni" class="mc-status-note mc-errore" role="alert">{{ erroreStazioni }}</p>
+  <div *ngIf="locale" class="mc-info-note mc-info-note-local" role="status">
+    <span class="mc-info-note-title">Modalità locale</span>
+    In locale vengono richiesti gli snapshot delle reti. I dati potrebbero essere storici.
+  </div>
+  <!--<div *ngIf="!soloRecenti && !locale" class="mc-info-note mc-info-note-warning">
+    <span class="mc-info-note-title">Rilievi storici inclusi</span>
+    Il filtro temporale è disattivato: alcune schede possono mostrare dati datati.
+  </div>-->
+  <p class="mc-status-note" *ngIf="rispostaRicevuta && !caricamentoStazioni && !stazioniFiltrate.length">
+    Nessuna stazione corrisponde ai filtri selezionati.
+  </p>
+  <div class="mc-sticker-grid" *ngIf="stazioniVisibili.length">
+    <app-sticker-meteo *ngFor="let stazione of stazioniVisibili; trackBy: trackStazione"
+                       [stazione]="stazione" [sogliaMinuti]="sogliaMinuti">
+    </app-sticker-meteo>
+  </div>
+  <div class="mc-more" *ngIf="stazioniFiltrate.length > limiteVisualizzazione">
+    <button type="button" (click)="mostraAltre()">Mostra altre 24 stazioni</button>
+  </div>
+  <p class="mc-fonte">
+    Fonti: <a href="https://my.meteonetwork.it/" target="_blank" rel="noopener noreferrer">MeteoNetwork</a>
+    e Protezione Civile tramite ItaliaMeteo. Ogni scheda riporta l'orario della rilevazione e la fonte.
+  </p>
+</section>
 
-<hr>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/cmp164" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                        style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp164/sticker-oriz1?v=' + preventCache"
-                                                                                                        class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di bisaccia"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/cmp159" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                      style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp159/sticker-oriz1?v=' + preventCache"
-                                                                                                      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Calitri"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/cmp279" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                        style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp279/sticker-oriz1?v=' + preventCache"
-                                                                                                        class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di solofra"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/cmp163" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                      style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp163/sticker-oriz1?v=' + preventCache"
-                                                                                                      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di teora"/></a></span>
-    </td>
-  </tr>
-</table>
-
-<hr>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/cmp090" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                        style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp090/sticker-oriz1?v=' + preventCache"
-                                                                                                        class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Baselice"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/cmp087" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                      style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp087/sticker-oriz1?v=' + preventCache"
-                                                                                                      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di campoli del monte taburno"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/cmp103" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                        style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp103/sticker-oriz1?v=' + preventCache"
-                                                                                                        class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di circello"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/cmp287" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                      style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp287/sticker-oriz1?v=' + preventCache"
-                                                                                                      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di montesacchio"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/cmp104" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                        style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp104/sticker-oriz1?v=' + preventCache"
-                                                                                                        class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Morcone"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/cmp018" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                      style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp018/sticker-oriz1?v=' + preventCache"
-                                                                                                      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di pontelandolfo"/></a></span>
-    </td>
-  </tr>
-</table>
-<table border="0">
-  <tr>
-    <td> <span> <a href="https://my.meteonetwork.it/station/cmp051" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                        style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp051/sticker-oriz1?v=' + preventCache"
-                                                                                                        class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di San Bartolomeo in Galdo"/></a>
-</span></td>
-    <td><span><a href="https://my.meteonetwork.it/station/cmp018" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
-                                                                                                      style="border:none;" [src]="'https://my.meteonetwork.it/station/cmp018/sticker-oriz1?v=' + preventCache"
-                                                                                                      class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di pontelandolfo"/></a></span>
-    </td>
-  </tr>
-</table>
-
+<!-- Sticker MeteoNetwork originali, come nella pagina Lazio -->
+<section class="lazio-meteonetwork" aria-label="Sticker MeteoNetwork Campania">
+  <div class="lazio-section-heading">
+    <h2 class="title-micro-section">Altre stazioni meteo Campania — MeteoNetwork</h2>
+    <p>Consulta gli sticker originali MeteoNetwork, suddivisi per località.</p>
+  </div>
+  <table border="0" *ngFor="let coppia of stickerStoriciRighe">
+    <tr>
+      <td *ngFor="let codice of coppia">
+        <a [href]="'https://my.meteonetwork.it/station/' + codice"
+           target="_blank" rel="noopener noreferrer">
+          <img class="meteonetwork-sticker" loading="lazy" decoding="async"
+               [src]="'https://my.meteonetwork.it/station/' + codice + '/sticker-oriz1?v=' + preventCache"
+               width="524" height="155" [alt]="'Stazione MeteoNetwork ' + codice">
+        </a>
+      </td>
+    </tr>
+  </table>
+</section>

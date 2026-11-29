@@ -1,5 +1,5 @@
 <div class="scroll-view"></div>
-<section class="mc-stazioni-live" aria-label="Stazioni Meteo Marche - ItaliaMeteo e MeteoNetwork">
+<section class="mc-stazioni-live" aria-label="Stazioni Meteo Marche - Protezione Civile e MeteoNetwork">
   <!-- <h2 class="title-micro-section">Stazioni meteo Marche in tempo reale</h2> -->
   <div class="mc-filtri">
     <label>Cerca stazione
@@ -15,7 +15,7 @@
     <label>Rete
       <select (change)="cambiaRete($any($event.target).value)">
         <option value="Tutte" [selected]="reteSelezionata === 'Tutte'">Tutte le reti</option>
-        <option value="ItaliaMeteo Marche" [selected]="reteSelezionata === 'ItaliaMeteo Marche'">ItaliaMeteo Marche</option>
+        <option value="Protezione Civile" [selected]="reteSelezionata === 'Protezione Civile'">Protezione Civile</option>
         <option value="MeteoNetwork" [selected]="reteSelezionata === 'MeteoNetwork'">MeteoNetwork</option>
       </select>
     </label>
@@ -36,7 +36,7 @@
       <span class="mc-summary-eyebrow">STAZIONI DISPONIBILI</span>
       <div class="mc-summary-number">{{ stazioniFiltrate.length }}</div>
       <div class="mc-summary-label">stazioni trovate</div>
-      <div class="mc-summary-subtitle">{{ conteggioItaliaMeteo }} ItaliaMeteo · {{ conteggioMeteoNetwork }} MeteoNetwork</div>
+      <div class="mc-summary-subtitle">{{ conteggioItaliaMeteo }} Protezione Civile · {{ conteggioMeteoNetwork }} MeteoNetwork</div>
       <div class="mc-summary-subtitle">{{ ultimeRecenti }} recenti</div>
     </div>
     <div class="mc-summary-info">
@@ -45,9 +45,9 @@
         <span class="mc-summary-tag"><strong>Rete:</strong> {{ reteSelezionata === 'Tutte' ? 'Tutte le reti' : reteSelezionata }}</span>
         <span class="mc-summary-tag" *ngIf="soloRecenti"><strong>Rilievi:</strong> ultimi {{ sogliaMinuti }} minuti</span>
         <span class="mc-summary-tag"><strong>Ordine:</strong> {{ ordinamentoTesto }}</span>
-<!--
-        <span class="mc-summary-tag" *ngIf="ultimoAggiornamento"><strong>Ultimo controllo:</strong> {{ aggiornamentoTesto }}</span>
--->
+        <!--
+                <span class="mc-summary-tag" *ngIf="ultimoAggiornamento"><strong>Ultimo controllo:</strong> {{ aggiornamentoTesto }}</span>
+        -->
       </div>
       <div class="mc-azioni">
         <button type="button" class="mc-reset" (click)="resetFiltri()">Azzera filtri</button>
@@ -57,21 +57,20 @@
   </div>
   <app-meteo-loading
     [loading]="caricamentoStazioni"
-    rete="Marche · due reti"
+    rete="Protezione Civile Marche · MeteoNetwork"
     descrizione="Recupero i dati disponibili e preparo le stazioni ordinate e filtrabili.">
   </app-meteo-loading>
   <p class="mc-status-note mc-errore" *ngIf="erroreStazioni" role="alert">{{ erroreStazioni }}</p>
-  <p class="mc-status-note" *ngIf="avvisoStazioni">{{ avvisoStazioni }}</p>
-<!--  <div class="mc-info-note mc-info-note-warning" *ngIf="usaCacheObsoleta">Alcuni dati sono in cache: controlla l'orario del rilievo.</div>-->
+  <!--  <div class="mc-info-note mc-info-note-warning" *ngIf="usaCacheObsoleta">Alcuni dati sono in cache: controlla l'orario del rilievo.</div>-->
   <div class="mc-info-note mc-info-note-local" *ngIf="locale">Modalità locale: snapshot storici delle reti, non dati in tempo reale.</div>
   <p class="mc-status-note" *ngIf="rispostaRicevuta && !caricamentoStazioni && !stazioniFiltrate.length">Nessuna stazione corrisponde ai filtri selezionati.</p>
-  <div class="mc-sticker-grid" *ngIf="!caricamentoStazioni && stazioniVisibili.length">
+  <div class="mc-sticker-grid" *ngIf="stazioniVisibili.length">
     <app-sticker-meteo *ngFor="let s of stazioniVisibili; trackBy: trackStazione" [stazione]="s" [sogliaMinuti]="sogliaMinuti"></app-sticker-meteo>
   </div>
   <div class="mc-more" *ngIf="stazioniFiltrate.length > limiteVisualizzazione">
     <button type="button" (click)="mostraAltre()">Mostra altre 24 stazioni</button>
   </div>
-  <p class="mc-fonte">Fonti: <a href="https://meteohub.agenziaitaliameteo.it/app/maps/observations" target="_blank" rel="noopener noreferrer">ItaliaMeteo / MeteoHub</a> e <a href="https://my.meteonetwork.it/" target="_blank" rel="noopener noreferrer">MeteoNetwork</a>. Le schede mantengono la fonte e l'orario originale.</p>
+  <p class="mc-fonte">Fonti: <a href="https://meteohub.agenziaitaliameteo.it/app/maps/observations" target="_blank" rel="noopener noreferrer">Protezione Civile / MeteoHub</a> e <a href="https://my.meteonetwork.it/" target="_blank" rel="noopener noreferrer">MeteoNetwork</a>. Le schede mantengono la fonte e l'orario originale.</p>
 </section>
 
 <hr>
