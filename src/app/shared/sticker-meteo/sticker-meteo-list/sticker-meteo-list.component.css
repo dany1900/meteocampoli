@@ -1,0 +1,981 @@
+
+/* =====================================================
+   METEO CAMPOLI - STICKER METEO LIST 2.1
+
+   - Selettore grafico centralizzato
+   - Griglia classica
+   - Massimo 2 sticker compatti per riga
+   - Paginazione Blue Command Center
+   - Tipografia desktop e mobile
+   ===================================================== */
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.msl-view,
+.msl-view *,
+.msl-grid,
+.msl-pagination,
+.msl-pagination * {
+  box-sizing: border-box;
+}
+
+/* =====================================================
+   SELETTORE VISUALIZZAZIONE
+   ===================================================== */
+
+.msl-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  gap: 8px;
+
+  margin: 10px 0 18px;
+  padding: 12px 14px;
+
+  border: 1px solid #397da4;
+  border-radius: 12px;
+
+  background: linear-gradient(
+    125deg,
+    #194c72,
+    #276d92
+  );
+
+  color: #edf8ff;
+
+  box-shadow:
+    inset 0 1px 0 #ffffff18,
+    0 3px 8px #19486b25;
+
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.msl-view-title {
+  display: block;
+
+  color: #e5f5ff;
+  font-size: 16px !important;
+  font-weight: 800;
+
+  line-height: 1.2;
+  text-align: center;
+}
+
+.msl-buttons {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  width: 100%;
+  max-width: 650px;
+
+  gap: 5px;
+  padding: 4px;
+
+  border: 1px solid #79b0ce55;
+  border-radius: 9px;
+
+  background: #092e4b55;
+}
+
+.msl-buttons button {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+  min-height: 40px;
+
+  gap: 8px;
+  padding: 8px 5px;
+
+  border: 1px solid #8ec2dd40;
+  border-radius: 6px;
+
+  color: #cce9f9;
+  background: #ffffff09;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px !important;
+  font-weight: 700;
+
+  line-height: 1.1;
+
+  cursor: pointer;
+  white-space: nowrap;
+
+  transition:
+    color .18s ease,
+    background .18s ease,
+    border-color .18s ease,
+    box-shadow .18s ease;
+}
+
+.msl-buttons button span {
+  font-size: inherit !important;
+  font-weight: inherit;
+  color: inherit;
+}
+
+.msl-buttons button svg {
+  display: block;
+
+  width: 19px;
+  height: 19px;
+
+  flex: 0 0 19px;
+
+  color: inherit;
+}
+
+.msl-buttons button.msl-active {
+  border-color: #c5f4ff;
+  color: #073b5d;
+
+  background: linear-gradient(
+    180deg,
+    #e2f8ff,
+    #97d1ed
+  );
+
+  font-weight: 900;
+
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 2px 5px #001e3855;
+}
+
+@media (hover: hover) {
+
+  .msl-buttons button:not(.msl-active):hover {
+    color: #ffffff;
+    border-color: #92defb;
+    background: #ffffff20;
+  }
+
+}
+
+.msl-buttons button:focus-visible,
+.msl-more button:focus-visible {
+  outline: 2px solid #abf4ff;
+  outline-offset: 2px;
+}
+
+/* =====================================================
+   GRIGLIA CLASSICA
+   ===================================================== */
+
+.msl-grid-classic {
+  width: 100%;
+  min-width: 0;
+}
+
+/* =====================================================
+   GRIGLIA COMPATTA E CONFRONTO
+   ===================================================== */
+
+:host .msl-grid.msl-grid-compact,
+:host .msl-grid.msl-grid-comparison {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr)) !important;
+
+  align-items: start;
+
+  width: 100%;
+  min-width: 0;
+
+  gap: 8px;
+}
+
+.msl-grid > app-sticker-meteo {
+  display: block;
+  min-width: 0;
+}
+
+.msl-grid-compact > app-sticker-meteo,
+.msl-grid-comparison > app-sticker-meteo {
+  width: 100%;
+  align-self: start;
+}
+
+/* =====================================================
+   PAGINAZIONE - BLUE COMMAND CENTER
+   ===================================================== */
+
+.msl-pagination {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  gap: 12px;
+
+  margin: 24px 0 18px;
+  padding: 20px 24px;
+
+  border: 1px solid #397da4;
+  border-radius: 18px;
+
+  background: linear-gradient(
+    125deg,
+    #194c72 0%,
+    #276d92 100%
+  );
+
+  color: #edf8ff;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.14),
+    0 10px 22px rgba(18,64,101,.20);
+
+  font-family: inherit;
+}
+
+/* Indicatore decorativo inferiore */
+
+.msl-pagination::after {
+  content: "";
+
+  position: absolute;
+
+  bottom: 0;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 80px;
+  height: 3px;
+
+  border-radius: 3px 3px 0 0;
+
+  background: #85c9e4;
+
+  opacity: .55;
+
+  pointer-events: none;
+}
+
+/* =====================================================
+   TITOLO E CONTATORE
+   ===================================================== */
+
+.msl-pagination-counter {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 5px;
+
+  width: 100%;
+
+  text-align: center;
+}
+
+.msl-pagination-title {
+  color: #c7e8fa;
+
+  font-size: 19px !important;
+  font-weight: 850;
+
+  letter-spacing: .09em;
+  line-height: 1.3;
+}
+
+.msl-pagination-numbers {
+  display: flex;
+
+  align-items: baseline;
+  justify-content: center;
+
+  gap: 12px;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.msl-pagination-current {
+  color: #ffffff;
+
+  font-size: 48px !important;
+  font-weight: 900;
+
+  line-height: 1;
+}
+
+.msl-pagination-separator {
+  color: #b7dced;
+
+  font-size: 22px !important;
+  font-weight: 600;
+}
+
+.msl-pagination-total {
+  color: #d1eafa;
+
+  font-size: 34px !important;
+  font-weight: 800;
+}
+
+/* =====================================================
+   BARRA DI AVANZAMENTO
+   ===================================================== */
+
+.msl-pagination-progress-row {
+  display: flex;
+
+  align-items: center;
+
+  width: 100%;
+  max-width: 650px;
+
+  gap: 13px;
+}
+
+.msl-pagination-progress {
+  display: block;
+
+  flex: 1 1 auto;
+
+  height: 11px;
+  min-width: 0;
+
+  overflow: hidden;
+
+  border: 1px solid #77b5d477;
+  border-radius: 999px;
+
+  background: #103b58;
+
+  box-shadow:
+    inset 0 2px 4px rgba(0,25,47,.26);
+}
+
+.msl-pagination-progress-fill {
+  height: 100%;
+
+  border-radius: 999px;
+
+  background: linear-gradient(
+    90deg,
+    #49a9db,
+    #b0eeff
+  );
+
+  box-shadow: 0 0 8px #86d9ff66;
+
+  transition: width .25s ease;
+}
+
+.msl-pagination-percentage {
+  min-width: 46px;
+
+  color: #d4edfa;
+
+  font-size: 18px !important;
+  font-weight: 800;
+
+  text-align: right;
+}
+
+/* =====================================================
+   PULSANTE MOSTRA ALTRE STAZIONI
+   ===================================================== */
+
+.msl-pagination .msl-more {
+  display: flex;
+
+  justify-content: center;
+
+  width: 100%;
+
+  padding: 0;
+  margin: 0;
+}
+
+:host .msl-pagination .msl-more button {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 650px;
+  min-height: 56px;
+
+  gap: 12px;
+  padding: 12px 22px;
+
+  border: 1px solid #b4e9ff;
+  border-radius: 11px;
+
+  background: linear-gradient(
+    180deg,
+    #e2f8ff,
+    #97d1ed
+  );
+
+  color: #123f60;
+
+  font-family: inherit;
+  font-size: 23px !important;
+  font-weight: 850;
+
+  line-height: 1.3;
+
+  text-align: center;
+
+  cursor: pointer;
+
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 4px 10px rgba(0,30,56,.24);
+
+  transition:
+    background .18s ease,
+    box-shadow .18s ease,
+    transform .18s ease;
+}
+
+.msl-more button span {
+  font-size: inherit !important;
+  font-weight: inherit;
+  color: inherit;
+}
+
+.msl-more button svg {
+  display: block;
+
+  width: 25px;
+  height: 25px;
+
+  flex: 0 0 25px;
+}
+
+@media (hover: hover) {
+
+  :host .msl-pagination .msl-more button:hover {
+    background: linear-gradient(
+      180deg,
+      #ffffff,
+      #b9e9ff
+    );
+
+    transform: translateY(-2px);
+
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      0 6px 14px rgba(0,30,56,.30);
+  }
+
+}
+
+:host .msl-pagination .msl-more button:active {
+  transform: translateY(0);
+}
+
+/* =====================================================
+   STAZIONI RIMANENTI
+   ===================================================== */
+
+.msl-pagination-remaining {
+  color: #c3e3f5;
+
+  font-size: 17px !important;
+  font-weight: 600;
+
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* =====================================================
+   PAGINAZIONE COMPLETATA
+   ===================================================== */
+
+.msl-pagination-complete {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  color: #baf4d9;
+
+  font-size: 19px !important;
+  font-weight: 750;
+
+  line-height: 1.4;
+  text-align: center;
+}
+
+.msl-pagination-complete svg {
+  width: 23px;
+  height: 23px;
+
+  flex: 0 0 23px;
+}
+
+/* =====================================================
+   TABLET
+   ===================================================== */
+
+@media screen and (max-width: 1025px) {
+
+  :host .msl-grid.msl-grid-compact,
+  :host .msl-grid.msl-grid-comparison {
+    gap: 5px;
+  }
+
+  .msl-view-title {
+    font-size: 16px !important;
+  }
+
+  .msl-buttons button {
+    font-size: 14px !important;
+  }
+
+}
+
+/* =====================================================
+   SMARTPHONE - STICKER E SELETTORE
+   ===================================================== */
+
+@media screen and (max-width: 700px) {
+
+  .msl-view {
+    margin: 8px 0 13px;
+    padding: 9px 7px;
+
+    gap: 6px;
+
+    border-radius: 9px;
+  }
+
+  .msl-view-title {
+    font-size: 14px !important;
+  }
+
+  .msl-buttons {
+    gap: 3px;
+    padding: 3px;
+  }
+
+  .msl-buttons button {
+    min-height: 36px;
+
+    gap: 4px;
+    padding: 6px 3px;
+
+    font-size: 12px !important;
+  }
+
+  .msl-buttons button svg {
+    width: 15px;
+    height: 15px;
+
+    flex-basis: 15px;
+  }
+
+  :host .msl-grid.msl-grid-compact,
+  :host .msl-grid.msl-grid-comparison {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr)) !important;
+
+    gap: 4px;
+  }
+
+}
+
+/* =====================================================
+   MOBILE - PAGINAZIONE
+
+   Stessa logica responsive del CSS globale
+   stazioni-meteo-live.css.
+
+   Mantiene caratteri grandi sui dispositivi touch.
+   ===================================================== */
+
+@media (max-width: 900px),
+(hover: none) and (pointer: coarse) {
+
+  .msl-pagination {
+    gap: 14px;
+
+    margin: 24px 0 18px;
+    padding: 22px 18px;
+
+    border-radius: 20px;
+  }
+
+  .msl-pagination-title {
+    font-size: 24px !important;
+  }
+
+  .msl-pagination-current {
+    font-size: 60px !important;
+  }
+
+  .msl-pagination-separator {
+    font-size: 26px !important;
+  }
+
+  .msl-pagination-total {
+    font-size: 42px !important;
+  }
+
+  .msl-pagination-progress {
+    height: 14px;
+  }
+
+  .msl-pagination-percentage {
+    font-size: 23px !important;
+  }
+
+  :host .msl-pagination .msl-more button {
+    min-height: 65px;
+
+    padding: 12px 16px;
+
+    font-size: 32px !important;
+  }
+
+  .msl-more button svg {
+    width: 30px;
+    height: 30px;
+
+    flex-basis: 30px;
+  }
+
+  .msl-pagination-remaining,
+  .msl-pagination-complete {
+    font-size: 24px !important;
+  }
+
+}
+
+/* =====================================================
+   SMARTPHONE MOLTO STRETTI
+   ===================================================== */
+
+@media screen and (max-width: 380px) {
+
+  .msl-pagination {
+    padding: 17px 10px;
+  }
+
+  .msl-pagination-title {
+    font-size: 20px !important;
+  }
+
+  :host .msl-pagination .msl-more button {
+    font-size: 24px !important;
+  }
+
+  .msl-pagination-remaining {
+    font-size: 20px !important;
+  }
+
+}
+
+@media screen and (max-width: 350px) {
+
+  .msl-buttons button {
+    gap: 3px;
+
+    font-size: 11px !important;
+  }
+
+  .msl-buttons button svg {
+    width: 12px;
+    height: 12px;
+
+    flex-basis: 12px;
+  }
+
+}
+
+/* =====================================================
+   ACCESSIBILITA
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .msl-buttons button,
+  .msl-pagination-progress-fill,
+  .msl-more button {
+    transition: none;
+  }
+
+}
+
+
+/* =====================================================
+   METEO CAMPOLI - SELETTORE GRAFICO PREMIUM
+   Blue Command Center
+   ===================================================== */
+
+:host .msl-view {
+  position: relative;
+
+  gap: 14px;
+
+  margin: 18px 0 24px;
+  padding: 20px 22px;
+
+  border: 1px solid #397da4;
+  border-radius: 18px;
+
+  background: linear-gradient(
+    125deg,
+    #19496d 0%,
+    #276d92 100%
+  );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.15),
+    0 8px 20px rgba(18,64,101,.20);
+}
+
+/* TITOLO */
+
+:host .msl-view-title {
+  color: #d4efff;
+
+  font-size: 19px !important;
+  font-weight: 900 !important;
+
+  letter-spacing: .065em;
+  text-transform: uppercase;
+
+  line-height: 1.3;
+
+  text-shadow: 0 2px 3px #092e4b50;
+}
+
+/* CONTENITORE PULSANTI */
+
+:host .msl-buttons {
+  width: 100%;
+  max-width: 850px;
+
+  gap: 8px;
+  padding: 6px;
+
+  border: 1px solid #8fc7e355;
+  border-radius: 13px;
+
+  background: #092e4b55;
+}
+
+/* PULSANTI */
+
+:host .msl-buttons button {
+  min-height: 56px;
+
+  gap: 10px;
+  padding: 12px 8px;
+
+  border: 1px solid #8ec2dd65;
+  border-radius: 9px;
+
+  background: linear-gradient(
+    145deg,
+    #ffffff12,
+    #ffffff04
+  );
+
+  color: #d5efff;
+
+  font-family: inherit;
+
+  font-size: 19px !important;
+  font-weight: 800 !important;
+
+  letter-spacing: .015em;
+
+  line-height: 1.2;
+
+  text-shadow: 0 1px 2px #092e4b50;
+
+  transition:
+    background .2s ease,
+    border-color .2s ease,
+    transform .2s ease,
+    box-shadow .2s ease;
+}
+
+:host .msl-buttons button span {
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  color: inherit !important;
+}
+
+/* ICONE */
+
+:host .msl-buttons button svg {
+  width: 26px;
+  height: 26px;
+
+  flex: 0 0 26px;
+
+  stroke-width: 2;
+}
+
+/* MODALITA SELEZIONATA */
+
+:host .msl-buttons button.msl-active {
+  border: 1px solid #d1f4ff;
+
+  background: linear-gradient(
+    180deg,
+    #e8f9ff 0%,
+    #a2d9ef 100%
+  );
+
+  color: #093c60;
+
+  font-weight: 900 !important;
+
+  text-shadow: none;
+
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 3px 9px #001e3845,
+    0 0 12px #8ddfff25;
+}
+
+/* HOVER */
+
+@media (hover: hover) {
+
+  :host .msl-buttons button:not(.msl-active):hover {
+    transform: translateY(-1px);
+
+    background: #ffffff24;
+    border-color: #a6e4ff;
+
+    color: #ffffff;
+  }
+
+}
+
+/* INDICATORE DECORATIVO INFERIORE */
+
+:host .msl-view::after {
+  content: "";
+
+  position: absolute;
+
+  bottom: 0;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 80px;
+  height: 3px;
+
+  border-radius: 3px 3px 0 0;
+
+  background: #85c9e4;
+
+  opacity: .55;
+
+  pointer-events: none;
+}
+
+/* =====================================================
+   MOBILE E TABLET
+
+   Dimensioni coerenti con i filtri originali.
+   ===================================================== */
+
+@media (max-width: 900px),
+(hover: none) and (pointer: coarse) {
+
+  :host .msl-view {
+    gap: 13px;
+
+    padding: 20px 16px;
+
+    border-radius: 18px;
+  }
+
+  :host .msl-view-title {
+    font-size: 26px !important;
+  }
+
+  :host .msl-buttons {
+    gap: 6px;
+    padding: 5px;
+  }
+
+  :host .msl-buttons button {
+    flex-direction: column;
+
+    min-height: 80px;
+
+    gap: 7px;
+    padding: 10px 4px;
+
+    font-size: clamp(17px, 3.5vw, 28px) !important;
+  }
+
+  :host .msl-buttons button svg {
+    width: 30px;
+    height: 30px;
+
+    flex: 0 0 30px;
+  }
+
+}
+
+/* SMARTPHONE STRETTI */
+
+@media (max-width: 480px) {
+
+  :host .msl-view {
+    padding: 15px 8px;
+  }
+
+  :host .msl-view-title {
+    font-size: 21px !important;
+  }
+
+  :host .msl-buttons button {
+    min-height: 65px;
+
+    font-size: 16px !important;
+  }
+
+  :host .msl-buttons button svg {
+    width: 24px;
+    height: 24px;
+
+    flex-basis: 24px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  :host .msl-buttons button {
+    transition: none;
+  }
+
+}

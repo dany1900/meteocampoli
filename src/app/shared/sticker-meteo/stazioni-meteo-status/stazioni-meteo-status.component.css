@@ -1,0 +1,329 @@
+
+/* =====================================================
+   METEO CAMPOLI
+   AVVISI STAZIONI METEO 1.4
+
+   - Warning giallo uniforme
+   - Caratteri grandi
+   - Pannelli compatti
+   - Titoli senza sfondo bianco
+   - Icone evidenti
+   - Errori rossi
+   - Messaggi informativi azzurri
+   ===================================================== */
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* =====================================================
+   PANNELLI COMUNI
+   ===================================================== */
+
+:host .mc-status-note,
+:host .mc-info-note {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+:host .mc-info-note {
+  margin: 12px 0 0;
+
+  padding: 13px 17px !important;
+
+  border-radius: 12px;
+
+  text-align: left;
+
+  line-height: 1.4;
+
+  box-shadow:
+    inset 0 1px 0 #ffffff65,
+    0 3px 8px #163d6010;
+}
+
+:host .mc-info-note-row {
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  width: 100%;
+
+  gap: 5px;
+}
+
+/* =====================================================
+   TITOLI
+   ===================================================== */
+
+:host .mc-info-note .mc-info-note-title {
+  display: flex;
+
+  align-items: center;
+  justify-content: flex-start;
+
+  width: auto !important;
+  max-width: 100%;
+
+  gap: 8px;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  background: transparent !important;
+
+  border: none !important;
+  border-radius: 0 !important;
+
+  box-shadow: none !important;
+
+  font-family: inherit;
+
+  font-size: 24px !important;
+  font-weight: 900 !important;
+
+  letter-spacing: .015em;
+
+  line-height: 1.25;
+
+  text-align: left !important;
+
+  color: inherit !important;
+}
+
+/* =====================================================
+   TESTO DEGLI AVVISI
+   ===================================================== */
+
+:host .mc-info-note .mc-info-note-text {
+  display: block;
+
+  width: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  font-size: 20px !important;
+  font-weight: 600 !important;
+
+  line-height: 1.4;
+
+  text-align: left !important;
+
+  color: inherit !important;
+}
+
+:host .mc-info-note .mc-info-note-text strong {
+  font-size: inherit !important;
+
+  font-weight: 900 !important;
+
+  color: inherit !important;
+}
+
+/* =====================================================
+   ICONE
+   ===================================================== */
+
+:host .mc-note-icon,
+:host .mc-temporal-icon {
+  display: inline-block;
+
+  width: 25px;
+  height: 25px;
+
+  flex: 0 0 25px;
+
+  color: inherit;
+}
+
+/* =====================================================
+   WARNING GIALLO UNIFICATO
+
+   - Modalita locale
+   - Cache precedente
+   - Filtro temporale attivo
+
+   Tutti utilizzano la stessa grafica.
+   ===================================================== */
+
+:host .mc-info-note.mc-info-note-local,
+:host .mc-info-note.mc-info-note-warning,
+:host .mc-info-note.mc-info-note-temporale {
+
+  background: linear-gradient(
+    135deg,
+    #fff8e6 0%,
+    #fff0c7 100%
+  ) !important;
+
+  border: 1px solid #e6b34b !important;
+
+  border-left: 4px solid #e5a323 !important;
+
+  color: #805413 !important;
+
+  box-shadow:
+    inset 0 1px 0 #ffffff80,
+    0 3px 8px #80541312;
+}
+
+/* Icone warning leggermente evidenziate */
+
+:host .mc-info-note.mc-info-note-local .mc-note-icon,
+:host .mc-info-note.mc-info-note-warning .mc-note-icon,
+:host .mc-info-note.mc-info-note-temporale .mc-temporal-icon {
+
+  color: #a16b13 !important;
+}
+
+/* =====================================================
+   NESSUN RISULTATO
+
+   Mantiene la grafica informativa azzurra.
+   ===================================================== */
+
+:host .mc-status-note {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  margin: 12px 0 0;
+
+  padding: 14px 16px !important;
+
+  border: 1px solid #a0bfd8;
+  border-radius: 12px;
+
+  background: linear-gradient(
+    135deg,
+    #e7f1fb,
+    #d5e6f6
+  );
+
+  color: #254e70;
+
+  font-family: inherit;
+
+  font-size: 22px !important;
+  font-weight: 750 !important;
+
+  line-height: 1.35;
+
+  text-align: center;
+}
+
+:host .mc-status-note span {
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  color: inherit !important;
+}
+
+/* =====================================================
+   ERRORI
+
+   Rosso riservato agli errori effettivi.
+   ===================================================== */
+
+:host .mc-status-note.mc-errore {
+  background: linear-gradient(
+    135deg,
+    #fff0f0,
+    #f9dede
+  );
+
+  border: 1px solid #de8f8f;
+
+  border-left: 4px solid #d76d6d;
+
+  color: #a13636;
+}
+
+/* =====================================================
+   MOBILE E TABLET
+   ===================================================== */
+
+@media (max-width: 900px),
+(hover: none) and (pointer: coarse) {
+
+  :host .mc-info-note {
+    margin-top: 12px;
+
+    padding: 16px 18px !important;
+
+    border-radius: 13px;
+  }
+
+  :host .mc-info-note-row {
+    gap: 7px;
+  }
+
+  :host .mc-info-note .mc-info-note-title {
+    font-size: 30px !important;
+
+    gap: 10px;
+  }
+
+  :host .mc-info-note .mc-info-note-text {
+    font-size: 26px !important;
+
+    line-height: 1.35;
+  }
+
+  :host .mc-note-icon,
+  :host .mc-temporal-icon {
+    width: 30px;
+    height: 30px;
+
+    flex-basis: 30px;
+  }
+
+  :host .mc-status-note {
+    padding: 16px 18px !important;
+
+    font-size: 27px !important;
+  }
+
+}
+
+/* =====================================================
+   SMARTPHONE STRETTI
+   ===================================================== */
+
+@media (max-width: 480px) {
+
+  :host .mc-info-note {
+    padding: 11px 12px !important;
+  }
+
+  :host .mc-info-note .mc-info-note-title {
+    font-size: 22px !important;
+  }
+
+  :host .mc-info-note .mc-info-note-text {
+    font-size: 19px !important;
+  }
+
+  :host .mc-note-icon,
+  :host .mc-temporal-icon {
+    width: 23px;
+    height: 23px;
+
+    flex-basis: 23px;
+  }
+
+  :host .mc-status-note {
+    padding: 12px !important;
+
+    font-size: 20px !important;
+  }
+
+}

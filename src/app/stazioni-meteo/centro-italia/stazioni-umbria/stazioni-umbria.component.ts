@@ -100,7 +100,7 @@ export class StazioniUmbriaComponent implements OnInit, OnDestroy {
 
   readonly province = provinceDellaRegione('Umbria');
 
-  readonly sogliaMinuti = 120;
+  readonly sogliaMinuti = 180;
   readonly passoVisualizzazione = 24;
 
   readonly ordinamenti: Array<{
@@ -161,7 +161,7 @@ export class StazioniUmbriaComponent implements OnInit, OnDestroy {
   provinciaSelezionata = 'Tutte';
   reteSelezionata: ReteUmbria = 'Tutte';
   ordinamento: OrdinamentoUmbria = 'quota-desc';
-  soloRecenti = false;
+  soloRecenti = true;
   limiteVisualizzazione = 24;
 
   tutteLeStazioni: StazioneUmbria[] = [];
@@ -282,6 +282,7 @@ export class StazioniUmbriaComponent implements OnInit, OnDestroy {
     moiano: { comune: 'Città della Pieve', provincia: 'PG' },
     montecucco: { comune: 'Costacciaro', provincia: 'PG' },
     monteleonedispoleto: { comune: 'Monteleone di Spoleto', provincia: 'PG' },
+    montelovesco: { comune: 'Gubbio', provincia: 'PG' },
     montemartano: { comune: 'Spoleto', provincia: 'PG' },
     narniscalo: { comune: 'Narni', provincia: 'TR' },
     noceraumbra: { comune: 'Nocera Umbra', provincia: 'PG' },
@@ -1022,7 +1023,7 @@ export class StazioniUmbriaComponent implements OnInit, OnDestroy {
     this.ricercaStazione = '';
     this.provinciaSelezionata = 'Tutte';
     this.reteSelezionata = 'Tutte';
-    this.soloRecenti = false;
+    this.soloRecenti = true;
     this.ordinamento = 'quota-desc';
 
     this.aggiornaFiltri();

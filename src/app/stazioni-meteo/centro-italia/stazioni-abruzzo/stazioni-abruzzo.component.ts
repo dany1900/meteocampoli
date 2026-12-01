@@ -84,7 +84,7 @@ export class StazioniAbruzzoComponent implements OnInit, OnDestroy {
   readonly province = provinceDellaRegione('Abruzzo');
 
   readonly passoVisualizzazione = 24;
-  readonly sogliaMinuti = 120;
+  readonly sogliaMinuti = 180;
 
   readonly ordinamenti: Array<{
     valore: OrdinamentoAbruzzo;
@@ -107,7 +107,7 @@ export class StazioniAbruzzoComponent implements OnInit, OnDestroy {
   ricercaStazione = '';
   provinciaSelezionata = 'Tutte';
   reteSelezionata: ReteAbruzzo = 'Tutte';
-  soloRecenti = false;
+  soloRecenti = true;
   ordinamento: OrdinamentoAbruzzo = 'quota-desc';
   limiteVisualizzazione = 24;
 
@@ -623,7 +623,7 @@ export class StazioniAbruzzoComponent implements OnInit, OnDestroy {
     this.ricercaStazione = '';
     this.provinciaSelezionata = 'Tutte';
     this.reteSelezionata = 'Tutte';
-    this.soloRecenti = false;
+    this.soloRecenti = true;
     this.ordinamento = 'quota-desc';
 
     this.aggiornaFiltri();

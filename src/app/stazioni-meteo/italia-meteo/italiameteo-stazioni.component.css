@@ -1,3 +1,18 @@
-/* Meteo Campoli: usa il foglio condiviso src/assets/css/stazioni-meteo-live.css.
-   Nessuna modifica agli sticker o ai CSS delle pagine Lazio/Nord Ovest. */
-:host { display: block; }
+
+/* =====================================================
+   METEO CAMPOLI - ITALIAMETEO STAZIONI
+
+   CSS generale:
+   src/assets/css/stazioni-meteo-live.css
+
+   Selettore e griglia compatta:
+   stazioni-meteo-panel.component.css
+
+   Grafica sticker:
+   sticker-meteo.component.css
+   sticker-meteo-compact.css
+   ===================================================== */
+
+:host {
+  display: block;
+}

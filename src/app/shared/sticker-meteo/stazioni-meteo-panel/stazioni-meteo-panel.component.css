@@ -1,0 +1,208 @@
+
+/* =====================================================
+   METEO CAMPOLI
+   PANNELLO STAZIONI METEO
+
+   Grafica principale gestita dal CSS globale:
+   src/assets/css/stazioni-meteo-live.css
+   ===================================================== */
+
+:host {
+  display: contents;
+}
+
+/* =====================================================
+   AVVISO POTENZIAMENTO RETI METEOROLOGICHE
+   ===================================================== */
+
+:host .msp-network-update {
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+
+  box-sizing: border-box;
+
+  margin: 0 0 14px;
+  padding: 12px 16px;
+
+  border: 1px solid #6faed2;
+  border-left: 4px solid #258cc3;
+  border-radius: 12px;
+
+  background: linear-gradient(
+    125deg,
+    #edf8ff 0%,
+    #d5ecfa 100%
+  );
+
+  color: #245a7c;
+
+  box-shadow:
+    inset 0 1px 0 #ffffff90,
+    0 3px 8px #174e7515;
+
+  font-family: inherit;
+
+  text-align: left;
+}
+
+/* =====================================================
+   INTESTAZIONE
+   ===================================================== */
+
+:host .msp-network-update-header {
+  display: flex;
+
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  margin-bottom: 5px;
+}
+
+/* ICONA */
+
+:host .msp-network-update-icon {
+  display: block;
+
+  width: 23px;
+  height: 23px;
+
+  flex: 0 0 23px;
+
+  color: #2386bb;
+}
+
+/* TITOLO */
+
+:host .msp-network-update-title {
+  color: #174e75 !important;
+
+  font-size: 21px !important;
+  font-weight: 900 !important;
+
+  letter-spacing: .035em;
+
+  text-transform: uppercase;
+
+  line-height: 1.25;
+}
+
+/* =====================================================
+   DATA AGGIORNAMENTO
+   ===================================================== */
+
+:host .msp-network-update-date {
+  display: inline-flex;
+
+  align-items: center;
+
+  margin-left: auto;
+  padding: 4px 10px;
+
+  border: 1px solid #91c3df;
+  border-radius: 6px;
+
+  background: #c8e5f6;
+
+  color: #205e87 !important;
+
+  font-size: 16px !important;
+  font-weight: 800 !important;
+
+  letter-spacing: .035em;
+
+  text-transform: uppercase;
+
+  white-space: nowrap;
+}
+
+/* =====================================================
+   DESCRIZIONE
+   ===================================================== */
+
+:host .msp-network-update-description {
+  color: #245a7c !important;
+
+  font-size: 18px !important;
+  font-weight: 600 !important;
+
+  line-height: 1.4;
+
+  text-align: left !important;
+}
+
+/* =====================================================
+   MOBILE E TABLET
+   ===================================================== */
+
+@media (max-width: 900px),
+(hover: none) and (pointer: coarse) {
+
+  :host .msp-network-update {
+    margin-bottom: 14px;
+    padding: 14px 16px;
+  }
+
+  :host .msp-network-update-header {
+    gap: 10px;
+    margin-bottom: 7px;
+  }
+
+  :host .msp-network-update-title {
+    font-size: 26px !important;
+  }
+
+  :host .msp-network-update-description {
+    font-size: 23px !important;
+  }
+
+  :host .msp-network-update-date {
+    font-size: 19px !important;
+  }
+
+  :host .msp-network-update-icon {
+    width: 28px;
+    height: 28px;
+
+    flex-basis: 28px;
+  }
+
+}
+
+/* =====================================================
+   SMARTPHONE STRETTI
+   ===================================================== */
+
+@media (max-width: 480px) {
+
+  :host .msp-network-update {
+    padding: 10px 12px;
+  }
+
+  :host .msp-network-update-header {
+    gap: 6px;
+  }
+
+  :host .msp-network-update-title {
+    font-size: 20px !important;
+  }
+
+  :host .msp-network-update-description {
+    font-size: 18px !important;
+  }
+
+  :host .msp-network-update-date {
+    font-size: 15px !important;
+  }
+
+  :host .msp-network-update-icon {
+    width: 21px;
+    height: 21px;
+
+    flex-basis: 21px;
+  }
+
+}

@@ -1,117 +1,213 @@
+
 <div class="scroll-view"></div>
-<section class="mc-stazioni-live" aria-label="Stazioni Meteo Puglia">
-  <div class="mc-filtri">
-    <label>Cerca stazione
-      <input type="search" placeholder="Nome, comune, provincia o codice"
-             [value]="ricercaStazione"
-             (input)="ricercaStazione = $any($event.target).value; aggiornaFiltri()">
-    </label>
-    <label>Provincia
-      <select (change)="cambiaProvincia($any($event.target).value)">
-        <option value="Tutte" [selected]="provinciaSelezionata === 'Tutte'">
-          Tutte le province ({{ tutteLeStazioni.length }})
-        </option>
-        <option *ngFor="let p of provinceDisponibili" [value]="p.valore"
-                [selected]="provinciaSelezionata === p.valore">
-          {{ p.nome }} ({{ p.numero }})
-        </option>
-      </select>
-    </label>
-    <label>Rete
-      <select (change)="cambiaRete($any($event.target).value)">
-        <option value="Tutte" [selected]="reteSelezionata === 'Tutte'">Tutte le reti</option>
-        <option value="MeteoNetwork" [selected]="reteSelezionata === 'MeteoNetwork'">MeteoNetwork</option>
-        <option value="Protezione Civile" [selected]="reteSelezionata === 'Protezione Civile'">Protezione Civile</option>
-      </select>
-    </label>
-    <label class="mc-check">
-      <input type="checkbox" [checked]="soloRecenti"
-             (change)="soloRecenti = $any($event.target).checked; aggiornaFiltri()">
-      Solo rilievi entro {{ sogliaMinuti }} minuti
-    </label>
-  </div>
 
-  <div class="mc-filtri mc-filtri-misure">
-    <label>Ordina le stazioni
-      <select [value]="ordinamento"
-              (change)="ordinamento = $any($event.target).value; aggiornaFiltri()">
-        <option *ngFor="let o of ordinamenti" [value]="o.valore">{{ o.etichetta }}</option>
-      </select>
-    </label>
-  </div>
+<section
+  class="mc-stazioni-live"
+  aria-label="Stazioni Meteo Puglia">
 
-  <div class="mc-summary-panel" *ngIf="rispostaRicevuta || tutteLeStazioni.length">
-    <div class="mc-summary-main">
-      <span class="mc-summary-eyebrow">STAZIONI DISPONIBILI</span>
-      <div class="mc-summary-number">{{ stazioniFiltrate.length }}</div>
-      <div class="mc-summary-label">stazioni trovate</div>
-      <div class="mc-summary-subtitle">
-        {{ conteggioMeteoNetwork }} MeteoNetwork · {{ conteggioDpcn }} Protezione Civile
-      </div>
-      <div class="mc-summary-subtitle">{{ numeroRecenti }} recenti</div>
-    </div>
-    <div class="mc-summary-info">
-      <div class="mc-summary-tags">
-        <span class="mc-summary-tag"><strong>Provincia:</strong> {{ nomeProvinciaSelezionata }}</span>
-        <span class="mc-summary-tag"><strong>Rete:</strong> {{ reteSelezionata === 'Tutte' ? 'Tutte le reti' : reteSelezionata }}</span>
-        <span class="mc-summary-tag" *ngIf="soloRecenti"><strong>Rilievi:</strong> ultimi {{ sogliaMinuti }} minuti</span>
-        <span class="mc-summary-tag"><strong>Ordine:</strong> {{ etichettaOrdinamento }}</span>
-      </div>
-      <div class="mc-azioni">
-        <button type="button" class="mc-reset" (click)="resetFiltri()">Azzera filtri</button>
-        <button type="button" (click)="caricaStazioni()" [disabled]="caricamentoStazioni">
-          {{ caricamentoStazioni ? 'Aggiornamento...' : 'Aggiorna dati' }}
-        </button>
-      </div>
-    </div>
-  </div>
+  <!-- =================================================
+       FILTRI E RIEPILOGO CENTRALIZZATI
+       ================================================= -->
 
-  <app-meteo-loading [loading]="caricamentoStazioni"
-                     rete="Puglia · MeteoNetwork e Protezione Civile"
-                     descrizione="Recupero le osservazioni e preparo le stazioni ordinate e filtrabili.">
+  <app-stazioni-meteo-panel
+
+    [mostraFiltroProvincia]="true"
+    [mostraFiltroRegione]="false"
+    [mostraFiltroRete]="true"
+
+    placeholderRicerca="Nome, comune, provincia o codice"
+
+    [ricercaStazione]="ricercaStazione"
+    [provinciaSelezionata]="provinciaSelezionata"
+    [reteSelezionata]="reteSelezionata"
+
+    [soloRecenti]="soloRecenti"
+    [sogliaMinuti]="sogliaMinuti"
+    [ordinamento]="ordinamento"
+
+    [provinceDisponibili]="provinceDisponibili"
+    [ordinamenti]="ordinamenti"
+
+    [retiDisponibili]="[
+      {
+        valore: 'MeteoNetwork',
+        etichetta: 'MeteoNetwork'
+      },
+      {
+        valore: 'Protezione Civile',
+        etichetta: 'Protezione Civile'
+      }
+    ]"
+
+    [mostraRiepilogo]="rispostaRicevuta || tutteLeStazioni.length > 0"
+
+    [totaleStazioni]="tutteLeStazioni.length"
+    [numeroStazioniFiltrate]="stazioniFiltrate.length"
+    [numeroRecenti]="numeroRecenti"
+
+    [conteggiRete]="[
+      {
+        nome: 'MeteoNetwork',
+        numero: conteggioMeteoNetwork
+      },
+      {
+        nome: 'Protezione Civile',
+        numero: conteggioDpcn
+      }
+    ]"
+
+    [provinciaTesto]="nomeProvinciaSelezionata"
+    [ordinamentoTesto]="etichettaOrdinamento"
+    [caricamento]="caricamentoStazioni"
+
+    (ricercaChange)="ricercaStazione = $event; aggiornaFiltri()"
+    (provinciaChange)="cambiaProvincia($any($event))"
+    (reteChange)="cambiaRete($any($event))"
+    (soloRecentiChange)="soloRecenti = $event; aggiornaFiltri()"
+    (ordinamentoChange)="ordinamento = $any($event); aggiornaFiltri()"
+    (resetFiltri)="resetFiltri()"
+    (aggiornaDati)="caricaStazioni()">
+
+  </app-stazioni-meteo-panel>
+
+  <!-- =================================================
+       CARICAMENTO CENTRALIZZATO
+       ================================================= -->
+
+  <app-meteo-loading
+
+    [loading]="caricamentoStazioni"
+
+    rete="Puglia · MeteoNetwork e Protezione Civile"
+
+    titolo="Caricamento stazioni in corso"
+
+    descrizione="Recupero le osservazioni delle due reti e preparo le stazioni ordinate e filtrabili.">
+
   </app-meteo-loading>
-  <p *ngIf="erroreStazioni" class="mc-status-note mc-errore" role="alert">{{ erroreStazioni }}</p>
-  <div *ngIf="locale" class="mc-info-note mc-info-note-local" role="status">
-    <span class="mc-info-note-title">Modalità locale</span>
-    In locale vengono richiesti gli snapshot delle reti. I dati potrebbero essere storici.
-  </div>
-  <div *ngIf="!soloRecenti && !locale" class="mc-info-note mc-info-note-warning">
-    <span class="mc-info-note-title">Rilievi storici inclusi</span>
-    Il filtro temporale è disattivato: alcune schede possono mostrare dati datati.
-  </div>
-  <p class="mc-status-note" *ngIf="rispostaRicevuta && !caricamentoStazioni && !stazioniFiltrate.length">
-    Nessuna stazione corrisponde ai filtri selezionati.
-  </p>
-  <div class="mc-sticker-grid" *ngIf="stazioniVisibili.length">
-    <app-sticker-meteo *ngFor="let stazione of stazioniVisibili; trackBy: trackStazione"
-                       [stazione]="stazione" [sogliaMinuti]="sogliaMinuti">
-    </app-sticker-meteo>
-  </div>
-  <div class="mc-more" *ngIf="stazioniFiltrate.length > limiteVisualizzazione">
-    <button type="button" (click)="mostraAltre()">Mostra altre 24 stazioni</button>
-  </div>
-  <p class="mc-fonte">
-    Fonti: <a href="https://my.meteonetwork.it/" target="_blank" rel="noopener noreferrer">MeteoNetwork</a>
-    e Protezione Civile tramite ItaliaMeteo. Ogni scheda riporta l'orario della rilevazione e la fonte.
-  </p>
+
+  <!-- =================================================
+       AVVISI CENTRALIZZATI
+       ================================================= -->
+
+  <app-stazioni-meteo-status
+
+    [errore]="erroreStazioni"
+    [mostraCacheObsoleta]="false"
+    [locale]="locale"
+
+    [caricamento]="caricamentoStazioni"
+    [rispostaRicevuta]="rispostaRicevuta"
+    [numeroStazioni]="stazioniFiltrate.length"
+
+    [soloRecenti]="soloRecenti"
+    [sogliaMinuti]="sogliaMinuti"
+
+    [mostraAvvisoFiltroTemporale]="true"
+    [mostraAvvisoRilieviDatati]="true"
+
+    messaggioLocale="Snapshot di test delle due reti: dati non in tempo reale.">
+
+  </app-stazioni-meteo-status>
+
+  <!-- =================================================
+       STICKER E PAGINAZIONE CENTRALIZZATI
+       ================================================= -->
+
+  <app-sticker-meteo-list
+
+    *ngIf="stazioniVisibili.length > 0"
+
+    [stazioni]="stazioniVisibili"
+    [sogliaMinuti]="sogliaMinuti"
+
+    [totaleStazioni]="stazioniFiltrate.length"
+    [limiteVisualizzazione]="limiteVisualizzazione"
+    [dimensionePagina]="24"
+
+    [mostraPaginazione]="true"
+    [mostraConteggioPaginazione]="true"
+
+    (mostraAltre)="mostraAltre()">
+
+  </app-sticker-meteo-list>
+
+  <!-- =================================================
+       FONTI METEOROLOGICHE CENTRALIZZATE
+       ================================================= -->
+
+  <app-stazioni-meteo-fonti
+
+    [fonti]="[
+      {
+        nome: 'MeteoNetwork',
+        url: 'https://my.meteonetwork.it/',
+        descrizione: 'Rete di stazioni meteorologiche'
+      },
+      {
+        nome: 'Protezione Civile · ItaliaMeteo',
+        url: 'https://meteohub.agenziaitaliameteo.it/app/maps/observations',
+        descrizione: 'Rete di monitoraggio nazionale'
+      }
+    ]"
+
+    descrizione="Ogni scheda riporta l'orario della rilevazione e la fonte originale."
+
+    [mostraFirma]="true">
+
+  </app-stazioni-meteo-fonti>
+
 </section>
 
-<!-- Sticker MeteoNetwork originali, come nella pagina Lazio -->
-<section class="lazio-meteonetwork" aria-label="Sticker MeteoNetwork Puglia">
+<!-- =====================================================
+     STICKER METEONETWORK ORIGINALI
+     ===================================================== -->
+
+<section
+  class="lazio-meteonetwork"
+  aria-label="Sticker MeteoNetwork Puglia">
+
   <div class="lazio-section-heading">
-    <h2 class="title-micro-section">Altre stazioni meteo Puglia — MeteoNetwork</h2>
-    <p>Consulta gli sticker originali MeteoNetwork, suddivisi per località.</p>
+
+    <h2 class="title-micro-section">
+      Altre stazioni meteo Puglia — MeteoNetwork
+    </h2>
+
+    <p>
+      Consulta gli sticker originali MeteoNetwork,
+      suddivisi per località.
+    </p>
+
   </div>
-  <table border="0" *ngFor="let coppia of stickerStoriciRighe">
+
+  <table
+    border="0"
+    *ngFor="let coppia of stickerStoriciRighe">
+
     <tr>
+
       <td *ngFor="let codice of coppia">
-        <a [href]="'https://my.meteonetwork.it/station/' + codice"
-           target="_blank" rel="noopener noreferrer">
-          <img class="meteonetwork-sticker" loading="lazy" decoding="async"
-               [src]="'https://my.meteonetwork.it/station/' + codice + '/sticker-oriz1?v=' + preventCache"
-               width="524" height="155" [alt]="'Stazione MeteoNetwork ' + codice">
+
+        <a
+          [href]="'https://my.meteonetwork.it/station/' + codice"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <img
+            class="meteonetwork-sticker"
+            loading="lazy"
+            decoding="async"
+            [src]="'https://my.meteonetwork.it/station/' + codice + '/sticker-oriz1?v=' + preventCache"
+            width="524"
+            height="155"
+            [alt]="'Stazione MeteoNetwork ' + codice">
+
         </a>
+
       </td>
+
     </tr>
+
   </table>
+
 </section>

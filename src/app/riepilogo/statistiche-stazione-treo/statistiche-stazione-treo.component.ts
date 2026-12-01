@@ -1,21 +1,20 @@
-import {AfterViewInit, Component, EventEmitter, OnInit, Output, Renderer2, ViewChild} from '@angular/core';
+import {Component, EventEmitter, OnInit, Output, Renderer2} from '@angular/core';
 import {MatTableDataSource} from '@angular/material/table';
-import {MatPaginator, PageEvent} from '@angular/material/paginator';
-import {MatSort} from '@angular/material/sort';
 import {FormBuilder, FormControl} from '@angular/forms';
 import {SEOService} from '../../service/seoservice.service';
 import {Router} from '@angular/router';
 import {UtiliyService} from '../../service/utiliy.service';
 import {HttpClient} from '@angular/common/http';
 import {AnnualRaw, DatoGiornalieroRaw, StatisticheStazioneTreoInterface} from './statistiche-stazione-treo.interface';
+import {timeout} from 'rxjs/operators';
 import {FileService} from '../../service/file.service';
+import {dataRoma, GiornoAnnuale, giornoApiAnnuale, riepilogoAnnuale} from '../statistiche-annuali.util';
 
 @Component({
   selector: 'statistiche-stazione-treo',
-  templateUrl: './statistiche-stazione-treo.component.html',
-  styleUrls: ['./statistiche-stazione-treo.component.css']
+  templateUrl: './statistiche-stazione-treo.component.html'
 })
-export class StatisticheStazioneTreoComponent implements OnInit, AfterViewInit {
+export class StatisticheStazioneTreoComponent implements OnInit {
 
   title: string;
   description: string;
@@ -33,11 +32,7 @@ export class StatisticheStazioneTreoComponent implements OnInit, AfterViewInit {
   isVisible = false;
   isVisibleAnno = false;
 
-  @ViewChild('paginatorMese') paginator!: MatPaginator;
-  @ViewChild('paginatorAnno') paginatorAnno!: MatPaginator;
 
-  @ViewChild('sortMese') sortMese!: MatSort;
-  @ViewChild('sortAnno') sortAnno!: MatSort;
 
   paginatorLengthMensile = 400;
   paginatorLengthAnnuale = 9999;
@@ -73,10 +68,10 @@ export class StatisticheStazioneTreoComponent implements OnInit, AfterViewInit {
     private fb: FormBuilder,
     private fileService: FileService
   ) {
-    this.title = 'Statistiche Stazione Loc.Prato - Meteo Campoli';
-    this.description = 'Riepilogo stazione meteo Campoli Appennino Località Prato. Tutte le statistiche giornaliere, mensili e annuali complete.';
-    this.keywords = 'statistiche meteo campoli, stazione meteo prato campoli';
-    this.ogUrl = 'www.meteocampoli.altervista.org/riepilogo/stazione-prato';
+    this.title = 'Statistiche Stazione Via Treo - Meteo Campoli';
+    this.description = 'Riepilogo stazione meteo Campoli Appennino Via Treo. Tutte le statistiche giornaliere, mensili e annuali complete.';
+    this.keywords = 'statistiche meteo campoli, stazione meteo treo campoli';
+    this.ogUrl = 'www.meteocampoli.altervista.org/riepilogo/stazione-treo';
     this.ogImage = '';
     this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
     this.seo.cleanCanonicalUrl();
@@ -96,17 +91,24 @@ export class StatisticheStazioneTreoComponent implements OnInit, AfterViewInit {
     this.loadCumulusDayFileData();
   }
 
-  ngAfterViewInit() {
-    this.dataSource.paginator = this.paginator;
-    this.dataSource.sort = this.sortMese;
 
-    this.dataSourceAnno.paginator = this.paginatorAnno;
-    this.dataSourceAnno.sort = this.sortAnno;
+  avvisoStorico = '';
+  dettagliEcowitt = '';
+  notaAnnuale = '* Anno in corso o dati parziali. Il 2025 ha dati incompleti, recupero in corso.';
+  private richiestaStorico = 0;
+
+  cambiaPeriodoStorico(data: Date): void {
+    this.dateControl.setValue(data, {emitEvent: false});
+    void this.loadCumulusDayFileData();
   }
 
   async loadCumulusDayFileData(): Promise<void> {
+    const richiesta = ++this.richiestaStorico;
+    this.avvisoStorico = '';
+    this.dettagliEcowitt = '';
 
     const selectedDate = this.dateControl.value;
+    const annoSelezionato = selectedDate.getFullYear();
     this.year = selectedDate.getFullYear();
     const monthNum = selectedDate.getMonth() + 1;
     this.month = monthNum.toString().padStart(2, '0');
@@ -146,18 +148,19 @@ export class StatisticheStazioneTreoComponent implements OnInit, AfterViewInit {
         {responseType: 'text'}
       ).toPromise();
 
-      datiAnno = this.parseDayfile(txt, this.year);
+      if (richiesta !== this.richiestaStorico) return;
+      datiAnno = this.parseDayfile(txt, annoSelezionato);
 
       // ================================================================
       // CARICO SOLO IL MESE RICHIESTO
       // ================================================================
 
-      if (this.year < 2025) {
-        datiMese = await this.loadXmlMonthlyData(this.year, monthNum);
+      if (annoSelezionato < 2025) {
+        datiMese = await this.loadXmlMonthlyData(annoSelezionato, monthNum);
         if (!datiMese.length) {
           datiMese = datiAnno.filter(d => d.mese === monthNum);
         }
-      } else if (this.year === 2025) {
+      } else if (annoSelezionato === 2025) {
         if (monthNum <= 8) {
           datiMese = await this.loadXmlMonthlyData(2025, monthNum);
         } else {
@@ -167,188 +170,117 @@ export class StatisticheStazioneTreoComponent implements OnInit, AfterViewInit {
         datiMese = datiAnno.filter(d => d.mese === monthNum);
       }
 
+      // Ecowitt: una sola lettura, valida anche quando si consulta un mese passato.
+      let giornoProvvisorio: string | null = null;
+      let provvisorioAnnuale: GiornoAnnuale | null = null;
+      const dataOggi = dataRoma(new Date());
+      const annoOggi = Number(dataOggi.slice(0,4));
+      const meseOggi = Number(dataOggi.slice(5,7));
+      const giornoOggi = dataOggi.slice(-2);
+      const meseAttuale = annoSelezionato === annoOggi && monthNum === meseOggi;
+      const annoDayfile = this.parseDayfile(txt, annoOggi);
+      const giornoDefinitivo = annoDayfile.some(d => d.mese === meseOggi && Number(d.giorno) === Number(giornoOggi));
+      if (!giornoDefinitivo) {
+        try {
+          const response = await this.http.get<any>(
+            'assets/php/ecowitt-treo-provvisorio.php?ngsw-bypass=1&v=' + Date.now()
+          ).pipe(timeout(5000)).toPromise();
+          if (richiesta !== this.richiestaStorico) return;
+          const r = response?.giornaliero;
+          if (response?.success && r?.provvisorio && r.data === dataOggi && Number(r.campioni) > 0) {
+            provvisorioAnnuale = giornoApiAnnuale(r, dataOggi);
+            if (meseAttuale) {
+              const n = (v: any): number => v == null || v === '' ? NaN : Number(v);
+              datiMese = [...datiMese, {
+                giorno: giornoOggi, mese: meseOggi, anno: annoOggi % 100,
+                tempMin: n(r.tempMin), tempMax: n(r.tempMax), tempMedia: n(r.tempMedia),
+                ventoMax: n(r.ventoMax), pressioneMin: n(r.pressioneMin), pressioneMax: n(r.pressioneMax),
+                umiditaMin: n(r.umiditaMin), umiditaMax: n(r.umiditaMax), pioggia: n(r.pioggia)
+              }];
+              giornoProvvisorio = giornoOggi;
+              this.dettagliEcowitt = `Risoluzione: ${r.ciclo || '5min'}` +
+                (r.ultimoCampione ? ' · Ultima rilevazione ' + new Date(r.ultimoCampione).toLocaleTimeString('it-IT', {hour:'2-digit', minute:'2-digit', timeZone:'Europe/Rome'}) : '');
+            }
+          }
+        } catch (e) {
+          if (richiesta !== this.richiestaStorico) return;
+          if (meseAttuale) this.dettagliEcowitt = 'Dati provvisori non disponibili. Archivio Dayfile invariato.';
+        }
+      }
+
       // ================================================================
       // SE MENSILE VUOTO
       // ================================================================
+      if (richiesta !== this.richiestaStorico) return;
       if (!datiMese.length) {
-        this.arrResponse = [{
-          giorno: `Nessun dato per ${this.getMonthName(this.month)} ${this.year}`,
-          tempMin: '-', tempMax: '-', tempMedia: '-', ventoMax: '-',
-          pressioneMin: '-', pressioneMax: '-', umiditaMin: '-', umiditaMax: '-', pioggia: '-'
-        }];
-        this.dataSource.data = this.arrResponse;
-        return;
+        this.arrResponse = [];
+      } else {
+        // ================================================================
+        // COSTRUZIONE TABELLA MENSILE
+        // ================================================================
+        const giorniOrd = [...datiMese].sort((a, b) => Number(a.giorno) - Number(b.giorno));
+
+        const mensileRaw = {
+          tempMin: min(datiMese.map(d => d.tempMin)),
+          tempMax: max(datiMese.map(d => d.tempMax)),
+          tempMedia: avg(datiMese.map(d => d.tempMedia)),
+          ventoMax: max(datiMese.map(d => d.ventoMax)),
+          pressioneMin: min(datiMese.map(d => d.pressioneMin)),
+          pressioneMax: max(datiMese.map(d => d.pressioneMax)),
+          umiditaMin: min(datiMese.map(d => d.umiditaMin)),
+          umiditaMax: max(datiMese.map(d => d.umiditaMax)),
+          pioggia: sum(datiMese.map(d => d.pioggia)),
+          pioggiaGiornalieraMax: max(datiMese.map(d => d.pioggia)),
+        };
+
+        this.arrResponse = [
+          ...giorniOrd.map(g => ({
+            giorno: g.giorno,
+            provvisorio: g.giorno === giornoProvvisorio,
+            tempMin: g.tempMin.toFixed(1),
+            tempMax: g.tempMax.toFixed(1),
+            tempMedia: g.tempMedia.toFixed(1),
+            ventoMax: g.ventoMax.toFixed(1),
+            pressioneMin: g.pressioneMin.toFixed(1),
+            pressioneMax: g.pressioneMax.toFixed(1),
+            umiditaMin: g.umiditaMin.toFixed(0),
+            umiditaMax: g.umiditaMax.toFixed(0),
+            pioggia: g.pioggia.toFixed(1)
+          })),
+
+          {
+            giorno: 'Mensile',
+            tempMin: mensileRaw.tempMin.toFixed(1),
+            tempMax: mensileRaw.tempMax.toFixed(1),
+            tempMedia: mensileRaw.tempMedia.toFixed(1),
+            ventoMax: mensileRaw.ventoMax.toFixed(1),
+            pressioneMin: mensileRaw.pressioneMin.toFixed(1),
+            pressioneMax: mensileRaw.pressioneMax.toFixed(1),
+            umiditaMin: mensileRaw.umiditaMin.toFixed(0),
+            umiditaMax: mensileRaw.umiditaMax.toFixed(0),
+            pioggiaGiornalieraMax: mensileRaw.pioggiaGiornalieraMax.toFixed(1),
+            pioggia: mensileRaw.pioggia.toFixed(1)
+          }
+        ];
+
       }
-
-      // ================================================================
-      // COSTRUZIONE TABELLA MENSILE
-      // ================================================================
-      const giorniOrd = [...datiMese].sort((a, b) => Number(a.giorno) - Number(b.giorno));
-
-      const mensileRaw = {
-        tempMin: min(datiMese.map(d => d.tempMin)),
-        tempMax: max(datiMese.map(d => d.tempMax)),
-        tempMedia: avg(datiMese.map(d => d.tempMedia)),
-        ventoMax: max(datiMese.map(d => d.ventoMax)),
-        pressioneMin: min(datiMese.map(d => d.pressioneMin)),
-        pressioneMax: max(datiMese.map(d => d.pressioneMax)),
-        umiditaMin: min(datiMese.map(d => d.umiditaMin)),
-        umiditaMax: max(datiMese.map(d => d.umiditaMax)),
-        pioggia: sum(datiMese.map(d => d.pioggia)),
-        pioggiaGiornalieraMax: max(datiMese.map(d => d.pioggia)),
-      };
-
-      this.arrResponse = [
-        ...giorniOrd.map(g => ({
-          giorno: g.giorno,
-          tempMin: g.tempMin.toFixed(1),
-          tempMax: g.tempMax.toFixed(1),
-          tempMedia: g.tempMedia.toFixed(1),
-          ventoMax: g.ventoMax.toFixed(1),
-          pressioneMin: g.pressioneMin.toFixed(1),
-          pressioneMax: g.pressioneMax.toFixed(1),
-          umiditaMin: g.umiditaMin.toFixed(0),
-          umiditaMax: g.umiditaMax.toFixed(0),
-          pioggia: g.pioggia.toFixed(1)
-        })),
-
-        {
-          giorno: 'Mensile',
-          tempMin: mensileRaw.tempMin.toFixed(1),
-          tempMax: mensileRaw.tempMax.toFixed(1),
-          tempMedia: mensileRaw.tempMedia.toFixed(1),
-          ventoMax: mensileRaw.ventoMax.toFixed(1),
-          pressioneMin: mensileRaw.pressioneMin.toFixed(1),
-          pressioneMax: mensileRaw.pressioneMax.toFixed(1),
-          umiditaMin: mensileRaw.umiditaMin.toFixed(0),
-          umiditaMax: mensileRaw.umiditaMax.toFixed(0),
-          pioggiaGiornalieraMax: mensileRaw.pioggiaGiornalieraMax.toFixed(1),
-          pioggia: mensileRaw.pioggia.toFixed(1)
-        }
-      ];
-
       this.dataSource.data = this.arrResponse;
 
-      // ================================================================
-      // COSTRUZIONE ANNUALE
-      // ================================================================
-
-      const ann = this.annualStats;
-
-      const ann_tempMedia_fromDayfile = avg(datiAnno.map(d => d.tempMedia));
-      const ann_ventoMax_fromDayfile = max(datiAnno.map(d => d.ventoMax));
-      const ann_pressMin_fromDayfile = min(datiAnno.map(d => d.pressioneMin));
-      const ann_pressMax_fromDayfile = max(datiAnno.map(d => d.pressioneMax));
-      const ann_umMin = min(datiAnno.map(d => d.umiditaMin));
-      const ann_umMax = max(datiAnno.map(d => d.umiditaMax));
-
-      // ================================================================
-      // ANNI < 2025 — SOLO year.xml
-      // ================================================================
-      /*if (this.year < 2025) {
-
-        if (!ann) {
-          this.arrResponseAnno = [{
-            giorno: `Anno ${this.year}`,
-            tempMin: '-', tempMax: '-', tempMedia: '-', ventoMax: '-',
-            pressioneMin: '-', pressioneMax: '-', umiditaMin: '-',
-            umiditaMax: '-', pioggiaGiornalieraMax: '-', pioggia: '-'
-          }];
-          this.dataSourceAnno.data = this.arrResponseAnno;
-          return;
+      // Annuale indipendente dal mese selezionato. Dayfile prioritario.
+      this.arrResponseAnno = [];
+      for (let anno = annoOggi; anno >= 2026; anno--) {
+        const map = new Map<string, GiornoAnnuale>();
+        this.parseDayfile(txt, anno).forEach(d => {
+          const data = `${anno}-${String(d.mese).padStart(2,'0')}-${String(d.giorno).padStart(2,'0')}`;
+          if (data > dataOggi) return;
+          map.set(data, {...d, data, peso: 1, parziale: data === dataOggi});
+        });
+        if (anno === annoOggi && provvisorioAnnuale && !map.has(dataOggi)) {
+          map.set(dataOggi, provvisorioAnnuale);
         }
-
-        this.arrResponseAnno = [{
-          anno: this.today.getFullYear().toString(),
-          tempMin: ann.minTemp.toFixed(1),
-          tempMax: ann.maxTemp.toFixed(1),
-          tempMedia: isNaN(ann.tempMean) ? '-' : ann.tempMean.toFixed(1),
-          ventoMax: ann.windMax.toFixed(1),
-          pressioneMin: ann.pressureMin.toFixed(1),
-          pressioneMax: ann.pressureMax.toFixed(1),
-          umiditaMin: '-',     // non presente nel file
-          umiditaMax: '-',
-          // rainfall_24h se presente, fallback automatico
-          pioggiaGiornalieraMax: ann.maxRainDay.toFixed(1),
-          pioggia: ann.totalRain.toFixed(1)
-        }];
-        this.dataSourceAnno.data = this.arrResponseAnno;
-        return;
+        const row = riepilogoAnnuale(anno, Array.from(map.values()), dataOggi);
+        if (row) this.arrResponseAnno.push(row);
       }
-
-
-      // ANNO 2025 → combinato XML GEN–AGO + Dayfile SET–DIC
-      if (this.year === 2025) {
-
-        const xml = this.annualStats;
-
-        const xmlRain      = xml?.totalRain ?? 0;        // pioggia GEN–AGO
-        const xmlMaxRain   = xml?.maxRainDay ?? 0;       // ⛔ SOLO da 2025.xml
-        const xmlMinTemp   = xml?.minTemp ??  99;
-        const xmlMaxTemp   = xml?.maxTemp ?? -99;
-
-        // SET–DIC dal dayfile
-        const df = datiAnno.filter(d => d.mese >= 9);
-
-        const dfRain    = sum(df.map(d => d.pioggia));
-        const dfMinTemp = min(df.map(d => d.tempMin));
-        const dfMaxTemp = max(df.map(d => d.tempMax));
-
-        // pioggia totale sì, combinata
-        const annual_totalRain = xmlRain + (isFinite(dfRain) ? dfRain : 0);
-
-        // Pioggia giornaliera massima: SOLO quella del file 2025.xml
-        const annual_maxRain = xmlMaxRain;
-
-        const annual_minTemp = Math.min(xmlMinTemp, isFinite(dfMinTemp) ? dfMinTemp : xmlMinTemp);
-        const annual_maxTemp = Math.max(xmlMaxTemp, isFinite(dfMaxTemp) ? dfMaxTemp : xmlMaxTemp);
-
-        // media, vento, pressione, umidità le tieni dal dayfile di tutto l'anno
-        const ann_tempMedia = avg(datiAnno.map(d => d.tempMedia));
-        const ann_ventoMax  = max(datiAnno.map(d => d.ventoMax));
-        const ann_pressMin  = min(datiAnno.map(d => d.pressioneMin));
-        const ann_pressMax  = max(datiAnno.map(d => d.pressioneMax));
-        const ann_umMin     = min(datiAnno.map(d => d.umiditaMin));
-        const ann_umMax     = max(datiAnno.map(d => d.umiditaMax));
-
-        this.arrResponseAnno = [{
-          giorno: 'Anno 2025',
-          tempMin: annual_minTemp.toFixed(1),
-          tempMax: annual_maxTemp.toFixed(1),
-          tempMedia: ann_tempMedia.toFixed(1),
-          ventoMax: ann_ventoMax.toFixed(1),
-          pressioneMin: ann_pressMin.toFixed(1),
-          pressioneMax: ann_pressMax.toFixed(1),
-          umiditaMin: ann_umMin.toFixed(0),
-          umiditaMax: ann_umMax.toFixed(0),
-          // 👇 qui ora è SEMPRE il valore del 2025.xml (35.9 nel tuo caso)
-          pioggiaGiornalieraMax: annual_maxRain.toFixed(1),
-          pioggia: annual_totalRain.toFixed(1)
-        }];
-
-        this.dataSourceAnno.data = this.arrResponseAnno;
-        return;
-      }*/
-
-
-      // ================================================================
-      // ANNI > 2025 — SOLO DAYFILE
-      // ================================================================
-      //if (this.year > 2025) {
-
-      this.arrResponseAnno = [{
-        anno: this.today.getFullYear().toString(),
-        tempMin: min(datiAnno.map(d => d.tempMin)).toFixed(1),
-        tempMax: max(datiAnno.map(d => d.tempMax)).toFixed(1),
-        tempMedia: ann_tempMedia_fromDayfile.toFixed(1),
-        ventoMax: ann_ventoMax_fromDayfile.toFixed(1),
-        pressioneMin: ann_pressMin_fromDayfile.toFixed(1),
-        pressioneMax: ann_pressMax_fromDayfile.toFixed(1),
-        //umiditaMin: ann_umMin.toFixed(0),
-        //umiditaMax: ann_umMax.toFixed(0),
-        pioggiaGiornalieraMax: max(datiAnno.map(d => d.pioggia)).toFixed(1),
-        pioggia: sum(datiAnno.map(d => d.pioggia)).toFixed(1)
-      }];
       this.arrResponseAnno.push({
         anno: '2025*',
         tempMin: '-1.8',
@@ -524,12 +456,23 @@ export class StatisticheStazioneTreoComponent implements OnInit, AfterViewInit {
       return;
       // }
 
+    } catch (e) {
+      if (richiesta === this.richiestaStorico) {
+        this.avvisoStorico = 'Impossibile caricare lo storico Treo. Riprova cambiando mese.';
+        this.arrResponse = [];
+        this.arrResponseAnno = [];
+        this.dataSource.data = [];
+        this.dataSourceAnno.data = [];
+        console.error('Errore storico Treo', e);
+      }
     } finally {
-      this.imageLoader = false;
-      this.imageLoaderAnno = false;
-      this.isVisible = true;
-      this.isVisibleAnno = true;
-      this.dataLoaded.emit(true);
+      if (richiesta === this.richiestaStorico) {
+        this.imageLoader = false;
+        this.imageLoaderAnno = false;
+        this.isVisible = true;
+        this.isVisibleAnno = true;
+        this.dataLoaded.emit(true);
+      }
     }
   }
 
@@ -798,7 +741,7 @@ export class StatisticheStazioneTreoComponent implements OnInit, AfterViewInit {
         continue;
       }
 
-      const safe = (v: string) => parseFloat(v) || 0;
+      const safe = (v: string) => { const n = parseFloat(v); return Number.isFinite(n) ? n : NaN; };
 
       result.push({
         giorno: giorno.toString().padStart(2, '0'),
@@ -809,7 +752,7 @@ export class StatisticheStazioneTreoComponent implements OnInit, AfterViewInit {
         pressioneMin: safe(c[8]),
         pressioneMax: safe(c[10]),
         pioggia: safe(c[14]),       // ← colonna giusta della pioggia
-        tempMedia: safe(c[15]) || (safe(c[4]) + safe(c[6])) / 2,
+        tempMedia: Number.isFinite(safe(c[15])) ? safe(c[15]) : (safe(c[4]) + safe(c[6])) / 2,
         umiditaMin: safe(c[19]),
         umiditaMax: safe(c[21]),
         ventoMax: safe(c[1])
@@ -827,179 +770,7 @@ export class StatisticheStazioneTreoComponent implements OnInit, AfterViewInit {
     if (!selectedDate) {
       return;
     }
-    this.month = (selectedDate.getMonth() + 1).toString().padStart(2, '0');
-    this.year = selectedDate.getFullYear();
-    this.loadCumulusDayFileData();
-  }
-
-  // 📆 Cambio mese con paginator
-  public handlePage(e: PageEvent): void {
-    if (!this.dateControl.value) {
-      return;
-    }
-    let currentMonth = this.dateControl.value.getMonth();
-    let currentYear = this.year;
-
-    if (e.pageIndex > e.previousPageIndex) {
-      currentMonth++;
-      if (currentMonth > 11) {
-        currentMonth = 0;
-        currentYear++;
-      }
-    }
-    if (e.pageIndex < e.previousPageIndex) {
-      currentMonth--;
-      if (currentMonth < 0) {
-        currentMonth = 11;
-        currentYear--;
-      }
-    }
-
-    this.year = currentYear;
-    this.month = (currentMonth + 1).toString().padStart(2, '0');
-    this.currentPage = currentMonth;
-
-    const selectedDate = new Date(currentYear, currentMonth, 1);
-    this.dateControl.setValue(selectedDate, {emitEvent: false});
-
-    this.imageLoader = this.imageLoaderAnno = true;
-    this.isVisible = this.isVisibleAnno = false;
-
-    setTimeout(() => this.loadCumulusDayFileData(), 100);
-  }
-
-  // 📆 Cambio anno nel paginator annuale
-  /* public handlePageAnno(e: PageEvent): void {
-     const MIN_YEAR = 2013, MAX_YEAR = 2050;
-     const goingForward = e.pageIndex > this.currentPageAnno;
-     const goingBackward = e.pageIndex < this.currentPageAnno;
-
-     if (goingForward && this.year < MAX_YEAR) {
-       this.year++;
-     } else if (goingBackward && this.year > MIN_YEAR) {
-       this.year--;
-     } else {
-       return;
-     }
-
-     this.currentPageAnno = e.pageIndex;
-     const selectedDate = new Date(this.year, this.dateControl.value.getMonth(), 1);
-     this.dateControl.setValue(selectedDate, {emitEvent: false});
-     console.log(`📆 Cambio anno → ${this.year}`);
-     this.imageLoader = this.imageLoaderAnno = true;
-     this.isVisible = this.isVisibleAnno = false;
-     setTimeout(() => this.loadCumulusDayFileData(), 100);
-   }*/
-
-
-  // Funzione per calcolare il colore in base al valore
-  getCellColor(value: number): string {
-    const minValue = -20.0;  // Valore minimo (blu)
-    const maxValue = 50.0; // Valore massimo (rosso scuro)
-    if (value <= 5) {
-      // Transizione da blu a verdino (0°C)
-      const normalizedValue = (value - minValue) / (5 - minValue); // Normalizza tra -20 e 0
-      const blue = Math.floor(255 * (1 - normalizedValue) * 3);  // Blu scuro a verdino
-      const green = Math.floor(255 * normalizedValue);       // Aumenta il verde verso 0°C
-      return 'rgb(0, ' + green.toString() + ', ' + blue.toString() + ')';
-
-    } else {
-      // Transizione da verdino a rosso (0°C a 40°C)
-      const normalizedValue = (value - 0) / (maxValue - 0); // Normalizza tra 0 e 40
-      const red = Math.floor(255 * normalizedValue);        // Aumenta il rosso verso 40°C
-      const green = Math.floor(255 * (1 - normalizedValue) - 20); // Diminuisce il verde
-      return 'rgb(' + red.toString() + ', ' + green.toString() + ', 0)';
-    }
-  }
-
-  // Funzione per calcolare il colore in base al valore
-  // Funzione per calcolare il colore in base al valore
-  getPioggiaColor(value: number): string {
-    const minValue = 0;   // Valore minimo (celestino)
-    const midValue = 0.5; // Valore medio (verdino)
-    const maxValue = 150; // Valore massimo (rosso scuro)
-
-    if (value <= midValue) {
-      // Transizione da celestino a verdino (0 a 0.5)
-      const normalizedValue = value / midValue; // Normalizza tra 0 e 0.5
-      const red = Math.floor(173 * (1 - normalizedValue)); // Diminuisce il blu (celestino -> verdino)
-      const green = Math.floor(216 * normalizedValue);     // Aumenta il verde (celestino -> verdino)
-      return 'rgb(' + red.toString() + ', 230, 230)';
-    } else {
-      // Transizione da verdino a rosso scuro (0.5 a 200)
-      const normalizedValue = (value - midValue) / (maxValue - midValue); // Normalizza tra 0.5 e 200
-      const red = Math.floor(139 * normalizedValue + 0 * (1 - normalizedValue));  // Aumenta il rosso (verdino -> rosso scuro)
-      const green = Math.floor(255 * (1 - normalizedValue)); // Diminuisce il verde (verdino -> rosso scuro)
-      return 'rgb(' + red.toString() + ', ' + green.toString() + ', 180)';
-    }
-  }
-
-  // Funzione per calcolare il colore in base al valore
-  getUmiditaColor(value: number): string {
-    const minValue = 0;   // Valore minimo (celestino)
-    const midValue = 0.5; // Valore medio (verdino)
-    const maxValue = 100; // Valore massimo (rosso scuro)
-
-    if (value <= midValue) {
-      // Transizione da celestino a verdino (0 a 0.5)
-      const normalizedValue = value / midValue; // Normalizza tra 0 e 0.5
-      const red = Math.floor(173 * (1 - normalizedValue)); // Diminuisce il blu (celestino -> verdino)
-      const green = Math.floor(216 * normalizedValue);     // Aumenta il verde (celestino -> verdino)
-      return 'rgb(' + red.toString() + ', 230, 230)';
-    } else {
-      // Transizione da verdino a rosso scuro (0.5 a 200)
-      const normalizedValue = (value - midValue) / (maxValue - midValue); // Normalizza tra 0.5 e 200
-      const red = Math.floor(139 * normalizedValue + 0 * (1 - normalizedValue));  // Aumenta il rosso (verdino -> rosso scuro)
-      const green = Math.floor(255 * (1 - normalizedValue)); // Diminuisce il verde (verdino -> rosso scuro)
-      return 'rgb(' + red.toString() + ', ' + green.toString() + ', 127)';
-    }
-  }
-
-  // Funzione per calcolare il colore in base al valore (transizione bianco -> grigio -> rosso)
-  getVentoColor(value: number): string {
-    const minValue = 0;    // Valore minimo (bianco)
-    const midValue = 70;   // Valore intermedio (inizio transizione verso rosso)
-    const maxValue = 150;  // Valore massimo (rosso)
-
-    if (value <= minValue) {
-      return 'rgb(255, 255, 255)'; // Bianco
-    } else if (value >= maxValue) {
-      return 'rgb(255, 0, 0)'; // Rosso
-    } else if (value <= midValue) {
-      // Transizione da bianco a grigio
-      const normalizedValue = (value - minValue) / (midValue - minValue);
-      const gray = Math.floor(255 * (1 - normalizedValue) + 80); // Dal bianco (255) al grigio (0)
-
-      return `rgb(${gray}, ${gray}, ${gray})`; // Colore da bianco a grigio
-    } else {
-      // Transizione da grigio a rosso
-      const normalizedValue = (value - midValue) / (maxValue - midValue);
-      const red = Math.floor(255 * normalizedValue);  // Aumenta il rosso da 0 a 255
-      const gray = Math.floor(255 * (1 - normalizedValue) - 110); // Diminuisce grigio da 255 a 0
-
-      return `rgb(255, ${red}, ${gray})`; // Da grigio a rosso
-    }
-  }
-
-  // Funzione per calcolare il colore in base al valore (transizione bianco -> grigio -> rosso)
-  getPressioneColor(value: number): string {
-    const minValue = 1040;   // Valore massimo (celestino)
-    const midValue = 1010; // Valore medio (verdino)
-    const maxValue = 980; // Valore minimo (rosso scuro)
-
-    if (value <= midValue) {
-      // Transizione da celestino a verdino (0 a 0.5)
-      const normalizedValue = value / midValue; // Normalizza tra 0 e 0.5
-      const red = Math.floor(173 * (1 - normalizedValue)); // Diminuisce il blu (celestino -> verdino)
-      const green = Math.floor(216 * normalizedValue);     // Aumenta il verde (celestino -> verdino)
-      return 'rgb(' + red.toString() + ', 230, 230)';
-    } else {
-      // Transizione da verdino a rosso scuro (0.5 a 200)
-      const normalizedValue = (value - midValue) / (maxValue - midValue); // Normalizza tra 0.5 e 200
-      const red = Math.floor(139 * normalizedValue + 0 * (1 - normalizedValue));  // Aumenta il rosso (verdino -> rosso scuro)
-      const green = Math.floor(255 * (1 - normalizedValue)); // Diminuisce il verde (verdino -> rosso scuro)
-      return 'rgb(' + red.toString() + ', ' + green.toString() + ', 127)';
-    }
+    this.cambiaPeriodoStorico(selectedDate);
   }
 
   // Funzione per calcolare la Pressione al Livello del Mare (SLP)

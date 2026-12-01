@@ -70,7 +70,7 @@ export class NeveMontagnaComponent implements OnInit {
   zonaSelezionata: Zona = 'centro';
   ricerca = '';
   soloConNeve = false;
-  soloRecenti = false;
+  soloRecenti = true;
   ordinamento = 'recenti';
   caricamento = true;
   errore = '';

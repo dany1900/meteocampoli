@@ -1,0 +1,1441 @@
+/* =====================================================
+   METEO CAMPOLI - STICKER METEO COMPACT 1.6
+
+   Grafica derivata da Ecowitt 10.9.
+
+   Prefisso indipendente: nmc-
+   Nessuna modifica alla grafica Sky Digital.
+   Nessuna modifica agli sticker neve.
+
+   Tutte le dimensioni dipendono dalla larghezza
+   della singola card.
+   ===================================================== */
+
+
+/* =====================================================
+   1. DIMENSIONI PERSONALIZZABILI
+   ===================================================== */
+
+.nmc-card {
+
+  /* INTESTAZIONE */
+
+  --nmc-name-size: 5.5cqw;
+  --nmc-localita-size: 3.6cqw;
+  --nmc-alt-size: 4.8cqw;
+  --nmc-alt-unit-size: 2.8cqw;
+  --nmc-alt-icon-size: 4.5cqw;
+
+  /* TEMPERATURA */
+
+  --nmc-temp-size: 9.5cqw;
+  --nmc-temp-unit-size: 3.8cqw;
+
+  --nmc-max-size: 3.5cqw;
+  --nmc-min-size: 3.9cqw;
+
+  /* DEW POINT */
+
+  --nmc-dp-label-size: 2.8cqw;
+  --nmc-dp-value-size: 3.3cqw;
+
+  /* PARAMETRI */
+
+  --nmc-humidity-size: 4.6cqw;
+  --nmc-humidity-label-size: 3.5cqw;
+
+  --nmc-pressure-size: 4.15cqw;
+
+  --nmc-rain-size: 4.55cqw;
+  --nmc-rain-icon-size: 4.5cqw;
+
+  --nmc-wind-size: 4.45cqw;
+  --nmc-wind-icon-size: 3.3cqw;
+
+  --nmc-gust-size: 4.55cqw;
+  --nmc-gust-icon-size: 4.3cqw;
+
+  --nmc-direction-size: 3.15cqw;
+  --nmc-unit-size: 3.05cqw;
+
+  /* FOOTER */
+
+  --nmc-source-size: 2.85cqw;
+  --nmc-brand-size: 3.65cqw;
+  --nmc-update-size: 4.5cqw;
+  --nmc-update-icon-size: 3.8cqw;
+
+  /* SPAZIATURA */
+
+  --nmc-main-height: 20.5cqw;
+  --nmc-main-gap: .7cqw;
+}
+
+
+/* =====================================================
+   2. CARD COMPATTA
+   ===================================================== */
+
+.nmc-card,
+.nmc-card * {
+  box-sizing: border-box;
+}
+
+.nmc-card {
+  display: block;
+
+  container-type: inline-size;
+
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-width: 0;
+
+  overflow: hidden;
+
+  padding: clamp(2px, .4vw, 6px);
+
+  border: 2px solid #37dfff;
+
+  border-radius: clamp(5px, .8vw, 11px);
+
+  color: #fff;
+
+  background: linear-gradient(
+    140deg,
+    #074b79 0%,
+    #043150 44%,
+    #00162d 100%
+  );
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  font-weight: 700;
+
+  line-height: 1.05;
+
+  box-shadow:
+    0 0 0 1px #075386,
+    inset 0 1px 0 #d3faff,
+    inset 0 0 14px #00bbff25,
+    0 3px 8px #0018294d;
+}
+
+.nmc-card::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 2px;
+
+  z-index: -1;
+
+  border: 1px solid #82e8ff80;
+
+  border-radius: inherit;
+
+  pointer-events: none;
+}
+
+.nmc-card::after {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 5%;
+
+  width: 90%;
+
+  height: 16px;
+
+  background: linear-gradient(
+    #b3f6ff23,
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+/* Modalita confronto: separazione dalla card classica. */
+
+.nmc-card-comparison {
+  margin-top: 12px;
+}
+
+/* STAZIONI DATATE */
+
+.nmc-card-old {
+  border-color: #87a9bd;
+}
+
+
+/* =====================================================
+   3. RESET COLLEGAMENTI
+
+   Evita interferenze del CSS globale.
+   ===================================================== */
+
+a.nmc-card.nmc-card-link,
+a.nmc-card.nmc-card-link:link,
+a.nmc-card.nmc-card-link:visited,
+a.nmc-card.nmc-card-link:hover,
+a.nmc-card.nmc-card-link:active {
+
+  display: block;
+
+  width: 100%;
+
+  min-width: 0;
+
+  color: #fff;
+
+  text-decoration: none !important;
+
+  cursor: pointer;
+}
+
+.nmc-card-link strong,
+.nmc-card-link span,
+.nmc-card-link small,
+.nmc-card-link b,
+.nmc-card-link time {
+  text-decoration: none !important;
+}
+
+.nmc-card-link:focus-visible {
+  outline: 2px solid #a5f5ff;
+  outline-offset: 2px;
+}
+
+.nmc-card-link:active {
+  filter: brightness(1.1);
+}
+
+
+/* =====================================================
+   4. HEADER
+   ===================================================== */
+
+.nmc-head {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+  position: relative;
+
+  min-width: 0;
+
+  gap: .45cqw;
+
+  padding: 1.05cqw .35cqw 1.4cqw 5cqw;
+
+  border-bottom: 1px solid #3ad0f5a0;
+}
+
+.nmc-name-group {
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  min-width: 0;
+
+  gap: .35cqw;
+}
+
+.nmc-card .nmc-name {
+  display: block;
+
+  width: 100%;
+
+  min-width: 0;
+
+  overflow: visible;
+
+  text-align: center;
+
+  overflow-wrap: anywhere;
+
+  white-space: normal;
+
+  font-size: var(--nmc-name-size) !important;
+
+  font-weight: 900;
+
+  line-height: 1.15;
+
+  color: #fff;
+}
+
+.nmc-card .nmc-localita {
+  display: block;
+
+  width: 100%;
+
+  min-width: 0;
+
+  overflow: hidden;
+
+  text-align: center;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+
+  font-size: var(--nmc-localita-size) !important;
+
+  font-weight: 700;
+
+  line-height: 1.1;
+
+  color: #a5def4;
+}
+
+
+/* =====================================================
+   5. STATO STAZIONE
+   ===================================================== */
+
+.nmc-dot {
+  position: absolute;
+  top: 1.05cqw;
+  left: 1.05cqw;
+
+  width: 3.2cqw;
+  height: 3.2cqw;
+
+  flex: none;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.nmc-dot-fresh {
+  background: #32ff8d;
+
+  box-shadow:
+    0 0 1.5cqw #28ff7b;
+}
+
+.nmc-dot-old {
+  background: #ff5050;
+
+  box-shadow:
+    0 0 1.4cqw #ff5050;
+}
+
+
+/* =====================================================
+   6. ALTITUDINE
+   ===================================================== */
+
+.nmc-alt {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex: none;
+
+  gap: .35cqw;
+
+  padding: .45cqw .65cqw;
+
+  border: 1px solid #65cdeb90;
+
+  border-radius: .9cqw;
+
+  background: linear-gradient(
+    180deg,
+    #17627d,
+    #08394f
+  );
+
+  color: #b9f1ff;
+
+  white-space: nowrap;
+}
+
+.nmc-alt-icon {
+  width: var(--nmc-alt-icon-size);
+
+  height: var(--nmc-alt-icon-size);
+
+  flex: none;
+
+  color: #a9edff;
+}
+
+.nmc-card .nmc-alt-value {
+  font-size: var(--nmc-alt-size) !important;
+
+  font-weight: 900;
+
+  color: #e3faff;
+}
+
+.nmc-card .nmc-alt-unit {
+  font-size: var(--nmc-alt-unit-size) !important;
+
+  font-weight: 800;
+
+  color: #a9edff;
+}
+
+
+/* =====================================================
+   7. FASCIA CENTRALE
+
+   Quattro colonne quando tutti i gruppi sono
+   disponibili.
+
+   Le colonne mancanti vengono rimosse e lo
+   spazio redistribuito automaticamente.
+   ===================================================== */
+
+.nmc-main {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.48fr)
+    minmax(0, .95fr)
+    minmax(0, 1fr)
+    minmax(0, 1.24fr);
+
+  align-items: stretch;
+
+  min-width: 0;
+
+  min-height: var(--nmc-main-height);
+
+  gap: var(--nmc-main-gap);
+
+  margin: 1cqw 0;
+}
+
+/* Senza umidita e pressione. */
+
+.nmc-main-no-atmosphere {
+  grid-template-columns:
+    minmax(0, 1.5fr)
+    minmax(0, 1fr)
+    minmax(0, 1.25fr);
+}
+
+/* Senza vento e raffica. */
+
+.nmc-main-no-wind {
+  grid-template-columns:
+    minmax(0, 1.5fr)
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+}
+
+/* Solo temperatura e pioggia. */
+
+.nmc-main-no-atmosphere.nmc-main-no-wind {
+  grid-template-columns:
+    minmax(0, 1.65fr)
+    minmax(0, 1fr);
+}
+
+
+/* =====================================================
+   8. DISPLAY TEMPERATURA
+   ===================================================== */
+
+.nmc-thermal {
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr);
+
+  grid-template-rows: auto 1fr auto;
+
+  align-items: center;
+
+  min-width: 0;
+
+  padding: .65cqw .45cqw;
+
+  border: 1px solid #36d9ff;
+
+  border-radius: 1.5cqw;
+
+  background: linear-gradient(
+    115deg,
+    #0b719b77,
+    #062d4e88
+  );
+
+  box-shadow:
+    inset 0 0 12px #6ae9ff18;
+}
+
+.nmc-thermal-top {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  min-width: 0;
+
+  width: 100%;
+
+  gap: .1cqw;
+
+  min-height: 3.9cqw;
+
+  line-height: 1;
+}
+
+.nmc-thermal-bottom {
+  display: flex;
+
+  justify-content: flex-start;
+
+  align-items: center;
+
+  min-height: 3.9cqw;
+}
+
+
+/* =====================================================
+   9. TEMPERATURA ATTUALE
+   ===================================================== */
+
+.nmc-card .nmc-temp {
+  display: block;
+
+  align-self: center;
+
+  justify-self: center;
+
+  font-size: var(--nmc-temp-size) !important;
+
+  font-weight: 900;
+
+  line-height: .95;
+
+  letter-spacing: -.4cqw;
+
+  color: #fff;
+
+  white-space: nowrap;
+
+  text-shadow:
+    0 0 2cqw #6de7ff70;
+}
+
+/* Temperatura negativa con tonalita fredda. */
+
+.nmc-card .nmc-temp-cold {
+  color: #8deaff;
+
+  text-shadow:
+    0 0 1.6cqw #22bbff90;
+}
+
+.nmc-card .nmc-temp-unit {
+  margin-left: .1cqw;
+
+  font-size: var(--nmc-temp-unit-size) !important;
+
+  font-weight: 800;
+
+  letter-spacing: 0;
+}
+
+
+/* =====================================================
+   10. MASSIMA E MINIMA
+   ===================================================== */
+
+.nmc-card .nmc-max {
+  flex: none;
+
+  font-size: var(--nmc-max-size) !important;
+
+  font-weight: 900;
+
+  line-height: 1;
+
+  white-space: nowrap;
+
+  letter-spacing: -.12cqw;
+
+  color: #ffc46c;
+}
+
+.nmc-card .nmc-min {
+  font-size: var(--nmc-min-size) !important;
+
+  font-weight: 900;
+
+  line-height: 1;
+
+  white-space: nowrap;
+
+  letter-spacing: -.1cqw;
+
+  color: #68e9ff;
+}
+
+
+/* =====================================================
+   11. DEW POINT
+   ===================================================== */
+
+.nmc-card .nmc-dewpoint {
+  display: inline-flex;
+
+  align-items: baseline;
+
+  justify-content: flex-end;
+
+  margin-left: auto;
+
+  flex: none;
+
+  gap: .1cqw;
+
+  font-size: var(--nmc-dp-value-size) !important;
+
+  font-weight: 900;
+
+  line-height: 1;
+
+  white-space: nowrap;
+
+  letter-spacing: -.12cqw;
+
+  color: #a5ffd8;
+
+  text-shadow:
+    0 0 .9cqw #65ffb83b;
+}
+
+.nmc-card .nmc-dewpoint-label {
+  font-size: var(--nmc-dp-label-size) !important;
+
+  color: #79eac3;
+
+  font-weight: 800;
+}
+
+.nmc-card .nmc-dewpoint-value {
+  font-size: var(--nmc-dp-value-size) !important;
+
+  color: #b5ffe1;
+
+  font-weight: 900;
+}
+
+
+/* =====================================================
+   12. GRUPPI PARAMETRI
+
+   Un solo parametro = tutta l'altezza disponibile.
+   Due parametri = due riquadri sovrapposti.
+   ===================================================== */
+
+.nmc-pair {
+  display: grid;
+
+  grid-template-rows:
+    repeat(2, minmax(0, 1fr));
+
+  min-width: 0;
+
+  gap: var(--nmc-main-gap);
+}
+
+.nmc-pair-single {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+
+/* =====================================================
+   13. PARAMETRI GENERICI
+   ===================================================== */
+
+.nmc-metric {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  min-width: 0;
+
+  gap: .2cqw;
+
+  padding: .5cqw .1cqw;
+
+  border: 1px solid #35d6f7;
+
+  border-radius: 1.4cqw;
+
+  background: linear-gradient(
+    180deg,
+    #09658d,
+    #073554
+  );
+
+  box-shadow:
+    inset 0 1px 3px #bbf8ff2e;
+
+  white-space: nowrap;
+}
+
+.nmc-metric-value {
+  flex: none;
+
+  font-weight: 900;
+
+  line-height: 1;
+
+  letter-spacing: -.12cqw;
+
+  white-space: nowrap;
+}
+
+.nmc-metric-label {
+  flex: none;
+
+  font-weight: 800;
+
+  line-height: 1;
+
+  white-space: nowrap;
+}
+
+.nmc-card .nmc-unit {
+  margin-left: .1cqw;
+
+  font-size: var(--nmc-unit-size) !important;
+
+  font-weight: 800;
+
+  letter-spacing: -.08cqw;
+}
+
+
+/* =====================================================
+   14. UMIDITA
+   ===================================================== */
+
+.nmc-humidity {
+  border-color: #5edeb0;
+
+  background: linear-gradient(
+    180deg,
+    #176a61,
+    #0b393e
+  );
+
+  box-shadow:
+    inset 0 1px 3px #9dffdd25;
+
+  gap: .3cqw;
+}
+
+.nmc-card .nmc-humidity-label {
+  font-size: var(--nmc-humidity-label-size) !important;
+
+  color: #74f0c2;
+}
+
+.nmc-card .nmc-humidity-value {
+  font-size: var(--nmc-humidity-size) !important;
+
+  color: #b0ffe1;
+}
+
+.nmc-card .nmc-humidity .nmc-unit {
+  font-size: 4.1cqw !important;
+
+  color: #90ebcb;
+}
+
+
+/* =====================================================
+   15. PRESSIONE
+   ===================================================== */
+
+.nmc-pressure {
+  border-color: #c2a2ff;
+
+  background: linear-gradient(
+    180deg,
+    #59417e,
+    #282343
+  );
+
+  box-shadow:
+    inset 0 1px 3px #d9bfff30,
+    inset 0 0 8px #a983ff12;
+}
+
+.nmc-card .nmc-pressure-value {
+  font-size: var(--nmc-pressure-size) !important;
+
+  color: #eadbff;
+}
+
+.nmc-card .nmc-pressure .nmc-unit {
+  font-size: 2.9cqw !important;
+
+  color: #d0b6fa;
+}
+
+
+/* =====================================================
+   16. PIOGGIA
+   ===================================================== */
+
+.nmc-rain {
+  border-color: #71aaff;
+
+  background: linear-gradient(
+    180deg,
+    #245d9b,
+    #132d58
+  );
+
+  box-shadow:
+    inset 0 1px 3px #bbd5ff30;
+}
+
+.nmc-card .nmc-rain-label {
+  font-size: var(--nmc-rain-icon-size) !important;
+
+  color: #86c1ff;
+}
+
+.nmc-card .nmc-rain-value {
+  font-size: var(--nmc-rain-size) !important;
+
+  color: #d7eaff;
+}
+
+.nmc-card .nmc-rain .nmc-unit {
+  color: #b9d6ff;
+}
+
+
+/* =====================================================
+   17. VENTO E RAFFICA
+   ===================================================== */
+
+.nmc-wind,
+.nmc-gust {
+  border-color: #ffce62;
+
+  background: linear-gradient(
+    180deg,
+    #384a4d,
+    #163343
+  );
+
+  box-shadow:
+    inset 0 1px 3px #ffe38c25;
+}
+
+.nmc-card .nmc-wind-icon {
+  font-size: var(--nmc-wind-icon-size) !important;
+
+  color: #ffe38c;
+}
+
+.nmc-card .nmc-gust-icon {
+  font-size: var(--nmc-gust-icon-size) !important;
+
+  color: #ffe38c;
+}
+
+.nmc-card .nmc-wind-value {
+  font-size: var(--nmc-wind-size) !important;
+
+  color: #ffe38c;
+}
+
+.nmc-card .nmc-gust-value {
+  font-size: var(--nmc-gust-size) !important;
+
+  color: #ffe38c;
+}
+
+.nmc-card .nmc-wind .nmc-unit,
+.nmc-card .nmc-gust .nmc-unit {
+  color: #f6d67d;
+}
+
+.nmc-card .nmc-direction {
+  flex: none;
+
+  font-size: var(--nmc-direction-size) !important;
+
+  font-weight: 900;
+
+  color: #ffb45d;
+
+  white-space: nowrap;
+}
+
+
+/* =====================================================
+   18. PARAMETRI SU RIQUADRO INTERO
+
+   Utilizza lo spazio verticale quando manca
+   il secondo parametro.
+   ===================================================== */
+
+.nmc-pair-single .nmc-metric {
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: .8cqw;
+
+  padding: .7cqw .15cqw;
+}
+
+/* UMIDITA SINGOLA */
+
+.nmc-pair-single .nmc-humidity .nmc-humidity-label {
+  font-size: 4cqw !important;
+}
+
+.nmc-pair-single .nmc-humidity .nmc-humidity-value {
+  font-size: 5.3cqw !important;
+}
+
+/* PRESSIONE SINGOLA */
+
+.nmc-pair-single .nmc-pressure .nmc-pressure-value {
+  font-size: 4.3cqw !important;
+}
+
+/* PIOGGIA SINGOLA */
+
+.nmc-pair-single .nmc-rain .nmc-rain-label {
+  font-size: 6.5cqw !important;
+}
+
+.nmc-pair-single .nmc-rain .nmc-rain-value {
+  font-size: 5.2cqw !important;
+}
+
+/* VENTO SINGOLO */
+
+.nmc-pair-single .nmc-wind {
+  position: relative;
+
+  gap: .65cqw;
+}
+
+.nmc-pair-single .nmc-wind .nmc-wind-icon {
+  font-size: 4.8cqw !important;
+}
+
+.nmc-pair-single .nmc-wind .nmc-wind-value {
+  font-size: 4.9cqw !important;
+}
+
+.nmc-pair-single .nmc-wind .nmc-direction {
+  font-size: 3.8cqw !important;
+}
+
+/* RAFFICA SINGOLA */
+
+.nmc-pair-single .nmc-gust .nmc-gust-icon {
+  font-size: 5.5cqw !important;
+}
+
+.nmc-pair-single .nmc-gust .nmc-gust-value {
+  font-size: 4.9cqw !important;
+}
+
+
+/* =====================================================
+   19. FOOTER
+   ===================================================== */
+
+.nmc-footer {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 29fr)
+    minmax(0, 35fr)
+    minmax(0, 36fr);
+
+  align-items: center;
+
+  min-width: 0;
+
+  gap: .35cqw;
+
+  padding: 1.25cqw .2cqw .5cqw;
+
+  border-top: 1px solid #35cef0ac;
+
+  white-space: nowrap;
+
+  line-height: 1.15;
+}
+
+
+/* =====================================================
+   20. FONTE DELLA STAZIONE
+   ===================================================== */
+
+.nmc-card .nmc-source {
+  position: relative;
+
+  display: block;
+
+  min-width: 0;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  text-align: center;
+
+  justify-self: stretch;
+
+  font-family:
+    "Arial Black",
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  font-size: var(--nmc-source-size) !important;
+
+  font-style: italic;
+
+  font-weight: 900;
+
+  letter-spacing: -.1cqw;
+
+  line-height: 1.15;
+
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+
+  color: #a4fbe0;
+
+  background-image: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #d5fff1 35%,
+    #8af4ce 70%,
+    #4bcdb3 100%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+
+  filter:
+    drop-shadow(0 0 .5cqw #52efb54d)
+    drop-shadow(0 1px 0 #00162d);
+}
+
+
+/* =====================================================
+   21. BRAND METEO CAMPOLI
+   ===================================================== */
+
+.nmc-card .nmc-brand {
+  position: relative;
+
+  display: inline-block;
+
+  justify-self: stretch;
+  min-width: 0;
+  text-align: center;
+
+  font-family:
+    "Arial Black",
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  font-size: var(--nmc-brand-size) !important;
+
+  font-weight: 900;
+
+  font-style: italic;
+
+  letter-spacing: -.02cqw;
+
+  line-height: 1.15;
+
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+
+  color: #55e5ff;
+
+  background-image: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #c5f8ff 25%,
+    #7be9ff 48%,
+    #35cfff 52%,
+    #009bdc 100%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+
+  filter:
+    drop-shadow(0 0 .65cqw #00d9ff65)
+    drop-shadow(0 1px 0 #00273c);
+}
+
+.nmc-brand::after {
+  content: "";
+
+  position: absolute;
+
+  left: 3%;
+  right: 3%;
+
+  bottom: -.5cqw;
+
+  height: .35cqw;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #24c8ff 20%,
+    #b7f9ff 50%,
+    #24c8ff 80%,
+    transparent 100%
+  );
+
+  box-shadow:
+    0 0 .7cqw #00d9ff80;
+
+  pointer-events: none;
+}
+
+
+/* =====================================================
+   22. ULTIMO AGGIORNAMENTO
+   ===================================================== */
+
+.nmc-update {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  justify-self: stretch;
+
+  min-width: 0;
+
+  max-width: 100%;
+
+  gap: .18cqw;
+
+  padding: .45cqw .2cqw;
+
+  border: 1px solid #4295b780;
+
+  border-radius: .8cqw;
+
+  background: linear-gradient(
+    180deg,
+    #12536e,
+    #082d44
+  );
+
+  white-space: nowrap;
+}
+
+.nmc-update-icon {
+  width: var(--nmc-update-icon-size);
+
+  height: var(--nmc-update-icon-size);
+
+  flex: none;
+
+  color: #8de7ff;
+}
+
+.nmc-card .nmc-update-value {
+  min-width: 0;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  font-size: var(--nmc-fit-update, var(--nmc-update-size)) !important;
+
+  font-weight: 900;
+
+  font-variant-numeric: tabular-nums;
+
+  color: #f0fbff;
+
+  white-space: nowrap;
+}
+
+
+/* =====================================================
+   23. RESPONSIVE
+
+   Le proporzioni rimangono legate alla card,
+   non alla larghezza dello schermo.
+   ===================================================== */
+
+@media screen and (max-width: 1025px)
+and (orientation: portrait) {
+
+  .nmc-card {
+    padding: 2px;
+
+    border-width: 1px;
+
+    border-radius: 6px;
+  }
+
+  .nmc-card::before {
+    inset: 1px;
+
+    border-radius: 4px;
+  }
+
+  .nmc-head {
+    gap: .4cqw;
+  }
+
+  .nmc-card-comparison {
+    margin-top: 8px;
+  }
+}
+
+
+/* =====================================================
+   24. CARD PARTICOLARMENTE STRETTE
+   ===================================================== */
+
+@container (max-width: 230px) {
+
+  .nmc-head {
+    gap: .35cqw;
+  }
+
+  .nmc-alt {
+    gap: .2cqw;
+
+    padding: .3cqw .4cqw;
+
+    border-width: .5px;
+  }
+
+  .nmc-thermal {
+    padding-inline: .4cqw;
+
+    border-width: .5px;
+  }
+
+  .nmc-metric {
+    border-width: .5px;
+
+    padding-inline: .08cqw;
+
+    gap: .15cqw;
+  }
+
+  .nmc-card .nmc-pressure-value {
+    font-size: 4cqw !important;
+  }
+
+  .nmc-card .nmc-max {
+    font-size: 3.3cqw !important;
+  }
+
+  .nmc-card .nmc-dewpoint-label {
+    font-size: 2.65cqw !important;
+  }
+
+  .nmc-card .nmc-dewpoint-value {
+    font-size: 3.15cqw !important;
+  }
+
+  .nmc-footer {
+    gap: .2cqw;
+  }
+
+  .nmc-update {
+    gap: .2cqw;
+
+    padding: .25cqw .3cqw;
+
+    border-width: .5px;
+  }
+}
+
+
+/* =====================================================
+   25. HOVER
+   ===================================================== */
+
+@media (hover: hover)
+and (prefers-reduced-motion: no-preference) {
+
+  .nmc-card {
+    transition:
+      box-shadow .2s ease,
+      transform .2s ease,
+      border-color .2s ease;
+  }
+
+  .nmc-card:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+      0 0 0 2px #0c6cac,
+      0 0 13px #00d4ff65,
+      inset 0 1px 0 #d3faff,
+      0 5px 13px #00182959;
+  }
+
+  .nmc-card-link:hover {
+    border-color: #a5f5ff;
+  }
+}
+
+
+/* =====================================================
+   26. ACCESSIBILITA
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .nmc-card {
+    transition: none;
+
+    transform: none;
+  }
+}
+
+
+/* =====================================================
+   27. FALLBACK GRADIENTI
+   ===================================================== */
+
+@supports not (
+  (-webkit-background-clip: text)
+  or
+  (background-clip: text)
+) {
+
+  .nmc-source {
+    color: #a4fbe0;
+
+    -webkit-text-fill-color: currentColor;
+  }
+
+  .nmc-brand {
+    color: #55e5ff;
+
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+
+/* =====================================================
+   COMPACT 1.6 - INTESTAZIONE UNIFORME E INDICATORE IN ALTO
+   Solo sticker meteo compatti; footer 1.2 invariato.
+   ===================================================== */
+.nmc-card .nmc-head {
+  height: 17.5cqw;
+  min-height: 17.5cqw;
+  max-height: 17.5cqw;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: .8cqw .35cqw .8cqw 5cqw;
+  align-items: center;
+  position: relative;
+}
+
+.nmc-card .nmc-name-group {
+  min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+  justify-content: center;
+}
+
+.nmc-card .nmc-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: var(--nmc-fit-name, var(--nmc-name-size)) !important;
+  line-height: 1.1;
+  max-height: 2.2em;
+  overflow-wrap: anywhere;
+}
+
+.nmc-card .nmc-localita {
+  flex-shrink: 0;
+  line-height: 1.1;
+}
+
+.nmc-card .nmc-position {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .65cqw;
+  min-width: 0;
+  max-height: 100%;
+}
+
+.nmc-card .nmc-province {
+  display: block;
+  padding: .3cqw 1.3cqw;
+  border: 1px solid #65cdeb80;
+  border-radius: .9cqw;
+  background: #14516c;
+  color: #d3f4ff;
+  font-size: 3.75cqw !important;
+  font-weight: 900;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.nmc-card .nmc-main {
+  height: var(--nmc-main-height);
+  min-height: var(--nmc-main-height);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+/* COMPACT 1.6 - adattamento del testo misurato nel browser */
+.nmc-card .nmc-update-value {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
+}

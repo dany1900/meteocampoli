@@ -55,7 +55,7 @@ export class MeteoregioneAbruzzoStazioniComponent implements OnInit, OnDestroy {
   ricerca = '';
   provincia: ProvinciaAbruzzo = 'Tutte';
   ordine: OrdineAbruzzo = 'quota-desc';
-  soloRecenti = false;
+  soloRecenti = true;
   limite = 24;
   caricamento = false;
   rispostaRicevuta = false;
@@ -154,7 +154,7 @@ export class MeteoregioneAbruzzoStazioniComponent implements OnInit, OnDestroy {
     this.ricerca = '';
     this.provincia = 'Tutte';
     this.ordine = 'quota-desc';
-    this.soloRecenti = false;
+    this.soloRecenti = true;
     this.aggiornaFiltri();
   }
   mostraAltre(): void { this.limite += this.passo; }

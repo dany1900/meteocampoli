@@ -103,7 +103,7 @@ export class StazioniMoliseComponent implements OnInit, OnDestroy {
   readonly passoVisualizzazione = 24;
 
   // Soglia comune per filtro e stato delle schede.
-  readonly sogliaMinuti = 120;
+  readonly sogliaMinuti = 180;
 
   readonly ordinamenti: Array<{
     valore: OrdinamentoMolise;
@@ -211,7 +211,7 @@ export class StazioniMoliseComponent implements OnInit, OnDestroy {
   reteSelezionata: ReteMolise = 'Tutte';
 
   ordinamento: OrdinamentoMolise = 'quota-desc';
-  soloRecenti = false;
+  soloRecenti = true;
   limiteVisualizzazione = 24;
 
   tutteLeStazioni: StazioneMolise[] = [];
@@ -1028,7 +1028,7 @@ export class StazioniMoliseComponent implements OnInit, OnDestroy {
     this.provinciaSelezionata = 'Tutte';
     this.reteSelezionata = 'Tutte';
 
-    this.soloRecenti = false;
+    this.soloRecenti = true;
     this.ordinamento = 'quota-desc';
 
     this.aggiornaFiltri();

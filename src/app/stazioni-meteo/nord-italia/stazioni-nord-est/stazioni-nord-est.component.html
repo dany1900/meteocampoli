@@ -1,39 +1,33 @@
 
 <div class="scroll-view"></div>
 
-<!--
-  GRIGLIA STAZIONI NORD EST
+<!-- =====================================================
+     STAZIONI METEO NORD EST
 
-  Il componente condiviso gestisce:
-  - caricamento dati
-  - loader moderno
-  - filtri
-  - ordinamento
-  - visualizzazione delle stazioni
+     Componente condiviso ItaliaMeteo / MeteoNetwork
+     ===================================================== -->
 
-  Non utilizziamo più il vecchio mat-spinner.
--->
 <section
   class="mc-stazioni-live"
   aria-label="Stazioni Meteo Nord Est - MeteoNetwork">
 
   <app-italiameteo-stazioni
+
     rete="mnw"
-    regione="NordEst">
+    regione="NordEst"
+
+    [sogliaMinuti]="180">
+
   </app-italiameteo-stazioni>
 
 </section>
 
-<!--
-  STICKER METEONETWORK ORIGINALI
+<!-- =====================================================
+     STICKER METEONETWORK ORIGINALI
 
-  Conserviamo tutte le postazioni presenti
-  nella pagina precedente.
+     Archivio indipendente dalla griglia dinamica.
+     ===================================================== -->
 
-  Gli sticker sono indipendenti dalla griglia
-  e non controllano più il caricamento
-  della pagina.
--->
 <section
   class="lazio-meteonetwork"
   aria-label="Sticker MeteoNetwork Nord Est">

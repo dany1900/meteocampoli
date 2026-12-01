@@ -1,7 +1,6 @@
-import {AfterViewInit, Component, OnInit, Renderer2, ViewChild} from '@angular/core';
+import {timeout} from 'rxjs/operators';
+import {Component, OnInit, Renderer2} from '@angular/core';
 import {MatTableDataSource} from '@angular/material/table';
-import {MatPaginator, PageEvent} from '@angular/material/paginator';
-import {MatSort} from '@angular/material/sort';
 import {FormBuilder, FormControl} from '@angular/forms';
 import {SEOService} from '../../service/seoservice.service';
 import {Router} from '@angular/router';
@@ -9,13 +8,18 @@ import {UtiliyService} from '../../service/utiliy.service';
 import {HttpClient} from '@angular/common/http';
 import {StatisticheStazioneInterface} from './statistiche-stazione.interface';
 import {FileService} from '../../service/file.service';
+import {caricaAnnualiMisti} from '../statistiche-annuali.util';
 
 @Component({
   selector: 'statistiche-stazione-san-pancrazio',
   templateUrl: './statistiche-stazione-san-pancrazio.component.html',
   styleUrls: ['./statistiche-stazione-san-pancrazio.component.css']
 })
-export class StatisticheStazioneSanPancrazioComponent implements OnInit, AfterViewInit {
+export class StatisticheStazioneSanPancrazioComponent implements OnInit {
+
+  // Archivio automatico ItaliaMeteo: mese iniziale nel formato AAAAMM.
+  private readonly italiameteoAttivo = true;
+  private readonly italiameteoDalMese = 202612;
 
   title: string;
   description: string;
@@ -33,19 +37,13 @@ export class StatisticheStazioneSanPancrazioComponent implements OnInit, AfterVi
   isVisible = false;
   isVisibleAnno = false;
 
-  @ViewChild('paginatorMese') paginator!: MatPaginator;
-  @ViewChild('paginatorAnno') paginatorAnno!: MatPaginator;
 
-  @ViewChild('sortMese') sortMese!: MatSort;
-  @ViewChild('sortAnno') sortAnno!: MatSort;
 
   public pageSize;
   public currentPage;
   public pageSizeAnno;
   public currentPageAnno = 2;
   public totalSize;
-  pageEvent: PageEvent;
-  pageEventAnno: PageEvent;
 
   // Array dei nomi dei mesi
   months: string[] = [
@@ -108,121 +106,125 @@ export class StatisticheStazioneSanPancrazioComponent implements OnInit, AfterVi
     this.loadCSVAnnoData();
   }
 
-  ngAfterViewInit() {
-    this.dataSource.paginator = this.paginator;
-    this.dataSourceAnno.paginator = this.paginatorAnno;
-  }
 
   // ==============================
 //  SAN PANCRAZIO - ANNO
 // ==============================
-  loadCSVAnnoData(): void {
+  notaAnnuale = '';
+
+  async loadCSVAnnoData(): Promise<void> {
     this.imageLoaderAnno = true;
     this.isVisibleAnno = false;
-
-    // reset (evita duplicati quando ricarichi anno)
-    this.arrResponseAnno = [];
-    this.dataSourceAnno.data = [];
-
-    // normalizza anno da dateControl (così non sballa con paginator)
-    const selected: Date = (this.dateControl?.value ?? new Date()) as Date;
-    this.year = selected.getFullYear();
-
-    this.csvAnnoPath = `assets/storico-san-pancrazio/sanpancrazio-${this.year}.csv`;
-
-    const tempField = 'Campoli Appennino - Temperatura Aria - 18350 (°C)';
-    const rainField = 'Campoli Appennino - Pioggia Cumulata - 18349 (mm)';
-
-    this.fileService.getCSV(this.csvAnnoPath).subscribe({
-      next: (res) => {
-        this.csvDataAnno = this.fileService.parseCSV(res, ';');
-
-        let minTemperature = Infinity;
-        let maxTemperature = -Infinity;
-
-        let tempSum = 0;
-        let tempCount = 0;
-
-        for (const row of this.csvDataAnno) {
-          const tempRaw = parseFloat(row[tempField]);
-          const temp = Number.isNaN(tempRaw) ? NaN : tempRaw;
-
-          // mantengo il tuo filtro: scarto valori "assurdi" sopra 43
-          if (!Number.isNaN(temp) && temp < 43) {
-            minTemperature = Math.min(minTemperature, temp);
-            maxTemperature = Math.max(maxTemperature, temp);
-            tempSum += temp;
-            tempCount++;
-          }
-        }
-
-        const annualTempMin = minTemperature !== Infinity ? minTemperature.toFixed(1) : '-';
-        const annualTempMax = maxTemperature !== -Infinity ? maxTemperature.toFixed(1) : '-';
-        const annualTempAvg = tempCount ? (tempSum / tempCount).toFixed(1) : '-';
-
-        const annualRain =
-          this.csvDataAnno?.length
-            ? (this.csvDataAnno[this.csvDataAnno.length - 1][rainField] ?? '0.0')
-            : '0.0';
-
-        this.arrResponseAnno.push({
-          anno: this.today.getFullYear().toString(),
-          tempMin: annualTempMin,
-          tempMax: annualTempMax,
-          tempMedia: annualTempAvg,
-          pioggia: annualRain
-        });
-        this.arrResponseAnno.push({
-          anno: '2025',
-          tempMin: '-0.9',
-          tempMax: '35.7',
-          tempMedia: '14.9',
-          pioggia: '1223.5'
-        });
-        this.arrResponseAnno.push({
-          anno: '2024',
-          tempMin: '0.0',
-          tempMax: '36.1',
-          tempMedia: '15.4',
-          pioggia: '1070.1'
-        });
-        this.arrResponseAnno.push({
-          anno: '2023',
-          tempMin: '-1.5',
-          tempMax: '37.2',
-          tempMedia: '14.8',
-          pioggia: '1290.6'
-        });
-
-
-        this.dataSourceAnno.data = this.arrResponseAnno;
-
-        // sort (se usi due sort, meglio template-ref; qui uso il tuo)
-        if (this.sortAnno) {
-          this.dataSourceAnno.sort = this.sortAnno;
-        }
-
-        this.imageLoaderAnno = false;
-        this.isVisibleAnno = true;
-        this.utilityService.scrollToSpecifyPosition();
+    const storici: StatisticheStazioneInterface[] = [
+      {
+        anno: '2025',
+        tempMin: '-0.9',
+        tempMax: '35.7',
+        tempMedia: '14.9',
+        pioggia: '1223.5'
       },
-      error: () => {
-        // anno non trovato => mostra tabella vuota ma UI ok
-        this.arrResponseAnno = [];
-        this.dataSourceAnno.data = [];
-
-        this.imageLoaderAnno = false;
-        this.isVisibleAnno = true;
-        this.utilityService.scrollToSpecifyPosition();
+      {
+        anno: '2024',
+        tempMin: '0.0',
+        tempMax: '36.1',
+        tempMedia: '15.4',
+        pioggia: '1070.1'
+      },
+      {
+        anno: '2023',
+        tempMin: '-1.5',
+        tempMax: '37.2',
+        tempMedia: '14.8',
+        pioggia: '1290.6'
       }
-    });
+    ];
+    // Gli anni fissi restano disponibili anche se il server non risponde.
+    this.arrResponseAnno = storici;
+    this.dataSourceAnno.data = storici;
+    try {
+      const risultato = await caricaAnnualiMisti({
+        stazione: 'san-pancrazio',
+        attivo: this.italiameteoAttivo,
+        dalMese: this.italiameteoDalMese,
+        storici,
+        leggiCsv: async anno => {
+          const testo = await this.fileService.getCSV(`assets/storico-san-pancrazio/sanpancrazio-${anno}.csv`).pipe(timeout(20000)).toPromise();
+          return this.fileService.parseCSV(testo, ';');
+        },
+        leggiApi: (anno, mese) => this.http.get<any>(`assets/php/italiameteo-statistiche.php?stazione=san-pancrazio&anno=${anno}&mese=${mese}&ngsw-bypass=1`).pipe(timeout(10000)).toPromise(),
+        pressione: x => x
+      });
+      this.arrResponseAnno = risultato.righe;
+      this.dataSourceAnno.data = risultato.righe;
+      this.notaAnnuale = risultato.nota;
+    } catch {
+      this.notaAnnuale = 'Aggiornamento annuale non disponibile. Anni storici conservati.';
+    } finally {
+      this.imageLoaderAnno = false;
+      this.isVisibleAnno = true;
+    }
   }
 
 
 // ==============================
 //  SAN PANCRAZIO - MESE
 // ==============================
+  dettagliMese = '';
+  private richiestaMese = 0;
+
+  private integraArchivioLazio(csv: StatisticheStazioneInterface[], richiesta: number): void {
+    const termina = (rows: any[]): void => {
+      if (richiesta !== this.richiestaMese) { return; }
+      this.arrResponse = rows;
+      this.dataSource.data = rows;
+      this.imageLoader = false;
+      this.isVisible = true;
+      this.utilityService.scrollToSpecifyPosition();
+    };
+    if (!this.italiameteoAttivo ||
+      this.year * 100 + Number(this.month) < this.italiameteoDalMese) {
+      termina(csv);
+      return;
+    }
+    const url = `assets/php/italiameteo-statistiche.php?stazione=san-pancrazio&anno=${this.year}&mese=${this.month}&ngsw-bypass=1`;
+    this.http.get<any>(url).subscribe({
+      next: response => {
+        if (richiesta !== this.richiestaMese) { return; }
+        const api: any[] = response?.success && Array.isArray(response.giornalieri) ? response.giornalieri : [];
+        if (!api.length) { termina(csv); return; }
+        const giorni = new Map<string, any>();
+        csv.filter(r => r.giorno !== 'Mensile').forEach(r => giorni.set(String(r.giorno).padStart(2, '0'), r));
+        const oggi = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date());
+        api.forEach(r => {
+          const key = String(r.giorno).padStart(2, '0');
+          if (!giorni.has(key) || r.data === oggi) { giorni.set(key, r); }
+        });
+        const rows = Array.from(giorni.values()).sort((a,b) => Number(a.giorno)-Number(b.giorno));
+        const num = (field: string): number[] => rows.map(r => r[field]).filter(v => v !== null && v !== undefined && String(v).trim() !== '').map(Number).filter(Number.isFinite);
+        const agg = (field: string, mode: string, digits = 1): string => {
+          const v = num(field);
+          if (!v.length) { return '-'; }
+          const n = mode === 'min' ? Math.min(...v) : mode === 'max' ? Math.max(...v) : v.reduce((a,b) => a+b,0) / (mode === 'avg' ? v.length : 1);
+          return n.toFixed(digits);
+        };
+        const last = rows.filter(r => r.ultimoCampione).sort((a,b) => String(b.ultimoCampione).localeCompare(String(a.ultimoCampione)))[0];
+        const parti: string[] = [];
+        if (last?.ciclo) { parti.push(`Risoluzione: ${last.ciclo}`); }
+        if (last?.data === oggi && last.ultimoCampione) {
+          parti.push('Ultima rilevazione ' + new Intl.DateTimeFormat('it-IT', {timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit'}).format(new Date(last.ultimoCampione)));
+        }
+        this.dettagliMese = parti.join(' · ');
+        const rain = agg('pioggia','sum');
+        rows.push({giorno:'Mensile', tempMin:agg('tempMin','min'),tempMax:agg('tempMax','max'),tempMedia:agg('tempMedia','avg'),umiditaMin:agg('umiditaMin','min',0),umiditaMax:agg('umiditaMax','max',0),pioggia:rain,pioggiaMese:rain});
+        termina(rows);
+      },
+      error: () => termina(csv)
+    });
+  }
+
   loadCSVMeseData(): void {
+    const richiesta = ++this.richiestaMese;
+    this.dettagliMese = '';
     this.imageLoader = true;
     this.isVisible = false;
 
@@ -256,6 +258,7 @@ export class StatisticheStazioneSanPancrazioComponent implements OnInit, AfterVi
 
     this.fileService.getCSV(this.csvUrlMese).subscribe({
       next: (csvText) => {
+        if (richiesta !== this.richiestaMese) { return; }
         this.csvDataMese = this.fileService.parseCSV(csvText, ';');
 
         for (const row of this.csvDataMese) {
@@ -356,267 +359,32 @@ export class StatisticheStazioneSanPancrazioComponent implements OnInit, AfterVi
           pioggiaMese: lastPioggiaMese
         });
 
-        this.arrResponse = result;
-        this.dataSource.data = this.arrResponse;
-
-        // IMPORTANT: non toccare paginator.length = 0/400 qui (crea frecce “a caso”)
-        // Se usi il paginator come frecce mese, gestiscilo nel relativo handler.
-
-        if (this.sortMese) {
-          this.dataSource.sort = this.sortMese;
-        }
-
-        this.imageLoader = false;
-        this.isVisible = true;
-        this.utilityService.scrollToSpecifyPosition();
+        this.integraArchivioLazio(result, richiesta);
       },
       error: () => {
-        // mese non trovato => mostra tabella vuota ma UI ok
-        this.arrResponse = [];
-        this.dataSource.data = [];
-
-        this.imageLoader = false;
-        this.isVisible = true;
-        this.utilityService.scrollToSpecifyPosition();
+        this.integraArchivioLazio([], richiesta);
       }
     });
   }
 
-
-  // Funzione per calcolare il colore in base al valore
-  getCellColor(value: number): string {
-    const minValue = -20.0;  // Valore minimo (blu)
-    const maxValue = 50.0; // Valore massimo (rosso scuro)
-    if (value <= 5) {
-      // Transizione da blu a verdino (0°C)
-      const normalizedValue = (value - minValue) / (5 - minValue); // Normalizza tra -20 e 0
-      const blue = Math.floor(255 * (1 - normalizedValue) * 3);  // Blu scuro a verdino
-      const green = Math.floor(255 * normalizedValue);       // Aumenta il verde verso 0°C
-      return 'rgb(0, ' + green.toString() + ', ' + blue.toString() + ')';
-
-    } else {
-      // Transizione da verdino a rosso (0°C a 40°C)
-      const normalizedValue = (value - 0) / (maxValue - 0); // Normalizza tra 0 e 40
-      const red = Math.floor(255 * normalizedValue);        // Aumenta il rosso verso 40°C
-      const green = Math.floor(255 * (1 - normalizedValue) - 20); // Diminuisce il verde
-      return 'rgb(' + red.toString() + ', ' + green.toString() + ', 0)';
-    }
-  }
-
-  // Funzione per calcolare il colore in base al valore
-  // Funzione per calcolare il colore in base al valore
-  getPioggiaColor(value: number): string {
-    const minValue = 0;   // Valore minimo (celestino)
-    const midValue = 0.5; // Valore medio (verdino)
-    const maxValue = 150; // Valore massimo (rosso scuro)
-
-    if (value <= midValue) {
-      // Transizione da celestino a verdino (0 a 0.5)
-      const normalizedValue = value / midValue; // Normalizza tra 0 e 0.5
-      const red = Math.floor(173 * (1 - normalizedValue)); // Diminuisce il blu (celestino -> verdino)
-      const green = Math.floor(216 * normalizedValue);     // Aumenta il verde (celestino -> verdino)
-      return 'rgb(' + red.toString() + ', 230, 230)';
-    } else {
-      // Transizione da verdino a rosso scuro (0.5 a 200)
-      const normalizedValue = (value - midValue) / (maxValue - midValue); // Normalizza tra 0.5 e 200
-      const red = Math.floor(139 * normalizedValue + 0 * (1 - normalizedValue));  // Aumenta il rosso (verdino -> rosso scuro)
-      const green = Math.floor(255 * (1 - normalizedValue)); // Diminuisce il verde (verdino -> rosso scuro)
-      return 'rgb(' + red.toString() + ', ' + green.toString() + ', 180)';
-    }
-  }
-
-  // Funzione per calcolare il colore in base al valore
-  getUmiditaColor(value: number): string {
-    const minValue = 0;   // Valore minimo (celestino)
-    const midValue = 0.5; // Valore medio (verdino)
-    const maxValue = 100; // Valore massimo (rosso scuro)
-
-    if (value <= midValue) {
-      // Transizione da celestino a verdino (0 a 0.5)
-      const normalizedValue = value / midValue; // Normalizza tra 0 e 0.5
-      const red = Math.floor(173 * (1 - normalizedValue)); // Diminuisce il blu (celestino -> verdino)
-      const green = Math.floor(216 * normalizedValue);     // Aumenta il verde (celestino -> verdino)
-      return 'rgb(' + red.toString() + ', 230, 230)';
-    } else {
-      // Transizione da verdino a rosso scuro (0.5 a 200)
-      const normalizedValue = (value - midValue) / (maxValue - midValue); // Normalizza tra 0.5 e 200
-      const red = Math.floor(139 * normalizedValue + 0 * (1 - normalizedValue));  // Aumenta il rosso (verdino -> rosso scuro)
-      const green = Math.floor(255 * (1 - normalizedValue)); // Diminuisce il verde (verdino -> rosso scuro)
-      return 'rgb(' + red.toString() + ', ' + green.toString() + ', 127)';
-    }
-  }
-
-  // Funzione per calcolare il colore in base al valore (transizione bianco -> grigio -> rosso)
-  getVentoColor(value: number): string {
-    const minValue = 0;    // Valore minimo (bianco)
-    const midValue = 70;   // Valore intermedio (inizio transizione verso rosso)
-    const maxValue = 150;  // Valore massimo (rosso)
-
-    if (value <= minValue) {
-      return 'rgb(255, 255, 255)'; // Bianco
-    } else if (value >= maxValue) {
-      return 'rgb(255, 0, 0)'; // Rosso
-    } else if (value <= midValue) {
-      // Transizione da bianco a grigio
-      const normalizedValue = (value - minValue) / (midValue - minValue);
-      const gray = Math.floor(255 * (1 - normalizedValue) + 80); // Dal bianco (255) al grigio (0)
-
-      return `rgb(${gray}, ${gray}, ${gray})`; // Colore da bianco a grigio
-    } else {
-      // Transizione da grigio a rosso
-      const normalizedValue = (value - midValue) / (maxValue - midValue);
-      const red = Math.floor(255 * normalizedValue);  // Aumenta il rosso da 0 a 255
-      const gray = Math.floor(255 * (1 - normalizedValue) - 110); // Diminuisce grigio da 255 a 0
-
-      return `rgb(255, ${red}, ${gray})`; // Da grigio a rosso
-    }
-  }
-
-  // Funzione per calcolare il colore in base al valore (transizione bianco -> grigio -> rosso)
-  getPressioneColor(value: number): string {
-    const minValue = 1040;   // Valore massimo (celestino)
-    const midValue = 1010; // Valore medio (verdino)
-    const maxValue = 980; // Valore minimo (rosso scuro)
-
-    if (value <= midValue) {
-      // Transizione da celestino a verdino (0 a 0.5)
-      const normalizedValue = value / midValue; // Normalizza tra 0 e 0.5
-      const red = Math.floor(173 * (1 - normalizedValue)); // Diminuisce il blu (celestino -> verdino)
-      const green = Math.floor(216 * normalizedValue);     // Aumenta il verde (celestino -> verdino)
-      return 'rgb(' + red.toString() + ', 230, 230)';
-    } else {
-      // Transizione da verdino a rosso scuro (0.5 a 200)
-      const normalizedValue = (value - midValue) / (maxValue - midValue); // Normalizza tra 0.5 e 200
-      const red = Math.floor(139 * normalizedValue + 0 * (1 - normalizedValue));  // Aumenta il rosso (verdino -> rosso scuro)
-      const green = Math.floor(255 * (1 - normalizedValue)); // Diminuisce il verde (verdino -> rosso scuro)
-      return 'rgb(' + red.toString() + ', ' + green.toString() + ', 127)';
-    }
-  }
-
-  // Funzione per calcolare la Pressione al Livello del Mare (SLP)
-  calculateSeaLevelPressure(stationPressure: number, elevationInMeters: number): number {
-    const tempRatio = 288 / (288 - 0.0065 * elevationInMeters);
-    const seaLevelPressure = stationPressure * Math.pow(tempRatio, 5.2561);
-    // -5 inserito ad occhio confronto alla mia
-    return seaLevelPressure - 5;
-  }
-
-  // Funzione per ottenere il nome del mese da un numero
-  getMonthName(monthNumber: string): string {
-    // Converti il numero di mese da stringa a numero (esempio "08" -> 7)
-    const monthIndex = parseInt(monthNumber, 10) - 1;
-
-    // Verifica se il mese è valido
-    if (monthIndex >= 0 && monthIndex < 12) {
-      return this.months[monthIndex];
-    } else {
-      return 'Mese non valido';
-    }
-  }
-
-  // Quando viene selezionato un anno
-  chosenYearHandler(normalizedYear: Date, datepicker: any) {
-    const ctrlValue = this.dateControl.value;
-    ctrlValue.setFullYear(normalizedYear.getFullYear());
-    this.dateControl.setValue(ctrlValue);
-  }
-
-  // Quando viene selezionato un anno
-  chosenYearHandlerAnnuale(normalizedYear: Date, datepicker: any) {
-    const ctrlValue = this.dateControl.value;
-    ctrlValue.setFullYear(normalizedYear.getFullYear());
-    this.dateControl.setValue(ctrlValue);
-  }
-
-  // Quando viene selezionato un mese
-  chosenMonthHandler(normalizedMonth: Date, datepicker: any) {
-    const ctrlValue = this.dateControl.value;
-    ctrlValue.setMonth(normalizedMonth.getMonth());
-    this.dateControl.setValue(ctrlValue);
-    datepicker.close();  // Chiude il selettore
-  }
-
-
-  // Filtra i dati CSV per mese e anno
-  filterData(selectedDate = this.dateControl.value, onlyYear?: boolean) {
-    if (!selectedDate) {
+  // Navigazione mensile delegata al componente storico condiviso.
+  cambiaPeriodoStorico(data: Date): void {
+    if (!data || Number.isNaN(data.getTime())) {
       return;
     }
 
-    this.month = (selectedDate.getMonth() + 1).toString();  // I mesi vanno da 0 a 11
-    if (Number(this.month) <= 9) {
-      this.month = '0' + this.month.toString();
-    }
-    this.year = selectedDate.getFullYear();
-    if (!onlyYear) {
-      this.loadCSVMeseData();
-    }
-    /*if (this.year !== this.precYear) {
-      this.arrResponseAnno = [];
-      this.loadCSVAnnoData();
-    }*/
-    this.precYear = this.year;
-  }
-
-  handleMonthPager(e: PageEvent) {
-    // previousPageIndex può essere undefined (primo evento)
-    const prev = (e.previousPageIndex ?? 1);
-
-    // se rimani al centro (1) non fare nulla
-    if (e.pageIndex === 1) {
+    const selected = new Date(data.getFullYear(), data.getMonth(), 1);
+    const now = new Date();
+    if (selected.getFullYear() < this.startYear || selected > now) {
       return;
     }
 
-    // se vai a 0 -> indietro, se vai a 2 -> avanti
-    const delta = e.pageIndex < prev ? -1 : +1;
-
-    const cur = (this.dateControl?.value ?? new Date()) as Date;
-    const next = new Date(cur.getFullYear(), cur.getMonth() + delta, 1);
-
-    // aggiorna stato
-    this.dateControl.setValue(next);
-    this.year = next.getFullYear();
-    this.month = (next.getMonth() + 1).toString().padStart(2, '0');
+    this.dateControl.setValue(selected);
+    this.year = selected.getFullYear();
     this.yearMonth = this.year;
-
-    // ricarica mese
-    this.loadCSVMeseData();
-
-    // se cambia anno, ricarica annuale
-    /*if (this.precYear !== this.year) {
-      this.precYear = this.year;
-      this.loadCSVAnnoData();
-    }*/
-
-    // reset paginator al centro (mai grigio)
-    queueMicrotask(() => {
-      this.paginator.pageIndex = 1;
-
-      // refresh UI senza usare _changePageSize (più stabile)
-      // In molte versioni basta questo; se noti che non si aggiorna, vedi nota sotto.
-    });
-  }
-
-  handleYearPage(e: PageEvent) {
-    this.currentYearIndex = e.pageIndex;
-
-    const year = this.startYear + this.currentYearIndex;
-    const cur = (this.dateControl?.value ?? new Date()) as Date;
-
-    const selectedDate = new Date(year, cur.getMonth(), 1);
-
-    // sincronizza lo stato
-    this.dateControl.setValue(selectedDate);
-    this.year = year;
-    this.month = (selectedDate.getMonth() + 1).toString().padStart(2, '0');
-    this.yearMonth = this.year;
-
-    // IMPORTANT: reset precYear e ricarica sempre l'annuale
-    this.precYear = this.year;
-    //this.loadCSVAnnoData();
-
-    // opzionale: se vuoi anche il mese coerente col nuovo anno
+    this.month = (selected.getMonth() + 1).toString().padStart(2, '0');
+    this.currentPage = selected.getMonth();
     this.loadCSVMeseData();
   }
-
 }
+

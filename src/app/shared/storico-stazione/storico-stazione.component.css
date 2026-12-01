@@ -1,0 +1,1044 @@
+/* =========================================================
+   FONT PERSONALIZZABILI — modificare solo questa sezione
+   Desktop, tablet, smartphone e smartphone stretti
+   ========================================================= */
+
+:host {
+  --font-titolo-stazione: clamp(28px, 3.8vw, 48px);
+  --font-sottotitolo: 25px;
+  --font-macro-area: clamp(26px, 3.3vw, 40px);
+  --font-sezione: 20px;
+  --font-navigazione: 25px;
+  --font-frecce: 30px;
+  --font-card-label: 16px;
+  --font-card-valore: clamp(28px, 3.3vw, 43px);
+  --font-card-unita: 15px;
+  --font-tabella-titolo: 19px;
+  --font-tabella-contatore: 15px;
+  --font-tabella-header: 19px;
+  --font-tabella-valore: 19px;
+  --font-tabella-unita: 20px;
+  --font-tabella-riepilogo: 19px;
+  --font-tabella-sort: 15px;
+
+  /* Coppie min/max sulla stessa riga. */
+  --font-pressione: var(--font-tabella-valore);
+  --font-umidita: var(--font-tabella-valore);
+
+  --font-note: 22px;
+  --font-avvisi: 25px;
+  --font-loading: 25px;
+  --font-dettagli: 23px;
+  --font-icona: 34px;
+  --font-scroll-hint: 14px;
+}
+
+@media (max-width: 1100px) {
+  :host {
+    --font-tabella-header: 16px;
+    --font-tabella-valore: 19px;
+    --font-tabella-riepilogo: 19px;
+  }
+}
+
+/* Font per viewport intermedi: nessuna modifica strutturale. */
+@media screen and (max-width: 1025px) and (orientation: portrait) {
+  :host {
+    --font-titolo-stazione: 44px;
+    --font-sottotitolo: 34px;
+    --font-macro-area: 40px;
+    --font-sezione: 32px;
+    --font-navigazione: 35px;
+    --font-card-label: 32px;
+    --font-card-valore: 34px;
+    --font-card-unita: 28px;
+    --font-tabella-header: 27px;
+    --font-tabella-valore: 35px;
+    --font-tabella-riepilogo: 33px;
+    --font-tabella-unita: 29px;
+    --font-note: 30px;
+    --font-frecce: 35px;
+    --font-pressione-max-mobile: 36px;
+    --font-dettagli: 28px;
+  }
+
+}
+
+@media (max-width: 1100px) {
+  :host {
+    --font-tabella-header: 16px;
+    --font-tabella-valore: 19px;
+    --font-tabella-riepilogo: 19px;
+  }
+}
+
+/* Font per viewport intermedi: nessuna modifica strutturale. */
+@media screen and (max-width: 1025px) and (orientation: portrait) {
+  :host {
+    --font-titolo-stazione: 45px;
+    --font-sottotitolo: 34px;
+    --font-macro-area: 41px;
+    --font-sezione: 32px;
+    --font-navigazione: 32px;
+    --font-card-label: 32px;
+    --font-card-valore: 34px;
+    --font-card-unita: 28px;
+    --font-tabella-header: 27px;
+    --font-tabella-valore: 35px;
+    --font-tabella-riepilogo: 33px;
+    --font-tabella-unita: 29px;
+    --font-note: 30px;
+    --font-frecce: 34px;
+  }
+}
+
+/* Font dedicati alle coppie di valori: dimensioni adattive. */
+@media (max-width: 1100px) {
+  :host {
+    --font-pressione: clamp(9px, 2.55vw, 25px);
+    --font-umidita: clamp(11px, 3.4vw, 25px);
+  }
+}
+
+@media (max-width: 700px) {
+  :host {
+    --font-titolo-stazione: 28px;
+    --font-sottotitolo: 24px;
+    --font-macro-area: 27px;
+    --font-sezione: 25px;
+    --font-navigazione: 25px;
+    --font-card-valore: 34px;
+    --font-card-label: 24px;
+    --font-tabella-header: 20px;
+    --font-tabella-valore: 22px;
+    --font-tabella-riepilogo: 22px;
+    --font-tabella-unita: 19px;
+    --font-tabella-sort: 15px;
+
+  }
+}
+
+@media (max-width: 420px) {
+  :host {
+    --font-tabella-header: 24px;
+    --font-tabella-valore: 24px;
+    --font-tabella-riepilogo: 24px;
+    --font-tabella-unita: 21px;
+  }
+}
+
+/* STRUTTURA E COLORI ORIGINALI */
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: #f5faff;
+  font-family: Arial,Helvetica,sans-serif;
+}
+
+:host * {
+  box-sizing: border-box;
+}
+
+.history-shell {
+  width: 100%;
+  max-width: 1600px;
+  margin: 12px auto;
+  padding: clamp(10px,2vw,24px);
+  border: 2px solid #5188b4;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at top right,#164b68 0%,transparent 42%),#08182b;
+  box-shadow: 0 12px 32px #09233c44;
+  font-variant-numeric: tabular-nums;
+}
+
+.history-shell .hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px 4px 24px;
+  text-align: left;
+}
+
+.history-shell .hero h1 {
+  font-family: inherit !important;
+
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+  color: #fff !important;
+  text-align: left !important;
+  margin: 8px 0 !important;
+  letter-spacing: -.4px !important;
+}
+
+.history-shell .hero p {
+
+  line-height: 1.4 !important;
+  color: #c9e6fa !important;
+  text-align: left !important;
+  margin: 0 !important;
+}
+
+.eyebrow {
+  color: #8edfff !important;
+
+  letter-spacing: 1.3px;
+  font-weight: 800 !important;
+  line-height: 1.5;
+  text-align: left !important;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #52f2bf;
+  margin-right: 6px;
+  box-shadow: 0 0 10px #52f2bf88;
+}
+
+.archive-mark {
+
+  color: #9be7ff;
+  border: 1px solid #5988a8;
+  border-radius: 14px;
+  padding: 10px 16px;
+}
+
+.panel {
+  background: #10263d;
+  border: 1px solid #476781;
+  border-radius: 18px;
+  padding: clamp(10px,1.8vw,20px);
+  margin-bottom: 18px;
+  min-width: 0;
+}
+
+.panel:last-child {
+  margin-bottom: 0;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.history-shell .toolbar h2 {
+  font-family: inherit !important;
+
+  line-height: 1.2 !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+  text-align: left !important;
+  margin: 4px 0 !important;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.history-shell .navigation button,.history-shell .navigation select {
+  appearance: auto;
+  min-height: 68px;
+  background: #e8f4ff !important;
+  color: #102b47 !important;
+  border: 2px solid #79b4e6 !important;
+  border-radius: 10px;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  padding: 8px 12px !important;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.history-shell .navigation select {
+  color-scheme: light;
+}
+
+.history-shell .navigation select option {
+  background: #fff !important;
+  color: #102b47 !important;
+
+  font-weight: 600;
+}
+
+.history-shell .navigation select option:disabled {
+  color: #788796 !important;
+}
+
+.history-shell .navigation button {
+  min-width: 68px;
+
+  background: #25669c !important;
+  color: white !important;
+}
+
+.history-shell .navigation button:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+.status {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+
+  color: #d0e7f8 !important;
+  margin: 0 0 16px;
+}
+
+.source {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: #123d3b;
+  color: #9dffda !important;
+
+  font-weight: 700;
+  border: 1px solid #34796c;
+}
+
+.notice {
+  background: #49381e;
+  color: #ffe5a9 !important;
+  border-left: 4px solid #ffc96a;
+  padding: 14px;
+  border-radius: 8px;
+
+  line-height: 1.5;
+  margin: 12px 0;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(155px,1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.metric {
+  min-width: 0;
+  padding: 14px 12px;
+  border-radius: 13px;
+  border: 1px solid var(--tone,#75a9d8);
+  background: linear-gradient(145deg,var(--wash,#203b55),#152c44);
+  text-align: left;
+}
+
+.metric>span {
+  display: block;
+
+  line-height: 1.3;
+  color: #f0f7ff !important;
+  font-weight: 700 !important;
+}
+
+.metric strong {
+  display: block;
+  margin-top: 8px;
+
+  color: var(--tone,#fff) !important;
+  font-weight: 800 !important;
+  white-space: nowrap;
+  line-height: 1.1;
+}
+
+.metric small {
+
+  color: #e2eef9 !important;
+  font-weight: 600 !important;
+}
+
+.metric-line {
+  height: 4px;
+  background: var(--tone,#84b8e3);
+  margin-top: 12px;
+  border-radius: 6px;
+}
+
+.table-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 10px;
+  color: #fff !important;
+
+  font-weight: 800;
+  text-align: left;
+  background: #1e4263;
+  border-radius: 12px 12px 0 0;
+}
+
+.table-heading span {
+
+  color: #cce9ff !important;
+  font-weight: 600;
+}
+
+.scroll-hint {
+  display: none;
+  color: #b9daf4 !important;
+
+  padding: 8px 4px;
+  text-align: left;
+}
+
+.table-wrap {
+  overflow: visible;
+  max-height: none;
+  border: 1px solid #4d718c;
+  border-radius: 0 0 12px 12px;
+  scrollbar-color: #75a7d0 #14263a;
+}
+
+.history-shell .table-wrap table {
+  width: 100% !important;
+  min-width: 0;
+  table-layout: fixed;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  background: #10263c !important;
+  color: white !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-weight: 700 !important;
+  line-height: 1.28 !important;
+  text-align: center !important;
+}
+
+.history-shell .table-wrap th {
+  position: static;
+  z-index: 2;
+  background: #244967 !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-bottom: 2px solid #7192ae !important;
+  padding: 0 !important;
+}
+
+
+.history-shell .table-wrap th small {
+  display: block;
+  color: #e1efff !important;
+
+  line-height: 1.2;
+  margin-top: 4px;
+  font-weight: 600 !important;
+}
+
+.sort {
+
+  color: #a6d9ff !important;
+}
+
+.history-shell .table-wrap td {
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-weight: 800 !important;
+  line-height: 1.32 !important;
+  padding: 12px 9px !important;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: var(--tone,#f3f8ff) !important;
+  background: var(--wash,#152d46) !important;
+  border: 0 !important;
+  border-right: 1px solid #ffffff0f !important;
+  border-bottom: 1px solid #49667e !important;
+  text-align: center !important;
+}
+
+.history-shell .table-wrap tbody tr:nth-child(even) td {
+  background: var(--wash-alt,#203c54) !important;
+}
+
+.history-shell .table-wrap tbody tr:hover td {
+  filter: brightness(1.19);
+}
+
+.history-shell .table-wrap th:first-child,.history-shell .table-wrap td:first-child {
+  position: static;
+  box-shadow: 2px 0 0 #52718d;
+}
+
+.history-shell .table-wrap th:first-child {
+  z-index: 3;
+}
+
+.history-shell .table-wrap td:first-child {
+  z-index: 1;
+  background: #1b3853 !important;
+  color: #fff !important;
+}
+
+.history-shell .table-wrap tfoot td {
+  border-top: 3px solid #a2d4ff !important;
+  font-weight: 800 !important;
+  /*padding: 15px 9px !important;*/
+}
+
+[data-col="tempMin"] {
+  --head: #99deff;
+}
+
+[data-col="tempMax"] {
+  --head: #ffba97;
+}
+
+[data-col="tempMedia"] {
+  --head: #a7f1bc;
+}
+
+[data-col="vento"] {
+  --head: #ffda76;
+}
+
+[data-col="pressione"] {
+  --head: #d9c2ff;
+}
+
+[data-col="umidita"] {
+  --head: #87f5dd;
+}
+
+[data-col="pioggia"],[data-col="pioggiaGiornalieraMax"] {
+  --head: #91d1ff;
+}
+
+.history-shell .table-wrap th {
+  color: var(--head,#fff) !important;
+}
+
+[data-tone="ice"] {
+  --tone: #b4f1ff;
+  --wash: #17466b;
+  --wash-alt: #20547b;
+}
+
+[data-tone="cool"] {
+  --tone: #9ed8ff;
+  --wash: #173b62;
+  --wash-alt: #204a73;
+}
+
+[data-tone="mild"] {
+  --tone: #a9f5be;
+  --wash: #17483d;
+  --wash-alt: #205747;
+}
+
+[data-tone="warm"] {
+  --tone: #ffdb91;
+  --wash: #60451e;
+  --wash-alt: #705226;
+}
+
+[data-tone="hot"] {
+  --tone: #ffc0b1;
+  --wash: #653134;
+  --wash-alt: #783c3e;
+}
+
+[data-tone="rain"] {
+  --tone: #9cdaff;
+  --wash: #163d68;
+  --wash-alt: #204d79;
+}
+
+[data-tone="wind"] {
+  --tone: #ffe099;
+  --wash: #514322;
+  --wash-alt: #62502a;
+}
+
+[data-tone="pressure"] {
+  --tone: #e0caff;
+  --wash: #40335e;
+  --wash-alt: #4e406f;
+}
+
+[data-tone="humidity"] {
+  --tone: #9bf9e3;
+  --wash: #174a4b;
+  --wash-alt: #20595a;
+}
+
+[data-tone="muted"] {
+  --tone: #c1cfdf;
+  --wash: #243649;
+  --wash-alt: #304359;
+}
+
+.history-shell .footnote {
+  text-align: left !important;
+
+  line-height: 1.5 !important;
+  color: #e2edf8 !important;
+  margin: 12px 0 !important;
+}
+
+.loading,.empty {
+  text-align: center;
+  padding: 30px 12px;
+  color: #e6f4ff !important;
+
+}
+
+.spinner {
+  display: inline-block;
+  vertical-align: middle;
+  border: 3px solid #496581;
+  border-top-color: #81e8d8;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  margin-right: 10px;
+  animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+
+}
+
+button:focus-visible,select:focus-visible {
+  outline: 3px solid #8ce6ff;
+  outline-offset: 3px;
+}
+
+/* Responsive: stessa tabella, senza scroll interno o laterale. */
+
+
+
+
+.history-shell .table-wrap td {
+  padding: 14px 6px !important;
+}
+
+.history-shell .table-wrap th:first-child {
+  width: 10%;
+}
+
+.history-shell .table-wrap th[data-col="pressione"] {
+  width: 18%;
+}
+
+.history-shell .table-wrap th[data-col="umidita"] {
+  width: 14%;
+}
+
+.history-shell .table-wrap th[data-col="pioggiaGiornalieraMax"] {
+  width: 14%;
+}
+
+.history-shell .table-wrap td:first-child {
+  overflow-wrap: anywhere;
+}
+
+.range-value {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.range-separator {
+  display: inline;
+}
+
+.metrics {
+  grid-template-columns: repeat(auto-fit, minmax(min(165px, 100%), 1fr));
+}
+
+.metric strong {
+  white-space: normal;
+}
+
+.navigation {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1100px) {
+
+
+  .history-shell .table-wrap td {
+
+    padding: 12px 4px !important;
+  }
+
+
+
+}
+
+@media (max-width: 700px) {
+  .history-shell {
+    padding: 5px;
+    margin: 8px 0;
+    border-radius: 14px;
+  }
+
+  .panel {
+    padding: 6px;
+    border-radius: 12px;
+  }
+
+  .archive-mark {
+    display: none;
+  }
+
+  .navigation {
+    width: 100%;
+    gap: 5px;
+    flex-wrap: nowrap;
+  }
+
+  .history-shell .navigation select {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 8px 4px !important;
+
+  }
+
+  .history-shell .navigation button {
+    min-width: 35px;
+    padding: 4px !important;
+  }
+
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 8px;
+  }
+
+  .metric {
+    padding: 12px 9px;
+  }
+
+
+
+
+  .history-shell .table-wrap td {
+
+    padding: 10px 2px !important;
+  }
+
+  .history-shell .table-wrap tfoot td {
+    padding: 12px 2px !important;
+  }
+
+
+
+
+
+  .history-shell .table-heading {
+    flex-wrap: wrap;
+  }
+
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+
+}
+
+/* CLASSI TIPOGRAFICHE CONDIVISE */
+.history-shell .font-titolo-stazione {
+  font-size: var(--font-titolo-stazione) !important;
+}
+
+.history-shell .font-sottotitolo {
+  font-size: var(--font-sottotitolo) !important;
+}
+
+.history-shell .font-macro-area {
+  font-size: var(--font-macro-area) !important;
+}
+
+.history-shell .font-sezione {
+  font-size: var(--font-sezione) !important;
+}
+
+.history-shell .font-navigazione, .history-shell .font-navigazione option {
+  font-size: var(--font-navigazione) !important;
+}
+
+.history-shell .font-frecce {
+  font-size: var(--font-frecce) !important;
+}
+
+.history-shell .font-card-label {
+  font-size: var(--font-card-label) !important;
+}
+
+.history-shell .font-card-valore {
+  font-size: var(--font-card-valore) !important;
+}
+
+.history-shell .font-card-unita {
+  font-size: var(--font-card-unita) !important;
+}
+
+.history-shell .font-tabella-titolo {
+  font-size: var(--font-tabella-titolo) !important;
+}
+
+.history-shell .font-tabella-contatore {
+  font-size: var(--font-tabella-contatore) !important;
+}
+
+.history-shell .font-tabella-header {
+  font-size: var(--font-tabella-header) !important;
+}
+
+.history-shell .font-tabella-valore, .history-shell .font-tabella-valore .range-value {
+  font-size: var(--font-tabella-valore) !important;
+}
+
+.history-shell .font-tabella-unita {
+  font-size: var(--font-tabella-unita) !important;
+}
+
+.history-shell .font-tabella-riepilogo, .history-shell .font-tabella-riepilogo .range-value {
+  font-size: var(--font-tabella-riepilogo) !important;
+}
+
+.history-shell .font-tabella-sort {
+  font-size: var(--font-tabella-sort) !important;
+}
+
+.history-shell .font-note {
+  font-size: var(--font-note) !important;
+}
+
+.history-shell .font-avvisi {
+  font-size: var(--font-avvisi) !important;
+}
+
+.history-shell .font-loading {
+  font-size: var(--font-loading) !important;
+}
+
+.history-shell .font-dettagli {
+  font-size: var(--font-dettagli) !important;
+}
+
+.history-shell .archive-mark {
+  font-size: var(--font-icona) !important;
+}
+
+.history-shell .scroll-hint {
+  font-size: var(--font-scroll-hint) !important;
+}
+
+
+/* Mobile: ridurre gli spazi, non i valori. */
+@media (max-width: 700px) {
+  .history-shell .table-wrap td { padding-left: 1px !important; padding-right: 1px !important; }
+
+  .history-shell .metric strong { overflow-wrap: anywhere; }
+}
+
+
+/* =========================================================
+   INTESTAZIONI CLICCABILI — senza frecce di ordinamento
+   ========================================================= */
+.history-shell .table-wrap th {
+  vertical-align: middle !important;
+}
+
+.history-shell .table-wrap th button.column-heading {
+  /* Reset dello stile nativo del pulsante: mantiene il colore del TH. */
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  font-family: inherit !important;
+  margin: 0 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  min-width: 0;
+  min-height: 76px;
+  padding: 9px 2px !important;
+  line-height: 1.15 !important;
+  overflow-wrap: anywhere;
+  text-align: center;
+  cursor: pointer;
+}
+
+.history-shell .column-heading .font-tabella-header {
+  color: inherit !important;
+  font-weight: 800 !important;
+  text-align: center;
+}
+
+.history-shell .column-heading small {
+  margin: 0;
+  line-height: 1.15;
+}
+
+.history-shell .table-wrap th button.column-heading:hover {
+  background: #ffffff10 !important;
+}
+
+@media (max-width: 700px) {
+  .history-shell .table-wrap th button.column-heading {
+    padding: 7px 1px !important;
+  }
+}
+
+
+/* =========================================================
+   INTESTAZIONI COMPATTE — nome su una riga, unità sotto
+   ========================================================= */
+.history-shell .table-wrap {
+  border-radius: 12px;
+}
+
+.history-shell .table-wrap th button.column-heading {
+  min-height: 58px;
+  padding: 8px 1px !important;
+  gap: 3px;
+}
+
+.history-shell .column-heading .font-tabella-header {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  letter-spacing: -0.3px;
+}
+
+@media (max-width: 700px) {
+  .history-shell .table-wrap th button.column-heading {
+    min-height: 52px;
+    padding: 6px 1px !important;
+  }
+}
+
+/* Su schermi molto stretti, abbreviazioni visive senza cambiare
+   il nome accessibile né le etichette delle schede. */
+@media (max-width: 420px) {
+  .history-shell .column-heading .font-tabella-header {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+
+/* =========================================================
+   PRESSIONE E UMIDITÀ — MINIMA E MASSIMA IN LINEA
+   Vale per tabella mensile, riepilogo e tabella annuale.
+   ========================================================= */
+.history-shell .table-wrap td[data-col="pressione"],
+.history-shell .table-wrap td[data-col="umidita"] {
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  padding-left: 1px !important;
+  padding-right: 1px !important;
+}
+
+.history-shell .table-wrap td[data-col="pressione"],
+.history-shell .table-wrap td[data-col="pressione"] .range-value,
+.history-shell .table-wrap td[data-col="pressione"] .range-separator {
+  font-size: var(--font-pressione) !important;
+}
+
+.history-shell .table-wrap td[data-col="umidita"],
+.history-shell .table-wrap td[data-col="umidita"] .range-value,
+.history-shell .table-wrap td[data-col="umidita"] .range-separator {
+  font-size: var(--font-umidita) !important;
+}
+
+.history-shell .table-wrap td .range-value,
+.history-shell .table-wrap td .range-separator {
+  display: inline !important;
+  white-space: nowrap !important;
+  max-width: none;
+}
+
+@media (max-width: 1100px) {
+  .history-shell .table-wrap th[data-col="pressione"] {
+    width: 24%;
+  }
+}
+
+/* =========================================================
+   RIEPILOGO ANNUALE — larghezze dedicate
+   Solo l'ultima sezione, senza modificare la tabella mensile.
+   ========================================================= */
+.history-shell > section.panel:last-child .table-wrap th[data-col="pioggia"] {
+  width: 14%;
+}
+
+.history-shell > section.panel:last-child .table-wrap th[data-col="pressione"] {
+  width: 17%;
+}
+
+.history-shell > section.panel:last-child .table-wrap th[data-col="vento"] {
+  width: 9%;
+}
+
+@media (max-width: 1100px) {
+  .history-shell > section.panel:last-child .table-wrap th[data-col="pressione"] {
+    width: 23%;
+  }
+
+  .history-shell > section.panel:last-child .table-wrap th[data-col="vento"] {
+    width: 8%;
+  }
+
+  .history-shell > section.panel:last-child .table-wrap th[data-col="pioggia"] {
+    width: 14%;
+  }
+}
+
+/* V3.7.6 — Testo adattivo alla larghezza effettiva della cella. */
+.history-shell .table-wrap td[data-col="giorno"],
+.history-shell .table-wrap td[data-col="anno"] {
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  padding-left: 1px !important;
+  padding-right: 1px !important;
+}
+
+.history-shell .table-wrap td .fit-text {
+  display: inline-block;
+  white-space: nowrap !important;
+  font-size: inherit !important;
+  line-height: inherit;
+}
+
+/* La dimensione effettiva viene calcolata in TS sulla cella reale. */
+.history-shell .table-wrap td .fit-text,
+.history-shell .table-wrap td .fit-text .range-value,
+.history-shell .table-wrap td .fit-text .range-separator {
+  font-size: var(--fit-font, inherit) !important;
+}
+
+@media (max-width: 1100px) {
+  .history-shell .table-wrap td[data-col="pressione"] .fit-text {
+    font-size: var(--fit-font, var(--font-pressione-max-mobile)) !important;
+  }
+}

@@ -121,8 +121,18 @@ export class ItaliaMeteoStazioniComponent
     vandraafornelli: 'IS'
   };
 
+  modalitaSticker: 'classica' | 'compatta' | 'confronto' = 'classica';
+
+  private readonly chiaveModalitaSticker = 'meteocampoli.modalitaSticker';
+
+  cambiaModalitaSticker(value: string): void {
+    if (value !== 'classica' && value !== 'compatta' && value !== 'confronto') return;
+    this.modalitaSticker = value;
+    try { localStorage.setItem(this.chiaveModalitaSticker, value); } catch {}
+  }
+
   ricercaStazione = '';
-  soloRecenti = false;
+  soloRecenti = true;
 
   regioneSelezionata = 'Tutte';
   provinciaSelezionata: Provincia = 'Tutte';
@@ -153,6 +163,12 @@ export class ItaliaMeteoStazioniComponent
   }
 
   ngOnInit(): void {
+    try {
+      const scelta = localStorage.getItem(this.chiaveModalitaSticker);
+      if (scelta === 'classica' || scelta === 'compatta' || scelta === 'confronto') {
+        this.modalitaSticker = scelta;
+      }
+    } catch {}
     this.avviato = true;
     this.caricaStazioni();
   }
@@ -700,7 +716,7 @@ export class ItaliaMeteoStazioniComponent
 
   resetFiltri(): void {
     this.ricercaStazione = '';
-    this.soloRecenti = false;
+    this.soloRecenti = true;
     this.regioneSelezionata = 'Tutte';
     this.provinciaSelezionata = 'Tutte';
     this.ordinamento = 'quota-desc';
@@ -766,4 +782,3 @@ export class ItaliaMeteoStazioniComponent
     return s.id;
   }
 }
-

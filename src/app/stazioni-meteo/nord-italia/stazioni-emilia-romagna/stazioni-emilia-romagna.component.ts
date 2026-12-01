@@ -62,7 +62,7 @@ export class StazioniEmiliaRomagnaComponent implements OnInit, OnDestroy {
     window.location.hostname === 'localhost' ||
     window.location.hostname === '127.0.0.1';
 
-  readonly sogliaMinuti = 120;
+  readonly sogliaMinuti = 180;
   readonly passoVisualizzazione = 24;
   readonly province = provinceDellaRegione('Emilia-Romagna');
 

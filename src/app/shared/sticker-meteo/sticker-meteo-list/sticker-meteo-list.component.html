@@ -1,0 +1,278 @@
+
+<ng-container *ngIf="modalita$ | async as modalita">
+
+  <!-- SELETTORE VISUALIZZAZIONE -->
+
+  <div
+    *ngIf="mostraSelettore"
+    class="msl-view">
+
+    <div class="msl-view-title">
+      Visualizzazione stazioni
+    </div>
+
+    <div
+      class="msl-buttons"
+      role="group"
+      aria-label="Modalità visualizzazione stazioni">
+
+      <button
+        type="button"
+        [class.msl-active]="modalita === 'classica'"
+        [attr.aria-pressed]="modalita === 'classica'"
+        (click)="cambiaModalita('classica')"
+        title="Visualizzazione classica Sky Digital">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             aria-hidden="true">
+
+          <rect x="3" y="3"
+                width="7" height="18"
+                rx="1.5"></rect>
+
+          <rect x="14" y="3"
+                width="7" height="18"
+                rx="1.5"></rect>
+
+        </svg>
+
+        <span>Classica</span>
+
+      </button>
+
+      <button
+        type="button"
+        [class.msl-active]="modalita === 'compatta'"
+        [attr.aria-pressed]="modalita === 'compatta'"
+        (click)="cambiaModalita('compatta')"
+        title="Visualizzazione compatta Meteo Campoli">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             aria-hidden="true">
+
+          <rect x="2" y="3"
+                width="20" height="7"
+                rx="1.5"></rect>
+
+          <rect x="2" y="14"
+                width="20" height="7"
+                rx="1.5"></rect>
+
+          <path d="M9 3V10M9 14V21"></path>
+
+        </svg>
+
+        <span>Compatta</span>
+
+      </button>
+
+      <button
+        type="button"
+        [class.msl-active]="modalita === 'confronto'"
+        [attr.aria-pressed]="modalita === 'confronto'"
+        (click)="cambiaModalita('confronto')"
+        title="Confronta entrambe le grafiche">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             aria-hidden="true">
+
+          <rect x="3" y="2"
+                width="18" height="12"
+                rx="1.5"></rect>
+
+          <rect x="3" y="17"
+                width="18" height="5"
+                rx="1"></rect>
+
+        </svg>
+
+        <span>Confronto</span>
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- GRIGLIA STAZIONI -->
+
+  <div
+    *ngIf="stazioni.length"
+    class="mc-sticker-grid msl-grid"
+    [class.msl-grid-classic]="modalita === 'classica'"
+    [class.msl-grid-compact]="modalita === 'compatta'"
+    [class.msl-grid-comparison]="modalita === 'confronto'">
+
+    <app-sticker-meteo
+      *ngFor="let s of stazioni; trackBy: trackStazione"
+      [stazione]="s"
+      [sogliaMinuti]="sogliaMinuti"
+      [modalita]="modalita">
+
+    </app-sticker-meteo>
+
+  </div>
+
+  <!-- PAGINAZIONE CENTRALIZZATA -->
+
+  <div
+    class="msl-pagination"
+    *ngIf="mostraPaginazione &&
+           totaleStazioni > 0 &&
+           (mostraConteggioPaginazione || paginazioneVisibile)">
+
+    <!-- TITOLO E CONTATORE -->
+
+    <div
+      class="msl-pagination-counter"
+      *ngIf="mostraConteggioPaginazione"
+      aria-live="polite">
+
+      <div class="msl-pagination-title">
+
+        STAZIONI VISUALIZZATE
+
+      </div>
+
+      <div class="msl-pagination-numbers">
+
+        <span class="msl-pagination-current">
+
+          {{ numeroStazioniVisualizzate }}
+
+        </span>
+
+        <span class="msl-pagination-separator">
+
+          di
+
+        </span>
+
+        <span class="msl-pagination-total">
+
+          {{ totaleStazioni }}
+
+        </span>
+
+      </div>
+
+    </div>
+
+    <!-- BARRA DI AVANZAMENTO -->
+
+    <div
+      class="msl-pagination-progress-row"
+      *ngIf="mostraConteggioPaginazione">
+
+      <div
+        class="msl-pagination-progress"
+        role="progressbar"
+        aria-label="Stazioni visualizzate"
+        [attr.aria-valuenow]="numeroStazioniVisualizzate"
+        [attr.aria-valuemin]="0"
+        [attr.aria-valuemax]="totaleStazioni">
+
+        <div
+          class="msl-pagination-progress-fill"
+          [style.width.%]="percentualeVisualizzazione">
+
+        </div>
+
+      </div>
+
+      <span class="msl-pagination-percentage">
+
+        {{ percentualeVisualizzazione }}%
+
+      </span>
+
+    </div>
+
+    <!-- MOSTRA ALTRE STAZIONI -->
+
+    <div
+      class="mc-more msl-more"
+      *ngIf="paginazioneVisibile">
+
+      <button
+        type="button"
+        (click)="caricaAltreStazioni()">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2.2"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+
+          <path d="M6 5L12 11L18 5"></path>
+
+          <path d="M6 13L12 19L18 13"></path>
+
+        </svg>
+
+        <span>
+
+          Mostra
+
+          {{ numeroProssimeStazioni === 1
+          ? 'un’altra stazione'
+          : 'altre ' + numeroProssimeStazioni + ' stazioni' }}
+
+        </span>
+
+      </button>
+
+    </div>
+
+    <!-- STAZIONI RIMANENTI -->
+
+    <div
+      class="msl-pagination-remaining"
+      *ngIf="mostraConteggioPaginazione &&
+             numeroStazioniRimanenti > 0">
+
+      Ancora {{ numeroStazioniRimanenti }}
+
+      {{ numeroStazioniRimanenti === 1
+      ? 'stazione da visualizzare'
+      : 'stazioni da visualizzare' }}
+
+    </div>
+
+    <!-- PAGINAZIONE COMPLETATA -->
+
+    <div
+      class="msl-pagination-complete"
+      *ngIf="mostraConteggioPaginazione &&
+             numeroStazioniRimanenti === 0">
+
+      <svg viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="2"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           aria-hidden="true">
+
+        <path d="M5 12L10 17L19 8"></path>
+
+      </svg>
+
+      Tutte le stazioni visualizzate
+
+    </div>
+
+  </div>
+
+</ng-container>

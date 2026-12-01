@@ -26,7 +26,9 @@ import {
   provinceDellaRegione
 } from '../../italia-meteo/province-italia.mapping';
 
-type ReteLazio = 'Tutte' | 'Meteo Lazio' | 'MeteoNetwork' | 'Protezione Civile';
+import { caricaStazioniEcowitt, unisciStazioniEcowitt } from '../../../shared/sticker-meteo/ecowitt-stazioni.adapter';
+
+type ReteLazio = 'Tutte' | 'Meteo Lazio' | 'MeteoNetwork' | 'Protezione Civile' | 'Ecowitt';
 
 type ParametroMeteo =
   | 'temperaturaC'
@@ -103,7 +105,7 @@ export class StazioniLazioComponent implements OnInit, OnDestroy {
   readonly province = provinceDellaRegione('Lazio');
 
   readonly passoVisualizzazione = 24;
-  readonly sogliaMinuti = 120;
+  readonly sogliaMinuti = 180;
 
   readonly parametriFiltro: Array<{
     valore: ParametroMeteo;
@@ -189,7 +191,7 @@ export class StazioniLazioComponent implements OnInit, OnDestroy {
   valoreMinimo = '';
   valoreMassimo = '';
 
-  soloRecenti = false;
+  soloRecenti = true;
   ordinamento: OrdinamentoLazio = 'quota-desc';
   limiteVisualizzazione = 24;
 
@@ -610,11 +612,24 @@ export class StazioniLazioComponent implements OnInit, OnDestroy {
 
     const provincia = this.risolviProvinciaDpcn(s);
 
+    // Il comune deve essere presente nei dati, non solo nello sticker.
+    const nome = String(s.nome || '')
+      .trim()
+      .replace(/\s+\d{1,4}\s*m(?:\s*s\.?l\.?m\.?)?\s*$/i, '')
+      .replace(/\s*\([A-Z]{2}\)\s*$/i, '')
+      .trim();
+
+    const comune = provincia === 'FR' &&
+    this.normalizza(nome) === this.normalizza('Valle del Rio')
+      ? 'Campoli Appennino'
+      : s.comune;
+
     return {
       ...s,
       id: 'dpcn-lazio-' + s.id,
       regione: 'Lazio',
       provincia,
+      comune,
       fonte: 'Protezione Civile'
     };
   }
@@ -726,17 +741,18 @@ export class StazioniLazioComponent implements OnInit, OnDestroy {
     this.richiesta = forkJoin({
       meteoLazio: this.caricaFonte(this.urlMeteoLazio, 'Meteo Lazio'),
       meteonetwork: this.caricaFonte(this.urlMeteoNetwork, 'MeteoNetwork'),
-      dpcnLazio: this.caricaFonte(this.urlDpcnLazio, 'Protezione Civile')
+      dpcnLazio: this.caricaFonte(this.urlDpcnLazio, 'Protezione Civile'),
+      ecowitt: caricaStazioniEcowitt(this.http)
     }).subscribe({
-      next: ({ meteoLazio, meteonetwork, dpcnLazio }) => {
+      next: ({ meteoLazio, meteonetwork, dpcnLazio, ecowitt }) => {
         const originali: StazioneLazio[] = [
           ...meteoLazio.stazioni,
           ...meteonetwork.stazioni,
           ...dpcnLazio.stazioni
         ];
-        this.tutteLeStazioni = this.rimuoviDoppioni(originali);
+        this.tutteLeStazioni = unisciStazioniEcowitt(this.rimuoviDoppioni(originali), ecowitt.stazioni, this.sogliaMinuti);
 
-        const esiti: EsitoFonteLazio[] = [meteoLazio, meteonetwork, dpcnLazio];
+        const esiti: EsitoFonteLazio[] = [meteoLazio, meteonetwork, dpcnLazio, ecowitt];
         this.usaCacheObsoleta = esiti.some(x => x.cacheObsoleta);
         const date = esiti.map(x => x.aggiornatoAlle)
           .filter((x): x is string => !!x && Number.isFinite(Date.parse(x)))
@@ -746,7 +762,7 @@ export class StazioniLazioComponent implements OnInit, OnDestroy {
         const errori = esiti.map(x => x.errore).filter(Boolean);
         const messaggi = esiti.map(x => x.messaggio).filter(Boolean);
         if (errori.length === esiti.length) {
-          this.erroreStazioni = 'Tutte e tre le reti sono temporaneamente non disponibili.';
+          this.erroreStazioni = 'Tutte le reti sono temporaneamente non disponibili.';
         } else if (errori.length) {
           this.avvisoStazioni = errori.join(' · ') + '. Mostro le stazioni disponibili.';
         }
@@ -983,6 +999,10 @@ export class StazioniLazioComponent implements OnInit, OnDestroy {
     ).length;
   }
 
+  get conteggioEcowitt(): number {
+    return this.stazioniFiltrate.filter(s => s.fonte === 'Ecowitt').length;
+  }
+
   get numeroRecenti(): number {
     return this.stazioniFiltrate.filter(
       s => this.isRecente(s)
@@ -1003,7 +1023,7 @@ export class StazioniLazioComponent implements OnInit, OnDestroy {
     this.reteSelezionata =
       value === 'Meteo Lazio' ||
       value === 'MeteoNetwork' ||
-      (value === 'Protezione Civile')
+      value === 'Protezione Civile' || value === 'Ecowitt'
         ? value
         : 'Tutte';
 
@@ -1255,7 +1275,7 @@ export class StazioniLazioComponent implements OnInit, OnDestroy {
     this.reteSelezionata = 'Tutte';
     this.ricercaStazione = '';
 
-    this.soloRecenti = false;
+    this.soloRecenti = true;
 
     this.parametroFiltro = 'temperaturaC';
     this.valoreMinimo = '';

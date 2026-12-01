@@ -28,7 +28,7 @@ export class StazioniToscanaComponent implements OnInit, OnDestroy {
   imageLoader = false;
   preventCache = Math.random();
   readonly locale = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-  readonly sogliaMinuti = 120;
+  readonly sogliaMinuti = 180;
   readonly passoVisualizzazione = 24;
   readonly province = provinceDellaRegione('Toscana');
   readonly stickerStorici: string[] = [
@@ -56,7 +56,7 @@ export class StazioniToscanaComponent implements OnInit, OnDestroy {
   provinciaSelezionata = 'Tutte';
   reteSelezionata: ReteFiltro = 'Tutte';
   ricercaStazione = '';
-  soloRecenti = false;
+  soloRecenti = true;
   ordinamento: Ordinamento = 'quota-desc';
   limiteVisualizzazione = this.passoVisualizzazione;
   caricamentoStazioni = false;
@@ -86,6 +86,7 @@ export class StazioniToscanaComponent implements OnInit, OnDestroy {
   }
   private readonly provinceStazioniSir: Record<string, string> = {
     "abbadiasslaghettoverde": "SI", // Abbadia S. S. Laghetto Verde
+    "acquisti": "GR", // Acquisti, SIR Toscana
     "acquerino": "PT", // Acquerino
     "albano": "PT", // Albano
     "alberese": "GR", // Alberese
@@ -379,6 +380,7 @@ export class StazioniToscanaComponent implements OnInit, OnDestroy {
     "roccastradapluvio": "GR", // Roccastrada pluvio
     "roccastradatsirt": "GR", // Roccastrada TSIRT
     "roccatederighi": "GR", // Roccatederighi
+    "rocchetta": "MS", // Rocchetta, SIR Toscana
     "ronta": "FI", // Ronta
     "rosignanoq": "LI", // Rosignano Q
     "sagatadelmugello": "FI", // S. Agata del Mugello
@@ -454,6 +456,8 @@ export class StazioniToscanaComponent implements OnInit, OnDestroy {
     "vallelunga": "LU", // Vallelunga
     "vallombrosa": "FI", // Vallombrosa
     "vallucciole": "AR", // Vallucciole
+    "vecchiastataleaurelia": "LI", // Vecchia statale Aurelia
+    "vecchiassaurelia": "LI", // Variante del nome
     "vecchiano": "PI", // Vecchiano
     "venturina": "LI", // Venturina
     "vergheto": "MS", // Vergheto
@@ -669,7 +673,7 @@ export class StazioniToscanaComponent implements OnInit, OnDestroy {
     this.provinciaSelezionata = 'Tutte';
     this.reteSelezionata = 'Tutte';
     this.ricercaStazione = '';
-    this.soloRecenti = false;
+    this.soloRecenti = true;
     this.ordinamento = 'quota-desc';
     this.aggiornaFiltri();
   }

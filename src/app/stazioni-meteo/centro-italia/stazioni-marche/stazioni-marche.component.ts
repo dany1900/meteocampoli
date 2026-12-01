@@ -35,7 +35,7 @@ export class StazioniMarcheComponent implements OnInit, OnDestroy {
   readonly urlMarche = this.locale ? '/assets/data/italiameteo-marche-snapshot.json' : this.endpoint;
   readonly urlMeteoNetwork = this.locale ? '/assets/data/italiameteo-mnw-snapshot.json' : this.endpoint;
   readonly province = provinceDellaRegione('Marche');
-  readonly sogliaMinuti = 120;
+  readonly sogliaMinuti = 180;
   readonly passoVisualizzazione = 24;
   readonly ordinamenti: Array<{ valore: OrdineMarche; etichetta: string }> = [
     { valore: 'quota-desc', etichetta: 'Altitudine: più alte prima' },
@@ -54,7 +54,7 @@ export class StazioniMarcheComponent implements OnInit, OnDestroy {
   ricercaStazione = '';
   provinciaSelezionata = 'Tutte';
   reteSelezionata: ReteMarche = 'Tutte';
-  soloRecenti = false;
+  soloRecenti = true;
   ordinamento: OrdineMarche = 'quota-desc';
   limiteVisualizzazione = 24;
   tutteLeStazioni: StazioneMarche[] = [];
@@ -400,7 +400,7 @@ export class StazioniMarcheComponent implements OnInit, OnDestroy {
     this.ricercaStazione = '';
     this.provinciaSelezionata = 'Tutte';
     this.reteSelezionata = 'Tutte';
-    this.soloRecenti = false;
+    this.soloRecenti = true;
     this.ordinamento = 'quota-desc';
     this.aggiornaFiltri();
   }

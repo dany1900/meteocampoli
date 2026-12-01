@@ -29,7 +29,7 @@ export class StazioniCampaniaComponent implements OnInit, OnDestroy {
   imageLoader = false;
   preventCache = Math.random();
   readonly locale = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-  readonly sogliaMinuti = 120;
+  readonly sogliaMinuti = 180;
   readonly passoVisualizzazione = 24;
   readonly province = provinceDellaRegione('Campania');
   // Associazioni per le postazioni DPCN Campania con provincia mancante nel feed.
@@ -257,7 +257,7 @@ export class StazioniCampaniaComponent implements OnInit, OnDestroy {
   provinciaSelezionata = 'Tutte';
   reteSelezionata: ReteFiltro = 'Tutte';
   ricercaStazione = '';
-  soloRecenti = false;
+  soloRecenti = true;
   ordinamento: Ordinamento = 'quota-desc';
   limiteVisualizzazione = this.passoVisualizzazione;
   caricamentoStazioni = false;
@@ -450,7 +450,7 @@ export class StazioniCampaniaComponent implements OnInit, OnDestroy {
     this.provinciaSelezionata = 'Tutte';
     this.reteSelezionata = 'Tutte';
     this.ricercaStazione = '';
-    this.soloRecenti = false;
+    this.soloRecenti = true;
     this.ordinamento = 'quota-desc';
     this.aggiornaFiltri();
   }

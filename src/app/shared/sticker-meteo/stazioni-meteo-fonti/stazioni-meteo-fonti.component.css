@@ -1,0 +1,568 @@
+
+/* =====================================================
+   METEO CAMPOLI - FONTI METEOROLOGICHE
+   BLUE COMMAND CENTER 1.2
+
+   - Massimo 3 colonne su tutti i dispositivi
+   - 2 colonne con due fonti
+   - 1 colonna con una fonte
+   - Grafica mobile compatta
+   ===================================================== */
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+/* =====================================================
+   PANNELLO PRINCIPALE
+   ===================================================== */
+
+.msf-panel {
+  position: relative;
+
+  width: 100%;
+
+  margin: 24px 0 30px;
+  padding: 22px 24px 16px;
+
+  border: 1px solid #397da4;
+  border-radius: 18px;
+
+  background: linear-gradient(
+    125deg,
+    #194c72 0%,
+    #276d92 100%
+  );
+
+  color: #edf8ff;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.14),
+    0 10px 22px rgba(18,64,101,.20);
+
+  font-family: inherit;
+}
+
+.msf-panel::after {
+  content: "";
+
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 80px;
+  height: 3px;
+
+  border-radius: 3px 3px 0 0;
+
+  background: #85c9e4;
+
+  opacity: .55;
+
+  pointer-events: none;
+}
+
+/* =====================================================
+   TITOLO
+   ===================================================== */
+
+.msf-heading {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+
+  border-bottom: 1px solid #ffffff25;
+
+  color: #d2edfc;
+
+  font-size: 21px !important;
+  font-weight: 850;
+
+  letter-spacing: .07em;
+
+  line-height: 1.3;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.msf-heading span {
+  font-size: inherit !important;
+  font-weight: inherit;
+}
+
+.msf-heading svg {
+  width: 27px;
+  height: 27px;
+
+  flex: 0 0 27px;
+
+  color: #aee3fa;
+}
+
+/* =====================================================
+   GRIGLIA FONTI
+
+   Tre colonne anche su smartphone.
+   ===================================================== */
+
+:host .msf-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  align-items: stretch;
+
+  gap: 10px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+/* UNA SOLA FONTE */
+
+.msf-grid > .msf-source:only-child {
+  grid-column: 1 / -1;
+}
+
+/* DUE FONTI */
+
+:host .msf-grid:has(> .msf-source:nth-child(2):last-child) {
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+}
+
+/* =====================================================
+   SINGOLA FONTE
+   ===================================================== */
+
+.msf-source {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  min-width: 0;
+
+  padding: 17px 15px;
+
+  border: 1px solid #8ec4e255;
+  border-radius: 11px;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff15,
+    #ffffff08
+  );
+
+  color: #edf8ff !important;
+
+  text-decoration: none !important;
+
+  box-shadow:
+    inset 0 1px 0 #ffffff15;
+
+  transition:
+    background .2s ease,
+    border-color .2s ease,
+    transform .2s ease,
+    box-shadow .2s ease;
+}
+
+/* =====================================================
+   ICONA RETE
+   ===================================================== */
+
+.msf-source-icon {
+  width: 30px;
+  height: 30px;
+
+  flex: 0 0 30px;
+
+  color: #a7dff7;
+}
+
+/* =====================================================
+   CONTENUTO FONTE
+   ===================================================== */
+
+.msf-source-content {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1 1 auto;
+
+  justify-content: center;
+
+  min-width: 0;
+
+  gap: 5px;
+
+  text-align: center;
+}
+
+/* NOME RETE */
+
+.msf-source-name {
+  color: #ffffff;
+
+  font-size: 21px !important;
+  font-weight: 850;
+
+  line-height: 1.25;
+
+  overflow-wrap: anywhere;
+}
+
+/* DESCRIZIONE RETE */
+
+.msf-source-description {
+  color: #c2e1f4;
+
+  font-size: 16px !important;
+  font-weight: 500;
+
+  line-height: 1.35;
+
+  overflow-wrap: anywhere;
+}
+
+/* COLLEGAMENTO ESTERNO */
+
+.msf-external-icon {
+  width: 19px;
+  height: 19px;
+
+  flex: 0 0 19px;
+
+  color: #b4e0f8;
+}
+
+/* =====================================================
+   INTERAZIONI
+   ===================================================== */
+
+@media (hover: hover) {
+
+  .msf-source:hover {
+    transform: translateY(-2px);
+
+    border-color: #a5e1ff;
+
+    background: #ffffff22;
+
+    box-shadow:
+      0 5px 12px #002a4b40;
+  }
+
+}
+
+.msf-source:focus-visible {
+  outline: 2px solid #b4eaff;
+  outline-offset: 3px;
+}
+
+/* =====================================================
+   INFORMAZIONI AGGIUNTIVE
+   ===================================================== */
+
+.msf-info {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  margin-top: 14px;
+  padding: 12px 14px;
+
+  border: 1px solid #ffffff17;
+  border-radius: 10px;
+
+  background: #092e4b40;
+
+  color: #d4eafa;
+
+  font-size: 19px !important;
+  font-weight: 500;
+
+  line-height: 1.4;
+
+  text-align: center;
+}
+
+.msf-info span {
+  font-size: inherit !important;
+}
+
+.msf-info svg {
+  width: 25px;
+  height: 25px;
+
+  flex: 0 0 25px;
+
+  color: #aee0fa;
+}
+
+/* =====================================================
+   FIRMA METEO CAMPOLI
+   ===================================================== */
+
+.msf-footer {
+  margin-top: 14px;
+  padding-top: 12px;
+
+  border-top: 1px solid #ffffff25;
+
+  text-align: center;
+}
+
+.msf-footer span {
+  color: #b4e0f8;
+
+  font-size: 19px !important;
+  font-weight: 900;
+
+  letter-spacing: .16em;
+
+  line-height: 1.3;
+}
+
+/* =====================================================
+   MOBILE / TABLET
+
+   Mantiene sempre tre colonne.
+   Icone sopra il nome della rete.
+   ===================================================== */
+
+@media (max-width: 900px),
+(hover: none) and (pointer: coarse) {
+
+  .msf-panel {
+    margin: 20px 0;
+    padding: 18px 14px 14px;
+
+    border-radius: 18px;
+  }
+
+  .msf-heading {
+    font-size: 28px !important;
+
+    gap: 9px;
+
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+  }
+
+  .msf-heading svg {
+    width: 30px;
+    height: 30px;
+
+    flex-basis: 30px;
+  }
+
+  :host .msf-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+    gap: 7px;
+  }
+
+  /* CARD VERTICALE */
+
+  .msf-source {
+    flex-direction: column;
+
+    justify-content: flex-start;
+
+    gap: 9px;
+
+    padding: 14px 7px 12px;
+
+    border-radius: 10px;
+  }
+
+  .msf-source-content {
+    width: 100%;
+
+    flex: 1 1 auto;
+
+    justify-content: flex-start;
+
+    gap: 7px;
+  }
+
+  .msf-source-name {
+    font-size: clamp(17px, 2.8vw, 26px) !important;
+
+    font-weight: 850;
+
+    line-height: 1.2;
+  }
+
+  .msf-source-description {
+    font-size: clamp(13px, 2.2vw, 20px) !important;
+
+    line-height: 1.3;
+  }
+
+  .msf-source-icon {
+    width: 34px;
+    height: 34px;
+
+    flex: 0 0 34px;
+  }
+
+  .msf-external-icon {
+    width: 22px;
+    height: 22px;
+
+    flex: 0 0 22px;
+
+    margin-top: auto;
+  }
+
+  .msf-info {
+    margin-top: 12px;
+
+    padding: 12px;
+
+    font-size: 23px !important;
+
+    line-height: 1.35;
+  }
+
+  .msf-info svg {
+    width: 26px;
+    height: 26px;
+
+    flex-basis: 26px;
+  }
+
+  .msf-footer {
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+
+  .msf-footer span {
+    font-size: 23px !important;
+  }
+
+}
+
+/* =====================================================
+   SMARTPHONE STRETTI
+
+   Sempre tre colonne, senza sovrapposizioni.
+   ===================================================== */
+
+@media (max-width: 480px) {
+
+  .msf-panel {
+    padding: 12px 7px;
+  }
+
+  .msf-heading {
+    font-size: 19px !important;
+
+    gap: 6px;
+  }
+
+  .msf-heading svg {
+    width: 22px;
+    height: 22px;
+
+    flex-basis: 22px;
+  }
+
+  :host .msf-grid {
+    gap: 4px;
+  }
+
+  .msf-source {
+    gap: 6px;
+
+    padding: 10px 4px 8px;
+
+    border-radius: 8px;
+  }
+
+  .msf-source-name {
+    font-size: 14px !important;
+
+    line-height: 1.25;
+  }
+
+  .msf-source-description {
+    font-size: 12px !important;
+
+    line-height: 1.3;
+  }
+
+  .msf-source-icon {
+    width: 25px;
+    height: 25px;
+
+    flex-basis: 25px;
+  }
+
+  .msf-external-icon {
+    width: 17px;
+    height: 17px;
+
+    flex-basis: 17px;
+  }
+
+  .msf-info {
+    gap: 7px;
+
+    padding: 10px 8px;
+
+    font-size: 16px !important;
+  }
+
+  .msf-info svg {
+    width: 20px;
+    height: 20px;
+
+    flex-basis: 20px;
+  }
+
+  .msf-footer span {
+    font-size: 18px !important;
+  }
+
+}
+
+/* =====================================================
+   ACCESSIBILITA
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .msf-source {
+    transition: none;
+  }
+
+}

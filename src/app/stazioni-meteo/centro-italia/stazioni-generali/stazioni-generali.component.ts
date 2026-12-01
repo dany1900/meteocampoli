@@ -1,7 +1,9 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { Subscription } from 'rxjs';
+import { Subscription, forkJoin, of } from 'rxjs';
+import { catchError, timeout } from 'rxjs/operators';
+import { caricaStazioniEcowitt, unisciStazioniEcowitt } from '../../../shared/sticker-meteo/ecowitt-stazioni.adapter';
 import { SEOService } from '../../../service/seoservice.service';
 import { UtiliyService } from '../../../service/utiliy.service';
 import { StazioneMeteoSticker, StazioniMeteoRisposta } from '../../../shared/sticker-meteo/sticker-meteo.model';
@@ -30,7 +32,7 @@ export class StazioniGeneraliComponent implements OnInit, OnDestroy {
   ogImage: string;
 
   readonly locale = ['localhost', '127.0.0.1'].includes(window.location.hostname);
-  readonly sogliaMinuti = 120;
+  readonly sogliaMinuti = 180;
   readonly passoVisualizzazione = 24;
   readonly regioni = Object.keys(PROVINCE_PER_REGIONE);
   readonly prefissiRegione: Record<string, string> = {
@@ -56,10 +58,11 @@ export class StazioniGeneraliComponent implements OnInit, OnDestroy {
     { valore: 'nome-desc', etichetta: 'Nome: Z–A' }
   ];
 
+  reteSelezionata = 'Tutte';
   regioneSelezionata = 'Tutte';
   provinciaSelezionata = 'Tutte';
   ricercaStazione = '';
-  soloRecenti = false;
+  soloRecenti = true;
   ordinamento: OrdineGenerali = 'quota-desc';
   limiteVisualizzazione = 24;
   stazioniVisibili: StazioneGenerali[] = [];
@@ -79,8 +82,8 @@ export class StazioniGeneraliComponent implements OnInit, OnDestroy {
 
   constructor(private seo: SEOService, protected router: Router,
               public utilityService: UtiliyService, private http: HttpClient) {
-    this.title = 'Stazioni Meteo MeteoNetwork Italia - Dati - Meteo Campoli';
-    this.description = 'Tutte le stazioni MeteoNetwork disponibili in Italia, con filtri per regione e provincia, temperature, piogge e ordinamento per altitudine.';
+    this.title = 'Stazioni Meteo Italia - MeteoNetwork ed Ecowitt - Dati - Meteo Campoli';
+    this.description = 'Stazioni MeteoNetwork in Italia e stazioni Ecowitt di Meteo Campoli, con filtri per regione e provincia, temperature, piogge e ordinamento per altitudine.';
     this.keywords = 'stazioni meteo Italia, MeteoNetwork, stazioni meteo per regione e provincia, temperature, altitudine, Meteo Campoli';
     // Mantieni qui l'URL canonico effettivo della rotta Generali se diverso.
     this.ogUrl = 'https://meteocampoli.altervista.org/stazioni-meteo/generali';
@@ -190,41 +193,52 @@ export class StazioniGeneraliComponent implements OnInit, OnDestroy {
     const params = this.locale ? undefined : new HttpParams()
       .set('rete', 'mnw').set('_', String(Date.now()));
     // Nessun parametro regione: servono TUTTE le stazioni MNW.
-    this.richiesta = this.http.get<RispostaMeteoNetwork>(url, { params }).subscribe({
-      next: risposta => {
-        this.caricamentoStazioni = false;
-        this.rispostaRicevuta = true;
-        if (!risposta || !Array.isArray(risposta.stazioni)) {
-          this.erroreStazioni = 'Risposta MeteoNetwork non valida.';
-          this.tutteLeStazioni = [];
-        } else {
-          const originali = risposta.stazioni.filter((s): s is StazioneGenerali => !!s && s.tipo === 'meteo')
-            .map(s => this.adattaStazione(s));
-          this.tutteLeStazioni = this.rimuoviDoppioni(originali);
-          this.duplicatiRimossi = originali.length - this.tutteLeStazioni.length;
-          this.avvisoStazioni = risposta.messaggio || '';
-          this.usaCacheObsoleta = !!risposta.cacheObsoleta;
-        }
+    this.rispostaRicevuta = false;
+    this.usaCacheObsoleta = false;
+    this.richiesta = forkJoin({
+      mnw: this.http.get<RispostaMeteoNetwork>(url, { params }).pipe(timeout(55000), catchError(() => of(null))),
+      ecowitt: caricaStazioniEcowitt(this.http)
+    }).subscribe({
+      next: ({ mnw, ecowitt }) => {
+        const valida = !!mnw && Array.isArray(mnw.stazioni);
+        const originali = mnw && valida ? mnw.stazioni.filter((s): s is StazioneGenerali => !!s && s.tipo === 'meteo').map(s => this.adattaStazione(s)) : [];
+        const uniche = this.rimuoviDoppioni(originali);
+        this.tutteLeStazioni = unisciStazioniEcowitt(uniche, ecowitt.stazioni, this.sogliaMinuti);
+        this.duplicatiRimossi = originali.length + ecowitt.stazioni.length - this.tutteLeStazioni.length;
+        this.usaCacheObsoleta = !!mnw?.cacheObsoleta;
+        this.avvisoStazioni = [mnw?.messaggio, !valida ? 'MeteoNetwork non disponibile' : '', ecowitt.errore].filter(Boolean).join(' · ');
+        this.erroreStazioni = !valida && !!ecowitt.errore ? 'Impossibile caricare le reti.' : '';
         this.aggiornaStatisticheRegioni();
         this.aggiornaStatisticheProvince();
         this.aggiornaFiltri();
+        this.caricamentoStazioni = false;
+        this.rispostaRicevuta = true;
       },
-      error: err => {
+      error: () => {
         this.caricamentoStazioni = false;
         this.rispostaRicevuta = true;
-        this.erroreStazioni = err?.error?.errore || 'Impossibile caricare MeteoNetwork.';
-        this.tutteLeStazioni = [];
-        this.aggiornaStatisticheRegioni();
-        this.aggiornaStatisticheProvince();
-        this.aggiornaFiltri();
+        this.erroreStazioni = 'Impossibile completare il caricamento.';
       }
     });
+  }
+
+  get conteggioEcowitt(): number { return this.stazioniFiltrate.filter(s => s.fonte === 'Ecowitt').length; }
+  get conteggioMeteoNetwork(): number { return this.stazioniFiltrate.filter(s => s.fonte === 'MeteoNetwork').length; }
+
+  cambiaRete(value: string): void {
+    this.reteSelezionata = ['Ecowitt', 'MeteoNetwork'].includes(value) ? value : 'Tutte';
+    this.regioneSelezionata = 'Tutte';
+    this.provinciaSelezionata = 'Tutte';
+    this.aggiornaStatisticheRegioni();
+    this.aggiornaStatisticheProvince();
+    this.aggiornaFiltri();
   }
 
   /** I conteggi vengono calcolati soltanto quando arrivano nuovi dati. */
   private aggiornaStatisticheRegioni(): void {
     const conteggi: Record<string, number> = {};
     for (const s of this.tutteLeStazioni) {
+      if (this.reteSelezionata !== 'Tutte' && s.fonte !== this.reteSelezionata) continue;
       const regione = this.regioneStazione(s);
       conteggi[regione] = (conteggi[regione] || 0) + 1;
     }
@@ -239,6 +253,7 @@ export class StazioniGeneraliComponent implements OnInit, OnDestroy {
     let nonDeterminate = 0;
     let totale = 0;
     for (const s of this.tutteLeStazioni) {
+      if (this.reteSelezionata !== 'Tutte' && s.fonte !== this.reteSelezionata) continue;
       if (this.regioneSelezionata !== 'Tutte' &&
         this.regioneStazione(s) !== this.regioneSelezionata) continue;
       totale++;
@@ -298,11 +313,12 @@ export class StazioniGeneraliComponent implements OnInit, OnDestroy {
     this.limiteVisualizzazione = this.passoVisualizzazione;
     const ricerca = this.normalizza(this.ricercaStazione);
     this.stazioniFiltrate = this.tutteLeStazioni.filter(s => {
+      if (this.reteSelezionata !== 'Tutte' && s.fonte !== this.reteSelezionata) return false;
       if (this.regioneSelezionata !== 'Tutte' && this.regioneStazione(s) !== this.regioneSelezionata) return false;
       if (this.provinciaSelezionata !== 'Tutte' &&
         (this.codiceProvincia(s) || 'ND') !== this.provinciaSelezionata) return false;
       if (this.soloRecenti && !this.isRecente(s)) return false;
-      if (ricerca && ![s.nome, s.comune, s.provincia, s.codiceStazione, this.regioneStazione(s)]
+      if (ricerca && ![s.nome, s.comune, s.provincia, s.codiceStazione, s.fonte, this.regioneStazione(s)]
         .some(v => this.normalizza(v).includes(ricerca))) return false;
       return true;
     }).map(s => ({ ...s, recente: this.isRecente(s) }));
@@ -311,11 +327,13 @@ export class StazioniGeneraliComponent implements OnInit, OnDestroy {
     this.aggiornaStazioniVisibili();
   }
   resetFiltri(): void {
+    this.reteSelezionata = 'Tutte';
     this.regioneSelezionata = 'Tutte';
     this.provinciaSelezionata = 'Tutte';
     this.ricercaStazione = '';
-    this.soloRecenti = false;
+    this.soloRecenti = true;
     this.ordinamento = 'quota-desc';
+    this.aggiornaStatisticheRegioni();
     this.aggiornaStatisticheProvince();
     this.aggiornaFiltri();
   }

@@ -1,101 +1,88 @@
 <div class="scroll-view"></div>
 
-<section class="mc-stazioni-live" aria-label="Stazioni MeteoNetwork Italia">
- <!-- <h2 class="title-micro-section">Stazioni MeteoNetwork in Italia</h2>
-  <p class="mc-description">Tutte le stazioni disponibili, ordinate inizialmente per altitudine, con filtri per regione e provincia.</p>
--->
-  <div class="mc-filtri">
-    <label>Cerca stazione
-      <input type="search" placeholder="Nome, località, provincia o codice"
-             [value]="ricercaStazione"
-             (input)="ricercaStazione = $any($event.target).value; aggiornaFiltri()">
-    </label>
-    <label>Regione
-      <select [value]="regioneSelezionata" (change)="cambiaRegione($any($event.target).value)">
-        <option value="Tutte">Tutte le regioni ({{ tutteLeStazioni.length }})</option>
-        <option *ngFor="let r of regioniDisponibili" [value]="r.nome">
-          {{ r.nome }} ({{ r.numero }})
-        </option>
-      </select>
-    </label>
-    <label>Provincia
-      <select [value]="provinciaSelezionata" (change)="cambiaProvincia($any($event.target).value)">
-        <option value="Tutte">Tutte le province ({{ totaleRegione }})</option>
-        <option *ngFor="let p of provinceDisponibili" [value]="p.codice">
-          {{ p.nome }} ({{ p.numero }})
-        </option>
-      </select>
-    </label>
-    <label class="mc-check">
-      <input type="checkbox" [checked]="soloRecenti"
-             (change)="soloRecenti = $any($event.target).checked; aggiornaFiltri()">
-      Solo rilievi entro {{ sogliaMinuti }} minuti
-    </label>
-  </div>
+<section class="mc-stazioni-live" aria-label="Stazioni Meteo Italia">
 
-  <div class="mc-filtri mc-filtri-misure">
-    <label>Ordina le stazioni
-      <select [value]="ordinamento" (change)="ordinamento = $any($event.target).value; aggiornaFiltri()">
-        <option *ngFor="let o of ordinamenti" [value]="o.valore">{{ o.etichetta }}</option>
-      </select>
-    </label>
-  </div>
+  <!-- FILTRI E RIEPILOGO CENTRALIZZATI -->
+  <app-stazioni-meteo-panel
+    [mostraFiltroProvincia]="true"
+    [mostraFiltroRegione]="true"
+    [mostraFiltroRete]="true"
+    placeholderRicerca="Nome, località, provincia o codice"
+    [ricercaStazione]="ricercaStazione"
+    [provinciaSelezionata]="provinciaSelezionata"
+    [regioneSelezionata]="regioneSelezionata"
+    [regioniDisponibili]="regioniDisponibili"
+    [totaleRegioni]="tutteLeStazioni.length"
+    [reteSelezionata]="reteSelezionata"
+    [retiDisponibili]="[{ valore: 'MeteoNetwork', etichetta: 'MeteoNetwork' }, { valore: 'Ecowitt', etichetta: 'Ecowitt · Meteo Campoli' }]"
+    [soloRecenti]="soloRecenti"
+    [sogliaMinuti]="sogliaMinuti"
+    [ordinamento]="ordinamento"
+    [provinceDisponibili]="provinceDisponibili"
+    [ordinamenti]="ordinamenti"
+    [mostraRiepilogo]="rispostaRicevuta || tutteLeStazioni.length > 0"
+    [totaleStazioni]="totaleRegione"
+    [numeroStazioniFiltrate]="stazioniFiltrate.length"
+    [numeroRecenti]="recenti"
+    [conteggiRete]="[{ nome: 'MeteoNetwork', numero: conteggioMeteoNetwork }, { nome: 'Ecowitt', numero: conteggioEcowitt }]"
+    [provinciaTesto]="nomeProvinciaSelezionata"
+    [ordinamentoTesto]="etichettaOrdinamento"
+    [caricamento]="caricamentoStazioni"
+    (ricercaChange)="ricercaStazione = $event; aggiornaFiltri()"
+    (provinciaChange)="cambiaProvincia($any($event))"
+    (reteChange)="cambiaRete($event)"
+    (regioneChange)="cambiaRegione($any($event))"
+    (soloRecentiChange)="soloRecenti = $event; aggiornaFiltri()"
+    (ordinamentoChange)="ordinamento = $any($event); aggiornaFiltri()"
+    (resetFiltri)="resetFiltri()"
+    (aggiornaDati)="caricaStazioni()">
+  </app-stazioni-meteo-panel>
 
-  <div class="mc-summary-panel" *ngIf="rispostaRicevuta || tutteLeStazioni.length">
-    <div class="mc-summary-main">
-      <span class="mc-summary-eyebrow">STAZIONI DISPONIBILI</span>
-      <div class="mc-summary-number">{{ stazioniFiltrate.length }}</div>
-      <div class="mc-summary-label">stazioni trovate</div>
-      <div class="mc-summary-subtitle">MeteoNetwork · {{ recenti }} recenti</div>
-    </div>
-    <div class="mc-summary-info">
-      <div class="mc-summary-tags">
-        <span class="mc-summary-tag"><strong>Regione:</strong> {{ regioneSelezionata === 'Tutte' ? 'Tutte le regioni' : regioneSelezionata }}</span>
-        <span class="mc-summary-tag"><strong>Provincia:</strong> {{ nomeProvinciaSelezionata }}</span>
-        <span class="mc-summary-tag"><strong>Rete:</strong> MeteoNetwork</span>
-        <span class="mc-summary-tag" *ngIf="soloRecenti"><strong>Rilievi:</strong> ultimi {{ sogliaMinuti }} minuti</span>
-        <span class="mc-summary-tag"><strong>Ordine:</strong> {{ etichettaOrdinamento }}</span>
-      </div>
-      <div class="mc-azioni">
-        <button type="button" class="mc-reset" (click)="resetFiltri()">Azzera filtri</button>
-        <button type="button" (click)="caricaStazioni()" [disabled]="caricamentoStazioni">
-          {{ caricamentoStazioni ? 'Aggiornamento...' : 'Aggiorna dati' }}
-        </button>
-      </div>
-    </div>
-  </div>
-
+  <!-- CARICAMENTO -->
   <app-meteo-loading
     [loading]="caricamentoStazioni"
-    rete="MeteoNetwork Italia"
+    rete="MeteoNetwork Italia · Ecowitt"
     descrizione="Recupero i dati disponibili e preparo le stazioni ordinate e filtrabili.">
   </app-meteo-loading>
-  <p class="mc-status-note mc-errore" *ngIf="erroreStazioni" role="alert">{{ erroreStazioni }}</p>
-  <div class="mc-info-note mc-info-note-warning" *ngIf="usaCacheObsoleta">
-    <span class="mc-info-note-title">Cache precedente</span>
-    Controlla l'ora reale della rilevazione su ogni scheda.
-  </div>
-  <div class="mc-info-note mc-info-note-local" *ngIf="locale">
-    <span class="mc-info-note-title">Modalità locale</span>
-    Snapshot storico: le rilevazioni potrebbero essere datate.
-  </div>
-  <p class="mc-status-note" *ngIf="rispostaRicevuta && !caricamentoStazioni && !stazioniFiltrate.length">
-    Nessuna stazione corrisponde ai filtri selezionati.
-  </p>
 
-  <div class="mc-sticker-grid" *ngIf="!caricamentoStazioni && stazioniVisibili.length">
-    <app-sticker-meteo *ngFor="let stazione of stazioniVisibili; trackBy: trackStazione"
-                       [stazione]="stazione" [sogliaMinuti]="sogliaMinuti">
-    </app-sticker-meteo>
-  </div>
-  <div class="mc-more" *ngIf="stazioniFiltrate.length > limiteVisualizzazione">
-    <button type="button" (click)="mostraAltre()">Mostra altre 24 stazioni</button>
-  </div>
-  <p class="mc-fonte">Fonte:
-    <a href="https://my.meteonetwork.it/" target="_blank" rel="noopener noreferrer">MeteoNetwork</a>
-    tramite <a href="https://meteohub.agenziaitaliameteo.it/app/maps/observations" target="_blank" rel="noopener noreferrer">MeteoHub</a>.
-    Ogni scheda riporta il timestamp della rilevazione disponibile.
-  </p>
+  <!-- AVVISI -->
+  <app-stazioni-meteo-status
+    [errore]="erroreStazioni"
+    [cacheObsoleta]="usaCacheObsoleta"
+    messaggioCache="Controlla l'ora reale della rilevazione su ogni scheda."
+    [locale]="locale"
+    [caricamento]="caricamentoStazioni"
+    [rispostaRicevuta]="rispostaRicevuta"
+    [numeroStazioni]="stazioniFiltrate.length"
+    [soloRecenti]="soloRecenti"
+    [sogliaMinuti]="sogliaMinuti"
+    messaggioLocale="Snapshot MeteoNetwork di test; Ecowitt richiesto al server.">
+  </app-stazioni-meteo-status>
+
+  <!-- STICKER E PAGINAZIONE -->
+  <app-sticker-meteo-list
+    *ngIf="!caricamentoStazioni && stazioniVisibili.length"
+    [stazioni]="stazioniVisibili"
+    [sogliaMinuti]="sogliaMinuti"
+    [totaleStazioni]="stazioniFiltrate.length"
+    [limiteVisualizzazione]="limiteVisualizzazione"
+    [dimensionePagina]="24"
+    [mostraPaginazione]="true"
+    [mostraConteggioPaginazione]="true"
+    (mostraAltre)="mostraAltre()">
+  </app-sticker-meteo-list>
+
+  <!-- FONTI -->
+  <app-stazioni-meteo-fonti
+    [fonti]="[
+      { nome: 'MeteoNetwork', url: 'https://my.meteonetwork.it/', descrizione: 'Rete di stazioni meteorologiche' },
+      { nome: 'MeteoHub', url: 'https://meteohub.agenziaitaliameteo.it/app/maps/observations', descrizione: 'Distribuzione delle osservazioni' },
+      { nome: 'Ecowitt · Meteo Campoli', url: 'https://meteocampoli.altervista.org/', descrizione: 'Stazioni Treo e Prato' }
+    ]"
+    descrizione="Ogni scheda riporta il timestamp della rilevazione disponibile."
+    [mostraFirma]="true">
+  </app-stazioni-meteo-fonti>
+
 </section>
 
 <!-- Il blocco storico non viene creato nel DOM finché non richiesto. -->
@@ -465,3 +452,4 @@
 
 
 </ng-container>
+

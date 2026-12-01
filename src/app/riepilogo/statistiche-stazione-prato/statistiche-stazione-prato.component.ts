@@ -1,4 +1,5 @@
-import {AfterViewInit, Component, OnInit, Renderer2, ViewChild} from '@angular/core';
+import {timeout} from 'rxjs/operators';
+import {AfterViewInit, Component, OnInit, OnDestroy, Renderer2, ViewChild} from '@angular/core';
 import {MatTableDataSource} from '@angular/material/table';
 import {MatPaginator, PageEvent} from '@angular/material/paginator';
 import {MatSort} from '@angular/material/sort';
@@ -9,15 +10,15 @@ import {UtiliyService} from '../../service/utiliy.service';
 import {HttpClient} from '@angular/common/http';
 import {StatisticheStazioneInterface} from './statistiche-stazione.interface';
 import {FileService} from '../../service/file.service';
-import {forkJoin} from 'rxjs';
+import {forkJoin, Subscription} from 'rxjs';
 import {map} from 'rxjs/operators';
+import {caricaAnnualiMisti} from '../statistiche-annuali.util';
 
 @Component({
   selector: 'statistiche-stazione-prato',
-  templateUrl: './statistiche-stazione-prato.component.html',
-  styleUrls: ['./statistiche-stazione-prato.component.css']
+  templateUrl: './statistiche-stazione-prato.component.html'
 })
-export class StatisticheStazionePratoComponent implements OnInit, AfterViewInit {
+export class StatisticheStazionePratoComponent implements OnInit, AfterViewInit, OnDestroy {
 
   title: string;
   description: string;
@@ -38,7 +39,9 @@ export class StatisticheStazionePratoComponent implements OnInit, AfterViewInit 
   @ViewChild('paginatorMese') paginator!: MatPaginator;
   @ViewChild('paginatorAnno') paginatorAnno!: MatPaginator;
 
-  @ViewChild('sortMese') sortMese!: MatSort;
+  @ViewChild('sortMese') set sortMese(value: MatSort) {
+    if (value) { this.dataSource.sort = value; }
+  }
   @ViewChild('sortAnno') sortAnno!: MatSort;
 
   public pageSize;
@@ -82,6 +85,104 @@ export class StatisticheStazionePratoComponent implements OnInit, AfterViewInit 
   availableYears: number;
   currentYearIndex: number;
 
+  // Configurazione della fonte mensile: da settembre 2026 incluso.
+  // Impostare ecowittAttivo a false per tornare ai CSV per tutti i mesi.
+  private readonly ecowittAttivo = true;
+  private readonly ecowittDalMese = 202609; // formato YYYYMM
+  fonteMese = '';
+  avvisoMese = '';
+  dettagliEcowitt = '';
+  private richiestaMese: Subscription;
+  private readonly endpointPrato = '/assets/php/ecowitt-prato-statistiche.php';
+
+  ngOnDestroy(): void {
+    if (this.richiestaMese) { this.richiestaMese.unsubscribe(); }
+  }
+
+  private usaEcowitt(): boolean {
+    const periodo = this.year * 100 + Number(this.month);
+    return this.ecowittAttivo && periodo >= this.ecowittDalMese;
+  }
+
+  private normalizzaRigaEcowitt(r: any, giorno: string): StatisticheStazioneInterface {
+    const val = (key: string): string => {
+      const v = r[key];
+      return v === null || v === undefined || v === '' || !Number.isFinite(Number(v)) ? null : String(v);
+    };
+    return {
+      giorno, tempMin: val('tempMin'), tempMax: val('tempMax'),
+      tempMedia: val('tempMedia'), ventoMax: val('ventoMax'),
+      umiditaMin: val('umiditaMin'), umiditaMax: val('umiditaMax'),
+      pressioneMin: val('pressioneMin'), pressioneMax: val('pressioneMax'),
+      pioggia: val('pioggia'), pioggiaMese: val('pioggiaMese'), pioggiaAnno: val('pioggiaAnno')
+    };
+  }
+
+  private loadEcowittMeseData(): void {
+    this.fonteMese = 'Archivio Ecowitt';
+    this.imageLoader = true;
+    this.isVisible = false;
+    this.arrResponse = [];
+    this.dataSource.data = [];
+    const anno = this.year;
+    const mese = Number(this.month);
+    const url = `${this.endpointPrato}?anno=${anno}&mese=${mese}&ngsw-bypass=1`;
+    this.richiestaMese = this.http.get<any>(url).subscribe({
+      next: (res) => {
+        if (!res || res.success !== true || Number(res.anno) !== anno ||
+          Number(res.mese) !== mese || !Array.isArray(res.giornalieri)) {
+          this.fallbackEcowitt('Risposta Ecowitt non valida.');
+          return;
+        }
+        if (!res.giornalieri.length) {
+          this.fallbackEcowitt('Nessuna giornata Ecowitt archiviata.');
+          return;
+        }
+        const giorni = res.giornalieri.slice().sort((a, b) => String(a.data).localeCompare(String(b.data)));
+        const righe: StatisticheStazioneInterface[] = giorni.map(r => Object.assign(
+          this.normalizzaRigaEcowitt(r, String(r.giorno).padStart(2, '0')),
+          { provvisorio: r.provvisorio === true }
+        ));
+        if (res.riepilogo && Number(res.riepilogo.giorniRiepilogo ?? res.riepilogo.giorniChiusiDisponibili) > 0) {
+          righe.push(this.normalizzaRigaEcowitt(res.riepilogo, 'Mensile'));
+        }
+        const mancanti = Array.isArray(res.giorniMancanti) ? res.giorniMancanti : [];
+        const incompleti = giorni.filter(r => !r.provvisorio && (Number(r.completezzaPercento) < 100 ||
+          (r.campioniParametri && Object.keys(r.campioniParametri).some(k =>
+            Number(r.campioniParametri[k]) < Number(r.campioniAttesi)))));
+        const senzaEstremi = giorni.filter(r => !r.provvisorio && r.estremiUfficiali !== true);
+        const cicli = Array.from(new Set(giorni.map(r => r.ciclo).filter(Boolean))).join(' / ');
+        const provvisorio = giorni.find(r => r.provvisorio === true);
+        this.dettagliEcowitt = `Risoluzione: ${cicli || 'n.d.'}`;
+        if (provvisorio) {
+          const ultimo = new Date(provvisorio.ultimoCampione || provvisorio.aggiornatoAlle);
+          this.dettagliEcowitt += (Number.isFinite(ultimo.getTime())
+            ? ' · Ultima rilevazione ' + ultimo.toLocaleTimeString('it-IT', {hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Rome'}) : '');
+        }
+        const note: string[] = [];
+        if (mancanti.length) { note.push('Giornate non archiviate: ' + mancanti.map(d => String(d).slice(-2)).join(', ')); }
+        if (incompleti.length) { note.push('Campioni incompleti: ' + incompleti.map(r => r.giorno).join(', ')); }
+        if (senzaEstremi.length) { note.push('Estremi ufficiali non disponibili: ' + senzaEstremi.map(r => r.giorno).join(', ')); }
+        // if (res.riepilogo && res.riepilogo.parziale) { note.push('Riepilogo mensile parziale.'); }
+        this.avvisoMese = note.join(' · ');
+        this.arrResponse = righe;
+        this.dataSource.data = righe;
+        this.yearMonth = anno;
+        this.currentPage = mese - 1;
+        this.imageLoader = false;
+        this.isVisible = true;
+      },
+      error: () => this.fallbackEcowitt('Archivio Ecowitt non raggiungibile.')
+    });
+  }
+
+  private fallbackEcowitt(messaggio: string): void {
+    this.avvisoMese = messaggio + ' Tentativo con CSV originale.';
+    this.dettagliEcowitt = '';
+    this.fonteMese = 'CSV originale (fallback)';
+    this.loadCSVOriginaleMeseData();
+  }
+
   constructor(private seo: SEOService, protected router: Router, public utilityService: UtiliyService, private http: HttpClient, public renderer: Renderer2,
               private fb: FormBuilder, private fileService: FileService) {
     this.title = 'Statistiche Stazione Loc.Prato - Meteo Campoli';
@@ -111,9 +212,13 @@ export class StatisticheStazionePratoComponent implements OnInit, AfterViewInit 
     this.loadCSVAnnoData();
   }
 
+  cambiaPeriodoStorico(data: Date): void {
+    this.dateControl.setValue(data);
+    this.filterData(data);
+  }
+
   ngAfterViewInit() {
-    this.dataSource.paginator = this.paginator;
-    this.dataSource.sort = this.sortMese;
+    this.dataSource.paginator = null;
 
     this.dataSourceAnno.paginator = this.paginatorAnno;
     this.dataSourceAnno.sort = this.sortAnno;
@@ -122,145 +227,64 @@ export class StatisticheStazionePratoComponent implements OnInit, AfterViewInit 
   // ==============================
 //  ANNO (riepilogo annuale)
 // ==============================
-  loadCSVAnnoData(): void {
+  notaAnnuale = '';
+
+  async loadCSVAnnoData(): Promise<void> {
     this.imageLoaderAnno = true;
     this.isVisibleAnno = false;
-
-    // IMPORTANT: reset per evitare duplicati quando ricarichi anno
-    this.arrResponseAnno = [];
-    this.dataSourceAnno.data = [];
-
-    this.csvAnnoPath = `assets/storico-prato/${this.year}.csv`;
-
-    this.fileService.getCSV(this.csvAnnoPath).subscribe({
-      next: (res) => {
-        this.csvDataAnno = this.fileService.parseCSV(res, ',');
-
-        let minTemperature = Infinity;
-        let maxTemperature = -Infinity;
-
-        let tempSum = 0;
-        let tempCount = 0;
-
-        let windMax = 0;
-
-        let minUr = Infinity;
-        let maxUr = -Infinity;
-
-        let minPress = Infinity;
-        let maxPress = -Infinity;
-
-        let maxPioggiaGiornaliera = 0;
-
-        for (const row of this.csvDataAnno) {
-          const temp = parseFloat(row['Temperatura esterna(℃)']);
-          if (!Number.isNaN(temp)) {
-            minTemperature = Math.min(minTemperature, temp);
-            maxTemperature = Math.max(maxTemperature, temp);
-            tempSum += temp;
-            tempCount++;
-          }
-
-          const wind = parseFloat(row['Raffica(km/h)']) || 0;
-          windMax = Math.max(windMax, wind);
-
-          const ur = parseFloat(row['Umidità esterna(%)']);
-          if (!Number.isNaN(ur)) {
-            minUr = Math.min(minUr, ur);
-            maxUr = Math.max(maxUr, ur);
-          }
-
-          const stationPress = parseFloat(row['Pressione ass.(hpa)']);
-          if (!Number.isNaN(stationPress)) {
-            const sea = this.calculateSeaLevelPressure(stationPress, 586);
-            if (!Number.isNaN(sea)) {
-              minPress = Math.min(minPress, sea);
-              maxPress = Math.max(maxPress, sea);
-            }
-          }
-
-          const pioggiaGiornaliera = parseFloat(row['Piog. Giorno(mm)']) || 0;
-          maxPioggiaGiornaliera = Math.max(maxPioggiaGiornaliera, pioggiaGiornaliera);
-        }
-
-        // Edge-cases: file vuoto / tutto NaN
-        const annualAvg = tempCount ? (tempSum / tempCount).toFixed(1) : null;
-        const tempMinOut = minTemperature !== Infinity ? minTemperature.toFixed(1) : null;
-        const tempMaxOut = maxTemperature !== -Infinity ? maxTemperature.toFixed(1) : null;
-
-        const urMinOut = minUr !== Infinity ? minUr.toFixed(0) : null;
-        const urMaxOut = maxUr !== -Infinity ? maxUr.toFixed(0) : null;
-
-        const pressMinOut = minPress !== Infinity ? minPress.toFixed(1) : null;
-        const pressMaxOut = maxPress !== -Infinity ? maxPress.toFixed(1) : null;
-
-        const rainYear =
-          this.csvDataAnno?.length
-            ? (this.csvDataAnno[this.csvDataAnno.length - 1]['Pioggia annuale(mm)'] ?? null)
-            : null;
-
-        this.arrResponseAnno.push({
-          anno: this.today.getFullYear().toString(),
-          tempMin: tempMinOut,
-          tempMax: tempMaxOut,
-          tempMedia: annualAvg,
-          ventoMax: windMax ? windMax.toFixed(0) : '0',
-          umiditaMax: urMaxOut,
-          umiditaMin: urMinOut,
-          pressioneMax: pressMaxOut,
-          pressioneMin: pressMinOut,
-          pioggiaMaxEvento: maxPioggiaGiornaliera.toFixed(1),
-          pioggia: rainYear
-        });
-        this.arrResponseAnno.push({
-          anno: '2025',
-          tempMin: '-5.0',
-          tempMax: '36.0',
-          tempMedia: '13.2',
-          ventoMax: '67',
-          // umiditaMax: urMaxOut,
-          // umiditaMin: urMinOut,
-          pressioneMax: '1030.1',
-          pressioneMin: '994.4',
-          pioggiaMaxEvento: '71.2',
-          pioggia: '1260.4'
-        });
-        this.arrResponseAnno.push({
-          anno: '2024',
-          tempMin: '-4.1',
-          tempMax: '36.7',
-          tempMedia: '13.7',
-          ventoMax: '62',
-          // umiditaMax: urMaxOut,
-          // umiditaMin: urMinOut,
-          pressioneMax: '1033.2',
-          pressioneMin: '989.2',
-          pioggiaMaxEvento: '58.3',
-          pioggia: '1190.3'
-        });
-
-
-        this.dataSourceAnno.data = this.arrResponseAnno;
-
-        // paginator anno (se lo usi come “fake pager”) – qui non forzo length
-        this.imageLoaderAnno = false;
-        this.isVisibleAnno = true;
-        this.utilityService.scrollToSpecifyPosition();
+    const storici: StatisticheStazioneInterface[] = [
+      {
+        anno: '2025',
+        tempMin: '-5.0',
+        tempMax: '36.0',
+        tempMedia: '13.2',
+        ventoMax: '67',
+        // umiditaMax: urMaxOut,
+        // umiditaMin: urMinOut,
+        pressioneMax: '1030.1',
+        pressioneMin: '994.4',
+        pioggiaMaxEvento: '71.2',
+        pioggia: '1260.4'
       },
-      error: () => {
-        // fallback: nessun file per quell’anno
-        this.dataSourceAnno.data = [];
-        this.arrResponseAnno = [];
-
-        if (this.paginatorAnno) {
-          this.paginatorAnno.length = 0;
-        }
-
-        this.imageLoaderAnno = false;
-        this.isVisibleAnno = true;
-        this.utilityService.scrollToSpecifyPosition();
+      {
+        anno: '2024',
+        tempMin: '-4.1',
+        tempMax: '36.7',
+        tempMedia: '13.7',
+        ventoMax: '62',
+        // umiditaMax: urMaxOut,
+        // umiditaMin: urMinOut,
+        pressioneMax: '1033.2',
+        pressioneMin: '989.2',
+        pioggiaMaxEvento: '58.3',
+        pioggia: '1190.3'
       }
-    });
+    ];
+    // Gli anni fissi restano disponibili anche se il server non risponde.
+    this.arrResponseAnno = storici;
+    this.dataSourceAnno.data = storici;
+    try {
+      const risultato = await caricaAnnualiMisti({
+        stazione: 'prato',
+        attivo: this.ecowittAttivo,
+        dalMese: this.ecowittDalMese,
+        storici,
+        leggiCsv: async anno => {
+          const testo = await this.fileService.getCSV(`assets/storico-prato/${anno}.csv`).pipe(timeout(20000)).toPromise();
+          return this.fileService.parseCSV(testo, ',');
+        },
+        leggiApi: (anno, mese) => this.http.get<any>(`${this.endpointPrato}?anno=${anno}&mese=${mese}&ngsw-bypass=1`).pipe(timeout(10000)).toPromise(),
+        pressione: x => this.calculateSeaLevelPressure(x, 586)
+      });
+      this.arrResponseAnno = risultato.righe;
+      this.dataSourceAnno.data = risultato.righe;
+      this.notaAnnuale = risultato.nota;
+    } catch {
+      this.notaAnnuale = 'Aggiornamento annuale non disponibile. Anni storici conservati.';
+    } finally {
+      this.imageLoaderAnno = false;
+      this.isVisibleAnno = true;
+    }
   }
 
 
@@ -268,6 +292,20 @@ export class StatisticheStazionePratoComponent implements OnInit, AfterViewInit 
 //  MESE (riepilogo giornaliero + riga Mensile)
 // ==============================
   loadCSVMeseData(): void {
+    if (this.richiestaMese) { this.richiestaMese.unsubscribe(); }
+    this.avvisoMese = '';
+    this.dettagliEcowitt = '';
+    this.yearMonth = this.year;
+    this.dataSource.paginator = null;
+    if (this.usaEcowitt()) {
+      this.loadEcowittMeseData();
+    } else {
+      this.fonteMese = 'CSV originale';
+      this.loadCSVOriginaleMeseData();
+    }
+  }
+
+  private loadCSVOriginaleMeseData(): void {
     this.imageLoader = true;
     this.isVisible = false;
 
@@ -304,7 +342,7 @@ export class StatisticheStazionePratoComponent implements OnInit, AfterViewInit 
     let monthTempSum = 0;
     let monthTempCount = 0;
 
-    this.fileService.getCSV(this.csvUrlMese).subscribe({
+    this.richiestaMese = this.fileService.getCSV(this.csvUrlMese).subscribe({
       next: (csvText) => {
         this.csvDataMese = this.fileService.parseCSV(csvText, ',');
 
@@ -315,7 +353,7 @@ export class StatisticheStazionePratoComponent implements OnInit, AfterViewInit 
           }
 
           // Filtra per mese selezionato (dovrebbe già essere così, ma teniamolo)
-          if (dateObj.getMonth() !== this.dateControl.value.getMonth()) {
+          if (dateObj.getMonth() !== Number(this.month) - 1 || dateObj.getFullYear() !== this.year) {
             continue;
           }
 
@@ -463,12 +501,12 @@ export class StatisticheStazionePratoComponent implements OnInit, AfterViewInit 
 
         // Se il paginator lo usi come “cambio mese”:
         // pageIndex deve essere 0..11 (mese)
-        this.currentPage = this.dateControl.value.getMonth();
+        this.currentPage = Number(this.month) - 1;
 
         // Se vuoi: abilita frecce solo quando esiste file mese:
         if (this.paginator) {
           // lunghezza 12 pagine (mesi)
-          this.paginator.length = 12;
+          this.paginator.length = 3;
         }
 
         this.imageLoader = false;
@@ -481,7 +519,7 @@ export class StatisticheStazionePratoComponent implements OnInit, AfterViewInit 
         this.dataSource.data = [];
 
         if (this.paginator) {
-          this.paginator.length = 12; // mantieni comunque 12 mesi
+          this.paginator.length = 3; // mantieni comunque 12 mesi
         }
 
         this.imageLoader = false;
@@ -625,22 +663,19 @@ export class StatisticheStazionePratoComponent implements OnInit, AfterViewInit 
 
   // Quando viene selezionato un anno
   chosenYearHandler(normalizedYear: Date, datepicker: any) {
-    const ctrlValue = this.dateControl.value;
-    ctrlValue.setFullYear(normalizedYear.getFullYear());
+    const ctrlValue = new Date(normalizedYear.getFullYear(), this.dateControl.value.getMonth(), 1);
     this.dateControl.setValue(ctrlValue);
   }
 
   // Quando viene selezionato un anno
   chosenYearHandlerAnnuale(normalizedYear: Date, datepicker: any) {
-    const ctrlValue = this.dateControl.value;
-    ctrlValue.setFullYear(normalizedYear.getFullYear());
+    const ctrlValue = new Date(normalizedYear.getFullYear(), this.dateControl.value.getMonth(), 1);
     this.dateControl.setValue(ctrlValue);
   }
 
   // Quando viene selezionato un mese
   chosenMonthHandler(normalizedMonth: Date, datepicker: any) {
-    const ctrlValue = this.dateControl.value;
-    ctrlValue.setMonth(normalizedMonth.getMonth());
+    const ctrlValue = new Date(normalizedMonth.getFullYear(), normalizedMonth.getMonth(), 1);
     this.dateControl.setValue(ctrlValue);
     datepicker.close();  // Chiude il selettore
   }
@@ -712,9 +747,7 @@ export class StatisticheStazionePratoComponent implements OnInit, AfterViewInit 
     // IMPORTANTISSIMO: rimetti il paginator al centro (così frecce sempre attive)
     // setTimeout per evitare ExpressionChangedAfterItHasBeenChecked
     setTimeout(() => {
-      this.paginator.pageIndex = 1;
-      // forza update UI (alcune versioni material lo richiedono)
-      this.paginator._changePageSize(this.paginator.pageSize);
+      if (this.paginator) { this.paginator.pageIndex = 1; }
     });
   }
 
