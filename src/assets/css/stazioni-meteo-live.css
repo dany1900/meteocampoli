@@ -120,7 +120,7 @@
   background: #1769aa;
   color: #fff;
   font-size: 17px;
-  font-weight: 800;
+  font-weight: 700;
   cursor: pointer;
 }
 
@@ -171,7 +171,7 @@
 .mc-summary-eyebrow {
   display: block;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: .09em;
   color: #67849b;
 }
@@ -187,7 +187,7 @@
 
 .mc-summary-label {
   font-size: 21px;
-  font-weight: 800;
+  font-weight: 700;
   color: #244d6b;
 }
 
@@ -238,7 +238,7 @@
   border: 0;
   border-radius: 9px;
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 700;
   cursor: pointer;
   background: #1769aa;
   color: #fff;
@@ -284,7 +284,7 @@
   padding: 4px 10px;
   background: rgba(255, 255, 255, .72);
   border-radius: 999px;
-  font-weight: 800;
+  font-weight: 700;
   font-size: 13px;
   white-space: nowrap;
 }
@@ -353,7 +353,7 @@
     flex: 1 1 100%;
     min-width: 0;
     font-size: 23px;
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1.3;
   }
 
@@ -524,7 +524,7 @@
 .mc-stazioni-live .mc-filtri label {
   gap: 9px;
   font-size: clamp(15px, 1.3vw, 18px);
-  font-weight: 760;
+  font-weight: 700;
   color: #315873;
 }
 .mc-stazioni-live .mc-filtri select,
@@ -608,7 +608,7 @@
 .mc-stazioni-live .mc-summary-eyebrow {
   font-size: 12px;
   letter-spacing: .15em;
-  font-weight: 850;
+  font-weight: 700;
   color: #5c839d;
 }
 .mc-stazioni-live .mc-summary-number {
@@ -797,7 +797,7 @@
 /* ==========================================================
    RIPRISTINO DIMENSIONI FONT ORIGINALI (richiesta utente)
    Solo tipografia: mantiene la nuova grafica Atmosphere UI.
-   Non tocca lo sticker-ecowitt.component.css.
+   Non tocca lo radiosondaggi-sintesi.component.css.
    ========================================================== */
 .mc-stazioni-live .mc-description,
 .mc-stazioni-live .mc-fonte { font-size:19px; }
@@ -1181,16 +1181,7 @@
 
 /* Titolo delle pagine: azzurro, grassetto, non corsivo.
    Il foglio viene importato globalmente una sola volta. */
-h1.header-macro-section,
-h2.title-micro-section {
-  font-style: normal !important;
-  font-size: 27px !important;
-  font-weight: 800 !important;
-  line-height: 1.35 !important;
-  text-align: center !important;
-  color: #287fbd !important;
-  text-shadow: 0 1px 0 rgba(255,255,255,.48);
-}
+
 
 /* I riquadri non devono tagliare i controlli quando il testo cresce. */
 :is(.mc-stazioni-live, .mc-stazioni-live > :where(app-stazioni-meteo-panel)) > .mc-filtri:not(.mc-filtri-misure),
@@ -1211,15 +1202,7 @@ h2.title-micro-section {
 
 /* Correzione mobile anche su dispositivi touch con viewport virtuale largo. */
 @media (max-width: 900px), (hover: none) and (pointer: coarse) {
-  h1.header-macro-section,
-  h2.title-micro-section {
-    font-size: 36px !important;
-    font-weight: 800 !important;
-    font-style: normal !important;
-    padding-left: 10px;
-    padding-right: 10px;
-    overflow-wrap: break-word;
-  }
+
 
   /* Ogni filtro ha la propria riga: niente ricerca o regioni compresse. */
   :is(.mc-stazioni-live, .mc-stazioni-live > :where(app-stazioni-meteo-panel)) > .mc-filtri:not(.mc-filtri-misure) {
@@ -1526,7 +1509,7 @@ h2.title-micro-section {
   color: #fff1dc !important;
 
   font-size: 21px !important;
-  font-weight: 850;
+  font-weight: 700;
 
   line-height: 1.3;
   text-align: left;
@@ -1666,7 +1649,7 @@ h2.title-micro-section {
   color: #ffe0ad;
 
   font-size: 15px;
-  font-weight: 900;
+  font-weight: 700;
 
   letter-spacing: .06em;
 
@@ -1827,4 +1810,68 @@ h2.title-micro-section {
     transition: none;
   }
 
+}
+
+
+/* V5.2 - Solo estetica, tipografia originale */
+html body .mc-stazioni-live {color:#eaf4fc;}
+html body .mc-stazioni-live .mc-filtri {background:linear-gradient(145deg,#285b7b,#1d415b) !important;border-color:#73aac9 !important;box-shadow:none !important;}
+html body .mc-stazioni-live .mc-filtri label {color:#edf6ff !important;font-weight:700 !important;}
+html body .mc-stazioni-live .mc-filtri :is(select,input[type=search],input[type=number]) {background:#e6f4fb !important;color:#17364e !important;border:1px solid #82a9c2 !important;}
+html body .mc-stazioni-live .mc-summary-panel {background:linear-gradient(125deg,#1b3c54,#24516a) !important;border:1px solid #6496b3 !important;border-radius:14px;box-shadow:none !important;}
+html body .mc-stazioni-live .mc-summary-panel::before {background:linear-gradient(90deg,transparent,#82cee9,transparent);}
+html body .mc-stazioni-live .mc-summary-number {color:#ffe1a0 !important;font-weight:700 !important;}
+html body .mc-stazioni-live .mc-summary-eyebrow,html body .mc-stazioni-live .mc-summary-label {color:#fff !important;}
+html body .mc-stazioni-live .mc-summary-subtitle {color:#d4e5f2 !important;overflow-wrap:anywhere;}
+html body .mc-stazioni-live .mc-summary-tag {background:#2b526b !important;border-color:#739bb4 !important;color:#e3f0fa !important;border-radius:7px;}
+html body .mc-stazioni-live .mc-summary-info .mc-azioni button {font-weight:700 !important;}
+html body .mc-stazioni-live .mc-summary-info .mc-azioni button:not(.mc-reset) {background:linear-gradient(180deg,#c8efff,#8dcfe9) !important;color:#102d45 !important;border-color:#a6d9ed !important;}
+html body .mc-stazioni-live .mc-summary-info .mc-azioni .mc-reset {background:#284e67 !important;color:#edf6ff !important;border-color:#82acc5 !important;}
+html body .mc-stazioni-live :is(.mc-description,.mc-fonte,.mc-toolbar,.mc-filtri-spiegazione) {color:#c6dcec !important;}
+html body .mc-stazioni-live .mc-fonte a {color:#a5eaff !important;}
+html body .mc-stazioni-live .mc-avviso {color:#ffe1a0 !important;}
+
+
+/* V5.3 - disponibilità reti, pannello diagnostico comprimibile.
+   Solo le nuove classi: tipografia e layout esistenti invariati. */
+.mc-stazioni-live .mc-network-diagnostics {
+  --mc-diag-title: 20px;
+  --mc-diag-text: 18px;
+  --mc-diag-icon: 25px;
+  box-sizing: border-box;
+  width: 100%; min-width: 0;
+  margin: 12px 0 16px;
+  border: 1px solid #587b94;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #20394e, #11283d);
+  color: #e8f4fc;
+}
+.mc-stazioni-live .mc-network-diagnostics-summary {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px; cursor: pointer; list-style: none;
+  min-height: 56px; box-sizing: border-box;
+}
+.mc-stazioni-live .mc-network-diagnostics-summary::-webkit-details-marker { display: none; }
+.mc-stazioni-live .mc-network-diagnostics-summary::marker { content: ''; }
+.mc-stazioni-live .mc-network-diagnostics-summary:focus-visible { outline: 2px solid #8ceaff; outline-offset: -3px; border-radius: 10px; }
+.mc-stazioni-live .mc-network-diagnostics-icon,
+.mc-stazioni-live .mc-network-diagnostics-chevron {
+  width: var(--mc-diag-icon); height: var(--mc-diag-icon); flex: 0 0 var(--mc-diag-icon);
+}
+.mc-stazioni-live .mc-network-diagnostics-icon { color: #ffce80; }
+.mc-stazioni-live .mc-network-diagnostics-chevron { color: #9cddf5; }
+.mc-stazioni-live .mc-network-diagnostics[open] .mc-network-diagnostics-chevron { transform: rotate(180deg); }
+.mc-stazioni-live .mc-network-diagnostics-heading { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; gap: 4px; text-align: left; }
+html body .mc-stazioni-live .mc-network-diagnostics-heading strong { font-size: var(--mc-diag-title) !important; color: #f5fbff !important; font-weight: 700 !important; line-height: 1.25; }
+html body .mc-stazioni-live .mc-network-diagnostics-heading span,
+html body .mc-stazioni-live .mc-network-diagnostics-body p { font-size: var(--mc-diag-text) !important; color: #c6dcec !important; font-weight: 400 !important; line-height: 1.5; text-align: left !important; }
+.mc-stazioni-live .mc-network-diagnostics-body { padding: 12px 16px 16px; border-top: 1px solid #587b9470; }
+.mc-stazioni-live .mc-network-diagnostics-body p { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 1025px) and (orientation: portrait) {
+  .mc-stazioni-live .mc-network-diagnostics { --mc-diag-title: clamp(20px, 3.2vw, 30px); --mc-diag-text: clamp(18px, 2.8vw, 26px); --mc-diag-icon: 28px; }
+  .mc-stazioni-live .mc-network-diagnostics-summary { min-height: 60px; padding: 14px 12px; }
+}
+@media (max-width: 480px) {
+  .mc-stazioni-live .mc-network-diagnostics { --mc-diag-title: 19px; --mc-diag-text: 17px; --mc-diag-icon: 22px; }
+  .mc-stazioni-live .mc-network-diagnostics-summary { gap: 8px; padding: 12px 10px; }
 }

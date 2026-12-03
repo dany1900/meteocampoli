@@ -1,0 +1,10 @@
+/* METEO CAMPOLI - WEBCAM UMBRIA
+   Grafica gestita dal componente condiviso
+   radiosondaggi-sintesi.component.css
+*/
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}

@@ -1,185 +1,345 @@
-import {AfterViewInit, Component, OnInit, Renderer2, ViewChild} from '@angular/core';
-import {SEOService} from '../../service/seoservice.service';
-import {Router} from '@angular/router';
-import {UtiliyService} from '../../service/utiliy.service';
-import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
-import {TerremotiResponse} from '../terremoti.interface';
-import {MatTableDataSource} from '@angular/material/table';
-import {MatPaginator, PageEvent} from '@angular/material/paginator';
-import {MatSort} from '@angular/material/sort';
-import {FormControl, FormGroup} from '@angular/forms';
-import {formatDate} from '@angular/common';
-
+import { Component, OnInit, OnDestroy, Renderer2, ViewChild } from '@angular/core';
+import { SEOService } from '../../service/seoservice.service';
+import { Router } from '@angular/router';
+import { UtiliyService } from '../../service/utiliy.service';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { TerremotiResponse } from '../terremoti.interface';
+import { MatTableDataSource } from '@angular/material/table';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
+import { formatDate } from '@angular/common';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'terremoti-italia',
   templateUrl: './terremoti-italia.component.html',
   styleUrls: ['./terremoti-italia.component.css']
 })
-export class TerremotiItaliaComponent implements OnInit, AfterViewInit {
-  title: string;
-  description: string;
-  keywords: string;
-  ogUrl: string;
-  ogImage: string;
+export class TerremotiItaliaComponent implements OnInit, OnDestroy {
+  title = 'Terremoti Elenco Italia - Meteo Campoli';
+  description = 'Monitoraggio degli eventi sismici in Italia e ricerca terremoti INGV per data, magnitudo e profondità.';
+  keywords = 'terremoti meteo campoli, lista terremoti, ultimi terremoti campoli, terremoti campoli appennino, ultimo terremoto campoli, lista terremoti campoli appennino, elenco terremoti in italia, lista ultimi terremoti, lista terremoti ingv aggiornata, elenco sismico italiano, iside terremoti, iside lista terremoti, elenco scosse terremoto, terremoti elenco, ingv lista terremoti iside, meteo terremoti altervista, istituto nazionale geofisica e vulcanologia lista terremoti, lista terremoti italia, elenco terremoti italia, elenco terremoti, lista terremoti qualsiasi magnitudo, bollettino terremoti, terremoti mondo';
+  ogUrl = 'www.meteocampoli.altervista.org/terremoti/italia';
+  ogImage = '';
+
+  readonly giorniDefault = 10;
+  readonly magnitudoDefault = 2;
+  readonly periodiRapidi = [1, 7, 10, 30, 60];
+
   imageLoader = true;
+  isVisible = true;
+  caricamento = false;
+  errore = '';
+  ricercaEffettuata = false;
+
   arrResponse: TerremotiResponse[] = [];
   displayedColumns: string[] = ['dataOra', 'profondita', 'zona', 'magnitudo'];
-  dataSource = new MatTableDataSource<TerremotiResponse>(this.arrResponse);
-  isVisible = false;
-  @ViewChild(MatPaginator, {static: false}) paginator: MatPaginator;
-  @ViewChild(MatSort) set matSort(sort: MatSort) {
-    if (!this.dataSource.sort) {
+  dataSource = new MatTableDataSource<TerremotiResponse>([]);
+
+  pageSize = 40;
+  currentPage = 0;
+  totalSize = 0;
+  pageEvent!: PageEvent;
+
+  dataInizio = '';
+  dataFine = '';
+  dataMassima = '';
+  magnitudoMinima = String(this.magnitudoDefault);
+  magnitudoMassima = '';
+  profonditaMinima = '';
+  profonditaMassima = '';
+  periodoSelezionato = this.giorniDefault;
+  filtroTestuale = '';
+
+  private richiesta?: Subscription;
+  private paginatorRef?: MatPaginator;
+  private tempiEvento = new WeakMap<TerremotiResponse, number>();
+
+  @ViewChild(MatPaginator)
+  set paginator(paginator: MatPaginator) {
+    this.paginatorRef = paginator;
+    if (paginator) {
+      this.dataSource.paginator = paginator;
+    }
+  }
+
+  @ViewChild(MatSort)
+  set matSort(sort: MatSort) {
+    if (sort) {
       this.dataSource.sort = sort;
     }
   }
 
-  public pageSize = 40;
-  public currentPage = 0;
-  public totalSize = 0;
-  pageEvent: PageEvent;
-  magnitudos: number[] = [
-    1, 2, 3, 4, 5, 6, 7
-  ];
-  selectedMagnitudo = this.magnitudos;
-  terremotiFormGroup: FormGroup;
-
-  constructor(private seo: SEOService, protected router: Router, public utilityService: UtiliyService, private http: HttpClient, public renderer: Renderer2) {
-    this.title = 'Terremoti Elenco Italia - Meteo Campoli';
-    this.description = 'Riepilogo delle ultime rilevazioni dei terremoti. Possibilita di accedere a tutte le statistiche mediante indirizzamento. Mappa pericolosità sismica. Focus sull\'Italia';
-    this.keywords = 'terremoti meteo campoli, lista terremoti, ultimi terremoti campoli, terremoti campoli appennino, ultimo terremoto campoli, lista terremoti campoli appennino,elenco terremoti in italia, lista ultimi terremoti,lista terremoti ingv aggiornata,elenco sismico italiano,iside terremoti,iside lista terremoti,elenco scosse terremoto,terremoti elenco,ingv lista terremoti iside,meteo terremoti altervista,istituto nazionale geofisica e vulcanologia lista terremoti,lista terremoti italia,elenco terremoti italia,elenco terremoti,lista terremoti qualsiasi magnitudo,bollettino terremoti';
-    this.ogUrl = 'www.meteocampoli.altervista.org/terremoti/italia';
-    this.ogImage = '';
+  constructor(
+    private seo: SEOService,
+    protected router: Router,
+    public utilityService: UtiliyService,
+    private http: HttpClient,
+    public renderer: Renderer2
+  ) {
     this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
     this.seo.cleanCanonicalUrl();
     this.seo.setCanonicalURL();
-    this.tabellaTerremoti(null, null, null, null);
   }
 
-  ngOnInit() {
-    this.dataSource.paginator = this.paginator;
-    this.utilityService.scrollToSpecifyPosition();
-    this.initForm();
+  ngOnInit(): void {
+    this.configuraTabella();
+    this.ripristinaFiltri();
+    try {
+      this.utilityService.scrollToSpecifyPosition();
+    } catch (error) {
+      console.warn('[TERREMOTI ITALIA] Errore scroll:', error);
+    }
   }
 
-  ngAfterViewInit() {
-    this.dataSource.paginator = this.paginator;
+  ngOnDestroy(): void {
+    if (this.richiesta) {
+      this.richiesta.unsubscribe();
+    }
   }
 
-  toggleClass(event: any, classe: string) {
-    const hasClass = event.target.classList.contains(classe);
-    if (hasClass) {
+  get totaleFiltrato(): number {
+    return this.dataSource.filteredData.length;
+  }
+
+  private configuraTabella(): void {
+    this.dataSource.sortingDataAccessor = (element, colonna): string | number => {
+      switch (colonna) {
+        case 'dataOra': return this.tempiEvento.get(element) || 0;
+        case 'magnitudo': return Number(element.magnitudo) || 0;
+        case 'profondita': return Number(element.profondita) || 0;
+        case 'zona': return String(element.zona || '').toLowerCase();
+        default: return '';
+      }
+    };
+    this.dataSource.filterPredicate = (element, filtro): boolean => {
+      return [element.zona, element.dataOra, element.magnitudo, element.profondita]
+        .join(' ').toLowerCase().indexOf(filtro) !== -1;
+    };
+  }
+
+  impostaPeriodo(giorni: number): void {
+    const fine = new Date();
+    const inizio = new Date(fine);
+    inizio.setDate(inizio.getDate() - giorni);
+    this.dataInizio = formatDate(inizio, 'yyyy-MM-dd', 'en-US');
+    this.dataFine = formatDate(fine, 'yyyy-MM-dd', 'en-US');
+    this.dataMassima = this.dataFine;
+    this.periodoSelezionato = giorni;
+  }
+
+  modificaData(campo: 'inizio' | 'fine', valore: string): void {
+    if (campo === 'inizio') {
+      this.dataInizio = valore;
+    } else {
+      this.dataFine = valore;
+    }
+    this.periodoSelezionato = 0;
+  }
+
+  ripristinaFiltri(): void {
+    this.magnitudoMinima = String(this.magnitudoDefault);
+    this.magnitudoMassima = '';
+    this.profonditaMinima = '';
+    this.profonditaMassima = '';
+    this.filtroTestuale = '';
+    this.dataSource.filter = '';
+    this.impostaPeriodo(this.giorniDefault);
+    this.cercaTerremoti();
+  }
+
+  private valoreNumerico(valore: string): number | null {
+    if (valore == null || String(valore).trim() === '') {
+      return null;
+    }
+    const numero = Number(valore);
+    return Number.isFinite(numero) ? numero : null;
+  }
+
+  private validaFiltri(): boolean {
+    this.errore = '';
+    this.dataMassima = formatDate(new Date(), 'yyyy-MM-dd', 'en-US');
+    if (!this.dataInizio || !this.dataFine) {
+      this.errore = 'Seleziona entrambe le date.';
+    } else if (this.dataInizio > this.dataFine) {
+      this.errore = 'La data iniziale deve precedere quella finale.';
+    } else if (this.dataFine > this.dataMassima) {
+      this.errore = 'La data finale non può essere futura.';
+    } else if ([this.magnitudoMinima, this.magnitudoMassima, this.profonditaMinima, this.profonditaMassima]
+      .some(v => String(v).trim() !== '' && this.valoreNumerico(v) === null)) {
+      this.errore = 'Inserisci valori numerici validi.';
+    } else {
+      const minMag = this.valoreNumerico(this.magnitudoMinima);
+      const maxMag = this.valoreNumerico(this.magnitudoMassima);
+      const minDepth = this.valoreNumerico(this.profonditaMinima);
+      const maxDepth = this.valoreNumerico(this.profonditaMassima);
+      if (minMag === null) {
+        this.errore = 'Inserisci la magnitudo minima.';
+      } else if (minMag < -2 || minMag > 10 || (maxMag !== null && (maxMag < -2 || maxMag > 10))) {
+        this.errore = 'Inserisci una magnitudo compresa tra -2 e 10.';
+      } else if (maxMag !== null && minMag > maxMag) {
+        this.errore = 'Magnitudo minima superiore a quella massima.';
+      } else if ((minDepth !== null && minDepth < 0) || (maxDepth !== null && maxDepth < 0)) {
+        this.errore = 'La profondità non può essere negativa.';
+      } else if (minDepth !== null && maxDepth !== null && minDepth > maxDepth) {
+        this.errore = 'Profondità minima superiore a quella massima.';
+      }
+    }
+    return this.errore === '';
+  }
+
+  cercaTerremoti(): void {
+    if (!this.validaFiltri()) {
+      return;
+    }
+    this.tabellaTerremoti(Number(this.magnitudoMinima), this.valoreNumerico(this.magnitudoMassima), this.dataInizio, this.dataFine);
+  }
+
+  // INGV accetta il formato UTC senza millisecondi e senza suffisso Z.
+  private formattaDataIngV(data: Date): string {
+    return data.toISOString().slice(0, 19);
+  }
+
+  tabellaTerremoti(minMag: number, maxMag: number | null, startDate: string, endDate: string): void {
+    if (this.richiesta) {
+      this.richiesta.unsubscribe();
+    }
+    this.caricamento = true;
+    this.errore = '';
+    this.ricercaEffettuata = false;
+
+    const url = 'https://webservices.ingv.it/fdsnws/event/1/query';
+    const inizio = new Date(startDate + 'T00:00:00');
+    const fine = new Date(endDate + 'T23:59:59');
+    if (isNaN(inizio.getTime()) || isNaN(fine.getTime())) {
+      this.errore = 'Intervallo temporale non valido.';
+      this.terminaCaricamento();
+      return;
+    }
+
+    // Non inviare una data finale futura per le ricerche fino a oggi.
+    const fineEffettiva = new Date(Math.min(fine.getTime(), Date.now()));
+    // Formato della richiesta semplificata accettata da INGV: niente nodata=204.
+    let queryParams = new HttpParams()
+      .set('starttime', this.formattaDataIngV(inizio))
+      .set('endtime', this.formattaDataIngV(fineEffettiva))
+      .set('minmag', String(minMag))
+      .set('orderby', 'time')
+      .set('format', 'text')
+      .set('minlat', '35')
+      .set('maxlat', '48')
+      .set('minlon', '6')
+      .set('maxlon', '19');
+
+
+    if (maxMag !== null) {
+      queryParams = queryParams.set('maxmag', String(maxMag));
+    }
+    if (this.profonditaMinima.trim() !== '') {
+      queryParams = queryParams.set('mindepth', this.profonditaMinima);
+    }
+    if (this.profonditaMassima.trim() !== '') {
+      queryParams = queryParams.set('maxdepth', this.profonditaMassima);
+    }
+
+    console.log('[TERREMOTI ITALIA] REQUEST URL:', url + '?' + queryParams.toString());
+    this.richiesta = this.http.get(url, { params: queryParams, responseType: 'text' }).subscribe(
+      data => {
+        this.aggiornaRisultati(this.leggiRisposta(data || ''));
+        console.log('[TERREMOTI ITALIA] Eventi trovati:', this.totalSize);
+        this.terminaCaricamento();
+      },
+      error => {
+        console.error('[TERREMOTI ITALIA] Errore HTTP:', error);
+        this.aggiornaRisultati([]);
+        this.ricercaEffettuata = false;
+        this.errore = 'Impossibile recuperare i terremoti da INGV. ' +
+          (error.status ? 'Errore HTTP ' + error.status + '. ' : '') +
+          'Modifica i filtri o riprova.';
+        this.terminaCaricamento();
+      }
+    );
+  }
+
+  private leggiRisposta(data: string): TerremotiResponse[] {
+    const risultati: TerremotiResponse[] = [];
+    this.tempiEvento = new WeakMap<TerremotiResponse, number>();
+    data.split(/\r?\n/).forEach(riga => {
+      if (!riga.trim() || riga.trim().startsWith('#')) {
+        return;
+      }
+      const colonne = riga.split('|');
+      if (colonne.length < 13) {
+        return;
+      }
+      // INGV restituisce timestamp UTC con sei cifre decimali.
+      const tempo = colonne[1].trim().replace(/(\.\d{3})\d+/, '$1');
+      const tempoUtc = /(?:Z|[+-]\d{2}:\d{2})$/i.test(tempo) ? tempo : tempo + 'Z';
+      const dataEvento = new Date(tempoUtc);
+      if (isNaN(dataEvento.getTime())) {
+        return;
+      }
+      const evento: TerremotiResponse = {
+        dataOra: formatDate(dataEvento, 'dd/MM/yyyy HH:mm:ss', 'en-US'),
+        magnitudo: colonne[10],
+        profondita: colonne[4],
+        zona: colonne[12]
+      };
+      this.tempiEvento.set(evento, dataEvento.getTime());
+      risultati.push(evento);
+    });
+    return risultati;
+  }
+
+  private aggiornaRisultati(risultati: TerremotiResponse[]): void {
+    this.arrResponse = risultati;
+    this.dataSource.data = risultati;
+    this.dataSource.filter = this.filtroTestuale.trim().toLowerCase();
+    this.totalSize = risultati.length;
+    this.currentPage = 0;
+    if (this.paginatorRef) {
+      this.paginatorRef.firstPage();
+    }
+    this.ricercaEffettuata = true;
+  }
+
+  private terminaCaricamento(): void {
+    this.imageLoader = false;
+    this.caricamento = false;
+    this.isVisible = true;
+  }
+
+  applyFilter(event: Event): void {
+    this.filtroTestuale = (event.target as HTMLInputElement).value;
+    this.dataSource.filter = this.filtroTestuale.trim().toLowerCase();
+    this.currentPage = 0;
+    if (this.paginatorRef) {
+      this.paginatorRef.firstPage();
+    }
+  }
+
+  clearFilter(input: HTMLInputElement): void {
+    input.value = '';
+    this.filtroTestuale = '';
+    this.dataSource.filter = '';
+    this.currentPage = 0;
+    if (this.paginatorRef) {
+      this.paginatorRef.firstPage();
+    }
+  }
+
+  handlePage(event: PageEvent): PageEvent {
+    this.currentPage = event.pageIndex;
+    this.pageSize = event.pageSize;
+    this.pageEvent = event;
+    return event;
+  }
+
+  toggleClass(event: any, classe: string): void {
+    if (event.target.classList.contains(classe)) {
       this.renderer.removeClass(event.target, classe);
     } else {
       this.renderer.addClass(event.target, classe);
     }
   }
-
-  tabellaTerremoti(minMag: number, maxMag: number, startDate: string, endDate: string) {
-    const today = formatDate(new Date(), 'yyyy-MM-dd', 'en-US');
-    const d = new Date(today);
-    d.setDate(d.getDate() - 10); // subtract 10 days
-    const dateMinus4Day = d.toISOString().split('T')[0];
-    if (!minMag) {
-      minMag = 2;
-    }
-    const url = 'https://webservices.ingv.it/fdsnws/event/1/query';
-    const headers = new HttpHeaders();
-    headers.set('content-type', 'text/plain; charset=utf-8');
-    let queryParams = new HttpParams();
-    queryParams = queryParams.append('starttime', dateMinus4Day);
-    if (endDate) {
-      queryParams = queryParams.append('endtime', endDate);
-    }
-    queryParams = queryParams.append('minmag', minMag);
-    if (maxMag) {
-      queryParams = queryParams.append('maxmag', maxMag);
-    }
-    queryParams = queryParams.append('orderby', 'time');
-    queryParams = queryParams.append('format', 'text');
-    queryParams = queryParams.append('lat', '41.44');
-    queryParams = queryParams.append('lon', '13.41');
-    queryParams = queryParams.append('includeallorigins', false);
-    queryParams = queryParams.append('includeallmagnitudes', false);
-    queryParams = queryParams.append('includeallstationsmagnitudes', false);
-    queryParams = queryParams.append('includearrivals', false);
-    return this.http.get(url, {headers: headers, params: queryParams, responseType: 'text'}).subscribe(data => {
-      const eachLine = data?.toString().split('\n');
-      let count = 0;
-      eachLine?.forEach((line: string) => {
-        if (count !== 0 && line) {
-          const lineSplit = line.split('|');
-          const date = new Date(lineSplit[1]);
-          const dateFormatted = date.toLocaleString().replace(',', ' ');
-            const terremoti: TerremotiResponse = {
-              dataOra: dateFormatted,
-              magnitudo: lineSplit[10],
-              profondita: lineSplit[4],
-              zona: lineSplit[12],
-            };
-            this.arrResponse.push(terremoti);
-          }
-        count++;
-      });
-      if (count === eachLine.length) {
-        this.dataSource = new MatTableDataSource<TerremotiResponse>(this.arrResponse);
-        this.dataSource.paginator = this.paginator;
-        this.totalSize = this.arrResponse.length;
-        this.iterator();
-        this.isVisible = true;
-        this.imageLoader = false;
-      }
-    }, () => { this.isVisible = true; this.imageLoader = false; });
-  }
-
-  applyFilter(event: Event) {
-    const filterValue = (event.target as HTMLInputElement).value;
-    this.dataSource.filter = filterValue.trim().toLowerCase();
-
-    if (this.dataSource.paginator) {
-      this.dataSource.paginator.firstPage();
-    }
-  }
-
-  public handlePage(e: any) {
-    this.currentPage = e.pageIndex;
-    this.pageSize = e.pageSize;
-    this.iterator();
-  }
-
-  private iterator() {
-    const end = (this.currentPage + 1) * this.pageSize;
-    const start = this.currentPage * this.pageSize;
-    const part = this.arrResponse.slice(start, end);
-    this.dataSource = new MatTableDataSource<TerremotiResponse>(part);
-  }
-
-  searchMagnitudo(value: number) {
-    const filter = value;
-    return this.magnitudos.filter(option => option === filter);
-  }
-
-  private initForm() {
-    this.terremotiFormGroup = new FormGroup({
-      magnitudoMinimaControl: new FormControl(),
-      magnitudoMassimaControl: new FormControl()
-    });
-
-  }
-
-  submitTerremoti() {
-    const magMin = this.terremotiFormGroup.get('magnitudoMinimaControl').value;
-    const magMax = this.terremotiFormGroup.get('magnitudoMassimaControl').value;
-    this.tabellaTerremoti(magMin, magMax, null, null);
-  }
-
-  clearFilter(input: HTMLInputElement): void {
-    input.value = '';
-    this.dataSource.filter = '';
-  }
-
-  /*searchMagnitudo(value: string) {
-    const filter = value.toLowerCase();
-    return this.magnitudos.filter(option => option.startsWith(filter));
-  }*/
 }

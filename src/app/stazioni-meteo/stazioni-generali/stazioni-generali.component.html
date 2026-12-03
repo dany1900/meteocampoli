@@ -14,7 +14,7 @@
     [regioniDisponibili]="regioniDisponibili"
     [totaleRegioni]="tutteLeStazioni.length"
     [reteSelezionata]="reteSelezionata"
-    [retiDisponibili]="[{ valore: 'MeteoNetwork', etichetta: 'MeteoNetwork' }, { valore: 'Ecowitt', etichetta: 'Ecowitt · Meteo Campoli' }]"
+    [retiDisponibili]="retiDisponibili"
     [soloRecenti]="soloRecenti"
     [sogliaMinuti]="sogliaMinuti"
     [ordinamento]="ordinamento"
@@ -24,7 +24,7 @@
     [totaleStazioni]="totaleRegione"
     [numeroStazioniFiltrate]="stazioniFiltrate.length"
     [numeroRecenti]="recenti"
-    [conteggiRete]="[{ nome: 'MeteoNetwork', numero: conteggioMeteoNetwork }, { nome: 'Ecowitt', numero: conteggioEcowitt }]"
+    [conteggiRete]="conteggiRete"
     [provinciaTesto]="nomeProvinciaSelezionata"
     [ordinamentoTesto]="etichettaOrdinamento"
     [caricamento]="caricamentoStazioni"
@@ -41,27 +41,49 @@
   <!-- CARICAMENTO -->
   <app-meteo-loading
     [loading]="caricamentoStazioni"
-    rete="MeteoNetwork Italia · Ecowitt"
-    descrizione="Recupero i dati disponibili e preparo le stazioni ordinate e filtrabili.">
+    rete="Tutte le reti meteorologiche"
+    [descrizione]="'Fonti completate: ' + fontiCompletate + ' / ' + totaleFonti">
   </app-meteo-loading>
 
   <!-- AVVISI -->
   <app-stazioni-meteo-status
     [errore]="erroreStazioni"
     [cacheObsoleta]="usaCacheObsoleta"
-    messaggioCache="Controlla l'ora reale della rilevazione su ogni scheda."
+    [mostraCacheObsoleta]="false"
     [locale]="locale"
     [caricamento]="caricamentoStazioni"
     [rispostaRicevuta]="rispostaRicevuta"
     [numeroStazioni]="stazioniFiltrate.length"
     [soloRecenti]="soloRecenti"
     [sogliaMinuti]="sogliaMinuti"
-    messaggioLocale="Snapshot MeteoNetwork di test; Ecowitt richiesto al server.">
+    messaggioLocale="Snapshot locali dove disponibili; altrimenti endpoint pubblici del sito.">
   </app-stazioni-meteo-status>
+
+  <!-- Disponibilità delle reti: dettagli diagnostici chiusi di default. -->
+  <details *ngIf="avvisoStazioni" class="mc-network-diagnostics">
+    <summary class="mc-network-diagnostics-summary">
+      <svg class="mc-network-diagnostics-icon" viewBox="0 0 24 24"
+           fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M12 7v6m0 3h.01" stroke-linecap="round"></path>
+      </svg>
+      <span class="mc-network-diagnostics-heading">
+        <strong>Disponibilità reti meteorologiche</strong>
+        <span>Alcune fonti sono temporaneamente non disponibili.</span>
+      </span>
+      <svg class="mc-network-diagnostics-chevron" viewBox="0 0 24 24"
+           fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </summary>
+    <div class="mc-network-diagnostics-body">
+      <p>{{ avvisoStazioni }}</p>
+    </div>
+  </details>
 
   <!-- STICKER E PAGINAZIONE -->
   <app-sticker-meteo-list
-    *ngIf="!caricamentoStazioni && stazioniVisibili.length"
+    *ngIf="stazioniVisibili.length"
     [stazioni]="stazioniVisibili"
     [sogliaMinuti]="sogliaMinuti"
     [totaleStazioni]="stazioniFiltrate.length"
@@ -76,7 +98,10 @@
   <app-stazioni-meteo-fonti
     [fonti]="[
       { nome: 'MeteoNetwork', url: 'https://my.meteonetwork.it/', descrizione: 'Rete di stazioni meteorologiche' },
-      { nome: 'MeteoHub', url: 'https://meteohub.agenziaitaliameteo.it/app/maps/observations', descrizione: 'Distribuzione delle osservazioni' },
+      { nome: 'MeteoHub', url: 'https://meteohub.agenziaitaliameteo.it/app/maps/observations', descrizione: 'Distribuzione delle osservazioni regionali, incluse Piemonte, Lombardia, Liguria, Veneto, Bolzano e Trentino' },
+      { nome: 'TorinoMeteo', url: 'https://www.torinometeo.org/', descrizione: 'Rete Nord Ovest' },
+      { nome: 'Meteo Abruzzo', url: '/assets/php/meteoregione-abruzzo.php', descrizione: 'Rete regionale' },
+      { nome: 'Meteo Lazio', url: '/assets/php/meteo-lazio.php', descrizione: 'Rete regionale' },
       { nome: 'Ecowitt · Meteo Campoli', url: 'https://meteocampoli.altervista.org/', descrizione: 'Stazioni Treo e Prato' }
     ]"
     descrizione="Ogni scheda riporta il timestamp della rilevazione disponibile."
@@ -452,4 +477,3 @@
 
 
 </ng-container>
-

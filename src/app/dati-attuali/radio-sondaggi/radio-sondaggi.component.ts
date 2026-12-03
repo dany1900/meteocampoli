@@ -3,7 +3,7 @@ import * as JSZip from 'jszip';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Subject, timer } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
+import { takeUntil, timeout } from 'rxjs/operators';
 
 import { SEOService } from '../../service/seoservice.service';
 import { UtiliyService } from '../../service/utiliy.service';
@@ -51,6 +51,8 @@ interface PuntoGrafico {
 
 
 interface LivelloOsservato {
+  quotaStimata?: boolean;
+  umiditaStimata?: boolean;
   pressione: number;
   quota: number | null;
   temperatura: number | null;
@@ -90,7 +92,11 @@ interface PuntoProfiloSonda {
   latitudine: number | null;
   longitudine: number | null;
   dataUtc: string;
+  visibile?: boolean;
   pressioneStimata?: number | null;
+  pressioneOrigine?: 'telemetria' | 'ricostruita' | 'modello' | 'meteostat' | 'ISA';
+  interpolato?: boolean;
+  dataUtcFine?: string;
 }
 
 interface RispostaProfiloSonda {
@@ -102,6 +108,13 @@ interface RispostaProfiloSonda {
   quotaMassima: number;
   inizioUtc: string;
   fineUtc: string;
+  fineSalitaUtc?: string;
+  riferimentoUtc?: string | null;
+  riferimentoPressione?: { tipoPressione?: string; pressioneMsl?: number; pressioneQnh?: number; fonte: string; osservata: boolean; dataUtc: string; nomeStazioneRiferimento?: string; distanzaKm?: number; pressioneIniziale?: number; quotaIniziale?: number } | null;
+  dettaglioCalibrazione?: string | null;
+  modello?: string | null;
+  sottotipo?: string | null;
+  diagnosticaPressione?: { osservazioniSalita: number; conPressione: number; campioniConPressione: number; min: number | null; max: number | null };
   profilo: PuntoProfiloSonda[];
   errore?: string | null;
 }
@@ -116,9 +129,65 @@ interface LancioOsservato {
 @Component({
   selector: 'radio-sondaggi',
   templateUrl: './radio-sondaggi.component.html',
-  styleUrls: ['./radio-sondaggi.component.css']
+  styleUrls: ['./radio-sondaggi.component.css'],
+  styles: [`
+    .rs-unified { margin: 12px 0 22px; padding: 14px; border: 1px solid #65cdeb; border-radius: 9px; background: #12394f; color: #e3faff; }
+    .rs-unified h2 { margin: 0 0 12px; text-align: center; }
+    .rs-unified-grid { display:grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap:8px; margin:12px 0; }
+    .rs-unified-cell { display:flex; flex-direction:column; gap:5px; text-align:center; min-width:0; padding:10px 3px; border:1px solid #65cdeb80; border-radius:6px; background:#0b283b; }
+    .rs-unified-cell strong { font-size:clamp(16px,3vw,26px); }
+    .rs-unified-cell:last-child strong { color:#b5ffe1; }
+    .rs-unified .rs-unified-status { text-align:center; margin:9px 0; }
+    .rs-loading-unified { display:flex; align-items:center; justify-content:center; gap:12px; min-height:64px; padding:12px; color:#d7f4ff; }
+    .rs-loading-unified::before { content:''; flex:none; width:27px; height:27px; border:3px solid #65cdeb44; border-top-color:#6deaff; border-radius:50%; animation:rsUnifiedSpin .8s linear infinite; }
+    @keyframes rsUnifiedSpin { to { transform:rotate(360deg); } }
+    @media (prefers-reduced-motion:reduce) { .rs-loading-unified::before { animation:none; } }
+    @media (max-width:1025px) and (orientation:portrait) { .rs-unified { padding:8px; } .rs-unified-grid { gap:4px; } .rs-unified-cell { padding:8px 2px; font-size:12px; } }
+  `]
 })
 export class RadioSondaggiComponent implements OnInit, OnDestroy {
+
+  sintesiCentralizzata: Array<{
+    id: string; nome: string; dataUtc: string | null; fonte: string | null;
+    p850: { temperatura: number | null; quota: number | null } | null;
+    p500: { temperatura: number | null; quota: number | null } | null;
+    zeroTermicoM?: number | null; riferimentoUtc?: string | null;
+    tipoRiferimento?: string; pressioneStimata?: boolean; obsoleto?: boolean;
+    riferimentoPressione?: { pressioneMsl: number; pressioneIniziale: number; quotaIniziale: number; fonte: string; osservata: boolean; dataUtc: string; scartoSecondi: number };
+  }> = [];
+  caricamentoSintesi = true;
+  erroreSintesi = false;
+  private richiestaSintesi = 0;
+
+  temperaturaRiferimento(valore: number | null | undefined): string {
+    if (typeof valore !== 'number' || !Number.isFinite(valore)) return 'N/D';
+    return (valore > 0 ? '+' : '') + this.formattaTemperatura(valore);
+  }
+
+  get sintesiStazione() {
+    return this.sintesiCentralizzata.find(s => s.id === this.stazioneSondeHub);
+  }
+
+  caricaSintesiCentralizzata(mostraSpinner = true): void {
+    const richiesta = ++this.richiestaSintesi;
+    if (mostraSpinner) this.caricamentoSintesi = true;
+    this.erroreSintesi = false;
+    this.http.get<{ stazioni: typeof this.sintesiCentralizzata }>('/assets/php/radiosondaggi-sintesi.php')
+      .pipe(timeout(15000), takeUntil(this.distruzione$)).subscribe({
+      next: res => {
+        if (richiesta !== this.richiestaSintesi) return;
+        this.caricamentoSintesi = false;
+        this.erroreSintesi = !res || !Array.isArray(res.stazioni);
+        this.sintesiCentralizzata = !this.erroreSintesi ? res.stazioni : [];
+      },
+      error: () => {
+        if (richiesta !== this.richiestaSintesi) return;
+        this.caricamentoSintesi = false;
+        this.erroreSintesi = true;
+        this.sintesiCentralizzata = [];
+      }
+    });
+  }
 
   title: string;
   description: string;
@@ -243,6 +312,8 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
   caricamentoProfilo = false;
   erroreProfilo = '';
   private richiestaProfilo = 0;
+  riferimentoMeteostat: { pressioneMsl: number; fonte: string; osservata: boolean; dataUtc: string; scartoSecondi: number } | null = null;
+  calibrazioneInCorso = false;
 
   readonly quoteRiferimentoProfilo = [1500, 3000, 5500, 10000, 15000, 20000];
   readonly asseTemperatureProfilo = [-80, -60, -40, -20, 0, 20, 40];
@@ -329,7 +400,7 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
     const wmo = this.stazioneOsservata.replace(/^ITM000/, '');
     this.http.get<{lanci?: LancioOsservato[]; errore?: string}>(this.urlApiWyoming, {
       params: { id: wmo }
-    }).pipe(takeUntil(this.distruzione$)).subscribe({
+    }).pipe(timeout(20000), takeUntil(this.distruzione$)).subscribe({
       next: res => {
         if (richiesta !== this.richiestaOsservazioni) { return; }
         this.lanciWyoming = Array.isArray(res.lanci)
@@ -362,8 +433,62 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
     return this.lanciOsservati.find(l => l.id === this.lancioSelezionato);
   }
 
+  private readonly cacheLivelliArchivio = new WeakMap<LivelloOsservato[], LivelloOsservato[]>();
+
   get livelliOsservati(): LivelloOsservato[] {
-    return this.lancioCorrente?.livelli || [];
+    const originali = this.lancioCorrente?.livelli;
+    if (!originali) { return []; }
+    let livelli = this.cacheLivelliArchivio.get(originali);
+    if (!livelli) {
+      livelli = this.completaLivelliArchivio(originali);
+      this.cacheLivelliArchivio.set(originali, livelli);
+    }
+    return livelli;
+  }
+
+  private completaLivelliArchivio(originali: LivelloOsservato[]): LivelloOsservato[] {
+    const valido = (v: number | null): v is number => typeof v === 'number' && Number.isFinite(v);
+    const ancore = originali.filter(l => valido(l.quota) && l.pressione > 0)
+      .slice().sort((a,b) => b.pressione-a.pressione);
+    return originali.map(l => {
+      const r = {...l};
+      if (!valido(r.umidita) && valido(r.temperatura) && valido(r.rugiada) &&
+        r.rugiada <= r.temperatura && r.rugiada > -100 && r.temperatura < 60) {
+        const es = (t: number) => Math.exp(17.62*t/(243.12+t));
+        r.umidita = 100*es(r.rugiada)/es(r.temperatura);
+        r.umiditaStimata = true;
+      }
+      if (!valido(r.quota) && r.pressione > 0) {
+        const uguale = ancore.find(a => a.pressione === r.pressione);
+        if (uguale) { r.quota = uguale.quota; r.quotaStimata = true; }
+        else {
+          const sotto = ancore.filter(a => a.pressione > r.pressione).pop();
+          const sopra = ancore.find(a => a.pressione < r.pressione);
+          if (sotto && sopra && sotto.quota != null && sopra.quota != null &&
+            sopra.quota > sotto.quota && sopra.quota-sotto.quota <= 3500 &&
+            Math.log(sotto.pressione/sopra.pressione) <= 0.4) {
+            const f = Math.log(sotto.pressione/r.pressione)/Math.log(sotto.pressione/sopra.pressione);
+            r.quota = sotto.quota + f*(sopra.quota-sotto.quota);
+            r.quotaStimata = true;
+          }
+        }
+      }
+      return r;
+    });
+  }
+
+  get zeroTermicoArchivio(): number | null {
+    const p = this.livelliOsservati.filter(l => l.temperatura != null && l.quota != null &&
+      Number.isFinite(l.temperatura) && Number.isFinite(l.quota)).slice().sort((a,b)=>a.quota!-b.quota!);
+    for (let i=0;i<p.length;i++) {
+      const a=p[i];
+      if (a.temperatura===0) { return a.quota; }
+      const b=p[i+1];
+      if (b && a.temperatura!>0 && b.temperatura!<0 && b.quota!>a.quota! && b.quota!-a.quota!<=3500) {
+        return a.quota!+(b.quota!-a.quota!)*a.temperatura!/(a.temperatura!-b.temperatura!);
+      }
+    }
+    return null;
   }
 
   get osservato850(): LivelloOsservato | undefined {
@@ -421,13 +546,20 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
     // Ricarica i dati ogni 30 minuti.
     timer(0, 30 * 60 * 1000)
       .pipe(takeUntil(this.distruzione$))
-      .subscribe(() => this.caricaDati());
+      .subscribe(() => {
+        this.caricaDati();
+        this.caricaSondeRecenti();
+      });
 
+    // Refresh del solo JSON locale: nessuna nuova acquisizione esterna.
+    timer(0, 60 * 1000).pipe(takeUntil(this.distruzione$)).subscribe(() => {
+      this.caricaSintesiCentralizzata(this.sintesiCentralizzata.length === 0);
+    });
     this.caricaRadiosondaggi();
-    this.caricaSondeRecenti();
   }
 
   ngOnDestroy(): void {
+    this.richiestaSintesi++;
     this.richiestaSondeRecenti++;
     this.richiestaOsservazioni++;
     this.richiestaProfilo++;
@@ -559,7 +691,7 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
     this.http.get<RispostaOpenMeteo>(
       this.apiUrl,
       { params: params }
-    ).subscribe({
+    ).pipe(timeout(25000), takeUntil(this.distruzione$)).subscribe({
       next: risposta => {
         if (idRichiesta !== this.numeroRichiesta) {
           return;
@@ -611,7 +743,7 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
             : this.indiceOraCorrente;
 
         this.ultimoAggiornamento =
-          new Date().toLocaleString('it-IT');
+          new Date().toLocaleString('it-IT', { timeZone: 'Europe/Rome' });
 
         this.aggiornaLivelli();
       },
@@ -909,7 +1041,7 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
     const site = this.stazioneSondeHub;
     this.http.get<RispostaSondeRecenti>(this.urlApiSondeRecenti, {
       params: { site: site, last: '172800', _: String(Date.now()) }
-    }).pipe(takeUntil(this.distruzione$)).subscribe({
+    }).pipe(timeout(20000), takeUntil(this.distruzione$)).subscribe({
       next: risposta => {
         if (richiesta !== this.richiestaSondeRecenti) { return; }
         this.sondeRecentiCaricamento = false;
@@ -917,14 +1049,16 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
           this.sondeRecentiErrore = 'Risposta SondeHub non valida.';
           return;
         }
+        const precedenteUltima = this.sondeRecenti[0]?.seriale;
         this.sondeRecenti = risposta.sonde;
         if (this.serialeProfilo && !this.sondeRecenti.some(s => s.seriale === this.serialeProfilo)) {
           this.chiudiProfiloSonda();
         }
         this.sondeRecentiControllo = risposta.aggiornatoIl || '';
         if (risposta.errore) { this.sondeRecentiErrore = risposta.errore; }
-        if (!risposta.errore && this.sondeRecenti.length && !this.serialeProfilo) {
-          this.caricaProfiloSonda(this.sondeRecenti[0].seriale);
+        if (!risposta.errore && this.sondeRecenti.length) {
+          const seguiUltima = !this.serialeProfilo || this.serialeProfilo === precedenteUltima;
+          this.caricaProfiloSonda(seguiUltima ? this.sondeRecenti[0].seriale : this.serialeProfilo, true);
         }
       },
       error: errore => {
@@ -939,21 +1073,26 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
   }
 
   /** Carica il profilo osservato della sonda selezionata dal PHP locale. */
-  caricaProfiloSonda(seriale: string): void {
+  caricaProfiloSonda(seriale: string, forza = false): void {
     if (!this.sondeRecenti.some(s => s.seriale === seriale)) { return; }
-    if (this.serialeProfilo === seriale && this.profiloSonda && !this.caricamentoProfilo) {
+    if (!forza && this.serialeProfilo === seriale && this.profiloSonda && !this.caricamentoProfilo) {
       this.chiudiProfiloSonda();
       return;
     }
     const richiesta = ++this.richiestaProfilo;
     this.serialeProfilo = seriale;
     this.profiloSonda = null;
+    this.riferimentoMeteostat = null;
+    this.calibrazioneInCorso = false;
     this.erroreProfilo = '';
     this.caricamentoProfilo = true;
 
-    this.http.get<RispostaProfiloSonda>(this.urlApiProfiloSonda, {
-      params: { seriale: seriale, _: String(Date.now()) }
-    }).pipe(takeUntil(this.distruzione$)).subscribe({
+    const centralizzato = ['16245','16064','16113','16045','16144','16332','16429','16546'].includes(this.stazioneSondeHub);
+    const url = centralizzato ? '/assets/php/radiosondaggi-sintesi.php' : this.urlApiProfiloSonda;
+    const params = new HttpParams().set('seriale', seriale).set('_', String(Date.now()));
+    this.http.get<RispostaProfiloSonda>(url, {
+      params: centralizzato ? params.set('profilo','1').set('station',this.stazioneSondeHub) : params
+    }).pipe(timeout(30000), takeUntil(this.distruzione$)).subscribe({
       next: dati => {
         if (richiesta !== this.richiestaProfilo) { return; }
         this.caricamentoProfilo = false;
@@ -969,7 +1108,13 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
         if (!this.profiloSonda.profilo.length) {
           this.erroreProfilo = 'Nessun livello utilizzabile per questa radiosonda.';
         } else {
-          this.calcolaPressioniStimate(this.profiloSonda.profilo);
+          // Il backend usa lo stesso algoritmo della sintesi; preserva la telemetria originale.
+          this.profiloSonda.profilo.forEach(p => {
+            const trasmessa = this.pressioneValida(p.pressione) && (!p.pressioneOrigine || p.pressioneOrigine === 'telemetria');
+            const ricostruita = centralizzato && p.pressioneOrigine === 'ricostruita' && this.pressioneValida(p.pressioneStimata);
+            p.pressioneStimata = trasmessa ? p.pressione : ricostruita ? p.pressioneStimata : null;
+            p.pressioneOrigine = trasmessa ? 'telemetria' : ricostruita ? 'ricostruita' : undefined;
+          });
         }
       },
       error: err => {
@@ -981,70 +1126,124 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
     });
   }
 
-  /**
-   * Pressione STIMATA, non osservata: inizializzazione ISA alla prima quota
-   * disponibile e integrazione ipsometrica con temperatura media reale.
-   * Manca la pressione misurata al lancio: l'errore assoluto è sconosciuto.
-   */
-  private pressioneStandard(quota: number): number {
-    // Atmosfera standard ISA: fino a 11 km con gradiente standard.
-    const z = Math.max(0, quota);
-    if (z <= 11000) {
-      return 1013.25 * Math.pow(1 - 0.0065 * z / 288.15, 5.2558797);
-    }
-    const p11 = 226.321;
-    return p11 * Math.exp(-9.80665 * (z - 11000) / (287.05 * 216.65));
+  private pressioneValida(p: number | null | undefined): p is number {
+    return typeof p === 'number' && Number.isFinite(p) && p > 0 && p <= 1100;
   }
 
-  private calcolaPressioniStimate(punti: PuntoProfiloSonda[]): void {
-    if (!punti.length) { return; }
-    let pressione = this.pressioneStandard(punti[0].quota);
-    punti[0].pressioneStimata = Math.round(pressione * 10) / 10;
-    for (let i = 1; i < punti.length; i++) {
-      const precedente = punti[i - 1];
-      const corrente = punti[i];
-      // Evita valori non fisici ed usa il modello standard se manca la T.
-      const t1 = precedente.temperatura;
-      const t2 = corrente.temperatura;
-      if (t1 === null || t2 === null) {
-        pressione = this.pressioneStandard(corrente.quota);
-      } else {
-        const mediaK = (t1 + t2) / 2 + 273.15;
-        if (mediaK > 120 && mediaK < 340) {
-          pressione *= Math.exp(-9.80665 * (corrente.quota - precedente.quota) / (287.05 * mediaK));
-        } else {
-          pressione = this.pressioneStandard(corrente.quota);
-        }
+  get zeroTermicoSondeHub(): number | null {
+    const punti = this.profiloSonda?.profilo || [];
+    for (let i=1; i<punti.length; i++) {
+      const a=punti[i-1], b=punti[i];
+      if (a.temperatura == null || b.temperatura == null || b.quota-a.quota > 300) { continue; }
+      if (a.temperatura > 0 && b.temperatura <= 0) {
+        return a.quota + (b.quota-a.quota)*a.temperatura/(a.temperatura-b.temperatura);
       }
-      corrente.pressioneStimata = Math.round(pressione * 10) / 10;
     }
+    return null;
+  }
+
+  risoluzioneTabella: 250 | 50 = 250;
+
+  cambiaRisoluzioneTabella(risoluzione: 250 | 50): void {
+    this.risoluzioneTabella = risoluzione;
+  }
+
+  get profiloTabella(): PuntoProfiloSonda[] {
+    const punti = this.profiloSonda?.profilo || [];
+    return this.risoluzioneTabella === 50 ? punti : punti.filter(p => p.visibile !== false);
+  }
+
+  private righeRifProfilo: RispostaProfiloSonda | null = null;
+  private righeRifRisoluzione: number = 0;
+  private righeRifSelezionate = new Set<PuntoProfiloSonda>();
+
+  evidenziaRigaProfilo(punto: PuntoProfiloSonda): boolean {
+    if (this.righeRifProfilo !== this.profiloSonda || this.righeRifRisoluzione !== this.risoluzioneTabella) {
+      this.righeRifProfilo = this.profiloSonda;
+      this.righeRifRisoluzione = this.risoluzioneTabella;
+      this.righeRifSelezionate.clear();
+      const righe = this.profiloTabella;
+      const livelli = this.livelloProfiloPressione;
+      for (const livello of [850, 500]) {
+        const attraversamento = livelli.find(l => l.pressione === livello)?.punto;
+        if (!attraversamento) continue;
+        let migliore: PuntoProfiloSonda | null = null;
+        let distanza = Infinity;
+        for (const r of righe) {
+          if (!this.pressioneValida(r.pressioneStimata) || Math.abs(r.quota - attraversamento.quota) > (this.risoluzioneTabella === 50 ? 100 : 350)) continue;
+          const d = Math.abs(r.pressioneStimata - livello);
+          if (d < distanza) { migliore = r; distanza = d; }
+        }
+        if (migliore) this.righeRifSelezionate.add(migliore);
+      }
+      const zero = this.zeroTermicoSondeHub;
+      if (zero !== null) {
+        let migliore: PuntoProfiloSonda | null = null;
+        let distanza = this.risoluzioneTabella === 50 ? 60 : 300;
+        for (const r of righe) {
+          const d = Math.abs(r.quota - zero);
+          if (d <= distanza) { migliore = r; distanza = d; }
+        }
+        if (migliore) this.righeRifSelezionate.add(migliore);
+      }
+    }
+    return this.righeRifSelezionate.has(punto);
   }
 
   get livelloProfiloPressione(): Array<{ pressione: number; punto: PuntoProfiloSonda | null }> {
-    const punti = this.profiloSonda?.profilo || [];
-    return this.pressioniRiferimentoSonda.map(pressione => {
-      let punto: PuntoProfiloSonda | null = null;
-      let distanza = Infinity;
-      for (const p of punti) {
-        if (p.temperatura === null || p.pressioneStimata == null) { continue; }
-        const d = Math.abs(p.pressioneStimata - pressione);
-        if (d < distanza) { distanza = d; punto = p; }
+    const punti=this.profiloSonda?.profilo || [];
+    return this.pressioniRiferimentoSonda.map(pressione=>{
+      for(let i=0;i<punti.length;i++){
+        const a=punti[i], pa=a.pressioneStimata;
+        if(!this.pressioneValida(pa)||a.temperatura==null||!Number.isFinite(a.temperatura)){continue;}
+        if(Math.abs(pa-pressione)<0.001){return {pressione,punto:a};}
+        const b=punti[i+1], pb=b?.pressioneStimata;
+        if(!b||!this.pressioneValida(pb)||b.temperatura==null||!Number.isFinite(b.temperatura)||pa<=pb||pa<pressione||pb>pressione||b.quota-a.quota>600){continue;}
+        const f=Math.log(pa/pressione)/Math.log(pa/pb);
+        const punto:PuntoProfiloSonda={...a,quota:a.quota+f*(b.quota-a.quota),temperatura:a.temperatura+f*(b.temperatura-a.temperatura),umidita:null,pressione:null,pressioneStimata:pressione,interpolato:true,dataUtcFine:b.dataUtc};
+        return {pressione,punto};
       }
-      // Evita di spacciare un livello lontano per una misura a questa pressione.
-      return { pressione: pressione, punto: distanza <= 25 ? punto : null };
+      return {pressione,punto:null};
     });
   }
 
   formattaPressioneStimata(valore: number | null | undefined): string {
-    return valore == null ? 'N/D' : valore.toLocaleString('it-IT', {
-      minimumFractionDigits: 1, maximumFractionDigits: 1
-    }) + ' hPa';
+    return this.pressioneValida(valore) ? Math.round(valore).toLocaleString('it-IT')+' hPa' : 'N/D';
+  }
+
+  get orarioProfiloRiferimento(): string | null {
+    if (this.profiloSonda?.riferimentoUtc) return this.profiloSonda.riferimentoUtc;
+    // For extra stations without a configured barometric reference, use only
+    // actually transmitted pressures, if both crossings are present.
+    if (!this.profiloSonda || this.profiloSonda.profilo.some(p => p.pressioneOrigine === 'ricostruita')) return null;
+    const times = [850, 500].map(level => {
+      const punti = this.profiloSonda!.profilo;
+      for (let i = 0; i < punti.length; i++) {
+        const a = punti[i], b = punti[i+1];
+        const pa = a.pressioneStimata, pb = b?.pressioneStimata;
+        if (!this.pressioneValida(pa)) continue;
+        const t1 = Date.parse(a.dataUtc);
+        if (Math.abs(pa-level)<0.001 && Number.isFinite(t1)) return t1;
+        if (!b || !this.pressioneValida(pb) || pa<=pb || pa<level || pb>level || b.quota-a.quota<=0 || b.quota-a.quota>300) continue;
+        const t2=Date.parse(b.dataUtc);
+        if (!Number.isFinite(t1)||!Number.isFinite(t2)||t2<t1||t2-t1>300000) continue;
+        return t1+Math.log(pa/level)/Math.log(pa/pb)*(t2-t1);
+      }
+      return NaN;
+    });
+    return times.every(v=>Number.isFinite(v)) && times[1]>=times[0] ? new Date((times[0]+times[1])/2).toISOString() : null;
+  }
+
+  get originePressioneProfilo(): string {
+    return 'Pressione trasmessa dove disponibile; ≈ pressione ricostruita con riferimento barometrico documentato. N/D se non ricostruibile.';
   }
 
   chiudiProfiloSonda(): void {
     this.richiestaProfilo++;
     this.serialeProfilo = '';
     this.profiloSonda = null;
+    this.riferimentoMeteostat = null;
+    this.calibrazioneInCorso = false;
     this.caricamentoProfilo = false;
     this.erroreProfilo = '';
   }
@@ -1142,7 +1341,7 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
       // senza interferire con la sezione Open-Meteo.
       const buffer = await this.http.get(url, {
         responseType: 'arraybuffer'
-      }).toPromise();
+      }).pipe(timeout(30000), takeUntil(this.distruzione$)).toPromise();
       if (!buffer) {
         throw new Error('Archivio NOAA vuoto');
       }
@@ -1304,4 +1503,29 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
 
     return Math.round(valore) + '°';
   }
+
+  // Inserire all'interno della classe del componente, senza eliminare altri metodi.
+  formattaDataItalia(data: string | null | undefined, compatta = false): string {
+    if (!data || !data.trim()) { return 'N/D'; }
+    const valore = data.trim();
+    // Gli archivi NOAA/Wyoming usano anche dd/MM/yyyy - HH:mm UTC.
+    const m = valore.match(/^(\d{2})\/(\d{2})\/(\d{4})\s*(?:[-,]\s*)?(\d{2}):(\d{2})(?::(\d{2}))?\s*(?:UTC|Z)?$/i);
+    let istante: Date;
+    if (m) {
+      istante = new Date(Date.UTC(+m[3], +m[2] - 1, +m[1], +m[4], +m[5], +(m[6] || 0)));
+    } else {
+      // Timestamp ISO senza offset: il contratto dataUtc indica UTC.
+      let iso = valore.replace(/\s+UTC$/i, 'Z').replace(/^(\d{4}-\d{2}-\d{2})\s+/, '$1T');
+      if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?$/.test(iso)) { iso += 'Z'; }
+      istante = new Date(iso);
+    }
+    if (!Number.isFinite(istante.getTime())) { return 'N/D'; }
+    const opzioni: Intl.DateTimeFormatOptions = {
+      timeZone: 'Europe/Rome', day: '2-digit', month: '2-digit',
+      hour: '2-digit', minute: '2-digit', hour12: false
+    };
+    if (!compatta) { opzioni.year = 'numeric'; }
+    return new Intl.DateTimeFormat('it-IT', opzioni).format(istante);
+  }
+
 }

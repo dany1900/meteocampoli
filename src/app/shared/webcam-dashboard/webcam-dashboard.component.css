@@ -1,0 +1,2621 @@
+/* METEO CAMPOLI · WEBCAM DASHBOARD V7.3 */
+/* =====================================================
+   CONFIGURAZIONE GRAFICA · MODIFICARE QUI
+   Dimensioni di partenza: il TS riduce solo il nome se necessario.
+   ===================================================== */
+.wc-shell {
+  /* A · TESTATA DASHBOARD */
+  --font-brand: clamp(15px, 1.9vw, 23px);
+  --font-titolo: clamp(30px, 4.4vw, 50px);
+  --font-sottotitolo: clamp(15px, 2vw, 24px);
+  /* B · CONTATORI */
+  --font-contatore-label: clamp(15px, 1.9vw, 19px);
+  --font-contatore-valore: clamp(28px, 4.2vw, 40px);
+  /* C · FILTRI E COMANDI */
+  --font-filtro-label: clamp(15px, 1.9vw, 22px);
+  --font-filtro-input: clamp(14px, 1.6vw, 22px);
+  --font-modalita: clamp(14px, 1.6vw, 17px);
+  --font-checkbox: clamp(14px, 1.6vw, 17px);
+  --font-aggiorna: clamp(20px, 2.2vw, 29px);
+  --refresh-icon: 25px;
+  --refresh-height: 56px;
+  --font-avvisi: clamp(14px, 1.6vw, 17px);
+  /* D · NOMI DELLE WEBCAM */
+  --font-nome-panoramica: clamp(36px, 4vw, 54px);
+  --font-nome-compatta: clamp(17px, 1.75vw, 22px);
+  --font-dettaglio-panoramica: clamp(20px, 2.4vw, 32px);
+  --font-dettaglio-compatta: clamp(18px, 2.05vw, 24px);
+  --card-header-padding: 7px;
+  --card-header-gap: 6px;
+  --ratio-panoramica: 16 / 9;
+  --ratio-compatta: 16 / 9;
+  --adattamento-immagine: cover;
+  /* E · QUOTA HUD */
+  --font-quota-valore: clamp(19px, 2.2vw, 27px);
+  --font-quota-label: 10px;
+  --font-quota-unita: 16px;
+  --quota-icona: 32px;
+  --font-quota-valore-compatta: clamp(14px, 1.8vw, 22px);
+  --font-quota-label-compatta: 9px;
+  --font-quota-unita-compatta: 9px;
+  --quota-icona-compatta: 17px;
+  --font-provincia: 20px;
+  --rapporto-dettaglio: 0.76;
+  --rapporto-dettaglio-compatta: 0.90;
+  --font-provincia-compatta: 20px;
+  --font-fonte-compatta: clamp(9px, 1vw, 20px);
+  --footer-padding: 3px 7px;
+  /* F · FOOTER E PLAYER */
+  --font-fonte: clamp(12px, 1.35vw, 20px);
+  --font-azioni: clamp(12px, 1.35vw, 15px);
+  --font-play: clamp(14px, 1.6vw, 17px);
+  --font-fullscreen: clamp(14px, 2vw, 25px);
+  --font-fullscreen-chiudi: 16px;
+  /* Alias di compatibilità con le regole originali */
+  --wc-title: var(--font-titolo);
+  --wc-subtitle: var(--font-sottotitolo);
+  --wc-label: var(--font-filtro-label);
+  --wc-card-title: var(--font-nome-panoramica);
+  --wc-card-alt: var(--font-quota-valore);
+  --wc-body: var(--font-filtro-input);
+  --wc-footer: var(--font-fonte);
+}
+/* TABLET / MOBILE IN VERTICALE: proporzioni maggiorate */
+@media (max-width: 1025px) and (orientation: portrait) {
+  .wc-shell {
+    --font-brand: clamp(16px, 2.5vw, 27px);
+    --font-titolo: clamp(34px, 5vw, 50px);
+    --font-sottotitolo: clamp(17px, 2.8vw, 25px);
+    --font-contatore-label: clamp(13px, 2.3vw, 21px);
+    --font-contatore-valore: clamp(30px, 5vw, 44px);
+    --font-filtro-label: clamp(17px, 2.8vw, 25px);
+    --font-filtro-input: clamp(16px, 2.6vw, 23px);
+    --font-modalita: var(--font-filtro-input);
+    --font-checkbox: var(--font-filtro-input);
+    --font-aggiorna: clamp(21px, 3.2vw, 30px);
+    --font-avvisi: var(--font-filtro-input);
+    --font-nome-panoramica: clamp(34px, 5vw, 48px);
+    --font-nome-compatta: clamp(16px, 2.25vw, 21px);
+    --font-quota-valore: clamp(24px, 4vw, 35px);
+    --font-quota-valore-compatta: clamp(14px, 2.5vw, 22px);
+    --font-dettaglio-panoramica: clamp(18px, 2.8vw, 28px);
+    --font-dettaglio-compatta: clamp(18px, 2.65vw, 26px);
+    --font-fonte: clamp(13px, 2vw, 25px);
+    --font-azioni: var(--font-fonte);
+  }
+}
+/* SMARTPHONE */
+@media (max-width: 600px) {
+  .wc-shell {
+    --font-brand: clamp(13px, 3.5vw, 21px);
+    --font-titolo: clamp(34px, 9vw, 44px);
+    --font-sottotitolo: clamp(18px, 4.6vw, 21px);
+    --font-contatore-label: clamp(11px, 3vw, 17px);
+    --font-contatore-valore: clamp(28px, 8vw, 36px);
+    --font-filtro-label: clamp(17px, 4.4vw, 20px);
+    --font-filtro-input: clamp(16px, 4.3vw, 22px);
+    --font-modalita: var(--font-filtro-input);
+    --font-checkbox: var(--font-filtro-input);
+    --font-aggiorna: clamp(19px, 5vw, 24px);
+    --refresh-icon: 23px;
+    --refresh-height: 52px;
+    --font-avvisi: var(--font-filtro-input);
+    --font-nome-panoramica: clamp(28px, 7.2vw, 38px);
+    --font-nome-compatta: clamp(13px, 3.45vw, 17px);
+    --font-quota-valore: clamp(21px, 5.5vw, 28px);
+    --font-quota-label: 9px;
+    --font-quota-unita: 10px;
+    --quota-icona: 24px;
+    --font-quota-valore-compatta: clamp(12px, 3.2vw, 16px);
+    --font-dettaglio-panoramica: clamp(14px, 3.7vw, 19px);
+    --font-dettaglio-compatta: clamp(15px, 3.8vw, 21px);
+    --card-header-padding: 4px;
+    --card-header-gap: 4px;
+    --font-provincia-compatta: 12px;
+    --font-quota-label-compatta: 7px;
+    --font-quota-unita-compatta: 8px;
+    --quota-icona-compatta: 0px;
+    --font-fonte: clamp(13px, 3.5vw, 20px);
+    --font-azioni: var(--font-fonte);
+    --font-play: 15px;
+    --font-fullscreen: 17px;
+    --font-fullscreen-chiudi: 15px;
+  }
+}
+
+:host {
+  display: block;
+  min-width: 0;
+  width: 100%;
+}
+
+.wc-shell {
+  --wc-bg: #0a2137;
+  --wc-panel: #12374e;
+  --wc-line: #4f8fb2;
+  --wc-accent: #8feaff;
+  --wc-soft: #bfeaff;
+
+
+
+
+
+
+
+  width: 96%;
+  max-width: 1440px;
+  margin: 0 auto 34px;
+  padding: clamp(16px, 2.4vw, 28px);
+  box-sizing: border-box;
+  color: #f2faff;
+  text-align: left;
+  background:
+    radial-gradient(circle at top right, rgba(50, 172, 222, 0.18), transparent 28%),
+    linear-gradient(145deg, #071b2f, #113851 48%, #0b243a);
+  border: 1px solid #6eb2d1;
+  border-radius: 20px;
+  box-shadow: 0 16px 38px rgba(3, 18, 35, 0.25);
+  font-family: inherit;
+}
+
+.wc-shell * {
+  box-sizing: border-box;
+}
+
+.wc-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wc-kicker {
+  color: var(--wc-accent);
+  font-size: var(--font-brand);
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.wc-header h2 {
+  margin: 0;
+  font-size: var(--wc-title);
+  line-height: 1.08;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.wc-header p {
+  margin: 0 0 10px;
+  color: #cae8f6;
+  font-size: var(--wc-subtitle);
+  line-height: 1.45;
+}
+
+.wc-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.wc-stats div {
+  background: linear-gradient(180deg, rgba(28, 76, 106, 0.96), rgba(18, 59, 86, 0.96));
+  border: 1px solid var(--wc-line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: inset 0 0 0 1px rgba(180, 231, 251, 0.08);
+}
+
+.wc-stats small {
+  color: #a8ebff;
+  font-size: var(--font-contatore-label);
+  font-weight: 900;
+  letter-spacing: 0.5px;
+}
+
+.wc-stats strong {
+  font-size: var(--font-contatore-valore);
+  line-height: 1;
+}
+
+.wc-controls {
+  margin: 20px 0 18px;
+  padding: 16px;
+  border: 1px solid var(--wc-line);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(20, 64, 91, 0.98), rgba(17, 55, 78, 0.98));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.wc-control {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.wc-control > span,
+.wc-control {
+  color: #dcf3ff;
+  font-size: var(--wc-label);
+  font-weight: 800;
+}
+
+.wc-segments {
+  display: flex;
+  gap: 4px;
+  background: #092639;
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid rgba(104, 171, 203, 0.55);
+}
+
+.wc-shell button {
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  border: 1px solid #5f98b5;
+  border-radius: 8px;
+  color: #e7f7ff;
+  background: linear-gradient(180deg, #1a4968, #143c57);
+  padding: 10px 12px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.wc-shell button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(4, 18, 31, 0.2);
+}
+
+.wc-segments button {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 8px;
+  font-size: var(--wc-body);
+}
+
+.wc-segments button.active {
+  background: linear-gradient(180deg, #dff7ff, #9adbf0);
+  color: #0b314a;
+  border-color: #d8fbff;
+  box-shadow: 0 0 14px rgba(136, 229, 255, 0.22);
+}
+
+.wc-shell button:focus-visible,
+.wc-shell a:focus-visible,
+.wc-control input:focus-visible,
+.wc-control select:focus-visible {
+  outline: 2px solid #9defff;
+  outline-offset: 2px;
+}
+
+.wc-control input,
+.wc-control select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #8ab3c8;
+  border-radius: 8px;
+  background: #e6f4fb;
+  color: #102f47;
+  padding: 12px 13px;
+  font: inherit;
+  font-size: var(--wc-body);
+  font-weight: 700;
+}
+
+.wc-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  color: #e7f7ff;
+  font-size: var(--wc-body);
+  font-weight: 800;
+}
+
+.wc-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: #8feaff;
+  flex: 0 0 auto;
+}
+
+/* Comando di aggiornamento: stile primario indipendente dai selettori. */
+.wc-shell .wc-refresh {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: var(--refresh-height);
+  padding: 10px 16px;
+  font-size: var(--font-aggiorna);
+  font-weight: 850;
+  line-height: 1.15;
+  color: #e9fcff;
+  background: linear-gradient(110deg, #07546a, #087e91);
+  border: 1px solid #78e1ed;
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 #b5ffff30, 0 3px 12px #001c3040;
+}
+.wc-refresh-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: calc(var(--refresh-icon) + 10px);
+  height: calc(var(--refresh-icon) + 10px);
+  border-radius: 8px;
+  background: #063e52;
+  color: #a7f5ff;
+}
+.wc-refresh-icon svg {
+  width: var(--refresh-icon);
+  height: var(--refresh-icon);
+}
+.wc-shell .wc-refresh:hover {
+  background: linear-gradient(110deg, #08677d, #0b91a2);
+  box-shadow: 0 0 15px #65eaff38;
+}
+.wc-shell .wc-refresh:active {
+  transform: none;
+  box-shadow: inset 0 2px 6px #002a3d55;
+}
+
+.wc-empty,
+.wc-note {
+  font-size: var(--wc-body);
+  line-height: 1.52;
+  color: #c7e2ef;
+}
+
+/* =====================================================
+   CARD · V5: HEADER IN FLUSSO, NESSUNA SOVRAPPOSIZIONE
+   ===================================================== */
+.wc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.wc-grid.compact { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.wc-card { min-width: 0; display: flex; flex-direction: column; border: 1px solid #5ca5c9; border-radius: 12px; overflow: hidden; background: #092538; box-shadow: 0 4px 14px #0003; }
+.wc-card-head { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--card-header-gap); padding: var(--card-header-padding); background: linear-gradient(110deg,#133852,#19506a); border-bottom: 1px solid #4d9bbc; flex: none; }
+.wc-title-group { min-width: 0; display: flex; flex-direction: column; justify-content: center; align-self: stretch; gap: 2px; }
+.wc-title-main, .wc-title-sub { display: block; width: 100%; min-width: 0; margin: 0; line-height: 1.15; overflow: hidden; text-align: left; white-space: nowrap; }
+.wc-title-main { font-size: var(--font-nome-panoramica); font-weight: 900; color: #f7fcff; letter-spacing: .01em; }
+.wc-title-sub { font-size: var(--font-dettaglio-panoramica); color: #bce7fa; font-weight: 650; }
+.wc-grid.compact {
+  --rapporto-dettaglio: var(--rapporto-dettaglio-compatta);
+}
+/* Stessa dimensione iniziale per i nomi semplici e composti. */
+.wc-grid.compact .wc-title-main {
+  font-size: var(--font-nome-compatta);
+  letter-spacing: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+/* V6.0: stesso spazio di due righe per tutti i nomi principali. */
+.wc-grid.compact .wc-title-main.wc-has-detail { white-space: normal; overflow-wrap: anywhere; }
+.wc-grid.compact .wc-title-sub { font-size: var(--font-dettaglio-compatta); }
+/* Compatta: nome e dettaglio partono dall'alto, senza spazio vuoto forzato. */
+.wc-grid.compact .wc-title-group {
+  justify-content: flex-start;
+  align-self: start;
+}
+.wc-grid.compact .wc-card-head {
+  min-height: calc(max(
+  var(--font-quota-valore-compatta) + var(--font-quota-unita-compatta) + 1px,
+  var(--font-provincia-compatta) + 6px,
+  var(--quota-icona-compatta)
+  ) + 2 * var(--card-header-padding) + 10px);
+}
+.wc-alt { position: static; justify-self: end; align-self: start; display: inline-flex; gap: 6px; align-items: center; padding: 4px 7px 4px 6px; border: 1px solid #7ce6ff; border-radius: 9px; color: #a7efff; background: linear-gradient(145deg,#07283f,#135a78 68%,#0b3d58); box-shadow: inset 0 0 10px #8ae7ff33, 0 0 14px #38d2ff22; white-space: nowrap; min-width: max-content; }
+.wc-alt-meters { display: inline-flex; align-items: center; gap: 5px; flex: none; }
+.wc-alt-icon { width: var(--quota-icona); height: var(--quota-icona); flex: none; color: #94eeff; filter: drop-shadow(0 0 6px #6fe6ff55); }
+.wc-alt-data { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; line-height: 1; }
+.wc-alt-value { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
+.wc-alt-data strong { font-size: var(--font-quota-valore); font-weight: 900; font-variant-numeric: tabular-nums; color: #f5feff; letter-spacing: .01em; text-shadow: 0 0 10px #9befff33; }
+.wc-alt-value small { font-size: var(--font-quota-unita); font-weight: 800; opacity: .96; letter-spacing: .03em; }
+.wc-alt-prov { font-style: normal; font-size: var(--font-provincia); font-weight: 900; letter-spacing: .08em; color: #effcff; background: linear-gradient(180deg,#1d8dbc,#106f97); border: 1px solid #7ce6ff80; border-radius: 4px; padding: 4px 7px; line-height: 1.05; box-shadow: inset 0 0 8px #b7fbff26; }
+.wc-grid.compact .wc-alt { padding: 3px 4px; gap: 3px; }
+.wc-grid.compact .wc-alt-meters { gap: 3px; }
+.wc-grid.compact .wc-alt-icon { width: var(--quota-icona-compatta); height: var(--quota-icona-compatta); }
+.wc-grid.compact .wc-alt-data strong { font-size: var(--font-quota-valore-compatta); }
+.wc-grid.compact .wc-alt-value small { font-size: var(--font-quota-unita-compatta); }
+.wc-grid.compact .wc-alt-prov { font-size: var(--font-provincia-compatta); padding: 3px 5px; }
+.wc-media, .wc-player { position: relative; width: 100%; min-width: 0; aspect-ratio: var(--ratio-panoramica); background: #061827; overflow: hidden; flex: none; }
+.wc-grid.compact .wc-media, .wc-grid.compact .wc-player { aspect-ratio: var(--ratio-compatta); }
+.wc-media img, .wc-player iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
+.wc-media img { object-fit: var(--adattamento-immagine); object-position: center; cursor: zoom-in; image-rendering: auto; backface-visibility: hidden; transform: translateZ(0); }
+.wc-unavailable { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6px; font-size: var(--font-avvisi); }
+.wc-shell a { color: #b1e6f7; text-decoration: none; }
+.wc-shell .wc-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); background: #082c42e8; font-size: var(--font-play); max-width: 94%; padding: 7px; }
+.wc-shell .wc-play:hover { transform: translate(-50%,-50%); }
+.wc-footer { margin-top: auto; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; padding: var(--footer-padding); min-height: 24px; background: #082538; border-top: 1px solid #28516b; }
+.wc-footer a { flex: 1 1 40px; min-width: 0; font-size: var(--font-fonte); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .92; }
+.wc-grid.compact .wc-footer a { font-size: var(--font-fonte-compatta); }
+.wc-shell .wc-footer button { flex: none; padding: 2px 5px; min-height: 22px; font-size: var(--font-azioni); }
+.wc-grid.compact .wc-expand-label { display: none; }
+.wc-archive { color: #ffda92; font-size: var(--font-fonte-compatta); }
+@media (hover: hover) { .wc-card:hover { border-color: #9af0ff; box-shadow: 0 4px 15px #55d5ff33; } }
+/* Fullscreen dedicato alla singola webcam. L'originale non viene ritagliato. */
+.wc-overlay { position: fixed; inset: 0; z-index: 9999; background: #000; display: none; }
+.wc-overlay.wc-overlay-open, .wc-overlay:fullscreen { display: flex; }
+.wc-dialog { width: 100%; height: 100%; min-height: 0; display: flex; flex-direction: column; background: #000; }
+.wc-zoom-head { display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center; gap: 8px; padding: 7px 10px; background: #09283d; flex: none; }
+.wc-zoom-title { min-width: 0; }
+.wc-zoom-head h3 { margin: 0; font-size: var(--font-fullscreen); color: white; overflow-wrap: anywhere; }
+.wc-zoom-head p { margin: 2px 0 0; font-size: var(--font-dettaglio-panoramica); color: #bce7fa; }
+.wc-zoom-alt { color: #a5eaff; font-size: var(--font-fonte); text-align: right; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+.wc-zoom-alt small { display: inline-block; }
+.wc-zoom-prov { font-size: var(--font-provincia); font-style: normal; color: #effcff; background: linear-gradient(180deg,#1d8dbc,#106f97); border: 1px solid #7ce6ff80; border-radius: 4px; padding: 3px 7px; font-weight: 900; letter-spacing: .08em; }
+.wc-shell .wc-close { font-size: var(--font-fullscreen-chiudi); white-space: nowrap; padding: 6px; }
+.wc-dialog img { display: block; flex: 1 1 0; min-height: 0; width: 100%; height: 0; object-fit: contain; }
+@media (max-width: 900px) { .wc-controls { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 600px) {
+  .wc-shell { width: 98%; padding: 7px; border-radius: 12px; }
+  .wc-stats { gap: 5px; }
+  .wc-stats div { padding: 6px; min-width: 0; }
+  .wc-stats small { overflow-wrap: anywhere; }
+  .wc-controls { padding: 8px; gap: 8px; }
+  .wc-segments button { padding: 8px 3px; }
+  .wc-grid.compact { gap: 5px; }
+  .wc-alt { padding: 3px 4px; gap: 3px; }
+  .wc-alt-meters { gap: 3px; }
+  .wc-grid.compact .wc-alt { padding: 3px; gap: 2px; }
+  .wc-grid.compact .wc-alt-prov { padding: 3px; letter-spacing: 0; }
+  .wc-grid.compact .wc-alt-icon { display: none; }
+  .wc-grid.compact .wc-footer button { font-size: 11px; }
+  .wc-grid.compact .wc-play { font-size: 11px; }
+  .wc-zoom-head { grid-template-columns: minmax(0,1fr) auto; }
+  .wc-zoom-alt { grid-row: 2; grid-column: 1; text-align: left; }
+  .wc-zoom-head .wc-close { grid-column: 2; grid-row: 1 / span 2; }
+}
+@media (prefers-reduced-motion: reduce) { .wc-shell button { transition: none; } }
+
+/* V5.7 · Menu mobile: caratteri e superfici touch maggiorati.
+   Solo dashboard e controlli, nessuna modifica alle card webcam. */
+@media (max-width: 1025px) and (orientation: portrait), (max-width: 700px) {
+  .wc-shell {
+    --font-brand: clamp(16px, 2.8vw, 29px);
+    --font-titolo: clamp(30px, 4.5vw, 48px);
+    --font-sottotitolo: clamp(17px, 3vw, 30px);
+    --font-contatore-label: clamp(12px, 2.4vw, 25px);
+    --font-contatore-valore: clamp(25px, 4.5vw, 46px);
+    --font-filtro-label: clamp(18px, 3.4vw, 35px);
+    --font-filtro-input: clamp(17px, 3.1vw, 32px);
+    --font-modalita: clamp(17px, 3.2vw, 33px);
+    --font-checkbox: clamp(17px, 3.1vw, 32px);
+    --font-aggiorna: clamp(20px, 3.8vw, 39px);
+    --refresh-height: clamp(52px, 7.5vw, 78px);
+  }
+  .wc-shell .wc-controls {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+    gap: 14px;
+  }
+  .wc-shell .wc-control { gap: 6px; }
+  .wc-shell .wc-control > span { line-height: 1.2; }
+  .wc-shell .wc-segments { gap: 5px; padding: 4px; }
+  .wc-shell .wc-segments button {
+    font-size: var(--font-modalita);
+    min-height: 48px;
+    padding: 8px 4px;
+    line-height: 1.2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .wc-shell .wc-control input,
+  .wc-shell .wc-control select {
+    font-size: var(--font-filtro-input);
+    min-height: 48px;
+    padding: 10px 12px;
+  }
+  .wc-shell .wc-check {
+    font-size: var(--font-checkbox);
+    min-height: 48px;
+    line-height: 1.25;
+  }
+  .wc-shell .wc-check input { width: 23px; height: 23px; margin: 0; }
+  .wc-shell .wc-refresh { width: 100%; }
+  .wc-shell .wc-stats div { padding: 9px 5px; gap: 5px; }
+  .wc-shell .wc-stats small { letter-spacing: 0; line-height: 1.15; }
+}
+
+/* V5.8 · Provincia e altitudine più leggibili su mobile */
+@media (max-width: 1025px) and (orientation: portrait), (max-width: 700px) {
+  .wc-shell {
+    --font-provincia: clamp(18px, 3.5vw, 36px);
+    --font-quota-valore: clamp(25px, 4.8vw, 49px);
+    --font-quota-unita: clamp(12px, 2.2vw, 23px);
+    --quota-icona: clamp(26px, 4.2vw, 43px);
+    --font-provincia-compatta: clamp(14px, 2.4vw, 24px);
+    --font-quota-valore-compatta: clamp(16px, 3vw, 30px);
+    --font-quota-unita-compatta: clamp(10px, 1.7vw, 22px);
+  }
+  .wc-alt { padding: 5px 7px; gap: 5px; }
+  .wc-alt-prov { padding: 5px 7px; }
+  .wc-grid.compact .wc-alt { padding: 3px 4px; gap: 3px; }
+  .wc-grid.compact .wc-alt-prov { padding: 3px 4px; }
+  .wc-zoom-alt { font-size: var(--font-quota-valore); }
+}
+/* Su schermi stretti il badge compatto occupa una riga propria. */
+@media (max-width: 480px) {
+  .wc-grid.compact .wc-card-head { grid-template-columns: minmax(0, 1fr); }
+  .wc-grid.compact .wc-alt { justify-self: end; }
+}
+
+/* V5.9 · Fullscreen mobile in orizzontale: foto a tutta superficie.
+   La testata resta sovrapposta; cover può ritagliare i bordi della foto.
+   Impostare contain per conservare l'intera inquadratura. */
+@media (orientation: landscape) and (max-height: 600px) and (pointer: coarse) {
+  .wc-shell .wc-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  .wc-shell .wc-dialog {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+  .wc-shell .wc-dialog img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: cover;
+    object-position: center;
+  }
+  .wc-shell .wc-zoom-head {
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    padding: 4px 8px;
+    padding-top: max(4px, env(safe-area-inset-top));
+    padding-left: max(8px, env(safe-area-inset-left));
+    padding-right: max(8px, env(safe-area-inset-right));
+    background: rgba(9, 40, 61, .78);
+    gap: 6px;
+  }
+  .wc-shell .wc-zoom-head h3 { font-size: clamp(13px, 2.2vw, 22px); }
+  .wc-shell .wc-zoom-head p { font-size: clamp(12px, 1.8vw, 18px); }
+  .wc-shell .wc-zoom-alt { grid-row: 1; grid-column: 2; font-size: clamp(12px, 1.8vw, 18px); }
+  .wc-shell .wc-zoom-head .wc-close { grid-row: 1; grid-column: 3; min-height: 40px; }
+}
+
+/* =====================================================
+   V6.4 · Card uniformi e controlli mobile su due colonne
+   ===================================================== */
+.wc-grid.compact .wc-card-head {
+  height: max(76px, calc(2.3 * var(--font-nome-compatta) + 1.15 * var(--font-dettaglio-compatta) + 2 * var(--card-header-padding) + 4px));
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+}
+.wc-grid.compact .wc-title-group {
+  align-self: stretch;
+  justify-content: center;
+  min-height: 0;
+  overflow: hidden;
+  gap: 2px;
+}
+.wc-grid.compact .wc-title-main,
+.wc-grid.compact .wc-title-sub {
+  flex: 0 0 auto;
+  min-height: 0;
+  line-height: 1.15;
+}
+.wc-grid.compact .wc-title-main {
+  max-height: 2.3em;
+}
+.wc-grid.compact .wc-title-sub {
+  white-space: nowrap;
+  max-height: 1.15em;
+  font-weight: 750;
+}
+.wc-grid.compact .wc-card { height: 100%; }
+.wc-grid.compact .wc-footer {
+  flex: none;
+  flex-wrap: nowrap;
+  height: calc(max(24px, var(--font-azioni) + 14px));
+  min-height: 0;
+  overflow: hidden;
+}
+@media (max-width: 1025px) and (orientation: portrait), (max-width: 700px) {
+  .wc-shell {
+    --font-contatore-label: clamp(14px, 2.6vw, 27px);
+    --font-contatore-valore: clamp(34px, 6vw, 60px);
+    --font-titolo: clamp(32px, 5vw, 52px);
+    --font-sottotitolo: clamp(19px, 3.2vw, 32px);
+  }
+  .wc-shell .wc-stats strong {
+    display: block;
+    font-size: var(--font-contatore-valore) !important;
+    font-weight: 900;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+  }
+  .wc-shell .wc-stats small {
+    font-size: var(--font-contatore-label) !important;
+  }
+  .wc-shell .wc-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 8px;
+  }
+  .wc-shell .wc-controls > :nth-child(-n+2) { grid-column: auto; }
+  .wc-shell .wc-controls > * { min-width: 0; }
+  .wc-shell .wc-controls input[type=search],
+  .wc-shell .wc-controls select {
+    padding-inline: 7px;
+    font-size: clamp(13px, 2.7vw, 27px);
+    height: 48px;
+    min-height: 48px;
+  }
+  .wc-shell .wc-controls .wc-check {
+    gap: 6px;
+    font-size: clamp(13px, 2.7vw, 27px);
+    overflow-wrap: anywhere;
+  }
+  .wc-shell .wc-controls .wc-check input { flex: 0 0 23px; }
+  .wc-shell .wc-controls .wc-refresh {
+    font-size: clamp(14px, 2.9vw, 30px);
+    padding: 6px;
+    gap: 5px;
+    min-height: 48px;
+    height: 100%;
+    white-space: normal;
+  }
+  .wc-shell .wc-refresh-icon { width: 25px; height: 25px; }
+  .wc-shell .wc-refresh-icon svg { width: 19px; height: 19px; }
+}
+/* Badge su riga propria sui telefoni più stretti, sempre con altezza fissa. */
+@media (max-width: 480px) {
+  .wc-grid.compact .wc-card-head {
+    height: calc(2.3 * var(--font-nome-compatta) + 1.15 * var(--font-dettaglio-compatta) + var(--font-quota-valore-compatta) + var(--font-quota-unita-compatta) + 2 * var(--card-header-padding) + 18px);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+}
+
+/* V6.6 · Solo grafica mobile, con template V6.3 originale. */
+@media (max-width: 1025px) and (orientation: portrait), (max-width: 700px) {
+  .wc-shell {
+    --font-brand: clamp(18px, 3.2vw, 33px);
+    --font-titolo: clamp(36px, 5.7vw, 59px);
+    --font-sottotitolo: clamp(21px, 3.6vw, 36px);
+    --fullscreen-touch: clamp(36px, 5.8vw, 54px);
+  }
+  .wc-shell .wc-kicker { font-size: var(--font-brand) !important; line-height: 1.18; }
+  .wc-shell .wc-header h2 { font-size: var(--font-titolo) !important; line-height: 1.1; }
+  .wc-shell .wc-header p { font-size: var(--font-sottotitolo) !important; line-height: 1.25; }
+  .wc-shell .wc-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; }
+  .wc-shell .wc-controls > :nth-child(-n+2) { grid-column: auto; }
+  .wc-shell .wc-segments { padding: 3px; gap: 3px; }
+  .wc-shell .wc-segments button { font-size: clamp(12px, 2.45vw, 25px); min-height: 44px; padding: 5px 2px; overflow-wrap: normal; }
+  .wc-shell .wc-controls .wc-refresh { margin-top: 6px; height: auto; align-self: stretch; }
+  .wc-shell .wc-grid.compact .wc-footer { height: calc(var(--fullscreen-touch) + 10px); }
+  .wc-shell .wc-footer button.wc-fullscreen-button { min-width: var(--fullscreen-touch); min-height: var(--fullscreen-touch); padding: 3px 6px; font-size: clamp(22px, 3.9vw, 39px); line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+}
+
+
+/* V6.7 · Filtro provincia opzionale e aggiornamento discreto in testata. */
+.wc-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+.wc-heading-row h2 { min-width: 0; overflow-wrap: anywhere; }
+.wc-shell.wc-with-province .wc-controls {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 10px;
+}
+.wc-shell.wc-with-province .wc-controls > * { grid-column: auto; min-width: 0; }
+.wc-shell.wc-with-province .wc-check { align-self: end; }
+.wc-shell .wc-refresh.wc-refresh-top {
+  flex: 0 0 auto;
+  width: auto;
+  min-height: 44px;
+  margin: 0;
+  padding: 6px 10px;
+  gap: 6px;
+  font-size: clamp(13px, 2.2vw, 22px);
+  border-color: #5f98b5;
+  border-radius: 8px;
+  background: #143c57;
+  box-shadow: none;
+  white-space: nowrap;
+}
+.wc-shell .wc-refresh-top .wc-refresh-icon {
+  width: 23px;
+  height: 23px;
+  background: transparent;
+}
+.wc-shell .wc-refresh-top .wc-refresh-icon svg { width: 20px; height: 20px; }
+
+/* V6.8 · Aggiornamento HUD: grafica condivisa, nessuna modifica funzionale. */
+.wc-shell {
+  --refresh-neon: #77f2ed;
+  --refresh-surface: #092d42;
+}
+.wc-shell .wc-refresh,
+.wc-shell .wc-refresh.wc-refresh-top {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #53b9cb;
+  border-radius: 12px;
+  background: linear-gradient(115deg, #123c53, #092d42 55%, #104b59);
+  color: #e6ffff;
+  box-shadow: inset 0 0 0 2px #072536, inset 0 0 16px #36d8e019, 0 3px 12px #001c3040;
+  transition: background .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.wc-shell .wc-refresh.wc-refresh-top {
+  padding: 5px 12px 5px 6px;
+  gap: 8px;
+  min-height: 44px;
+  width: auto;
+  font-size: clamp(14px, 2.2vw, 22px);
+  letter-spacing: .035em;
+}
+.wc-shell .wc-refresh::after {
+  content: '';
+  position: absolute;
+  inset: auto 16% 1px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--refresh-neon), transparent);
+  opacity: .8;
+  pointer-events: none;
+}
+.wc-shell .wc-refresh .wc-refresh-icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #69e4e6a0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #176073, #082e43 70%);
+  color: var(--refresh-neon);
+  box-shadow: 0 0 8px #38d2df40, inset 0 0 8px #4cdbea25;
+}
+.wc-shell .wc-refresh .wc-refresh-icon svg {
+  width: 20px;
+  height: 20px;
+  transition: transform .45s ease;
+}
+@media (hover: hover) {
+  .wc-shell .wc-refresh:hover {
+    transform: none;
+    border-color: var(--refresh-neon);
+    background: linear-gradient(115deg, #15516a, #0b354a 55%, #12616c);
+    box-shadow: inset 0 0 12px #70f4f12b, 0 0 14px #4cdbea40;
+  }
+  .wc-shell .wc-refresh:hover .wc-refresh-icon svg { transform: rotate(180deg); }
+}
+.wc-shell .wc-refresh:active {
+  transform: none;
+  border-color: #b7ffff;
+  box-shadow: inset 0 0 16px #65ffff44;
+}
+.wc-shell .wc-refresh:active .wc-refresh-icon svg { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) {
+  .wc-shell .wc-refresh, .wc-shell .wc-refresh .wc-refresh-icon svg { transition: none; }
+  .wc-shell .wc-refresh:hover .wc-refresh-icon svg,
+  .wc-shell .wc-refresh:active .wc-refresh-icon svg { transform: none; }
+}
+
+/* V6.9 · Aggiorna nella testata di tutte le dashboard. */
+.wc-shell .wc-controls .wc-control-mode > span {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+/* Senza filtro provincia: ultima riga dedicata alla checkbox. */
+.wc-shell:not(.wc-with-province) .wc-controls > .wc-check {
+  grid-column: 1 / -1;
+  justify-self: start;
+  min-width: 0;
+}
+.wc-shell .wc-heading-row {
+  align-items: center;
+  flex-wrap: wrap;
+}
+.wc-shell .wc-heading-row h2 { flex: 1 1 0; min-width: 0; }
+.wc-shell .wc-refresh.wc-refresh-top { margin-left: auto; }
+@media (max-width: 400px) {
+  .wc-shell .wc-refresh.wc-refresh-top {
+    padding: 5px 8px 5px 5px;
+    gap: 5px;
+  }
+  .wc-shell .wc-refresh-top .wc-refresh-icon {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+
+/* V7.0 · Contenuto e Visualizzazione in due pannelli HUD separati. */
+.wc-shell .wc-controls > .wc-control-mode {
+  min-width: 0;
+  padding: clamp(5px, 0.9vw, 12px);
+  gap: 6px;
+  border: 1px solid #5997b580;
+  border-radius: 10px;
+  background: linear-gradient(155deg, #1d506780, #09283d);
+  box-shadow: inset 0 1px 0 #b5efff18;
+}
+.wc-shell .wc-controls > .wc-control-mode > span {
+  text-align: center;
+  color: #bceeff;
+  line-height: 1.15;
+}
+.wc-shell .wc-controls > .wc-control-mode .wc-segments {
+  width: 100%;
+  min-width: 0;
+  padding: 3px;
+  gap: 3px;
+}
+@media (max-width: 1025px) and (orientation: portrait), (max-width: 700px) {
+  .wc-shell .wc-controls > .wc-control-mode { padding: 4px; }
+  .wc-shell .wc-controls > .wc-control-mode .wc-segments button {
+    min-width: 0;
+    padding-inline: 2px;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* V7.1 · Fullscreen panoramico: pulsante più leggibile, anche desktop. */
+.wc-shell {
+  --font-fullscreen-panoramica: clamp(16px, 1.65vw, 22px);
+  --altezza-fullscreen-panoramica: 34px;
+}
+.wc-shell .wc-grid:not(.compact) .wc-footer button.wc-fullscreen-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: var(--altezza-fullscreen-panoramica);
+  padding: 5px 10px;
+  font-size: var(--font-fullscreen-panoramica);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+@media (max-width: 1025px) and (orientation: portrait), (max-width: 700px) {
+  .wc-shell {
+    --font-fullscreen-panoramica: clamp(18px, 3.2vw, 32px);
+    --altezza-fullscreen-panoramica: clamp(40px, 6vw, 56px);
+  }
+  .wc-shell .wc-grid:not(.compact) .wc-footer button.wc-fullscreen-button {
+    min-width: var(--altezza-fullscreen-panoramica);
+  }
+}
+
+/* =====================================================
+   V6.5 · Rifinitura mobile filtri / badge quota / pulsanti
+   Da incollare IN FONDO al file radiosondaggi-sintesi.component.css
+   ===================================================== */
+@media (max-width: 1025px) and (orientation: portrait), (max-width: 700px) {
+  .wc-shell {
+    --font-filtro-label: clamp(19px, 3.8vw, 36px);
+    --font-filtro-input: clamp(17px, 3.2vw, 30px);
+    --font-modalita: clamp(17px, 3.2vw, 30px);
+    --font-checkbox: clamp(16px, 3vw, 28px);
+    --font-aggiorna: clamp(22px, 4.2vw, 42px);
+    --refresh-height: clamp(56px, 8vw, 86px);
+    --refresh-icon: 26px;
+
+    --font-provincia: clamp(20px, 3.9vw, 38px);
+    --font-quota-valore: clamp(28px, 5.2vw, 54px);
+    --font-quota-unita: clamp(10px, 1.8vw, 16px);
+    --quota-icona: clamp(24px, 4vw, 38px);
+
+    --font-provincia-compatta: clamp(15px, 2.7vw, 26px);
+    --font-quota-valore-compatta: clamp(17px, 3.3vw, 32px);
+    --font-quota-unita-compatta: clamp(9px, 1.5vw, 14px);
+    --quota-icona-compatta: clamp(14px, 2.5vw, 20px);
+  }
+
+  .wc-shell .wc-stats {
+    gap: 8px;
+  }
+
+  .wc-shell .wc-stats div {
+    padding: 10px 8px;
+  }
+
+  .wc-shell .wc-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 10px;
+    align-items: start;
+  }
+
+  /* se avevi forzato i primi due controlli a tutta riga, li riporto normali */
+  .wc-shell .wc-controls > :nth-child(-n+2) {
+    grid-column: auto;
+  }
+
+  .wc-shell .wc-control {
+    gap: 7px;
+  }
+
+  .wc-shell .wc-control > span {
+    font-size: var(--font-filtro-label);
+    line-height: 1.15;
+  }
+
+  .wc-shell .wc-segments {
+    min-height: 58px;
+    gap: 6px;
+    padding: 4px;
+  }
+
+  .wc-shell .wc-segments button {
+    min-height: 50px;
+    padding: 10px 8px;
+    font-size: var(--font-modalita);
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .wc-shell .wc-control input,
+  .wc-shell .wc-control select {
+    min-height: 50px;
+    padding: 10px 12px;
+    font-size: var(--font-filtro-input);
+  }
+
+  .wc-shell .wc-check {
+    min-height: 50px;
+    align-items: center;
+    gap: 8px;
+    padding-top: 8px;
+    font-size: var(--font-checkbox);
+    line-height: 1.2;
+  }
+
+  .wc-shell .wc-check input {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+  }
+
+  .wc-shell .wc-refresh {
+    width: 100%;
+    min-height: 56px;
+    margin-top: 6px;
+    padding: 10px 14px;
+    gap: 9px;
+    font-size: var(--font-aggiorna);
+    white-space: nowrap;
+  }
+
+  .wc-shell .wc-refresh-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .wc-shell .wc-refresh-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .wc-alt {
+    padding: 5px 8px;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .wc-alt-prov {
+    max-width: none;
+    padding: 5px 8px;
+    font-size: var(--font-provincia);
+    line-height: 1;
+  }
+
+  .wc-alt-meters {
+    gap: 4px;
+  }
+
+  .wc-alt-data {
+    gap: 2px;
+  }
+
+  .wc-alt-data strong {
+    font-size: var(--font-quota-valore);
+    line-height: 0.92;
+  }
+
+  .wc-alt-value small {
+    font-size: var(--font-quota-unita);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    opacity: 0.92;
+  }
+
+  .wc-grid.compact .wc-alt {
+    padding: 4px 6px;
+    gap: 4px;
+  }
+
+  .wc-grid.compact .wc-alt-prov {
+    padding: 4px 6px;
+    font-size: var(--font-provincia-compatta);
+  }
+
+  .wc-grid.compact .wc-alt-data strong {
+    font-size: var(--font-quota-valore-compatta);
+    line-height: 0.94;
+  }
+
+  .wc-grid.compact .wc-alt-value small {
+    font-size: var(--font-quota-unita-compatta);
+  }
+
+  .wc-shell .wc-footer button {
+    min-height: 28px;
+    padding: 4px 8px;
+    font-size: clamp(12px, 2.8vw, 15px);
+  }
+}
+
+@media (max-width: 480px) {
+  .wc-shell .wc-controls {
+    gap: 10px 8px;
+  }
+
+  .wc-shell .wc-segments {
+    min-height: 56px;
+  }
+
+  .wc-shell .wc-segments button {
+    min-height: 48px;
+    padding: 9px 6px;
+    font-size: clamp(15px, 3.8vw, 19px);
+  }
+
+  .wc-shell .wc-control > span {
+    font-size: clamp(17px, 4.4vw, 21px);
+  }
+
+  .wc-shell .wc-control input,
+  .wc-shell .wc-control select {
+    font-size: clamp(15px, 4vw, 18px);
+  }
+
+  .wc-shell .wc-refresh {
+    min-height: 54px;
+    margin-top: 8px;
+    font-size: clamp(19px, 4.7vw, 24px);
+  }
+
+  .wc-shell .wc-grid.compact .wc-footer button,
+  .wc-shell .wc-footer button {
+    min-height: 30px;
+  }
+}
+
+/* =====================================================
+   AVVISO POTENZIAMENTO RETE WEBCAM
+   ===================================================== */
+
+.wc-network-notice {
+
+  --font-notice-title: 25px;
+  --font-notice-text: 19px;
+  --font-notice-date: 18px;
+  --size-notice-icon: 24px;
+
+  width: 96%;
+  max-width: 1440px;
+  margin: 0 auto 14px;
+  padding: 14px 18px;
+
+  box-sizing: border-box;
+  text-align: left;
+
+  color: #155478;
+  background: linear-gradient(115deg, #e8f5fc, #d3eaf8);
+  border: 1px solid #78b9df;
+  border-left: 4px solid #258ec2;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(20, 72, 110, 0.10);
+}
+
+.wc-network-notice-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.wc-network-notice-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-size: var(--font-notice-title) !important;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: 0.4px;
+  color: #155478;
+}
+
+.wc-network-notice-title svg {
+  width: var(--size-notice-icon);
+  height: var(--size-notice-icon);
+  flex-shrink: 0;
+  color: #258ec2;
+}
+
+.wc-network-notice-date {
+  flex-shrink: 0;
+  padding: 4px 9px;
+
+  font-size: var(--font-notice-date) !important;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+
+  color: #155478;
+  background: #c5e3f3;
+  border: 1px solid #8bc3e1;
+  border-radius: 5px;
+}
+
+.wc-network-notice-text {
+  margin: 8px 0 0 !important;
+
+  font-size: var(--font-notice-text) !important;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #245c7e;
+}
+
+/* MOBILE */
+@media screen and (max-width: 1025px),
+screen and (max-width: 700px) {
+
+  .wc-network-notice {
+    --font-notice-title: clamp(22px, 4.8vw, 32px);
+    --font-notice-text: clamp(17px, 3.9vw, 24px);
+    --font-notice-date: clamp(12px, 2.6vw, 18px);
+    --size-notice-icon: clamp(20px, 4vw, 26px);
+
+    width: 98%;
+    padding: 12px 14px;
+  }
+
+  .wc-network-notice-text {
+    margin-top: 6px !important;
+  }
+}
+
+/* FULLSCREEN COMPATTO - DESKTOP */
+@media screen and (min-width: 1026px) {
+
+  .wc-shell .wc-grid.compact .wc-footer {
+    height: 38px;
+    min-height: 38px;
+    padding: 3px 6px;
+  }
+
+  .wc-shell .wc-grid.compact .wc-footer button[aria-label^="Ingrandisci"] {
+    font-size: 23px !important;
+    width: 34px;
+    height: 30px;
+    min-height: 30px;
+    padding: 0;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+  }
+}
+
+/* =====================================================
+   INTESTAZIONE COMPATTA DESKTOP
+   ===================================================== */
+
+@media screen and (min-width: 1026px) {
+
+  .wc-shell {
+    --altezza-header-compatta-desktop: 58px;
+
+    --font-provincia-compatta: 19px;
+    --font-quota-valore-compatta: 24px;
+    --font-quota-unita-compatta: 15px;
+    --quota-icona-compatta: 20px;
+  }
+
+  /* Intestazioni tutte della stessa altezza */
+  .wc-shell .wc-grid.compact .wc-card-head {
+    height: var(--altezza-header-compatta-desktop);
+    min-height: var(--altezza-header-compatta-desktop);
+    max-height: var(--altezza-header-compatta-desktop);
+
+    padding: 4px 5px;
+    gap: 5px;
+
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr);
+
+    align-items: stretch;
+  }
+
+  /* Titolo centrato verticalmente */
+  .wc-shell .wc-grid.compact .wc-title-group {
+    justify-content: center;
+    align-self: stretch;
+
+    min-height: 0;
+    gap: 2px;
+    overflow: hidden;
+  }
+
+  .wc-shell .wc-grid.compact .wc-title-main {
+    line-height: 1.05;
+  }
+
+  .wc-shell .wc-grid.compact .wc-title-sub {
+    line-height: 1.05;
+  }
+
+  /* Riquadro provincia e altitudine a tutta altezza */
+  .wc-shell .wc-grid.compact .wc-alt {
+    align-self: stretch;
+    justify-self: end;
+
+    height: 100%;
+    padding: 3px 5px;
+    gap: 4px;
+
+    align-items: center;
+    box-sizing: border-box;
+  }
+
+  /* Provincia estesa verticalmente */
+  .wc-shell .wc-grid.compact .wc-alt-prov {
+    height: 100%;
+    min-width: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 2px 5px;
+
+    font-size: var(--font-provincia-compatta) !important;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0;
+
+    flex-shrink: 0;
+  }
+
+  .wc-shell .wc-grid.compact .wc-alt-meters {
+    height: 100%;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .wc-shell .wc-grid.compact .wc-alt-value {
+    justify-content: center;
+    align-items: flex-end;
+    gap: 2px;
+  }
+
+  /* Altitudine in primo piano */
+  .wc-shell .wc-grid.compact .wc-alt-data strong {
+    font-size: var(--font-quota-valore-compatta) !important;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  /* Unità di misura secondaria */
+  .wc-shell .wc-grid.compact .wc-alt-value small {
+    font-size: var(--font-quota-unita-compatta) !important;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .wc-shell .wc-grid.compact .wc-alt-icon {
+    width: var(--quota-icona-compatta);
+    height: var(--quota-icona-compatta);
+  }
+}
+
+/* =====================================================
+   INTESTAZIONE COMPATTA MOBILE
+   Stesse proporzioni della versione desktop
+   ===================================================== */
+
+@media screen and (max-width: 1025px) {
+
+  .wc-shell {
+    --altezza-header-compatta-mobile: clamp(44px, 7vw, 58px);
+
+    --font-provincia-compatta: clamp(14px, 2.6vw, 21px);
+    --font-quota-valore-compatta: clamp(18px, 3.4vw, 26px);
+    --font-quota-unita-compatta: clamp(8px, 1.4vw, 13px);
+    --quota-icona-compatta: clamp(12px, 2.4vw, 19px);
+  }
+
+  /* Intestazione uniforme e compatta */
+  .wc-shell .wc-grid.compact .wc-card-head {
+    height: var(--altezza-header-compatta-mobile);
+    min-height: var(--altezza-header-compatta-mobile);
+    max-height: var(--altezza-header-compatta-mobile);
+
+    padding: 3px 4px;
+    gap: 4px;
+
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr);
+
+    align-items: stretch;
+  }
+
+  /* Nome e sottotitolo */
+  .wc-shell .wc-grid.compact .wc-title-group {
+    justify-content: center;
+    align-self: stretch;
+
+    min-height: 0;
+    gap: 1px;
+    overflow: hidden;
+  }
+
+  .wc-shell .wc-grid.compact .wc-title-main {
+    line-height: 1.05;
+    white-space: nowrap;
+    max-height: 1.05em;
+  }
+
+  .wc-shell .wc-grid.compact .wc-title-main.wc-has-detail {
+    white-space: nowrap;
+  }
+
+  .wc-shell .wc-grid.compact .wc-title-sub {
+    line-height: 1.05;
+    white-space: nowrap;
+    max-height: 1.05em;
+  }
+
+  /* Riquadro quota a tutta altezza */
+  .wc-shell .wc-grid.compact .wc-alt {
+    align-self: stretch;
+    justify-self: end;
+
+    height: 100%;
+    padding: 2px 3px;
+    gap: 3px;
+
+    align-items: center;
+    box-sizing: border-box;
+  }
+
+  /* Provincia */
+  .wc-shell .wc-grid.compact .wc-alt-prov {
+    height: 100%;
+    min-width: 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 2px 4px;
+
+    font-size: var(--font-provincia-compatta) !important;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0;
+
+    flex-shrink: 0;
+  }
+
+  .wc-shell .wc-grid.compact .wc-alt-meters {
+    height: 100%;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .wc-shell .wc-grid.compact .wc-alt-value {
+    justify-content: center;
+    align-items: flex-end;
+    gap: 1px;
+  }
+
+  /* Valore altitudine */
+  .wc-shell .wc-grid.compact .wc-alt-data strong {
+    font-size: var(--font-quota-valore-compatta) !important;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  /* Unità di misura */
+  .wc-shell .wc-grid.compact .wc-alt-value small {
+    font-size: var(--font-quota-unita-compatta) !important;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  /* Icona montagna */
+  .wc-shell .wc-grid.compact .wc-alt-icon {
+    display: block;
+    width: var(--quota-icona-compatta);
+    height: var(--quota-icona-compatta);
+  }
+}
+
+/* Smartphone particolarmente stretti */
+@media screen and (max-width: 480px) {
+
+  .wc-shell {
+    --altezza-header-compatta-mobile: 44px;
+    --font-provincia-compatta: 12px;
+    --font-quota-valore-compatta: 17px;
+    --font-quota-unita-compatta: 7px;
+    --quota-icona-compatta: 10px;
+  }
+
+  .wc-shell .wc-grid.compact .wc-alt {
+    gap: 2px;
+    padding: 2px;
+  }
+
+  .wc-shell .wc-grid.compact .wc-alt-prov {
+    min-width: 20px;
+    padding: 2px 3px;
+  }
+}
+
+/* =====================================================
+   PULSANTE AGGIORNA - MOBILE
+   ===================================================== */
+
+@media screen and (max-width: 1025px) {
+
+  .wc-shell {
+    --font-aggiorna-mobile: clamp(20px, 3.2vw, 32px);
+    --altezza-aggiorna-mobile: clamp(42px, 6vw, 60px);
+    --icona-aggiorna-mobile: clamp(22px, 3.2vw, 32px);
+  }
+
+  .wc-shell .wc-refresh {
+    width: auto;
+    min-height: var(--altezza-aggiorna-mobile);
+
+    font-size: var(--font-aggiorna-mobile) !important;
+    font-weight: 850;
+
+    padding: 6px 12px;
+    gap: 7px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    white-space: nowrap;
+    border-radius: 8px;
+  }
+
+  .wc-shell .wc-refresh-icon {
+    width: var(--icona-aggiorna-mobile);
+    height: var(--icona-aggiorna-mobile);
+  }
+
+  .wc-shell .wc-refresh-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+/* =====================================================
+   SELECT PROVINCIA E ORDINA - MOBILE
+   ===================================================== */
+
+@media screen and (max-width: 1025px) {
+
+  .wc-shell .wc-controls {
+    grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+    column-gap: 6px;
+  }
+
+  .wc-shell .wc-control {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .wc-shell .wc-control select {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    padding-left: 5px;
+    padding-right: 18px;
+
+    font-size: clamp(14px, 2.5vw, 26px) !important;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+}
+
+.wc-shell .wc-control:has(select) {
+  min-width: 0;
+}
+
+.wc-shell .wc-control select {
+  text-overflow: ellipsis;
+}
+
+/* =====================================================
+   MOBILE COMPATTA - TITOLI E FONTE WEBCAM
+   ===================================================== */
+
+@media screen and (max-width: 1025px) {
+
+  .wc-shell {
+
+    /* Nome principale più grande */
+    --font-nome-compatta: clamp(18px, 3.8vw, 29px);
+
+    /* Sottotitolo leggermente più piccolo */
+    --font-dettaglio-compatta: clamp(14px, 2.9vw, 22px);
+
+    /* Fonte webcam più leggibile */
+    --font-fonte-compatta: clamp(13px, 2.5vw, 22px);
+  }
+
+  .wc-shell .wc-grid.compact .wc-title-group {
+    justify-content: center;
+    gap: 1px;
+  }
+
+  .wc-shell .wc-grid.compact .wc-title-main {
+    font-size: var(--font-nome-compatta);
+    font-weight: 900;
+    line-height: 1.05;
+    white-space: nowrap;
+    max-height: 1.05em;
+  }
+
+  .wc-shell .wc-grid.compact .wc-title-sub {
+    font-size: var(--font-dettaglio-compatta);
+    font-weight: 750;
+    line-height: 1.05;
+    white-space: nowrap;
+    max-height: 1.05em;
+  }
+
+  /* Footer: sfrutta lo spazio già disponibile */
+  .wc-shell .wc-grid.compact .wc-footer {
+    align-items: center;
+    gap: 5px;
+  }
+
+  .wc-shell .wc-grid.compact .wc-footer a {
+    flex: 1 1 0;
+    min-width: 0;
+
+    font-size: var(--font-fonte-compatta) !important;
+    font-weight: 700;
+    line-height: 1.15;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    color: #bce7fa;
+    opacity: 1;
+  }
+}
+
+/* Smartphone più stretti */
+@media screen and (max-width: 480px) {
+
+  .wc-shell {
+    --font-nome-compatta: 17px;
+    --font-dettaglio-compatta: 13px;
+    --font-fonte-compatta: 12px;
+  }
+}
+
+/* =====================================================
+   V7.3 · METEO CAMPOLI / BLUE STEEL
+   Solo palette e decorazioni: tipografia e layout invariati.
+   ===================================================== */
+.wc-shell {
+  --digital-bg: #14283d;
+  --digital-panel: #253e52;
+  --digital-input: #e6f0f7;
+  --digital-line: #668ca5;
+  --digital-accent: #9ce4ff;
+  --digital-soft: #bdd7e8;
+  --digital-active: #146d89;
+  background: linear-gradient(155deg, #14283d 0%, #1c3851 45%, #11263a 100%);
+  border-color: #729bb8;
+}
+
+/* Testata e contatori digitali */
+.wc-shell .wc-kicker {
+  color: var(--digital-accent);
+  text-shadow: 0 0 12px #73bde033;
+}
+.wc-shell .wc-header h2 { color: #f0fbff; }
+.wc-shell .wc-header p { color: #c3d6e5; }
+.wc-shell .wc-stats div {
+  position: relative;
+  background: linear-gradient(155deg, #304e65, #1c354b);
+  border-color: #739ab3;
+  border-radius: 7px;
+  box-shadow: inset 0 1px 0 #83f3ff12, 0 3px 8px #00000030, inset 0 -3px 0 #73c8ea;
+}
+.wc-shell .wc-stats small { color: #c7e4f6; }
+.wc-shell .wc-stats strong {
+  color: var(--digital-accent);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 12px #6dcfff25;
+}
+
+/* Console dei filtri */
+.wc-shell .wc-controls,
+.wc-shell.wc-with-province .wc-controls {
+  background: repeating-linear-gradient(0deg, transparent 0, transparent 24px, #61cfff06 24px, #61cfff06 25px),
+  linear-gradient(135deg, #294960, #1a3247);
+  border-color: #789bb3;
+  border-radius: 9px;
+  box-shadow: inset 0 0 20px #00000030, 0 5px 15px #00000025;
+  margin-bottom: 12px;
+}
+.wc-shell .wc-controls > .wc-control-mode {
+  background: linear-gradient(155deg, #36566e, #233e54);
+  border-color: #7695ad;
+  box-shadow: inset 0 1px 0 #b5efff12;
+}
+.wc-shell .wc-control > span,
+.wc-shell .wc-controls > .wc-control-mode > span { color: #e0f1fc; }
+.wc-shell .wc-segments {
+  background: #142b3e;
+  border-color: #668ba4;
+  border-radius: 7px;
+}
+.wc-shell .wc-segments button {
+  color: #d0e3ef;
+  background: linear-gradient(180deg, #39566d, #2a4257);
+  border-color: #7190a7;
+  box-shadow: none;
+}
+.wc-shell .wc-segments button.active {
+  color: #10334b;
+  background: linear-gradient(180deg, #e1f7ff, #8ed9f3);
+  border-color: #c5f5ff;
+  box-shadow: inset 0 0 10px #43eaff18, 0 0 7px #43eaff30;
+  text-shadow: none;
+}
+.wc-shell .wc-control input,
+.wc-shell .wc-control select {
+  color: #17354b;
+  background: var(--digital-input);
+  border-color: #a2bfd3;
+  border-radius: 6px;
+  box-shadow: inset 0 2px 6px #00000040;
+  color-scheme: light;
+}
+.wc-shell .wc-control input::placeholder { color: #526e82; opacity: 1; }
+.wc-shell .wc-control select option { color: #17354b; background: #e6f0f7; }
+.wc-shell .wc-control input:focus,
+.wc-shell .wc-control select:focus {
+  border-color: #6bcce8;
+  box-shadow: 0 0 8px #54e6ff35, inset 0 0 6px #54e6ff10;
+}
+.wc-shell .wc-check { color: #e0f1fc; }
+.wc-shell .wc-check input { accent-color: #54cbe7; }
+
+/* Aggiorna: conserva le dimensioni della V7.1 */
+.wc-shell .wc-refresh,
+.wc-shell .wc-refresh.wc-refresh-top {
+  color: #fff3ce;
+  background: linear-gradient(145deg, #594b29, #352d20);
+  border-color: #d6b66e;
+  box-shadow: inset 0 0 10px #64eaff15, 0 0 8px #38c8e025;
+}
+.wc-shell .wc-refresh .wc-refresh-icon {
+  color: #ffe6a3;
+  background: #463921;
+}
+.wc-shell .wc-refresh:hover,
+.wc-shell .wc-refresh.wc-refresh-top:hover {
+  background: #6e5932;
+  border-color: #ffe0a0;
+}
+
+/* Separatore tecnologico: unica nuova dimensione tipografica */
+.wc-shell .wc-grid {
+  position: relative;
+  margin-top: 32px;
+  padding: 24px 0 0;
+  background: transparent;
+  border: 0;
+  border-top: 2px solid #7daac5;
+  border-radius: 0;
+  box-shadow: none;
+}
+.wc-shell .wc-grid::before {
+  content: 'WEBCAM NETWORK';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 3px 16px;
+  color: #d5efff;
+  background: #1d354a;
+  border: 1px solid #7daac5;
+  border-radius: 4px;
+  font-size: clamp(11px, 1.4vw, 18px);
+  font-weight: 900;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Card blu petrolio, separate cromaticamente dalla console */
+.wc-shell .wc-card { background: #091d30; border-color: #6289a6; }
+.wc-shell .wc-card-head { background: linear-gradient(110deg, #18394f, #244d68); }
+.wc-shell .wc-footer { background: #10283e; }
+
+@media screen and (max-width: 1025px) {
+  .wc-shell .wc-controls { border-radius: 7px; }
+  .wc-shell .wc-grid { margin-top: 28px; padding-top: 24px; }
+  .wc-shell .wc-grid::before {
+    font-size: clamp(11px, 2.4vw, 22px);
+    letter-spacing: 1.5px;
+    padding: 3px 12px;
+  }
+}
+
+/* =====================================================
+   V7.4 · AGGIORNA - ELECTRIC BLUE HUD
+   ===================================================== */
+
+.wc-shell {
+  --refresh-neon: #72d8ff;
+  --refresh-surface: #0b294f;
+}
+
+.wc-shell .wc-refresh,
+.wc-shell .wc-refresh.wc-refresh-top {
+
+  color: #d3f3ff;
+
+  background: linear-gradient(
+    115deg,
+    #164e8c 0%,
+    #0b294f 55%,
+    #12649b 100%
+  );
+
+  border: 1px solid #64c8ff;
+
+  box-shadow:
+    inset 0 0 0 2px #0b3158,
+    inset 0 0 16px #399eff25,
+    0 0 10px #369dff30;
+
+  text-shadow: 0 0 8px #72d8ff40;
+}
+
+/* Icona circolare futuristica */
+.wc-shell .wc-refresh .wc-refresh-icon {
+
+  color: #a4eaff;
+
+  background: radial-gradient(
+    circle,
+    #1b568e,
+    #0a294c 75%
+  );
+
+  border: 1px solid #60baff;
+
+  box-shadow:
+    inset 0 0 8px #55baff40,
+    0 0 9px #429dff50;
+}
+
+/* Linea luminosa inferiore */
+.wc-shell .wc-refresh::after {
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #62d9ff,
+    transparent
+  );
+
+  box-shadow: 0 0 8px #62d9ff80;
+  opacity: 1;
+}
+
+/* Hover desktop */
+@media (hover: hover) {
+
+  .wc-shell .wc-refresh:hover,
+  .wc-shell .wc-refresh.wc-refresh-top:hover {
+
+    color: #ffffff;
+
+    background: linear-gradient(
+      115deg,
+      #206ab0,
+      #104378 55%,
+      #1689c5
+    );
+
+    border-color: #9ceaff;
+
+    box-shadow:
+      inset 0 0 14px #65caff30,
+      0 0 16px #429dff65;
+  }
+
+
+}
+
+/* Pressione pulsante */
+.wc-shell .wc-refresh:active {
+
+  border-color: #c2f4ff;
+
+  box-shadow:
+    inset 0 0 18px #65caff55,
+    0 0 8px #429dff40;
+}
+
+/* =====================================================
+   V7.5 · WEBCAM NETWORK FUTURISTICO + FIX TITOLI
+   Da incollare IN FONDO al file radiosondaggi-sintesi.component.css
+   ===================================================== */
+
+/* ---------------------------------------------
+   1) Titolo principale SEMPRE più grande
+      del sottotitolo nelle card compatte
+   --------------------------------------------- */
+
+.wc-shell {
+  /* desktop */
+  --font-nome-compatta: clamp(19px, 1.95vw, 24px);
+  --font-dettaglio-compatta: clamp(13px, 1.35vw, 18px);
+
+  /* compatta desktop */
+  --font-provincia-compatta: 18px;
+  --font-quota-valore-compatta: 23px;
+  --font-quota-unita-compatta: 15px;
+  --quota-icona-compatta: 17px;
+}
+
+/* card compatta: nome più importante del sottotitolo */
+.wc-shell .wc-grid.compact .wc-title-group {
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.wc-shell .wc-grid.compact .wc-title-main {
+  font-size: var(--font-nome-compatta) !important;
+  font-weight: 900;
+  line-height: 1.02;
+  color: #f5fbff;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-height: 1.08em;
+  text-shadow: 0 0 10px rgba(120, 214, 255, 0.10);
+}
+
+.wc-shell .wc-grid.compact .wc-title-main.wc-has-detail {
+  white-space: nowrap;
+}
+
+.wc-shell .wc-grid.compact .wc-title-sub {
+  font-size: var(--font-dettaglio-compatta) !important;
+  font-weight: 760;
+  line-height: 1.02;
+  color: #b9d8ec;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-height: 1.04em;
+  letter-spacing: 0;
+}
+
+/* header compatto più coerente */
+.wc-shell .wc-grid.compact .wc-card-head {
+  height: 60px;
+  min-height: 60px;
+  max-height: 60px;
+  padding: 4px 5px;
+  gap: 5px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.wc-shell .wc-grid.compact .wc-alt {
+  align-self: stretch;
+  justify-self: end;
+  height: 100%;
+  padding: 3px 5px;
+  gap: 4px;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.wc-shell .wc-grid.compact .wc-alt-prov {
+  height: 100%;
+  min-width: 31px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 5px;
+  font-size: var(--font-provincia-compatta) !important;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0;
+  flex-shrink: 0;
+}
+
+.wc-shell .wc-grid.compact .wc-alt-meters {
+  height: 100%;
+  align-items: center;
+  gap: 4px;
+}
+
+.wc-shell .wc-grid.compact .wc-alt-data strong {
+  font-size: var(--font-quota-valore-compatta) !important;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.wc-shell .wc-grid.compact .wc-alt-value small {
+  font-size: var(--font-quota-unita-compatta) !important;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.wc-shell .wc-grid.compact .wc-alt-icon {
+  width: var(--quota-icona-compatta);
+  height: var(--quota-icona-compatta);
+}
+
+/* fonte leggermente più leggibile in compatta */
+.wc-shell .wc-grid.compact .wc-footer a {
+  font-size: clamp(11px, 1vw, 20px) !important;
+  font-weight: 700;
+  color: #d3e8f7;
+  opacity: 1;
+}
+
+/* ---------------------------------------------
+   Separatore "WEBCAM NETWORK"
+   più grande e futuristico
+   --------------------------------------------- */
+
+.wc-shell .wc-grid {
+  position: relative;
+  margin-top: 38px;
+  padding: 34px 0 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(85, 190, 255, 0.06) 0%,
+      rgba(85, 190, 255, 0.018) 24%,
+      transparent 100%
+    );
+  border: 0;
+  border-top: 1px solid rgba(104, 202, 255, 0.78);
+  border-radius: 0;
+  box-shadow:
+    inset 0 1px 0 rgba(180, 240, 255, 0.10),
+    0 -8px 24px rgba(0, 0, 0, 0.10);
+}
+
+.wc-shell .wc-grid::before {
+  content: 'WEBCAM NETWORK';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 6px 24px 7px;
+  min-width: max-content;
+
+  color: #effcff;
+  background:
+    linear-gradient(180deg, #29597a 0%, #173c57 45%, #102b40 100%);
+  border: 1px solid #8fe6ff;
+  border-radius: 5px;
+
+  font-size: clamp(16px, 1.8vw, 24px);
+  font-weight: 900;
+  letter-spacing: 3px;
+  line-height: 1;
+  white-space: nowrap;
+  text-transform: uppercase;
+  text-shadow:
+    0 0 8px rgba(120, 220, 255, 0.55),
+    0 0 16px rgba(60, 180, 255, 0.28);
+
+  box-shadow:
+    0 0 0 1px rgba(12, 38, 55, 0.95),
+    inset 0 0 0 1px rgba(180, 240, 255, 0.12),
+    inset 0 0 22px rgba(80, 196, 255, 0.12),
+    0 0 18px rgba(88, 205, 255, 0.20);
+
+  pointer-events: none;
+  z-index: 2;
+}
+
+.wc-shell .wc-grid::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(240px, 30vw, 360px);
+  height: 20px;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 6%,
+      rgba(125, 215, 255, 0.42) 6%,
+      rgba(125, 215, 255, 0.42) 14%,
+      transparent 14%,
+      transparent 86%,
+      rgba(125, 215, 255, 0.42) 86%,
+      rgba(125, 215, 255, 0.42) 94%,
+      transparent 94%,
+      transparent 100%
+    );
+  filter: drop-shadow(0 0 10px rgba(125, 215, 255, 0.24));
+}
+
+
+/* ---------------------------------------------
+   3) Più stacco visivo tra pannello menu e card webcam
+   --------------------------------------------- */
+
+.wc-shell .wc-controls,
+.wc-shell.wc-with-province .wc-controls {
+  position: relative;
+  margin-bottom: 16px;
+  background:
+    linear-gradient(135deg, #2c4b62 0%, #1d374d 52%, #152b3f 100%);
+  border: 1px solid #78a8c3;
+  border-radius: 10px;
+  box-shadow:
+    inset 0 1px 0 rgba(195, 238, 255, 0.10),
+    inset 0 0 18px rgba(60, 165, 220, 0.06),
+    0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+.wc-shell .wc-card {
+  background:
+    linear-gradient(180deg, #0b2134 0%, #091b2c 100%);
+  border: 1px solid #5d8fb0;
+  box-shadow:
+    0 5px 14px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(170, 231, 255, 0.03);
+}
+
+.wc-shell .wc-card-head {
+  background:
+    linear-gradient(180deg, #22506c 0%, #173a53 100%);
+  border-bottom: 1px solid #5ba7ca;
+}
+
+.wc-shell .wc-footer {
+  background:
+    linear-gradient(180deg, #112a40 0%, #0c2235 100%);
+  border-top: 1px solid #315f7c;
+}
+
+/* ---------------------------------------------
+   4) Mobile: mantiene font grandi e corretti
+   --------------------------------------------- */
+
+@media screen and (max-width: 1025px) {
+  .wc-shell {
+    --font-nome-compatta: clamp(17px, 3.55vw, 25px);
+    --font-dettaglio-compatta: clamp(12px, 2.55vw, 18px);
+
+    --font-provincia-compatta: clamp(13px, 2.45vw, 19px);
+    --font-quota-valore-compatta: clamp(16px, 3.1vw, 23px);
+    --font-quota-unita-compatta: clamp(8px, 1.35vw, 11px);
+    --quota-icona-compatta: clamp(10px, 2vw, 15px);
+  }
+
+  .wc-shell .wc-grid.compact .wc-card-head {
+    height: 50px;
+    min-height: 50px;
+    max-height: 50px;
+    padding: 3px 4px;
+    gap: 4px;
+  }
+
+  .wc-shell .wc-grid.compact .wc-title-main {
+    line-height: 1.02;
+  }
+
+  .wc-shell .wc-grid.compact .wc-title-sub {
+    line-height: 1.02;
+  }
+
+  .wc-shell .wc-grid {
+    margin-top: 30px;
+    padding-top: 25px;
+  }
+
+  .wc-shell .wc-grid::before {
+    font-size: clamp(11px, 2.3vw, 17px);
+    letter-spacing: 1.5px;
+    padding: 4px 12px;
+  }
+
+  .wc-shell .wc-grid::after {
+    width: clamp(160px, 46vw, 250px);
+    height: 16px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .wc-shell {
+    --font-nome-compatta: 16px;
+    --font-dettaglio-compatta: 11px;
+
+    --font-provincia-compatta: 12px;
+    --font-quota-valore-compatta: 15px;
+    --font-quota-unita-compatta: 7px;
+    --quota-icona-compatta: 9px;
+  }
+
+  .wc-shell .wc-grid.compact .wc-card-head {
+    height: 47px;
+    min-height: 47px;
+    max-height: 47px;
+  }
+
+  .wc-shell .wc-grid::before {
+    padding: 4px 10px;
+    letter-spacing: 1.2px;
+  }
+}
+
+/* =====================================================
+   V7.6 · FULLSCREEN TIME-LAPSE METEO CAMPOLI
+   Solo overlay: tutte le dimensioni originali restano invariate.
+   ===================================================== */
+.wc-shell .wc-dialog .wc-zoom-player {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  background: #000;
+}
+.wc-shell .wc-dialog .wc-zoom-player iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  transform: none;
+}
+/* Nel timelapse la testata non deve coprire i comandi del player. */
+@media (orientation: landscape) and (max-height: 600px) and (pointer: coarse) {
+  .wc-shell .wc-dialog.wc-dialog-timelapse .wc-zoom-head {
+    position: relative;
+    inset: auto;
+    flex: none;
+  }
+}
+
+/* =====================================================
+   V7.7 · MOBILE HUD, NETWORK E FOOTER
+   Desktop, titoli e overlay V7.6 invariati.
+   ===================================================== */
+@media screen and (max-width: 1025px) {
+  .wc-shell {
+    --font-network-mobile: clamp(24px, 4.2vw, 42px);
+    --font-provincia-panoramica-mobile: clamp(26px, 5vw, 46px);
+    --font-quota-panoramica-mobile: clamp(30px, 5.5vw, 50px);
+    --font-unita-panoramica-mobile: clamp(11px, 1.9vw, 20px);
+    --font-fonte-mobile: clamp(15px, 2.8vw, 26px);
+    --font-timelapse-mobile: clamp(15px, 2.8vw, 26px);
+    --fullscreen-compatto-mobile: clamp(30px, 5vw, 44px);
+  }
+
+  /* Separatore digitale più evidente, senza invadere le card. */
+  .wc-shell .wc-grid {
+    margin-top: 40px;
+    padding-top: 38px;
+  }
+  .wc-shell .wc-grid::before {
+    font-size: var(--font-network-mobile) !important;
+    letter-spacing: 2px;
+    line-height: 1.1;
+    padding: 5px 16px;
+    min-width: 0;
+    max-width: 96%;
+    box-sizing: border-box;
+    color: #e6faff;
+    background: linear-gradient(180deg, #245b82, #102d49);
+    border-color: #83dcff;
+    text-shadow: 0 0 10px #63d6ff80;
+    box-shadow: inset 0 0 10px #51caff30, 0 0 14px #51caff40;
+  }
+  .wc-shell .wc-grid::after {
+    width: 90%;
+    height: 22px;
+  }
+
+  /* Panoramica: badge esteso all'intera altezza della testata. */
+  .wc-shell .wc-grid:not(.compact) .wc-card-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: stretch;
+  }
+  .wc-shell .wc-grid:not(.compact) .wc-alt {
+    align-self: stretch;
+    height: auto;
+    gap: 5px;
+    padding: 3px 5px;
+    box-sizing: border-box;
+  }
+  .wc-shell .wc-grid:not(.compact) .wc-alt-prov {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    min-width: 1.65em;
+    height: auto;
+    padding: 2px 5px;
+    font-size: var(--font-provincia-panoramica-mobile) !important;
+    line-height: 1;
+    letter-spacing: 0;
+  }
+  .wc-shell .wc-grid:not(.compact) .wc-alt-meters {
+    align-self: stretch;
+    align-items: center;
+    gap: 4px;
+  }
+  .wc-shell .wc-grid:not(.compact) .wc-alt-data,
+  .wc-shell .wc-grid:not(.compact) .wc-alt-value {
+    justify-content: center;
+    gap: 2px;
+  }
+  .wc-shell .wc-grid:not(.compact) .wc-alt-data strong {
+    font-size: var(--font-quota-panoramica-mobile) !important;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .wc-shell .wc-grid:not(.compact) .wc-alt-value small {
+    font-size: var(--font-unita-panoramica-mobile) !important;
+    line-height: 1;
+  }
+
+  /* Fonte e timelapse: occupano lo spazio disponibile. */
+  .wc-shell .wc-grid .wc-footer {
+    gap: 4px;
+    padding: 4px;
+    align-items: center;
+  }
+  .wc-shell .wc-grid .wc-footer a {
+    flex: 1 1 0;
+    min-width: 0;
+    font-size: var(--font-fonte-mobile) !important;
+    line-height: 1.15;
+    color: #d3edff;
+    opacity: 1;
+  }
+  .wc-shell .wc-grid .wc-footer button:not(.wc-fullscreen-button):not([aria-label^="Ingrandisci"]) {
+    font-size: var(--font-timelapse-mobile) !important;
+    min-width: 0;
+    padding: 5px 4px;
+    line-height: 1.1;
+    white-space: normal;
+  }
+  .wc-shell .wc-grid.compact .wc-footer {
+    height: auto;
+    min-height: calc(var(--fullscreen-compatto-mobile) + 10px);
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  .wc-shell .wc-grid.compact .wc-footer a {
+    flex-basis: 55px;
+  }
+  .wc-shell .wc-grid.compact .wc-footer button.wc-fullscreen-button,
+  .wc-shell .wc-grid.compact .wc-footer button[aria-label^="Ingrandisci"] {
+    flex: 0 0 var(--fullscreen-compatto-mobile);
+    width: var(--fullscreen-compatto-mobile);
+    height: var(--fullscreen-compatto-mobile);
+    min-width: var(--fullscreen-compatto-mobile);
+    min-height: var(--fullscreen-compatto-mobile);
+    padding: 0;
+    font-size: clamp(18px, 3.4vw, 30px) !important;
+    line-height: 1;
+  }
+  .wc-shell .wc-grid .wc-play {
+    font-size: var(--font-timelapse-mobile) !important;
+  }
+}
+@media screen and (max-width: 480px) {
+  .wc-shell {
+    --font-network-mobile: clamp(19px, 5.4vw, 26px);
+    --font-provincia-panoramica-mobile: 23px;
+    --font-quota-panoramica-mobile: 27px;
+    --font-unita-panoramica-mobile: 16px;
+    --font-fonte-mobile: 13px;
+    --font-timelapse-mobile: 13px;
+    --fullscreen-compatto-mobile: 32px;
+  }
+  .wc-shell .wc-grid::before { letter-spacing: 1px; padding-inline: 8px; }
+  .wc-shell .wc-grid:not(.compact) .wc-alt-icon { width: 16px; height: 16px; }
+}
+
+
+/* =====================================================
+   V7.8 · COMANDI PLAYER E FULLSCREEN ALLINEATI
+   Stessa altezza, larghezza adattata al testo.
+   ===================================================== */
+.wc-shell {
+  --altezza-azioni-compatta: 30px;
+  --altezza-azioni-panoramica: var(--altezza-fullscreen-panoramica, 34px);
+}
+
+.wc-shell .wc-grid.compact .wc-footer button {
+  height: var(--altezza-azioni-compatta);
+  min-height: var(--altezza-azioni-compatta);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.wc-shell .wc-grid:not(.compact) .wc-footer button {
+  height: var(--altezza-azioni-panoramica);
+  min-height: var(--altezza-azioni-panoramica);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  white-space: nowrap;
+  font-size: var(--font-fullscreen-panoramica) !important;
+  padding: 5px 10px;
+  line-height: 1.15;
+}
+
+@media screen and (max-width: 1025px) {
+  .wc-shell {
+    --altezza-azioni-compatta: var(--fullscreen-compatto-mobile);
+  }
+
+  .wc-shell .wc-grid.compact .wc-footer button:not(.wc-fullscreen-button):not([aria-label^="Ingrandisci"]) {
+    height: var(--altezza-azioni-compatta);
+    min-height: var(--altezza-azioni-compatta);
+    font-size: var(--font-timelapse-mobile) !important;
+    padding: 0 5px;
+    white-space: nowrap;
+  }
+
+  .wc-shell .wc-grid:not(.compact) .wc-footer button:not(.wc-fullscreen-button):not([aria-label^="Ingrandisci"]) {
+    height: var(--altezza-azioni-panoramica);
+    min-height: var(--altezza-azioni-panoramica);
+    font-size: var(--font-fullscreen-panoramica) !important;
+    padding: 5px 10px;
+    white-space: nowrap;
+  }
+}
+
+/* =====================================================
+   V7.9 · AGGIORNA IN ALTO A DESTRA DEL PANNELLO
+   ===================================================== */
+
+.wc-shell .wc-top-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.wc-shell .wc-top-row .wc-kicker {
+  align-self: center;
+  min-width: 0;
+  white-space: normal;
+  line-height: 1.2;
+}
+
+.wc-shell .wc-top-row .wc-refresh.wc-refresh-top {
+  justify-self: end;
+  align-self: start;
+  margin: 0;
+  width: auto;
+  white-space: nowrap;
+}
+
+.wc-shell .wc-heading-row {
+  display: block;
+  width: 100%;
+}
+
+.wc-shell .wc-heading-row h2 {
+  width: 100%;
+  margin: 0;
+}
+
+/* MOBILE */
+@media screen and (max-width: 1025px) {
+
+  .wc-shell .wc-top-row {
+    gap: 6px;
+  }
+
+  .wc-shell .wc-top-row .wc-refresh.wc-refresh-top {
+    margin: 0;
+    padding: 5px 9px;
+  }
+
+  .wc-shell .wc-header {
+    gap: 6px;
+  }
+}
+
+
+/* =====================================================
+   WEBCAM - AVVISO MODALITÀ COMPATTA V6.4.2
+   Stile warning coerente con le stazioni meteo
+   ===================================================== */
+
+:host .wc-shell .wc-layout-alert {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
+  margin: 12px 0 !important;
+  padding: 10px 13px !important;
+
+  background: linear-gradient(
+    135deg,
+    #fff8e6 0%,
+    #fff0c7 100%
+  ) !important;
+
+  border: 1px solid #e6b34b !important;
+  border-left: 4px solid #e5a323 !important;
+  border-radius: 9px !important;
+
+  color: #805413 !important;
+
+  font-family: inherit;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+
+  white-space: nowrap;
+  text-align: left !important;
+  overflow-x: auto;
+
+  box-shadow: inset 0 1px 0 #ffffff80;
+}
+
+/* Testo uniforme */
+
+:host .wc-shell .wc-layout-alert span {
+  display: inline !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+  font-weight: 600 !important;
+  color: inherit !important;
+  white-space: nowrap !important;
+}
+
+:host .wc-shell .wc-layout-alert strong {
+  font-size: inherit !important;
+  font-weight: 700 !important;
+  color: inherit !important;
+}
+
+/* Icona con dimensioni controllate */
+
+:host .wc-shell .wc-layout-alert
+.wc-layout-alert-icon {
+  display: block !important;
+
+  width: 24px !important;
+  height: 24px !important;
+
+  min-width: 24px !important;
+  max-width: 24px !important;
+
+  flex: 0 0 24px !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+  color: #a16b13 !important;
+}
+
+/* MOBILE PORTRAIT */
+
+@media (max-width: 1025px) and (orientation: portrait) {
+
+  :host .wc-shell .wc-layout-alert {
+    font-size: clamp(17px, 2.5vw, 25px) !important;
+    padding: 11px 12px !important;
+    gap: 7px;
+    margin: 10px 0 !important;
+  }
+
+  :host .wc-shell .wc-layout-alert
+  .wc-layout-alert-icon {
+    width: 26px !important;
+    height: 26px !important;
+    min-width: 26px !important;
+    max-width: 26px !important;
+    flex-basis: 26px !important;
+  }
+
+}
+
+/* SMARTPHONE STRETTI */
+
+@media (max-width: 480px) and (orientation: portrait) {
+
+  :host .wc-shell .wc-layout-alert {
+    font-size: 14px !important;
+    padding: 9px 8px !important;
+    gap: 5px;
+  }
+
+  :host .wc-shell .wc-layout-alert
+  .wc-layout-alert-icon {
+    width: 19px !important;
+    height: 19px !important;
+    min-width: 19px !important;
+    max-width: 19px !important;
+    flex-basis: 19px !important;
+  }
+
+}

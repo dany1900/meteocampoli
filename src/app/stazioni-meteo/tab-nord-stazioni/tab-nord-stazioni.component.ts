@@ -42,13 +42,13 @@ export class TabNordStazioniComponent implements OnInit {
 
   tabSelectionChanged(event) {
     if (event === 0) {
-      this.utility.titleMatTab = 'Stazioni Meteo Nord Est - Temperature e Storico Dati';
+      this.utility.titleMatTab = 'Stazioni Meteo Nord Est ';
       this.router.navigate([this.pathNordEst]);
     } else if (event === 1) {
-      this.utility.titleMatTab = 'Stazioni Meteo Nord Ovest - Temperature e Storico Dati';
+      this.utility.titleMatTab = 'Stazioni Meteo Nord Ovest ';
       this.router.navigate([this.pathNordOvest]);
     } else if (event === 2) {
-      this.utility.titleMatTab = 'Stazioni Meteo Emilia Romagna - Temperature e Storico Dati';
+      this.utility.titleMatTab = 'Stazioni Meteo Emilia Romagna ';
       this.router.navigate([this.pathEmiliaRomagna]);
     }
   }

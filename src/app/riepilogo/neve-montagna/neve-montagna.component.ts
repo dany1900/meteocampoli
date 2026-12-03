@@ -17,20 +17,16 @@ interface StazioneMeteomontRaw {
   temp_min?: string | number | null;
   temp_max?: string | number | null;
   dataUltimoRilievo?: string | null;
-  geo_n_y?: number | null; // Longitudine nel JSON originale
-  geo_e_x?: number | null; // Latitudine nel JSON originale
+  geo_n_y?: number | null;
+  geo_e_x?: number | null;
 }
-
 interface RispostaMeteomont {
   fonte?: string;
   aggiornamentoServer?: string;
   stazioni?: StazioneMeteomontRaw[];
   errore?: string;
 }
-
 type Zona = 'centro' | 'nord' | 'sud';
-
-/** Dati del catalogo Meteomont, separati dal modello comune dello sticker. */
 interface StazioneMeteomont {
   id: string;
   nome: string;
@@ -60,17 +56,15 @@ export class NeveMontagnaComponent implements OnInit {
   keywords = 'neve in montagna, situazione neve oggi, altezza neve, neve al suolo, neve fresca ultime 24 ore, accumuli neve, monitoraggio neve, temperature montagna, temperature minime e massime, stazioni Meteomont, Meteomont Carabinieri, rilevazioni neve, neve Appennino centrale, neve Lazio, neve Abruzzo, neve Molise, neve Marche, neve Appennino, neve Alpi, Campo Imperatore, Campo Catino, Forca d’Acero, Prati di Mezzo, innevamento Italia, Meteo Campoli';
   ogUrl = 'https://meteocampoli.altervista.org/riepilogo/neve-montagna';
   ogImage = '';
-
   readonly zone: Array<{ id: Zona; nome: string }> = [
     { id: 'centro', nome: 'Centro Italia' },
     { id: 'nord', nome: 'Nord Italia' },
     { id: 'sud', nome: 'Sud e Isole' }
   ];
-
   zonaSelezionata: Zona = 'centro';
   ricerca = '';
   soloConNeve = false;
-  soloRecenti = true;
+  soloRecenti = false;
   ordinamento = 'recenti';
   caricamento = true;
   errore = '';
@@ -79,6 +73,10 @@ export class NeveMontagnaComponent implements OnInit {
   visualizzate: StazioneMeteomont[] = [];
   ultimoCaricamento: Date | null = null;
   readonly finestraRecenteOre = 48;
+  readonly sogliaMinuti = (this.finestraRecenteOre + 24) * 60;
+  readonly passoVisualizzazione = 24;
+  limiteVisualizzazione = this.passoVisualizzazione;
+  stazioniVisibili: StazioneMeteoSticker[] = [];
 
   constructor(
     private seo: SEOService,
@@ -91,19 +89,18 @@ export class NeveMontagnaComponent implements OnInit {
     this.seo.cleanCanonicalUrl();
     this.seo.setCanonicalURL();
   }
-
   ngOnInit(): void {
     this.utilityService.scrollToSpecifyPosition();
     this.caricaStazioni();
   }
-
   caricaStazioni(): void {
     this.caricamento = true;
     this.errore = '';
+    this.datiDiRiserva = false;
     this.http.get<RispostaMeteomont | StazioneMeteomontRaw[]>('/assets/php/meteomont-stazioni.php')
       .subscribe({
         next: risposta => {
-          const dati = Array.isArray(risposta) ? risposta : risposta.stazioni;
+          const dati = Array.isArray(risposta) ? risposta : risposta?.stazioni;
           if (!Array.isArray(dati) || !dati.length) {
             this.caricaDatiDiRiserva('La sorgente Meteomont non ha restituito stazioni.');
             return;
@@ -113,21 +110,24 @@ export class NeveMontagnaComponent implements OnInit {
         error: () => this.caricaDatiDiRiserva('Impossibile aggiornare le stazioni Meteomont in questo momento.')
       });
   }
-
   private caricaDatiDiRiserva(messaggio: string): void {
     this.errore = messaggio;
     this.http.get<StazioneMeteomontRaw[]>('/assets/data/meteomont-stazioni-snapshot.json')
       .subscribe({
-        next: dati => this.applicaDati(dati, true),
-        error: () => {
-          this.caricamento = false;
-          this.caricate = [];
-          this.aggiornaFiltri();
-          this.errore += ' Anche il file di riserva non è accessibile.';
-        }
+        next: dati => {
+          if (Array.isArray(dati) && dati.length) { this.applicaDati(dati, true); }
+          else { this.fallimentoRiserva(); }
+        },
+        error: () => this.fallimentoRiserva()
       });
   }
-
+  private fallimentoRiserva(): void {
+    this.caricamento = false;
+    this.datiDiRiserva = false;
+    this.caricate = [];
+    this.aggiornaFiltri();
+    this.errore += ' Anche il file di riserva non è accessibile o è vuoto.';
+  }
   private applicaDati(dati: StazioneMeteomontRaw[], riserva: boolean): void {
     this.caricate = dati.map((dato, index) => this.normalizza(dato, index));
     this.datiDiRiserva = riserva;
@@ -136,7 +136,6 @@ export class NeveMontagnaComponent implements OnInit {
     if (!riserva) { this.errore = ''; }
     this.aggiornaFiltri();
   }
-
   private normalizza(dato: StazioneMeteomontRaw, index: number): StazioneMeteomont {
     const data = this.leggiData(dato.dataUltimoRilievo);
     const id = dato.id_staz || String(index);
@@ -150,11 +149,9 @@ export class NeveMontagnaComponent implements OnInit {
     const longitudine = typeof dato.geo_n_y === 'number' ? dato.geo_n_y : null;
     const latitudine = typeof dato.geo_e_x === 'number' ? dato.geo_e_x : null;
     const rilievoTesto = dato.dataUltimoRilievo || 'Non disponibile';
-    // La data Meteomont contiene solo il giorno, non l'ora: preserviamo il criterio originale.
     const sticker: StazioneMeteoSticker = {
       id, tipo: 'neve', nome, comune, provincia,
-      fonte: 'METEOMONT',
-      recente: this.eRecenteData(data),
+      fonte: 'METEOMONT', recente: this.eRecenteData(data),
       rilevazioneTesto: rilievoTesto,
       neveCm, neve24hCm, minimaC: minima, massimaC: massima,
       paginaFonte: latitudine !== null && longitudine !== null
@@ -168,14 +165,12 @@ export class NeveMontagnaComponent implements OnInit {
       rilievoTesto, longitudine, latitudine, sticker
     };
   }
-
   private zonaDaRegione(codice?: string): Zona {
     const regione = Number(codice);
     if ([9, 10, 11, 12, 13, 14].indexOf(regione) >= 0) { return 'centro'; }
     if ([15, 16, 17, 18, 19, 20].indexOf(regione) >= 0) { return 'sud'; }
     return 'nord';
   }
-
   private numero(valore: string | number | null | undefined): number | null {
     if (valore === null || valore === undefined) { return null; }
     const testo = String(valore).trim().replace(',', '.');
@@ -183,7 +178,6 @@ export class NeveMontagnaComponent implements OnInit {
     const numero = Number(testo);
     return Number.isFinite(numero) ? numero : null;
   }
-
   private leggiData(valore?: string | null): Date | null {
     if (!valore) { return null; }
     const parti = valore.split('/');
@@ -192,17 +186,13 @@ export class NeveMontagnaComponent implements OnInit {
     const mese = Number(parti[1]);
     const anno = Number(parti[2]);
     const data = new Date(anno, mese - 1, giorno);
-    if (data.getFullYear() !== anno || data.getMonth() !== mese - 1 || data.getDate() !== giorno) {
-      return null;
-    }
+    if (data.getFullYear() !== anno || data.getMonth() !== mese - 1 || data.getDate() !== giorno) { return null; }
     return data;
   }
-
   selezionaZona(zona: Zona): void {
     this.zonaSelezionata = zona;
     this.aggiornaFiltri();
   }
-
   aggiornaFiltri(): void {
     const ricerca = this.ricerca.trim().toLocaleLowerCase('it-IT');
     this.visualizzate = this.caricate.filter(stazione => {
@@ -220,32 +210,50 @@ export class NeveMontagnaComponent implements OnInit {
       if (this.ordinamento === 'nome') { return a.nome.localeCompare(b.nome, 'it'); }
       return (b.rilievo ? b.rilievo.getTime() : 0) - (a.rilievo ? a.rilievo.getTime() : 0);
     });
+    this.limiteVisualizzazione = this.passoVisualizzazione;
+    this.aggiornaStazioniVisibili();
   }
-
+  private aggiornaStazioniVisibili(): void {
+    this.stazioniVisibili = this.visualizzate.slice(0, this.limiteVisualizzazione).map(s => s.sticker);
+  }
+  mostraAltre(): void {
+    this.limiteVisualizzazione = Math.min(this.visualizzate.length, this.limiteVisualizzazione + this.passoVisualizzazione);
+    this.aggiornaStazioniVisibili();
+  }
+  resetFiltri(): void {
+    this.ricerca = '';
+    this.soloConNeve = false;
+    this.soloRecenti = false;
+    this.ordinamento = 'recenti';
+    this.aggiornaFiltri();
+  }
+  mostraAncheStoriche(): void {
+    this.soloRecenti = false;
+    this.aggiornaFiltri();
+  }
   contaZona(zona: Zona): number {
     return this.caricate.filter(stazione => stazione.zona === zona).length;
   }
-
   get contaConNeve(): number {
     return this.visualizzate.filter(stazione => stazione.neveCm !== null && stazione.neveCm > 0).length;
   }
-
   get rilievoPiuRecente(): Date | null {
     return this.visualizzate.reduce<Date | null>((ultimo, stazione) =>
       stazione.rilievo && (!ultimo || stazione.rilievo > ultimo) ? stazione.rilievo : ultimo, null);
   }
-
+  get nomeZona(): string {
+    return this.zone.find(z => z.id === this.zonaSelezionata)?.nome || '';
+  }
   private eRecenteData(data: Date | null): boolean {
     if (!data) { return false; }
     const ore = (Date.now() - data.getTime()) / 3600000;
     return ore >= -24 && ore <= this.finestraRecenteOre + 24;
   }
-
   eRecente(stazione: StazioneMeteomont): boolean {
     return this.eRecenteData(stazione.rilievo);
   }
-
   trackStazione(_indice: number, stazione: StazioneMeteomont): string {
     return stazione.id;
   }
+  readonly trackSticker = (_indice: number, stazione: StazioneMeteoSticker): string => String(stazione.id);
 }

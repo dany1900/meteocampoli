@@ -1,49 +1,27 @@
-<br>
-<div class="row infos">
-  <div class="col-md-4 col-xs-4 col-sm-4 col-lg-4">
-    <fieldset>
-      <legend class="article-header">Qualita dell'aria</legend>
-      <img src="../../assets/img/articolo-qualita-aria.png" class="img-article" width="274" height="200"
-           alt="qualita aria">
-      <br>
-      <div class="article-body">
-        <a href="http://pumpkin.aquila.infn.it/forechem/index_it.html" target="_blank" rel="noopener">
-          <b>Monitoraggio qualita dell'aria, tutti i dettagli dell' Universita dell'Aquila - CETEMPS</b>
-        </a>
+<section class="mc-article-list mc-curiosita">
+  <h2 class="mc-info-heading">Curiosità e approfondimenti</h2>
+  <p class="mc-info-intro">Qualità dell’aria, eventi meteorologici storici e anomalie delle precipitazioni.</p>
+  <div class="mc-article-grid">
+    <article class="mc-article-card">
+      <h3 class="mc-article-title">Qualità dell’aria</h3>
+      <img src="../../assets/img/articolo-qualita-aria.png" alt="Qualità dell’aria" width="274" height="200">
+      <div class="mc-article-content">
+        <p>Monitoraggio della qualità dell’aria a cura dell’Università dell’Aquila – CETEMPS.</p>
+        <a class="mc-article-button" href="http://pumpkin.aquila.infn.it/forechem/index_it.html" target="_blank" rel="noopener noreferrer">Consulta il monitoraggio ↗</a>
       </div>
-    </fieldset>
-  </div>
-
-  <articoli [titleArticle]="'Ondata Calore 2017'"
-            [descArticle]="'Riepilogo dati ondata storica estate 2017'"
-            [srcImage]="'./assets/img/articolo-caldo-2017.png'"
-            [routerArticle]="'ondata-caldo-2017'"
-  >
-  </articoli>
-
-  <div class="col-md-4 col-xs-4 col-sm-4 col-lg-4">
-    <fieldset>
-      <legend class="article-header">Anomalie pioggia</legend>
-      <img src="../../assets/img/anomalie.png" class="img-article" width="274" height="200" alt="anomalie pioggia">
-      <br>
-      <div class="article-body">
-        <a href="http://www.cpc.ncep.noaa.gov/products/analysis_monitoring/regional_monitoring/1cpnp1.png"
-           target="_blank" rel="noopener">
-          <b>Grafico anomalie pioggia mese precedente</b>
-        </a>
+    </article>
+    <articoli [titleArticle]="'Ondata Calore 2017'"
+              [descArticle]="'Riepilogo dei dati della storica ondata di calore dell’estate 2017'"
+              [srcImage]="'./assets/img/articolo-caldo-2017.png'"
+              [routerArticle]="'ondata-caldo-2017'">
+    </articoli>
+    <article class="mc-article-card">
+      <h3 class="mc-article-title">Anomalie pioggia</h3>
+      <img src="../../assets/img/anomalie.png" alt="Anomalie delle precipitazioni" width="274" height="200">
+      <div class="mc-article-content">
+        <p>Grafico NOAA delle anomalie delle precipitazioni del mese precedente.</p>
+        <a class="mc-article-button" href="http://www.cpc.ncep.noaa.gov/products/analysis_monitoring/regional_monitoring/1cpnp1.png" target="_blank" rel="noopener noreferrer">Consulta il grafico ↗</a>
       </div>
-    </fieldset>
+    </article>
   </div>
-</div>
-<div class="row infos">
-  <!--
-  <articoli [titleArticle]="'Rosa dei venti'"
-            [descArticle]="'La rosa dei venti è un diagramma che rappresenta la provenienza dei venti..'"
-            [srcImage]="'../../assets/img/rosa-venti.png'"
-            [routerArticle]="'meteo/rosa-venti'"
-  >
-  </articoli>
--->
-</div>
-
-
+</section>

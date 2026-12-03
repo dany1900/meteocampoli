@@ -136,7 +136,7 @@
   align-items: center;
   gap: 8px;
   font-family: Arial, Helvetica, sans-serif;
-  font-size: clamp(14px, 1.45vw, 17px);
+  font-size: clamp(14px, 1.45vw, 20px);
   font-weight: 700;
   letter-spacing: 1.5px;
   color: #d7efff;
@@ -248,7 +248,7 @@
     max-height: none;
   }
   .mc-slide-caption { left: 14px; right: 52px; bottom: 14px; gap: 5px; }
-  .mc-slide-kicker { font-size: 13px; letter-spacing: .65px; }
+  .mc-slide-kicker { font-size: 20px; letter-spacing: .65px; }
   .mc-slide-title { font-size: 18px; }
   :host ::ng-deep .mc-future-carousel .carousel-control-prev,
   :host ::ng-deep .mc-future-carousel .carousel-control-next {

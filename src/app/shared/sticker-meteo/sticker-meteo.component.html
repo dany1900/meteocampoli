@@ -9,10 +9,10 @@
   <!-- =================================================
        MODALITA CLASSICA ORIGINALE
 
-       Sempre utilizzata per le stazioni neve.
+       Neve e meteo: rispettano la modalità selezionata.
        ================================================= -->
 
-  <article *ngIf="mostraClassica(s)"
+  <article *ngIf="s.tipo === 'neve' ? modalita !== 'compatta' : mostraClassica(s)"
            class="nm-card"
            [class.nm-card-old]="!recente"
            [class.nm-card-meteo]="s.tipo === 'meteo'">
@@ -398,16 +398,17 @@
        Grafica indipendente, stile Ecowitt 10.9.
        ================================================= -->
 
-  <ng-container *ngIf="mostraCompatta(s)">
+  <ng-container *ngIf="s.tipo === 'neve' ? modalita !== 'classica' : mostraCompatta(s)">
 
     <!-- STICKER CLICCABILE SE ESISTE UNA PAGINA FONTE -->
 
     <a *ngIf="s.paginaFonte; else compactWithoutLink"
        class="nmc-card nmc-card-link"
        [class.nmc-card-old]="!recente"
+       [class.nmc-card-snow]="s.tipo === 'neve'"
        [class.nmc-card-comparison]="modalita === 'confronto'"
        [href]="s.paginaFonte"
-       [attr.aria-label]="'Apri i dati della stazione ' + nomeMeteoConProvincia(s)"
+       [attr.aria-label]="(s.tipo === 'neve' ? 'Apri la mappa di ' : 'Apri i dati della stazione ') + s.nome"
        target="_blank"
        rel="noopener noreferrer">
 
@@ -422,6 +423,7 @@
 
       <article class="nmc-card"
                [class.nmc-card-old]="!recente"
+               [class.nmc-card-snow]="s.tipo === 'neve'"
                [class.nmc-card-comparison]="modalita === 'confronto'"
                [attr.aria-label]="nomeMeteoConProvincia(s)">
 
@@ -456,15 +458,15 @@
           <strong class="nmc-name"
                   [title]="nomeMeteoConProvincia(s)">
 
-            {{ nomeMeteoCompatto(s) }}
+            {{ s.tipo === 'neve' ? s.nome : nomeMeteoCompatto(s) }}
 
           </strong>
 
-          <span *ngIf="localitaMeteo(s)"
+          <span *ngIf="s.tipo === 'neve' ? s.comune : localitaMeteo(s)"
                 class="nmc-localita"
                 [title]="localitaMeteo(s)">
 
-            {{ localitaMeteo(s) }}
+            {{ s.tipo === 'neve' ? s.comune : localitaMeteo(s) }}
 
           </span>
 
@@ -472,7 +474,7 @@
 
         <!-- ALTITUDINE -->
 
-        <div class="nmc-position" *ngIf="datoPresente(s.quotaM) || provinciaCompatta(s)">
+        <div class="nmc-position" *ngIf="datoPresente(s.quotaM) || (s.tipo === 'neve' ? s.provincia : provinciaCompatta(s))">
           <div *ngIf="datoPresente(s.quotaM)"
                class="nmc-alt"
                [title]="'Altitudine: ' + s.quotaM + ' m s.l.m.'">
@@ -508,7 +510,7 @@
 
           </div>
 
-          <span *ngIf="provinciaCompatta(s) as provincia"
+          <span *ngIf="(s.tipo === 'neve' ? s.provincia : provinciaCompatta(s)) as provincia"
                 class="nmc-province"
                 [title]="'Provincia: ' + provincia">
             ({{ provincia }})
@@ -521,7 +523,26 @@
            FASCIA CENTRALE DINAMICA
            ================================================= -->
 
-      <div class="nmc-main"
+      <div *ngIf="s.tipo === 'neve'" class="nmc-main nmc-main-snow">
+        <div class="nmc-metric nmc-snow-depth">
+          <span class="nmc-metric-label">❄ Neve al suolo</span>
+          <strong class="nmc-metric-value">{{ datoPresente(s.neveCm) ? centimetri(s.neveCm) : 'N/D' }}</strong>
+        </div>
+        <div class="nmc-metric nmc-snow-fresh">
+          <span class="nmc-metric-label">Neve 24h</span>
+          <strong class="nmc-metric-value">{{ datoPresente(s.neve24hCm) ? centimetri(s.neve24hCm) : 'N/D' }}</strong>
+        </div>
+        <div class="nmc-metric nmc-snow-min">
+          <span class="nmc-metric-label">▼ Minima</span>
+          <strong class="nmc-metric-value">{{ datoPresente(s.minimaC) ? temperatura(s.minimaC) : 'N/D' }}</strong>
+        </div>
+        <div class="nmc-metric nmc-snow-max">
+          <span class="nmc-metric-label">▲ Massima</span>
+          <strong class="nmc-metric-value">{{ datoPresente(s.massimaC) ? temperatura(s.massimaC) : 'N/D' }}</strong>
+        </div>
+      </div>
+
+      <div *ngIf="s.tipo !== 'neve'" class="nmc-main"
            [class.nmc-main-no-atmosphere]="!mostraUmidita(s) && !mostraPressione(s)"
            [class.nmc-main-no-wind]="!mostraVento(s) && !mostraRaffica(s)">
 
@@ -722,7 +743,7 @@
         <span class="nmc-source"
               [title]="fonteMeteo(s)">
 
-          {{ fonteCompatta(s) }}
+          {{ s.tipo === 'neve' ? s.fonte : fonteCompatta(s) }}
 
         </span>
 
@@ -756,7 +777,7 @@
 
           <time class="nmc-update-value">
 
-            {{ dataCompatta(s) }}
+            {{ s.tipo === 'neve' ? (s.rilevazioneTesto || dataTesto(s)) : dataCompatta(s) }}
 
           </time>
 

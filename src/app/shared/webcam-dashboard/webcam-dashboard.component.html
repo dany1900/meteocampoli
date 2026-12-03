@@ -1,0 +1,207 @@
+<aside class="wc-network-notice" aria-label="Potenziamento rete webcam">
+  <div class="wc-network-notice-header">
+    <div class="wc-network-notice-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 7v5h-5M4 17v-5h5"/>
+        <path d="M5.5 8a7 7 0 0 1 11.6-2L20 12M4 12l2.9 6A7 7 0 0 0 18.5 16"/>
+      </svg>
+      <span>RETE WEBCAM IN ESPANSIONE</span>
+    </div>
+    <span class="wc-network-notice-date">DICEMBRE 2026</span>
+  </div>
+  <p class="wc-network-notice-text">
+    Nuove webcam e timelapse saranno aggiunti progressivamente.
+  </p>
+</aside>
+
+<section class="wc-shell wc-with-province" [attr.aria-label]="titolo">
+  <header class="wc-header">
+    <div class="wc-top-row">
+      <div class="wc-kicker">◉ METEO CAMPOLI / WEBCAM NETWORK</div>
+      <button class="wc-refresh wc-refresh-top" aria-label="Ricarica immagini"
+              title="Ricarica immagini" type="button" (click)="aggiorna()">
+        <span class="wc-refresh-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 7v5h-5M4 17v-5h5"/>
+            <path d="M5.5 8a7 7 0 0 1 11.6-2L20 12M4 12l2.9 6A7 7 0 0 0 18.5 16"/>
+          </svg>
+        </span>
+        <span>Aggiorna</span>
+      </button>
+    </div>
+    <div class="wc-heading-row"><h2>{{ titolo }}</h2></div>
+    <!-- <p>{{ sottotitolo }}</p> -->
+    <div class="wc-stats">
+      <div><small>WEBCAM</small><strong>{{ webcam.length }}</strong></div>
+      <div><small>CON TIMELAPSE</small><strong>{{ numeroTimelapse }}</strong></div>
+      <div><small>VISUALIZZATE</small><strong>{{ filtrate.length }}</strong></div>
+    </div>
+  </header>
+
+  <div class="wc-controls">
+    <div class="wc-control wc-control-mode">
+      <span>Contenuto</span>
+      <div class="wc-segments">
+        <button type="button" [class.active]="contenuto === 'immagini'"
+                [attr.aria-pressed]="contenuto === 'immagini'" (click)="cambiaContenuto('immagini')">▧ Immagini</button>
+        <button type="button" [class.active]="contenuto === 'timelapse'"
+                [attr.aria-pressed]="contenuto === 'timelapse'" (click)="cambiaContenuto('timelapse')">▶ Timelapse</button>
+      </div>
+    </div>
+    <div class="wc-control wc-control-mode">
+      <span>Visualizzazione</span>
+      <div class="wc-segments">
+        <button type="button" [class.active]="layout === 'panoramica'"
+                [attr.aria-pressed]="layout === 'panoramica'" (click)="cambiaLayout('panoramica')">▭ Panoramica</button>
+        <button type="button" [class.active]="layout === 'compatta'"
+                [attr.aria-pressed]="layout === 'compatta'" (click)="cambiaLayout('compatta')">▦ Compatta</button>
+      </div>
+    </div>
+    <label class="wc-control" [style.grid-column]="filtroRegione ? '1 / -1' : null">
+      <span>Cerca webcam</span>
+      <input type="search" [value]="ricerca"
+             (input)="ricerca = $any($event.target).value; playerAttivo = null" placeholder="Località o altitudine">
+    </label>
+    <label class="wc-control" *ngIf="filtroRegione">
+      <span>Regione</span>
+      <select [value]="regione" (change)="cambiaRegione($any($event.target).value)">
+        <option value="">Tutte le regioni</option>
+        <option *ngFor="let r of regioniDisponibili" [value]="r">{{ r }}</option>
+      </select>
+    </label>
+    <label class="wc-control wc-province">
+      <span>Provincia</span>
+      <select [value]="provincia" (change)="cambiaProvincia($any($event.target).value)">
+        <option *ngFor="let p of provinceDisponibili" [value]="p.codice">{{ p.nome }}</option>
+      </select>
+    </label>
+    <label class="wc-control">
+      <span>Ordina</span>
+      <select [value]="ordine" (change)="cambiaOrdine($any($event.target).value)">
+        <option value="originale">Ordine originale</option>
+        <option value="quota">Altitudine decrescente</option>
+        <option value="nome">Nome A–Z</option>
+      </select>
+    </label>
+    <label class="wc-check">
+      <input type="checkbox" [checked]="soloTimelapse"
+             (change)="soloTimelapse = $any($event.target).checked; playerAttivo = null">
+      <span>Solo webcam con timelapse</span>
+    </label>
+  </div>
+
+
+  <div class="wc-layout-alert"
+       *ngIf="layout === 'compatta'"
+       role="status">
+
+    <svg class="wc-layout-alert-icon"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="2"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M12 11V16"></path>
+      <path d="M12 7H12.01"></path>
+    </svg>
+
+    <span>
+    <strong>Modalità compatta attiva</strong> · Premi
+    <strong>Panoramica</strong> per ingrandire
+  </span>
+
+  </div>
+
+
+  <p class="wc-note" *ngIf="contenuto === 'timelapse'">Avvia il timelapse sulle webcam abilitate</p>
+  <p class="wc-empty" *ngIf="!filtrate.length" role="status">Nessuna webcam corrisponde ai filtri.</p>
+  <div class="wc-grid" [class.compact]="layout === 'compatta'">
+    <article class="wc-card" *ngFor="let w of filtrate; trackBy: track">
+      <header class="wc-card-head">
+        <div class="wc-title-group">
+          <h3 class="wc-title-main wc-fit" [class.wc-has-detail]="!!getDettaglioLuogo(w.luogo)" [title]="w.luogo">{{ getNomePrincipale(w.luogo) }}</h3>
+          <p class="wc-title-sub wc-fit" *ngIf="getDettaglioLuogo(w.luogo)" [title]="getDettaglioLuogo(w.luogo)">{{ getDettaglioLuogo(w.luogo) }}</p>
+        </div>
+        <span class="wc-alt" [attr.aria-label]="'Altitudine ' + w.quota + ' metri sul livello del mare'">
+          <em class="wc-alt-prov" *ngIf="getProvincia(w.luogo)">{{ getProvincia(w.luogo) }}</em>
+          <span class="wc-alt-meters">
+            <!-- <svg class="wc-alt-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M2 25 12 9l5 8 4-6 9 14H2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="m9 14 3 2 3-2M4 28h24M25 4v7m-3-4 3-3 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg> -->
+            <span class="wc-alt-data">
+              <span class="wc-alt-value"><strong>{{ w.quota }}</strong><small>m s.l.m.</small></span>
+            </span>
+          </span>
+        </span>
+      </header>
+      <div class="wc-player wc-stream" *ngIf="w.streamUrl; else standardMedia">
+        <iframe *ngIf="streamPlayer(w) as streamUrl" [src]="streamUrl"
+                [title]="'Live - ' + w.luogo" loading="lazy" allow="autoplay; fullscreen 'none'"></iframe>
+      </div>
+      <ng-template #standardMedia>
+        <div class="wc-media" *ngIf="playerAttivo !== w.id; else player">
+          <ng-container *ngIf="immagine(w) && !errori.has(w.id); else unavailable">
+            <img [src]="immagine(w)" [alt]="w.luogo" [attr.loading]="tentativi.has(w.id) ? 'eager' : 'lazy'"
+                 decoding="async" (load)="caricata(w)" (error)="errore(w)" (click)="apriZoom(w)">
+            <div *ngIf="inAttesaRetry.has(w.id)" class="wc-unavailable" role="status" style="background: #061827; pointer-events: none;">
+              <span>Ricaricamento webcam…</span>
+              <small>Tentativo {{ (tentativi.get(w.id) || 0) + 2 }} di 4</small>
+            </div>
+          </ng-container>
+          <ng-template #unavailable>
+            <div class="wc-unavailable">
+              Immagine non disponibile<br>
+              <a [href]="fonteUrl(w)" target="_blank" rel="noopener noreferrer">Apri fonte originale</a>
+            </div>
+          </ng-template>
+          <button *ngIf="contenuto === 'timelapse' && w.windyId" class="wc-play" type="button" (click)="togglePlayer(w)">▶ Avvia timelapse</button>
+        </div>
+        <ng-template #player>
+          <div class="wc-player">
+            <iframe *ngIf="windyPlayer(w) as playerUrl"
+                    [style.width]="layout === 'compatta' ? '640px' : null"
+                    [style.height]="layout === 'compatta' ? '360px' : null"
+                    (load)="programmaTitoli()" [src]="playerUrl" [title]="'Timelapse Windy - ' + w.luogo"
+                    allow="autoplay; fullscreen 'none'"></iframe>
+          </div>
+        </ng-template>
+      </ng-template>
+      <footer class="wc-footer">
+        <span *ngIf="w.storica" class="wc-archive">Archivio</span>
+        <a [href]="fonteUrl(w)" target="_blank" rel="noopener noreferrer">
+          {{ w.windyId && w.fonte.indexOf('windy.com') === -1 ? 'Windy · ' : '' }}{{ w.fonte }}
+        </a>
+        <button *ngIf="contenuto === 'timelapse' && w.windyId" type="button" class="wc-timelapse-button" (click)="togglePlayer(w)">
+          {{ playerAttivo === w.id ? 'Chiudi player' : '▶ Timelapse' }}
+        </button>
+        <button *ngIf="w.streamUrl || (contenuto === 'timelapse' && w.windyId) || (!errori.has(w.id) && !inAttesaRetry.has(w.id) && immagine(w))"
+                type="button" class="wc-fullscreen-button" (click)="apriZoom(w)" [attr.aria-label]="'Ingrandisci ' + w.luogo">
+          ⛶ <span class="wc-expand-label">Fullscreen</span>
+        </button>
+      </footer>
+    </article>
+  </div>
+  <p class="wc-note">Le immagini sono fornite dalle rispettive reti. L'orario reale dipende dalla fonte; non tutte le webcam sono in diretta.</p>
+  <div class="wc-overlay" [class.wc-overlay-open]="!!zoom" (click)="chiudiZoom()" tabindex="-1">
+    <div *ngIf="zoom" class="wc-dialog" role="dialog" aria-modal="true" aria-label="Webcam ingrandita" (click)="$event.stopPropagation()">
+      <header class="wc-zoom-head">
+        <div class="wc-zoom-title"><h3>{{ getNomePrincipale(zoom.luogo) }}</h3><p *ngIf="getDettaglioLuogo(zoom.luogo)">{{ getDettaglioLuogo(zoom.luogo) }}</p></div>
+        <span class="wc-zoom-alt"><small *ngIf="getProvincia(zoom.luogo)" class="wc-zoom-prov">{{ getProvincia(zoom.luogo) }}</small><span>△ {{ zoom.quota }} m s.l.m.</span></span>
+        <button type="button" class="wc-close" (click)="chiudiZoom()">✕ Chiudi</button>
+      </header>
+      <iframe *ngIf="streamPlayer(zoom) as streamUrl; else zoomStandard"
+              [src]="streamUrl" [title]="'Live - ' + zoom.luogo"
+              style="flex: 1 1 0; min-height: 0; width: 100%; border: 0;"
+              allow="autoplay; fullscreen 'none'"></iframe>
+      <ng-template #zoomStandard>
+        <img [src]="immagine(zoom)" [alt]="zoom.luogo">
+      </ng-template>
+    </div>
+  </div>
+</section>

@@ -1,127 +1,176 @@
+<section class="mc-sat-dashboard">
+  <header class="mc-sat-header">
+    <h2>Monitoraggio Meteorologico Europa</h2>
+    <p>Radar · Satellite · Precipitazioni · Temperature</p>
+  </header>
+  <p class="mc-sat-note">⛶ Cliccare sulle immagini per ingrandirle</p>
 
-<br>
-<p class="title-info">Cliccare sulle immagini per zoom</p>
-<br>
-<div>
-  <h2 class="title-micro-section">Radar Precipitazioni Europa</h2>
-  <iframe class="radar"
-          src="https://embed.windy.com/embed2.html?lat=50.00&lon=14.50&zoom=4&level=surface&overlay=radar&menu=&message=true&marker=&calendar=&pressure=&type=map&location=coordinates&detail=&detailLat=42.11&detailLon=13.30&metricWind=&metricTemp=&radarRange=-1"
-          frameborder="0" title="satellite radar pecipitazioni"></iframe>
-</div>
-<br>
-<br>
-<h2 class="title-micro-section">Precipitazioni Europa - Animazione</h2>
-<iframe id="frame-europ-mov" class="radar-no-heigth"
-        src="https://cdn.fmi.fi/demos/eumetnet-web-site-radar-animator" width="100%" height="1195"
-        frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+  <section class="mc-sat-section">
+    <h2 class="mc-sat-section-title">Radar Precipitazioni</h2>
 
+    <article class="mc-sat-card">
+      <h3 class="mc-sat-card-title">Radar Precipitazioni Europa</h3>
+      <iframe class="radar mc-sat-interactive"
+              src="https://embed.windy.com/embed2.html?lat=50.00&amp;lon=14.50&amp;zoom=4&amp;level=surface&amp;overlay=radar&amp;menu=&amp;message=true&amp;marker=&amp;calendar=&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=42.11&amp;detailLon=13.30&amp;metricWind=&amp;metricTemp=&amp;radarRange=-1"
+              title="Radar Precipitazioni Europa" frameborder="0" scrolling="no" allowfullscreen>
+      </iframe>
+      <footer class="mc-sat-footer">Fonte: Windy.com</footer>
+    </article>
 
+    <article class="mc-sat-card">
+      <h3 class="mc-sat-card-title">Precipitazioni Europa - Animazione</h3>
+      <iframe class="radar-no-heigth mc-sat-interactive mc-sat-eumetnet" id="frame-europ-mov"
+              src="https://cdn.fmi.fi/demos/eumetnet-web-site-radar-animator"
+              title="Precipitazioni Europa - Animazione" frameborder="0" scrolling="no" allowfullscreen height="1195">
+      </iframe>
+      <footer class="mc-sat-footer">Fonte: EUMETNET / FMI</footer>
+    </article>
+  </section>
 
-<br>
-<br>
-<satellite [titleImgRadar]="'Satellite Europa'"
-           [srcImage]="'https://neige.meteociel.fr/satellite/latest-vis.jpg?v=' + preventCache"
-           [infoAlt]="'satellite europa'"
-           [class]="'radar'"
-></satellite>
+  <section class="mc-sat-section">
+    <h2 class="mc-sat-section-title">Satellite e Fulminazioni</h2>
 
-<br>
-<br>
-<satellite [titleImgRadar]="'Satellite Infrarossi Europa - Animazione Giornaliera'"
-           [srcImage]="'https://www.meteosatonline.it/anim2022/espana_infra.php?v=' + preventCache"
-           [infoAlt]="'satellite infrarossi europa movimento'"
-           [class]="'radar'"
-></satellite>
-<br>
-<br>
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Satellite Europa'"
+        [srcImage]="'https://neige.meteociel.fr/satellite/latest-vis.jpg?v=' + preventCache"
+        [infoAlt]="'Satellite Europa'"
+        [class]="'radar'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: neige.meteociel.fr</footer>
+    </article>
 
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Satellite Infrarossi Europa - Animazione Giornaliera'"
+        [srcImage]="'https://www.meteosatonline.it/anim2022/espana_infra.php?v=' + preventCache"
+        [infoAlt]="'Satellite Infrarossi Europa - Animazione Giornaliera'"
+        [class]="'radar'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: meteosatonline.it</footer>
+    </article>
 
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Satellite Infrarossi Europa - Animazione'"
+        [srcImage]="'https://www.meteo60.fr/satellites/animation-satellite-ir-france.gif?v=' + preventCache"
+        [infoAlt]="'Satellite Infrarossi Europa - Animazione'"
+        [class]="'radar'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: meteo60.fr</footer>
+    </article>
 
-<satellite [titleImgRadar]="'Satellite Infrarossi Europa - Animazione'"
-           [srcImage]="'https:///www.meteo60.fr/satellites/animation-satellite-ir-france.gif?v=' + preventCache"
-           [infoAlt]="'satellite infrarossi europa movimento'"
-           [class]="'radar'"
-></satellite>
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Satellite Fulminazioni Europa'"
+        [srcImage]="'https://images.lightningmaps.org/blitzortung/europe/index.php?map=0'"
+        [infoAlt]="'Satellite Fulminazioni Europa'"
+        [class]="'radar'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: images.lightningmaps.org</footer>
+    </article>
 
-<br>
-<br>
+    <article class="mc-sat-card">
+      <h3 class="mc-sat-card-title">Raffiche di vento Europa - Mappa interattiva</h3>
+      <iframe class="radar mc-sat-interactive" id="frame-mov"
+              src="https://embed.windy.com/embed2.html?lat=49.500&amp;lon=12.651&amp;zoom=4&amp;level=surface&amp;overlay=gust&amp;product=ecmwf&amp;menu=&amp;message=true&amp;marker=&amp;calendar=now&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=49.500&amp;detailLon=12.512&amp;metricWind=km%2Fh&amp;metricTemp=%C2%B0C&amp;radarRange=-1"
+              title="Raffiche di vento Europa - Mappa interattiva" frameborder="0" scrolling="no" allowfullscreen>
+      </iframe>
+      <footer class="mc-sat-footer">Fonte: Windy.com</footer>
+    </article>
+  </section>
 
-<satellite [titleImgRadar]="'Totale Precipitazioni Europa - Ultime 24H'"
-           [srcImage]="'https://www.meteociel.fr/cartes_obs/rr_eur2.png?v=' + preventCache"
-           [infoAlt]="'totale precipitazioni europa ultime 2H'"
-           [class]="'radar-mondo'"
-></satellite>
+  <section class="mc-sat-section">
+    <h2 class="mc-sat-section-title">Precipitazioni Cumulate</h2>
 
-<br>
-<br>
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Totale Precipitazioni Europa - Ultime 24H'"
+        [srcImage]="'https://www.meteociel.fr/cartes_obs/rr_eur2.png?v=' + preventCache"
+        [infoAlt]="'Totale Precipitazioni Europa - Ultime 24H'"
+        [class]="'radar-mondo'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: meteociel.fr</footer>
+    </article>
 
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Pioggia Europa - Ultime 24H'"
+        [srcImage]="'https://www.meteociel.fr/cartes_obs/rr_eur2.png?v=' + preventCache"
+        [infoAlt]="'Pioggia Europa - Ultime 24H'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: meteociel.fr</footer>
+    </article>
+  </section>
 
-<h2 class="title-micro-section">Satellite Interattivo Europa Live</h2>
-<iframe id="frame-mov" class="radar"
-        src="https://embed.windy.com/embed2.html?lat=49.500&lon=12.651&detailLat=49.500&detailLon=12.512&width=500&height=500&zoom=4&level=surface&overlay=gust&product=ecmwf&menu=&message=true&marker=&calendar=now&pressure=&type=map&location=coordinates&detail=&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1"
-        frameborder="0"></iframe>
-<br>
-<br>
+  <section class="mc-sat-section">
+    <h2 class="mc-sat-section-title">Monitoraggio Temperature</h2>
 
-<!--<satellite [titleImgRadar]="'Satellite Fulminazioni Europa'"
-           [srcImage]="'https://images.blitzortung.org/Images/image_b_eu.png'"
-           [infoAlt]="'satellite fulminazioni europa'"
-           [class]="'radar'"></satellite>
-<br>
-<br>-->
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Temperature Europa Live'"
+        [srcImage]="'https://www.meteociel.fr/cartes_obs/temp_eur2.png?v=' + preventCache"
+        [infoAlt]="'Temperature Europa Live'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: meteociel.fr</footer>
+    </article>
 
-<satellite [titleImgRadar]="'Satellite Fulminazioni Europa'"
-           [srcImage]="'https://images.lightningmaps.org/blitzortung/europe/index.php?map=0'"
-           [infoAlt]="'satellite fulminazioni europa'"
-           [class]="'radar'"></satellite>
-<br>
-<br>
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Temperature Minime Europa Oggi'"
+        [srcImage]="'https://www.meteociel.fr/cartes_obs/tn_eur2.png?v=' + preventCache"
+        [infoAlt]="'Temperature Minime Europa Oggi'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: meteociel.fr</footer>
+    </article>
 
-<satellite [titleImgRadar]="'Sinottica Europa al suolo (aggiornamento orario)'"
-           [srcImage]="'https:///meteocentre.com/analyse/local/eur.gif?v=' + preventCache"
-           [infoAlt]="'sinottica europa suolo'"
-           [class]="'radar'"></satellite>
-<br>
-<satellite [titleImgRadar]="'Sinottica Europa con minimi e massimi barometrici'"
-           [srcImage]="'https://www.dwd.de/DWD/wetter/wv_spez/hobbymet/wetterkarten/bwk_bodendruck_na_ana.png?v=' + preventCache"
-           [infoAlt]="'sinottica europa pressione'"
-           [class]="'radar'"></satellite>
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Temperature Massime Europa Oggi'"
+        [srcImage]="'https://www.meteociel.fr/cartes_obs/txint_eur2.png?v=' + preventCache"
+        [infoAlt]="'Temperature Massime Europa Oggi'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: meteociel.fr</footer>
+    </article>
+  </section>
 
-<br>
-<br>
+  <section class="mc-sat-section">
+    <h2 class="mc-sat-section-title">Analisi Sinottica e Previsioni</h2>
 
-<satellite [titleImgRadar]="'Pioggia Europa - Ultime 24H'"
-           [srcImage]="'https://www.meteociel.fr/cartes_obs/rr_eur2.png?v=' + preventCache"
-           [infoAlt]="'pioggia europa live'"
-           [class]="'radar-no-heigth'"></satellite>
-<br>
-<br>
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Sinottica Europa al suolo (aggiornamento orario)'"
+        [srcImage]="'https://meteocentre.com/analyse/local/eur.gif?v=' + preventCache"
+        [infoAlt]="'Sinottica Europa al suolo (aggiornamento orario)'"
+        [class]="'radar'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: meteocentre.com</footer>
+    </article>
 
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Sinottica Europa con minimi e massimi barometrici'"
+        [srcImage]="'https://www.dwd.de/DWD/wetter/wv_spez/hobbymet/wetterkarten/bwk_bodendruck_na_ana.png?v=' + preventCache"
+        [infoAlt]="'Sinottica Europa con minimi e massimi barometrici'"
+        [class]="'radar'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: dwd.de</footer>
+    </article>
 
-<satellite [titleImgRadar]="'Temperature Europa Live'"
-           [srcImage]="'https://www.meteociel.fr/cartes_obs/temp_eur2.png?v=' + preventCache"
-           [infoAlt]="'temperature europa live'"
-           [class]="'radar-no-heigth'"></satellite>
-<br>
-<br>
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Previsioni Europa Oggi'"
+        [srcImage]="'https://www.dwd.de/DWD/wetter/aktuell/welt/bilder/wx_europa_akt.jpg?v=' + preventCache"
+        [infoAlt]="'Previsioni Europa Oggi'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: dwd.de</footer>
+    </article>
+  </section>
 
-<satellite [titleImgRadar]="'Temperature Minime Europa Oggi'"
-           [srcImage]="'https://www.meteociel.fr/cartes_obs/tn_eur2.png?v=' + preventCache"
-           [infoAlt]="'temperature minime europa oggi'"
-           [class]="'radar-no-heigth'"></satellite>
-<br>
-<br>
-
-<satellite [titleImgRadar]="'Temperature Massime Europa Oggi'"
-           [srcImage]="'https://www.meteociel.fr/cartes_obs/txint_eur2.png?v=' + preventCache"
-           [infoAlt]="'temperature massime europa oggi'"
-           [class]="'radar-no-heigth'"></satellite>
-<br>
-<br>
-
-
-<satellite [titleImgRadar]="'Previsioni Europa Oggi'"
-           [srcImage]="'https://www.dwd.de/DWD/wetter/aktuell/welt/bilder/wx_europa_akt.jpg?v=' + preventCache"
-           [infoAlt]="'Previsioni Europa Oggi'"
-           [class]="'radar-no-heigth'"></satellite>
-
+  <!-- Fonte disattivata: https://images.blitzortung.org/Images/image_b_eu.png -->
+</section>

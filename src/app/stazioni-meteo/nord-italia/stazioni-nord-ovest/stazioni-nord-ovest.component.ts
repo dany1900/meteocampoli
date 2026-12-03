@@ -1,3 +1,7 @@
+import { geografiaDpcnLiguria } from '../../../stazioni-meteo/italia-meteo/liguria-dpcn.mapping';
+import { provinciaDpcnPiemonte } from '../../../stazioni-meteo/italia-meteo/piemonte-dpcn.mapping';
+import { provinciaDpcnLombardia } from '../../../stazioni-meteo/italia-meteo/lombardia-dpcn.mapping';
+import { geografiaDpcnVeneto } from '../../../stazioni-meteo/italia-meteo/veneto-dpcn.mapping';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Router } from '@angular/router';
@@ -37,7 +41,7 @@ type OrdinamentoNord =
   'pioggiaOggiMm-desc' | 'pioggiaOggiMm-asc';
 
 type ReteNordOvest =
-  'Tutte' | 'TorinoMeteo' | 'MeteoNetwork';
+  'Tutte' | 'TorinoMeteo' | 'MeteoNetwork' | 'Protezione Civile';
 
 interface StazioneNordOvest extends StazioneMeteoSticker {
   codiceStazione?: string;
@@ -79,6 +83,13 @@ export class StazioniNordOvestComponent implements OnInit, OnDestroy {
   readonly urlMeteoNetwork = this.locale
     ? '/assets/data/italiameteo-mnw-snapshot.json'
     : '/assets/php/italiameteo.php';
+
+  readonly retiDpcn = [
+    { rete: 'dpcn-piemonte', regione: 'Piemonte', nome: 'Prot. Civile Piemonte' },
+    { rete: 'dpcn-lombardia', regione: 'Lombardia', nome: 'Prot. Civile Lombardia' },
+    { rete: 'dpcn-liguria', regione: 'Liguria', nome: 'Prot. Civile Liguria' },
+    { rete: 'dpcn-veneto', regione: 'Veneto', nome: 'Prot. Civile Veneto' },
+  ] as const;
 
   readonly regioni = [
     'Tutte',
@@ -137,7 +148,7 @@ export class StazioniNordOvestComponent implements OnInit, OnDestroy {
   ];
 
   soloRecenti = !this.locale;
-  readonly sogliaMinuti = 60;
+  readonly sogliaMinuti = 180;
   readonly passoVisualizzazione = 24;
   limiteVisualizzazione = 24;
 
@@ -162,7 +173,7 @@ export class StazioniNordOvestComponent implements OnInit, OnDestroy {
     this.title = 'Stazioni Meteo Nord Ovest - Meteo Campoli';
 
     this.description =
-      'Stazioni meteo Nord Ovest: temperatura, minime, massime, pioggia e altitudine delle reti TorinoMeteo e MeteoNetwork.';
+      'Stazioni meteo Nord Ovest: osservazioni delle reti regionali, MeteoNetwork e TorinoMeteo.';
 
     this.keywords =
       'stazioni meteo Nord Ovest, TorinoMeteo, MeteoNetwork, temperature Piemonte, Lombardia, Liguria, Valle d Aosta, Meteo Campoli';
@@ -464,65 +475,82 @@ export class StazioniNordOvestComponent implements OnInit, OnDestroy {
    * Unisce TorinoMeteo e MeteoNetwork
    * nello stesso array delle stazioni.
    */
+  private fonteRegionale(info: { rete: string; regione: string; nome: string }) {
+    const url = this.locale
+      ? '/assets/data/italiameteo-' + info.rete + '-snapshot.json'
+      : '/assets/php/italiameteo.php';
+    const params = new HttpParams().set('_', String(Date.now()));
+    return this.http.get<RispostaNordOvest>(url, {
+      params: this.locale ? params : params.set('rete', info.rete)
+    }).pipe(
+      map(res => {
+        if (!res || !Array.isArray(res.stazioni) || (res.errore && !res.stazioni.length)) {
+          throw new Error('Risposta non valida');
+        }
+        return {
+          stazioni: res.stazioni.filter(s => s && s.tipo === 'meteo').map(s => {
+            const geo = info.rete === 'dpcn-veneto' ? geografiaDpcnVeneto(s.nome) :
+              info.rete === 'dpcn-liguria' ? geografiaDpcnLiguria(s.nome) : null;
+            const regione = geo?.regione || info.regione;
+            return { ...s, regione,
+              provincia: geo?.provincia || codiceProvinciaItalia(s.provincia, regione) ||
+                (info.rete === 'dpcn-piemonte' ? provinciaDpcnPiemonte(s.nome) :
+                  info.rete === 'dpcn-lombardia' ? provinciaDpcnLombardia(s.nome) : null),
+              fonte: info.rete.startsWith('dpcn-') ? 'Protezione Civile' : info.nome };
+          }).filter(s => this.regioneValida(s.regione)),
+          aggiornatoAlle: res.aggiornatoAlle || null,
+          cacheObsoleta: !!res.cacheObsoleta,
+          errore: ''
+        } as EsitoFonte;
+      }),
+      catchError(err => {
+        console.error('[' + info.nome + ']', err);
+        return of({ stazioni: [], aggiornatoAlle: null, cacheObsoleta: false,
+          errore: info.nome + ' non disponibile' } as EsitoFonte);
+      })
+    );
+  }
+
+  get retiDisponibili() {
+    return Array.from(new Set(['MeteoNetwork', 'TorinoMeteo',
+      ...this.retiDpcn.map(r => r.rete.startsWith('dpcn-') ? 'Protezione Civile' : r.nome)]))
+      .map(nome => ({ valore: nome, etichetta: nome === 'Protezione Civile' ? 'Prot. Civile' : nome }));
+  }
+
+  get conteggiRete() {
+    return this.retiDisponibili.map(r => ({ nome: r.etichetta,
+      numero: this.stazioniFiltrate.filter(s => s.fonte === r.valore).length }));
+  }
+
+  get fontiDisponibili() {
+    return this.retiDisponibili.map(r => ({ nome: r.etichetta,
+      url: r.valore === 'TorinoMeteo' ? 'https://www.torinometeo.org/' :
+        'https://meteohub.agenziaitaliameteo.it/app/maps/observations',
+      descrizione: r.valore === 'TorinoMeteo' ? 'Rete di stazioni meteorologiche' : 'Osservazioni tramite MeteoHub / ItaliaMeteo' }));
+  }
+
   caricaStazioni(): void {
     this.richiesta?.unsubscribe();
-
     this.caricamentoStazioni = true;
     this.erroreStazioni = '';
     this.avvisoStazioni = '';
-
-    this.richiesta = forkJoin({
-      torino: this.fonte(
-        this.urlTorino,
-        'TorinoMeteo'
-      ),
-      meteonetwork: this.fonte(
-        this.urlMeteoNetwork,
-        'MeteoNetwork'
-      )
-    }).subscribe(({ torino, meteonetwork }) => {
-
+    this.richiesta = forkJoin([
+      this.fonte(this.urlTorino, 'TorinoMeteo'),
+      this.fonte(this.urlMeteoNetwork, 'MeteoNetwork'),
+      ...this.retiDpcn.map(r => this.fonteRegionale(r))
+    ]).subscribe(esiti => {
       this.caricamentoStazioni = false;
-
-      this.tutteLeStazioni = [
-        ...torino.stazioni,
-        ...meteonetwork.stazioni
-      ];
-
-      this.usaCacheObsoleta =
-        torino.cacheObsoleta ||
-        meteonetwork.cacheObsoleta;
-
-      const date = [
-        torino.aggiornatoAlle,
-        meteonetwork.aggiornatoAlle
-      ]
-        .filter(
-          (x): x is string =>
-            !!x && Number.isFinite(Date.parse(x))
-        )
-        .sort(
-          (a, b) =>
-            Date.parse(b) - Date.parse(a)
-        );
-
-      this.ultimoAggiornamento =
-        date[0] || null;
-
-      const problemi = [
-        torino.errore,
-        meteonetwork.errore
-      ].filter(Boolean);
-
-      if (problemi.length === 2) {
-        this.erroreStazioni =
-          'Entrambe le fonti sono temporaneamente non disponibili.';
+      this.tutteLeStazioni = esiti.flatMap(e => e.stazioni);
+      this.usaCacheObsoleta = esiti.some(e => e.cacheObsoleta);
+      this.ultimoAggiornamento = esiti.map(e => e.aggiornatoAlle)
+        .filter((d): d is string => !!d && Number.isFinite(Date.parse(d)))
+        .sort((a,b) => Date.parse(b) - Date.parse(a))[0] || null;
+      const problemi = esiti.map(e => e.errore).filter(Boolean);
+      if (problemi.length === esiti.length) {
+        this.erroreStazioni = 'Nessuna fonte disponibile.';
       } else if (problemi.length) {
-        this.avvisoStazioni =
-          problemi.join(' · ') +
-          ': visualizzo le stazioni dell’altra rete.';
+        this.avvisoStazioni = problemi.join(' · ') + ': visualizzo le altre reti disponibili.';
       }
-
       this.aggiornaFiltri();
     });
   }
@@ -967,4 +995,5 @@ export class StazioniNordOvestComponent implements OnInit, OnDestroy {
     return s.id;
   }
 }
+
 

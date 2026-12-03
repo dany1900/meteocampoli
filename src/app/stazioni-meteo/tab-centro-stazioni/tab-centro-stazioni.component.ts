@@ -54,22 +54,22 @@ export class TabCentroStazioniComponent implements OnInit {
 
   tabSelectionChanged(event) {
     if (event === 0) {
-      this.utility.titleMatTab = 'Stazioni Meteo Lazio - Temperature e Storico Dati';
+      this.utility.titleMatTab = 'Stazioni Meteo Lazio ';
       this.router.navigate([this.pathWebLazio]);
     } else if (event === 1) {
-      this.utility.titleMatTab = 'Stazioni Meteo Abruzzo - Temperature e Storico Dati';
+      this.utility.titleMatTab = 'Stazioni Meteo Abruzzo ';
       this.router.navigate([this.pathWebAbruzzo]);
     } else if (event === 2) {
-      this.utility.titleMatTab = 'Stazioni Meteo Molise - Temperature e Storico Dati';
+      this.utility.titleMatTab = 'Stazioni Meteo Molise ';
       this.router.navigate([this.pathWebMolise]);
     } else if (event === 3) {
-      this.utility.titleMatTab = 'Stazioni Meteo Umbria - Temperature e Storico Dati';
+      this.utility.titleMatTab = 'Stazioni Meteo Umbria ';
       this.router.navigate([this.pathWebUmbria]);
     } else if (event === 4) {
-      this.utility.titleMatTab = 'Stazioni Meteo Marche - Temperature e Storico Dati';
+      this.utility.titleMatTab = 'Stazioni Meteo Marche ';
       this.router.navigate([this.pathWebMarche]);
     } else if (event === 5) {
-      this.utility.titleMatTab = 'Stazioni Meteo Toscana - Temperature e Storico Dati';
+      this.utility.titleMatTab = 'Stazioni Meteo Toscana ';
       this.router.navigate([this.pathWebToscana]);
     }
   }

@@ -1,3 +1,5 @@
 iframe {
-  overflow: hidden;
+  overflow: hidden !important;
+  border: 0;
+  display: block;
 }

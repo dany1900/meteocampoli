@@ -46,6 +46,93 @@ export class WebcamComponent
   @Input() windyId = '';
 
   imageLoader = true;
+  imageSrc = '';
+  imageOffline = false;
+
+  private imageInput: string | null = null;
+  private imageAttempt = 0;
+  private imageTimer: ReturnType<typeof setTimeout> | null = null;
+  private readonly IMAGE_TIMEOUT_MS = 15000;
+  private readonly IMAGE_MAX_ATTEMPTS = 3;
+  private readonly IMAGE_OFFLINE_URL = './assets/img/webcam-offline.png';
+  private readonly IMAGE_PROXY_BASE = 'https://meteocampoli.altervista.org/assets/php/webcam-proxy.php?cam=';
+  private readonly proxyWebcamMatchers: {
+    cam: string;
+    match: (url: URL) => boolean;
+  }[] = [
+    {
+      cam: 'livata',
+      match: url =>
+        /^(?:www\.)?livata\.it$/i.test(url.hostname) &&
+        url.pathname === '/ccam.jpg'
+    },
+    {
+      cam: 'monna',
+      match: url =>
+        /(^|\.)ramsatwebcams\.it$/i.test(url.hostname) &&
+        url.pathname === '/monna002/foto/monna_arrivo2.jpg'
+    },
+    {
+      cam: 'wterm-foscam',
+      match: url =>
+        /^(?:www\.)?wterm\.netsons\.org$/i.test(url.hostname) &&
+        url.pathname === '/foscam/FoscamCamera_E8ABFAA5158D/snap/webcamlogo.php'
+    },
+    {
+      cam: 'passolanciano',
+      match: url =>
+        /(^|\.)ramsatwebcams\.it$/i.test(url.hostname) &&
+        url.pathname === '/pl/upt360/foto/passolanciano_05gz2.jpg'
+    },
+    {
+      cam: 'roccadimezzo',
+      match: url =>
+        /^(?:www\.)?caputfrigoris\.it$/i.test(url.hostname) &&
+        url.pathname === '/rete-meteo/roccadimezzo/foscam/FI9900P_00626E9317F5/snap/webcam.jpg'
+    },
+    {
+      cam: 'scanno-paese',
+      match: url =>
+        /^(?:www\.)?sinetsrl\.it$/i.test(url.hostname) &&
+        url.pathname === '/webcam/scanno/webcam.php'
+    },
+    {
+      cam: 'lago-scanno',
+      match: url =>
+        /^(?:www\.)?sinetsrl\.it$/i.test(url.hostname) &&
+        url.pathname === '/webcam/lago/webcam.php'
+    },
+    {
+      cam: 'meteotorre',
+      match: url =>
+        /^(?:www\.)?meteotorre\.it$/i.test(url.hostname) &&
+        url.pathname === '/webcam3/webcam.jpg'
+    },
+    {
+      cam: 'meteoplanet-2',
+      match: url => {
+        const diretta =
+          /^(?:www\.)?streaming\.vistalive\.cloud$/i.test(url.hostname) &&
+          url.pathname === '/memfs/346b9d95-f86b-4e5c-ab47-d33e37f63ff9.jpg';
+
+        if (diretta) {
+          return true;
+        }
+
+        if (
+          /^(?:www\.)?meteoplanet\.it$/i.test(url.hostname) &&
+          url.pathname === '/layout/webcam/view/'
+        ) {
+          const destinazione = (url.searchParams.get('url') || '');
+          return destinazione.includes(
+            'streaming.vistalive.cloud/memfs/346b9d95-f86b-4e5c-ab47-d33e37f63ff9.jpg'
+          );
+        }
+
+        return false;
+      }
+    }
+  ];
 
   // YOUTUBE / CAMSTREAMER
   safeVideoUrl: SafeResourceUrl | null = null;
@@ -126,6 +213,17 @@ export class WebcamComponent
     if (this.distrutto) {
       return;
     }
+
+    if (this.tipo === 'immagine') {
+      // ngOnChanges precede ngOnInit: non avviare due volte la stessa foto.
+      if (this.imageInput !== this.resolveImageInput(this.urlWebcam || '')) {
+        this.riprovaImmagine();
+      }
+      return;
+    }
+
+    this.annullaTimerImmagine();
+    this.imageInput = null;
 
     if (
       this.tipo === 'youtube' ||
@@ -615,6 +713,7 @@ src="https://webcams.windy.com/webcams/public/embed/v2/script/player.js">
 
   ngOnDestroy(): void {
     this.distrutto = true;
+    this.annullaTimerImmagine();
     this.distruggiHls();
   }
 
@@ -656,6 +755,8 @@ src="https://webcams.windy.com/webcams/public/embed/v2/script/player.js">
   openModal(url: string): void {
     if (
       !url ||
+      this.imageLoader ||
+      this.imageOffline ||
       this.tipo !== 'immagine'
     ) {
       return;
@@ -688,22 +789,124 @@ src="https://webcams.windy.com/webcams/public/embed/v2/script/player.js">
   // WEBCAM FOTOGRAFICHE OFFLINE
   // ==========================================
 
-  errorHandler(timeout: boolean): void {
-    if (this.tipo !== 'immagine') {
-      return;
+  private normalizzaUrlPerConfronto(url: URL): string {
+    const clone = new URL(url.toString());
+    clone.hash = '';
+    clone.searchParams.delete('_mc');
+    return clone.toString();
+  }
+
+  private getProxyCamId(originale: string): string | null {
+    if (!originale) {
+      return null;
     }
 
-    if (
-      this.urlWebcam ===
-      './assets/img/webcam-offline.png'
-    ) {
+    try {
+      const url = new URL(originale, document.baseURI);
+      const normalizzata = this.normalizzaUrlPerConfronto(url);
+      const candidato = new URL(normalizzata);
+      const regola = this.proxyWebcamMatchers.find(item => item.match(candidato));
+      return regola ? regola.cam : null;
+    } catch {
+      return null;
+    }
+  }
+
+  private resolveImageInput(originale: string): string {
+    const cam = this.getProxyCamId(originale);
+
+    if (!cam) {
+      return originale;
+    }
+
+    return `${this.IMAGE_PROXY_BASE}${encodeURIComponent(cam)}`;
+  }
+
+  riprovaImmagine(): void {
+    if (this.tipo !== 'immagine' || this.distrutto) return;
+    this.annullaTimerImmagine();
+    this.imageInput = this.resolveImageInput(this.urlWebcam || '');
+    this.imageAttempt = 0;
+    this.imageOffline = false;
+    this.imageLoader = true;
+    this.caricaTentativoImmagine();
+  }
+
+  private annullaTimerImmagine(): void {
+    if (this.imageTimer !== null) {
+      clearTimeout(this.imageTimer);
+      this.imageTimer = null;
+    }
+  }
+
+  private urlTentativoImmagine(originale: string, tentativo: number): string {
+    if (tentativo === 1) {
+      return originale;
+    }
+
+    try {
+      const url = new URL(originale, document.baseURI);
+      const usaProxy = /\/assets\/php\/webcam-proxy\.php$/i.test(url.pathname);
+
+      if (usaProxy) {
+        url.searchParams.set('_mc', `${Date.now()}-${tentativo}`);
+        return url.href;
+      }
+
+      const ramsat = /(^|\.)ramsatwebcams\.it$/i.test(url.hostname);
+
+      // Non modificare parametri di autenticazione o URL di altri fornitori.
+      // Sostituiamo _mc soltanto se già presente o per Ramsat.
+      if (ramsat || url.searchParams.has('_mc')) {
+        if (ramsat && tentativo === 3) {
+          url.searchParams.delete('d');
+        }
+
+        url.searchParams.set('_mc', `${Date.now()}-${tentativo}`);
+        return url.href;
+      }
+    } catch {
+      // Manteniamo l'indirizzo originale anche per URL non interpretabili.
+    }
+
+    return originale;
+  }
+
+  private caricaTentativoImmagine(): void {
+    this.annullaTimerImmagine();
+    if (this.distrutto || this.tipo !== 'immagine') return;
+    if (!this.imageInput || this.imageAttempt >= this.IMAGE_MAX_ATTEMPTS) {
+      this.imageOffline = true;
       this.imageLoader = false;
+      this.imageSrc = this.IMAGE_OFFLINE_URL;
       return;
     }
+    const tentativo = ++this.imageAttempt;
+    const url = this.urlTentativoImmagine(this.imageInput, tentativo);
+    // Un nuovo elemento img permette di riprovare anche con URL identico.
+    this.imageSrc = '';
+    this.imageTimer = setTimeout(() => {
+      if (this.distrutto || this.tipo !== 'immagine' || tentativo !== this.imageAttempt) return;
+      this.imageSrc = url;
+      this.imageTimer = setTimeout(() => {
+        if (tentativo === this.imageAttempt && this.imageLoader) {
+          this.caricaTentativoImmagine();
+        }
+      }, this.IMAGE_TIMEOUT_MS);
+    }, tentativo === 1 ? 0 : 1000);
+  }
 
-    this.urlWebcam =
-      './assets/img/webcam-offline.png';
-
+  immagineCaricata(event?: Event): void {
+    if (event && (event.target as HTMLImageElement).getAttribute('src') !== this.imageSrc) return;
+    if (this.tipo !== 'immagine' || !this.imageSrc || this.imageOffline) return;
+    this.annullaTimerImmagine();
     this.imageLoader = false;
+  }
+
+  errorHandler(_timeout: boolean, event?: Event): void {
+    if (event && (event.target as HTMLImageElement).getAttribute('src') !== this.imageSrc) return;
+    if (this.tipo !== 'immagine' || this.distrutto || this.imageOffline || !this.imageSrc) return;
+    this.imageLoader = true;
+    this.caricaTentativoImmagine();
   }
 }

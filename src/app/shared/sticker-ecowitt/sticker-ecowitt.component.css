@@ -1305,3 +1305,151 @@ a.se-card.se-card-link:focus-visible {
   outline-offset: 2px;
 }
 
+/* =====================================================
+   STICKER ECOWITT 10.16 - RADIOSONDAGGIO SU DUE RIGHE
+   ===================================================== */
+.se-card .se-radiosondaggio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .45cqw;
+  margin: 0 0 .65cqw;
+  padding: .55cqw .65cqw;
+  border: 1px solid #65cdeb90;
+  border-radius: .9cqw;
+  background: linear-gradient(180deg, #12435b, #08283d);
+  color: #bcecff;
+  font-weight: 700 !important;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.se-card .se-rs-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6cqw;
+  min-width: 0;
+  padding-bottom: .45cqw;
+  border-bottom: 1px solid #65cdeb55;
+}
+.se-card .se-rs-label {
+  min-width: 0;
+  color: #d7f4ff;
+  font-size: 3.8cqw !important;
+  font-weight: 700 !important;
+  letter-spacing: -.06cqw;
+}
+.se-card .se-rs-demo { color: #ffce62; font-size: 2.45cqw !important; }
+.se-card .se-rs-date {
+  flex: none;
+  color: #c8eaff;
+  font-size: 3.8cqw !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums;
+}
+.se-card .se-rs-values {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr) minmax(0, .94fr);
+  align-items: center;
+  min-width: 0;
+}
+.se-card .se-rs-cell {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: center;
+  min-width: 0;
+  gap: .4cqw;
+  padding: .2cqw .1cqw;
+  border-left: 1px solid #65cdeb55;
+  line-height: 1.1;
+}
+.se-card .se-rs-cell:first-child { border-left: 0; }
+.se-card .se-rs-key { font-size: 3.5cqw !important; color: #bcecff; }
+.se-card .se-rs-key-850 { font-size: 3.8cqw !important; color: #bcecff; }
+.se-card .se-rs-height { font-size: 3.6cqw !important; color: #b7c8db; font-weight: 700; }
+.se-card .se-rs-sep { font-size: 3.2cqw !important; color: #79dfff; font-weight: 700; }
+.se-card .se-rs-cell > * { flex: none; white-space: nowrap; }
+
+.se-card .se-rs-cell strong {
+  font-size: 4.2cqw !important;
+  font-weight: 700 !important;
+  color: #85dfff;
+  text-shadow: none;
+}
+.se-card .se-rs-cell strong.se-rs-positive { color: #ffab40 !important; }
+.se-card .se-rs-zero strong { color: #b5ffe1 !important; }
+.se-card .se-rs-old .se-rs-label,
+.se-card .se-rs-old .se-rs-date { color: #ffdc91; }
+@media (max-width: 1025px) and (orientation: portrait) {
+  .se-card .se-radiosondaggio { padding: .55cqw .35cqw; }
+  .se-card .se-rs-cell strong { font-size: 4.2cqw !important; }
+}
+@container (max-width: 230px) {
+  .se-card .se-rs-head { gap: .25cqw; }
+  .se-card .se-rs-label { font-size: 2.7cqw !important; }
+  .se-card .se-rs-date { font-size: 2.8cqw !important; }
+  .se-card .se-rs-cell { gap: .25cqw; }
+}
+
+.se-card .se-rs-label { overflow: hidden; text-overflow: ellipsis; }
+@container (max-width: 230px) {
+  .se-card .se-rs-key { font-size: 3cqw !important; }
+  .se-card .se-rs-height { font-size: 2.55cqw !important; }
+}
+
+/* =====================================================
+   FOOTER ECOWITT 10.19 - BRAND SEPARATO, ORARIO PIU GRANDE
+   ===================================================== */
+.se-card .se-footer {
+  grid-template-columns: max-content minmax(max-content, 1fr) max-content;
+  column-gap: 1.4cqw;
+  padding: 1cqw .55cqw .35cqw;
+}
+.se-card .se-source {
+  display: inline-block !important;
+  font-size: 3.15cqw !important;
+  padding: 0 .45cqw 0 .12cqw;
+  letter-spacing: -.03cqw !important;
+  line-height: 1.25 !important;
+  overflow: visible;
+}
+.se-card .se-brand {
+  justify-self: center;
+  font-size: 3.85cqw !important;
+  margin: 0;
+  padding-inline: .35cqw;
+  line-height: 1.25;
+}
+.se-card .se-update {
+  justify-self: end;
+  gap: .55cqw !important;
+  margin: 0;
+  padding: .55cqw .75cqw !important;
+  border-radius: .85cqw !important;
+}
+.se-card .se-update-value {
+  font-size: 4.25cqw !important;
+  line-height: 1.12;
+  font-variant-numeric: tabular-nums;
+}
+.se-card .se-update-icon {
+  width: 4.5cqw !important;
+  height: 4.5cqw !important;
+}
+@media (max-width: 1025px) and (orientation: portrait) {
+  .se-card .se-footer {
+    column-gap: 1.25cqw;
+    padding-inline: .35cqw;
+  }
+  .se-card .se-source { font-size: 3.35cqw !important; }
+  .se-card .se-brand { font-size: 4.15cqw !important; }
+  .se-card .se-update-value { font-size: 4.9cqw !important; }
+  .se-card .se-update-icon { width: 4.9cqw !important; height: 4.9cqw !important; }
+  .se-card .se-update { gap: .4cqw !important; padding: .45cqw .6cqw !important; }
+}
+@container (max-width: 230px) {
+  .se-card .se-footer { column-gap: 1cqw; padding-inline: .25cqw; }
+  .se-card .se-brand { font-size: 3.9cqw !important; }
+  .se-card .se-update-value { font-size: 4.7cqw !important; }
+  .se-card .se-update { padding: .35cqw .45cqw !important; }
+}

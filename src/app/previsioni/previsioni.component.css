@@ -298,4 +298,584 @@ img.zoomed {
   :host .mc-meteo2-footer { justify-content: center; font-size: 14px; }
 }
 
+/* Meteo Campoli · Forecast HUD V3
+   Aggiungere IN FONDO al CSS esistente del componente Previsioni. */
+.mc-forecast-hud {
+  --fc-bg: #14283d;
+  --fc-panel: #203b51;
+  --fc-line: #729bb8;
+  --fc-accent: #9ce4ff;
+  --fc-title: 33px;
+  --fc-group: 25px;
+  --fc-card: 26px;
+  --fc-control: 21px;
+  --fc-note: 21px;
+  width: 96%;
+  max-width: 1440px;
+  margin: 20px auto;
+  box-sizing: border-box;
+  padding: 10px;
+  color: #e0f1fc;
+  background: linear-gradient(155deg,#14283d,#1c3851 45%,#11263a);
+  border: 1px solid var(--fc-line);
+  border-radius: 12px;
+  box-shadow: inset 0 2px 0 #83d9ff, 0 5px 16px #091d3033;
+  text-align: center;
+}
+.mc-forecast-hud .mc-fc-header h1.header-macro-section {
+  width: 100%; margin: 0 0 12px; padding: 18px 10px;
+  font-size: var(--fc-title) !important; font-style: normal !important;
+  color: #f0fbff !important; line-height: 1.25 !important;
+  background: linear-gradient(145deg,#294960,#14283d) !important;
+  border: 1px solid #668ca5 !important; border-radius: 7px;
+  box-shadow: none !important; text-shadow: none;
+}
+.mc-forecast-hud .mc-fc-content { min-width: 0; }
+.mc-forecast-hud .mc-fc-group {
+  margin: 0 0 18px; padding: 10px;
+  background: #10283e; border: 1px solid #416780;
+  border-radius: 8px; min-width: 0;
+}
+.mc-forecast-hud .mc-fc-group-title {
+  color: var(--fc-accent); font-size: var(--fc-group) !important;
+  font-weight: 850; line-height: 1.25; margin: 5px 0 14px;
+  padding: 8px 4px; border-bottom: 1px solid #5689a5;
+  text-transform: uppercase; letter-spacing: .6px;
+}
+.mc-forecast-hud .mc-fc-card {
+  min-width: 0; margin: 0 0 12px; padding: 6px;
+  border: 1px solid var(--fc-line); border-radius: 8px;
+  background: #091d30; box-shadow: 0 3px 8px #00000030;
+}
+.mc-forecast-hud .mc-fc-card:last-child { margin-bottom: 0; }
+.mc-forecast-hud .mc-fc-card .title-micro-section {
+  display: block; width: 100%; box-sizing: border-box;
+  padding: 12px 8px; margin: 0 0 6px;
+  color: #e0f1fc !important; font-size: var(--fc-card) !important;
+  font-weight: 800 !important; line-height: 1.25 !important;
+  font-style: normal !important; background: linear-gradient(110deg,#22506c,#173a53) !important;
+  border: 1px solid #507d99 !important; border-radius: 5px;
+  text-shadow: none; box-shadow: none !important;
+}
+.mc-forecast-hud .mc-fc-card img:is(.previsioni-frame,.previsioni-spaghi,.previsioni-no-heigth),
+.mc-forecast-hud .mc-fc-card > a > img {
+  display: block; width: 100% !important; max-width: 100%; height: auto !important;
+  box-sizing: border-box; margin: 0 auto; border: 2px solid #a2bfd3 !important;
+  border-radius: 5px; background: #fff;
+}
+.mc-forecast-hud .mc-fc-card .cape-wrapper { width: 100%; max-width: 100%; margin: 0 auto; }
+.mc-forecast-hud .mc-fc-card .forecast-note {
+  margin: 8px 0; padding: 10px; text-align: left; color: #d3e8f7;
+  border: 1px solid #507d99; border-radius: 5px; background: #203b51;
+  font-size: var(--fc-note); line-height: 1.45;
+}
+.mc-forecast-hud .forecast-note p { color: inherit; }
+.mc-forecast-hud .forecast-note strong { font-size: inherit !important; }
+.mc-forecast-hud .forecast-note-title { color: var(--fc-accent); font-size: var(--fc-note); cursor: pointer; }
+.mc-forecast-hud .cape-controls-wrapper { width: 100%; margin: 8px auto; }
+.mc-forecast-hud .cape-controls {
+  display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px;
+  width: 100%; box-sizing: border-box; margin: 8px auto 0;
+}
+.mc-forecast-hud .cape-controls button {
+  min-width: 0; min-height: 42px; padding: 8px 3px;
+  font-size: var(--fc-control) !important; font-weight: 750; line-height: 1.2;
+  color: #e0f1fc; background: linear-gradient(#39566d,#1c354b);
+  border: 1px solid #729bb8; border-radius: 5px; cursor: pointer;
+}
+.mc-forecast-hud .cape-controls button:hover,
+.mc-forecast-hud .cape-controls button:focus-visible { background: #b5e8fa; color: #10334b; }
+.mc-forecast-hud .forecast-animation-status { padding: 12px; color: #bce7fa; font-size: var(--fc-note); }
+.mc-forecast-hud .mc-fc-embed { max-width: 100%; min-width: 0; }
+.mc-forecast-hud .mc-fc-embed iframe { display: block; margin: 0 auto; border: 0; }
+.mc-forecast-hud .mc-fc-lazio-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
+.mc-forecast-hud .mc-fc-lazio-grid img { display: block; width: 100%; height: auto; border-radius: 5px; }
+@media screen and (max-width: 1025px) and (orientation: portrait) {
+  .mc-forecast-hud { --fc-title: 36px; --fc-group: 30px; --fc-card: 34px; --fc-control: 27px; --fc-note: 27px; width: 98%; padding: 6px; }
+  .mc-forecast-hud .mc-fc-group { padding: 5px; }
+  .mc-forecast-hud .mc-fc-card { padding: 4px; }
+}
+@media screen and (max-width: 600px) {
+  .mc-forecast-hud { --fc-title: 26px; --fc-group: 22px; --fc-card: 23px; --fc-control: 16px; --fc-note: 18px; }
+  .mc-forecast-hud .mc-fc-lazio-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+
+/* =====================================================
+   V2 · CONTRASTO ANIMAZIONI E WIDGET A TUTTA LARGHEZZA
+   ===================================================== */
+.mc-forecast-hud .mc-fc-card .cape-wrapper,
+.mc-forecast-hud .mc-fc-card .cape-controls-wrapper,
+.mc-forecast-hud .mc-fc-card .cape-controls {
+  background: #10283e !important;
+  color: #eaf7ff !important;
+  box-shadow: none !important;
+  border-color: #527b96 !important;
+  box-sizing: border-box;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+.mc-forecast-hud .mc-fc-card .cape-controls-wrapper {
+  margin: 4px 0 0 !important;
+  padding: 3px !important;
+  border-radius: 6px !important;
+}
+.mc-forecast-hud .mc-fc-card .cape-controls {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px !important;
+  padding: 4px !important;
+  margin: 0 !important;
+  border-radius: 5px !important;
+}
+.mc-forecast-hud .mc-fc-card .cape-controls button {
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  min-height: 44px;
+  padding: 8px 2px !important;
+  color: #f0fbff !important;
+  background: linear-gradient(180deg,#365d78,#193b55) !important;
+  border: 1px solid #7aadc9 !important;
+  border-radius: 5px !important;
+  font-weight: 800;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  opacity: 1;
+}
+.mc-forecast-hud .mc-fc-card .cape-controls button:hover,
+.mc-forecast-hud .mc-fc-card .cape-controls button:focus-visible {
+  color: #10334b !important;
+  background: #b5e8fa !important;
+}
+.mc-forecast-hud .mc-fc-card .cape-controls button:disabled {
+  color: #b4c6d4 !important;
+  background: #263d50 !important;
+  opacity: .8;
+}
+.mc-forecast-hud .mc-fc-card .forecast-animation-status {
+  display: block;
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 5px auto !important;
+  padding: 16px 10px !important;
+  background: #18384f !important;
+  color: #d8f3ff !important;
+  border: 1px solid #6298b8 !important;
+  border-radius: 6px !important;
+  font-weight: 700;
+  font-size: var(--fc-note) !important;
+  line-height: 1.4;
+}
+.mc-forecast-hud .mc-fc-card .forecast-animation-status.forecast-animation-unavailable {
+  background: #203344 !important;
+  color: #ffe4a3 !important;
+  border-color: #bda36d !important;
+}
+.mc-forecast-hud .mc-fc-card .forecast-note {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+  background: #203b51 !important;
+  color: #e0f1fc !important;
+}
+.mc-forecast-hud .mc-fc-card .forecast-note :is(p,strong,span,li) {
+  color: #e0f1fc !important;
+}
+
+/* Il componente indici-climatici gestisce autonomamente il tema. */
+.mc-forecast-hud .mc-fc-climate { background: #10283e; }
+.mc-forecast-hud .mc-fc-climate indici-climatici { display: block; min-width: 0; width: 100%; }
+
+/* Widget esterni: nessuna barra di scorrimento creata dal nostro wrapper.
+   La larghezza nativa del documento remoto viene scalata in modo proporzionale.
+   Non modifichiamo le immagini o i colori del contenuto remoto. */
+.mc-forecast-hud .mc-fc-local {
+  padding: 5px;
+}
+.mc-forecast-hud .mc-fc-local .mc-fc-card {
+  padding: 4px;
+}
+.mc-forecast-hud .mc-fc-local .mc-fc-embed {
+  display: block;
+  container-type: inline-size;
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  background: #091d30 !important;
+  overflow: visible !important;
+  border-radius: 4px;
+}
+.mc-forecast-hud .mc-fc-local .mc-fc-embed iframe {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  box-sizing: border-box;
+  background: #091d30;
+}
+.mc-forecast-hud .mc-fc-embed-ilmeteo { --fc-native-width: 750px; --fc-native-height: 940px; }
+.mc-forecast-hud .mc-fc-embed-3b { --fc-native-width: 1030px; --fc-native-height: 510px; }
+.mc-forecast-hud .mc-fc-embed-giuliacci { --fc-native-width: 1030px; --fc-native-height: 700px; }
+.mc-forecast-hud .mc-fc-embed-windy { --fc-native-width: 1000px; --fc-native-height: 240px; }
+
+/* Fallback a gradini per browser con container query ma senza divisione CSS tipizzata. */
+@supports (container-type: inline-size) and (zoom: 0.5) {
+  .mc-forecast-hud .mc-fc-local .mc-fc-embed iframe {
+    width: var(--fc-native-width) !important;
+    height: var(--fc-native-height) !important;
+    max-width: none !important;
+    zoom: var(--fc-widget-scale, .2) !important;
+  }
+  @container (min-width: 225px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 0.3; }
+  }
+  @container (min-width: 300px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 0.4; }
+  }
+  @container (min-width: 375px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 0.5; }
+  }
+  @container (min-width: 450px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 0.6; }
+  }
+  @container (min-width: 525px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 0.7; }
+  }
+  @container (min-width: 600px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 0.8; }
+  }
+  @container (min-width: 675px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 0.9; }
+  }
+  @container (min-width: 750px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 1; }
+  }
+  @container (min-width: 825px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 1.1; }
+  }
+  @container (min-width: 900px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 1.2; }
+  }
+  @container (min-width: 975px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 1.3; }
+  }
+  @container (min-width: 1050px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 1.4; }
+  }
+  @container (min-width: 1125px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 1.5; }
+  }
+  @container (min-width: 1200px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 1.6; }
+  }
+  @container (min-width: 1275px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 1.7; }
+  }
+  @container (min-width: 1350px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 1.8; }
+  }
+  @container (min-width: 1425px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 1.9; }
+  }
+  @container (min-width: 1500px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 2; }
+  }
+  @container (min-width: 309px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 0.3; }
+  }
+  @container (min-width: 412px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 0.4; }
+  }
+  @container (min-width: 515px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 0.5; }
+  }
+  @container (min-width: 618px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 0.6; }
+  }
+  @container (min-width: 721px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 0.7; }
+  }
+  @container (min-width: 824px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 0.8; }
+  }
+  @container (min-width: 927px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 0.9; }
+  }
+  @container (min-width: 1030px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 1; }
+  }
+  @container (min-width: 1133px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 1.1; }
+  }
+  @container (min-width: 1236px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 1.2; }
+  }
+  @container (min-width: 1339px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 1.3; }
+  }
+  @container (min-width: 1442px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 1.4; }
+  }
+  @container (min-width: 1545px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 1.5; }
+  }
+  @container (min-width: 1648px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 1.6; }
+  }
+  @container (min-width: 1751px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 1.7; }
+  }
+  @container (min-width: 1854px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 1.8; }
+  }
+  @container (min-width: 1957px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 1.9; }
+  }
+  @container (min-width: 2060px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 2; }
+  }
+  @container (min-width: 309px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 0.3; }
+  }
+  @container (min-width: 412px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 0.4; }
+  }
+  @container (min-width: 515px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 0.5; }
+  }
+  @container (min-width: 618px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 0.6; }
+  }
+  @container (min-width: 721px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 0.7; }
+  }
+  @container (min-width: 824px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 0.8; }
+  }
+  @container (min-width: 927px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 0.9; }
+  }
+  @container (min-width: 1030px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 1; }
+  }
+  @container (min-width: 1133px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 1.1; }
+  }
+  @container (min-width: 1236px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 1.2; }
+  }
+  @container (min-width: 1339px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 1.3; }
+  }
+  @container (min-width: 1442px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 1.4; }
+  }
+  @container (min-width: 1545px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 1.5; }
+  }
+  @container (min-width: 1648px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 1.6; }
+  }
+  @container (min-width: 1751px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 1.7; }
+  }
+  @container (min-width: 1854px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 1.8; }
+  }
+  @container (min-width: 1957px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 1.9; }
+  }
+  @container (min-width: 2060px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 2; }
+  }
+  @container (min-width: 300px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 0.3; }
+  }
+  @container (min-width: 400px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 0.4; }
+  }
+  @container (min-width: 500px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 0.5; }
+  }
+  @container (min-width: 600px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 0.6; }
+  }
+  @container (min-width: 700px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 0.7; }
+  }
+  @container (min-width: 800px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 0.8; }
+  }
+  @container (min-width: 900px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 0.9; }
+  }
+  @container (min-width: 1000px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 1; }
+  }
+  @container (min-width: 1100px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 1.1; }
+  }
+  @container (min-width: 1200px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 1.2; }
+  }
+  @container (min-width: 1300px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 1.3; }
+  }
+  @container (min-width: 1400px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 1.4; }
+  }
+  @container (min-width: 1500px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 1.5; }
+  }
+  @container (min-width: 1600px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 1.6; }
+  }
+  @container (min-width: 1700px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 1.7; }
+  }
+  @container (min-width: 1800px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 1.8; }
+  }
+  @container (min-width: 1900px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 1.9; }
+  }
+  @container (min-width: 2000px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 2; }
+  }
+}
+/* Browser moderni: adattamento continuo, non a gradini. */
+@supports (container-type: inline-size) and (zoom: calc(100px / 100px)) {
+  .mc-forecast-hud .mc-fc-local .mc-fc-embed iframe {
+    zoom: calc(100cqw / var(--fc-native-width)) !important;
+  }
+}
+.mc-forecast-hud .mc-fc-local :is(.mc-meteo2-section,.mc-windy-section,.mc-meteo2-card,.mc-windy-card) {
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.mc-forecast-hud .mc-fc-local :is(.mc-meteo2-card,.mc-windy-card) {
+  background: #10283e !important;
+  color: #e0f1fc !important;
+}
+.mc-forecast-hud .mc-fc-local :is(.mc-meteo2-footer,.mc-windy-footer,.mc-fc-source,.mc-windy-map-details) {
+  background: #203b51 !important;
+  color: #d8f2ff !important;
+  box-sizing: border-box;
+  width: 100%;
+}
+.mc-forecast-hud .mc-fc-local :is(.mc-meteo2-footer,.mc-windy-footer,.mc-fc-source) a {
+  color: #9ce4ff !important;
+  font-weight: 700;
+}
+.mc-forecast-hud .mc-fc-source {
+  padding: 7px 10px;
+  border-radius: 0 0 5px 5px;
+  text-align: right;
+  font-size: var(--fc-note);
+}
+.mc-forecast-hud .mc-fc-local :is(.mc-meteo2-card iframe,.mc-windy-map-card iframe) {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  border: 0 !important;
+}
+@media screen and (max-width: 1025px) and (orientation: portrait) {
+  .mc-forecast-hud .mc-fc-local { padding: 3px; }
+  .mc-forecast-hud .mc-fc-local .mc-fc-card { padding: 3px; }
+}
+
+/* V3: contrasto effettivo dei controlli CAPE, LAMMA e Dust. */
+:host .mc-forecast-hud .cape-wrapper .cape-controls-wrapper,
+:host .mc-forecast-hud .cape-wrapper .cape-controls {
+  background: #10283e !important;
+  background-image: none !important;
+  color: #eaf7ff !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-shadow: none !important;
+  box-sizing: border-box;
+}
+:host .mc-forecast-hud .cape-wrapper .cape-controls button {
+  appearance: none;
+  background: #24506c !important;
+  background-image: linear-gradient(180deg,#365d78,#193b55) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: currentColor !important;
+  border: 1px solid #7aadc9 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+  font-size: var(--fc-control) !important;
+  font-weight: 800 !important;
+  min-height: 44px;
+  width: 100% !important;
+}
+:host .mc-forecast-hud .cape-wrapper .cape-controls button:hover,
+:host .mc-forecast-hud .cape-wrapper .cape-controls button:focus-visible {
+  background: #b5e8fa !important;
+  color: #10334b !important;
+}
+:host .mc-forecast-hud .cape-wrapper .cape-controls button:disabled {
+  background: #263d50 !important;
+  color: #b4c6d4 !important;
+  cursor: not-allowed;
+}
+:host .mc-forecast-hud .cape-wrapper .forecast-animation-status {
+  background: #18384f !important;
+  color: #d8f3ff !important;
+}
+:host .mc-forecast-hud .cape-wrapper .forecast-animation-unavailable {
+  background: #203344 !important;
+  color: #ffe4a3 !important;
+}
+
+/* V4 · Widget 3bMeteo a tutta larghezza e fallback immagini */
+.mc-forecast-hud .mc-fc-local { padding: 2px !important; }
+.mc-forecast-hud .mc-fc-local .mc-fc-card { padding: 2px !important; }
+.mc-forecast-hud .mc-fc-local .mc-fc-embed-3b {
+  width: 100% !important;
+  max-width: none !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+}
+.mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe {
+  height: var(--fc-native-height) !important;
+  background: #091d30 !important;
+}
+/* Mantiene i grafici originali intatti: nessun filtro sui colori. */
+.mc-forecast-hud .mc-fc-card img { background: #091d30 !important; color: #e0f1fc !important; }
+.mc-forecast-hud .mc-fc-image-fallback { display: none; }
+.mc-forecast-hud .mc-fc-card img.mc-fc-image-failed { display: none !important; }
+.mc-forecast-hud .mc-fc-card img.mc-fc-image-failed + .mc-fc-image-fallback,
+.mc-forecast-hud .mc-fc-card .forecast-animation-status.forecast-animation-unavailable {
+  display: block !important;
+  box-sizing: border-box;
+  width: 100% !important;
+  padding: 18px 10px !important;
+  background: #203344 !important;
+  color: #ffe4a3 !important;
+  -webkit-text-fill-color: #ffe4a3 !important;
+  border: 1px solid #bda36d !important;
+  border-radius: 6px !important;
+  font-size: var(--fc-note) !important;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.4;
+}
+:host .mc-forecast-hud .cape-wrapper .forecast-animation-status {
+  background-image: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
 

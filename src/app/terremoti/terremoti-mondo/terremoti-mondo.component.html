@@ -1,192 +1,486 @@
-<br>
 
-<mat-spinner
-  *ngIf="imageLoader"
-  mode="indeterminate">
-</mat-spinner>
+<div class="terremoti-page mc-eq-hud mc-eq-world">
 
-<br>
+  <!-- TESTATA E RICERCA -->
 
-<div
-  [hidden]="imageLoader"
-  *ngIf="isVisible">
+  <section class="eq-hero-section">
 
-  <h2 class="title-micro-section">
-    Lista Terremoti Mondo ultimi 60 giorni > 5.0 Magnitudo
-  </h2>
+    <h1 class="header-macro-section">
+      Monitoraggio Sismico Mondiale
+    </h1>
 
-  <div class="mat-elevation-z8 table-meteocampoli center">
+    <div class="eq-hero-card">
 
-    <!-- FILTRO -->
-    <div class="filter-wrapper">
+      <p class="eq-hero-text">
+        Ricerca degli eventi sismici a livello mondiale
+        attraverso il catalogo INGV.
+      </p>
 
-      <div class="filter-box">
+      <div class="eq-search-panel">
 
-        <span class="filter-icon">
-          🔎
-        </span>
+        <h3 class="eq-search-title">
+          Parametri di ricerca
+        </h3>
 
-        <input
-          class="filter-input"
-          type="text"
-          (keyup)="applyFilter($event)"
-          placeholder="Filtra terremoti..."
-          #input
-        >
+        <div class="eq-field-label">
+          Periodo di ricerca
+        </div>
 
-        <button
-          *ngIf="input.value"
-          class="filter-clear"
-          type="button"
-          aria-label="Cancella filtro"
-          (click)="clearFilter(input)">
-          ×
-        </button>
+        <div class="eq-period-selector">
+
+          <button
+            *ngFor="let giorni of periodiRapidi"
+            type="button"
+            [class.active]="periodoSelezionato === giorni"
+            (click)="impostaPeriodo(giorni)">
+
+            {{ giorni === 1 ? '24 ore' : giorni + ' giorni' }}
+
+          </button>
+
+        </div>
+
+        <div class="eq-fields-grid">
+
+          <label class="eq-field">
+
+            <span>Data iniziale</span>
+
+            <input
+              type="date"
+              [value]="dataInizio"
+              [max]="dataFine"
+              (change)="modificaData('inizio', $any($event.target).value)">
+
+          </label>
+
+          <label class="eq-field">
+
+            <span>Data finale</span>
+
+            <input
+              type="date"
+              [value]="dataFine"
+              [min]="dataInizio"
+              [max]="dataMassima"
+              (change)="modificaData('fine', $any($event.target).value)">
+
+          </label>
+
+          <label class="eq-field">
+
+            <span>Magnitudo minima</span>
+
+            <input
+              type="number"
+              min="-2"
+              max="10"
+              step="0.1"
+              [value]="magnitudoMinima"
+              (input)="magnitudoMinima = $any($event.target).value">
+
+          </label>
+
+          <label class="eq-field">
+
+            <span>Magnitudo massima</span>
+
+            <input
+              type="number"
+              min="-2"
+              max="10"
+              step="0.1"
+              placeholder="Qualsiasi"
+              [value]="magnitudoMassima"
+              (input)="magnitudoMassima = $any($event.target).value">
+
+          </label>
+
+        </div>
+
+        <!-- FILTRI AVANZATI -->
+
+        <details class="eq-advanced-filters">
+
+          <summary>
+            Filtri avanzati · Profondità
+          </summary>
+
+          <div class="eq-fields-grid">
+
+            <label class="eq-field">
+
+              <span>Profondità minima (km)</span>
+
+              <input
+                type="number"
+                min="0"
+                step="1"
+                placeholder="Qualsiasi"
+                [value]="profonditaMinima"
+                (input)="profonditaMinima = $any($event.target).value">
+
+            </label>
+
+            <label class="eq-field">
+
+              <span>Profondità massima (km)</span>
+
+              <input
+                type="number"
+                min="0"
+                step="1"
+                placeholder="Qualsiasi"
+                [value]="profonditaMassima"
+                (input)="profonditaMassima = $any($event.target).value">
+
+            </label>
+
+          </div>
+
+        </details>
+
+        <div class="eq-search-actions">
+
+          <button
+            type="button"
+            class="eq-search-button"
+            [disabled]="caricamento"
+            (click)="cercaTerremoti()">
+
+            {{ caricamento ? 'Ricerca in corso...' : '🔎 Cerca terremoti' }}
+
+          </button>
+
+          <button
+            type="button"
+            class="eq-reset-button"
+            [disabled]="caricamento"
+            (click)="ripristinaFiltri()">
+
+            ↻ Ripristina filtri
+
+          </button>
+
+        </div>
+
+        <div
+          *ngIf="errore"
+          class="eq-search-error"
+          role="alert">
+
+          {{ errore }}
+
+        </div>
 
       </div>
 
     </div>
 
-    <!-- TABELLA -->
-    <table
-      mat-table
-      [dataSource]="dataSource"
-      matSort>
+  </section>
 
-      <!-- Data Ora Column -->
-      <ng-container matColumnDef="dataOra">
+  <!-- LISTA TERREMOTI -->
 
-        <th
-          class="terremoti-data-ora-header"
-          mat-header-cell
-          *matHeaderCellDef
-          mat-sort-header>
-          Data e ora
-        </th>
+  <section class="eq-section eq-table-section">
 
-        <td
-          class="terremoti-data-ora-body"
-          mat-cell
-          *matCellDef="let element">
-          {{element.dataOra}}
-        </td>
+    <h2 class="title-micro-section">
+      Lista Terremoti Mondo
+    </h2>
 
-      </ng-container>
+    <div class="eq-results-summary">
 
-      <!-- Profondita Column -->
-      <ng-container matColumnDef="profondita">
+      <div class="eq-results-count">
 
-        <th
-          class="terremoti-profondita-header"
-          mat-header-cell
-          *matHeaderCellDef
-          mat-sort-header>
-          Profondità
-        </th>
+        <span>Eventi trovati</span>
 
-        <td
-          class="terremoti-profondita-body"
-          mat-cell
-          *matCellDef="let element">
-          {{element.profondita}}
-        </td>
+        <strong>{{ totalSize }}</strong>
 
-      </ng-container>
+      </div>
 
-      <!-- Zona Column -->
-      <ng-container matColumnDef="zona">
+      <div
+        class="eq-results-count"
+        *ngIf="filtroTestuale">
 
-        <th
-          class="terremoti-zona-header"
-          mat-header-cell
-          *matHeaderCellDef
-          mat-sort-header>
-          Zona
-        </th>
+        <span>Eventi filtrati</span>
 
-        <td
-          class="terremoti-zona-body"
-          mat-cell
-          *matCellDef="let element">
-          {{element.zona}}
-        </td>
+        <strong>{{ totaleFiltrato }}</strong>
 
-      </ng-container>
+      </div>
 
-      <!-- Magnitudo Column -->
-      <ng-container matColumnDef="magnitudo">
+      <div class="eq-results-source">
 
-        <th
-          class="terremoti-magnitudo-header"
-          mat-header-cell
-          *matHeaderCellDef
-          mat-sort-header>
-          Magnitudo
-        </th>
+        Fonte: INGV
 
-        <td
-          class="terremoti-magnitudo-body"
-          mat-cell
-          *matCellDef="let element">
-          {{element.magnitudo}}
-        </td>
+        <small>Orario locale del dispositivo</small>
 
-      </ng-container>
+      </div>
 
-      <tr
-        mat-header-row
-        *matHeaderRowDef="displayedColumns">
-      </tr>
+    </div>
 
-      <tr
-        mat-row
-        *matRowDef="let row; columns: displayedColumns;">
-      </tr>
+    <div *ngIf="caricamento" class="eq-loading-panel">
 
-      <!--
-      <tr
-        class="mat-row"
-        *matNoDataRow>
+      <mat-spinner
+        mode="indeterminate"
+        [diameter]="45">
+      </mat-spinner>
 
-        <td
-          class="mat-cell"
-          colspan="4">
-          Nessun terremoto trovato per "{{input.value}}"
-        </td>
+      <span>Caricamento eventi sismici...</span>
 
-      </tr>
-      -->
+    </div>
 
-    </table>
+    <div class="eq-table-panel" [hidden]="caricamento">
 
-    <!-- PAGINATORE -->
-    <mat-paginator
-      #paginator
-      [pageSize]="pageSize"
-      [pageSizeOptions]="[10, 20, 40]"
-      [showFirstLastButtons]="true"
-      [length]="totalSize"
-      [pageIndex]="currentPage"
-      (page)="pageEvent = handlePage($event)"
-      aria-label="Seleziona pagina terremoti">
-    </mat-paginator>
+      <!-- FILTRO TESTUALE -->
 
-  </div>
+      <div class="filter-wrapper">
 
-  <br>
+        <div class="eq-filter-label">
+          Cerca nella lista dei terremoti
+        </div>
 
-  <h2 class="title-micro-section">
-    Terremoti Mondo Anni 1973 - 2019
-  </h2>
+        <div class="filter-box">
 
-  <img
-    src="./assets/img/terremoti-mondo.png"
-    alt="mappa rischio sismico mondiale"
-    class="terremoti-mondo"
-    width="642"
-    height="285"
-    (click)="toggleClass($event,'zoomed')">
+          <span class="filter-icon" aria-hidden="true">
+            🔎
+          </span>
 
-  <br>
+          <input
+            class="filter-input"
+            type="text"
+            [value]="filtroTestuale"
+            (input)="applyFilter($event)"
+            placeholder="Filtra località, date o valori..."
+            aria-label="Filtra terremoti"
+            #input>
+
+          <button
+            *ngIf="input.value"
+            class="filter-clear"
+            type="button"
+            aria-label="Cancella filtro"
+            (click)="clearFilter(input)">
+
+            ×
+
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- TABELLA -->
+
+      <div class="eq-table-wrapper">
+
+        <table
+          mat-table
+          [dataSource]="dataSource"
+          class="eq-table"
+          matSort>
+
+          <!-- DATA E ORA -->
+
+          <ng-container matColumnDef="dataOra">
+
+            <th
+              class="terremoti-data-ora-header"
+              mat-header-cell
+              *matHeaderCellDef
+              mat-sort-header>
+
+              Data e ora
+
+            </th>
+
+            <td
+              class="terremoti-data-ora-body"
+              mat-cell
+              *matCellDef="let element">
+
+              <div class="eq-date-value">
+
+                <span class="eq-date-day">
+                  {{ element.dataOra | slice:0:10 }}
+                </span>
+
+                <strong class="eq-time-value">
+                  {{ element.dataOra | slice:11 }}
+                </strong>
+
+              </div>
+
+            </td>
+
+          </ng-container>
+
+          <!-- PROFONDITÀ -->
+
+          <ng-container matColumnDef="profondita">
+
+            <th
+              class="terremoti-profondita-header"
+              mat-header-cell
+              *matHeaderCellDef
+              mat-sort-header>
+
+              Profondità
+
+            </th>
+
+            <td
+              class="terremoti-profondita-body"
+              mat-cell
+              *matCellDef="let element">
+
+              <div class="eq-depth-value">
+
+                <strong class="eq-depth-chip">
+                  {{ element.profondita }}
+                </strong>
+
+                <small class="eq-depth-unit">km</small>
+
+              </div>
+
+            </td>
+
+          </ng-container>
+
+          <!-- ZONA -->
+
+          <ng-container matColumnDef="zona">
+
+            <th
+              class="terremoti-zona-header"
+              mat-header-cell
+              *matHeaderCellDef
+              mat-sort-header>
+
+              Zona
+
+            </th>
+
+            <td
+              class="terremoti-zona-body"
+              mat-cell
+              *matCellDef="let element">
+
+              <span
+                class="eq-location-value"
+                [attr.title]="element.zona">
+
+                {{ element.zona }}
+
+              </span>
+
+            </td>
+
+          </ng-container>
+
+          <!-- MAGNITUDO -->
+
+          <ng-container matColumnDef="magnitudo">
+
+            <th
+              class="terremoti-magnitudo-header"
+              mat-header-cell
+              *matHeaderCellDef
+              mat-sort-header>
+
+              Magnitudo
+
+            </th>
+
+            <td
+              class="terremoti-magnitudo-body"
+              mat-cell
+              *matCellDef="let element">
+
+              <span class="eq-magnitude-badge">
+                {{ element.magnitudo }}
+              </span>
+
+            </td>
+
+          </ng-container>
+
+          <tr
+            mat-header-row
+            *matHeaderRowDef="displayedColumns">
+          </tr>
+
+          <tr
+            class="eq-table-row"
+            mat-row
+            *matRowDef="let row; columns: displayedColumns;">
+          </tr>
+
+        </table>
+
+        <div
+          *ngIf="ricercaEffettuata && totaleFiltrato === 0"
+          class="eq-empty-results">
+
+          Nessun terremoto corrisponde ai filtri selezionati.
+
+        </div>
+
+      </div>
+
+      <!-- PAGINATORE -->
+
+      <div class="eq-pagination">
+
+        <div class="eq-pagination-title">
+          Navigazione eventi sismici
+        </div>
+
+        <mat-paginator
+          #paginator
+          [pageSize]="pageSize"
+          [pageSizeOptions]="[10, 20, 40, 100]"
+          [showFirstLastButtons]="true"
+          [pageIndex]="currentPage"
+          (page)="handlePage($event)"
+          aria-label="Seleziona pagina terremoti">
+
+        </mat-paginator>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- MAPPA MONDIALE -->
+
+  <section class="eq-section eq-map-section">
+
+    <h2 class="title-micro-section">
+      Terremoti Mondo - Anni 1973 - 2019
+    </h2>
+
+    <p class="eq-description">
+      Distribuzione geografica degli eventi sismici
+      a livello mondiale dal 1973 al 2019.
+    </p>
+
+    <div class="eq-map-card">
+
+      <img
+        src="./assets/img/terremoti-mondo.png"
+        alt="Mappa storica dei terremoti nel mondo"
+        class="terremoti-mondo"
+        width="642"
+        height="285"
+        (click)="toggleClass($event,'zoomed')">
+
+    </div>
+
+    <div class="eq-map-caption">
+      🔍 Tocca o clicca sulla mappa per ingrandirla
+    </div>
+
+  </section>
 
 </div>

@@ -1,16 +1,17 @@
-import {Component, ElementRef, OnChanges, OnInit} from '@angular/core';
-import {Router} from '@angular/router';
-import {UtiliyService} from '../../service/utiliy.service';
-
+import { Component, ElementRef, OnChanges, OnInit, OnDestroy } from '@angular/core';
+import { Router, NavigationEnd } from '@angular/router';
+import { Subscription } from 'rxjs';
+import { filter } from 'rxjs/operators';
+import { UtiliyService } from '../../service/utiliy.service';
 
 @Component({
   selector: 'tab-stazioni',
   templateUrl: './tab-stazioni.component.html',
   styleUrls: ['./tab-stazioni.component.css']
 })
-export class TabStazioniComponent implements OnInit, OnChanges {
-  id: number;
-  paramTab: string;
+export class TabStazioniComponent implements OnInit, OnChanges, OnDestroy {
+  id = 0;
+  paramTab = '';
   pathGlobale = '';
   pathGenerale = '/stazioni-meteo/generale';
   pathLazio = '/stazioni-meteo/lazio';
@@ -29,133 +30,97 @@ export class TabStazioniComponent implements OnInit, OnChanges {
   pathSicilia = '/stazioni-meteo/sicilia';
   pathSardegna = '/stazioni-meteo/sardegna';
   pathReteMeteo = '/stazioni-meteo/rete-meteo';
-  isNord: boolean;
+  isNord = false;
 
-  constructor(private router: Router, private myElement: ElementRef, public utility: UtiliyService) {
-    this.paramTab = this.router.url;
-    if (this.paramTab === this.pathNordOvest || this.paramTab === this.pathNordEst || this.paramTab === this.pathEmiliaRomagna) {
-      this.isNord = true;
-      switch (this.paramTab) {
-        case this.pathNordOvest:
-          this.id = 2;
-          this.pathGlobale = this.pathNordOvest;
-          this.utility.titleMatTab = 'Stazioni Meteo Nord Ovest - Temperature e Storico Dati';
-          break;
-        case this.pathNordEst:
-          this.id = 2;
-          this.pathGlobale = this.pathNordEst;
-          this.utility.titleMatTab = 'Stazioni Meteo Nord est - Temperature e Storico Dati';
-          break;
-        case this.pathEmiliaRomagna:
-          this.id = 2;
-          this.pathGlobale = this.pathEmiliaRomagna;
-          this.utility.titleMatTab = 'Stazioni Meteo Emilia Romagna - Temperature e Storico Dati';
-          break;
-      }
-    } else {
-      switch (this.paramTab) {
-        case this.pathGenerale:
-          this.id = 0;
-          this.pathGlobale = this.pathGenerale;
-          this.utility.titleMatTab = 'Stazioni Meteo - Temperature e Storico Dati ';
-          break;
-        case this.pathLazio:
-          this.id = 1;
-          this.pathGlobale = this.pathLazio;
-          this.utility.titleMatTab = 'Stazioni Meteo Lazio - Temperature e Storico Dati ';
-          break;
-        case this.pathAbruzzo:
-          this.id = 1;
-          this.pathGlobale = this.pathAbruzzo;
-          this.utility.titleMatTab = 'Stazioni Meteo Abruzzo - Temperature e Storico Dati ';
-          break;
-        case this.pathMolise:
-          this.id = 1;
-          this.pathGlobale = this.pathMolise;
-          this.utility.titleMatTab = 'Stazioni Meteo Molise - Temperature e Storico Dati ';
-          break;
-        case this.pathUmbria:
-          this.id = 1;
-          this.pathGlobale = this.pathUmbria;
-          this.utility.titleMatTab = 'Stazioni Meteo Umbria - Temperature e Storico Dati ';
-          break;
-        case this.pathMarche:
-          this.id = 1;
-          this.pathGlobale = this.pathMarche;
-          this.utility.titleMatTab = 'Stazioni Meteo Marche - Temperature e Storico Dati ';
-          break;
-        case this.pathToscana:
-          this.id = 1;
-          this.pathGlobale = this.pathToscana;
-          this.utility.titleMatTab = 'Stazioni Meteo Toscana - Temperature e Storico Dati ';
-          break;
-        case this.pathCampania:
-          this.id = 3;
-          this.pathGlobale = this.pathCampania;
-          this.utility.titleMatTab = 'Stazioni Meteo Campania - Temperature e Storico Dati ';
-          break;
-        case this.pathCalabria:
-          this.id = 3;
-          this.pathGlobale = this.pathCalabria;
-          this.utility.titleMatTab = 'Stazioni Meteo Calabria - Temperature e Storico Dati ';
-          break;
-        case this.pathPuglia:
-          this.id = 3;
-          this.pathGlobale = this.pathPuglia;
-          this.utility.titleMatTab = 'Stazioni Meteo Puglia - Temperature e Storico Dati ';
-          break;
-        case this.pathBasilicata:
-          this.id = 3;
-          this.pathGlobale = this.pathBasilicata;
-          this.utility.titleMatTab = 'Stazioni Meteo Basilicata - Temperature e Storico Dati ';
-          break;
-        case this.pathSardegna:
-          this.id = 4;
-          this.pathGlobale = this.pathSardegna;
-          this.utility.titleMatTab = 'Stazioni Meteo Sardegna - Temperature e Storico Dati ';
-          break;
-        case this.pathSicilia:
-          this.id = 4;
-          this.pathGlobale = this.pathSicilia;
-          this.utility.titleMatTab = 'Stazioni Meteo Sicilia - Temperature e Storico Dati ';
-          break;
-        case this.pathReteMeteo:
-          this.id = 5;
-          this.pathGlobale = this.pathReteMeteo;
-          this.utility.titleMatTab = 'Stazioni Meteo Italia - Mappa Interattiva ';
-          break;
-        default:
-          this.id = 0;
-          this.pathGlobale = this.pathGenerale;
-          this.utility.titleMatTab = 'Stazioni Meteo - Temperature e Storico Dati ';
-          break;
-      }
+  private routerSubscription: Subscription;
+
+  constructor(
+    private router: Router,
+    private myElement: ElementRef,
+    public utility: UtiliyService
+  ) {
+    this.sincronizzaTab(this.router.url);
+  }
+
+  private get configurazioneTab(): Array<{ path: string; id: number; titolo: string }> {
+    return [
+      { path: this.pathGenerale, id: 0, titolo: 'Stazioni Meteo Italia' },
+      { path: this.pathLazio, id: 1, titolo: 'Stazioni Meteo Lazio' },
+      { path: this.pathAbruzzo, id: 1, titolo: 'Stazioni Meteo Abruzzo' },
+      { path: this.pathMolise, id: 1, titolo: 'Stazioni Meteo Molise' },
+      { path: this.pathUmbria, id: 1, titolo: 'Stazioni Meteo Umbria' },
+      { path: this.pathMarche, id: 1, titolo: 'Stazioni Meteo Marche' },
+      { path: this.pathToscana, id: 1, titolo: 'Stazioni Meteo Toscana' },
+      { path: this.pathNordEst, id: 2, titolo: 'Stazioni Meteo Nord Est' },
+      { path: this.pathNordOvest, id: 2, titolo: 'Stazioni Meteo Nord Ovest' },
+      { path: this.pathEmiliaRomagna, id: 2, titolo: 'Stazioni Meteo Emilia Romagna' },
+      { path: this.pathCampania, id: 3, titolo: 'Stazioni Meteo Campania' },
+      { path: this.pathCalabria, id: 3, titolo: 'Stazioni Meteo Calabria' },
+      { path: this.pathPuglia, id: 3, titolo: 'Stazioni Meteo Puglia' },
+      { path: this.pathBasilicata, id: 3, titolo: 'Stazioni Meteo Basilicata' },
+      { path: this.pathSardegna, id: 4, titolo: 'Stazioni Meteo Sardegna' },
+      { path: this.pathSicilia, id: 4, titolo: 'Stazioni Meteo Sicilia' },
+      { path: this.pathReteMeteo, id: 5, titolo: 'Mappa Stazioni Meteo Italia' }
+    ];
+  }
+
+  private pulisciUrl(url: string): string {
+    return url.split('?')[0].split('#')[0].replace(/\/+$/, '');
+  }
+
+  private sincronizzaTab(url: string): boolean {
+    const percorso = this.pulisciUrl(url);
+    const tab = this.configurazioneTab.find(t => t.path === percorso);
+    if (!tab) { return false; }
+    this.id = tab.id;
+    this.paramTab = tab.path;
+    this.pathGlobale = tab.path;
+    this.isNord = tab.id === 2;
+    this.utility.titleMatTab = tab.titolo;
+    return true;
+  }
+
+  ngOnInit(): void {
+    this.routerSubscription = this.router.events.pipe(
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd)
+    ).subscribe(event => {
+      this.sincronizzaTab(event.urlAfterRedirects);
+    });
+
+    if (!this.sincronizzaTab(this.router.url)) {
+      this.sincronizzaTab(this.pathGenerale);
+      this.router.navigateByUrl(this.pathGenerale, { replaceUrl: true });
     }
-    this.router.navigate([this.pathGlobale]);
+
+    // Mantiene lo scroll iniziale, includendo il titolo sopra i tab.
+    const el = this.myElement.nativeElement.querySelector('.mc-navigation-panel');
+    if (el) { el.scrollIntoView(); }
   }
 
-  ngOnInit() {
-    const el = this.myElement.nativeElement.querySelector('mat-tab-group');
-    el.scrollIntoView();
-  }
+  ngOnChanges(): void {}
 
-  ngOnChanges() {
-  }
+  tabSelectionChanged(event: number): void {
+    const percorsi = [
+      this.pathGenerale,
+      this.pathLazio,
+      this.pathNordEst,
+      this.pathCampania,
+      this.pathSardegna,
+      this.pathReteMeteo
+    ];
+    const percorso = percorsi[event];
+    if (!percorso || event === this.id) { return; }
 
-  tabSelectionChanged(event) {
-    if (event === 0) {
-      this.router.navigate([this.pathGenerale]);
-    } else if (event === 1) {
-      this.router.navigate([this.pathLazio]);
-    } else if (event === 2) {
-      this.router.navigate([this.pathNordEst]);
-      this.isNord = false;
-    } else if (event === 3) {
-      this.router.navigate([this.pathCampania]);
-    } else if (event === 4) {
-      this.router.navigate([this.pathSardegna]);
-    } else if (event === 5) {
-      this.router.navigate([this.pathReteMeteo]);
+    // Aggiorna subito il titolo e l'indice, senza attendere la navigazione.
+    this.sincronizzaTab(percorso);
+    if (this.pulisciUrl(this.router.url) !== percorso) {
+      this.router.navigateByUrl(percorso).then(eseguita => {
+        if (!eseguita) { this.sincronizzaTab(this.router.url); }
+      }).catch(() => this.sincronizzaTab(this.router.url));
     }
+  }
+
+  ngOnDestroy(): void {
+    if (this.routerSubscription) { this.routerSubscription.unsubscribe(); }
   }
 }

@@ -369,6 +369,10 @@ export class StazioniLazioComponent implements OnInit, OnDestroy {
    * in alternativa prova il comune del dato stesso.
    */
   private readonly provinceStazioniDpcn: Readonly<Record<string, string>> = {
+    'martaapiantata': 'VT', // Marta a Piantata
+    'anieneapontemammolo': 'RM', // Aniene a Ponte Mammolo
+    'fossocremeraalabaro': 'RM', // Fosso Cremera a Labaro
+    'teverearipetta': 'RM', // Tevere a Ripetta
     'abbaziatrisulti': 'FR', // Abbazia Trisulti
     'acilia': 'RM', // Acilia
     'acquaacetosa': 'RM', // Acqua Acetosa

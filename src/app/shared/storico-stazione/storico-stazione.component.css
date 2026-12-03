@@ -8,7 +8,7 @@
   --font-sottotitolo: 25px;
   --font-macro-area: clamp(26px, 3.3vw, 40px);
   --font-sezione: 20px;
-  --font-navigazione: 25px;
+  --font-navigazione: 18px;
   --font-frecce: 30px;
   --font-card-label: 16px;
   --font-card-valore: clamp(28px, 3.3vw, 43px);
@@ -19,16 +19,18 @@
   --font-tabella-valore: 19px;
   --font-tabella-unita: 20px;
   --font-tabella-riepilogo: 19px;
+  --font-tabella-riepilogo-valori: 22px;
   --font-tabella-sort: 15px;
 
   /* Coppie min/max sulla stessa riga. */
+  --font-pressione-max-mobile: 36px;
   --font-pressione: var(--font-tabella-valore);
   --font-umidita: var(--font-tabella-valore);
 
-  --font-note: 22px;
-  --font-avvisi: 25px;
-  --font-loading: 25px;
-  --font-dettagli: 23px;
+  --font-note: 18px;
+  --font-avvisi: 17px;
+  --font-loading: 19px;
+  --font-dettagli: 16px;
   --font-icona: 34px;
   --font-scroll-hint: 14px;
 }
@@ -38,6 +40,7 @@
     --font-tabella-header: 16px;
     --font-tabella-valore: 19px;
     --font-tabella-riepilogo: 19px;
+    --font-tabella-riepilogo-valori: 21px;
   }
 }
 
@@ -48,37 +51,6 @@
     --font-sottotitolo: 34px;
     --font-macro-area: 40px;
     --font-sezione: 32px;
-    --font-navigazione: 35px;
-    --font-card-label: 32px;
-    --font-card-valore: 34px;
-    --font-card-unita: 28px;
-    --font-tabella-header: 27px;
-    --font-tabella-valore: 35px;
-    --font-tabella-riepilogo: 33px;
-    --font-tabella-unita: 29px;
-    --font-note: 30px;
-    --font-frecce: 35px;
-    --font-pressione-max-mobile: 36px;
-    --font-dettagli: 28px;
-  }
-
-}
-
-@media (max-width: 1100px) {
-  :host {
-    --font-tabella-header: 16px;
-    --font-tabella-valore: 19px;
-    --font-tabella-riepilogo: 19px;
-  }
-}
-
-/* Font per viewport intermedi: nessuna modifica strutturale. */
-@media screen and (max-width: 1025px) and (orientation: portrait) {
-  :host {
-    --font-titolo-stazione: 45px;
-    --font-sottotitolo: 34px;
-    --font-macro-area: 41px;
-    --font-sezione: 32px;
     --font-navigazione: 32px;
     --font-card-label: 32px;
     --font-card-valore: 34px;
@@ -86,6 +58,7 @@
     --font-tabella-header: 27px;
     --font-tabella-valore: 35px;
     --font-tabella-riepilogo: 33px;
+    --font-tabella-riepilogo-valori: 37px;
     --font-tabella-unita: 29px;
     --font-note: 30px;
     --font-frecce: 34px;
@@ -112,6 +85,7 @@
     --font-tabella-header: 20px;
     --font-tabella-valore: 22px;
     --font-tabella-riepilogo: 22px;
+    --font-tabella-riepilogo-valori: 23px;
     --font-tabella-unita: 19px;
     --font-tabella-sort: 15px;
 
@@ -123,6 +97,7 @@
     --font-tabella-header: 24px;
     --font-tabella-valore: 24px;
     --font-tabella-riepilogo: 24px;
+    --font-tabella-riepilogo-valori: 25px;
     --font-tabella-unita: 21px;
   }
 }
@@ -249,7 +224,7 @@
 
 .history-shell .navigation button,.history-shell .navigation select {
   appearance: auto;
-  min-height: 68px;
+  min-height: 48px;
   background: #e8f4ff !important;
   color: #102b47 !important;
   border: 2px solid #79b4e6 !important;
@@ -278,7 +253,7 @@
 }
 
 .history-shell .navigation button {
-  min-width: 68px;
+  min-width: 48px;
 
   background: #25669c !important;
   color: white !important;
@@ -1040,5 +1015,66 @@ button:focus-visible,select:focus-visible {
 @media (max-width: 1100px) {
   .history-shell .table-wrap td[data-col="pressione"] .fit-text {
     font-size: var(--fit-font, var(--font-pressione-max-mobile)) !important;
+  }
+}
+
+
+/* =========================================================
+   V3.7.10 — RIEPILOGO MENSILE / DISPLAY A RILIEVO
+   ========================================================= */
+.history-shell .table-wrap tfoot td {
+  font-weight: 700 !important;
+  padding: 14px 2px !important;
+  border-top: 2px solid #65ceff !important;
+  border-bottom: 2px solid #378cda !important;
+  border-right: 1px solid #4fbff844 !important;
+  background: linear-gradient(180deg, #ffffff12, #07182c55), var(--wash-alt, #203b55) !important;
+  vertical-align: middle !important;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  box-shadow: inset 0 3px 0 #92ddff22, inset 0 -3px 0 #06192d88, 0 2px 4px #04182d66 !important;
+  position: relative;
+}
+.history-shell .table-wrap tfoot td:not(:first-child),
+.history-shell .table-wrap tfoot td:not(:first-child) .fit-text,
+.history-shell .table-wrap tfoot td:not(:first-child) .range-value,
+.history-shell .table-wrap tfoot td:not(:first-child) .range-separator {
+  font-size: var(--fit-font, var(--font-tabella-riepilogo-valori)) !important;
+  font-weight: 700 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.2px;
+  text-shadow: 0 0 7px #9de8ff24;
+}
+.history-shell .table-wrap tfoot td:first-child {
+  background: linear-gradient(180deg, #205d90, #102d4b) !important;
+  color: #b6f1ff !important;
+  border-left: 2px solid #65ceff !important;
+  border-radius: 6px 0 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+.history-shell .table-wrap tfoot td:first-child .fit-text {
+  color: inherit !important;
+  font-weight: 700 !important;
+}
+.history-shell .table-wrap tfoot td:last-child {
+  border-right: 2px solid #65ceff !important;
+  border-radius: 0 6px 6px 0;
+}
+@media (max-width: 1025px) and (orientation: portrait) {
+  .history-shell .table-wrap tfoot td {
+    padding: 12px 1px !important;
+  }
+  .history-shell .table-wrap tfoot td:not(:first-child) {
+    --font-tabella-riepilogo-valori: clamp(10px, 2.8vw, 37px);
+  }
+}
+@media (max-width: 480px) and (orientation: portrait) {
+  .history-shell .table-wrap tfoot td {
+    padding: 10px 1px !important;
+  }
+  .history-shell .table-wrap tfoot td:not(:first-child) {
+    --font-tabella-riepilogo-valori: clamp(9px, 2.65vw, 13px);
   }
 }

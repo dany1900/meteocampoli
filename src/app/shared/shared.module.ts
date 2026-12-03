@@ -35,6 +35,8 @@ import {StazioniMeteoPanelComponent} from './sticker-meteo/stazioni-meteo-panel/
 import {StazioniMeteoStatusComponent} from './sticker-meteo/stazioni-meteo-status/stazioni-meteo-status.component';
 import {StazioniMeteoFontiComponent} from './sticker-meteo/stazioni-meteo-fonti/stazioni-meteo-fonti.component';
 import {StoricoStazioneComponent} from './storico-stazione/storico-stazione.component';
+import {WebcamDashboardComponent} from './webcam-dashboard/webcam-dashboard.component';
+import {RadiosondaggiSintesiComponent} from './radiosondaggi-sintesi/radiosondaggi-sintesi.component';
 
 @NgModule({
 
@@ -80,7 +82,9 @@ import {StoricoStazioneComponent} from './storico-stazione/storico-stazione.comp
     StazioniMeteoPanelComponent,
     StazioniMeteoStatusComponent,
     StazioniMeteoFontiComponent,
-    StoricoStazioneComponent
+    StoricoStazioneComponent,
+    WebcamDashboardComponent,
+    RadiosondaggiSintesiComponent
 
   ],
 
@@ -118,7 +122,9 @@ import {StoricoStazioneComponent} from './storico-stazione/storico-stazione.comp
     StazioniMeteoPanelComponent,
     StazioniMeteoStatusComponent,
     StazioniMeteoFontiComponent,
-    StoricoStazioneComponent
+    StoricoStazioneComponent,
+    WebcamDashboardComponent,
+    RadiosondaggiSintesiComponent
 
   ]
 

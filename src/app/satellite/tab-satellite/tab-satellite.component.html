@@ -1,40 +1,48 @@
-<h1 class="header-macro-section">{{utility.titleMatTab}}</h1>
-<br>
-<mat-tab-group [selectedIndex]="id" (selectedIndexChange)="tabSelectionChanged($event)">
-  <mat-tab label="GENERALE">
-    <br>
-    <ng-template matTabContent>
-      <satellite-generale></satellite-generale>
-    </ng-template>
-  </mat-tab>
-  <mat-tab label="CENTRO">
-    <br>
-    <ng-template matTabContent>
-      <satellite-centro></satellite-centro>
-    </ng-template>
-  </mat-tab>
-  <mat-tab label="NORD">
-    <br>
-    <ng-template matTabContent>
-      <satellite-nord></satellite-nord>
-    </ng-template>
-  </mat-tab>
-  <mat-tab label="SUD & ISOLE">
-    <br>
-    <ng-template matTabContent>
-      <tab-satellite-sud></tab-satellite-sud>
-    </ng-template>
-  </mat-tab>
-  <mat-tab label="ITALIA">
-    <br>
-    <ng-template matTabContent>
-      <satellite-italia></satellite-italia>
-    </ng-template>
-  </mat-tab>
-  <mat-tab label="ESTERO">
-    <br>
-    <ng-template matTabContent>
-      <tab-satellite-estero></tab-satellite-estero>
-    </ng-template>
-  </mat-tab>
-</mat-tab-group>
+<section class="mc-navigation-panel mc-satellite-hud">
+  <h1 class="header-macro-section">
+    {{ utility.titleMatTab }}
+  </h1>
+
+  <mat-tab-group
+    class="mc-navigation-tabs"
+    [selectedIndex]="id"
+    (selectedIndexChange)="tabSelectionChanged($event)">
+
+    <mat-tab label="GENERALE">
+      <ng-template matTabContent>
+        <satellite-generale></satellite-generale>
+      </ng-template>
+    </mat-tab>
+
+    <mat-tab label="CENTRO">
+      <ng-template matTabContent>
+        <satellite-centro></satellite-centro>
+      </ng-template>
+    </mat-tab>
+
+    <mat-tab label="NORD">
+      <ng-template matTabContent>
+        <satellite-nord></satellite-nord>
+      </ng-template>
+    </mat-tab>
+
+    <mat-tab label="SUD &amp; ISOLE">
+      <ng-template matTabContent>
+        <tab-satellite-sud></tab-satellite-sud>
+      </ng-template>
+    </mat-tab>
+
+    <mat-tab label="ITALIA">
+      <ng-template matTabContent>
+        <satellite-italia></satellite-italia>
+      </ng-template>
+    </mat-tab>
+
+    <mat-tab label="ESTERO">
+      <ng-template matTabContent>
+        <tab-satellite-estero></tab-satellite-estero>
+      </ng-template>
+    </mat-tab>
+
+  </mat-tab-group>
+</section>

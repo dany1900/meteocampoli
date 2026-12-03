@@ -1,23 +1,55 @@
-<br>
-<h1 class="header-macro-section">{{utility.titleMatTab}}</h1>
-<br>
-<mat-tab-group [selectedIndex]="id" (selectedIndexChange)="tabSelectionChanged($event)">
-  <mat-tab label="ITALIA">
-    <br>
-    <ng-template matTabContent>
-      <terremoti-italia></terremoti-italia>
-    </ng-template>
-  </mat-tab>
-  <mat-tab label="MONDO">
-    <br>
-    <ng-template matTabContent>
-      <terremoti-mondo></terremoti-mondo>
-    </ng-template>
-  </mat-tab>
-  <mat-tab label="INFORMAZIONI">
-    <br>
-    <ng-template matTabContent>
-      <terremoti-info></terremoti-info>
-    </ng-template>
-  </mat-tab>
-</mat-tab-group>
+
+<section class="mc-navigation-panel mc-earthquake-dashboard">
+
+  <h1
+    class="header-macro-section"
+    data-navigation-label="METEO CAMPOLI / MONITORAGGIO SISMICO">
+
+    {{ utility.titleMatTab }}
+
+  </h1>
+
+  <mat-tab-group
+    class="mc-navigation-tabs"
+    [selectedIndex]="id"
+    (selectedIndexChange)="tabSelectionChanged($event)">
+
+    <!-- TERREMOTI ITALIA -->
+
+    <mat-tab label="ITALIA">
+
+      <ng-template matTabContent>
+
+        <terremoti-italia></terremoti-italia>
+
+      </ng-template>
+
+    </mat-tab>
+
+    <!-- TERREMOTI MONDO -->
+
+    <mat-tab label="MONDO">
+
+      <ng-template matTabContent>
+
+        <terremoti-mondo></terremoti-mondo>
+
+      </ng-template>
+
+    </mat-tab>
+
+    <!-- INFORMAZIONI -->
+
+    <mat-tab label="INFORMAZIONI">
+
+      <ng-template matTabContent>
+
+        <terremoti-info></terremoti-info>
+
+      </ng-template>
+
+    </mat-tab>
+
+  </mat-tab-group>
+
+</section>

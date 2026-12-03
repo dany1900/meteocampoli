@@ -1,3 +1,4 @@
+import { provinciaDpcnBasilicata } from '../../italia-meteo/basilicata-dpcn.mapping';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Router } from '@angular/router';
@@ -24,76 +25,7 @@ interface Esito { stazioni: Stazione[]; errore: string; messaggio: string; }
  * Le sigle sono assegnate a stazioni identificate, non ai toponimi generici
  * in altre regioni. Il campo `provincia` dell'API resta prioritario.
  */
-const PROVINCE_STAZIONI_BASILICATA: Readonly<Record<string, string>> = {
-  // Associazioni geografiche delle stazioni Protezione Civile Basilicata.
-  // Nomi normalizzati: rimangono validi anche con punti, trattini o spazi diversi.
-  // Provincia di Potenza (PZ)
-  'abriolaasellatapierfaone': 'PZ',
-  'terranovadipollino': 'PZ',
-  'castelsaraceno': 'PZ',
-  'anzi': 'PZ',
-  'vagliodibasilicata': 'PZ',
-  'pescopagano': 'PZ',
-  'tramutola': 'PZ',
-  'sanfele': 'PZ',
-  'albanodilucania': 'PZ',
-  'snicola': 'PZ',
-  'brienza': 'PZ',
-  'lagonegro': 'PZ',
-  'guardiaperticara': 'PZ',
-  'laurenzana': 'PZ',
-  'avigliano': 'PZ',
-  'lagopesole': 'PZ',
-  'forenza': 'PZ',
-  'tito': 'PZ',
-  'murolucano': 'PZ',
-  'bellasantoniocasalini': 'PZ',
-  'picerno': 'PZ',
-  'potenzaqa': 'PZ',
-  'marsiconuovo': 'PZ',
-  'monticchiobagni': 'PZ',
-  'rotonda': 'PZ',
-  'potenza': 'PZ',
-  'vietri': 'PZ',
-  'roccanova': 'PZ',
-  'noepoli': 'PZ',
-  'ripacandida': 'PZ',
-  'grumentopontelamarmora': 'PZ',
-  'mtevulture': 'PZ',
-  'melfi': 'PZ',
-  'oppidolucano': 'PZ',
-  'palazzosgervasio': 'PZ',
-  'tatella': 'PZ',
-  'episcopiapizzutello': 'PZ',
-  'fmelandrosangelolefratte': 'PZ',
-  'venosa': 'PZ',
-  'venosaetg': 'PZ',
-  'montemilone': 'PZ',
-  'lavello': 'PZ',
-  'castrocucco': 'PZ',
-  'maratea': 'PZ',
-  // Provincia di Matera (MT)
-  'gorgoglione': 'MT',
-  'tricarico': 'MT',
-  'salandra': 'MT',
-  'grassano': 'MT',
-  'irsina': 'MT',
-  'ferrandina': 'MT',
-  'matera': 'MT',
-  'tursi': 'MT',
-  'smauroforte': 'MT',
-  'sinniavalsinni': 'MT',
-  'cracopeschiera': 'MT',
-  'montescaglioso': 'MT',
-  'bradanopontecolonna': 'MT',
-  'sgiuliano': 'MT',
-  'torreaccio': 'MT',
-  'cavoness106': 'MT',
-  'sinniss106': 'MT',
-  'pontebradano': 'MT',
-  'bradanofreatimetro': 'MT',
-  'terramontonata': 'MT',
-};
+
 
 @Component({
   selector: 'stazioni-basilicata',
@@ -193,7 +125,7 @@ export class StazioniBasilicataComponent implements OnInit, OnDestroy {
 
     // Stazioni con nome abbreviato, località o denominazione del sensore.
     return codiceProvinciaItalia(
-      PROVINCE_STAZIONI_BASILICATA[this.normalizza(nome)] || null,
+      provinciaDpcnBasilicata(nome, comune),
       'Basilicata'
     );
   }

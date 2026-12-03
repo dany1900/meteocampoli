@@ -1,43 +1,70 @@
-<br>
+<section class="mc-sat-dashboard">
+  <header class="mc-sat-header">
+    <h2>Monitoraggio Meteorologico Sicilia</h2>
+    <p>Radar · Satellite · Precipitazioni · Temperature</p>
+  </header>
+  <p class="mc-sat-note">⛶ Cliccare sulle immagini per ingrandirle</p>
 
+  <section class="mc-sat-section">
+    <h2 class="mc-sat-section-title">Radar Precipitazioni</h2>
 
-<div>
-  <h2 class="title-micro-section">Radar Precipitazioni Sicilia - Animazione </h2>
-  <iframe class="radar-sardegna-windy"
-          src="https://embed.windy.com/embed2.html?lat=37.55&lon=14.60&zoom=7.5&level=surface&overlay=radar&menu=&message=true&marker=&calendar=&pressure=&type=map&location=coordinates&detail=&detailLat=37.55&detailLon=14.60&metricWind=&metricTemp=&radarRange=-1"
-          frameborder="0" title="satellite radar pecipitazioni sardegna"></iframe>
-</div>
+    <article class="mc-sat-card">
+      <h3 class="mc-sat-card-title">Radar Precipitazioni Sicilia - Animazione</h3>
+      <iframe class="radar-sardegna-windy mc-sat-interactive"
+              src="https://embed.windy.com/embed2.html?lat=37.55&amp;lon=14.60&amp;zoom=7.5&amp;level=surface&amp;overlay=radar&amp;menu=&amp;message=true&amp;marker=&amp;calendar=&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=37.55&amp;detailLon=14.60&amp;metricWind=&amp;metricTemp=&amp;radarRange=-1"
+              title="Radar Precipitazioni Sicilia - Animazione" frameborder="0" scrolling="no" allowfullscreen>
+      </iframe>
+      <footer class="mc-sat-footer">Fonte: Windy.com</footer>
+    </article>
 
-<br>
-<br>
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Radar Precipitazioni Sud Italia - Animazione Ultima Ora'"
+        [srcImage]="'https://www.meteociel.fr/cartes_obs/radar/lastradar_it_s.gif?v=' + preventCache"
+        [infoAlt]="'Radar Precipitazioni Sud Italia - Animazione Ultima Ora'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: meteociel.fr</footer>
+    </article>
+  </section>
 
-<satellite [titleImgRadar]="'Radar Precipitazioni Sud Italia - Animazione 1H'"
-           [srcImage]="'https://www.meteociel.fr/cartes_obs/radar/lastradar_it_s.gif?' + preventCache"
-           [infoAlt]="'totale precipitazioni sud italia in movimento ultima ora'"
-           [class]="'radar-no-heigth'"></satellite>
-<br>
-<br>
+  <section class="mc-sat-section">
+    <h2 class="mc-sat-section-title">Satellite e Precipitazioni</h2>
 
-<satellite [titleImgRadar]="'Satellite - Nuvolosità'"
-           [srcImage]="'https://media.ilmeteo.it/sat/sat-ita.gif?v=' + preventCache"
-           [infoAlt]="'satellite nuvolosità sud'"
-           [class]="'radar-meteonetwork'"
-           [zoom]="1.1"></satellite>
-<br>
-<br>
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Satellite - Nuvolosità'"
+        [srcImage]="'https://media.ilmeteo.it/sat/sat-ita.gif?v=' + preventCache"
+        [infoAlt]="'Satellite - Nuvolosità'"
+        [class]="'radar-meteonetwork'"
+        [zoom]="1.1">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: media.ilmeteo.it</footer>
+    </article>
 
-<satellite [titleImgRadar]="'Totale Precipitazioni Sud Italia - Giornaliere'"
-           [srcImage]="'https://cdn1.meteonetwork.it/models/malawi/wnetwork/mappe_realtime/realtime_prec_sud.png?' + preventCache"
-           [infoAlt]="'totale precipitazioni Sud italia'"
-           [class]="'radar-meteonetwork'"></satellite>
-<br>
-<br>
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Totale Precipitazioni Sud Italia - Giornaliere'"
+        [srcImage]="'https://cdn1.meteonetwork.it/models/malawi/wnetwork/mappe_realtime/realtime_prec_sud.png?v=' + preventCache"
+        [infoAlt]="'Totale Precipitazioni Sud Italia - Giornaliere'"
+        [class]="'radar-meteonetwork'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: MeteoNetwork</footer>
+    </article>
+  </section>
 
-<h2 class="title-micro-section">Temperature In Tempo Reale Sud Italia </h2>
-<br>
-<satellite [titleImgRadar]="''"
-           [srcImage]="'https://cdn1.meteonetwork.it/models/malawi/wnetwork/mappe_realtime/realtime_temp_sud.png?v=' + preventCache"
-           [infoAlt]="'temperature live Sud italia'"
-           [class]="'radar-zoomed-centro'"
-           [zoom]="1.2"></satellite>
+  <section class="mc-sat-section">
+    <h2 class="mc-sat-section-title">Monitoraggio Temperature</h2>
 
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Temperature in Tempo Reale Sud Italia'"
+        [srcImage]="'https://cdn1.meteonetwork.it/models/malawi/wnetwork/mappe_realtime/realtime_temp_sud.png?v=' + preventCache"
+        [infoAlt]="'Temperature in Tempo Reale Sud Italia'"
+        [class]="'radar-zoomed-centro'"
+        [zoom]="1.2">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: MeteoNetwork</footer>
+    </article>
+  </section>
+</section>

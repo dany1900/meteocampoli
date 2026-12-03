@@ -1,6 +1,17 @@
-<div class="center">
-  <h1>Stazione Meteo Località Prato (587mt) - Monitoraggio</h1>
-  <br>
-  <iframe src="https://www.ecowitt.net/home/share?authorize=4BS4EY" style="overflow: hidden;" width="100%" [height]="height" ></iframe>
-</div>
-<br>
+<section class="mc-station-live">
+  <header class="mc-station-heading">
+    <h2 class="mc-station-title">Stazione Meteo Loc. Prato</h2>
+    <div class="mc-station-meta">
+      <div class="mc-station-altitude" aria-label="Altitudine 587 metri sul livello del mare">
+        <svg class="mc-station-alt-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M2 26 12 7l7 12 4-7 7 14H2Z M8 15l4 3 4-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        <div class="mc-station-alt-readout"><small>ALTITUDINE</small><div><strong>587</strong> <b>m s.l.m.</b></div></div>
+      </div>
+    </div>
+  </header>
+  <div class="mc-station-frame">
+    <iframe src="https://www.ecowitt.net/home/share?authorize=4BS4EY"
+            title="Monitoraggio meteo Località Prato"
+            width="100%" [height]="height" scrolling="no"></iframe>
+  </div>
+  <p class="mc-station-note">Fonte: Ecowitt · Consulta la dashboard per l'orario dell'ultimo aggiornamento.</p>
+</section>

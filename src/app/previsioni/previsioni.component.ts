@@ -11,7 +11,6 @@ import {DeviceDetectorService} from 'ngx-device-detector';
 })
 export class PrevisioniComponent implements OnInit, OnDestroy {
 
-  imageLoader = true;
   title: string;
   description: string;
   keywords: string;
@@ -298,360 +297,357 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
     for (let i = 1; i <= 25; i++) {
       this.lammaMolochGfsImages.push(
         `https://www.lamma.toscana.it/models/mol01gfs/last/pcp3h.z2.${i}.png`
-  );
-}
-this.currentLammaMolochGfsImage = '';
-this.currentLammaMolochGfsIndex = 0;
-}
-
-buildLammaMolochIfsImages(): void {
-  this.lammaMolochIfsImages = [];
-
-  for (let i = 1; i <= 25; i++) {
-  this.lammaMolochIfsImages.push(
-    `https://www.lamma.toscana.it/models/mol01ecm/last/pcp3h.z2.${i}.png`
-  );
-}
-this.currentLammaMolochIfsImage = '';
-this.currentLammaMolochIfsIndex = 0;
-}
-
-buildLammaWrfIfsImages(): void {
-  this.lammaWrfIfsImages = [];
-
-  for (let i = 1; i <= 25; i++) {
-  this.lammaWrfIfsImages.push(
-    `https://www.lamma.toscana.it/models/wrf03ecm/last/pcp3h.z2.${i}.png`
-  );
-}
-this.currentLammaWrfIfsImage = '';
-this.currentLammaWrfIfsIndex = 0;
-}
-
-buildLammaMolochIfs850Images(): void {
-  this.lammaMolochIfs850Images = [];
-
-  for (let i = 1; i <= 25; i++) {
-  this.lammaMolochIfs850Images.push(
-    `https://www.lamma.toscana.it/models/mol01ecm/last/zt850.z2.${i}.png`
-  );
-}
-this.currentLammaMolochIfs850Image = '';
-this.currentLammaMolochIfs850Index = 0;
-}
-
-startCapeAnimation(): void {
-  if (!this.capeImages.length) {
-  return;
-}
-
-this.stopCapeAnimation();
-
-this.capeInterval = setInterval(() => {
-  this.currentCapeIndex = (this.currentCapeIndex + 1) % this.capeImages.length;
-  this.currentCapeImage = this.capeImages[this.currentCapeIndex];
-}, this.animationSpeed);
-}
-
-startDustAnimation(): void {
-  if (!this.dustImages.length) {
-  return;
-}
-
-this.stopDustAnimation();
-
-this.dustInterval = setInterval(() => {
-  this.currentDustIndex =
-    (this.currentDustIndex + 1) % this.dustImages.length;
-
-  this.currentDustImage =
-    this.dustImages[this.currentDustIndex];
-}, this.dustAnimationSpeed);
-}
-
-startLammaMolochGfsAnimation(): void {
-  if (!this.lammaMolochGfsImages.length) {
-  return;
-}
-
-this.stopLammaMolochGfsAnimation();
-
-this.lammaMolochGfsInterval = setInterval(() => {
-  this.currentLammaMolochGfsIndex =
-    (this.currentLammaMolochGfsIndex + 1) % this.lammaMolochGfsImages.length;
-
-  this.currentLammaMolochGfsImage =
-    this.lammaMolochGfsImages[this.currentLammaMolochGfsIndex];
-}, this.lammaMolochGfsAnimationSpeed);
-}
-
-startLammaMolochIfsAnimation(): void {
-  if (!this.lammaMolochIfsImages.length) {
-  return;
-}
-
-this.stopLammaMolochIfsAnimation();
-
-this.lammaMolochIfsInterval = setInterval(() => {
-  this.currentLammaMolochIfsIndex =
-    (this.currentLammaMolochIfsIndex + 1) % this.lammaMolochIfsImages.length;
-
-  this.currentLammaMolochIfsImage =
-    this.lammaMolochIfsImages[this.currentLammaMolochIfsIndex];
-}, this.lammaMolochIfsAnimationSpeed);
-}
-
-startLammaWrfIfsAnimation(): void {
-  if (!this.lammaWrfIfsImages.length) {
-  return;
-}
-
-this.stopLammaWrfIfsAnimation();
-
-this.lammaWrfIfsInterval = setInterval(() => {
-  this.currentLammaWrfIfsIndex =
-    (this.currentLammaWrfIfsIndex + 1) % this.lammaWrfIfsImages.length;
-
-  this.currentLammaWrfIfsImage =
-    this.lammaWrfIfsImages[this.currentLammaWrfIfsIndex];
-}, this.lammaWrfIfsAnimationSpeed);
-}
-
-startLammaMolochIfs850Animation(): void {
-  if (!this.lammaMolochIfs850Images.length) {
-  return;
-}
-
-this.stopLammaMolochIfs850Animation();
-
-this.lammaMolochIfs850Interval = setInterval(() => {
-  this.currentLammaMolochIfs850Index =
-    (this.currentLammaMolochIfs850Index + 1) % this.lammaMolochIfs850Images.length;
-
-  this.currentLammaMolochIfs850Image =
-    this.lammaMolochIfs850Images[this.currentLammaMolochIfs850Index];
-}, this.lammaMolochIfs850AnimationSpeed);
-}
-
-stopCapeAnimation(): void {
-  if (this.capeInterval) {
-  clearInterval(this.capeInterval);
-  this.capeInterval = null;
-}
-}
-
-stopLammaMolochIfsAnimation(): void {
-  if (this.lammaMolochIfsInterval) {
-  clearInterval(this.lammaMolochIfsInterval);
-  this.lammaMolochIfsInterval = null;
-}
-}
-
-stopLammaMolochGfsAnimation(): void {
-  if (this.lammaMolochGfsInterval) {
-  clearInterval(this.lammaMolochGfsInterval);
-  this.lammaMolochGfsInterval = null;
-}
-}
-
-stopDustAnimation(): void {
-  if (this.dustInterval) {
-  clearInterval(this.dustInterval);
-  this.dustInterval = null;
-}
-}
-
-stopLammaWrfIfsAnimation(): void {
-  if (this.lammaWrfIfsInterval) {
-  clearInterval(this.lammaWrfIfsInterval);
-  this.lammaWrfIfsInterval = null;
-}
-}
-
-stopLammaMolochIfs850Animation(): void {
-  if (this.lammaMolochIfs850Interval) {
-  clearInterval(this.lammaMolochIfs850Interval);
-  this.lammaMolochIfs850Interval = null;
-}
-}
-
-nextCapeImage(): void {
-  if (!this.capeImages.length) {
-  return;
-}
-
-this.currentCapeIndex = (this.currentCapeIndex + 1) % this.capeImages.length;
-this.currentCapeImage = this.capeImages[this.currentCapeIndex];
-}
-
-nextDustImage(): void {
-  if (!this.dustImages.length) {
-  return;
-}
-
-this.currentDustIndex =
-  (this.currentDustIndex + 1) % this.dustImages.length;
-
-this.currentDustImage =
-  this.dustImages[this.currentDustIndex];
-}
-
-nextLammaMolochGfsImage(): void {
-  if (!this.lammaMolochGfsImages.length) {
-  return;
-}
-
-this.currentLammaMolochGfsIndex =
-  (this.currentLammaMolochGfsIndex + 1) % this.lammaMolochGfsImages.length;
-
-this.currentLammaMolochGfsImage =
-  this.lammaMolochGfsImages[this.currentLammaMolochGfsIndex];
-}
-
-nextLammaMolochIfsImage(): void {
-  if (!this.lammaMolochIfsImages.length) {
-  return;
-}
-
-this.currentLammaMolochIfsIndex =
-  (this.currentLammaMolochIfsIndex + 1) % this.lammaMolochIfsImages.length;
-
-this.currentLammaMolochIfsImage =
-  this.lammaMolochIfsImages[this.currentLammaMolochIfsIndex];
-}
-
-nextLammaWrfIfsImage(): void {
-  if (!this.lammaWrfIfsImages.length) {
-  return;
-}
-
-this.currentLammaWrfIfsIndex =
-  (this.currentLammaWrfIfsIndex + 1) % this.lammaWrfIfsImages.length;
-
-this.currentLammaWrfIfsImage =
-  this.lammaWrfIfsImages[this.currentLammaWrfIfsIndex];
-}
-
-nextLammaMolochIfs850Image(): void {
-  if (!this.lammaMolochIfs850Images.length) {
-  return;
-}
-
-this.currentLammaMolochIfs850Index =
-  (this.currentLammaMolochIfs850Index + 1) % this.lammaMolochIfs850Images.length;
-
-this.currentLammaMolochIfs850Image =
-  this.lammaMolochIfs850Images[this.currentLammaMolochIfs850Index];
-}
-
-prevCapeImage(): void {
-  if (!this.capeImages.length) {
-  return;
-}
-
-this.currentCapeIndex = (this.currentCapeIndex - 1 + this.capeImages.length) % this.capeImages.length;
-this.currentCapeImage = this.capeImages[this.currentCapeIndex];
-}
-
-prevDustImage(): void {
-  if (!this.dustImages.length) {
-  return;
-}
-
-this.currentDustIndex =
-  (this.currentDustIndex - 1 + this.dustImages.length) % this.dustImages.length;
-
-this.currentDustImage =
-  this.dustImages[this.currentDustIndex];
-}
-
-prevLammaMolochGfsImage(): void {
-  if (!this.lammaMolochGfsImages.length) {
-  return;
-}
-
-this.currentLammaMolochGfsIndex =
-  (this.currentLammaMolochGfsIndex - 1 + this.lammaMolochGfsImages.length) % this.lammaMolochGfsImages.length;
-
-this.currentLammaMolochGfsImage =
-  this.lammaMolochGfsImages[this.currentLammaMolochGfsIndex];
-}
-
-prevLammaMolochIfsImage(): void {
-  if (!this.lammaMolochIfsImages.length) {
-  return;
-}
-
-this.currentLammaMolochIfsIndex =
-  (this.currentLammaMolochIfsIndex - 1 + this.lammaMolochIfsImages.length) % this.lammaMolochIfsImages.length;
-
-this.currentLammaMolochIfsImage =
-  this.lammaMolochIfsImages[this.currentLammaMolochIfsIndex];
-}
-
-prevLammaWrfIfsImage(): void {
-  if (!this.lammaWrfIfsImages.length) {
-  return;
-}
-
-this.currentLammaWrfIfsIndex =
-  (this.currentLammaWrfIfsIndex - 1 + this.lammaWrfIfsImages.length) % this.lammaWrfIfsImages.length;
-
-this.currentLammaWrfIfsImage =
-  this.lammaWrfIfsImages[this.currentLammaWrfIfsIndex];
-}
-
-prevLammaMolochIfs850Image(): void {
-  if (!this.lammaMolochIfs850Images.length) {
-  return;
-}
-
-this.currentLammaMolochIfs850Index =
-  (this.currentLammaMolochIfs850Index - 1 + this.lammaMolochIfs850Images.length) % this.lammaMolochIfs850Images.length;
-
-this.currentLammaMolochIfs850Image =
-  this.lammaMolochIfs850Images[this.currentLammaMolochIfs850Index];
-}
-
-onImageLoad(): void {
-  this.imageLoader = false;
-}
-
-onImageCapeError(): void {
-  this.stopCapeAnimation();
-  this.currentCapeImage = '';
-  this.statoAnimazioni['cape'] = 'non-disponibile';
-}
-
-onImageDustError(): void {
-  this.stopDustAnimation();
-  this.currentDustImage = '';
-  this.statoAnimazioni['dust'] = 'non-disponibile';
-}
-
-onImageLammaMolochGfsError(): void {
-  this.stopLammaMolochGfsAnimation();
-  this.currentLammaMolochGfsImage = '';
-  this.statoAnimazioni['lammaMolochGfs'] = 'non-disponibile';
-}
-
-onImageLammaMolochIfsError(): void {
-  this.stopLammaMolochIfsAnimation();
-  this.currentLammaMolochIfsImage = '';
-  this.statoAnimazioni['lammaMolochIfs'] = 'non-disponibile';
-}
-
-onImageLammaWrfIfsError(): void {
-  this.stopLammaWrfIfsAnimation();
-  this.currentLammaWrfIfsImage = '';
-  this.statoAnimazioni['lammaWrfIfs'] = 'non-disponibile';
-}
-
-onImageLammaMolochIfs850Error(): void {
-  this.stopLammaMolochIfs850Animation();
-  this.currentLammaMolochIfs850Image = '';
-  this.statoAnimazioni['lammaMolochIfs850'] = 'non-disponibile';
-}
+      );
+    }
+    this.currentLammaMolochGfsImage = '';
+    this.currentLammaMolochGfsIndex = 0;
+  }
+
+  buildLammaMolochIfsImages(): void {
+    this.lammaMolochIfsImages = [];
+
+    for (let i = 1; i <= 25; i++) {
+      this.lammaMolochIfsImages.push(
+        `https://www.lamma.toscana.it/models/mol01ecm/last/pcp3h.z2.${i}.png`
+      );
+    }
+    this.currentLammaMolochIfsImage = '';
+    this.currentLammaMolochIfsIndex = 0;
+  }
+
+  buildLammaWrfIfsImages(): void {
+    this.lammaWrfIfsImages = [];
+
+    for (let i = 1; i <= 25; i++) {
+      this.lammaWrfIfsImages.push(
+        `https://www.lamma.toscana.it/models/wrf03ecm/last/pcp3h.z2.${i}.png`
+      );
+    }
+    this.currentLammaWrfIfsImage = '';
+    this.currentLammaWrfIfsIndex = 0;
+  }
+
+  buildLammaMolochIfs850Images(): void {
+    this.lammaMolochIfs850Images = [];
+
+    for (let i = 1; i <= 25; i++) {
+      this.lammaMolochIfs850Images.push(
+        `https://www.lamma.toscana.it/models/mol01ecm/last/zt850.z2.${i}.png`
+      );
+    }
+    this.currentLammaMolochIfs850Image = '';
+    this.currentLammaMolochIfs850Index = 0;
+  }
+
+  startCapeAnimation(): void {
+    if (!this.capeImages.length) {
+      return;
+    }
+
+    this.stopCapeAnimation();
+
+    this.capeInterval = setInterval(() => {
+      this.currentCapeIndex = (this.currentCapeIndex + 1) % this.capeImages.length;
+      this.currentCapeImage = this.capeImages[this.currentCapeIndex];
+    }, this.animationSpeed);
+  }
+
+  startDustAnimation(): void {
+    if (!this.dustImages.length) {
+      return;
+    }
+
+    this.stopDustAnimation();
+
+    this.dustInterval = setInterval(() => {
+      this.currentDustIndex =
+        (this.currentDustIndex + 1) % this.dustImages.length;
+
+      this.currentDustImage =
+        this.dustImages[this.currentDustIndex];
+    }, this.dustAnimationSpeed);
+  }
+
+  startLammaMolochGfsAnimation(): void {
+    if (!this.lammaMolochGfsImages.length) {
+      return;
+    }
+
+    this.stopLammaMolochGfsAnimation();
+
+    this.lammaMolochGfsInterval = setInterval(() => {
+      this.currentLammaMolochGfsIndex =
+        (this.currentLammaMolochGfsIndex + 1) % this.lammaMolochGfsImages.length;
+
+      this.currentLammaMolochGfsImage =
+        this.lammaMolochGfsImages[this.currentLammaMolochGfsIndex];
+    }, this.lammaMolochGfsAnimationSpeed);
+  }
+
+  startLammaMolochIfsAnimation(): void {
+    if (!this.lammaMolochIfsImages.length) {
+      return;
+    }
+
+    this.stopLammaMolochIfsAnimation();
+
+    this.lammaMolochIfsInterval = setInterval(() => {
+      this.currentLammaMolochIfsIndex =
+        (this.currentLammaMolochIfsIndex + 1) % this.lammaMolochIfsImages.length;
+
+      this.currentLammaMolochIfsImage =
+        this.lammaMolochIfsImages[this.currentLammaMolochIfsIndex];
+    }, this.lammaMolochIfsAnimationSpeed);
+  }
+
+  startLammaWrfIfsAnimation(): void {
+    if (!this.lammaWrfIfsImages.length) {
+      return;
+    }
+
+    this.stopLammaWrfIfsAnimation();
+
+    this.lammaWrfIfsInterval = setInterval(() => {
+      this.currentLammaWrfIfsIndex =
+        (this.currentLammaWrfIfsIndex + 1) % this.lammaWrfIfsImages.length;
+
+      this.currentLammaWrfIfsImage =
+        this.lammaWrfIfsImages[this.currentLammaWrfIfsIndex];
+    }, this.lammaWrfIfsAnimationSpeed);
+  }
+
+  startLammaMolochIfs850Animation(): void {
+    if (!this.lammaMolochIfs850Images.length) {
+      return;
+    }
+
+    this.stopLammaMolochIfs850Animation();
+
+    this.lammaMolochIfs850Interval = setInterval(() => {
+      this.currentLammaMolochIfs850Index =
+        (this.currentLammaMolochIfs850Index + 1) % this.lammaMolochIfs850Images.length;
+
+      this.currentLammaMolochIfs850Image =
+        this.lammaMolochIfs850Images[this.currentLammaMolochIfs850Index];
+    }, this.lammaMolochIfs850AnimationSpeed);
+  }
+
+  stopCapeAnimation(): void {
+    if (this.capeInterval) {
+      clearInterval(this.capeInterval);
+      this.capeInterval = null;
+    }
+  }
+
+  stopLammaMolochIfsAnimation(): void {
+    if (this.lammaMolochIfsInterval) {
+      clearInterval(this.lammaMolochIfsInterval);
+      this.lammaMolochIfsInterval = null;
+    }
+  }
+
+  stopLammaMolochGfsAnimation(): void {
+    if (this.lammaMolochGfsInterval) {
+      clearInterval(this.lammaMolochGfsInterval);
+      this.lammaMolochGfsInterval = null;
+    }
+  }
+
+  stopDustAnimation(): void {
+    if (this.dustInterval) {
+      clearInterval(this.dustInterval);
+      this.dustInterval = null;
+    }
+  }
+
+  stopLammaWrfIfsAnimation(): void {
+    if (this.lammaWrfIfsInterval) {
+      clearInterval(this.lammaWrfIfsInterval);
+      this.lammaWrfIfsInterval = null;
+    }
+  }
+
+  stopLammaMolochIfs850Animation(): void {
+    if (this.lammaMolochIfs850Interval) {
+      clearInterval(this.lammaMolochIfs850Interval);
+      this.lammaMolochIfs850Interval = null;
+    }
+  }
+
+  nextCapeImage(): void {
+    if (!this.capeImages.length) {
+      return;
+    }
+
+    this.currentCapeIndex = (this.currentCapeIndex + 1) % this.capeImages.length;
+    this.currentCapeImage = this.capeImages[this.currentCapeIndex];
+  }
+
+  nextDustImage(): void {
+    if (!this.dustImages.length) {
+      return;
+    }
+
+    this.currentDustIndex =
+      (this.currentDustIndex + 1) % this.dustImages.length;
+
+    this.currentDustImage =
+      this.dustImages[this.currentDustIndex];
+  }
+
+  nextLammaMolochGfsImage(): void {
+    if (!this.lammaMolochGfsImages.length) {
+      return;
+    }
+
+    this.currentLammaMolochGfsIndex =
+      (this.currentLammaMolochGfsIndex + 1) % this.lammaMolochGfsImages.length;
+
+    this.currentLammaMolochGfsImage =
+      this.lammaMolochGfsImages[this.currentLammaMolochGfsIndex];
+  }
+
+  nextLammaMolochIfsImage(): void {
+    if (!this.lammaMolochIfsImages.length) {
+      return;
+    }
+
+    this.currentLammaMolochIfsIndex =
+      (this.currentLammaMolochIfsIndex + 1) % this.lammaMolochIfsImages.length;
+
+    this.currentLammaMolochIfsImage =
+      this.lammaMolochIfsImages[this.currentLammaMolochIfsIndex];
+  }
+
+  nextLammaWrfIfsImage(): void {
+    if (!this.lammaWrfIfsImages.length) {
+      return;
+    }
+
+    this.currentLammaWrfIfsIndex =
+      (this.currentLammaWrfIfsIndex + 1) % this.lammaWrfIfsImages.length;
+
+    this.currentLammaWrfIfsImage =
+      this.lammaWrfIfsImages[this.currentLammaWrfIfsIndex];
+  }
+
+  nextLammaMolochIfs850Image(): void {
+    if (!this.lammaMolochIfs850Images.length) {
+      return;
+    }
+
+    this.currentLammaMolochIfs850Index =
+      (this.currentLammaMolochIfs850Index + 1) % this.lammaMolochIfs850Images.length;
+
+    this.currentLammaMolochIfs850Image =
+      this.lammaMolochIfs850Images[this.currentLammaMolochIfs850Index];
+  }
+
+  prevCapeImage(): void {
+    if (!this.capeImages.length) {
+      return;
+    }
+
+    this.currentCapeIndex = (this.currentCapeIndex - 1 + this.capeImages.length) % this.capeImages.length;
+    this.currentCapeImage = this.capeImages[this.currentCapeIndex];
+  }
+
+  prevDustImage(): void {
+    if (!this.dustImages.length) {
+      return;
+    }
+
+    this.currentDustIndex =
+      (this.currentDustIndex - 1 + this.dustImages.length) % this.dustImages.length;
+
+    this.currentDustImage =
+      this.dustImages[this.currentDustIndex];
+  }
+
+  prevLammaMolochGfsImage(): void {
+    if (!this.lammaMolochGfsImages.length) {
+      return;
+    }
+
+    this.currentLammaMolochGfsIndex =
+      (this.currentLammaMolochGfsIndex - 1 + this.lammaMolochGfsImages.length) % this.lammaMolochGfsImages.length;
+
+    this.currentLammaMolochGfsImage =
+      this.lammaMolochGfsImages[this.currentLammaMolochGfsIndex];
+  }
+
+  prevLammaMolochIfsImage(): void {
+    if (!this.lammaMolochIfsImages.length) {
+      return;
+    }
+
+    this.currentLammaMolochIfsIndex =
+      (this.currentLammaMolochIfsIndex - 1 + this.lammaMolochIfsImages.length) % this.lammaMolochIfsImages.length;
+
+    this.currentLammaMolochIfsImage =
+      this.lammaMolochIfsImages[this.currentLammaMolochIfsIndex];
+  }
+
+  prevLammaWrfIfsImage(): void {
+    if (!this.lammaWrfIfsImages.length) {
+      return;
+    }
+
+    this.currentLammaWrfIfsIndex =
+      (this.currentLammaWrfIfsIndex - 1 + this.lammaWrfIfsImages.length) % this.lammaWrfIfsImages.length;
+
+    this.currentLammaWrfIfsImage =
+      this.lammaWrfIfsImages[this.currentLammaWrfIfsIndex];
+  }
+
+  prevLammaMolochIfs850Image(): void {
+    if (!this.lammaMolochIfs850Images.length) {
+      return;
+    }
+
+    this.currentLammaMolochIfs850Index =
+      (this.currentLammaMolochIfs850Index - 1 + this.lammaMolochIfs850Images.length) % this.lammaMolochIfs850Images.length;
+
+    this.currentLammaMolochIfs850Image =
+      this.lammaMolochIfs850Images[this.currentLammaMolochIfs850Index];
+  }
+
+
+  onImageCapeError(): void {
+    this.stopCapeAnimation();
+    this.currentCapeImage = '';
+    this.statoAnimazioni['cape'] = 'non-disponibile';
+  }
+
+  onImageDustError(): void {
+    this.stopDustAnimation();
+    this.currentDustImage = '';
+    this.statoAnimazioni['dust'] = 'non-disponibile';
+  }
+
+  onImageLammaMolochGfsError(): void {
+    this.stopLammaMolochGfsAnimation();
+    this.currentLammaMolochGfsImage = '';
+    this.statoAnimazioni['lammaMolochGfs'] = 'non-disponibile';
+  }
+
+  onImageLammaMolochIfsError(): void {
+    this.stopLammaMolochIfsAnimation();
+    this.currentLammaMolochIfsImage = '';
+    this.statoAnimazioni['lammaMolochIfs'] = 'non-disponibile';
+  }
+
+  onImageLammaWrfIfsError(): void {
+    this.stopLammaWrfIfsAnimation();
+    this.currentLammaWrfIfsImage = '';
+    this.statoAnimazioni['lammaWrfIfs'] = 'non-disponibile';
+  }
+
+  onImageLammaMolochIfs850Error(): void {
+    this.stopLammaMolochIfs850Animation();
+    this.currentLammaMolochIfs850Image = '';
+    this.statoAnimazioni['lammaMolochIfs850'] = 'non-disponibile';
+  }
 
 
 }

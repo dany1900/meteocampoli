@@ -1,23 +1,22 @@
-<!--<h1 class="header-macro-section">{{utility.titleMatTab}}</h1>
-<br>-->
-<mat-tab-group [selectedIndex]="id" (selectedIndexChange)="tabSelectionChanged($event)">
-  <mat-tab label="STAZIONE VIA TREO">
-    <br>
-    <ng-template matTabContent>
-      <dati-attuali></dati-attuali>
-    </ng-template>
-  </mat-tab>
-  <mat-tab label="STAZIONE LOCALITA' PRATO">
-    <ng-template mat-tab-label>
-      STAZIONE LOCALITA' PRATO  &nbsp;
-      <img
-        src="../../assets/img/new.gif"
-        alt="nuova sezione" class="img-new"
-        width="28" height="11">
-    </ng-template>
-    <ng-template matTabContent>
-      <stazione-prato></stazione-prato>
-    </ng-template>
-    <!-- Contenuto del tab -->
-  </mat-tab>
-</mat-tab-group>
+<section class="mc-navigation-panel mc-stations-dashboard">
+  <h1 class="header-macro-section">Stazioni Meteo Campoli Appennino</h1>
+  <mat-tab-group class="mc-navigation-tabs mc-stations-tabs"
+                 [selectedIndex]="id"
+                 (selectedIndexChange)="tabSelectionChanged($event)">
+    <mat-tab label="STAZIONE VIA TREO">
+      <ng-template matTabContent>
+        <dati-attuali></dati-attuali>
+      </ng-template>
+    </mat-tab>
+    <mat-tab label="STAZIONE LOCALITÀ PRATO">
+      <ng-template mat-tab-label>
+        STAZIONE LOCALITÀ PRATO &nbsp;
+        <img src="../../assets/img/new.gif" alt="Nuova sezione"
+             class="img-new" width="28" height="11">
+      </ng-template>
+      <ng-template matTabContent>
+        <stazione-prato></stazione-prato>
+      </ng-template>
+    </mat-tab>
+  </mat-tab-group>
+</section>

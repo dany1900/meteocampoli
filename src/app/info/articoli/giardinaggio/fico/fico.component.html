@@ -1,15 +1,14 @@
-<p class="header-macro-section">
-  <button class="btn btn-primary button-indietro" aria-label="bottone-indietro" title="Indietro" (click)="indietro()">
-    &laquo; ARTICOLI
-  </button>
-  Fico - Come prendersene cura - Info Utili
-</p>
-<br>
-<br>
-<p class="testo-articoli">
-</p>
-<br>
-<button class="btn btn-primary button-indietro" title="Indietro" (click)="indietro()" aria-label="bottone-indietro">
-  &laquo; INDIETRO
-</button>
-
+<article class="mc-detail-page mc-garden-detail">
+  <header class="mc-detail-header">
+    <button type="button" class="mc-detail-back" title="Indietro" (click)="indietro()">&laquo; ARTICOLI</button>
+    <h1 class="header-macro-section">Fico - Come prendersene cura</h1>
+  </header>
+  <section class="mc-detail-section mc-detail-pending">
+    <span class="mc-detail-symbol" aria-hidden="true">…</span>
+    <h2>Contenuto in preparazione</h2>
+    <p>L’articolo sarà disponibile a breve.</p>
+  </section>
+  <footer class="mc-detail-footer">
+    <button type="button" class="mc-detail-back" (click)="indietro()">&laquo; INDIETRO</button>
+  </footer>
+</article>

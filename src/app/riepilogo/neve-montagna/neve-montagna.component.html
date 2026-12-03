@@ -1,77 +1,75 @@
-<h1 class="header-macro-section">Neve e Temperature Monti</h1>
-
-<div class="nm-page">
-  <div class="nm-intro">
-    <p class="mc-intro-text">Monitoraggio delle stazioni manuali Meteomont dei Carabinieri: altezza della neve,
-      neve fresca nelle 24 ore, temperature minime e massime e data dell'ultima rilevazione.</p>
+<section class="mc-navigation-panel mc-snow-dashboard" aria-label="Neve e temperature monti">
+  <h1 class="header-macro-section" data-navigation-label="METEO CAMPOLI / MONITORAGGIO NEVE">Neve e Temperature Monti</h1>
+  <div class="nm-page mc-stazioni-live">
+    <div class="nm-intro">
+      <span class="nm-kicker">METEOMONT CARABINIERI · STAZIONI MANUALI</span>
+      <p>Neve al suolo, neve fresca nelle 24 ore e temperature minime e massime. Consulta sempre la data dell'ultimo rilievo.</p>
+    </div>
+    <section class="nm-panel" aria-label="Selezione area geografica">
+      <h2 class="nm-title">Seleziona la zona</h2>
+      <div class="nm-tabs" role="group" aria-label="Zone italiane">
+        <button type="button" *ngFor="let zona of zone" class="nm-tab"
+                [class.nm-tab-active]="zonaSelezionata === zona.id"
+                [attr.aria-pressed]="zonaSelezionata === zona.id" (click)="selezionaZona(zona.id)">
+          {{ zona.nome }} <span class="nm-tab-count">{{ contaZona(zona.id) }}</span>
+        </button>
+      </div>
+      <div class="nm-controls nm-controls-main">
+        <label class="nm-search-label" for="nm-cerca">Cerca località, comune o provincia
+          <input id="nm-cerca" type="search" placeholder="Es. Campo Catino, AQ, Gran Sasso..."
+                 [value]="ricerca" (input)="ricerca = $any($event.target).value; aggiornaFiltri()">
+        </label>
+        <label class="nm-sort-label" for="nm-ordina">Ordina le stazioni
+          <select id="nm-ordina" [value]="ordinamento" (change)="ordinamento = $any($event.target).value; aggiornaFiltri()">
+            <option value="recenti">Rilievo più recente</option>
+            <option value="neve">Più neve al suolo</option>
+            <option value="nome">Nome località</option>
+          </select>
+        </label>
+      </div>
+      <div class="nm-controls nm-controls-filters">
+        <label class="nm-check" [class.nm-check-active]="soloConNeve">
+          <input type="checkbox" [checked]="soloConNeve" (change)="soloConNeve = $any($event.target).checked; aggiornaFiltri()">
+          <span class="nm-switch" aria-hidden="true"></span><span>Solo con neve</span><small>{{ soloConNeve ? 'ATTIVO' : 'OFF' }}</small>
+        </label>
+        <label class="nm-check" [class.nm-check-active]="soloRecenti">
+          <input type="checkbox" [checked]="soloRecenti" (change)="soloRecenti = $any($event.target).checked; aggiornaFiltri()">
+          <span class="nm-switch" aria-hidden="true"></span><span>Solo dati recenti</span><small>{{ soloRecenti ? 'ATTIVO' : 'OFF' }}</small>
+        </label>
+      </div>
+      <p class="nm-filter-note">Rilievi recenti: finestra di 48 ore con 24 ore di margine, poiché Meteomont fornisce solo la data.</p>
+    </section>
+    <div *ngIf="caricamento" class="nm-info" role="status">Caricamento delle stazioni Meteomont...</div>
+    <div *ngIf="!caricamento && datiDiRiserva" class="nm-warning" role="status">
+      <strong>Dati di riserva (non aggiornati).</strong> Il collegamento alla fonte non è riuscito: sono visualizzate le osservazioni del JSON salvato il 9 novembre 2026, che possono risalire a mesi o anni precedenti. Controlla sempre la data su ogni scheda.
+    </div>
+    <div *ngIf="!caricamento && errore && !datiDiRiserva" class="nm-warning" role="alert">{{ errore }}</div>
+    <ng-container *ngIf="!caricamento">
+      <div class="nm-stats" aria-label="Riepilogo delle stazioni filtrate">
+        <div class="nm-stat"><span>Stazioni trovate</span><strong>{{ visualizzate.length }}</strong></div>
+        <div class="nm-stat nm-stat-snow"><span>Con neve al suolo</span><strong>{{ contaConNeve }}</strong></div>
+        <div class="nm-stat"><span>Rilievo più recente</span><strong class="nm-stat-date">{{ rilievoPiuRecente ? (rilievoPiuRecente | date:'dd/MM/yyyy') : 'N/D' }}</strong></div>
+      </div>
+      <div class="nm-results-head">
+        <h2 class="nm-title">Stazioni — {{ nomeZona }}</h2>
+        <div class="nm-actions">
+          <button type="button" class="nm-reset" (click)="resetFiltri()">Azzera filtri</button>
+          <button type="button" class="nm-refresh" (click)="caricaStazioni()">Aggiorna dati</button>
+        </div>
+      </div>
+      <div *ngIf="!visualizzate.length" class="nm-info" role="status">
+        <p>Nessuna stazione corrisponde ai filtri selezionati.</p>
+        <button *ngIf="soloRecenti && contaZona(zonaSelezionata) > 0" type="button" class="nm-refresh" (click)="mostraAncheStoriche()">Mostra anche rilievi precedenti</button>
+      </div>
+      <!-- La lista centralizzata gestisce Classica, Compatta, Confronto e paginazione. -->
+      <app-sticker-meteo-list *ngIf="stazioniVisibili.length"
+                              [stazioni]="stazioniVisibili" [sogliaMinuti]="sogliaMinuti"
+                              [trackByStazione]="trackSticker" [mostraSelettore]="true"
+                              [totaleStazioni]="visualizzate.length" [limiteVisualizzazione]="limiteVisualizzazione"
+                              [dimensionePagina]="passoVisualizzazione" [mostraPaginazione]="true"
+                              [mostraConteggioPaginazione]="true" (mostraAltre)="mostraAltre()">
+      </app-sticker-meteo-list>
+    </ng-container>
+    <p class="nm-source">Fonte: <a href="https://meteomont.carabinieri.it/" target="_blank" rel="noopener noreferrer">METEOMONT CARABINIERI</a> — rete delle stazioni manuali. L'innevamento e le temperature si riferiscono esclusivamente alla data dell'ultimo rilievo della singola stazione. I dati non costituiscono un bollettino valanghe né un'indicazione delle condizioni attuali per escursioni.</p>
   </div>
-
-  <section class="nm-panel" aria-label="Selezione area geografica">
-    <h2 class="nm-title">Seleziona la zona</h2>
-    <div class="nm-tabs" role="group" aria-label="Zone italiane">
-      <button type="button" *ngFor="let zona of zone" class="nm-tab"
-              [class.nm-tab-active]="zonaSelezionata === zona.id"
-              [attr.aria-pressed]="zonaSelezionata === zona.id"
-              (click)="selezionaZona(zona.id)">
-        {{ zona.nome }} <span class="nm-tab-count">{{ contaZona(zona.id) }}</span>
-      </button>
-    </div>
-
-    <div class="nm-controls nm-controls-main">
-      <label class="nm-search-label" for="nm-cerca">Cerca località, comune o provincia
-        <input id="nm-cerca" type="search" placeholder="Es. Campo Catino, AQ, Gran Sasso..."
-               [value]="ricerca" (input)="ricerca = $any($event.target).value; aggiornaFiltri()" />
-      </label>
-      <label class="nm-sort-label" for="nm-ordina">Ordina per
-        <select id="nm-ordina" [value]="ordinamento"
-                (change)="ordinamento = $any($event.target).value; aggiornaFiltri()">
-          <option value="recenti">Rilievo più recente</option>
-          <option value="neve">Più neve al suolo</option>
-          <option value="nome">Nome località</option>
-        </select>
-      </label>
-    </div>
-    <div class="nm-controls nm-controls-filters">
-      <label class="nm-check"><input type="checkbox" [checked]="soloConNeve"
-                                     (change)="soloConNeve = $any($event.target).checked; aggiornaFiltri()" /> Solo con neve</label>
-      <label class="nm-check"><input type="checkbox" [checked]="soloRecenti"
-                                     (change)="soloRecenti = $any($event.target).checked; aggiornaFiltri()" /> Solo dati recenti</label>
-    </div>
-  </section>
-
-  <div *ngIf="caricamento" class="nm-info" role="status">Caricamento delle stazioni Meteomont...</div>
-  <div *ngIf="!caricamento && datiDiRiserva" class="nm-warning" role="status">
-    <strong>Dati di riserva (non aggiornati).</strong> Il collegamento alla fonte non è riuscito:
-    sono visualizzate le osservazioni del JSON salvato il 9 novembre 2026, che possono risalire
-    a mesi o anni precedenti. Controlla sempre la data su ogni scheda.
-  </div>
-  <div *ngIf="!caricamento && errore && !datiDiRiserva" class="nm-warning" role="alert">{{ errore }}</div>
-
-  <ng-container *ngIf="!caricamento">
-    <div class="nm-stats" aria-label="Riepilogo delle stazioni filtrate">
-      <div class="nm-stat"><span>Stazioni mostrate</span><strong>{{ visualizzate.length }}</strong></div>
-      <div class="nm-stat"><span>Con neve al suolo</span><strong>{{ contaConNeve }}</strong></div>
-      <div class="nm-stat"><span>Rilievo più recente</span>
-        <strong class="nm-stat-date">{{ rilievoPiuRecente ? (rilievoPiuRecente | date:'dd/MM/yyyy') : 'N/D' }}</strong></div>
-    </div>
-
-    <div class="nm-results-head">
-      <h2 class="nm-title">Stazioni — {{ zonaSelezionata === 'centro' ? 'Centro Italia' : (zonaSelezionata === 'nord' ? 'Nord Italia' : 'Sud e Isole') }}</h2>
-      <button class="nm-refresh" type="button" (click)="caricaStazioni()">Aggiorna dati</button>
-    </div>
-
-    <p *ngIf="visualizzate.length === 0" class="nm-info">Nessuna stazione corrisponde ai filtri selezionati.</p>
-    <div class="nm-grid" *ngIf="visualizzate.length">
-      <app-sticker-meteo *ngFor="let stazione of visualizzate; trackBy: trackStazione"
-                         [stazione]="stazione.sticker">
-      </app-sticker-meteo>
-    </div>
-  </ng-container>
-
-  <p class="nm-source">Fonte:
-    <a href="https://meteomont.carabinieri.it/" target="_blank" rel="noopener noreferrer">METEOMONT CARABINIERI</a>
-    — rete delle stazioni manuali. L'innevamento e le temperature si riferiscono esclusivamente
-    alla data dell'ultimo rilievo della singola stazione. I dati non costituiscono un bollettino
-    valanghe né un'indicazione delle condizioni attuali per escursioni.
-  </p>
-</div>
+</section>

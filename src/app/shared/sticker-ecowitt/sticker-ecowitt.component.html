@@ -1,310 +1,152 @@
-
-<!-- STICKER ECOWITT - METEO CAMPOLI -->
-<!-- VERSIONE 10.9 - STICKER CLICCABILI -->
-
-<!-- CARICAMENTO INIZIALE -->
-
-<div *ngIf="loading && stazioni.length === 0"
-     class="se-initial-loader"
-     role="status"
-     aria-live="polite">
-
+<!-- STICKER ECOWITT - METEO CAMPOLI 10.15 -->
+<div *ngIf="loading && stazioni.length === 0" class="se-initial-loader" role="status" aria-live="polite">
   <div class="se-initial-spinner"></div>
-
-  <strong class="se-initial-title">
-    Caricamento dati meteo
-  </strong>
-
-  <span class="se-initial-description">
-    Connessione alle stazioni Ecowitt...
-  </span>
-
-  <strong class="se-initial-brand">
-    METEO CAMPOLI
-  </strong>
-
+  <strong class="se-initial-title">Caricamento dati meteo</strong>
+  <span class="se-initial-description">Connessione alle stazioni Ecowitt...</span>
+  <strong class="se-initial-brand">METEO CAMPOLI</strong>
 </div>
+<div *ngIf="!loading && errore && stazioni.length === 0" role="status" aria-live="polite">{{ messaggioErrore }}</div>
 
-<!-- ERRORE INIZIALE -->
-
-<div *ngIf="!loading && errore && stazioni.length === 0"
-     role="status"
-     aria-live="polite">
-
-  {{ messaggioErrore }}
-
-</div>
-
-<!-- STICKER STAZIONI -->
-
-<section class="se-strip"
-         aria-label="Stazioni Ecowitt di Meteo Campoli">
-
-  <a class="se-card se-card-link"
-     *ngFor="let s of stazioni; trackBy: trackByNome"
-     [href]="s.id === 'prato'
-       ? '/dati-attuali/stazione-prato'
-       : '/dati-attuali'"
+<section class="se-strip" aria-label="Stazioni Ecowitt di Meteo Campoli">
+  <a class="se-card se-card-link" *ngFor="let s of stazioni; trackBy: trackByNome"
+     [href]="s.id === 'prato' ? '/dati-attuali/stazione-prato' : '/dati-attuali'"
      [attr.aria-label]="'Visualizza i dati completi di ' + s.nome">
 
-    <!-- INTESTAZIONE -->
-
     <header class="se-head">
-
       <span class="se-dot"
             [style.background]="coloreStato(s)"
             [style.box-shadow]="'0 0 1.5cqw ' + coloreStato(s)"
             [title]="tooltipStato(s)"
-            [attr.aria-label]="'Stato stazione: ' + s.stato">
-      </span>
+            [attr.aria-label]="'Stato stazione: ' + s.stato"></span>
 
-      <strong class="se-name"
-              [title]="'Apri la stazione meteo: ' + s.nome">
-
-        {{ s.nome }}
-
-      </strong>
+      <strong class="se-name" [title]="'Apri la stazione meteo: ' + s.nome">{{ s.nome }}</strong>
 
       <div class="se-head-info">
-
-        <div class="se-alt"
-             [title]="'Altitudine: ' + s.quotaM + ' metri sul livello del mare'">
-
-          <svg class="se-alt-icon"
-               viewBox="0 0 24 24"
-               fill="none"
-               stroke="currentColor"
-               stroke-width="2"
-               stroke-linecap="round"
-               stroke-linejoin="round"
-               aria-hidden="true">
-
+        <div class="se-alt" [title]="'Altitudine: ' + s.quotaM + ' metri sul livello del mare'">
+          <svg class="se-alt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M2 20L10 5L18 20Z"></path>
             <path d="M14 12L17 7L23 20H18"></path>
             <path d="M7 11L10 14L13 11"></path>
-
           </svg>
-
-          <strong class="se-alt-value">
-            {{ s.quotaM }}
-          </strong>
-
-          <small class="se-alt-unit">
-            m s.l.m.
-          </small>
-
+          <strong class="se-alt-value">{{ s.quotaM }}</strong>
+          <small class="se-alt-unit">m s.l.m.</small>
         </div>
-
       </div>
-
     </header>
 
-    <!-- FASCIA CENTRALE -->
-
     <div class="se-main">
-
-      <!-- TEMPERATURA -->
-
       <div class="se-thermal">
-
-        <!-- MASSIMA E DEW POINT -->
-
         <div class="se-thermal-top">
-
-          <strong class="se-max"
-                  [title]="tooltipEstremo(s, 'massima')">
-
-            ▲ {{ s.massima }}°
-
-          </strong>
-
-          <strong class="se-dewpoint"
-                  [title]="'Punto di rugiada: ' + dewPoint(s) + ' °C'">
-
+          <strong class="se-max" [title]="tooltipEstremo(s, 'massima')">▲ {{ s.massima }}°</strong>
+          <strong class="se-dewpoint" [title]="'Punto di rugiada: ' + dewPoint(s) + ' °C'">
             <span class="se-dewpoint-label">DP:</span>
             <span class="se-dewpoint-value">{{ dewPoint(s) }}°</span>
-
           </strong>
-
         </div>
 
-        <!-- TEMPERATURA ATTUALE -->
-
-        <strong class="se-temp"
-                [title]="'Temperatura attuale: ' + s.temperatura + ' °C'">
-
+        <strong class="se-temp" [title]="'Temperatura attuale: ' + s.temperatura + ' °C'">
           {{ s.temperatura }}<small class="se-temp-unit">°C</small>
-
         </strong>
 
-        <!-- MINIMA -->
-
-        <strong class="se-min"
-                [title]="tooltipEstremo(s, 'minima')">
-
-          ▼ {{ s.minima }}°
-
-        </strong>
-
+        <strong class="se-min" [title]="tooltipEstremo(s, 'minima')">▼ {{ s.minima }}°</strong>
       </div>
 
-      <!-- UMIDITA E PRESSIONE -->
-
-      <div class="se-pair se-pair--atmosphere"
-           aria-label="Umidità e pressione atmosferica">
-
-        <div class="se-metric se-humidity"
-             [title]="'Umidità relativa: ' + s.umidita + '%'">
-
+      <div class="se-pair se-pair--atmosphere" aria-label="Umidità e pressione atmosferica">
+        <div class="se-metric se-humidity" [title]="'Umidità relativa: ' + s.umidita + '%'">
           <span class="se-humidity-label">UR:</span>
-
-          <strong class="se-humidity-value">
-
-            {{ s.umidita }}<small class="se-humidity-unit">%</small>
-
-          </strong>
-
+          <strong class="se-humidity-value">{{ s.umidita }}<small class="se-humidity-unit">%</small></strong>
         </div>
 
-        <div class="se-metric se-pressure"
-             [title]="'Pressione atmosferica relativa: ' + s.pressione + ' hPa'">
-
-          <strong class="se-pressure-value">
-
-            {{ s.pressione }}<small class="se-pressure-unit">hPa</small>
-
-          </strong>
-
+        <div class="se-metric se-pressure" [title]="'Pressione atmosferica relativa: ' + s.pressione + ' hPa'">
+          <strong class="se-pressure-value">{{ s.pressione }}<small class="se-pressure-unit">hPa</small></strong>
         </div>
-
       </div>
 
-      <!-- PIOGGIA E RAIN RATE -->
-
-      <div class="se-pair se-pair--rain"
-           aria-label="Pioggia e intensità della pioggia">
-
-        <div class="se-metric se-rain"
-             [title]="'Pioggia accumulata oggi: ' + s.pioggia + ' mm'">
-
-          <span class="se-glyph se-rain-icon"
-                aria-hidden="true">☂</span>
-
-          <strong class="se-rain-value">
-
-            {{ s.pioggia }}<small class="se-rain-unit">mm</small>
-
-          </strong>
-
+      <div class="se-pair se-pair--rain" aria-label="Pioggia e intensità della pioggia">
+        <div class="se-metric se-rain" [title]="'Pioggia accumulata oggi: ' + s.pioggia + ' mm'">
+          <span class="se-glyph se-rain-icon" aria-hidden="true">☂</span>
+          <strong class="se-rain-value">{{ s.pioggia }}<small class="se-rain-unit">mm</small></strong>
         </div>
 
-        <div class="se-metric se-rainrate"
-             [title]="'Rain rate attuale: ' + s.rainRate + ' mm/h'">
-
-          <span class="se-glyph se-rainrate-icon"
-                aria-hidden="true">↧</span>
-
-          <strong class="se-rainrate-value">
-
-            {{ s.rainRate }}<small class="se-rainrate-unit">mm/h</small>
-
-          </strong>
-
+        <div class="se-metric se-rainrate" [title]="'Rain rate attuale: ' + s.rainRate + ' mm/h'">
+          <span class="se-glyph se-rainrate-icon" aria-hidden="true">↧</span>
+          <strong class="se-rainrate-value">{{ s.rainRate }}<small class="se-rainrate-unit">mm/h</small></strong>
         </div>
-
       </div>
 
-      <!-- VENTO E RAFFICA -->
-
-      <div class="se-pair se-pair--wind"
-           aria-label="Vento attuale e raffica massima giornaliera">
-
-        <div class="se-metric se-wind"
-             [title]="'Vento attuale: ' + s.vento + ' km/h ' + s.direzioneVento">
-
-          <!--<span class="se-glyph se-wind-icon"
-                aria-hidden="true">≋</span>-->
-
-          <strong class="se-wind-value">
-
-            {{ s.vento }}<small class="se-wind-unit">km/h</small>
-
-          </strong>
-
-          <b class="se-dir">
-
-            {{ s.direzioneVento }}
-
-          </b>
-
+      <div class="se-pair se-pair--wind" aria-label="Vento attuale e raffica massima giornaliera">
+        <div class="se-metric se-wind" [title]="'Vento attuale: ' + s.vento + ' km/h ' + s.direzioneVento">
+          <strong class="se-wind-value">{{ s.vento }}<small class="se-wind-unit">km/h</small></strong>
+          <b class="se-dir">{{ s.direzioneVento }}</b>
         </div>
 
-        <div class="se-metric se-gust"
-             [title]="tooltipEstremo(s, 'raffica')">
-
-          <span class="se-glyph se-gust-icon"
-                aria-hidden="true">⚑</span>
-
-          <strong class="se-gust-value">
-
-            {{ s.rafficaOggi }}<small class="se-gust-unit">km/h</small>
-
-          </strong>
-
+        <div class="se-metric se-gust" [title]="tooltipEstremo(s, 'raffica')">
+          <span class="se-glyph se-gust-icon" aria-hidden="true">⚑</span>
+          <strong class="se-gust-value">{{ s.rafficaOggi }}<small class="se-gust-unit">km/h</small></strong>
         </div>
-
       </div>
-
     </div>
 
-    <!-- FOOTER -->
+    <!-- RADIOSONDAGGIO - due righe compatte -->
+    <div *ngIf="mostraRadiosondaggio(s)"
+         class="se-radiosondaggio"
+         [class.se-rs-old]="radiosondaggioPrecedente() || erroreRadiosondaggio"
+         [title]="tooltipRadiosondaggio()"
+         [attr.aria-label]="tooltipRadiosondaggio()">
 
-    <footer class="se-footer">
+      <div class="se-rs-head">
+        <span class="se-rs-label">
+          Radiosondaggio · Pratica di Mare
+          <span *ngIf="demoRadiosondaggio" class="se-rs-demo"> · TEST</span>
+          <span *ngIf="radiosondaggioPrecedente() || erroreRadiosondaggio">*</span>
+        </span>
 
-      <span class="se-source">
-
-        ECOWITT STATION
-
-      </span>
-
-      <strong class="se-brand">
-
-        METEO CAMPOLI
-
-      </strong>
-
-      <div class="se-update"
-           [title]="'Ultimo rilevamento: ' + s.aggiornamento
-             + (s.minutiRitardo !== null
-               ? ' - ' + s.minutiRitardo + ' minuti fa'
-               : '')">
-
-        <svg class="se-update-icon"
-             viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="2.2"
-             stroke-linecap="round"
-             stroke-linejoin="round"
-             aria-hidden="true">
-
-          <circle cx="12" cy="12" r="9"></circle>
-
-          <path d="M12 6V12L16 14"></path>
-
-        </svg>
-
-        <time class="se-update-value"
-              [attr.aria-label]="'Ultimo rilevamento: ' + s.aggiornamento">
-
-          {{ s.aggiornamento }}
-
+        <time class="se-rs-date"
+              [attr.datetime]="riferimentoRadiosondaggio()"
+              title="Riferimento del radiosondaggio in ora italiana">
+          ◷ {{ orarioRadiosondaggio() }}
         </time>
-
       </div>
 
+      <div class="se-rs-values">
+        <div class="se-rs-cell">
+          <span class="se-rs-key">850 hPa</span>
+          <span class="se-rs-sep" aria-hidden="true">|</span>
+          <strong [class.se-rs-positive]="positivaQuota('p850')">{{ temperaturaQuota('p850') }}</strong>
+        </div>
+
+        <div class="se-rs-cell">
+          <span class="se-rs-key">500 hPa</span>
+          <span class="se-rs-sep" aria-hidden="true">|</span>
+          <strong [class.se-rs-positive]="positivaQuota('p500')">{{ temperaturaQuota('p500') }}</strong>
+        </div>
+
+        <div class="se-rs-cell se-rs-zero">
+          <span class="se-rs-key" aria-label="Zero termico">ZT</span>
+          <span class="se-rs-sep" aria-hidden="true">|</span>
+          <strong>{{ zeroQuota() }}</strong>
+        </div>
+      </div>
+    </div>
+
+    <footer class="se-footer">
+      <span class="se-source">ECOWITT</span>
+
+      <strong class="se-brand">METEO CAMPOLI</strong>
+
+      <div class="se-update"
+           [title]="'Ultimo rilevamento: ' + s.aggiornamento + (s.minutiRitardo !== null ? ' - ' + s.minutiRitardo + ' minuti fa' : '')">
+        <svg class="se-update-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 6V12L16 14"></path>
+        </svg>
+
+        <time class="se-update-value" [attr.aria-label]="'Ultimo rilevamento: ' + s.aggiornamento">
+          {{ s.aggiornamento }}
+        </time>
+      </div>
     </footer>
-
   </a>
-
 </section>

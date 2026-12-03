@@ -1,0 +1,48 @@
+/* Il layout delle webcam è gestito dal dashboard condiviso. */
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+.lazio-webcam {
+  width: 100%;
+  min-width: 0;
+}
+.lazio-province, .lazio-live {
+  box-sizing: border-box;
+  width: 96%;
+  max-width: 1440px;
+  margin: 0 auto 12px;
+  padding: 14px;
+  border: 1px solid #6eb2d1;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #071b2f, #113851);
+  color: #e7f7ff;
+}
+.lazio-province {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(17px, 2.4vw, 26px);
+  font-weight: 800;
+}
+.lazio-province select {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 8px 12px;
+  font: inherit;
+  color: #102f47;
+  background: #e6f4fb;
+  border: 1px solid #8ab3c8;
+  border-radius: 8px;
+}
+.lazio-live h2 {
+  margin: 0 0 12px;
+  color: #a8ebff;
+  font-size: clamp(18px, 3vw, 30px);
+}
+@media (max-width: 1025px) and (orientation: portrait), (max-width: 700px) {
+  .lazio-province, .lazio-live { width: 98%; padding: 9px; }
+  .lazio-province { font-size: clamp(18px, 3.2vw, 32px); }
+}

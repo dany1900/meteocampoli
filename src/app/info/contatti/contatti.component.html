@@ -1,45 +1,31 @@
-<mat-card [hidden]="imageLoader" *ngIf="isVisible" class="contact-card">
-  <mat-card-title></mat-card-title>
-  <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
-    <mat-form-field appearance="outline">
-      <mat-label>Nome</mat-label>
-      <input matInput formControlName="name" placeholder="Inserisci il tuo nome" />
-      <mat-error *ngIf="contactForm.get('name').hasError('required')">
-        Il nome è obbligatorio
-      </mat-error>
-    </mat-form-field>
-
-    <mat-form-field appearance="outline">
-      <mat-label>Email</mat-label>
-      <input matInput type="email" formControlName="email" placeholder="Inserisci la tua email" />
-      <mat-error *ngIf="contactForm.get('email').hasError('required')">
-        L'email è obbligatoria
-      </mat-error>
-      <mat-error *ngIf="contactForm.get('email').hasError('email')">
-        Inserisci un'email valida
-      </mat-error>
-    </mat-form-field>
-
-    <mat-form-field appearance="outline">
-      <mat-label>Messaggio</mat-label>
-      <textarea matInput formControlName="message" rows="5" placeholder="Scrivi il tuo messaggio"></textarea>
-      <mat-error *ngIf="contactForm.get('message').hasError('required')">
-        Il messaggio è obbligatorio
-      </mat-error>
-    </mat-form-field>
-
-    <div class="button-container">
-      <button mat-raised-button color="primary" type="submit" [disabled]="contactForm.invalid" class="custom-button">
-        Invia Messaggio
-      </button>
-    </div>
-  </form>
-</mat-card>
-<br>
-<mat-spinner *ngIf="imageLoader" mode="indeterminate"></mat-spinner>
-<br>
-<ng-container [hidden]="imageLoader" *ngIf="messageAfterSend">
-  <p class="message-post-mail">{{ messageAfterSend }}</p>
-</ng-container>
-<br>
-
+<section class="mc-info-section mc-contact-section">
+  <h2 class="mc-info-heading">Contatta Meteo Campoli</h2>
+  <p class="mc-info-intro">Hai domande, suggerimenti o segnalazioni? Scrivici attraverso il modulo.</p>
+  <mat-card [hidden]="imageLoader" *ngIf="isVisible" class="contact-card mc-contact-card">
+    <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="mc-contact-form">
+      <mat-form-field appearance="outline">
+        <mat-label>Nome</mat-label>
+        <input matInput formControlName="name" placeholder="Inserisci il tuo nome" autocomplete="name" />
+        <mat-error *ngIf="contactForm.get('name').hasError('required')">Il nome è obbligatorio</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" placeholder="Inserisci la tua email" autocomplete="email" />
+        <mat-error *ngIf="contactForm.get('email').hasError('required')">L'email è obbligatoria</mat-error>
+        <mat-error *ngIf="contactForm.get('email').hasError('email')">Inserisci un'email valida</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="mc-contact-message">
+        <mat-label>Messaggio</mat-label>
+        <textarea matInput formControlName="message" rows="5" placeholder="Scrivi il tuo messaggio"></textarea>
+        <mat-error *ngIf="contactForm.get('message').hasError('required')">Il messaggio è obbligatorio</mat-error>
+      </mat-form-field>
+      <div class="button-container mc-contact-actions">
+        <button mat-raised-button color="primary" type="submit" [disabled]="contactForm.invalid || imageLoader" class="custom-button">Invia messaggio <span aria-hidden="true">↗</span></button>
+      </div>
+    </form>
+  </mat-card>
+  <div *ngIf="imageLoader" class="mc-contact-loading"><mat-spinner mode="indeterminate" [diameter]="45"></mat-spinner><p>Attendi il completamento dell’operazione…</p></div>
+  <ng-container [hidden]="imageLoader" *ngIf="messageAfterSend">
+    <p class="message-post-mail mc-contact-result" role="status">{{ messageAfterSend }}</p>
+  </ng-container>
+</section>

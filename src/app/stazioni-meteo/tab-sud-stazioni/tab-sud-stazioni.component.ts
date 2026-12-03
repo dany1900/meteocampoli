@@ -46,16 +46,16 @@ export class TabSudStazioniComponent implements OnInit {
 
   tabSelectionChanged(event) {
     if (event === 0) {
-      this.utility.titleMatTab = 'Stazioni Meteo Campania - Temperature e Storico Dati';
+      this.utility.titleMatTab = 'Stazioni Meteo Campania ';
       this.router.navigate([this.pathCampania]);
     } else if (event === 1) {
-      this.utility.titleMatTab = 'Stazioni Meteo Calabria - Temperature e Storico Dati';
+      this.utility.titleMatTab = 'Stazioni Meteo Calabria ';
       this.router.navigate([this.pathCalabria]);
     } else if (event === 2) {
-      this.utility.titleMatTab = 'Stazioni Meteo Puglia - Temperature e Storico Dati';
+      this.utility.titleMatTab = 'Stazioni Meteo Puglia ';
       this.router.navigate([this.pathPuglia]);
     } else if (event === 3) {
-      this.utility.titleMatTab = 'Stazioni Meteo Basilicata - Temperature e Storico Dati';
+      this.utility.titleMatTab = 'Stazioni Meteo Basilicata ';
       this.router.navigate([this.pathBasilicata]);
     }
   }

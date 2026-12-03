@@ -103,7 +103,10 @@ const ECCEZIONI_PER_REGIONE:
     campolongosulbrenta: 'VI',
     cismondelgrappa: 'VI',
     valstagna: 'VI',
-    padernodelgrappa: 'TV'
+    padernodelgrappa: 'TV',
+    cornuda: 'TV',
+    jesolo: 'VE',
+    stra: 'VE',
   },
 
   // TRENTINO-ALTO ADIGE

@@ -1,112 +1,173 @@
+<section class="mc-sat-dashboard">
+  <header class="mc-sat-header">
+    <h2>Monitoraggio Meteorologico Mondo</h2>
+    <p>Radar · Satellite · Precipitazioni · Temperature</p>
+  </header>
+  <p class="mc-sat-note">⛶ Cliccare sulle immagini per ingrandirle</p>
 
-<br>
-<p class="title-info">Cliccare sulle immagini per zoom</p>
-<br>
-<satellite [titleImgRadar]="'Satellite - Americhe'"
-           [srcImage]="'https://cdn.star.nesdis.noaa.gov/GOES16/ABI/FD/07/1808x1808.jpg?v=' + preventCache"
-           [infoAlt]="'satellite mondo america'"
-           [class]="'radar-mondo'"
-></satellite>
-<br>
-<br>
-<satellite [titleImgRadar]="'Satellite - Centro America - Caraibi'"
-           [srcImage]="'https://cdn.star.nesdis.noaa.gov//GOES16/ABI/SECTOR/CAR/GEOCOLOR/GOES16-CAR-GEOCOLOR-1000x1000.gif?v=' + preventCache"
-           [infoAlt]="'satellite mondo america'"
-           [class]="'radar-mondo'"
-></satellite>
-<br>
-<br>
-<satellite [titleImgRadar]="'Satellite - Centro-Nord America'"
-           [srcImage]="'https://media.meteonews.net/sat/usKont_800x600_c1/sat_20230106_1830.jpg?v=' + preventCache"
-           [infoAlt]="'satellite mondo centro nord america'"
-           [class]="'radar-no-heigth'"
-></satellite>
-<br>
-<br>
-<satellite [titleImgRadar]="'Satellite Mondo - Europa e Africa'"
-           [srcImage]="'https://eumetview.eumetsat.int/static-images/latestImages/EUMETSAT_MSG_IR108Color_LowResolution.jpg?v=' + preventCache"
-           [infoAlt]="'satellite mondo europa africa'"
-           [class]="'radar-mondo'"
-></satellite>
+  <section class="mc-sat-section">
+    <h2 class="mc-sat-section-title">Immagini Satellitari</h2>
 
-<br>
-<br>
-<satellite [titleImgRadar]="'Satellite Mondo - Oceano Indiano e Medio Oriente'"
-           [srcImage]="'https://eumetview.eumetsat.int/static-images/latestImages/EUMETSAT_MSGIODC_IR108Color_LowResolution.jpg?v=' + preventCache"
-           [infoAlt]="'satellite mondo oceano indiano medio oriente'"
-           [class]="'radar-mondo'"
-></satellite>
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Satellite - Americhe'"
+        [srcImage]="'https://cdn.star.nesdis.noaa.gov/GOES16/ABI/FD/07/1808x1808.jpg?v=' + preventCache"
+        [infoAlt]="'Satellite - Americhe'"
+        [class]="'radar-mondo'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: cdn.star.nesdis.noaa.gov</footer>
+    </article>
 
-<br>
-<br>
-<satellite [titleImgRadar]="'Satellite Mondo - Oceano Pacifico e Polinesia'"
-           [srcImage]="'https://www.goes.noaa.gov/dimg/west/fd/vis/10.gif?v=' + preventCache"
-           [infoAlt]="'satellite mondo oceano pacifico polinesia'"
-           [class]="'radar-mondo'"
-></satellite>
-<br>
-<br>
-<satellite [titleImgRadar]="'Radar Precipitazioni USA - Animazione'"
-           [srcImage]="'https://www.meteociel.fr/cartes_obs/radar/lastradar_na.gif?v=' + preventCache"
-           [infoAlt]="'radar precipitazioni USA satellite'"
-           [class]="'radar-mondo'"
-></satellite>
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Satellite - Centro America - Caraibi'"
+        [srcImage]="'https://cdn.star.nesdis.noaa.gov/GOES16/ABI/SECTOR/CAR/GEOCOLOR/GOES16-CAR-GEOCOLOR-1000x1000.gif?v=' + preventCache"
+        [infoAlt]="'Satellite - Centro America - Caraibi'"
+        [class]="'radar-mondo'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: cdn.star.nesdis.noaa.gov</footer>
+    </article>
 
-<br>
-<br>
-<satellite [titleImgRadar]="'Satellite Mondo - Fulminazioni Nord America'"
-           [srcImage]="'https://images.lightningmaps.org/blitzortung/america/index.php?map=north_middle_america'"
-           [infoAlt]="'satellite mondo fulminazioni nord america'"
-           [class]="'radar-mondo'"
-></satellite>
-<br>
-<br>
-<satellite [titleImgRadar]="'Satellite Mondo - Fulminazioni Sud America'"
-           [srcImage]="'https://images.lightningmaps.org/blitzortung/america/index.php?map=south_america'"
-           [infoAlt]="'satellite mondo fulminazioni sud america'"
-           [class]="'radar-mondo'"
-></satellite>
-<br>
-<br>
-<satellite [titleImgRadar]="'Satellite Mondo - Fulminazioni Oceania'"
-           [srcImage]="'https://images.lightningmaps.org/blitzortung/oceania/index.php?map=oceania_big&bo_t=27700711'"
-           [infoAlt]="'satellite mondo fulminazioni oceania'"
-           [class]="'radar-mondo'"
-></satellite>
-<br>
-<br>
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Satellite - Centro-Nord America'"
+        [srcImage]="'https://media.meteonews.net/sat/usKont_800x600_c1/sat_20230106_1830.jpg?v=' + preventCache"
+        [infoAlt]="'Satellite - Centro-Nord America'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: media.meteonews.net</footer>
+    </article>
 
-<h2 class="title-micro-section">Satellite Interattivo America & Europa Live</h2>
-<iframe id="frame-europa-america" class="radar-windy-mondo" title="satellite interattivo america e europa"
-        src="https://embed.windy.com/embed2.html?lat=67.00&lon=-45.00&detailLat=67.00&detailLon=-45.00&width=500&height=500&zoom=1&level=surface&overlay=gust&product=ecmwf&menu=&message=true&marker=&calendar=now&pressure=&type=map&location=coordinates&detail=&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1"
-        frameborder="0"></iframe>
-<br>
-<br>
-<h2 class="title-micro-section">Satellite Interattivo Africa & Asia Live</h2>
-<iframe id="frame-asia" class="radar-windy-mondo" title="satellite interattivo africa e asia"
-        src="https://embed.windy.com/embed2.html?lat=40.00&lon=90.00&detailLat=40.00&detailLon=90.00&width=500&height=500&zoom=1&level=surface&overlay=gust&product=ecmwf&menu=&message=true&marker=&calendar=now&pressure=&type=map&location=coordinates&detail=&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1"
-        frameborder="0"></iframe>
-<br>
-<br>
-<div>
-  <h2 class="title-micro-section">Radar Precipitazioni America & Europa</h2>
-  <iframe class="radar-windy-mondo-precipitazioni"
-          src="https://embed.windy.com/embed2.html?lat=25.00&lon=-65.00&zoom=1&level=surface&overlay=radar&menu=&message=true&marker=&calendar=&pressure=&type=map&location=coordinates&detail=&detailLat=67.00&detailLon=-45.00&metricWind=&metricTemp=&radarRange=-1"
-          frameborder="0" title="satellite radar pecipitazioni america e europa"></iframe>
-</div>
-<br>
-<br>
-<div>
-  <h2 class="title-micro-section">Radar Precipitazioni Africa & Asia</h2>
-  <iframe class="radar-windy-mondo-precipitazioni"
-          src="https://embed.windy.com/embed2.html?lat=30.00&lon=90.00&zoom=1&level=surface&overlay=radar&menu=&message=true&marker=&calendar=&pressure=&type=map&location=coordinates&detail=&detailLat=67.00&detailLon=-45.00&metricWind=&metricTemp=&radarRange=-1"
-          frameborder="0" title="satellite radar pecipitazioni africa e asia"></iframe>
-</div>
-<br>
-<br>
-<satellite [titleImgRadar]="'Surface Analysis Atlantico'"
-           [srcImage]="'https://www.metoc.navy.mil/fwcn/products/images/000hr_AOR_00Z.jpg??v=' + preventCache"
-           [infoAlt]="'Surface Analysis Atlantico'"
-           [class]="'radar-no-heigth'"></satellite>
-<br>
-<br>
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Satellite Mondo - Europa e Africa'"
+        [srcImage]="'https://eumetview.eumetsat.int/static-images/latestImages/EUMETSAT_MSG_IR108Color_LowResolution.jpg?v=' + preventCache"
+        [infoAlt]="'Satellite Mondo - Europa e Africa'"
+        [class]="'radar-mondo'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: eumetview.eumetsat.int</footer>
+    </article>
+
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Satellite Mondo - Oceano Indiano e Medio Oriente'"
+        [srcImage]="'https://eumetview.eumetsat.int/static-images/latestImages/EUMETSAT_MSGIODC_IR108Color_LowResolution.jpg?v=' + preventCache"
+        [infoAlt]="'Satellite Mondo - Oceano Indiano e Medio Oriente'"
+        [class]="'radar-mondo'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: eumetview.eumetsat.int</footer>
+    </article>
+
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Satellite Mondo - Oceano Pacifico e Polinesia'"
+        [srcImage]="'https://www.goes.noaa.gov/dimg/west/fd/vis/10.gif?v=' + preventCache"
+        [infoAlt]="'Satellite Mondo - Oceano Pacifico e Polinesia'"
+        [class]="'radar-mondo'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: goes.noaa.gov</footer>
+    </article>
+  </section>
+
+  <section class="mc-sat-section">
+    <h2 class="mc-sat-section-title">Radar Precipitazioni</h2>
+
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Radar Precipitazioni USA - Animazione'"
+        [srcImage]="'https://www.meteociel.fr/cartes_obs/radar/lastradar_na.gif?v=' + preventCache"
+        [infoAlt]="'Radar Precipitazioni USA - Animazione'"
+        [class]="'radar-mondo'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: meteociel.fr</footer>
+    </article>
+
+    <article class="mc-sat-card">
+      <h3 class="mc-sat-card-title">Radar Precipitazioni America &amp; Europa</h3>
+      <iframe class="radar-windy-mondo-precipitazioni mc-sat-interactive"
+              src="https://embed.windy.com/embed2.html?lat=25.00&amp;lon=-65.00&amp;zoom=1&amp;level=surface&amp;overlay=radar&amp;menu=&amp;message=true&amp;marker=&amp;calendar=&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=67.00&amp;detailLon=-45.00&amp;metricWind=&amp;metricTemp=&amp;radarRange=-1"
+              title="Radar Precipitazioni America &amp; Europa" frameborder="0" scrolling="no" allowfullscreen>
+      </iframe>
+      <footer class="mc-sat-footer">Fonte: Windy.com</footer>
+    </article>
+
+    <article class="mc-sat-card">
+      <h3 class="mc-sat-card-title">Radar Precipitazioni Africa &amp; Asia</h3>
+      <iframe class="radar-windy-mondo-precipitazioni mc-sat-interactive"
+              src="https://embed.windy.com/embed2.html?lat=30.00&amp;lon=90.00&amp;zoom=1&amp;level=surface&amp;overlay=radar&amp;menu=&amp;message=true&amp;marker=&amp;calendar=&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=67.00&amp;detailLon=-45.00&amp;metricWind=&amp;metricTemp=&amp;radarRange=-1"
+              title="Radar Precipitazioni Africa &amp; Asia" frameborder="0" scrolling="no" allowfullscreen>
+      </iframe>
+      <footer class="mc-sat-footer">Fonte: Windy.com</footer>
+    </article>
+  </section>
+
+  <section class="mc-sat-section">
+    <h2 class="mc-sat-section-title">Monitoraggio Fulminazioni</h2>
+
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Satellite Mondo - Fulminazioni Nord America'"
+        [srcImage]="'https://images.lightningmaps.org/blitzortung/america/index.php?map=north_middle_america'"
+        [infoAlt]="'Satellite Mondo - Fulminazioni Nord America'"
+        [class]="'radar-mondo'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: images.lightningmaps.org</footer>
+    </article>
+
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Satellite Mondo - Fulminazioni Sud America'"
+        [srcImage]="'https://images.lightningmaps.org/blitzortung/america/index.php?map=south_america'"
+        [infoAlt]="'Satellite Mondo - Fulminazioni Sud America'"
+        [class]="'radar-mondo'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: images.lightningmaps.org</footer>
+    </article>
+
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Satellite Mondo - Fulminazioni Oceania'"
+        [srcImage]="'https://images.lightningmaps.org/blitzortung/oceania/index.php?map=oceania_big&amp;bo_t=27700711'"
+        [infoAlt]="'Satellite Mondo - Fulminazioni Oceania'"
+        [class]="'radar-mondo'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: images.lightningmaps.org</footer>
+    </article>
+  </section>
+
+  <section class="mc-sat-section">
+    <h2 class="mc-sat-section-title">Mappe Interattive</h2>
+
+    <article class="mc-sat-card">
+      <h3 class="mc-sat-card-title">Raffiche di vento America &amp; Europa</h3>
+      <iframe class="radar-windy-mondo mc-sat-interactive" id="frame-europa-america"
+              src="https://embed.windy.com/embed2.html?lat=67.00&amp;lon=-45.00&amp;zoom=1&amp;level=surface&amp;overlay=gust&amp;product=ecmwf&amp;menu=&amp;message=true&amp;marker=&amp;calendar=now&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=67.00&amp;detailLon=-45.00&amp;metricWind=km%2Fh&amp;metricTemp=%C2%B0C&amp;radarRange=-1"
+              title="Raffiche di vento America &amp; Europa" frameborder="0" scrolling="no" allowfullscreen>
+      </iframe>
+      <footer class="mc-sat-footer">Fonte: Windy.com</footer>
+    </article>
+
+    <article class="mc-sat-card">
+      <h3 class="mc-sat-card-title">Raffiche di vento Africa &amp; Asia</h3>
+      <iframe class="radar-windy-mondo mc-sat-interactive" id="frame-asia"
+              src="https://embed.windy.com/embed2.html?lat=40.00&amp;lon=90.00&amp;zoom=1&amp;level=surface&amp;overlay=gust&amp;product=ecmwf&amp;menu=&amp;message=true&amp;marker=&amp;calendar=now&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=40.00&amp;detailLon=90.00&amp;metricWind=km%2Fh&amp;metricTemp=%C2%B0C&amp;radarRange=-1"
+              title="Raffiche di vento Africa &amp; Asia" frameborder="0" scrolling="no" allowfullscreen>
+      </iframe>
+      <footer class="mc-sat-footer">Fonte: Windy.com</footer>
+    </article>
+  </section>
+
+  <section class="mc-sat-section">
+    <h2 class="mc-sat-section-title">Analisi Sinottica</h2>
+
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Surface Analysis Atlantico'"
+        [srcImage]="'https://www.metoc.navy.mil/fwcn/products/images/000hr_AOR_00Z.jpg?v=' + preventCache"
+        [infoAlt]="'Surface Analysis Atlantico'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: metoc.navy.mil</footer>
+    </article>
+  </section>
+</section>

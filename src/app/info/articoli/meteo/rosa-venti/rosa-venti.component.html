@@ -1,75 +1,43 @@
-<h1 class="header-macro-section">
-  <button class="btn btn-primary button-indietro" title="Indietro" (click)="indietro()">&laquo; ARTICOLI</button>
-  <p>Rosa dei venti</p>
-</h1>
-<br>
-<br>
-<div class="testo-articoli">La <b>rosa dei venti</b> rappresenta schematicamente la provenienza dei venti che insistono
-  in una determinata regione,
-  durante un periodo di tempo piuttosto lungo. La rosa dei venti più semplice è a quattro punte, le quali corrispondono
-  ai quattro punti cardinali: Nord, Sud, Est e Ovest.
-  <br>
-  <br>
-  <ul>
-    <li><b>Nord (N 0°)</b> anche detto settentrione o mezzanotte e dal quale spira il vento detto <b>tramontana</b></li>
-    <li><b>Est (E 90°)</b> anche detto oriente o levante e dal quale spira il vento detto <b>levante</b></li>
-    <li><b>Sud (S 180°)</b> anche detto meridione e dal quale spira il vento detto <b>mezzogiorno</b> oppure
-      <b>ostro</b></li>
-    <li><b>Ovest (W 270°)</b> anche detto occidente o ponente e dal quale spira il vento detto <b>ponente</b></li>
-  </ul>
-  <br>
-  Tra i quattro punti cardinali principali si possono fissare 4 punti intermedi:
-  <br>
-  <br>
-  <ul>
-    <li><b>Nord-Est (NE 45°)</b>, dal quale spira il vento di <b>grecale</b> (chiamato anche greco)</li>
-    <li><b>Sud-Est (SE 135°)</b>, dal quale spira il vento di <b>scirocco</b> (garbino umido)</li>
-    <li><b>Sud-Ovest (SW 225°)</b>, dal quale spira il vento di <b>libeccio</b> (garbino secco)</li>
-    <li><b>Nord-Ovest (NW 315°)</b>, dal quale spira il vento di <b>maestrale</b> (carnasein)</li>
-    <br>
-  </ul>
-  Anticamente ogni bussola recava, sullo sfondo, l'immagine di una rosa dei venti a 32 punte. L'orizzonte veniva così
-  suddiviso in trentadue parti,
-  che prendevano il nome di quarte; esse servivano come unità di misura approssimativa nelle manovre di accostamento
-  (es: accosta due quarte a dritta).
-  <br>
-  I nomi dei venti che ancora oggi utilizziamo derivano dal fatto che <b>nelle prime rappresentazioni cartografiche la
-    rosa dei venti veniva raffigurata
-    al centro del Mar Ionio oppure vicino all’isola di Malta</b>.
-  <br>
-  Questo divenne pertanto sia il punto di riferimento per indicare la direzione di provenienza del vento, sia delle navi
-  (che anticamente erano spinte solo dai venti portanti).
-  <br>
-  In quella posizione le navi che provenivano da NE giungevano approssimativamente dalla <b>Grecia</b>, da cui il nome
-  <b>Grecale</b>;
-  <br>
-  da SE giungevano navi provenienti dalla <b>Siria</b>, da cui il nome <b>Scirocco</b>;
-  <br>
-  a SO vi è la <b>Libia</b> da cui il nome <b>Libeccio</b>.
-  <br>
-  Da NO giungevano invece le navi salpate da Roma (Magistra) ed essendo la via “maestra” quella che conduceva a Roma il
-  vento proveniente da Nord-Ovest ha preso il nome di <b>Maestrale</b>.
-  <br>
-
-  Ai tempi in cui Venezia era la repubblica marinara dominante nel Mediterraneo orientale, la rosa dei venti era
-  posizionata invece sull’isola greca di Zante. In questo caso la Tramontana proveniva dai monti dell’Albania e la <b>via
-    maestra</b> che dà il nome al <b>Maestrale</b> indicava la via per Venezia.
-  <br>
-  Infine il nome <b>Ostro</b>, che indica il vento proveniente da sud, deriva dal latino <b>Auster (vento australe)</b>
-  <br>
-  <br>
-  Ecco un esempio di rosa dei venti completa.
-  <br>
-  <br>
-  <div class="center">
-    <img src="./assets/img/rosa-venti-2.png" alt="rosa venti grande" width="437"
-         height="454"> <img src="./assets/img/rosa-venti-completa.png" alt="rosa venti grande" width="557"
-                            height="454">
-  </div>
-</div>
-<br>
-<br>
-<button class="btn btn-primary button-indietro" title="Indietro" (click)="indietro()" aria-label="bottone-indietro">
-  &laquo; INDIETRO
-</button>
-
+<article class="mc-detail-page">
+  <header class="mc-detail-header">
+    <button type="button" class="mc-detail-back" (click)="indietro()">&laquo; ARTICOLI</button>
+    <h1 class="header-macro-section">Rosa dei venti</h1>
+  </header>
+  <section class="mc-detail-section">
+    <h2>La direzione dei venti</h2>
+    <p class="mc-detail-lead">La <strong>rosa dei venti</strong> rappresenta schematicamente la provenienza dei venti. La più semplice comprende i quattro punti cardinali: Nord, Est, Sud e Ovest.</p>
+    <p>Alle quattro direzioni principali si aggiungono quattro direzioni intermedie. I gradi sono misurati in senso orario a partire dal Nord.</p>
+    <div class="mc-wind-grid">
+      <div class="mc-wind-card"><span class="mc-wind-direction">N</span><span class="mc-wind-angle">0°</span><strong>Tramontana</strong><p>Settentrione o mezzanotte</p></div>
+      <div class="mc-wind-card"><span class="mc-wind-direction">NE</span><span class="mc-wind-angle">45°</span><strong>Grecale</strong><p>Detto anche greco</p></div>
+      <div class="mc-wind-card"><span class="mc-wind-direction">E</span><span class="mc-wind-angle">90°</span><strong>Levante</strong><p>Oriente</p></div>
+      <div class="mc-wind-card"><span class="mc-wind-direction">SE</span><span class="mc-wind-angle">135°</span><strong>Scirocco</strong><p>Vento da sud-est</p></div>
+      <div class="mc-wind-card"><span class="mc-wind-direction">S</span><span class="mc-wind-angle">180°</span><strong>Ostro</strong><p>Mezzogiorno o meridione</p></div>
+      <div class="mc-wind-card"><span class="mc-wind-direction">SW</span><span class="mc-wind-angle">225°</span><strong>Libeccio</strong><p>Vento da sud-ovest</p></div>
+      <div class="mc-wind-card"><span class="mc-wind-direction">W</span><span class="mc-wind-angle">270°</span><strong>Ponente</strong><p>Occidente</p></div>
+      <div class="mc-wind-card"><span class="mc-wind-direction">NW</span><span class="mc-wind-angle">315°</span><strong>Maestrale</strong><p>Vento da nord-ovest</p></div>
+    </div>
+  </section>
+  <section class="mc-detail-section">
+    <h2>Origine e storia dei nomi</h2>
+    <p>Anticamente le bussole riportavano una rosa a <strong>32 punte</strong>: l’orizzonte era suddiviso in quarte, utilizzate nelle manovre di navigazione.</p>
+    <p>Secondo la tradizione, alcune rappresentazioni della rosa dei venti erano riferite al Mar Ionio, a Malta o a Zante. I nomi dei venti richiamano così luoghi e rotte del Mediterraneo.</p>
+    <div class="mc-detail-facts">
+      <div><h3>Grecale</h3><p>Richiama la Grecia, a nord-est.</p></div>
+      <div><h3>Scirocco</h3><p>Tradizionalmente associato alla direzione della Siria, a sud-est.</p></div>
+      <div><h3>Libeccio</h3><p>Richiama la Libia, a sud-ovest.</p></div>
+      <div><h3>Maestrale</h3><p>La tradizione lo collega alla via maestra verso Roma o Venezia.</p></div>
+    </div>
+    <p>La Tramontana è associata alla provenienza da oltre i monti; il nome Ostro deriva dal latino <em>Auster</em>, vento australe.</p>
+  </section>
+  <section class="mc-detail-section">
+    <h2>La rosa dei venti completa</h2>
+    <div class="mc-detail-images">
+      <figure><img src="./assets/img/rosa-venti-2.png" alt="Rosa dei venti" loading="lazy"><figcaption>Direzioni dei venti</figcaption></figure>
+      <figure><img src="./assets/img/rosa-venti-completa.png" alt="Rosa dei venti completa" loading="lazy"><figcaption>Rosa dei venti completa</figcaption></figure>
+    </div>
+  </section>
+  <footer class="mc-detail-footer">
+    <button type="button" class="mc-detail-back" (click)="indietro()">&laquo; INDIETRO</button>
+  </footer>
+</article>

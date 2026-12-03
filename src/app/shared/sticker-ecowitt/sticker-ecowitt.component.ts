@@ -1,4 +1,3 @@
-
 import {
   Component,
   OnInit,
@@ -131,10 +130,24 @@ interface EcowittResponse {
 /* =====================================================
    STICKER ECOWITT - METEO CAMPOLI
 
-   Grafica 10.6
+   Grafica 10.16 - Radiosondaggio Pratica di Mare
    Dew Point
    Aggiornamento automatico ogni minuto
    ===================================================== */
+
+interface RadiosondaggioSticker {
+  id: string;
+  dataUtc: string | null;
+  fonte: string | null;
+  p850: { temperatura: number | null; quota?: number | null; dataUtc?: string | null } | null;
+  p500: { temperatura: number | null; quota?: number | null; dataUtc?: string | null } | null;
+  zeroTermicoM?: number | null;
+  zeroTermicoFonte?: string | null;
+  pressioneStimata?: boolean;
+  riferimentoUtc?: string | null;
+  tipoRiferimento?: string;
+  obsoleto?: boolean;
+}
 
 @Component({
 
@@ -164,6 +177,9 @@ export class StickerEcowittComponent
      =============================================== */
 
   stazioni: StazioneEcowitt[] = [];
+  radiosondaggio: RadiosondaggioSticker | null = null;
+  erroreRadiosondaggio = false;
+  demoRadiosondaggio = false;
 
   loading = true;
 
@@ -188,12 +204,114 @@ export class StickerEcowittComponent
   ngOnInit(): void {
 
     this.avviaAggiornamentoAutomatico();
+    this.avviaRadiosondaggio();
 
   }
 
   /* ===============================================
      AGGIORNAMENTO AUTOMATICO
      =============================================== */
+
+  private avviaRadiosondaggio(): void {
+    this.demoRadiosondaggio = false; // Unica cache anche in sviluppo.
+
+    timer(0, 60 * 1000).pipe(
+      exhaustMap(() => this.http.get<{ stazioni: RadiosondaggioSticker[] }>(
+        '/assets/php/radiosondaggi-sintesi.php'
+      ).pipe(
+        timeout(15000),
+        catchError(() => {
+          this.erroreRadiosondaggio = true;
+          this.radiosondaggio = null;
+          return EMPTY;
+        })
+      )),
+      takeUntil(this.destroy$)
+    ).subscribe(response => {
+      const dato = response && Array.isArray(response.stazioni)
+        ? response.stazioni.find(s => String(s.id) === '16245') : undefined;
+      this.erroreRadiosondaggio = !dato || !dato.dataUtc;
+      if (dato && dato.dataUtc && Number.isFinite(Date.parse(dato.dataUtc))) {
+        this.radiosondaggio = dato;
+      } else {
+        this.radiosondaggio = null;
+        this.erroreRadiosondaggio = true;
+      }
+    });
+  }
+
+  mostraRadiosondaggio(s: StazioneEcowitt): boolean {
+    return s.id === 'treo' || s.id === 'prato';
+  }
+
+  temperaturaQuota(livello: 'p850' | 'p500'): string {
+    const valore = this.valoreNumerico(this.radiosondaggio?.[livello]?.temperatura);
+    return valore === null ? 'N/D' : this.formattaTemperatura(valore) + '°';
+  }
+
+  positivaQuota(livello: 'p850' | 'p500'): boolean {
+    const valore = this.valoreNumerico(this.radiosondaggio?.[livello]?.temperatura);
+    return valore !== null && valore > 0;
+  }
+
+  altezza850(): string {
+    const valore = this.valoreNumerico(this.radiosondaggio?.p850?.quota);
+    return valore === null ? 'N/D' : Math.round(valore) + 'm';
+  }
+
+  zeroQuota(): string {
+    const valore = this.valoreNumerico(this.radiosondaggio?.zeroTermicoM);
+    return valore === null ? 'N/D' : Math.round(valore) + 'm';
+  }
+
+  radiosondaggioPrecedente(): boolean {
+    if (this.demoRadiosondaggio) return false;
+    const data = this.radiosondaggio?.dataUtc;
+    return !!data && (!!this.radiosondaggio?.obsoleto ||
+      Date.now() - Date.parse(data) > 18 * 3600000);
+  }
+
+  riferimentoRadiosondaggio(): string | null {
+    if (this.radiosondaggio?.riferimentoUtc !== undefined) return this.radiosondaggio.riferimentoUtc;
+    const parse = (v?: string | null): number | null => {
+      if (!v) return null;
+      const ms = Date.parse(v);
+      return Number.isFinite(ms) ? ms : null;
+    };
+    const a = parse(this.radiosondaggio?.p850?.dataUtc);
+    const b = parse(this.radiosondaggio?.p500?.dataUtc);
+    const ciclo = parse(this.radiosondaggio?.dataUtc);
+    const ms = a !== null && b !== null && b >= a && b - a <= 2 * 3600000
+      ? (a + b) / 2 : ciclo !== null ? ciclo : b !== null ? b : a;
+    return ms === null ? null : new Date(ms).toISOString();
+  }
+
+  orarioRadiosondaggio(): string {
+    const riferimento = this.riferimentoRadiosondaggio();
+    if (!riferimento) return 'N/D';
+    const data = new Date(riferimento);
+    if (!Number.isFinite(data.getTime())) return 'N/D';
+    const parti = new Intl.DateTimeFormat('it-IT', {
+      timeZone: 'Europe/Rome', day: '2-digit', month: '2-digit',
+      hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    }).formatToParts(data);
+    const leggi = (tipo: string) => parti.find(p => p.type === tipo)?.value || '';
+    return leggi('day') + '/' + leggi('month') + ' · ' + leggi('hour') + ':' + leggi('minute');
+  }
+
+  radiosondaggioStimato(): boolean {
+    return !!this.radiosondaggio?.pressioneStimata;
+  }
+
+  tooltipRadiosondaggio(): string {
+    const r = this.radiosondaggio;
+    if (!r || !r.dataUtc) return 'Radiosondaggio Pratica di Mare non disponibile';
+    return 'Radiosondaggio Pratica di Mare · riferimento ' + this.orarioRadiosondaggio() + ' IT · ' +
+      (r.fonte || 'Fonte N/D') + ' · ' + (r.tipoRiferimento || 'Riferimento') + (r.pressioneStimata ? ' · livelli di pressione stimati' : '') +
+      (r.zeroTermicoFonte ? ' · Zero termico: ' + r.zeroTermicoFonte : '') +
+      (this.radiosondaggioPrecedente() ? ' · Dato precedente' : '') +
+      (this.erroreRadiosondaggio ? ' · Ultimo aggiornamento non riuscito' : '');
+  }
 
   private avviaAggiornamentoAutomatico(): void {
 

@@ -1,126 +1,78 @@
-<div class="row infos">
-  <articoli [titleArticle]="'Ulivo'"
-            [descArticle]="'Ciclo di vita e potatura, tutto quello che bisogna sapere...'"
-            [srcImage]="'./assets/img/ulivo.png'"
-            [routerArticle]="'giardinaggio/ulivo'"
-  >
-  </articoli>
-  <articoli [titleArticle]="'Vite'"
-            [descArticle]="'La vite è una pianta arborea rampicante..'"
-            [srcImage]="'./assets/img/vite.png'"
-            [routerArticle]="'giardinaggio/vite'"
-  >
-  </articoli>
-  <div class="col-md-4 col-xs-4 col-sm-4 col-lg-4">
-    <fieldset>
-      <legend class="article-header">Limone</legend>
-      <img src="./assets/img/limone.png" routerLink="articoli/giardinaggio/limone" class="img-article"
-           alt="articolo limone">
-      <br>
-      <div class="article-body">
-        <a routerLink="articoli/giardinaggio/limone">
-          <b class="red">disponibile a breve...</b>
-        </a>
+<section class="mc-article-list">
+  <h2 class="mc-info-heading">Giardinaggio</h2>
+  <p class="mc-info-intro">Coltivazione, cura e potatura delle piante da frutto.</p>
+  <div class="mc-article-grid">
+    <articoli [titleArticle]="'Ulivo'"
+              [descArticle]="'Ciclo di vita e potatura, tutto quello che bisogna sapere...'"
+              [srcImage]="'./assets/img/ulivo.png'" [routerArticle]="'giardinaggio/ulivo'">
+    </articoli>
+    <articoli [titleArticle]="'Vite'"
+              [descArticle]="'La vite è una pianta arborea rampicante...'"
+              [srcImage]="'./assets/img/vite.png'" [routerArticle]="'giardinaggio/vite'">
+    </articoli>
+    <article class="mc-article-card mc-article-pending">
+      <h3 class="mc-article-title">Limone</h3>
+      <a routerLink="articoli/giardinaggio/limone" class="mc-article-image-link" aria-label="Limone"><img src="./assets/img/limone.png" alt="Limone" width="274" height="200"></a>
+      <div class="mc-article-content">
+        <span class="mc-article-status">In preparazione</span>
+        <a class="mc-article-pending-link" routerLink="articoli/giardinaggio/limone">Disponibile a breve…</a>
       </div>
-    </fieldset>
-  </div>
-
-</div>
-<div class="row infos">
-  <articoli [titleArticle]="'Pesco'"
-            [descArticle]="'Il pesco è un albero originario della cina...'"
-            [srcImage]="'./assets/img/pesco.png'"
-            [routerArticle]="'giardinaggio/pesco'"
-  >
-  </articoli>
-  <div class="col-md-4 col-xs-4 col-sm-4 col-lg-4">
-    <fieldset>
-      <legend class="article-header">Albicocco</legend>
-      <img src="./assets/img/albicocco.png" routerLink="articoli/giardinaggio/albicocca" class="img-article"
-           alt="articolo albicocco">
-      <br>
-      <div class="article-body">
-        <a routerLink="articoli/giardinaggio/albicocca">
-          <b class="red">disponibile a breve...</b>
-        </a>
+    </article>
+    <articoli [titleArticle]="'Pesco'"
+              [descArticle]="'Il pesco è un albero originario della Cina...'"
+              [srcImage]="'./assets/img/pesco.png'" [routerArticle]="'giardinaggio/pesco'">
+    </articoli>
+    <article class="mc-article-card mc-article-pending">
+      <h3 class="mc-article-title">Albicocco</h3>
+      <a routerLink="articoli/giardinaggio/albicocca" class="mc-article-image-link" aria-label="Albicocco"><img src="./assets/img/albicocco.png" alt="Albicocco" width="274" height="200"></a>
+      <div class="mc-article-content">
+        <span class="mc-article-status">In preparazione</span>
+        <a class="mc-article-pending-link" routerLink="articoli/giardinaggio/albicocca">Disponibile a breve…</a>
       </div>
-    </fieldset>
-  </div>
-  <div class="col-md-4 col-xs-4 col-sm-4 col-lg-4">
-    <fieldset>
-      <legend class="article-header">Fico</legend>
-      <img src="./assets/img/fico.png" routerLink="articoli/giardinaggio/fico" class="img-article" alt="articolo fico">
-      <br>
-      <div class="article-body">
-        <a routerLink="articoli/giardinaggio/fico">
-          <b class="red">disponibile a breve...</b>
-        </a>
+    </article>
+    <article class="mc-article-card mc-article-pending">
+      <h3 class="mc-article-title">Fico</h3>
+      <a routerLink="articoli/giardinaggio/fico" class="mc-article-image-link" aria-label="Fico"><img src="./assets/img/fico.png" alt="Fico" width="274" height="200"></a>
+      <div class="mc-article-content">
+        <span class="mc-article-status">In preparazione</span>
+        <a class="mc-article-pending-link" routerLink="articoli/giardinaggio/fico">Disponibile a breve…</a>
       </div>
-    </fieldset>
-  </div>
-</div>
-<div class="row infos">
-
-  <articoli [titleArticle]="'Nocciolo'"
-            [descArticle]="'La coltivazione delle piante di nocciolo avviene nel periodo autunnale...'"
-            [srcImage]="'./assets/img/nocciolo.png'"
-            [routerArticle]="'giardinaggio/nocciolo'"
-  >
-  </articoli>
-
-  <div class="col-md-4 col-xs-4 col-sm-4 col-lg-4">
-    <fieldset>
-      <legend class="article-header">Melo</legend>
-      <img src="./assets/img/melo.png" routerLink="articoli/giardinaggio/melo" class="img-article" alt="articolo melo">
-      <br>
-      <div class="article-body">
-        <a routerLink="articoli/giardinaggio/melo">
-          <b class="red">disponibile a breve...</b>
-        </a>
+    </article>
+    <articoli [titleArticle]="'Nocciolo'"
+              [descArticle]="'La coltivazione delle piante di nocciolo avviene nel periodo autunnale...'"
+              [srcImage]="'./assets/img/nocciolo.png'" [routerArticle]="'giardinaggio/nocciolo'">
+    </articoli>
+    <article class="mc-article-card mc-article-pending">
+      <h3 class="mc-article-title">Melo</h3>
+      <a routerLink="articoli/giardinaggio/melo" class="mc-article-image-link" aria-label="Melo"><img src="./assets/img/melo.png" alt="Melo" width="274" height="200"></a>
+      <div class="mc-article-content">
+        <span class="mc-article-status">In preparazione</span>
+        <a class="mc-article-pending-link" routerLink="articoli/giardinaggio/melo">Disponibile a breve…</a>
       </div>
-    </fieldset>
-  </div>
-  <div class="col-md-4 col-xs-4 col-sm-4 col-lg-4">
-    <fieldset>
-      <legend class="article-header">Pero</legend>
-      <img src="./assets/img/pero.png" routerLink="articoli/giardinaggio/pero" class="img-article"
-           alt="articolo pero">
-      <br>
-      <div class="article-body">
-        <a routerLink="articoli/giardinaggio/pero">
-          <b class="red">disponibile a breve...</b>
-        </a>
+    </article>
+    <article class="mc-article-card mc-article-pending">
+      <h3 class="mc-article-title">Pero</h3>
+      <a routerLink="articoli/giardinaggio/pero" class="mc-article-image-link" aria-label="Pero"><img src="./assets/img/pero.png" alt="Pero" width="274" height="200"></a>
+      <div class="mc-article-content">
+        <span class="mc-article-status">In preparazione</span>
+        <a class="mc-article-pending-link" routerLink="articoli/giardinaggio/pero">Disponibile a breve…</a>
       </div>
-    </fieldset>
-  </div>
-
-</div>
-<div class="row infos">
-
-  <div class="col-md-4 col-xs-4 col-sm-4 col-lg-4">
-    <fieldset>
-      <legend class="article-header">Ciliegio</legend>
-      <img src="./assets/img/ciliegio.png" routerLink="articoli/giardinaggio/ciliegio" class="img-article"
-           alt="articolo ciliegio">
-      <br>
-      <div class="article-body">
-        <a routerLink="articoli/giardinaggio/ciliegio">
-          <b class="red">disponibile a breve...</b>
-        </a>
+    </article>
+    <article class="mc-article-card mc-article-pending">
+      <h3 class="mc-article-title">Ciliegio</h3>
+      <a routerLink="articoli/giardinaggio/ciliegio" class="mc-article-image-link" aria-label="Ciliegio"><img src="./assets/img/ciliegio.png" alt="Ciliegio" width="274" height="200"></a>
+      <div class="mc-article-content">
+        <span class="mc-article-status">In preparazione</span>
+        <a class="mc-article-pending-link" routerLink="articoli/giardinaggio/ciliegio">Disponibile a breve…</a>
       </div>
-    </fieldset>
-  </div>
-
-  <div class="col-md-4 col-xs-4 col-sm-4 col-lg-4">
-    <fieldset>
-      <legend class="article-header">Caco</legend>
-      <img src="./assets/img/caco.png" routerLink="articoli/giardinaggio/caco" class="img-article" alt="articolo caco">
-      <br>
-      <div class="article-body">
-        <a routerLink="articoli/giardinaggio/caco">
-          <b class="red">disponibile a breve...</b>
-        </a>
+    </article>
+    <article class="mc-article-card mc-article-pending">
+      <h3 class="mc-article-title">Caco</h3>
+      <a routerLink="articoli/giardinaggio/caco" class="mc-article-image-link" aria-label="Caco"><img src="./assets/img/caco.png" alt="Caco" width="274" height="200"></a>
+      <div class="mc-article-content">
+        <span class="mc-article-status">In preparazione</span>
+        <a class="mc-article-pending-link" routerLink="articoli/giardinaggio/caco">Disponibile a breve…</a>
       </div>
-    </fieldset>
+    </article>
   </div>
-</div>
+</section>

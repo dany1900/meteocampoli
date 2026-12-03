@@ -10,6 +10,8 @@ import { METEONETWORK_STAZIONI, nomeStazioneMeteoNetwork } from '../../../shared
 import { provinciaComuneMNW } from '../../italia-meteo/meteonetwork-province.mapping';
 import { codiceProvinciaItalia, provinceDellaRegione } from '../../italia-meteo/province-italia.mapping';
 
+import { provinciaDpcnSicilia } from '../../italia-meteo/sicilia-dpcn.mapping';
+
 type ReteFiltro = 'Tutte' | 'MeteoNetwork' | 'Protezione Civile';
 type Ordinamento = 'quota-desc' | 'quota-asc' | 'temperaturaC-desc' | 'temperaturaC-asc' |
   'minimaC-desc' | 'minimaC-asc' | 'massimaC-desc' | 'massimaC-asc' |
@@ -115,7 +117,9 @@ export class StazioniSiciliaComponent implements OnInit, OnDestroy {
     }
     return { ...s, id: 'dpcn-sicilia-' + s.id,
       regione: 'Sicilia', fonte: 'Protezione Civile',
-      provincia: codiceProvinciaItalia(s.provincia, 'Sicilia') || null };
+      provincia: codiceProvinciaItalia(s.provincia, 'Sicilia') ||
+        codiceProvinciaItalia(provinciaDpcnSicilia(s.nome), 'Sicilia') ||
+        codiceProvinciaItalia(provinciaComuneMNW(s.comune || '', 'Sicilia'), 'Sicilia') || null };
   }
   private caricaFonte(rete: 'mnw' | 'dpcn') {
     const retePhp = rete === 'mnw' ? 'mnw' : 'dpcn-sicilia';

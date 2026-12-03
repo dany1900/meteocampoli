@@ -1,46 +1,32 @@
-
 <section
   class="mc-stazioni-live"
   [attr.aria-label]="titolo">
 
   <!-- PANNELLO CENTRALIZZATO -->
-
   <app-stazioni-meteo-panel
-
     [mostraFiltroProvincia]="mostraFiltroProvincia"
     [mostraFiltroRegione]="mostraFiltroRegione"
     [mostraFiltroRete]="false"
-
     placeholderRicerca="Nome o località"
-
     [ricercaStazione]="ricercaStazione"
     [provinciaSelezionata]="provinciaSelezionata"
     [regioneSelezionata]="regioneSelezionata"
-
     [soloRecenti]="soloRecenti"
     [sogliaMinuti]="sogliaEffettivaMinuti"
     [ordinamento]="ordinamento"
-
     [provinceDisponibili]="provinceDisponibili"
     [regioniDisponibili]="regioniDisponibili"
     [ordinamenti]="ordinamenti"
-
     [mostraRiepilogo]="rispostaRicevuta || tutteLeStazioni.length > 0"
-
     [totaleStazioni]="totaleRegione"
     [numeroStazioniFiltrate]="stazioniFiltrate.length"
     [numeroRecenti]="ultimeRecenti"
-
     [testoRiepilogo]="ultimeRecenti + ' recenti · rete ' + rete"
-
     [provinciaTesto]="provinciaTesto"
     [regioneTesto]="regioneTesto"
     [ordinamentoTesto]="ordinamentoTesto"
-
     [aggiornamentoTesto]="ultimoAggiornamento ? aggiornamentoTesto : ''"
-
     [caricamento]="caricamentoStazioni"
-
     (ricercaChange)="ricercaStazione = $event; aggiornaFiltri()"
     (provinciaChange)="cambiaProvincia($event)"
     (regioneChange)="cambiaRegione($event)"
@@ -48,114 +34,60 @@
     (ordinamentoChange)="ordinamento = $any($event); aggiornaFiltri()"
     (resetFiltri)="resetFiltri()"
     (aggiornaDati)="caricaStazioni()">
-
   </app-stazioni-meteo-panel>
 
   <!-- CARICAMENTO -->
-
   <app-meteo-loading
     [loading]="caricamentoStazioni"
     [rete]="titolo"
     descrizione="Recupero le osservazioni disponibili e preparo le stazioni ordinate e filtrabili.">
-
   </app-meteo-loading>
 
-  <!-- ERRORI -->
-
-  <p
-    class="mc-status-note mc-errore"
-    *ngIf="erroreStazioni"
-    role="alert">
-
-    {{ erroreStazioni }}
-
-  </p>
-
-  <!-- CACHE OBSOLETA -->
-
-  <p
-    class="mc-info-note mc-info-note-warning"
-    *ngIf="usaCacheObsoleta"
-    role="status">
-
-    Mostro gli ultimi dati salvati:
-    controlla l'orario di ciascuna stazione.
-
-  </p>
-
-  <!-- MODALITA LOCALE -->
-
-  <p
-    class="mc-status-note"
-    *ngIf="locale && usaSnapshotLocale">
-
-    MODALITÀ TEST: dati storici dallo snapshot locale della rete {{ rete }}.
-    Non sono osservazioni in tempo reale.
-
-  </p>
-
-  <!-- NESSUN RISULTATO -->
-
-  <p
-    class="mc-status-note"
-    *ngIf="rispostaRicevuta && !stazioniFiltrate.length">
-
-    Nessuna stazione trovata per i filtri selezionati,
-    oppure la rete non è ancora disponibile.
-
-  </p>
+  <!-- AVVISI CENTRALIZZATI: stessa grafica del Nord Ovest -->
+  <app-stazioni-meteo-status
+    [errore]="erroreStazioni"
+    [cacheObsoleta]="usaCacheObsoleta"
+    [mostraCacheObsoleta]="false"
+    [locale]="locale && usaSnapshotLocale"
+    [caricamento]="caricamentoStazioni"
+    [rispostaRicevuta]="rispostaRicevuta"
+    [numeroStazioni]="stazioniFiltrate.length"
+    [soloRecenti]="soloRecenti"
+    [sogliaMinuti]="sogliaEffettivaMinuti"
+    messaggioLocale="Dati storici dallo snapshot locale. Non sono osservazioni in tempo reale.">
+  </app-stazioni-meteo-status>
 
   <!-- STICKER CENTRALIZZATI -->
-
   <app-sticker-meteo-list
     *ngIf="stazioniVisibili.length"
     [stazioni]="stazioniVisibili"
     [sogliaMinuti]="sogliaEffettivaMinuti">
-
   </app-sticker-meteo-list>
 
   <!-- PAGINAZIONE -->
-
   <div
     class="mc-more"
     *ngIf="stazioniFiltrate.length > limiteVisualizzazione">
-
-    <button
-      type="button"
-      (click)="mostraAltre()">
-
+    <button type="button" (click)="mostraAltre()">
       Mostra altre 24 stazioni
-
     </button>
-
   </div>
 
   <!-- FONTI -->
-
   <p class="mc-fonte">
-
     Fonte:
-
     {{ rete === 'mnw'
     ? 'MeteoNetwork (dati distribuiti da MeteoHub)'
     : 'Protezione Civile / MeteoHub' }}
-
     —
-
     <a
       href="https://meteohub.agenziaitaliameteo.it/app/maps/observations"
       target="_blank"
       rel="noopener noreferrer">
-
       ItaliaMeteo — MeteoHub
-
     </a>.
-
     Minime e massime: estremi delle misure giornaliere disponibili.
-
     Pioggia oggi: somma degli intervalli non sovrapposti;
     i valori possono essere parziali.
-
   </p>
-
 </section>

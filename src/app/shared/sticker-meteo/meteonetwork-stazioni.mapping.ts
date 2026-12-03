@@ -9,7 +9,7 @@
  * - laz033: Ferentino (FR), da HTML storico Meteo Campoli.
  *
  * ATTENZIONE: la lista METEONETWORK_CODICI_DA_VERIFICARE qui sotto
- * contiene 15 identificativi NON associati a località. Non associare
+ * contiene gli identificativi NON associati a località. Non associare
  * arbitrariamente nomi / comuni / province sulla base del prefisso.
  * Il portale https://www.meteonetwork.eu/it mostra le stazioni,
  * ma non è stato possibile estrarre le loro anagrafiche specifiche.
@@ -21,6 +21,25 @@
  * Non contiene dati meteorologici e non assegna province non presenti nella fonte.
  */
 export const METEONETWORK_STAZIONI: Readonly<Record<string, readonly [string, string]>> = {
+  "vnt394": ["", "Stra"],
+  "vnt401": ["", "Jesolo"],
+  "vnt648": ["", "Cornuda"],
+  "scl418": ["Serro", "San Filippo del Mela"],
+  "clb215": ["Frazione Maione - Altilia", "Altilia"],
+  "clb236": ["Via Popilia - Cosenza", "Cosenza"],
+  "clb250": ["Zona Industriale Menna - Zumpano", "Zumpano"],
+  "clb315": ["Quartiere Santa Maria - Catanzaro", "Catanzaro"],
+  "pgl252": ["Agro Madonna dell'Arco", "Martina Franca"],
+  "pgl309": ["", "Matino"],
+  "pgl332": ["Foggia Ovest", "Foggia"],
+  "pgl350": ["", "San Michele Salentino"],
+  "pmn127": ["Rombone - Treiso", "Treiso"],
+  "lig011": ["Quezzi - Genova", "Genova"],
+  "tsc119": ["Fauglia", "Fauglia"],
+  "tsc154": ["Poggio di Petto - Cavarzano", "Vernio"],
+  "ero667": ["San Lazzaro di Savena", "San Lazzaro di Savena"],
+  "vnt102": ["Vigo - Legnago", "Legnago"],
+  "vnt242": ["Bagnoli di Sopra", "Bagnoli di Sopra"],
   "abr018": ["Chieti Scalo 50 mt", "Chieti"],
   "abr030": ["", "Controguerra"],
   "abr032": ["Tortoreto Lido", "Tortoreto"],
@@ -825,6 +844,7 @@ export const METEONETWORK_STAZIONI: Readonly<Record<string, readonly [string, st
   "ero610": ["Borgonuovo", "Sasso Marconi"],
   "ero612": ["", "Ozzano dell'Emilia"],
   "ero613": ["", "Rocca San Casciano"],
+  "ero628": ["Ducentola", "Voghiera"],
   "ero614": ["Casale di Rivalta - RE", "Reggio Emilia"],
   "ero615": ["", "Conselice"],
   "ero617": ["San Mamante", "Faenza"],
@@ -5993,16 +6013,24 @@ export function nomeStazioneMeteoNetwork(codice: string | null | undefined): str
  * associazioni non verificate. Possono essere verificati sul portale.
  */
 export const METEONETWORK_CODICI_DA_VERIFICARE: ReadonlyArray<string> = [
-  'clb236',
-  'clb250',
   'ero665',
   'lmb191',
   'pgl006',
-  'pgl309',
   'pgl349',
-  'scl418',
-  'tsc119',
   'tsc147',
-  'vnt394',
   'vnt475',
 ];
+
+/** Province puntuali da anagrafica utente e precedenti mapping regionali. */
+export const METEONETWORK_PROVINCE_PER_CODICE: Readonly<Record<string, string>> = {
+  vnt401: 'VE',
+  vnt648: 'TV',
+  scl418: 'ME',
+  ero628: 'FE', ero665: 'FE', ero614: 'RE', ero191: 'PC', ero667: 'BO',
+  clb340: 'CS', clb312: 'RC', clb236: 'CS', clb250: 'CS',
+  pgl252: 'TA',
+  pgl350: 'BR',
+  pgl332: 'FG',
+  tsc119: 'PI',
+  pgl309: 'LE', pgl249: 'BA', pgl349: 'BA', pgl105: 'BR', vnt394: 'VE'
+};

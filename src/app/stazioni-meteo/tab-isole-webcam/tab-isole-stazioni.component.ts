@@ -38,10 +38,10 @@ export class TabIsoleStazioniComponent implements OnInit {
 
   tabSelectionChanged(event) {
      if (event === 0) {
-       this.utility.titleMatTab = 'Stazioni Meteo Sardegna - Temperature e Storico Dati ';
+       this.utility.titleMatTab = 'Stazioni Meteo Sardegna  ';
       this.router.navigate([this.pathSardegna]);
     } else if (event === 1) {
-       this.utility.titleMatTab = 'Stazioni Meteo Sicilia - Temperature e Storico Dati ';
+       this.utility.titleMatTab = 'Stazioni Meteo Sicilia  ';
       this.router.navigate([this.pathSicilia]);
     }
   }

@@ -1,0 +1,670 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 16px 0;
+  color: #e5f5ff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+:host .rsq-shell {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box;
+  padding: 18px !important;
+  border: 2px solid #68dfff !important;
+  border-radius: 14px !important;
+  background: radial-gradient(ellipse at top, #1c4f6f, #071728 78%) !important;
+  color: #e5f5ff !important;
+  box-shadow: inset 0 0 18px #1598dc1e, 0 3px 0 #07192c;
+  container-type: inline-size;
+}
+
+:host .rsq-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  text-align: left !important;
+}
+
+:host .rsq-header h2 {
+  margin: 0 0 5px !important;
+  color: #d7f4ff !important;
+  font-size: clamp(23px, 3vw, 34px) !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+  text-align: left !important;
+}
+
+:host .rsq-header p {
+  margin: 0;
+  color: #d8f2ff !important;
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  line-height: 1.3;
+}
+
+:host .rsq-cycle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  white-space: nowrap;
+  font-weight: 700;
+  border: 1px solid #69c9f3;
+  color: #bcecff;
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #123652, #0a2236);
+  box-shadow: inset 0 1px 0 #b3ecff33;
+}
+
+:host .rsq-cycle span {
+  font-size: 18px;
+  letter-spacing: .8px;
+}
+
+:host .rsq-cycle strong {
+  display: block;
+  color: #85dfff;
+  font-size: 18px;
+  line-height: 1;
+  letter-spacing: 1px;
+}
+
+:host .rsq-cycle i {
+  color: #dff7ff;
+  font-style: normal;
+}
+
+:host .rsq-cycle small {
+  color: #dff7ff;
+  font-size: 22px;
+}
+
+:host .rsq-demo {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  background: #493a22 !important;
+  color: #ffe4a3 !important;
+  padding: 10px !important;
+  border: 1px solid #e6bb65;
+  border-radius: 7px;
+  margin: 10px 0 14px !important;
+  text-align: left !important;
+}
+
+:host .rsq-loading {
+  display: flex;
+  justify-content: center;
+  padding: 18px;
+}
+
+:host .rsq-spinner {
+  width: 26px;
+  height: 26px;
+  border: 3px solid #476e8a;
+  border-top-color: #76e1ff;
+  border-radius: 50%;
+  animation: rsq-spin .8s linear infinite;
+}
+
+@keyframes rsq-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+:host .rsq-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px !important;
+}
+
+:host .rsq-card {
+  min-width: 0;
+  box-sizing: border-box;
+  container-type: inline-size;
+  padding: 8px !important;
+  border: 2px solid #54d9ff !important;
+  border-radius: 10px !important;
+  background: linear-gradient(160deg, #195473, #0a1f33 82%) !important;
+  box-shadow: inset 0 1px 0 #b9efff3d, 0 3px 0 #07192c;
+}
+
+:host .rsq-stale {
+  border-color: #718a9f !important;
+}
+
+:host .rsq-card-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px;
+  min-height: 26px;
+  margin-bottom: 5px;
+}
+
+:host .rsq-card-head h3 {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  margin: 0 !important;
+  color: #ffffff !important;
+  font-size: clamp(11px, 7.8cqw, 24px) !important;
+  font-weight: 700 !important;
+  line-height: 1.06 !important;
+  text-align: left !important;
+  white-space: nowrap !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:host .rsq-region {
+  display: inline-block;
+  padding: 4px 5px;
+  border: 1px solid #78d6ff;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #23649d, #12385e);
+  color: #e0f6ff !important;
+  font-size: clamp(8px, 5.2cqw, 14px) !important;
+  font-weight: 700 !important;
+  white-space: nowrap;
+  line-height: 1.1;
+}
+
+:host .rsq-reference {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 0;
+  margin: 0 0 7px;
+  padding: 6px 3px;
+  border: 1px solid #3ab8ed;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #0c2f47, #082338);
+  color: #a8e8ff !important;
+  text-align: center;
+  line-height: 1.1 !important;
+}
+
+:host .rsq-reference strong {
+  font-size: clamp(10px, 7.2cqw, 18px) !important;
+  font-weight: 700 !important;
+  color: #e3faff !important;
+  white-space: nowrap;
+}
+
+:host .rsq-levels {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+
+:host .rsq-level {
+  min-width: 0;
+  text-align: center;
+  padding: 9px 1px !important;
+  border: 2px solid var(--rsq-tone);
+  border-radius: 7px;
+  background: var(--rsq-bg);
+  box-shadow: inset 0 1px 0 #ffffff22;
+  color: var(--rsq-tone);
+  font-variant-numeric: tabular-nums;
+}
+
+:host .rsq-850 {
+  --rsq-tone: #9be9ff;
+  --rsq-bg: linear-gradient(160deg, #0a769d, #0a324c);
+}
+
+:host .rsq-500 {
+  --rsq-tone: #e4c9ff;
+  --rsq-bg: linear-gradient(160deg, #7d57c1, #38245f);
+}
+
+:host .rsq-pressure,
+:host .rsq-height {
+  display: block;
+  font-size: clamp(8px, 11.5cqw, 16px) !important;
+  font-weight: 700 !important;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+:host .rsq-level strong {
+  display: block;
+  margin: 7px 0;
+  font-size: clamp(12px, 22cqw, 34px) !important;
+  font-weight: 700 !important;
+  line-height: 1.04 !important;
+  letter-spacing: -.4px;
+  white-space: nowrap !important;
+}
+
+:host .rsq-level small {
+  font-size: .34em !important;
+  margin-left: 0;
+  vertical-align: baseline;
+}
+
+:host .rsq-temp-positive {
+  color: #ffab40 !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
+
+:host .rsq-temp-negative {
+  color: #85dfff !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
+
+:host .rsq-zero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 7px 8px;
+  border: 1px solid #5ad9ff;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #0b2b43, #081f32);
+}
+
+:host .rsq-zero-label {
+  color: #9bdfff !important;
+  font-size: clamp(8px, 6cqw, 14px) !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+:host .rsq-zero-value {
+  color: #dff7ff !important;
+  font-size: clamp(11px, 8.4cqw, 20px) !important;
+  font-weight: 700 !important;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+:host .rsq-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  margin-top: 6px;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  line-height: 1.15;
+  text-align: center;
+  color: #cdeeff !important;
+}
+
+:host .rsq-age {
+  color: #ffdc91;
+  font-weight: 700;
+}
+
+:host .rsq-note,
+:host .rsq-footer {
+  font-size: 13px !important;
+  line-height: 1.4;
+  margin: 12px 0 0;
+  color: #c6deef !important;
+  text-align: left !important;
+}
+
+@media (max-width: 1025px) and (orientation: portrait) {
+  :host .rsq-shell {
+    padding: 10px !important;
+  }
+
+  :host .rsq-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px !important;
+  }
+
+  :host .rsq-header h2 {
+    font-size: clamp(20px, 3.8vw, 32px) !important;
+  }
+
+  :host .rsq-header p,
+  :host .rsq-footer,
+  :host .rsq-note {
+    font-size: 12px !important;
+  }
+
+  :host .rsq-cycle {
+    padding: 5px 7px;
+  }
+
+  :host .rsq-cycle span {
+    font-size: 8px;
+  }
+
+  :host .rsq-cycle strong {
+    font-size: 14px;
+  }
+
+  :host .rsq-card {
+    padding: 5px !important;
+  }
+
+  :host .rsq-card-head {
+    gap: 3px;
+    margin-bottom: 4px;
+  }
+
+  :host .rsq-card-head h3 {
+    font-size: clamp(8px, 8.3cqw, 15px) !important;
+  }
+
+  :host .rsq-region {
+    padding: 3px 3px;
+    font-size: clamp(6px, 4.9cqw, 10px) !important;
+  }
+
+  :host .rsq-reference {
+    margin-bottom: 4px;
+    padding: 4px 1px;
+  }
+
+  :host .rsq-reference strong {
+    font-size: clamp(7px, 6.2cqw, 12px) !important;
+  }
+
+  :host .rsq-level {
+    padding: 6px 1px !important;
+  }
+
+  :host .rsq-pressure,
+  :host .rsq-height {
+    font-size: clamp(6px, 6.2cqw, 10px) !important;
+  }
+
+  :host .rsq-level strong {
+    font-size: clamp(9px, 17cqw, 18px) !important;
+    margin: 4px 0;
+  }
+
+  :host .rsq-zero {
+    gap: 5px;
+    margin-top: 4px;
+    padding: 5px 6px;
+  }
+
+  :host .rsq-zero-label {
+    font-size: clamp(6px, 5.4cqw, 9px) !important;
+  }
+
+  :host .rsq-zero-value {
+    font-size: clamp(8px, 6.9cqw, 13px) !important;
+  }
+
+  :host .rsq-meta {
+    margin-top: 4px;
+    font-size: 8px !important;
+  }
+}
+
+@media (max-width: 700px) {
+  :host .rsq-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  :host .rsq-header {
+    gap: 4px;
+  }
+
+  :host .rsq-header p {
+    font-size: 11px !important;
+  }
+
+  :host .rsq-grid {
+    gap: 5px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host .rsq-spinner {
+    animation: none;
+  }
+}
+
+/* V1.7 — display unico, gerarchia visiva e fascia zero termico. */
+:host .rsq-card {
+  padding: 10px !important;
+  border: 1px solid #4bb9e7 !important;
+  background: linear-gradient(155deg,#173e57,#081d30 85%) !important;
+}
+:host .rsq-card-head { min-height: 24px; margin-bottom: 4px; }
+:host .rsq-name-space { min-width: 0; container-type: inline-size; }
+:host .rsq-card-head h3 {
+  font-size: min(25px,calc(100cqw / var(--nome-em,14))) !important;
+  white-space: nowrap !important; text-overflow: clip; overflow: visible;
+}
+:host .rsq-reference {
+  border: 0; background: transparent; padding: 4px 0 9px;
+  margin: 0; box-shadow: none;
+}
+:host .rsq-reference strong { font-size: min(18px,8cqw) !important; color: #b6d8ec !important; }
+:host .rsq-levels {
+  gap: 0; border-radius: 7px; overflow: hidden;
+  background: #0a233a;
+}
+:host .rsq-level {
+  border: 0; border-radius: 0; box-shadow: none;
+  padding: 12px 1px !important; container-type: inline-size;
+}
+:host .rsq-850 { --rsq-bg: linear-gradient(160deg,#12435b,#102c43); }
+:host .rsq-500 { --rsq-bg: linear-gradient(160deg,#40345e,#24243e); border-left: 1px solid #7691b340; }
+:host .rsq-pressure, :host .rsq-height { font-size: min(18px,17cqw) !important; }
+:host .rsq-level strong {
+  font-size: min(42px,29cqw) !important; margin: 9px 0;
+  letter-spacing: -.3px; font-weight: 700 !important;
+  text-shadow: none !important;
+}
+:host .rsq-level strong.rsq-temp-positive { color: #FFAB40 !important; }
+:host .rsq-level strong.rsq-temp-negative { color: #85DFFF !important; }
+:host .rsq-level small { color: inherit !important; text-shadow: none !important; }
+:host .rsq-zero {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 4px; margin-top: 9px; padding: 9px 2px;
+  border: 0; border-top: 2px solid #50d7bb;
+  border-radius: 0 0 6px 6px;
+  background: linear-gradient(180deg,#12433f,#0a2d32);
+  text-align: center;
+}
+:host .rsq-zero-label {
+  color: #a5e9d8 !important; font-size: min(15px,7.8cqw) !important;
+  white-space: nowrap; letter-spacing: .3px;
+}
+:host .rsq-zero-value {
+  font-size: min(32px,15cqw) !important; color: #d3fff2 !important;
+  font-variant-numeric: tabular-nums; font-weight: 700 !important; text-shadow: none !important;
+}
+:host .rsq-cycle strong {
+  font-family: Consolas,'Courier New',monospace !important;
+  font-size: clamp(20px,4.4cqw,42px) !important;
+  text-shadow: none !important;
+}
+@media (max-width:1025px) and (orientation:portrait) {
+  :host .rsq-card { padding: 5px !important; }
+  :host .rsq-level { padding: 8px 1px !important; }
+  :host .rsq-zero { margin-top: 6px; padding: 6px 1px; gap: 3px; }
+}
+@container (max-width:100px) {
+  :host .rsq-card-head { grid-template-columns: minmax(0,1fr); gap: 2px; }
+  :host .rsq-region { justify-self: end; padding: 2px 3px; }
+  :host .rsq-reference strong { font-size: min(12px,7.8cqw) !important; }
+  :host .rsq-level strong { margin: 5px 0; letter-spacing: -.1px; }
+}
+
+
+/* V1.8 — griglia geografica, senza alterare il layout nazionale. */
+:host .rsq-grid.rsq-grid-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+:host .rsq-grid.rsq-grid-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+:host .rsq-grid-single .rsq-measurements {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 0;
+  border-radius: 7px;
+  overflow: hidden;
+}
+:host .rsq-grid-single .rsq-levels { border-radius: 0; }
+:host .rsq-grid-single .rsq-zero {
+  margin: 0;
+  border-top: 0;
+  border-left: 1px solid #7691b340;
+  border-radius: 0;
+  justify-content: center;
+  container-type: inline-size;
+  min-width: 0;
+  padding: 9px 2px;
+}
+:host .rsq-grid-single .rsq-zero-value { font-size: min(42px, 22cqw) !important; }
+:host .rsq-grid-single .rsq-zero-label { font-size: min(18px, 12cqw) !important; }
+:host .rsq-grid-single .rsq-reference strong { font-size: min(22px, 5cqw) !important; }
+@media (max-width: 1025px) and (orientation: portrait) {
+  :host .rsq-grid-single .rsq-measurements { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  :host .rsq-grid-single .rsq-zero { padding: 8px 1px; }
+}
+
+/* V1.10 — comando principale a tutta larghezza, aperto di default. */
+:host .rsq-expandable > summary.rsq-header {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+:host .rsq-expandable > summary::-webkit-details-marker { display: none; }
+:host .rsq-expandable > summary::marker { content: ''; }
+:host .rsq-expandable > summary:focus-visible { outline: 3px solid #85dfff; outline-offset: 4px; border-radius: 6px; }
+:host .rsq-heading { min-width: 0; }
+:host .rsq-extra {
+  display: block; color: #a4dff5; font-size: 13px;
+  font-weight: 700; letter-spacing: 1px; margin-bottom: 5px;
+}
+:host .rsq-toggle {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 76px;
+  padding: 12px 18px;
+  box-sizing: border-box;
+  border: 2px solid #80e5ff;
+  border-radius: 9px;
+  background: linear-gradient(180deg,#217fa6,#125576);
+  box-shadow: inset 0 1px 0 #b6f0ff66, 0 3px 0 #062035;
+  color: #fff;
+  text-align: center;
+  font-weight: 700;
+}
+:host .rsq-toggle-copy, :host .rsq-toggle-open, :host .rsq-toggle-closed { display: block; min-width: 0; }
+:host .rsq-toggle-title {
+  display: block; font-size: clamp(14px, 3.2cqw, 25px) !important;
+  line-height: 1.15; font-weight: 700 !important; color: #fff;
+}
+:host .rsq-toggle-description {
+  display: block; margin-top: 5px; font-size: clamp(11px, 2cqw, 19px) !important;
+  line-height: 1.25; color: #d7f4ff; font-weight: 700;
+}
+:host .rsq-toggle-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; font-size: 30px; line-height: 1;
+  border: 1px solid #a3eaff; border-radius: 7px; background: #103f5b;
+}
+:host .rsq-chevron {
+  display: block; width: 15px; height: 15px;
+  border-right: 3px solid currentColor; border-bottom: 3px solid currentColor;
+  transform: rotate(45deg); margin: 0 5px 6px;
+}
+:host .rsq-expandable[open] .rsq-chevron { transform: rotate(225deg); margin: 6px 5px 0; }
+:host .rsq-expandable[open] .rsq-toggle-closed,
+:host .rsq-expandable:not([open]) .rsq-toggle-open { display: none; }
+:host .rsq-expandable:not([open]) > summary.rsq-header { margin-bottom: 0; }
+:host .rsq-expandable:not([open]) .rsq-toggle { background: linear-gradient(180deg,#2692bc,#13688d); }
+:host .rsq-expandable > summary:hover .rsq-toggle { background: #237fa5; }
+@media (max-width: 1025px) and (orientation: portrait) {
+  :host .rsq-expandable > summary.rsq-header { gap: 8px; }
+  :host .rsq-extra { font-size: 10px; letter-spacing: .5px; }
+  :host .rsq-toggle { min-height: 58px; padding: 8px 10px; gap: 8px; }
+  :host .rsq-toggle-icon { width: 30px; height: 30px; font-size: 23px; }
+  :host .rsq-chevron { width: 11px; height: 11px; }
+}
+@media (max-width: 520px) {
+  :host .rsq-expandable > summary.rsq-header { grid-template-columns: minmax(0,1fr) auto; }
+  :host .rsq-heading h2 { font-size: clamp(14px,4vw,20px) !important; overflow-wrap: normal; }
+  :host .rsq-heading p { font-size: 11px !important; }
+  :host .rsq-toggle { gap: 6px; padding: 8px 7px; }
+  :host .rsq-toggle-title { font-size: clamp(12px,3.8vw,17px) !important; }
+  :host .rsq-toggle-description { font-size: 10px !important; }
+  :host .rsq-cycle { max-width: 100%; }
+  :host .rsq-cycle strong { font-size: clamp(16px,4.4vw,22px) !important; }
+  :host .rsq-cycle small { font-size: 12px; }
+}
+
+/* Fonte e riferimento centralizzato: nessuna pressione stimata. */
+:host .rsq-meta { overflow-wrap: anywhere; }
+:host .rsq-meta span { white-space: normal; }
+
+/* V2.5 — smartphone: due schede per riga, senza ridurre il caso regionale singolo. */
+@media (max-width: 700px) {
+  :host .rsq-grid:not(.rsq-grid-single) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+/* V2.5.1 — messaggi di stato leggibili anche in caso di errore. */
+:host .rsq-shell > .rsq-note {
+  display: block;
+  box-sizing: border-box;
+  font-size: clamp(16px, 2.8cqw, 21px) !important;
+  line-height: 1.45 !important;
+  font-weight: 700 !important;
+  margin: 14px 0 0 !important;
+  padding: 14px 16px !important;
+  border: 1px solid #65cdeb90;
+  border-radius: 8px;
+  background: #123b50 !important;
+  color: #e5f5ff !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+:host .rsq-shell > .rsq-note[role="status"] {
+  border-color: #e8ba70;
+  background: #493a22 !important;
+  color: #ffe4a3 !important;
+}
+:host .rsq-shell > .rsq-footer {
+  display: block;
+  font-size: clamp(14px, 2.2cqw, 17px) !important;
+  line-height: 1.5 !important;
+  margin: 12px 0 0 !important;
+  padding: 8px 2px 2px !important;
+  color: #c6deef !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1025px) and (orientation: portrait) {
+  :host .rsq-shell > .rsq-note {
+    font-size: 16px !important;
+    padding: 12px !important;
+  }
+  :host .rsq-shell > .rsq-footer { font-size: 14px !important; }
+}

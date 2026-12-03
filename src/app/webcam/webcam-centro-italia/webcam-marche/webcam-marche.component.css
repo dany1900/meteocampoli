@@ -1,0 +1,10 @@
+/* METEO CAMPOLI - WEBCAM MARCHE
+   Grafica centralizzata nel componente condiviso
+   radiosondaggi-sintesi.component.css
+*/
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}

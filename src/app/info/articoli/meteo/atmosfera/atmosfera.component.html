@@ -1,13 +1,14 @@
-<h1 class="header-macro-section">
-  <button class="btn btn-primary button-indietro" title="Indietro" (click)="indietro()">&laquo; ARTICOLI</button>
-  <p>Atmosfera</p>
-</h1>
-<br>
-<br>
-<h2>Contenuto disponibile a breve</h2>
-<!--
-<button class="btn btn-primary button-indietro" title="Indietro" (click)="indietro()" aria-label="bottone-indietro">
-  &laquo; INDIETRO
-</button>
--->
-
+<article class="mc-detail-page">
+  <header class="mc-detail-header">
+    <button type="button" class="mc-detail-back" (click)="indietro()">&laquo; ARTICOLI</button>
+    <h1 class="header-macro-section">Atmosfera</h1>
+  </header>
+  <section class="mc-detail-section mc-detail-pending">
+    <span class="mc-detail-symbol" aria-hidden="true">…</span>
+    <h2>Contenuto in preparazione</h2>
+    <p>L’articolo sarà disponibile a breve.</p>
+  </section>
+  <footer class="mc-detail-footer">
+    <button type="button" class="mc-detail-back" (click)="indietro()">&laquo; INDIETRO</button>
+  </footer>
+</article>

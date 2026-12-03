@@ -1,80 +1,62 @@
-import {Component, OnInit} from '@angular/core';
-import {Router} from '@angular/router';
-import {UtiliyService} from '../../service/utiliy.service';
-
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Router, NavigationEnd } from '@angular/router';
+import { Subscription } from 'rxjs';
+import { filter } from 'rxjs/operators';
+import { UtiliyService } from '../../service/utiliy.service';
 
 @Component({
   selector: 'tab-riepilogo',
   templateUrl: './tab-riepilogo.component.html',
   styleUrls: ['./tab-riepilogo.component.css']
 })
-export class TabRiepilogoComponent implements OnInit {
-
-  id: number;
+export class TabRiepilogoComponent implements OnInit, OnDestroy {
+  id = 0;
   pathStazioneTreo = '/riepilogo';
   pathStazionePrato = '/riepilogo/stazione-prato';
   pathStazioneCicerone = '/riepilogo/stazione-cicerone';
   pathStazioneSanPancrazio = '/riepilogo/stazione-san-pancrazio';
   paramTab: string;
   pathGlobale: string;
+  private routerSubscription: Subscription;
 
   constructor(private router: Router, public utility: UtiliyService) {
-    this.paramTab = this.router.url;
-    switch (this.paramTab) {
-      case this.pathStazioneTreo:
-        this.id = 0;
-        this.pathGlobale = this.pathStazioneTreo;
-        this.utility.titleMatTab = 'Riepilogo Stazione Meteo Campoli Via treo - 500mt';
-        break;
-      case this.pathStazionePrato:
-        this.id = 1;
-        this.pathGlobale = this.pathStazionePrato;
-        this.utility.titleMatTab = 'Riepilogo Stazione Meteo Campoli Loc Prato - 587mt';
-        break;
-      case this.pathStazioneCicerone:
-        this.id = 2;
-        this.pathGlobale = this.pathStazioneCicerone;
-        this.utility.titleMatTab = 'Riepilogo Stazione Meteo Campoli Loc Cicerone - 900mt';
-        break;
-      case this.pathStazioneSanPancrazio:
-        this.id = 3;
-        this.pathGlobale = this.pathStazioneSanPancrazio;
-        this.utility.titleMatTab = 'Riepilogo Stazione Meteo Campoli Loc San Pancrazio - 680mt';
-        break;
-      default:
-        this.pathGlobale = this.pathStazioneTreo;
-        this.utility.titleMatTab = 'Riepilogo Stazione Meteo Campoli Via treo - 500mt';
-        this.id = 0;
-        break;
-    }
-    this.router.navigate([this.pathGlobale]);
+    this.sincronizzaTab(this.router.url);
   }
-
-  ngOnInit() {
+  private get configurazioneTab() {
+    return [
+      {path: this.pathStazioneTreo, titolo: 'Archivio Meteo – Via Treo'},
+      {path: this.pathStazionePrato, titolo: 'Archivio Meteo – Loc. Prato'},
+      {path: this.pathStazioneCicerone, titolo: 'Archivio Meteo – Cicerone'},
+      {path: this.pathStazioneSanPancrazio, titolo: 'Archivio Meteo – San Pancrazio'}
+    ];
   }
-
-  tabSelectionChanged(event) {
-    if (event === 0) {
-      this.router.navigate([this.pathStazioneTreo]);
-    } else if (event === 1) {
-      this.router.navigate([this.pathStazionePrato]);
-    } else if (event === 2) {
-      this.router.navigate([this.pathStazioneCicerone]);
-    } else if (event === 3) {
-      this.router.navigate([this.pathStazioneSanPancrazio]);
-    }
+  ngOnInit(): void {
+    this.routerSubscription = this.router.events.pipe(
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd)
+    ).subscribe(event => {
+      const percorso = event.urlAfterRedirects.split('?')[0].split('#')[0];
+      if (this.configurazioneTab.some(tab => tab.path === percorso)) {
+        this.sincronizzaTab(percorso);
+      }
+    });
   }
-
-
-  tabSelectionTabs(event) {
-    if (event === 0) {
-      this.router.navigate([this.pathStazioneTreo]);
-    } else if (event === 1) {
-      this.router.navigate([this.pathStazionePrato]);
-    } else if (event === 2) {
-      this.router.navigate([this.pathStazioneCicerone]);
-    } else if (event === 3) {
-      this.router.navigate([this.pathStazioneSanPancrazio]);
-    }
+  private sincronizzaTab(url: string): void {
+    this.paramTab = url.split('?')[0].split('#')[0];
+    const indice = this.configurazioneTab.findIndex(tab => tab.path === this.paramTab);
+    this.id = indice >= 0 ? indice : 0;
+    const tab = this.configurazioneTab[this.id];
+    this.pathGlobale = tab.path;
+    this.utility.titleMatTab = tab.titolo;
   }
+  tabSelectionChanged(event: number): void {
+    const tab = this.configurazioneTab[event];
+    if (!tab) { return; }
+    this.id = event;
+    this.paramTab = tab.path;
+    this.pathGlobale = tab.path;
+    this.utility.titleMatTab = tab.titolo;
+    if (this.router.url !== tab.path) { this.router.navigateByUrl(tab.path); }
+  }
+  tabSelectionTabs(event: number): void { this.tabSelectionChanged(event); }
+  ngOnDestroy(): void { if (this.routerSubscription) { this.routerSubscription.unsubscribe(); } }
 }

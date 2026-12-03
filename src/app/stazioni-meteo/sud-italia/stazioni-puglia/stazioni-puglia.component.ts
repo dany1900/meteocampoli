@@ -7,6 +7,7 @@ import { SEOService } from '../../../service/seoservice.service';
 import { UtiliyService } from '../../../service/utiliy.service';
 import { StazioneMeteoSticker, StazioniMeteoRisposta } from '../../../shared/sticker-meteo/sticker-meteo.model';
 import { METEONETWORK_STAZIONI, nomeStazioneMeteoNetwork } from '../../../shared/sticker-meteo/meteonetwork-stazioni.mapping';
+import { provinciaDpcnPuglia } from '../../italia-meteo/puglia-dpcn.mapping';
 import { provinciaComuneMNW } from '../../italia-meteo/meteonetwork-province.mapping';
 import { codiceProvinciaItalia, provinceDellaRegione } from '../../italia-meteo/province-italia.mapping';
 
@@ -106,6 +107,9 @@ export class StazioniPugliaComponent implements OnInit, OnDestroy {
     comune: string;
     provincia: string;
   }> = {
+    pgl249: { nome: "Contrada San Biagio - Putignano", comune: "Putignano", provincia: "BA" },
+    pgl349: { nome: "Via Castellaneta - Noci", comune: "Noci", provincia: "BA" },
+    pgl105: { nome: "Quartiere Sant’Elia - Brindisi", comune: "Brindisi", provincia: "BR" },
     pgl350: { nome: 'San Michele Salentino', comune: 'San Michele Salentino', provincia: 'BR' },
     pgl309: { nome: 'Matino', comune: 'Matino', provincia: 'LE' },
     pgl332: { nome: 'Foggia Ovest', comune: 'Foggia', provincia: 'FG' }
@@ -116,156 +120,10 @@ export class StazioniPugliaComponent implements OnInit, OnDestroy {
    * Associazioni per nome ESATTO normalizzato (non per sottostringa).
    * Non sostituisce una provincia gia valida restituita dal backend.
    */
-  private readonly provinceStazioniDpcn: Record<string, string> = {
-    // FG
-    'ortodizolfo': 'FG',
-    'anzanodipuglia': 'FG',
-    'monteleonedipuglia': 'FG',
-    'boscoumbra': 'FG',
-    'panni': 'FG',
-    'montesangelo': 'FG',
-    'faeto': 'FG',
-    'alberona': 'FG',
-    'orsaradipuglia': 'FG',
-    'poggioimperiale': 'FG',
-    'rocchettasantantonio': 'FG',
-    'volturino': 'FG',
-    'sagatadipuglia': 'FG',
-    'bovino': 'FG',
-    'volturaraappula': 'FG',
-    'celenzavalfortore': 'FG',
-    'carlantino': 'FG',
-    'smarcoinlamis': 'FG',
-    'sgiovannirotondo': 'FG',
-    'biccari': 'FG',
-    'deliceto': 'FG',
-    'vicodelgargano': 'FG',
-    'pietramontecorvino': 'FG',
-    'candela': 'FG',
-    'ascolisatriano': 'FG',
-    'troia': 'FG',
-    'cerignola': 'FG',
-    'tertiveri': 'FG',
-    'castellucciodeisauri': 'FG',
-    'borgoliberta': 'FG',
-    'lucera': 'FG',
-    'serracapriola': 'FG',
-    'sannicandrogarganico': 'FG',
-    'cagnanovarano': 'FG',
-    'digacelone': 'FG',
-    'torremaggiore': 'FG',
-    'foggiaistitutoagrario': 'FG',
-    'ssevero': 'FG',
-    'foggiaosservatorio': 'FG',
-    'ortanova': 'FG',
-    'torrentesaccionesp142': 'FG',
-    'fonterosa': 'FG',
-    'fiumefortoreaponteripalta': 'FG',
-    'vieste': 'FG',
-    'lesina': 'FG',
-    'manfredoniabs': 'FG',
-    'arpinova': 'FG',
-    'casalnuovomonterotaro': 'FG',
-    'salsola': 'FG',
-    'carpino': 'FG',
-    'peschici': 'FG',
-    'rodigarganico': 'FG',
-    // BT
-    'minervinomurge': 'BT',
-    'casteldelmonte': 'BT',
-    'spinazzola': 'BT',
-    'andria': 'BT',
-    'canosadipuglia': 'BT',
-    'bisceglie': 'BT',
-    'barletta': 'BT',
-    'loconia': 'BT',
-    'digalocone': 'BT',
-    'fofanto': 'BT',
-    'ssamueledicafiero': 'BT', // F. Ofanto - S. Samuele di Cafiero, San Ferdinando di Puglia
-    'massschiara': 'BT', // Mass. S. Chiara, Trinitapoli
-    // BA
-    'santeramoincolle': 'BA',
-    'altamura': 'BA',
-    'mercadante': 'BA',
-    'noci': 'BA',
-    'locorotondo': 'BA',
-    'quasano': 'BA',
-    'gioiadelcolle': 'BA',
-    'cassanomurge': 'BA',
-    'castellanagrotte': 'BA',
-    'ruvodipuglia': 'BA',
-    'corato': 'BA',
-    'casamassima': 'BA',
-    'turi': 'BA',
-    'conversano': 'BA',
-    'grumoappula': 'BA',
-    'adelfia': 'BA',
-    'bitonto': 'BA',
-    'baricampus': 'BA',
-    'giovinazzo': 'BA',
-    'bariosservatorio': 'BA',
-    'bariufficioidrografico': 'BA',
-    'gravinainpuglia': 'BA',
-    'monopoli': 'BA',
-    'polignano': 'BA',
-    'acquavivadellefonti': 'BA',
-    // TA
-    'martinafranca': 'TA',
-    'mottola': 'TA',
-    'crispiano': 'TA',
-    'ginosa': 'TA',
-    'grottaglie': 'TA',
-    'manduria': 'TA',
-    'massafra': 'TA',
-    'avetrana': 'TA',
-    'lizzano': 'TA',
-    'palagiano': 'TA',
-    'talsano': 'TA',
-    'taranto': 'TA',
-    'sgjonico': 'TA',
-    'ginosamarina': 'TA',
-    'laterza': 'TA',
-    'montemesola': 'TA',
-    'palagianello': 'TA',
-    'polibasedetaranto': 'TA',
-    'statte': 'TA',
-    // BR
-    'cegliemessapica': 'BR',
-    'ostuni': 'BR',
-    'fasano': 'BR',
-    'latiano': 'BR',
-    'svitodeinormanni': 'BR',
-    'cellinosmarco': 'BR',
-    'sanpancraziosalentino': 'BR',
-    'brindisi': 'BR',
-    'spietrovernotico': 'BR',
-    // LE
-    'collepasso': 'LE',
-    'ruffano': 'LE',
-    'presicce': 'LE',
-    'coriglianodotranto': 'LE',
-    'vignacastrisi': 'LE',
-    'minervinodilecce': 'LE',
-    'maglie': 'LE',
-    'galatina': 'LE',
-    'massmonteruga': 'LE',
-    'lecce': 'LE',
-    'nardo': 'LE',
-    'melendugno': 'LE',
-    'copertino': 'LE',
-    'novoli': 'LE',
-    'otranto': 'LE',
-    'smdileuca': 'LE',
-    'alessano': 'LE'
-  };
+
 
   private provinciaDaNomeDpcn(s: Stazione): string | null {
-    const nomi = [s.nome, s.comune];
-    for (const nome of nomi) {
-      const codice = this.provinceStazioniDpcn[this.normalizza(nome)];
-      if (codice) return codice;
-    }
-    return null;
+    return provinciaDpcnPuglia(s.nome, s.comune);
   }
 
   private adatta(s: Stazione, rete: 'mnw' | 'dpcn'): Stazione | null {

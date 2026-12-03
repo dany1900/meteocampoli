@@ -1,4 +1,3 @@
-
 /* STAZIONI METEO - STILI CONDIVISI */
 @import './stazioni-meteo-live.css';
 
@@ -1638,5 +1637,1282 @@ and (orientation: portrait) {
   h2.title-micro-section {
     font-size: 36px !important;
   }
+}
+
+/* =========================================================
+   METEO CAMPOLI · BLUE STEEL NAVIGATION V1.0
+   Titoli globali e tab Angular Material legacy.
+   Nessuna modifica allo zoom o ai contenuti dei tab.
+   ========================================================= */
+:root {
+  --mc-nav-bg: #14283d;
+  --mc-nav-panel: #294960;
+  --mc-nav-line: #729bb8;
+  --mc-nav-accent: #9ce4ff;
+  --mc-nav-text: #e0f1fc;
+  --mc-nav-title-size: 33px;
+  --mc-nav-section-size: 26px;
+  --mc-nav-tab-size: 21px;
+}
+
+/* Titolo principale: cornice HUD, senza aggiungere testo. */
+html body .header-macro-section {
+  box-sizing: border-box;
+  width: 96%;
+  max-width: 1440px;
+  margin: 20px auto 24px;
+  padding: 14px 20px 17px;
+  text-align: center !important;
+  font-size: var(--mc-nav-title-size) !important;
+  font-weight: 800 !important;
+  font-style: normal !important;
+  line-height: 1.3 !important;
+  color: #f0fbff !important;
+  background: linear-gradient(90deg, transparent, #9ce4ff, transparent) center bottom 5px / 42% 2px no-repeat,
+  linear-gradient(145deg, #14283d, #294960 50%, #14283d) !important;
+  border: 1px solid var(--mc-nav-line) !important;
+  border-radius: 9px;
+  box-shadow: inset 0 1px 0 #9ce4ff35, 0 4px 12px #10283e30 !important;
+  text-shadow: 0 1px 5px #071725 !important;
+  overflow-wrap: anywhere;
+}
+
+/* Titoli secondari: gerarchia più leggera rispetto alla testata. */
+html body .title-micro-section {
+  box-sizing: border-box;
+  width: 96%;
+  max-width: 1440px;
+  margin: 20px auto 24px;
+  padding: 9px 14px;
+  text-align: center !important;
+  font-size: var(--mc-nav-section-size) !important;
+  font-weight: 700 !important;
+  font-style: normal !important;
+  line-height: 1.3;
+  color: #e6f5ff !important;
+  background: linear-gradient(110deg, #1c3851, #294960, #1c3851) !important;
+  border: 1px solid var(--mc-nav-line) !important;
+  border-radius: 7px;
+  box-shadow: inset 0 -2px 0 #79c9ec70 !important;
+  text-shadow: none !important;
+  overflow-wrap: anywhere;
+}
+
+/* I due livelli di tab usano la stessa palette.
+   Manteniamo il layout e la paginazione Angular Material esistenti. */
+html body .mat-tab-group > .mat-tab-header {
+  box-sizing: border-box;
+  max-width: 98%;
+  background: linear-gradient(155deg, #294960, #14283d) !important;
+  border: 2px solid var(--mc-nav-line) !important;
+  border-radius: 10px !important;
+  box-shadow: inset 0 0 12px #07172550, 0 4px 10px #10283e30;
+}
+
+html body .mat-tab-group > .mat-tab-header .mat-tab-label {
+  background: linear-gradient(180deg, #39566d, #233e54);
+  border: 1px solid #668ca5;
+  border-radius: 5px;
+  color: var(--mc-nav-text);
+  opacity: 1 !important;
+  transition: background .16s ease, box-shadow .16s ease;
+}
+
+html body .mat-tab-group > .mat-tab-header .mat-tab-label .mat-tab-label-content {
+  color: var(--mc-nav-text) !important;
+  font-size: var(--mc-nav-tab-size) !important;
+  font-weight: 700;
+  margin-left: 0 !important;
+}
+
+html body .mat-tab-group > .mat-tab-header .mat-tab-label.mat-tab-label-active {
+  background: linear-gradient(180deg, #e1f7ff, #8ed9f3) !important;
+  border-color: #c5f5ff;
+  box-shadow: inset 0 0 8px #43eaff30, 0 0 8px #43eaff35;
+}
+
+html body .mat-tab-group > .mat-tab-header .mat-tab-label.mat-tab-label-active .mat-tab-label-content {
+  color: #10334b !important;
+}
+
+html body .mat-tab-group > .mat-tab-header .mat-ink-bar {
+  background: linear-gradient(90deg, transparent, #9ce4ff, transparent) !important;
+  height: 4px;
+  margin-left: 0;
+}
+
+html body .mat-tab-group > .mat-tab-header .mat-tab-header-pagination-chevron {
+  border-color: var(--mc-nav-accent);
+}
+
+@media (hover: hover) {
+  html body .mat-tab-group > .mat-tab-header .mat-tab-label:not(.mat-tab-disabled):not(.mat-tab-label-active):hover {
+    background: #355a73;
+    border-color: #9ce4ff;
+  }
+}
+html body .mat-tab-group > .mat-tab-header .mat-tab-label:focus-visible {
+  outline: 2px solid #9ce4ff;
+  outline-offset: -3px;
+}
+html body .mat-tab-group > .mat-tab-header .mat-tab-label.mat-tab-disabled {
+  opacity: .5 !important;
+}
+
+/* Stesse dimensioni effettive dei titoli globali originali. */
+@media screen and (max-width: 1025px) and (orientation: portrait) {
+  :root {
+    --mc-nav-title-size: 36px;
+    --mc-nav-section-size: 36px;
+    --mc-nav-tab-size: 28px;
+  }
+  html body .header-macro-section {
+    width: 98%;
+    padding: 12px 10px 16px;
+  }
+  html body .title-micro-section {
+    width: 98%;
+    padding: 8px 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .mat-tab-group > .mat-tab-header .mat-tab-label { transition: none; }
+}
+
+/* =========================================================
+   METEO CAMPOLI · NAVIGATION PANEL V3
+   Solo pagine con classe mc-navigation-panel.
+   I contenuti dei tab rimangono nel normale flusso Angular.
+   ========================================================= */
+.mc-navigation-panel {
+  --mc-w-nav-width: 96%;
+  --mc-w-nav-max: 1440px;
+  --mc-w-nav-title: 33px;
+  --mc-w-nav-label: 21px;
+  --mc-w-nav-height: 48px;
+  --mc-w-nav-padding: 10px;
+  --mc-w-nav-bg: #14283d;
+  --mc-w-nav-border: #729bb8;
+  --mc-w-nav-accent: #9ce4ff;
+  width: 100%;
+  min-width: 0;
+  margin: 20px auto 0;
+  text-align: center;
+}
+
+/* Testata e barra principale: superfici contigue. */
+html body .mc-navigation-panel > h1.header-macro-section {
+  width: var(--mc-w-nav-width);
+  max-width: var(--mc-w-nav-max);
+  box-sizing: border-box;
+  margin: 0 auto !important;
+  padding: 18px 12px 14px;
+  font-size: var(--mc-w-nav-title) !important;
+  font-style: normal !important;
+  color: #f0fbff !important;
+  background: linear-gradient(155deg, #203e56, #14283d) !important;
+  border: 1px solid var(--mc-w-nav-border) !important;
+  border-bottom: 0 !important;
+  border-radius: 12px 12px 0 0;
+  box-shadow: none !important;
+  text-shadow: 0 0 12px #9ce4ff25;
+}
+
+html body .mc-navigation-panel mat-tab-group > .mat-tab-header {
+  display: inline-flex !important;
+  vertical-align: top;
+  width: var(--mc-w-nav-width);
+  max-width: var(--mc-w-nav-max);
+  height: auto !important;
+  min-height: 0;
+  box-sizing: border-box;
+  margin: 0 auto !important;
+  padding: var(--mc-w-nav-padding);
+  background: var(--mc-w-nav-bg) !important;
+  border: 1px solid var(--mc-w-nav-border) !important;
+  border-radius: 0 0 12px 12px !important;
+  box-shadow: none;
+}
+
+html body .mc-navigation-panel .mc-navigation-tabs > .mat-tab-header {
+  border-top: 0 !important;
+}
+
+/* Mantiene la paginazione nativa Material per i tab molto numerosi. */
+html body .mc-navigation-panel .mat-tab-header .mat-tab-labels {
+  display: flex !important;
+  gap: 5px;
+}
+html body .mc-navigation-panel .mat-tab-header .mat-tab-label {
+  display: inline-flex !important;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  height: var(--mc-w-nav-height) !important;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 14px;
+  border-radius: 5px;
+}
+html body .mc-navigation-panel .mat-tab-label .mat-tab-label-content {
+  font-size: var(--mc-w-nav-label) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.15;
+}
+html body .mc-navigation-panel .mat-tab-header .mat-ink-bar {
+  height: 3px;
+  margin-left: 0;
+}
+
+/* Unisce visivamente anche il secondo livello, quando presente.
+   Non assegna sfondo al corpo dei tab o alla dashboard. */
+html body .mc-navigation-panel .mc-navigation-tabs:has(> .mat-tab-body-wrapper > .mat-tab-body-active mat-tab-group) > .mat-tab-header {
+  border-radius: 0 !important;
+  border-bottom: 0 !important;
+}
+html body .mc-navigation-panel .mc-navigation-tabs > .mat-tab-body-wrapper > .mat-tab-body-active > .mat-tab-body-content {
+  margin-top: 0;
+}
+.mc-navigation-panel .mc-navigation-tabs > .mat-tab-body-wrapper > .mat-tab-body-active > .mat-tab-body-content > :is(tab-centro-webcam, tab-nord-webcam, tab-sud-webcam, tab-isole-webcam, tab-centro-stazioni, tab-nord-stazioni, tab-sud-stazioni, tab-isole-stazioni, tab-satellite-sud, tab-satellite-estero) > br:first-child {
+  display: none;
+}
+html body .mc-navigation-panel .mc-navigation-tabs mat-tab-group > .mat-tab-header {
+  border-top: 1px solid #416780 !important;
+  padding-top: 8px;
+  background: linear-gradient(180deg, #14283d, #1c3851) !important;
+}
+
+@media screen and (max-width: 1025px) and (orientation: portrait) {
+  .mc-navigation-panel {
+    --mc-w-nav-width: 98%;
+    --mc-w-nav-title: 36px;
+    --mc-w-nav-label: 28px;
+    --mc-w-nav-height: 58px;
+    --mc-w-nav-padding: 8px;
+  }
+  html body .mc-navigation-panel .mat-tab-header .mat-tab-label {
+    padding-inline: 8px;
+  }
+}
+
+
+/* V3 · FINITURA BLUE STEEL HUD */
+.mc-navigation-panel {
+  --mc-nav-hud-bg: #14283d;
+  --mc-nav-hud-edge: #729bb8;
+  --mc-nav-hud-light: #9ce4ff;
+  --mc-nav-hud-kicker: 15px;
+  --mc-nav-hud-gap: 6px;
+  --mc-nav-hud-help: 21px;
+  margin-top: 20px;
+}
+html body .mc-navigation-panel > h1.header-macro-section {
+  position: relative;
+  padding: 38px 16px 18px;
+  background: radial-gradient(ellipse at 50% 0, #36668170, transparent 70%), linear-gradient(155deg, #203e56, #14283d) !important;
+  border-color: var(--mc-nav-hud-edge) !important;
+  border-radius: 12px 12px 0 0;
+  box-shadow: inset 0 3px 0 #83d9ff90 !important;
+}
+html body .mc-navigation-panel > h1.header-macro-section::before {
+  content: attr(data-navigation-label);
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  color: var(--mc-nav-hud-light);
+  font-size: var(--mc-nav-hud-kicker);
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  line-height: 1.2;
+}
+html body .mc-navigation-panel > .mc-navigation-help {
+  box-sizing: border-box;
+  width: var(--mc-w-nav-width);
+  max-width: var(--mc-w-nav-max);
+  margin: 0 auto !important;
+  padding: 0 12px 12px;
+  color: #c3deef;
+  background: #14283d;
+  border-inline: 1px solid var(--mc-nav-hud-edge);
+  font-size: var(--mc-nav-hud-help);
+  font-weight: 600;
+  line-height: 1.35;
+}
+html body .mc-navigation-panel mat-tab-group > .mat-tab-header {
+  padding: 10px;
+  background: linear-gradient(180deg, #14283d, #1c3851) !important;
+  border-color: var(--mc-nav-hud-edge) !important;
+}
+html body .mc-navigation-panel .mat-tab-header .mat-tab-labels {
+  gap: var(--mc-nav-hud-gap);
+}
+html body .mc-navigation-panel .mat-tab-header .mat-tab-label {
+  position: relative;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #395b72, #233e54);
+  box-shadow: inset 0 1px 0 #b5efff24;
+}
+html body .mc-navigation-panel .mat-tab-header .mat-tab-label.mat-tab-label-active {
+  background: linear-gradient(180deg, #e1f7ff, #8ed9f3) !important;
+  box-shadow: inset 0 -4px 0 #53b9e3, 0 0 12px #65d8ff40;
+}
+html body .mc-navigation-panel .mat-tab-header .mat-ink-bar {
+  opacity: 0;
+}
+/* Solo navigazione senza titolo: statistiche. */
+html body .mc-navigation-panel.mc-navigation-no-title .mc-navigation-tabs > .mat-tab-header {
+  border-top: 1px solid var(--mc-nav-hud-edge) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 3px 0 #83d9ff90;
+}
+/* I contenuti e le dimensioni delle dashboard non vengono modificati. */
+@media screen and (max-width: 1025px) and (orientation: portrait) {
+  .mc-navigation-panel {
+    --mc-nav-hud-kicker: 20px;
+    --mc-nav-hud-help: 28px;
+    --mc-nav-hud-gap: 5px;
+  }
+  html body .mc-navigation-panel > h1.header-macro-section {
+    padding: 43px 10px 15px;
+  }
+  html body .mc-navigation-panel mat-tab-group > .mat-tab-header { padding: 8px; }
+}
+
+/* =========================================================
+   METEO CAMPOLI - NAVIGATION HUD V3.2
+   Rimozione del brand ripetitivo sopra il titolo
+   ========================================================= */
+
+.mc-navigation-panel
+h1.header-macro-section[data-navigation-label]::before {
+  content: none !important;
+  display: none !important;
+}
+
+.mc-navigation-panel h1.header-macro-section {
+  padding-top: 16px !important;
+  padding-bottom: 16px !important;
+}
+
+/* MOBILE */
+@media screen and (max-width: 1025px)
+and (orientation: portrait) {
+
+  .mc-navigation-panel h1.header-macro-section {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+
+}
+
+/* Meteo Campoli · Forecast HUD V1
+   Aggiungere IN FONDO al CSS esistente del componente Previsioni. */
+.mc-forecast-hud {
+  --fc-bg: #14283d;
+  --fc-panel: #203b51;
+  --fc-line: #729bb8;
+  --fc-accent: #9ce4ff;
+  --fc-title: 33px;
+  --fc-group: 25px;
+  --fc-card: 26px;
+  --fc-control: 21px;
+  --fc-note: 21px;
+  width: 96%;
+  max-width: 1440px;
+  margin: 20px auto;
+  box-sizing: border-box;
+  padding: 10px;
+  color: #e0f1fc;
+  background: linear-gradient(155deg,#14283d,#1c3851 45%,#11263a);
+  border: 1px solid var(--fc-line);
+  border-radius: 12px;
+  box-shadow: inset 0 2px 0 #83d9ff, 0 5px 16px #091d3033;
+  text-align: center;
+}
+.mc-forecast-hud .mc-fc-header h1.header-macro-section {
+  width: 100%; margin: 0 0 12px; padding: 18px 10px;
+  font-size: var(--fc-title) !important; font-style: normal !important;
+  color: #f0fbff !important; line-height: 1.25 !important;
+  background: linear-gradient(145deg,#294960,#14283d) !important;
+  border: 1px solid #668ca5 !important; border-radius: 7px;
+  box-shadow: none !important; text-shadow: none;
+}
+.mc-forecast-hud .mc-fc-content { min-width: 0; }
+.mc-forecast-hud .mc-fc-group {
+  margin: 0 0 18px; padding: 10px;
+  background: #10283e; border: 1px solid #416780;
+  border-radius: 8px; min-width: 0;
+}
+.mc-forecast-hud .mc-fc-group-title {
+  color: var(--fc-accent); font-size: var(--fc-group) !important;
+  font-weight: 850; line-height: 1.25; margin: 5px 0 14px;
+  padding: 8px 4px; border-bottom: 1px solid #5689a5;
+  text-transform: uppercase; letter-spacing: .6px;
+}
+.mc-forecast-hud .mc-fc-card {
+  min-width: 0; margin: 0 0 12px; padding: 6px;
+  border: 1px solid var(--fc-line); border-radius: 8px;
+  background: #091d30; box-shadow: 0 3px 8px #00000030;
+}
+.mc-forecast-hud .mc-fc-card:last-child { margin-bottom: 0; }
+.mc-forecast-hud .mc-fc-card .title-micro-section {
+  display: block; width: 100%; box-sizing: border-box;
+  padding: 12px 8px; margin: 0 0 6px;
+  color: #e0f1fc !important; font-size: var(--fc-card) !important;
+  font-weight: 800 !important; line-height: 1.25 !important;
+  font-style: normal !important; background: linear-gradient(110deg,#22506c,#173a53) !important;
+  border: 1px solid #507d99 !important; border-radius: 5px;
+  text-shadow: none; box-shadow: none !important;
+}
+.mc-forecast-hud .mc-fc-card img:is(.previsioni-frame,.previsioni-spaghi,.previsioni-no-heigth),
+.mc-forecast-hud .mc-fc-card > a > img {
+  display: block; width: 100% !important; max-width: 100%; height: auto !important;
+  box-sizing: border-box; margin: 0 auto; border: 2px solid #a2bfd3 !important;
+  border-radius: 5px; background: #fff;
+}
+.mc-forecast-hud .mc-fc-card .cape-wrapper { width: 100%; max-width: 100%; margin: 0 auto; }
+.mc-forecast-hud .mc-fc-card .forecast-note {
+  margin: 8px 0; padding: 10px; text-align: left; color: #d3e8f7;
+  border: 1px solid #507d99; border-radius: 5px; background: #203b51;
+  font-size: var(--fc-note); line-height: 1.45;
+}
+.mc-forecast-hud .forecast-note p { color: inherit; }
+.mc-forecast-hud .forecast-note strong { font-size: inherit !important; }
+.mc-forecast-hud .forecast-note-title { color: var(--fc-accent); font-size: var(--fc-note); cursor: pointer; }
+.mc-forecast-hud .cape-controls-wrapper { width: 100%; margin: 8px auto; }
+.mc-forecast-hud .cape-controls {
+  display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px;
+  width: 100%; box-sizing: border-box; margin: 8px auto 0;
+}
+.mc-forecast-hud .cape-controls button {
+  min-width: 0; min-height: 42px; padding: 8px 3px;
+  font-size: var(--fc-control) !important; font-weight: 750; line-height: 1.2;
+  color: #e0f1fc; background: linear-gradient(#39566d,#1c354b);
+  border: 1px solid #729bb8; border-radius: 5px; cursor: pointer;
+}
+.mc-forecast-hud .cape-controls button:hover,
+.mc-forecast-hud .cape-controls button:focus-visible { background: #b5e8fa; color: #10334b; }
+.mc-forecast-hud .forecast-animation-status { padding: 12px; color: #bce7fa; font-size: var(--fc-note); }
+.mc-forecast-hud .mc-fc-embed { max-width: 100%; overflow-x: auto; }
+.mc-forecast-hud .mc-fc-embed iframe { display: block; margin: 0 auto; border: 0; }
+.mc-forecast-hud .mc-fc-lazio-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
+.mc-forecast-hud .mc-fc-lazio-grid img { display: block; width: 100%; height: auto; border-radius: 5px; }
+@media screen and (max-width: 1025px) and (orientation: portrait) {
+  .mc-forecast-hud { --fc-title: 36px; --fc-group: 30px; --fc-card: 34px; --fc-control: 27px; --fc-note: 27px; width: 98%; padding: 6px; }
+  .mc-forecast-hud .mc-fc-group { padding: 5px; }
+  .mc-forecast-hud .mc-fc-card { padding: 4px; }
+}
+@media screen and (max-width: 600px) {
+  .mc-forecast-hud { --fc-title: 26px; --fc-group: 22px; --fc-card: 23px; --fc-control: 16px; --fc-note: 18px; }
+  .mc-forecast-hud .mc-fc-lazio-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+/* ==========================================
+   FIX LEGGIBILITA' INTERNA PANNELLI PREVISIONI
+   ========================================== */
+
+/* Contenitore interno dei pannelli con media */
+.ph-card,
+.ph-panel,
+.ph-widget,
+.ph-media-card,
+.ph-forecast-card,
+.ph-block {
+  background:
+    linear-gradient(180deg, rgba(22, 54, 86, 0.96) 0%, rgba(11, 32, 53, 0.98) 100%);
+  border: 1px solid rgba(123, 205, 255, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.06),
+    0 0 0 1px rgba(0, 191, 255, 0.06),
+    0 10px 22px rgba(0,0,0,0.26);
+}
+
+/* Riquadro che contiene immagini, mappe, iframe, gif, animazioni */
+.ph-media-shell,
+.ph-frame-shell,
+.ph-image-shell,
+.ph-widget-shell,
+.ph-embed-shell {
+  background:
+    linear-gradient(180deg, rgba(18, 48, 74, 0.96) 0%, rgba(8, 25, 42, 0.98) 100%);
+  border: 1px solid rgba(130, 212, 255, 0.35);
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.05),
+    0 8px 18px rgba(0,0,0,0.20);
+}
+
+/* Immagini e iframe */
+.ph-media-shell img,
+.ph-frame-shell img,
+.ph-image-shell img,
+.ph-widget-shell img,
+.ph-media-shell iframe,
+.ph-frame-shell iframe,
+.ph-image-shell iframe,
+.ph-widget-shell iframe,
+.ph-embed-shell iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  border-radius: 8px;
+  background: #081b2d;
+  border: 1px solid rgba(124, 205, 255, 0.28);
+}
+
+/* Se alcuni widget hanno ancora sfondo bianco esterno */
+.ph-media-shell,
+.ph-frame-shell,
+.ph-image-shell,
+.ph-widget-shell,
+.ph-embed-shell,
+.ph-card-body,
+.ph-panel-body {
+  color: #eaf7ff;
+}
+
+/* Titoli dei box interni */
+.ph-card-title,
+.ph-panel-title,
+.ph-widget-title,
+.ph-section-title {
+  color: #ecf8ff;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.35);
+}
+
+/* Sottotitoli / note */
+.ph-note,
+.ph-small-note,
+.ph-caption,
+.ph-legend-note {
+  color: #bfe9ff;
+}
+
+/* Box "come leggere la mappa" */
+.ph-help-box,
+.ph-legend-box,
+.ph-info-box {
+  background: rgba(17, 55, 87, 0.92);
+  border: 1px solid rgba(129, 214, 255, 0.32);
+  color: #d9f5ff;
+  border-radius: 8px;
+}
+
+/* Pulsanti controlli animazione */
+.ph-controls,
+.ph-animation-controls {
+  background:
+    linear-gradient(180deg, rgba(16, 42, 66, 0.96) 0%, rgba(7, 23, 40, 0.98) 100%);
+  border: 1px solid rgba(130, 212, 255, 0.28);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.ph-controls button,
+.ph-animation-controls button,
+.ph-btn,
+.ph-play-btn,
+.ph-stop-btn,
+.ph-prev-btn,
+.ph-next-btn {
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(126, 210, 255, 0.35);
+  background:
+    linear-gradient(180deg, rgba(69, 109, 143, 0.92) 0%, rgba(34, 64, 92, 0.96) 100%);
+  color: #ecf9ff;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+.ph-controls button:hover,
+.ph-animation-controls button:hover,
+.ph-btn:hover,
+.ph-play-btn:hover,
+.ph-stop-btn:hover,
+.ph-prev-btn:hover,
+.ph-next-btn:hover {
+  background:
+    linear-gradient(180deg, rgba(95, 149, 194, 0.96) 0%, rgba(46, 91, 129, 0.98) 100%);
+  color: #ffffff;
+}
+
+.ph-controls button[disabled],
+.ph-animation-controls button[disabled],
+.ph-btn[disabled],
+.ph-play-btn[disabled],
+.ph-stop-btn[disabled],
+.ph-prev-btn[disabled],
+.ph-next-btn[disabled] {
+  opacity: 0.55;
+  color: #c5d6e0;
+  background:
+    linear-gradient(180deg, rgba(70, 82, 94, 0.85) 0%, rgba(49, 60, 71, 0.90) 100%);
+  border-color: rgba(180, 200, 212, 0.22);
+}
+
+/* Stato immagine non disponibile */
+.ph-unavailable,
+.ph-no-image,
+.ph-error-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  text-align: center;
+  padding: 22px 18px;
+  border-radius: 10px;
+  background:
+    linear-gradient(180deg, rgba(13, 34, 56, 0.98) 0%, rgba(7, 19, 32, 1) 100%);
+  border: 1px dashed rgba(123, 205, 255, 0.42);
+  color: #ecf9ff;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03);
+}
+
+.ph-unavailable strong,
+.ph-no-image strong,
+.ph-error-box strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #ffffff;
+  font-size: 1.04rem;
+  letter-spacing: 0.02em;
+}
+
+.ph-unavailable span,
+.ph-no-image span,
+.ph-error-box span,
+.ph-unavailable p,
+.ph-no-image p,
+.ph-error-box p {
+  color: #bfe8ff;
+  line-height: 1.5;
+}
+
+.ph-unavailable a,
+.ph-no-image a,
+.ph-error-box a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  background:
+    linear-gradient(180deg, rgba(82, 150, 210, 0.98) 0%, rgba(50, 95, 142, 1) 100%);
+  color: #ffffff;
+  font-weight: 700;
+  border: 1px solid rgba(165, 227, 255, 0.35);
+}
+
+.ph-unavailable a:hover,
+.ph-no-image a:hover,
+.ph-error-box a:hover {
+  background:
+    linear-gradient(180deg, rgba(109, 182, 237, 1) 0%, rgba(67, 121, 176, 1) 100%);
+}
+
+/* Wrapper specifico per meteogrammi / mappe bianche */
+.ph-chart-shell,
+.ph-meteogram-shell,
+.ph-map-shell {
+  background:
+    linear-gradient(180deg, rgba(20, 50, 77, 0.96) 0%, rgba(8, 23, 40, 0.98) 100%);
+  border: 1px solid rgba(126, 208, 255, 0.36);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.05),
+    0 10px 24px rgba(0,0,0,0.22);
+}
+
+.ph-chart-shell img,
+.ph-meteogram-shell img,
+.ph-map-shell img {
+  border-radius: 10px;
+  background: #f4f8fb;
+}
+
+/* Sezione mobile */
+@media only screen and (max-width: 767px) {
+  .ph-media-shell,
+  .ph-frame-shell,
+  .ph-image-shell,
+  .ph-widget-shell,
+  .ph-embed-shell,
+  .ph-chart-shell,
+  .ph-meteogram-shell,
+  .ph-map-shell {
+    padding: 8px;
+    border-radius: 9px;
+  }
+
+  .ph-unavailable,
+  .ph-no-image,
+  .ph-error-box {
+    min-height: 180px;
+    padding: 18px 14px;
+  }
+
+  .ph-controls button,
+  .ph-animation-controls button,
+  .ph-btn,
+  .ph-play-btn,
+  .ph-stop-btn,
+  .ph-prev-btn,
+  .ph-next-btn {
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: 0.95rem;
+  }
+}
+
+/* Meteo Campoli · Forecast HUD V3
+   Aggiungere IN FONDO al CSS esistente del componente Previsioni. */
+.mc-forecast-hud {
+  --fc-bg: #14283d;
+  --fc-panel: #203b51;
+  --fc-line: #729bb8;
+  --fc-accent: #9ce4ff;
+  --fc-title: 33px;
+  --fc-group: 25px;
+  --fc-card: 26px;
+  --fc-control: 21px;
+  --fc-note: 21px;
+  width: 96%;
+  max-width: 1440px;
+  margin: 20px auto;
+  box-sizing: border-box;
+  padding: 10px;
+  color: #e0f1fc;
+  background: linear-gradient(155deg,#14283d,#1c3851 45%,#11263a);
+  border: 1px solid var(--fc-line);
+  border-radius: 12px;
+  box-shadow: inset 0 2px 0 #83d9ff, 0 5px 16px #091d3033;
+  text-align: center;
+}
+.mc-forecast-hud .mc-fc-header h1.header-macro-section {
+  width: 100%; margin: 0 0 12px; padding: 18px 10px;
+  font-size: var(--fc-title) !important; font-style: normal !important;
+  color: #f0fbff !important; line-height: 1.25 !important;
+  background: linear-gradient(145deg,#294960,#14283d) !important;
+  border: 1px solid #668ca5 !important; border-radius: 7px;
+  box-shadow: none !important; text-shadow: none;
+}
+.mc-forecast-hud .mc-fc-content { min-width: 0; }
+.mc-forecast-hud .mc-fc-group {
+  margin: 0 0 18px; padding: 10px;
+  background: #10283e; border: 1px solid #416780;
+  border-radius: 8px; min-width: 0;
+}
+.mc-forecast-hud .mc-fc-group-title {
+  color: var(--fc-accent); font-size: var(--fc-group) !important;
+  font-weight: 850; line-height: 1.25; margin: 5px 0 14px;
+  padding: 8px 4px; border-bottom: 1px solid #5689a5;
+  text-transform: uppercase; letter-spacing: .6px;
+}
+.mc-forecast-hud .mc-fc-card {
+  min-width: 0; margin: 0 0 12px; padding: 6px;
+  border: 1px solid var(--fc-line); border-radius: 8px;
+  background: #091d30; box-shadow: 0 3px 8px #00000030;
+}
+.mc-forecast-hud .mc-fc-card:last-child { margin-bottom: 0; }
+.mc-forecast-hud .mc-fc-card .title-micro-section {
+  display: block; width: 100%; box-sizing: border-box;
+  padding: 12px 8px; margin: 0 0 6px;
+  color: #e0f1fc !important; font-size: var(--fc-card) !important;
+  font-weight: 800 !important; line-height: 1.25 !important;
+  font-style: normal !important; background: linear-gradient(110deg,#22506c,#173a53) !important;
+  border: 1px solid #507d99 !important; border-radius: 5px;
+  text-shadow: none; box-shadow: none !important;
+}
+.mc-forecast-hud .mc-fc-card img:is(.previsioni-frame,.previsioni-spaghi,.previsioni-no-heigth),
+.mc-forecast-hud .mc-fc-card > a > img {
+  display: block; width: 100% !important; max-width: 100%; height: auto !important;
+  box-sizing: border-box; margin: 0 auto; border: 2px solid #a2bfd3 !important;
+  border-radius: 5px; background: #fff;
+}
+.mc-forecast-hud .mc-fc-card .cape-wrapper { width: 100%; max-width: 100%; margin: 0 auto; }
+.mc-forecast-hud .mc-fc-card .forecast-note {
+  margin: 8px 0; padding: 10px; text-align: left; color: #d3e8f7;
+  border: 1px solid #507d99; border-radius: 5px; background: #203b51;
+  font-size: var(--fc-note); line-height: 1.45;
+}
+.mc-forecast-hud .forecast-note p { color: inherit; }
+.mc-forecast-hud .forecast-note strong { font-size: inherit !important; }
+.mc-forecast-hud .forecast-note-title { color: var(--fc-accent); font-size: var(--fc-note); cursor: pointer; }
+.mc-forecast-hud .cape-controls-wrapper { width: 100%; margin: 8px auto; }
+.mc-forecast-hud .cape-controls {
+  display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px;
+  width: 100%; box-sizing: border-box; margin: 8px auto 0;
+}
+.mc-forecast-hud .cape-controls button {
+  min-width: 0; min-height: 42px; padding: 8px 3px;
+  font-size: var(--fc-control) !important; font-weight: 750; line-height: 1.2;
+  color: #e0f1fc; background: linear-gradient(#39566d,#1c354b);
+  border: 1px solid #729bb8; border-radius: 5px; cursor: pointer;
+}
+.mc-forecast-hud .cape-controls button:hover,
+.mc-forecast-hud .cape-controls button:focus-visible { background: #b5e8fa; color: #10334b; }
+.mc-forecast-hud .forecast-animation-status { padding: 12px; color: #bce7fa; font-size: var(--fc-note); }
+.mc-forecast-hud .mc-fc-embed { max-width: 100%; min-width: 0; }
+.mc-forecast-hud .mc-fc-embed iframe { display: block; margin: 0 auto; border: 0; }
+.mc-forecast-hud .mc-fc-lazio-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
+.mc-forecast-hud .mc-fc-lazio-grid img { display: block; width: 100%; height: auto; border-radius: 5px; }
+@media screen and (max-width: 1025px) and (orientation: portrait) {
+  .mc-forecast-hud { --fc-title: 36px; --fc-group: 30px; --fc-card: 34px; --fc-control: 27px; --fc-note: 27px; width: 98%; padding: 6px; }
+  .mc-forecast-hud .mc-fc-group { padding: 5px; }
+  .mc-forecast-hud .mc-fc-card { padding: 4px; }
+}
+@media screen and (max-width: 600px) {
+  .mc-forecast-hud { --fc-title: 26px; --fc-group: 22px; --fc-card: 23px; --fc-control: 16px; --fc-note: 18px; }
+  .mc-forecast-hud .mc-fc-lazio-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+
+/* =====================================================
+   V2 · CONTRASTO ANIMAZIONI E WIDGET A TUTTA LARGHEZZA
+   ===================================================== */
+.mc-forecast-hud .mc-fc-card .cape-wrapper,
+.mc-forecast-hud .mc-fc-card .cape-controls-wrapper,
+.mc-forecast-hud .mc-fc-card .cape-controls {
+  background: #10283e !important;
+  color: #eaf7ff !important;
+  box-shadow: none !important;
+  border-color: #527b96 !important;
+  box-sizing: border-box;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+.mc-forecast-hud .mc-fc-card .cape-controls-wrapper {
+  margin: 4px 0 0 !important;
+  padding: 3px !important;
+  border-radius: 6px !important;
+}
+.mc-forecast-hud .mc-fc-card .cape-controls {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px !important;
+  padding: 4px !important;
+  margin: 0 !important;
+  border-radius: 5px !important;
+}
+.mc-forecast-hud .mc-fc-card .cape-controls button {
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  min-height: 44px;
+  padding: 8px 2px !important;
+  color: #f0fbff !important;
+  background: linear-gradient(180deg,#365d78,#193b55) !important;
+  border: 1px solid #7aadc9 !important;
+  border-radius: 5px !important;
+  font-weight: 800;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  opacity: 1;
+}
+.mc-forecast-hud .mc-fc-card .cape-controls button:hover,
+.mc-forecast-hud .mc-fc-card .cape-controls button:focus-visible {
+  color: #10334b !important;
+  background: #b5e8fa !important;
+}
+.mc-forecast-hud .mc-fc-card .cape-controls button:disabled {
+  color: #b4c6d4 !important;
+  background: #263d50 !important;
+  opacity: .8;
+}
+.mc-forecast-hud .mc-fc-card .forecast-animation-status {
+  display: block;
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 5px auto !important;
+  padding: 16px 10px !important;
+  background: #18384f !important;
+  color: #d8f3ff !important;
+  border: 1px solid #6298b8 !important;
+  border-radius: 6px !important;
+  font-weight: 700;
+  font-size: var(--fc-note) !important;
+  line-height: 1.4;
+}
+.mc-forecast-hud .mc-fc-card .forecast-animation-status.forecast-animation-unavailable {
+  background: #203344 !important;
+  color: #ffe4a3 !important;
+  border-color: #bda36d !important;
+}
+.mc-forecast-hud .mc-fc-card .forecast-note {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+  background: #203b51 !important;
+  color: #e0f1fc !important;
+}
+.mc-forecast-hud .mc-fc-card .forecast-note :is(p,strong,span,li) {
+  color: #e0f1fc !important;
+}
+
+/* Il componente indici-climatici gestisce autonomamente il tema. */
+.mc-forecast-hud .mc-fc-climate { background: #10283e; }
+.mc-forecast-hud .mc-fc-climate indici-climatici { display: block; min-width: 0; width: 100%; }
+
+/* Widget esterni: nessuna barra di scorrimento creata dal nostro wrapper.
+   La larghezza nativa del documento remoto viene scalata in modo proporzionale.
+   Non modifichiamo le immagini o i colori del contenuto remoto. */
+.mc-forecast-hud .mc-fc-local {
+  padding: 5px;
+}
+.mc-forecast-hud .mc-fc-local .mc-fc-card {
+  padding: 4px;
+}
+.mc-forecast-hud .mc-fc-local .mc-fc-embed {
+  display: block;
+  container-type: inline-size;
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  background: #091d30 !important;
+  overflow: visible !important;
+  border-radius: 4px;
+}
+.mc-forecast-hud .mc-fc-local .mc-fc-embed iframe {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  box-sizing: border-box;
+  background: #091d30;
+}
+.mc-forecast-hud .mc-fc-embed-ilmeteo { --fc-native-width: 750px; --fc-native-height: 940px; }
+.mc-forecast-hud .mc-fc-embed-3b { --fc-native-width: 1030px; --fc-native-height: 650px; }
+.mc-forecast-hud .mc-fc-embed-giuliacci { --fc-native-width: 1030px; --fc-native-height: 700px; }
+.mc-forecast-hud .mc-fc-embed-windy { --fc-native-width: 1000px; --fc-native-height: 240px; }
+
+/* Fallback a gradini per browser con container query ma senza divisione CSS tipizzata. */
+@supports (container-type: inline-size) and (zoom: 0.5) {
+  .mc-forecast-hud .mc-fc-local .mc-fc-embed iframe {
+    width: var(--fc-native-width) !important;
+    height: var(--fc-native-height) !important;
+    max-width: none !important;
+    zoom: var(--fc-widget-scale, .2) !important;
+  }
+  @container (min-width: 225px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 0.3; }
+  }
+  @container (min-width: 300px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 0.4; }
+  }
+  @container (min-width: 375px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 0.5; }
+  }
+  @container (min-width: 450px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 0.6; }
+  }
+  @container (min-width: 525px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 0.7; }
+  }
+  @container (min-width: 600px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 0.8; }
+  }
+  @container (min-width: 675px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 0.9; }
+  }
+  @container (min-width: 750px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 1; }
+  }
+  @container (min-width: 825px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 1.1; }
+  }
+  @container (min-width: 900px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 1.2; }
+  }
+  @container (min-width: 975px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 1.3; }
+  }
+  @container (min-width: 1050px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 1.4; }
+  }
+  @container (min-width: 1125px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 1.5; }
+  }
+  @container (min-width: 1200px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 1.6; }
+  }
+  @container (min-width: 1275px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 1.7; }
+  }
+  @container (min-width: 1350px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 1.8; }
+  }
+  @container (min-width: 1425px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 1.9; }
+  }
+  @container (min-width: 1500px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-ilmeteo iframe { --fc-widget-scale: 2; }
+  }
+  @container (min-width: 309px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 0.3; }
+  }
+  @container (min-width: 412px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 0.4; }
+  }
+  @container (min-width: 515px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 0.5; }
+  }
+  @container (min-width: 618px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 0.6; }
+  }
+  @container (min-width: 721px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 0.7; }
+  }
+  @container (min-width: 824px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 0.8; }
+  }
+  @container (min-width: 927px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 0.9; }
+  }
+  @container (min-width: 1030px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 1; }
+  }
+  @container (min-width: 1133px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 1.1; }
+  }
+  @container (min-width: 1236px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 1.2; }
+  }
+  @container (min-width: 1339px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 1.3; }
+  }
+  @container (min-width: 1442px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 1.4; }
+  }
+  @container (min-width: 1545px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 1.5; }
+  }
+  @container (min-width: 1648px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 1.6; }
+  }
+  @container (min-width: 1751px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 1.7; }
+  }
+  @container (min-width: 1854px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 1.8; }
+  }
+  @container (min-width: 1957px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 1.9; }
+  }
+  @container (min-width: 2060px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe { --fc-widget-scale: 2; }
+  }
+  @container (min-width: 309px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 0.3; }
+  }
+  @container (min-width: 412px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 0.4; }
+  }
+  @container (min-width: 515px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 0.5; }
+  }
+  @container (min-width: 618px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 0.6; }
+  }
+  @container (min-width: 721px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 0.7; }
+  }
+  @container (min-width: 824px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 0.8; }
+  }
+  @container (min-width: 927px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 0.9; }
+  }
+  @container (min-width: 1030px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 1; }
+  }
+  @container (min-width: 1133px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 1.1; }
+  }
+  @container (min-width: 1236px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 1.2; }
+  }
+  @container (min-width: 1339px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 1.3; }
+  }
+  @container (min-width: 1442px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 1.4; }
+  }
+  @container (min-width: 1545px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 1.5; }
+  }
+  @container (min-width: 1648px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 1.6; }
+  }
+  @container (min-width: 1751px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 1.7; }
+  }
+  @container (min-width: 1854px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 1.8; }
+  }
+  @container (min-width: 1957px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 1.9; }
+  }
+  @container (min-width: 2060px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe { --fc-widget-scale: 2; }
+  }
+  @container (min-width: 300px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 0.3; }
+  }
+  @container (min-width: 400px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 0.4; }
+  }
+  @container (min-width: 500px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 0.5; }
+  }
+  @container (min-width: 600px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 0.6; }
+  }
+  @container (min-width: 700px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 0.7; }
+  }
+  @container (min-width: 800px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 0.8; }
+  }
+  @container (min-width: 900px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 0.9; }
+  }
+  @container (min-width: 1000px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 1; }
+  }
+  @container (min-width: 1100px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 1.1; }
+  }
+  @container (min-width: 1200px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 1.2; }
+  }
+  @container (min-width: 1300px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 1.3; }
+  }
+  @container (min-width: 1400px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 1.4; }
+  }
+  @container (min-width: 1500px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 1.5; }
+  }
+  @container (min-width: 1600px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 1.6; }
+  }
+  @container (min-width: 1700px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 1.7; }
+  }
+  @container (min-width: 1800px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 1.8; }
+  }
+  @container (min-width: 1900px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 1.9; }
+  }
+  @container (min-width: 2000px) {
+    .mc-forecast-hud .mc-fc-local .mc-fc-embed-windy iframe { --fc-widget-scale: 2; }
+  }
+}
+/* Browser moderni: adattamento continuo, non a gradini. */
+@supports (container-type: inline-size) and (zoom: calc(100px / 100px)) {
+  .mc-forecast-hud .mc-fc-local .mc-fc-embed iframe {
+    zoom: calc(100cqw / var(--fc-native-width)) !important;
+  }
+}
+.mc-forecast-hud .mc-fc-local :is(.mc-meteo2-section,.mc-windy-section,.mc-meteo2-card,.mc-windy-card) {
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.mc-forecast-hud .mc-fc-local :is(.mc-meteo2-card,.mc-windy-card) {
+  background: #10283e !important;
+  color: #e0f1fc !important;
+}
+.mc-forecast-hud .mc-fc-local :is(.mc-meteo2-footer,.mc-windy-footer,.mc-fc-source,.mc-windy-map-details) {
+  background: #203b51 !important;
+  color: #d8f2ff !important;
+  box-sizing: border-box;
+  width: 100%;
+}
+.mc-forecast-hud .mc-fc-local :is(.mc-meteo2-footer,.mc-windy-footer,.mc-fc-source) a {
+  color: #9ce4ff !important;
+  font-weight: 700;
+}
+.mc-forecast-hud .mc-fc-source {
+  padding: 7px 10px;
+  border-radius: 0 0 5px 5px;
+  text-align: right;
+  font-size: var(--fc-note);
+}
+.mc-forecast-hud .mc-fc-local :is(.mc-meteo2-card iframe,.mc-windy-map-card iframe) {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  border: 0 !important;
+}
+@media screen and (max-width: 1025px) and (orientation: portrait) {
+  .mc-forecast-hud .mc-fc-local { padding: 3px; }
+  .mc-forecast-hud .mc-fc-local .mc-fc-card { padding: 3px; }
+}
+
+/* V3: contrasto effettivo dei controlli CAPE, LAMMA e Dust. */
+:host .mc-forecast-hud .cape-wrapper .cape-controls-wrapper,
+:host .mc-forecast-hud .cape-wrapper .cape-controls {
+  background: #10283e !important;
+  background-image: none !important;
+  color: #eaf7ff !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-shadow: none !important;
+  box-sizing: border-box;
+}
+:host .mc-forecast-hud .cape-wrapper .cape-controls button {
+  appearance: none;
+  background: #24506c !important;
+  background-image: linear-gradient(180deg,#365d78,#193b55) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: currentColor !important;
+  border: 1px solid #7aadc9 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+  font-size: var(--fc-control) !important;
+  font-weight: 800 !important;
+  min-height: 44px;
+  width: 100% !important;
+}
+:host .mc-forecast-hud .cape-wrapper .cape-controls button:hover,
+:host .mc-forecast-hud .cape-wrapper .cape-controls button:focus-visible {
+  background: #b5e8fa !important;
+  color: #10334b !important;
+}
+:host .mc-forecast-hud .cape-wrapper .cape-controls button:disabled {
+  background: #263d50 !important;
+  color: #b4c6d4 !important;
+  cursor: not-allowed;
+}
+:host .mc-forecast-hud .cape-wrapper .forecast-animation-status {
+  background: #18384f !important;
+  color: #d8f3ff !important;
+}
+:host .mc-forecast-hud .cape-wrapper .forecast-animation-unavailable {
+  background: #203344 !important;
+  color: #ffe4a3 !important;
 }
 

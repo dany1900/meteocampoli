@@ -11,24 +11,19 @@ import {UtiliyService} from '../../service/utiliy.service';
   styleUrls: ['./contatti.component.css']
 })
 export class ContattiComponent implements OnInit {
-
-  title: string;
-  description: string;
-  keywords: string;
-  ogUrl: string;
-  ogImage: string;
+  title = 'Contattaci - Meteo Campoli';
+  description = 'Riempi il form per metterti in contatto con noi.';
+  keywords = 'contatti, contatti meteo campoli, meteo campoli contatti, email meteo campoli, contattaci, contattaci meteocampoli';
+  ogUrl = 'https://meteocampoli.altervista.org/info/contatti';
+  ogImage = '';
 
   contactForm: FormGroup;
   imageLoader = true;
   isVisible = true;
-  messageAfterSend: string;
+  messageAfterSend = '';
 
-  constructor(private fb: FormBuilder, private seo: SEOService, protected router: Router, public utilityService: UtiliyService) {
-    this.title = 'Contattaci - Meteo Campoli';
-    this.description = 'Riempi il form per metterti in contatto con noi.';
-    this.keywords = 'contatti, contatti meteo campoli, meteo campoli contatti, email meteo campoli, contattaci, contattaci meteocampoli';
-    this.ogUrl = 'www.meteocampoli.altervista.org/info/contatti';
-    this.ogImage = '';
+  constructor(private fb: FormBuilder, private seo: SEOService,
+              protected router: Router, public utilityService: UtiliyService) {
     this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
     this.seo.cleanCanonicalUrl();
     this.seo.setCanonicalURL();
@@ -44,28 +39,40 @@ export class ContattiComponent implements OnInit {
     this.imageLoader = false;
   }
 
-  onSubmit() {
-    this.messageAfterSend = null;
-    if (this.contactForm.valid) {
-      this.imageLoader = true;
-      const formData = this.contactForm.value;
-      const templateParams = {
-        name: formData.name,
-        email: formData.email,
-        message: formData.message
-      };
-
-      emailjs.send('service_3ws1emw', 'template_vltb04e', templateParams, '2wLsntQDWN_omaesO')
-        .then((response: EmailJSResponseStatus) => {
-          this.imageLoader = false;
-          this.messageAfterSend = 'Grazie per averci contattato, forniremo una risposta quanto prima. ';
-          this.utilityService.scrollToDown();
-        }, (error) => {
-          this.messageAfterSend = 'Errore nell\'invio, la preghiamo di riprovare';
-          // console.error('FAILED...', error);
-          this.imageLoader = false;
-          this.utilityService.scrollToDown();
-        });
+  async onSubmit(): Promise<void> {
+    if (this.imageLoader) { return; }
+    this.messageAfterSend = '';
+    if (this.contactForm.invalid) {
+      this.contactForm.markAllAsTouched();
+      return;
     }
+    this.imageLoader = true;
+    const formData = this.contactForm.value;
+    const templateParams = {
+      name: formData.name,
+      email: formData.email,
+      message: formData.message
+    };
+    try {
+      const response: EmailJSResponseStatus = await emailjs.send(
+        'service_3ws1emw', 'template_vltb04e', templateParams, '2wLsntQDWN_omaesO'
+      );
+      console.info('[Meteo Campoli] EmailJS invio riuscito:', response.status);
+      this.messageAfterSend = 'Grazie per averci contattato, forniremo una risposta quanto prima.';
+      this.contactForm.reset({name: '', email: '', message: ''});
+    } catch (error) {
+      const dettaglio = error as {status?: number; text?: string; message?: string} | null;
+      const status = dettaglio && dettaglio.status;
+      console.error('[Meteo Campoli] EmailJS:', {
+        status,
+        text: dettaglio && (dettaglio.text || dettaglio.message)
+      });
+      this.messageAfterSend = 'Errore nell’invio' +
+        (status ? ' (codice ' + status + ')' : '') +
+        '. Ti preghiamo di riprovare.';
+    } finally {
+      this.imageLoader = false;
+    }
+    this.utilityService.scrollToDown();
   }
 }

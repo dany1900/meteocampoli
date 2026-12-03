@@ -6,7 +6,7 @@ import { catchError, map, switchMap } from 'rxjs/operators';
 import { SEOService } from '../../../service/seoservice.service';
 import { UtiliyService } from '../../../service/utiliy.service';
 import { StazioneMeteoSticker, StazioniMeteoRisposta } from '../../../shared/sticker-meteo/sticker-meteo.model';
-import { METEONETWORK_STAZIONI, nomeStazioneMeteoNetwork } from '../../../shared/sticker-meteo/meteonetwork-stazioni.mapping';
+import { METEONETWORK_STAZIONI, nomeStazioneMeteoNetwork, METEONETWORK_PROVINCE_PER_CODICE } from '../../../shared/sticker-meteo/meteonetwork-stazioni.mapping';
 import { provinciaComuneMNW } from '../../italia-meteo/meteonetwork-province.mapping';
 import { codiceProvinciaItalia, provinceDellaRegione } from '../../italia-meteo/province-italia.mapping';
 
@@ -190,13 +190,11 @@ export class StazioniEmiliaRomagnaComponent implements OnInit, OnDestroy {
   private provinciaDaAnagrafica(s: Stazione, rete: 'mnw' | 'dpcn'): string | null {
     const codice = rete === 'mnw' ? this.codiceMnw(s) : '';
 
-    const provincePerCodice: Record<string, string> = {
-      ero665: 'FE' // Stazione MeteoNetwork ero665
-    };
-
-    if (codice && provincePerCodice[codice]) {
-      return provincePerCodice[codice];
-    }
+    const provinciaCodice = codiceProvinciaItalia(
+      METEONETWORK_PROVINCE_PER_CODICE[codice], 'Emilia-Romagna'
+    );
+    if (provinciaCodice) return provinciaCodice;
+    if (rete === 'dpcn' && this.normalizza(s.nome) === 'martorano') return 'FC';
 
     const provincePerNome: Record<string, string> = {
       sassomarconiarpa: 'BO',
@@ -206,6 +204,10 @@ export class StazioniEmiliaRomagnaComponent implements OnInit, OnDestroy {
       vignola: 'MO',
       casaledirivalta: 'RE',
       casaledirivaltare: 'RE',
+      reggioemilia: 'RE',
+      granarolofaentino: 'RA',
+      faenza: 'RA',
+      sanlazzarodisavena: 'BO',
       imolamarioneri: 'BO',
       rolo: 'RE',
       finaleemilia: 'MO',
@@ -250,7 +252,7 @@ export class StazioniEmiliaRomagnaComponent implements OnInit, OnDestroy {
           provinciaComuneMNW(comune, 'Emilia-Romagna'),
           'Emilia-Romagna'
         ) ||
-        this.provinciaDaAnagrafica(s, rete) ||
+        this.provinciaDaAnagrafica({ ...s, nome: nomeStazioneMeteoNetwork(codice) || s.nome, comune: comune || s.comune }, rete) ||
         null;
 
       return {
@@ -710,4 +712,3 @@ export class StazioniEmiliaRomagnaComponent implements OnInit, OnDestroy {
     return String(s.id || s.nome);
   }
 }
-

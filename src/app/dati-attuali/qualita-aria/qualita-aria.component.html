@@ -1,14 +1,13 @@
+<div class="qualita-aria-page mc-qa-hud">
+  <h1 class="header-macro-section">
+    Monitoraggio Qualità Aria
+  </h1>
 
-<h1 class="header-macro-section">
-  Monitoraggio Qualità Aria - Meteo Campoli
-</h1>
+  <mat-spinner
+    *ngIf="imageLoader"
+    mode="indeterminate">
+  </mat-spinner>
 
-<mat-spinner
-  *ngIf="imageLoader"
-  mode="indeterminate">
-</mat-spinner>
-
-<div class="qualita-aria-page">
 
   <!-- INTRODUZIONE -->
   <div class="qa-intro">
@@ -424,15 +423,15 @@
       </div>
       <svg class="qa-history-svg" viewBox="0 0 720 220"
            role="img" aria-label="Grafico AQI modellistico: 24 ore passate e 48 ore future">
-        <line x1="0" y1="190" x2="720" y2="190" stroke="#cbd9e6" stroke-width="1" />
-        <line x1="0" y1="110" x2="720" y2="110" stroke="#e0e9f2" stroke-width="1" />
+        <line x1="0" y1="190" x2="720" y2="190" stroke="#42647a" stroke-width="1" />
+        <line x1="0" y1="110" x2="720" y2="110" stroke="#36546b" stroke-width="1" />
         <line [attr.x1]="separatoreSvg" y1="10" [attr.x2]="separatoreSvg"
-              y2="196" stroke="#7b91a5" stroke-width="1.5" stroke-dasharray="5,5" />
+              y2="196" stroke="#83a8bd" stroke-width="1.5" stroke-dasharray="5,5" />
         <polyline *ngIf="storicoDisponibile" [attr.points]="storicoSvg"
-                  fill="none" stroke="#337ab7" stroke-width="3"
+                  fill="none" stroke="#79d8ff" stroke-width="3"
                   stroke-linecap="round" stroke-linejoin="round" />
         <polyline *ngIf="previsione.length" [attr.points]="futuroSvg"
-                  fill="none" stroke="#de873b" stroke-width="3"
+                  fill="none" stroke="#ffc27a" stroke-width="3"
                   stroke-dasharray="7,5" stroke-linecap="round" stroke-linejoin="round" />
       </svg>
       <div class="qa-chart-labels">
@@ -489,7 +488,7 @@
           <span class="qa-forecast-hour">{{ etichettaPrevisione(p.ora) }}</span>
           <div class="qa-forecast-track">
             <div [style.width.%]="larghezzaPrevisione(p)"
-                 [style.backgroundColor]="previsioneScelta === 'aqi' ? coloreAqi(p.aqi) : '#337ab7'"></div>
+                 [style.backgroundColor]="previsioneScelta === 'aqi' ? coloreAqi(p.aqi) : '#79d8ff'"></div>
           </div>
           <strong>{{ formattaNumero(p[previsioneScelta], previsioneScelta === 'aqi' ? 0 : 1) }}</strong>
         </div>

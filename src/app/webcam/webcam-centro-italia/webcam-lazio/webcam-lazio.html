@@ -1,19 +1,22 @@
-<div class="center">
-  <webcam-frosinone></webcam-frosinone>
-  <br>
-  <hr>
-  <webcam-roma></webcam-roma>
-  <br>
-  <hr>
-  <webcam-rieti></webcam-rieti>
-  <br>
-  <hr>
-  <webcam-latina></webcam-latina>
-  <br>
-  <hr>
-  <webcam-viterbo></webcam-viterbo>
-  <!--<br>
-  <webcam-valle-comino></webcam-valle-comino> -->
-  <br>
-</div>
+<div class="lazio-webcam">
+  <app-webcam-dashboard
+    titolo="Webcam Lazio"
+    sottotitolo="Frosinone · Roma · Rieti · Latina · Viterbo"
+    [webcam]="webcam"
+    [province]="province"
+    [provincia]="provincia"
+    (provinciaChange)="cambiaProvincia($any($event))">
+  </app-webcam-dashboard>
 
+  <!-- HLS: il dashboard condiviso gestisce immagini e Windy, non playlist m3u8. -->
+  <section class="lazio-live" *ngIf="!provincia || provincia === 'VT'">
+    <h2>Streaming live · Provincia di Viterbo</h2>
+    <webcam
+      [luogo]="'CIVITA DI BAGNOREGIO (VT)'"
+      [altitudine]="'443'"
+      [urlSite]="'vedetta.org'"
+      [urlWebcam]="'https://5e0add8153fcd.streamlock.net:1936/vedetta/civita-bagnoregio.stream/playlist.m3u8'"
+      [tipo]="'hls'">
+    </webcam>
+  </section>
+</div>

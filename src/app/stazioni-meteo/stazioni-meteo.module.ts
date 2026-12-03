@@ -7,14 +7,13 @@ import {StazioniMeteoComponent} from './stazioni-meteo.component';
 import {StazioniMoliseComponent} from './centro-italia/stazioni-molise/stazioni-molise.component';
 import {StazioniReteMeteoComponent} from './stazioni-rete-meteo/stazioni-rete-meteo.component';
 import {TabStazioniComponent} from './tab-stazioni/tab-stazioni.component';
-import {StazioniGeneraliComponent} from './centro-italia/stazioni-generali/stazioni-generali.component';
+import {StazioniGeneraliComponent} from './stazioni-generali/stazioni-generali.component';
 import {CommonModule} from '@angular/common';
 import {StazioniUmbriaComponent} from './centro-italia/stazioni-umbria/stazioni-umbria.component';
 import {StazioniMarcheComponent} from './centro-italia/stazioni-marche/stazioni-marche.component';
 import {TabCentroStazioniComponent} from './tab-centro-stazioni/tab-centro-stazioni.component';
 import {TabNordStazioniComponent} from './tab-nord-stazioni/tab-nord-stazioni.component';
 import {TabIsoleStazioniComponent} from './tab-isole-webcam/tab-isole-stazioni.component';
-import {StazioniNordEstComponent} from './nord-italia/stazioni-nord-est/stazioni-nord-est.component';
 import {StazioniNordOvestComponent} from './nord-italia/stazioni-nord-ovest/stazioni-nord-ovest.component';
 import {StazioniEmiliaRomagnaComponent} from './nord-italia/stazioni-emilia-romagna/stazioni-emilia-romagna.component';
 import {StazioniSardegnaComponent} from './isole/stazioni-sardegna/stazioni-sardegna.component';
@@ -27,6 +26,7 @@ import {StazioniPugliaComponent} from './sud-italia/stazioni-puglia/stazioni-pug
 import {StazioniCampaniaComponent} from './sud-italia/stazioni-campania/stazioni-campania.component';
 import {ItaliaMeteoStazioniComponent} from './italia-meteo/italiameteo-stazioni.component';
 import {MeteoregioneAbruzzoStazioniComponent} from './centro-italia/meteoregione-abruzzo-stazioni/meteoregione-abruzzo-stazioni.component';
+import {StazioniNordEstComponent} from './nord-italia/stazioni-nord-est/stazioni-nord-est.component';
 
 
 @NgModule({

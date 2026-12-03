@@ -1,208 +1,307 @@
+/* METEO CAMPOLI - Pannello stazioni V5.1 */
+:host {display:block;width:100%;min-width:0;box-sizing:border-box;--notice-title:21px;--notice-text:18px;--notice-date:16px;--notice-icon:23px;--warning-title:24px;--warning-text:20px;--status-size:22px;--warning-icon:25px;}
+:host .msp-network-update {position:relative;width:100%;min-width:0;box-sizing:border-box;margin:0 0 14px;padding:12px 16px;border:1px solid #78b9df;border-left:4px solid #258ec2;border-radius:10px;background:linear-gradient(115deg,#e8f5fc,#d3eaf8);color:#155478;box-shadow:0 3px 10px #14486e19;font-family:inherit;text-align:left;}
+:host .msp-network-update-header {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:5px;}
+:host .msp-network-update-icon {display:block;width:var(--notice-icon);height:var(--notice-icon);flex:0 0 var(--notice-icon);color:#2386bb;}
+:host .msp-network-update-title {color:#174e75 !important;font-size:var(--notice-title) !important;font-weight:700 !important;letter-spacing:.035em;text-transform:uppercase;line-height:1.25;}
+:host .msp-network-update-date {display:inline-flex;align-items:center;margin-left:auto;padding:4px 10px;border:1px solid #91c3df;border-radius:6px;background:#c8e5f6;color:#205e87 !important;font-size:var(--notice-date) !important;font-weight:700 !important;letter-spacing:.035em;text-transform:uppercase;white-space:nowrap;}
+:host .msp-network-update-description {color:#245a7c !important;font-size:var(--notice-text) !important;font-weight:600 !important;line-height:1.4;text-align:left !important;}
+:host :is(.mc-status-note,.mc-info-note) {width:100%;min-width:0;box-sizing:border-box;}
+:host .mc-info-note {margin:12px 0 0;padding:13px 17px !important;border-radius:10px;text-align:left;line-height:1.4;box-shadow:none;}
+:host .mc-info-note-row {display:flex;flex-direction:column;align-items:flex-start;width:100%;gap:5px;}
+:host .mc-info-note .mc-info-note-title {display:flex;align-items:center;justify-content:flex-start;width:auto !important;max-width:100%;gap:8px;margin:0 !important;padding:0 !important;background:transparent !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;font-family:inherit;font-size:var(--warning-title) !important;font-weight:700 !important;letter-spacing:.015em;line-height:1.25;white-space:normal;text-align:left !important;color:inherit !important;}
+:host .mc-info-note .mc-info-note-text {display:block;width:100%;margin:0;padding:0;font-size:var(--warning-text) !important;font-weight:600 !important;line-height:1.4;text-align:left !important;color:inherit !important;}
+:host .mc-info-note .mc-info-note-text strong {font-size:inherit !important;font-weight:700 !important;color:inherit !important;}
+:host :is(.mc-note-icon,.mc-temporal-icon) {display:inline-block;width:var(--warning-icon);height:var(--warning-icon);flex:0 0 var(--warning-icon);color:inherit;}
+:host .mc-info-note:is(.mc-info-note-local,.mc-info-note-warning,.mc-info-note-temporale) {background:linear-gradient(135deg,#fff8e6,#fff0c7) !important;border:1px solid #e6b34b !important;border-left:4px solid #e5a323 !important;color:#805413 !important;}
+:host .mc-info-note:is(.mc-info-note-local,.mc-info-note-warning,.mc-info-note-temporale) :is(.mc-note-icon,.mc-temporal-icon) {color:#a16b13 !important;}
+:host .mc-status-note {display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 0;padding:14px 16px !important;border:1px solid #a0bfd8;border-radius:10px;background:linear-gradient(135deg,#e7f1fb,#d5e6f6);color:#254e70;font-family:inherit;font-size:var(--status-size) !important;font-weight:700 !important;line-height:1.35;text-align:center;}
+:host .mc-status-note span {font-size:inherit !important;font-weight:inherit !important;color:inherit !important;}
+:host .mc-status-note.mc-errore {background:linear-gradient(135deg,#fff0f0,#f9dede);border:1px solid #de8f8f;border-left:4px solid #d76d6d;color:#a13636;}
 
-/* =====================================================
-   METEO CAMPOLI
-   PANNELLO STAZIONI METEO
-
-   Grafica principale gestita dal CSS globale:
-   src/assets/css/stazioni-meteo-live.css
-   ===================================================== */
-
-:host {
-  display: contents;
+/* V5.2 - dimensioni originali degli avvisi */
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+  :host {--notice-title:26px;--notice-text:23px;--notice-date:19px;--notice-icon:28px;--warning-title:30px;--warning-text:26px;--warning-icon:30px;--status-size:27px;}
+  :host .msp-network-update {margin-bottom:14px;padding:14px 16px;}
+  :host .msp-network-update-header {gap:10px;margin-bottom:7px;}
+  :host .mc-info-note {margin-top:12px;padding:16px 18px !important;border-radius:13px;}
+  :host .mc-info-note-row {gap:7px;}
+  :host .mc-info-note .mc-info-note-title {gap:10px;}
+  :host .mc-info-note .mc-info-note-text {line-height:1.35;}
+  :host .mc-status-note {padding:16px 18px !important;}
+}
+@media (max-width:480px) {
+  :host {--notice-title:20px;--notice-text:18px;--notice-date:15px;--notice-icon:21px;--warning-title:22px;--warning-text:19px;--warning-icon:23px;--status-size:20px;}
+  :host .msp-network-update {padding:10px 12px;}
+  :host .msp-network-update-header {gap:6px;}
+  :host .mc-info-note {padding:11px 12px !important;}
+  :host .mc-status-note {padding:12px !important;}
 }
 
-/* =====================================================
-   AVVISO POTENZIAMENTO RETI METEOROLOGICHE
-   ===================================================== */
-
-:host .msp-network-update {
-  position: relative;
-
-  width: 100%;
-  min-width: 0;
-
-  box-sizing: border-box;
-
-  margin: 0 0 14px;
-  padding: 12px 16px;
-
-  border: 1px solid #6faed2;
-  border-left: 4px solid #258cc3;
-  border-radius: 12px;
-
-  background: linear-gradient(
-    125deg,
-    #edf8ff 0%,
-    #d5ecfa 100%
-  );
-
-  color: #245a7c;
-
-  box-shadow:
-    inset 0 1px 0 #ffffff90,
-    0 3px 8px #174e7515;
-
-  font-family: inherit;
-
-  text-align: left;
+/* MINI-CHIP RETI · solo nuovi elementi, nessun cambio ai font esistenti */
+:host .mc-summary-main .msp-network-chips {
+  display:flex; flex-wrap:wrap; justify-content:center; align-items:center;
+  gap:4px; margin:7px 0 5px; max-width:100%; min-width:0;
+  --msp-chip-font:15px;
+  --msp-chip-height:27px;
+}
+:host .mc-summary-main .msp-network-chips .msp-network-chip {
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  box-sizing:border-box; min-width:0; max-width:100%;
+  min-height:var(--msp-chip-height); margin:0; padding:3px 6px !important;
+  font-family:inherit; font-size:var(--msp-chip-font) !important;
+  font-weight:600 !important; line-height:1.15 !important;
+  background:linear-gradient(145deg,#244b65,#14354d) !important;
+  color:#d5e8f4 !important; border:1px solid #638da5 !important;
+  border-radius:5px !important; box-shadow:inset 0 1px 0 #ffffff12 !important;
+  text-shadow:none !important; cursor:pointer;
+}
+:host .mc-summary-main .msp-network-chips .msp-network-chip :is(.msp-chip-name,.msp-chip-count) {
+  font-size:inherit !important; line-height:inherit !important; color:inherit !important;
+}
+:host .mc-summary-main .msp-network-chips .msp-chip-name {min-width:0;overflow-wrap:anywhere;}
+:host .mc-summary-main .msp-network-chips .msp-chip-count {
+  flex:none; font-weight:700 !important; font-variant-numeric:tabular-nums;
+  padding:1px 4px; border-radius:3px; background:#061f3455;
+}
+:host .mc-summary-main .msp-network-chips .msp-network-chip.msp-chip-positive {
+  background:linear-gradient(145deg,#215d58,#143d40) !important;
+  color:#b9ffe2 !important; border-color:#69c7ad !important;
+}
+:host .mc-summary-main .msp-network-chips .msp-network-chip.msp-chip-selected {
+  background:linear-gradient(145deg,#17617b,#103c55) !important;
+  color:#f0fdff !important; border-color:#63eaff !important;
+  box-shadow:inset 0 -2px 0 #63eaff,0 0 6px #63eaff55 !important;
+}
+:host .mc-summary-main .msp-network-chips .msp-network-chip.msp-chip-static {cursor:default;}
+:host .mc-summary-main .msp-network-chips button.msp-network-chip:focus-visible {
+  outline:2px solid #b9f4ff !important; outline-offset:2px;
+}
+@media (hover:hover) {
+  :host .mc-summary-main .msp-network-chips button.msp-network-chip:not(.msp-chip-selected):hover {
+    border-color:#a6eaff !important; background:linear-gradient(145deg,#30647e,#204760) !important;
+  }
+}
+@media (max-width:1025px) and (orientation:portrait) {
+  :host .mc-summary-main .msp-network-chips {--msp-chip-font:clamp(16px,2.4vw,25px);--msp-chip-height:36px;gap:5px;}
+}
+@media (max-width:480px) {
+  :host .mc-summary-main .msp-network-chips {--msp-chip-font:14px;--msp-chip-height:30px;gap:4px;}
 }
 
-/* =====================================================
-   INTESTAZIONE
-   ===================================================== */
-
-:host .msp-network-update-header {
-  display: flex;
-
-  align-items: center;
-  flex-wrap: wrap;
-
-  gap: 8px;
-
-  margin-bottom: 5px;
+/* V6.1 — contatore a sinistra, mini-chip a destra, solo portrait. */
+:host .msp-count-block {display:contents;}
+@media (max-width:1025px) and (orientation:portrait) {
+  :host .mc-summary-main {display:grid!important;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:8px 10px;}
+  :host .msp-count-block {display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;gap:3px;grid-column:1;}
+  :host .mc-summary-main .msp-network-chips {display:grid!important;grid-column:2;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:0;--msp-chip-font:clamp(16px,2.7vw,28px);--msp-chip-height:40px;}
+  :host .mc-summary-main .msp-network-chips .msp-network-chip {width:100%;justify-content:space-between;gap:3px;padding:4px!important;}
+  :host .mc-summary-main .msp-network-chips .msp-chip-name {overflow-wrap:normal;word-break:normal;}
+  :host .mc-summary-main .mc-summary-subtitle {grid-column:1/-1;margin:0;}
+  :host .mc-summary-main:not(:has(.msp-network-chips)) .msp-count-block {grid-column:1/-1;}
+}
+@media (max-width:480px) and (orientation:portrait) {
+  :host .mc-summary-main {grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:5px;}
+  :host .mc-summary-main .msp-network-chips {--msp-chip-font:15px;--msp-chip-height:34px;gap:3px;}
+  :host .mc-summary-main .msp-network-chips .msp-chip-count {padding:1px 2px;}
+  :host .mc-summary-main .msp-network-chips .msp-chip-name {overflow-wrap:anywhere;}
 }
 
-/* ICONA */
 
-:host .msp-network-update-icon {
-  display: block;
-
-  width: 23px;
-  height: 23px;
-
-  flex: 0 0 23px;
-
-  color: #2386bb;
+/* V6.3 — riepilogo unico desktop e mobile; toolbar stile webcam. */
+:host .mc-summary-panel.msp-summary-v63 {
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) !important;
+  align-items:center;
+  gap:10px !important;
 }
 
-/* TITOLO */
-
-:host .msp-network-update-title {
-  color: #174e75 !important;
-
-  font-size: 21px !important;
-  font-weight: 900 !important;
-
-  letter-spacing: .035em;
-
-  text-transform: uppercase;
-
-  line-height: 1.25;
+:host .msp-summary-v63 .msp-summary-toolbar {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+  min-width:0;
+  width:calc(100% + 8px);
+  margin:-4px -4px 0;
+  padding:0;
 }
 
-/* =====================================================
-   DATA AGGIORNAMENTO
-   ===================================================== */
-
-:host .msp-network-update-date {
-  display: inline-flex;
-
-  align-items: center;
-
-  margin-left: auto;
-  padding: 4px 10px;
-
-  border: 1px solid #91c3df;
-  border-radius: 6px;
-
-  background: #c8e5f6;
-
-  color: #205e87 !important;
-
-  font-size: 16px !important;
-  font-weight: 800 !important;
-
-  letter-spacing: .035em;
-
-  text-transform: uppercase;
-
-  white-space: nowrap;
+:host .msp-summary-v63 .msp-summary-toolbar button.msp-summary-action {
+  display:inline-flex !important;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:auto !important;
+  min-width:0;
+  max-width:100%;
+  min-height:42px;
+  margin:0 !important;
+  padding:6px 15px !important;
+  border:1px solid #78b9d9 !important;
+  border-radius:10px !important;
+  background:linear-gradient(180deg,#296587,#194461) !important;
+  color:#eaf8ff !important;
+  font-family:inherit;
+  font-size:19px !important;
+  font-weight:700 !important;
+  line-height:1.15 !important;
+  white-space:nowrap;
+  box-shadow:inset 0 1px 0 #ffffff22 !important;
+  cursor:pointer;
 }
 
-/* =====================================================
-   DESCRIZIONE
-   ===================================================== */
-
-:host .msp-network-update-description {
-  color: #245a7c !important;
-
-  font-size: 18px !important;
-  font-weight: 600 !important;
-
-  line-height: 1.4;
-
-  text-align: left !important;
+:host .msp-summary-v63 .msp-summary-toolbar button.msp-refresh-action {
+  background:linear-gradient(110deg,#24617d,#327a96) !important;
+  border-color:#83d6e8 !important;
 }
 
-/* =====================================================
-   MOBILE E TABLET
-   ===================================================== */
-
-@media (max-width: 900px),
-(hover: none) and (pointer: coarse) {
-
-  :host .msp-network-update {
-    margin-bottom: 14px;
-    padding: 14px 16px;
-  }
-
-  :host .msp-network-update-header {
-    gap: 10px;
-    margin-bottom: 7px;
-  }
-
-  :host .msp-network-update-title {
-    font-size: 26px !important;
-  }
-
-  :host .msp-network-update-description {
-    font-size: 23px !important;
-  }
-
-  :host .msp-network-update-date {
-    font-size: 19px !important;
-  }
-
-  :host .msp-network-update-icon {
-    width: 28px;
-    height: 28px;
-
-    flex-basis: 28px;
-  }
-
+:host .msp-summary-v63 .msp-action-icon {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:25px;
+  height:25px;
+  flex:none;
+  border-radius:50%;
+  background:#113e56;
+  color:#b5efff;
+  border:1px solid #85c9e855;
 }
 
-/* =====================================================
-   SMARTPHONE STRETTI
-   ===================================================== */
+:host .msp-summary-v63 .msp-action-icon svg {width:16px;height:16px;}
+:host .msp-summary-v63 .msp-summary-action:disabled {opacity:.65;cursor:wait;}
+:host .msp-summary-v63 .msp-summary-action:focus-visible {outline:2px solid #b9f4ff;outline-offset:2px;}
+:host .msp-summary-v63 .msp-refresh-busy .msp-action-icon svg {animation:msp-refresh-turn 1.2s linear infinite;}
+@keyframes msp-refresh-turn {to {transform:rotate(360deg);}}
 
-@media (max-width: 480px) {
+:host .msp-summary-v63 .mc-summary-main {
+  display:grid !important;
+  grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+  align-items:center;
+  gap:8px 14px;
+  padding:0 0 12px !important;
+  border-right:0 !important;
+  border-bottom:1px solid #b2d8ea35 !important;
+  width:100%;
+  box-sizing:border-box;
+  min-width:0;
+}
 
-  :host .msp-network-update {
-    padding: 10px 12px;
+:host .msp-summary-v63 .msp-count-block {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  grid-column:1;
+  min-width:0;
+  gap:3px;
+  text-align:center;
+}
+
+:host .msp-summary-v63 .mc-summary-main .msp-network-chips {
+  display:grid !important;
+  grid-column:2;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  width:100%;
+  margin:0;
+  gap:5px;
+  --msp-chip-font:20px;
+  --msp-chip-height:33px;
+}
+
+:host .msp-summary-v63 .mc-summary-main .msp-network-chips .msp-network-chip {
+  width:100%;
+  justify-content:space-between;
+  gap:3px;
+  padding:4px 7px !important;
+}
+
+:host .msp-summary-v63 .mc-summary-main .msp-network-chips .msp-chip-name {overflow-wrap:anywhere;}
+:host .msp-summary-v63 .mc-summary-main .mc-summary-subtitle {margin:3px 0 0; text-align:center;}
+:host .msp-summary-v63 .mc-summary-main:not(:has(.msp-network-chips)) .msp-count-block {grid-column:1/-1;}
+:host .msp-summary-v63 .mc-summary-info {width:100%; min-width:0; align-items:center !important; gap:0 !important;}
+:host .msp-summary-v63 .mc-summary-tags {justify-content:center; width:100%;}
+
+@media (hover:hover) {
+  :host .msp-summary-v63 .msp-summary-toolbar button.msp-summary-action:not(:disabled):hover {
+    filter:brightness(1.15);
+    border-color:#b2ecff !important;
+  }
+}
+
+@media (max-width:1025px) and (orientation:portrait) {
+  :host .msp-summary-v63 .msp-summary-toolbar {
+    width:calc(100% + 6px);
+    margin:-2px -3px 2px;
   }
 
-  :host .msp-network-update-header {
-    gap: 6px;
+  :host .msp-summary-v63 .mc-summary-main {
+    grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+    gap:8px 10px;
   }
 
-  :host .msp-network-update-title {
-    font-size: 20px !important;
+  :host .msp-summary-v63 .mc-summary-main .msp-network-chips {
+    --msp-chip-font:clamp(16px,2.7vw,28px);
+    --msp-chip-height:40px;
   }
 
-  :host .msp-network-update-description {
-    font-size: 18px !important;
+  :host .msp-summary-v63 .mc-summary-main .msp-network-chips .msp-network-chip {
+    padding:4px !important;
   }
 
-  :host .msp-network-update-date {
-    font-size: 15px !important;
+  :host .msp-summary-v63 .msp-summary-toolbar button.msp-summary-action {
+    font-size:clamp(18px,3vw,30px) !important;
+    min-height:46px;
+    padding:6px 12px !important;
   }
 
-  :host .msp-network-update-icon {
-    width: 21px;
-    height: 21px;
-
-    flex-basis: 21px;
+  :host .msp-summary-v63 .msp-action-icon {
+    width:28px;
+    height:28px;
   }
 
+  :host .msp-summary-v63 .msp-action-icon svg {
+    width:19px;
+    height:19px;
+  }
+}
+
+@media (max-width:480px) and (orientation:portrait) {
+  :host .msp-summary-v63 .msp-summary-toolbar {
+    width:100%;
+    margin:-1px 0 2px;
+  }
+
+  :host .msp-summary-v63 .mc-summary-main {
+    grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);
+    gap:5px;
+  }
+
+  :host .msp-summary-v63 .mc-summary-main .msp-network-chips {
+    --msp-chip-font:15px;
+    --msp-chip-height:34px;
+    gap:3px;
+  }
+
+  :host .msp-summary-v63 .msp-summary-toolbar button.msp-summary-action {
+    font-size:16px !important;
+    min-height:40px;
+    padding:4px 9px !important;
+    gap:5px;
+  }
+
+  :host .msp-summary-v63 .msp-action-icon {
+    width:22px;
+    height:22px;
+  }
+
+  :host .msp-summary-v63 .msp-action-icon svg {
+    width:15px;
+    height:15px
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  :host .msp-summary-v63 .msp-refresh-busy .msp-action-icon svg {animation:none;}
 }

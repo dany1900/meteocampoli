@@ -1,4 +1,3 @@
-
 /* =====================================================
    METEO CAMPOLI - STICKER METEO LIST 2.1
 
@@ -62,7 +61,7 @@
 
   color: #e5f5ff;
   font-size: 16px !important;
-  font-weight: 800;
+  font-weight: 700;
 
   line-height: 1.2;
   text-align: center;
@@ -147,7 +146,7 @@
     #97d1ed
   );
 
-  font-weight: 900;
+  font-weight: 700;
 
   box-shadow:
     inset 0 1px 0 #ffffff,
@@ -292,7 +291,7 @@
   color: #c7e8fa;
 
   font-size: 19px !important;
-  font-weight: 850;
+  font-weight: 700;
 
   letter-spacing: .09em;
   line-height: 1.3;
@@ -313,7 +312,7 @@
   color: #ffffff;
 
   font-size: 48px !important;
-  font-weight: 900;
+  font-weight: 700;
 
   line-height: 1;
 }
@@ -329,7 +328,7 @@
   color: #d1eafa;
 
   font-size: 34px !important;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 /* =====================================================
@@ -388,7 +387,7 @@
   color: #d4edfa;
 
   font-size: 18px !important;
-  font-weight: 800;
+  font-weight: 700;
 
   text-align: right;
 }
@@ -434,7 +433,7 @@
 
   font-family: inherit;
   font-size: 23px !important;
-  font-weight: 850;
+  font-weight: 700;
 
   line-height: 1.3;
 
@@ -518,7 +517,7 @@
   color: #baf4d9;
 
   font-size: 19px !important;
-  font-weight: 750;
+  font-weight: 700;
 
   line-height: 1.4;
   text-align: center;
@@ -758,7 +757,7 @@
   color: #d4efff;
 
   font-size: 19px !important;
-  font-weight: 900 !important;
+  font-weight: 700 !important;
 
   letter-spacing: .065em;
   text-transform: uppercase;
@@ -805,7 +804,7 @@
   font-family: inherit;
 
   font-size: 19px !important;
-  font-weight: 800 !important;
+  font-weight: 700 !important;
 
   letter-spacing: .015em;
 
@@ -850,7 +849,7 @@
 
   color: #093c60;
 
-  font-weight: 900 !important;
+  font-weight: 700 !important;
 
   text-shadow: none;
 
@@ -979,3 +978,14 @@
   }
 
 }
+
+
+/* V5.2 - Solo estetica, tipografia originale */
+:host .msl-view,:host .msl-pagination {background:linear-gradient(145deg,#285b7b,#1d415b) !important;border:1px solid #73aac9 !important;border-radius:12px;box-shadow:none !important;}
+:host .msl-pagination {background:linear-gradient(125deg,#1b3c54,#24516a) !important;border-color:#6496b3 !important;}
+:host .msl-view-title,:host .msl-pagination-title {color:#f6fbff !important;font-weight:700 !important;}
+:host .msl-buttons {background:#0b1e30;border-color:#496e87;}
+:host .msl-buttons button {background:linear-gradient(145deg,#203c53,#132b40);border-color:#496e87;color:#e4f1fa;font-weight:700 !important;}
+:host .msl-buttons button.msl-active {background:linear-gradient(145deg,#15536a,#10374e) !important;color:#f0ffff !important;border-color:#63dfff !important;box-shadow:inset 0 -3px 0 #63dfff,0 0 8px #54dfff30;font-weight:700 !important;}
+:host .msl-pagination-current {color:#ffe1a0 !important;}
+:host .msl-pagination .msl-more button {background:linear-gradient(180deg,#c8efff,#8dcfe9);color:#102d45;}

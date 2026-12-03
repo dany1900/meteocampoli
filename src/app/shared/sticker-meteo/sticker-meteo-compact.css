@@ -1,11 +1,11 @@
 /* =====================================================
-   METEO CAMPOLI - STICKER METEO COMPACT 1.6
+   METEO CAMPOLI - STICKER METEO COMPACT 1.7
 
    Grafica derivata da Ecowitt 10.9.
 
    Prefisso indipendente: nmc-
    Nessuna modifica alla grafica Sky Digital.
-   Nessuna modifica agli sticker neve.
+   Variante neve integrata nel layout HUD condiviso.
 
    Tutte le dimensioni dipendono dalla larghezza
    della singola card.
@@ -62,8 +62,8 @@
 
   --nmc-source-size: 2.85cqw;
   --nmc-brand-size: 3.65cqw;
-  --nmc-update-size: 4.5cqw;
-  --nmc-update-icon-size: 3.8cqw;
+  --nmc-update-size: 4.15cqw;
+  --nmc-update-icon-size: 3.4cqw;
 
   /* SPAZIATURA */
 
@@ -976,9 +976,9 @@ a.nmc-card.nmc-card-link:active {
   display: grid;
 
   grid-template-columns:
-    minmax(0, 29fr)
-    minmax(0, 35fr)
-    minmax(0, 36fr);
+    minmax(0, 1fr)
+    max-content
+    max-content;
 
   align-items: center;
 
@@ -1184,21 +1184,15 @@ a.nmc-card.nmc-card-link:active {
 }
 
 .nmc-card .nmc-update-value {
-  min-width: 0;
-
-  overflow: hidden;
-
-  text-overflow: ellipsis;
-
-  font-size: var(--nmc-fit-update, var(--nmc-update-size)) !important;
-
+  min-width: max-content;
+  overflow: visible;
+  text-overflow: clip;
+  font-size: min(var(--nmc-fit-update, var(--nmc-update-size)), var(--nmc-update-size)) !important;
   font-weight: 900;
-
   font-variant-numeric: tabular-nums;
-
   color: #f0fbff;
-
-  white-space: nowrap;
+  white-space: nowrap !important;
+  letter-spacing: -.08cqw;
 }
 
 
@@ -1432,10 +1426,42 @@ and (prefers-reduced-motion: no-preference) {
   grid-template-rows: minmax(0, 1fr);
 }
 
-/* COMPACT 1.6 - adattamento del testo misurato nel browser */
+/* COMPACT 1.6.1 - data e ora intere, con spazio riservato. */
+.nmc-card .nmc-update {
+  min-width: max-content;
+  max-width: none;
+}
+
 .nmc-card .nmc-update-value {
   display: block;
-  flex: 1 1 0;
-  min-width: 0;
+  flex: 0 0 auto;
+  min-width: max-content;
   text-align: center;
 }
+
+/* COMPACT 1.7 — METEOMONT: stessa cornice, header e footer originali */
+.nmc-card.nmc-card-snow { border-color:#37dfff; --nmc-update-size:4.7cqw; }
+.nmc-card-snow .nmc-main.nmc-main-snow {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:repeat(2,minmax(0,1fr));
+  height:25cqw; min-height:25cqw;
+}
+.nmc-card-snow .nmc-main-snow .nmc-metric {
+  flex-direction:column; gap:.4cqw; padding:.6cqw .2cqw;
+}
+.nmc-card-snow .nmc-main-snow .nmc-metric-label {
+  font-size:3.5cqw !important; color:#b5ebff; line-height:1.05;
+}
+.nmc-card-snow .nmc-main-snow .nmc-metric-value {
+  font-size:6.1cqw !important; line-height:1.05; color:#fff;
+}
+.nmc-card-snow .nmc-snow-depth {background:linear-gradient(115deg,#0b719b77,#062d4e88);}
+.nmc-card-snow .nmc-snow-fresh {border-color:#71aaff;background:linear-gradient(180deg,#245d9b,#132d58);}
+.nmc-card-snow .nmc-snow-fresh .nmc-metric-value {color:#d7eaff;}
+.nmc-card-snow .nmc-snow-min .nmc-metric-value {color:#68e9ff;}
+.nmc-card-snow .nmc-snow-max {border-color:#ffce62;background:linear-gradient(180deg,#384a4d,#163343);}
+.nmc-card-snow .nmc-snow-max .nmc-metric-value,
+.nmc-card-snow .nmc-snow-max .nmc-metric-label {color:#ffc46c;}
+.nmc-card-snow .nmc-update {padding:.6cqw .5cqw;border-color:#65cdeb;}
+.nmc-card.nmc-card-snow .nmc-update-value {font-size:4.7cqw !important;}
+.nmc-card-snow .nmc-footer {grid-template-columns:minmax(0,1fr) max-content max-content;}

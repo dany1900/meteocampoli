@@ -1,7 +1,104 @@
-img.zoomed {
-  -webkit-transform: scale(1.6);
-  cursor: zoom-out;
-  overflow: scroll;
-  overflow-x: hidden;
-  max-width: 680px;
+/* Meteo Campoli - Teleconnessioni Blue Steel V1 */
+.mc-climate-hud {
+  --ci-title: 33px;
+  --ci-subtitle: 25px;
+  --ci-card-title: 26px;
+  --ci-text: 22px;
+  --ci-source: 17px;
+  width: 96%;
+  max-width: 1440px;
+  margin: 16px auto;
+  padding: 10px;
+  box-sizing: border-box;
+  background: linear-gradient(155deg,#14283d,#1c3851);
+  color: #e0f1fc;
+  border: 1px solid #729bb8;
+  border-radius: 12px;
+  box-shadow: inset 0 2px 0 #83d9ff;
+}
+.mc-climate-hud * { box-sizing: border-box; }
+:host .mc-climate-hud .mc-ci-header .header-macro-section {
+  width: 100%; margin: 0 0 10px; padding: 12px 8px;
+  background: #19384f !important;
+  border: 1px solid #729bb8 !important;
+  border-radius: 6px;
+  color: #f0fbff !important;
+  font-size: var(--ci-title) !important;
+  font-style: normal !important;
+  line-height: 1.25 !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+.mc-ci-header { margin-bottom: 12px; text-align: center; }
+.mc-climate-hud .mc-ci-subtitle {
+  color: #9ce4ff !important;
+  font-size: var(--ci-subtitle) !important;
+  line-height: 1.3;
+  margin: 8px 0;
+  font-weight: 800;
+}
+.mc-climate-hud .mc-ci-info {
+  display: inline-block; padding: 8px 12px; margin: 4px 0;
+  color: #d6f3ff !important; background: #294960;
+  border: 1px solid #729bb8; border-radius: 5px;
+  font-size: var(--ci-source); text-decoration: none;
+}
+.mc-ci-card {
+  min-width: 0; width: 100%; margin: 0 0 12px; padding: 6px;
+  background: #091d30; border: 1px solid #729bb8;
+  border-radius: 8px;
+}
+.mc-ci-card:last-child { margin-bottom: 0; }
+.mc-ci-card-head {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px; background: linear-gradient(110deg,#22506c,#173a53);
+  border: 1px solid #507d99; border-radius: 5px;
+  margin-bottom: 6px; text-align: left;
+}
+.mc-climate-hud .mc-ci-card-head h2 {
+  min-width: 0; margin: 0; color: #f0fbff !important;
+  font-size: var(--ci-card-title) !important; font-weight: 800;
+  line-height: 1.25; overflow-wrap: anywhere;
+}
+.mc-ci-code {
+  flex: none; padding: 5px 10px; background: #0e3048;
+  color: #9ce4ff !important; border: 1px solid #72c6e8;
+  border-radius: 5px; font-size: var(--ci-card-title); font-weight: 900;
+}
+:host .mc-climate-hud .mc-ci-description {
+  margin: 6px 0; padding: 12px; text-align: left;
+  background: #203b51 !important; color: #e0f1fc !important;
+  border: 1px solid #416780; border-radius: 5px;
+  font-size: var(--ci-text) !important; line-height: 1.55;
+  overflow-wrap: break-word;
+}
+:host .mc-climate-hud .mc-ci-description b,
+:host .mc-climate-hud .mc-ci-description strong {
+  color: #9ce4ff !important; font-size: inherit !important;
+  font-weight: 800;
+}
+:host .mc-climate-hud .mc-ci-description p {
+  color: inherit !important; font-size: inherit !important;
+  margin: 8px 0;
+}
+.mc-ci-figure { margin: 6px 0 0; min-width: 0; }
+.mc-climate-hud .mc-ci-figure img {
+  display: block; width: 100%; max-width: 100%; height: auto;
+  color: #e0f1fc !important; background: #14283d;
+  border: 1px solid #729bb8; border-radius: 5px;
+}
+.mc-ci-figure figcaption {
+  margin-top: 5px; padding: 4px 6px; color: #b8d8ec !important;
+  font-size: var(--ci-source); text-align: right;
+}
+.mc-ci-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+/* Il componente mantiene la larghezza del pannello genitore. */
+:host-context(.mc-fc-climate) .mc-climate-hud { width: 100%; margin: 0; padding: 5px; }
+@media screen and (max-width: 1025px) and (orientation: portrait) {
+  .mc-climate-hud { --ci-title: 36px; --ci-subtitle: 30px; --ci-card-title: 32px; --ci-text: 29px; --ci-source: 23px; width: 98%; padding: 5px; }
+  .mc-ci-description { padding: 8px; }
+}
+@media screen and (max-width: 600px) {
+  .mc-climate-hud { --ci-title: 26px; --ci-subtitle: 22px; --ci-card-title: 23px; --ci-text: 19px; --ci-source: 15px; }
+  .mc-ci-pair { grid-template-columns: 1fr; }
 }

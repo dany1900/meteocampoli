@@ -29,7 +29,7 @@ export class TabInfoComponent implements OnInit {
         break;
       case this.pathEffemeridi:
         this.id = 2;
-        this.utility.titleMatTab = 'Orari Alba Tramonto Campoli Appennino - Meteo Campoli';
+        this.utility.titleMatTab = 'Orari Alba Tramonto - Meteo Campoli';
         break;
       case this.pathContattaci:
         this.id = 3;

@@ -9,6 +9,7 @@ import { StazioneMeteoSticker, StazioniMeteoRisposta } from '../../../shared/sti
 import { METEONETWORK_STAZIONI, nomeStazioneMeteoNetwork } from '../../../shared/sticker-meteo/meteonetwork-stazioni.mapping';
 import { provinciaComuneMNW } from '../../italia-meteo/meteonetwork-province.mapping';
 import { codiceProvinciaItalia, provinceDellaRegione } from '../../italia-meteo/province-italia.mapping';
+import { anagraficaDpcnSardegna } from '../../italia-meteo/sardegna-dpcn.mapping';
 
 type ReteFiltro = 'Tutte' | 'MeteoNetwork' | 'Protezione Civile';
 type Ordinamento = 'quota-desc' | 'quota-asc' | 'temperaturaC-desc' | 'temperaturaC-asc' |
@@ -113,9 +114,12 @@ export class StazioniSardegnaComponent implements OnInit, OnDestroy {
         paginaFonte: codice ? 'https://my.meteonetwork.it/station/' + encodeURIComponent(codice) : s.paginaFonte,
         testoLink: codice ? 'Scheda stazione' : s.testoLink };
     }
+    const info = anagraficaDpcnSardegna(s.nome, s.comune);
+    const comune = info?.comune || s.comune;
     return { ...s, id: 'dpcn-sardegna-' + s.id,
-      regione: 'Sardegna', fonte: 'Protezione Civile',
-      provincia: codiceProvinciaItalia(s.provincia, 'Sardegna') || null };
+      regione: 'Sardegna', fonte: 'Protezione Civile', comune,
+      provincia: info?.provincia || codiceProvinciaItalia(s.provincia, 'Sardegna') ||
+        codiceProvinciaItalia(provinciaComuneMNW(comune || s.nome, 'Sardegna'), 'Sardegna') || null };
   }
   private caricaFonte(rete: 'mnw' | 'dpcn') {
     const retePhp = rete === 'mnw' ? 'mnw' : 'dpcn-sardegna';

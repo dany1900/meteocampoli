@@ -1,85 +1,138 @@
-<br>
+<section class="mc-sat-dashboard">
+  <header class="mc-sat-header">
+    <h2>Monitoraggio Meteorologico Sardegna</h2>
+    <p>Radar · Satellite · Precipitazioni · Temperature</p>
+  </header>
+  <p class="mc-sat-note">⛶ Cliccare sulle immagini per ingrandirle</p>
 
-<div>
-  <h2 class="title-micro-section">Radar Precipitazioni Sardegna - Animazione </h2>
-  <iframe class="radar-sardegna-windy"
-          src="https://embed.windy.com/embed2.html?lat=40.05&lon=09.15&zoom=7.5&level=surface&overlay=radar&menu=&message=true&marker=&calendar=&pressure=&type=map&location=coordinates&detail=&detailLat=40.05&detailLon=09.15&metricWind=&metricTemp=&radarRange=-1"
-          frameborder="0" title="satellite radar pecipitazioni sardegna"></iframe>
-</div>
+  <section class="mc-sat-section">
+    <h2 class="mc-sat-section-title">Radar Precipitazioni</h2>
 
-<br>
-<br>
+    <article class="mc-sat-card">
+      <h3 class="mc-sat-card-title">Radar Precipitazioni Sardegna - Animazione</h3>
+      <iframe class="radar-sardegna-windy mc-sat-interactive"
+              src="https://embed.windy.com/embed2.html?lat=40.05&amp;lon=09.15&amp;zoom=7.5&amp;level=surface&amp;overlay=radar&amp;menu=&amp;message=true&amp;marker=&amp;calendar=&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=40.05&amp;detailLon=09.15&amp;metricWind=&amp;metricTemp=&amp;radarRange=-1"
+              title="Radar Precipitazioni Sardegna - Animazione" frameborder="0" scrolling="no" allowfullscreen>
+      </iframe>
+      <footer class="mc-sat-footer">Fonte: Windy.com</footer>
+    </article>
 
-<satellite [titleImgRadar]="'Radar Precipitazioni Sardegna - Animazione 7h'"
-           [srcImage]="'https://www.ilmeteo.it/altro/radar-sardegna.gif'"
-           [infoAlt]="'radar precipitazioni Sardegna animazione'"
-           [class]="'radar-meteonetwork'"></satellite>
-<br>
-<br>
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Radar Precipitazioni Sardegna - Animazione 7h'"
+        [srcImage]="'https://www.ilmeteo.it/altro/radar-sardegna.gif'"
+        [infoAlt]="'Radar Precipitazioni Sardegna - Animazione 7h'"
+        [class]="'radar-meteonetwork'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: ilmeteo.it</footer>
+    </article>
 
-<satellite [titleImgRadar]="'Radar Precipitazioni Sardegna - Animazione Ultima Ora'"
-           [srcImage]="'https://www.meteociel.fr/cartes_obs/radar/lastradar_it_sa.gif?' + preventCache"
-           [infoAlt]="'totale precipitazioni sardegna in movimento ultima ora'"
-           [class]="'radar-no-heigth'"></satellite>
-<br>
-<br>
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Radar Precipitazioni Sardegna - Animazione Ultima Ora'"
+        [srcImage]="'https://www.meteociel.fr/cartes_obs/radar/lastradar_it_sa.gif?v=' + preventCache"
+        [infoAlt]="'Radar Precipitazioni Sardegna - Animazione Ultima Ora'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: meteociel.fr</footer>
+    </article>
 
-<satellite [titleImgRadar]="'Radar Precipitazioni Sud Sardegna - Animazione Ultimi 20 Minuti'"
-           [srcImage]="'https://meteoradar.unica.it/lastimages/videolastframes.gif?' + preventCache"
-           [infoAlt]="'totale precipitazioni sardegna sud 20 minuti'"
-           [class]="'radar-no-heigth'"></satellite>
-<br>
-<br>
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Radar Precipitazioni Sud Sardegna - Animazione Ultimi 20 Minuti'"
+        [srcImage]="'https://meteoradar.unica.it/lastimages/videolastframes.gif?v=' + preventCache"
+        [infoAlt]="'Radar Precipitazioni Sud Sardegna - Animazione Ultimi 20 Minuti'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: meteoradar.unica.it</footer>
+    </article>
+  </section>
 
-<satellite [titleImgRadar]="'Satellite - Nuvolosità'"
-           [srcImage]="'https://media.ilmeteo.it/sat/sat-ita.gif'"
-           [infoAlt]="'satellite nuvolosità sud'"
-           [class]="'radar-meteonetwork'"
-           [zoom]="1.1"></satellite>
+  <section class="mc-sat-section">
+    <h2 class="mc-sat-section-title">Satellite e Precipitazioni</h2>
 
-<satellite [titleImgRadar]="'Totale Precipitazioni - Giornaliere'"
-           [srcImage]="'https://retemeteo.lineameteo.it/mappe/rain_sud.png?time=1664276901456?time=1664276901462?' + preventCache"
-           [infoAlt]="'totale precipitazioni Sardegna'"
-           [class]="'radar-meteonetwork'"></satellite>
-<br>
-<br>
-<ng-container *ngIf="!utilityService.isHttps()">
-<satellite [titleImgRadar]="'Temperature In Tempo Reale'"
-           [srcImage]="'https://retemeteo.lineameteo.it/mappe/t2m_sud.png?time=1664276901455?time=1664276901461?v=' + preventCache"
-           [infoAlt]="'temperature live Sardegna'"
-           [class]="'radar-no-heigth'"></satellite>
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Satellite - Nuvolosità'"
+        [srcImage]="'https://media.ilmeteo.it/sat/sat-ita.gif'"
+        [infoAlt]="'Satellite - Nuvolosità'"
+        [class]="'radar-meteonetwork'"
+        [zoom]="1.1">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: media.ilmeteo.it</footer>
+    </article>
 
-<br>
-<br>
-<satellite [titleImgRadar]="'Totale Precipitazioni Sardegna - Giornaliere'"
-           [srcImage]="'//www.centrometeo.com/stations/lmt/station_rain_sardegna.png?time=1639947919978?time=1639947919981?' + preventCache"
-           [infoAlt]="'totale precipitazioni Sardegna'"
-           [class]="'radar-meteonetwork'"></satellite>
-<br>
-<br>
-<satellite [titleImgRadar]="'Temperature In Tempo Reale Sardegna'"
-           [srcImage]="'//www.centrometeo.com/stations/lmt/station_temp_sardegna.png?time=1639947919978?time=1639947919981?v=' + preventCache"
-           [infoAlt]="'temperature live Sardegna'"
-           [class]="'radar-meteonetwork'"
-           [zoom]="1.2"></satellite>
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Totale Precipitazioni - Giornaliere'"
+        [srcImage]="'https://retemeteo.lineameteo.it/mappe/rain_sud.png?v=' + preventCache"
+        [infoAlt]="'Totale Precipitazioni - Giornaliere'"
+        [class]="'radar-meteonetwork'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: retemeteo.lineameteo.it</footer>
+    </article>
 
-<br>
-<br>
-<br>
-<br>
-<br>
-<satellite [titleImgRadar]="'Pressione  Sardegna - Live'"
-           [srcImage]="'//www.centrometeo.com/stations/lmt/station_press_sardegna.png?time=1639947919978?time=1639947919982?v=' + preventCache"
-           [infoAlt]="'pressione sardegna'"
-           [class]="'radar-meteonetwork'"
-           [zoom]="1.2"></satellite>
+    <ng-container *ngIf="!utilityService.isHttps()">
+      <article class="mc-sat-card">
+        <satellite
+          [titleImgRadar]="'Totale Precipitazioni Sardegna - Giornaliere'"
+          [srcImage]="'//www.centrometeo.com/stations/lmt/station_rain_sardegna.png?v=' + preventCache"
+          [infoAlt]="'Totale Precipitazioni Sardegna - Giornaliere'"
+          [class]="'radar-meteonetwork'">
+        </satellite>
+        <footer class="mc-sat-footer">Fonte: CentroMeteo</footer>
+      </article>
+    </ng-container>
+  </section>
 
-<br>
-<br>
-</ng-container>
-<h2 class="title-micro-section">Rete Sardegna </h2>
-<iframe width="95%" height="1000" title="satellite sardegna" scrolling="no" src="https://www.sardegna-clima.it/google_earth/mappe/webmaps.php"></iframe>
+  <ng-container *ngIf="!utilityService.isHttps()">
+    <section class="mc-sat-section">
+      <h2 class="mc-sat-section-title">Monitoraggio Temperature e Pressione</h2>
 
+      <article class="mc-sat-card">
+        <satellite
+          [titleImgRadar]="'Temperature in Tempo Reale'"
+          [srcImage]="'https://retemeteo.lineameteo.it/mappe/t2m_sud.png?v=' + preventCache"
+          [infoAlt]="'Temperature in Tempo Reale'"
+          [class]="'radar-no-heigth'">
+        </satellite>
+        <footer class="mc-sat-footer">Fonte: retemeteo.lineameteo.it</footer>
+      </article>
 
+      <article class="mc-sat-card">
+        <satellite
+          [titleImgRadar]="'Temperature in Tempo Reale Sardegna'"
+          [srcImage]="'//www.centrometeo.com/stations/lmt/station_temp_sardegna.png?v=' + preventCache"
+          [infoAlt]="'Temperature in Tempo Reale Sardegna'"
+          [class]="'radar-meteonetwork'"
+          [zoom]="1.2">
+        </satellite>
+        <footer class="mc-sat-footer">Fonte: CentroMeteo</footer>
+      </article>
 
+      <article class="mc-sat-card">
+        <satellite
+          [titleImgRadar]="'Pressione Sardegna - Live'"
+          [srcImage]="'//www.centrometeo.com/stations/lmt/station_press_sardegna.png?v=' + preventCache"
+          [infoAlt]="'Pressione Sardegna - Live'"
+          [class]="'radar-meteonetwork'"
+          [zoom]="1.2">
+        </satellite>
+        <footer class="mc-sat-footer">Fonte: CentroMeteo</footer>
+      </article>
+    </section>
+  </ng-container>
 
+  <section class="mc-sat-section">
+    <h2 class="mc-sat-section-title">Rete Sardegna</h2>
+
+    <article class="mc-sat-card">
+      <h3 class="mc-sat-card-title">Rete Sardegna</h3>
+      <iframe class="radar mc-sat-interactive mc-sat-sardegna-rete"
+              src="https://www.sardegna-clima.it/google_earth/mappe/webmaps.php"
+              title="Rete Sardegna" frameborder="0" scrolling="no" allowfullscreen height="1000">
+      </iframe>
+      <footer class="mc-sat-footer">Fonte: www.sardegna-clima.it</footer>
+    </article>
+  </section>
+</section>

@@ -1,127 +1,325 @@
-<br>
-<p class="title-info">Cliccare sulle immagini per zoom</p>
-<br>
+<section class="mc-sat-dashboard">
 
-<div>
-  <h2 class="title-micro-section">Radar Precipitazioni Centro Italia</h2>
-  <iframe class="radar-centro-precipitazioni-windy" name="iframe1" id="iframe1"
-          src="https://embed.windy.com/embed2.html?lat=42.75&lon=12.40&zoom=7.5&level=surface&overlay=radar&menu=&message=true&marker=&calendar=&pressure=&type=map&location=coordinates&detail=&detailLat=42.75&detailLon=12.40&metricWind=&metricTemp=&radarRange=-1"
-          frameborder="0" title="satellite radar pecipitazioni centro"></iframe>
-</div>
-<br>
-<br>
-<satellite [titleImgRadar]="'Radar Precipitazioni Centro italia - Animazione'"
-           [srcImage]="'https://www.ilmeteo.it/altro/radar-centro.gif?' + preventCache"
-           [infoAlt]="'radar precipitazioni centro italia in movimento'"
-           [class]="'radar'"></satellite>
-<br>
-<br>
-<satellite [titleImgRadar]="'Radar Precipitazioni Centro Italia - Animazione Ultima Ora'"
-           [srcImage]="'https://www.meteociel.fr/cartes_obs/radar/lastradar_it_c.gif?' + preventCache"
-           [infoAlt]="'totale precipitazioni centro italia in movimento ultima ora'"
-           [class]="'radar-no-heigth'"></satellite>
-<br>
-<br>
-<satellite [titleImgRadar]="'Satellite Meteosat Immagine Italia'"
-           [srcImage]="'https://neige.meteociel.fr/satellite/latest-vis-it.jpg?v=' + preventCache"
-           [infoAlt]="'satellite meteosat immagine'"
-           [class]="'radar'"
-></satellite>
-<br>
-<br>
-<satellite [titleImgRadar]="'Monitoraggio Fulminazioni - Animazione'"
-           [srcImage]="'https://www.meteociel.fr/obs/foudre/anim2h_it.gif?v=' + preventCache"
-           [infoAlt]="'satellite fulminazioni europa in movimento'"
-           [class]="'radar'"></satellite>
-<br>
-<br>
-<satellite [titleImgRadar]="'Sinottica Italia'"
-           [srcImage]="'https://meteocentre.com/analysis/local/it.gif?' + preventCache"
-           [infoAlt]="'sinottica italia'"
-           [class]="''"></satellite>
-<br>
-<br>
-<satellite [titleImgRadar]="'Totale Precipitazioni Centro Italia - Giornaliere'"
-           [srcImage]="'https://cdn1.meteonetwork.it/models/malawi/wnetwork/mappe_realtime/realtime_prec_centro.png?' + preventCache"
-           [infoAlt]="'totale precipitazioni centro italia'"
-           [class]="'radar-meteonetwork'"></satellite>
-<br>
-<br>
-<satellite [titleImgRadar]="'Totale Precipitazioni Centro Italia - Animazione Ultime 24 Ore'"
-           [srcImage]="'https://cdn1.meteonetwork.it/models/malawi/wnetwork/mappe_realtime/animazioni/centro/prec/mov_prec_centro.gif?v=1638446096?' + preventCache"
-           [infoAlt]="'totale precipitazioni centro italia in movimento'"
-           [class]="'radar-meteonetwork'"></satellite>
-<br>
-<br>
+  <header class="mc-sat-header">
+    <h2>Monitoraggio Meteorologico Centro Italia</h2>
+    <p>Radar · Satellite · Precipitazioni · Temperature</p>
+  </header>
 
-<ng-container *ngIf="!isHttps">
-<satellite [titleImgRadar]="'Radar Fulmininazioni Centro Italia'"
-           [srcImage]="'http://radarweb.aquila.infn.it/cetempsite/fulmini.png?' + preventCache"
-           [infoAlt]="'radar fulminazioni centro italia'"
-           [class]="'radar'"></satellite>
+  <p class="mc-sat-note">
+    ⛶ Cliccare sulle immagini per ingrandirle
+  </p>
 
-<br>
-<br>
+  <!-- ==========================================
+       RADAR PRECIPITAZIONI
+       ========================================== -->
 
-<!--<satellite [titleImgRadar]="'Radar Precipitazioni Toscana'"
-           [srcImage]="'https://www.lamma.rete.toscana.it/radar/elba/images/PPI_1080_0005_25.png?1576413678950?' + preventCache"
-           [infoAlt]="'radar precipitazioni toscana'"
-           [class]="'radar'"></satellite>
-<br>
-<br>-->
+  <section class="mc-sat-section">
 
-<p class="title-micro-section">Radar precipitazioni ultime 3 ore Zoom</p>
-<iframe class="radar" src="../../../assets/php/radar_zoom_3.html" alt="radar precipitazioni 3H zoom"
-        title="radar pecipitazioni ultime 3h"></iframe>
-<br>
-<br>
-<p class="title-micro-section">Radar precipitazioni ultime 6 ore Zoom</p>
-<iframe class="radar" src="../../../assets/php/radar_zoom_6.html" alt="radar precipitazioni 6h zoom"
-        title="radar pecipitazioni ultime 6h"></iframe>
-<br>
-<br>
+    <h2 class="mc-sat-section-title">
+      Radar Precipitazioni
+    </h2>
 
-<!--<p class="title-micro-section">Radar precipitazioni ultime 12 ore Zoom</p>
-<iframe class="radar" src="../../../assets/php/radar_zoom_12.html" alt="radar precipitazioni 12h zoom"
-        title="radar pecipitazioni ultime 12h"></iframe>-->
-<satellite [titleImgRadar]="'Radar Precipitazioni Ultime 12 ore'"
-           [srcImage]="'http://satollo.aquila.infn.it/midia/ref/ultimo_srt12h_noclass.png?v=' + preventCache"
-           [infoAlt]="'radar precipitazioni ultime 12 ore'"
-           [class]="'radar'"></satellite>
+    <article class="mc-sat-card">
 
-<br>
-<br>
-</ng-container>
-<h2 class="title-micro-section">Temperature In Tempo Reale Centro Italia </h2>
-<br>
-<satellite [titleImgRadar]="''"
-           [srcImage]="'https://cdn1.meteonetwork.it/models/malawi/wnetwork/mappe_realtime/realtime_temp_centro.png?v=' + preventCache"
-           [infoAlt]="'temperature live centro italia'"
-           [class]="'radar-zoomed-centro'"
-           [zoom]="1.2"></satellite>
+      <h3 class="mc-sat-card-title">
+        Radar Precipitazioni Centro Italia
+      </h3>
 
-<br>
-<br>
-<br>
-<br>
-<satellite [titleImgRadar]="'Temperature Giornaliere Centro Italia - Animazione Ultime 24 Ore'"
-           [srcImage]="'https://cdn1.meteonetwork.it/models/malawi/wnetwork/mappe_realtime/animazioni/centro/temp/mov_temp_centro.gif?v=1638446096?v=' + preventCache"
-           [infoAlt]="'temperature giornaliere centro italia in movimento'"
-           [class]="'radar-meteonetwork'"
-           [zoom]="1.2"></satellite>
+      <iframe
+        class="radar-centro-precipitazioni-windy mc-sat-interactive"
+        name="iframe1"
+        id="iframe1"
+        src="https://embed.windy.com/embed2.html?lat=42.75&lon=12.40&zoom=7.5&level=surface&overlay=radar&menu=&message=true&marker=&calendar=&pressure=&type=map&location=coordinates&detail=&detailLat=42.75&detailLon=12.40&metricWind=&metricTemp=&radarRange=-1"
+        frameborder="0"
+        title="Radar precipitazioni Centro Italia"
+        allowfullscreen>
+      </iframe>
 
+      <footer class="mc-sat-footer">
+        <span>Fonte: Windy.com</span>
+      </footer>
 
-<br>
-<br>
-<!--<p class="title-micro-section">Radar precipitazioni ultime 24h Zoom</p>
-<iframe class="radar" src="../../../assets/php/radar_zoom_24.html" alt="radar precipitazioni 24h zoom"
-        title="radar pecipitazioni ultime 24h"></iframe>
-<br>
-<br>
-<p class="title-micro-section">Radar precipitazioni in tempo reale Zoom</p>
-<iframe class="radar" src="../../../assets/php/radar_zoom.html" alt="radar precipitazioni zoom"
-        title="radar pecipitazioni live maps"></iframe>-->
+    </article>
 
+    <article class="mc-sat-card">
 
+      <satellite
+        [titleImgRadar]="'Radar Precipitazioni Centro Italia - Animazione'"
+        [srcImage]="'https://www.ilmeteo.it/altro/radar-centro.gif?' + preventCache"
+        [infoAlt]="'Radar precipitazioni Centro Italia in movimento'"
+        [class]="'radar'">
+      </satellite>
 
+      <footer class="mc-sat-footer">
+        <span>Fonte: ilMeteo</span>
+      </footer>
 
+    </article>
+
+    <article class="mc-sat-card">
+
+      <satellite
+        [titleImgRadar]="'Radar Precipitazioni Centro Italia - Animazione Ultima Ora'"
+        [srcImage]="'https://www.meteociel.fr/cartes_obs/radar/lastradar_it_c.gif?' + preventCache"
+        [infoAlt]="'Radar precipitazioni Centro Italia ultima ora'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+
+      <footer class="mc-sat-footer">
+        <span>Fonte: Meteociel</span>
+      </footer>
+
+    </article>
+
+  </section>
+
+  <!-- ==========================================
+       SATELLITE E FULMINAZIONI
+       ========================================== -->
+
+  <section class="mc-sat-section">
+
+    <h2 class="mc-sat-section-title">
+      Satellite e Fulminazioni
+    </h2>
+
+    <article class="mc-sat-card">
+
+      <satellite
+        [titleImgRadar]="'Satellite Meteosat Immagine Italia'"
+        [srcImage]="'https://neige.meteociel.fr/satellite/latest-vis-it.jpg?v=' + preventCache"
+        [infoAlt]="'Satellite Meteosat Italia'"
+        [class]="'radar'">
+      </satellite>
+
+      <footer class="mc-sat-footer">
+        <span>Fonte: Meteociel</span>
+      </footer>
+
+    </article>
+
+    <article class="mc-sat-card">
+
+      <satellite
+        [titleImgRadar]="'Monitoraggio Fulminazioni - Animazione'"
+        [srcImage]="'https://www.meteociel.fr/obs/foudre/anim2h_it.gif?v=' + preventCache"
+        [infoAlt]="'Satellite fulminazioni in movimento'"
+        [class]="'radar'">
+      </satellite>
+
+      <footer class="mc-sat-footer">
+        <span>Fonte: Meteociel</span>
+      </footer>
+
+    </article>
+
+    <ng-container *ngIf="!isHttps">
+
+      <article class="mc-sat-card">
+
+        <satellite
+          [titleImgRadar]="'Radar Fulminazioni Centro Italia'"
+          [srcImage]="'http://radarweb.aquila.infn.it/cetempsite/fulmini.png?' + preventCache"
+          [infoAlt]="'Radar fulminazioni Centro Italia'"
+          [class]="'radar'">
+        </satellite>
+
+        <footer class="mc-sat-footer">
+          <span>Fonte: CETEMPS</span>
+        </footer>
+
+      </article>
+
+    </ng-container>
+
+  </section>
+
+  <!-- ==========================================
+       PRECIPITAZIONI CUMULATE
+       ========================================== -->
+
+  <section class="mc-sat-section">
+
+    <h2 class="mc-sat-section-title">
+      Precipitazioni Cumulate
+    </h2>
+
+    <article class="mc-sat-card">
+
+      <satellite
+        [titleImgRadar]="'Totale Precipitazioni Centro Italia - Giornaliere'"
+        [srcImage]="'https://cdn1.meteonetwork.it/models/malawi/wnetwork/mappe_realtime/realtime_prec_centro.png?' + preventCache"
+        [infoAlt]="'Totale precipitazioni Centro Italia'"
+        [class]="'radar-meteonetwork'">
+      </satellite>
+
+      <footer class="mc-sat-footer">
+        <span>Fonte: MeteoNetwork</span>
+      </footer>
+
+    </article>
+
+    <article class="mc-sat-card">
+
+      <satellite
+        [titleImgRadar]="'Totale Precipitazioni Centro Italia - Animazione Ultime 24 Ore'"
+        [srcImage]="'https://cdn1.meteonetwork.it/models/malawi/wnetwork/mappe_realtime/animazioni/centro/prec/mov_prec_centro.gif?v=1638446096&cache=' + preventCache"
+        [infoAlt]="'Totale precipitazioni Centro Italia in movimento'"
+        [class]="'radar-meteonetwork'">
+      </satellite>
+
+      <footer class="mc-sat-footer">
+        <span>Fonte: MeteoNetwork</span>
+      </footer>
+
+    </article>
+
+    <ng-container *ngIf="!isHttps">
+
+      <article class="mc-sat-card">
+
+        <h3 class="mc-sat-card-title">
+          Radar Precipitazioni Ultime 3 Ore - Zoom
+        </h3>
+
+        <iframe
+          class="radar mc-sat-interactive"
+          src="../../../assets/php/radar_zoom_3.html"
+          title="Radar precipitazioni ultime 3 ore"
+          frameborder="0">
+        </iframe>
+
+      </article>
+
+      <article class="mc-sat-card">
+
+        <h3 class="mc-sat-card-title">
+          Radar Precipitazioni Ultime 6 Ore - Zoom
+        </h3>
+
+        <iframe
+          class="radar mc-sat-interactive"
+          src="../../../assets/php/radar_zoom_6.html"
+          title="Radar precipitazioni ultime 6 ore"
+          frameborder="0">
+        </iframe>
+
+      </article>
+
+      <article class="mc-sat-card">
+
+        <satellite
+          [titleImgRadar]="'Radar Precipitazioni Ultime 12 Ore'"
+          [srcImage]="'http://satollo.aquila.infn.it/midia/ref/ultimo_srt12h_noclass.png?v=' + preventCache"
+          [infoAlt]="'Radar precipitazioni ultime 12 ore'"
+          [class]="'radar'">
+        </satellite>
+
+        <footer class="mc-sat-footer">
+          <span>Fonte: CETEMPS</span>
+        </footer>
+
+      </article>
+
+    </ng-container>
+
+  </section>
+
+  <!-- ==========================================
+       MONITORAGGIO TEMPERATURE
+       ========================================== -->
+
+  <section class="mc-sat-section">
+
+    <h2 class="mc-sat-section-title">
+      Monitoraggio Temperature
+    </h2>
+
+    <article class="mc-sat-card">
+
+      <satellite
+        [titleImgRadar]="'Temperature in Tempo Reale Centro Italia'"
+        [srcImage]="'https://cdn1.meteonetwork.it/models/malawi/wnetwork/mappe_realtime/realtime_temp_centro.png?v=' + preventCache"
+        [infoAlt]="'Temperature live Centro Italia'"
+        [class]="'radar-zoomed-centro'"
+        [zoom]="1.2">
+      </satellite>
+
+      <footer class="mc-sat-footer">
+        <span>Fonte: MeteoNetwork</span>
+      </footer>
+
+    </article>
+
+    <article class="mc-sat-card">
+
+      <satellite
+        [titleImgRadar]="'Temperature Giornaliere Centro Italia - Animazione Ultime 24 Ore'"
+        [srcImage]="'https://cdn1.meteonetwork.it/models/malawi/wnetwork/mappe_realtime/animazioni/centro/temp/mov_temp_centro.gif?v=1638446096&cache=' + preventCache"
+        [infoAlt]="'Temperature giornaliere Centro Italia in movimento'"
+        [class]="'radar-meteonetwork'"
+        [zoom]="1.2">
+      </satellite>
+
+      <footer class="mc-sat-footer">
+        <span>Fonte: MeteoNetwork</span>
+      </footer>
+
+    </article>
+
+  </section>
+
+  <!-- ==========================================
+       ANALISI SINOTTICA
+       ========================================== -->
+
+  <section class="mc-sat-section">
+
+    <h2 class="mc-sat-section-title">
+      Analisi Sinottica
+    </h2>
+
+    <article class="mc-sat-card">
+
+      <satellite
+        [titleImgRadar]="'Sinottica Italia'"
+        [srcImage]="'https://meteocentre.com/analysis/local/it.gif?' + preventCache"
+        [infoAlt]="'Sinottica Italia'"
+        [class]="''">
+      </satellite>
+
+      <footer class="mc-sat-footer">
+        <span>Fonte: Meteocentre</span>
+      </footer>
+
+    </article>
+
+  </section>
+
+  <!-- FONTI PRECEDENTEMENTE DISATTIVATE
+
+  <satellite
+    [titleImgRadar]="'Radar Precipitazioni Toscana'"
+    [srcImage]="'https://www.lamma.rete.toscana.it/radar/elba/images/PPI_1080_0005_25.png?1576413678950&cache=' + preventCache"
+    [infoAlt]="'Radar precipitazioni Toscana'"
+    [class]="'radar'">
+  </satellite>
+
+  <iframe class="radar"
+          src="../../../assets/php/radar_zoom_12.html"
+          title="Radar precipitazioni ultime 12 ore">
+  </iframe>
+
+  <iframe class="radar"
+          src="../../../assets/php/radar_zoom_24.html"
+          title="Radar precipitazioni ultime 24 ore">
+  </iframe>
+
+  <iframe class="radar"
+          src="../../../assets/php/radar_zoom.html"
+          title="Radar precipitazioni live">
+  </iframe>
+
+  -->
+
+</section>

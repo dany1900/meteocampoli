@@ -1,0 +1,6 @@
+/* Grafica centralizzata nel componente webcam-dashboard. */
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}

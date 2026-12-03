@@ -16,17 +16,215 @@ export class WebcamMarcheComponent implements OnInit {
   ogUrl: string;
   ogImage: string;
 
-  constructor(private seo: SEOService, protected router: Router, public utilityService: UtiliyService) {
+  readonly webcam = [
+
+    // ========================================
+    // PROVINCIA DI MACERATA
+    // ========================================
+
+    {
+      id: 'marche-frontignano-saliere',
+      luogo: 'FRONTIGNANO - MONTI SIBILLINI (MC)',
+      quota: 1560,
+      fonte: 'www.scenaridigitali.com',
+      immagine: 'https://api.scenaridigitali.com/media/frontignano-saliere/image.jpg'
+    },
+    {
+      id: 'marche-bolognola-berro',
+      luogo: 'PONTE DI BERRO - BOLOGNOLA (MC)',
+      quota: 1510,
+      fonte: 'www.scenaridigitali.com',
+      immagine: 'https://api.scenaridigitali.com/media/bolognola-porte-berro/image.jpg'
+    },
+    {
+      id: 'marche-sassotetto',
+      luogo: 'LA CAPANNINA - SASSOTETTO (MC)',
+      quota: 1420,
+      fonte: 'www.scenaridigitali.com',
+      immagine: 'https://api.scenaridigitali.com/media/sassotetto/image.jpg'
+    },
+    {
+      id: 'marche-sarnano',
+      luogo: 'SARNANO (MC)',
+      quota: 1414,
+      fonte: 'www.windy.com',
+      immagine: 'https://images-webcams.windy.com/64/1644943164/current/full/1644943164.jpg',
+      windyId: '1644943164'
+    },
+    {
+      id: 'marche-frontignano-torrone',
+      luogo: 'FRONTIGNANO - MONTE TORRONE (MC)',
+      quota: 1350,
+      fonte: 'www.scenaridigitali.com',
+      immagine: 'https://api.scenaridigitali.com/media/frontignano/image.jpg'
+    },
+    {
+      id: 'marche-bolognola-camposcuola',
+      luogo: 'CAMPO SCUOLA SCOIATTOLO - BOLOGNOLA (MC)',
+      quota: 1340,
+      fonte: 'www.scenaridigitali.com',
+      immagine: 'https://api.scenaridigitali.com/media/bolognola-camposcuola/image.jpg'
+    },
+    {
+      id: 'marche-bolognola-manardo',
+      luogo: 'CASTEL MANARDO - BOLOGNOLA (MC)',
+      quota: 1320,
+      fonte: 'www.scenaridigitali.com',
+      immagine: 'https://api.scenaridigitali.com/media/bolognola-castel-manardo/image.jpg'
+    },
+    {
+      id: 'marche-bolognola-pintura',
+      luogo: 'PINTURA - BOLOGNOLA (MC)',
+      quota: 1260,
+      fonte: 'www.scenaridigitali.com',
+      immagine: 'https://api.scenaridigitali.com/media/bolognola-pintura/image.jpg'
+    },
+    {
+      id: 'marche-ussita',
+      luogo: 'USSITA - PIAZZA DEI CAVALLARI (MC)',
+      quota: 744,
+      fonte: 'www.scenaridigitali.com',
+      immagine: 'https://api.scenaridigitali.com/media/ussita/image.jpg'
+    },
+
+    // ========================================
+    // PROVINCIA DI ASCOLI PICENO
+    // ========================================
+
+    {
+      id: 'marche-monte-monaco',
+      luogo: 'MONTE MONACO (AP)',
+      quota: 980,
+      fonte: 'www.windy.com',
+      immagine: 'https://webcamfocedimontemonaco.it/share/webcam.jpg'
+    },
+    {
+      id: 'marche-pretare',
+      luogo: 'PRETARE - ARQUATA DEL TRONTO (AP)',
+      quota: 920,
+      fonte: 'www.scenaridigitali.com',
+      immagine: 'https://api.scenaridigitali.com/media/pretare/image.jpg'
+    },
+
+    // ========================================
+    // PROVINCIA DI ANCONA
+    // ========================================
+
+    {
+      id: 'marche-maiolati-spontini',
+      luogo: 'MAIOLATI SPONTINI (AN)',
+      quota: 405,
+      fonte: 'www.meteoindiretta.it',
+      immagine: 'https://www.meteoindiretta.it/get_webcam.php?src=http%3A%2F%2Fwww.meteosystem.com%2Fwebcam%2Fmaiolatis%2Fmaiolati.jpg&w=630'
+    },
+
+    // ========================================
+    // PROVINCIA DI PESARO E URBINO
+    // ========================================
+
+    {
+      id: 'marche-rifugio-corsini',
+      luogo: 'RIFUGIO CORSINI (PU)',
+      quota: 1290,
+      fonte: 'www.scenaridigitali.com',
+      immagine: 'https://api.scenaridigitali.com/media/montenerone/image.jpg'
+    },
+    {
+      id: 'marche-monte-nerone',
+      luogo: 'MONTE NERONE (PU)',
+      quota: 1290,
+      fonte: 'www.scenaridigitali.com',
+      immagine: 'https://api.scenaridigitali.com/media/sciovie-montenerone/image.jpg'
+    },
+    {
+      id: 'marche-monte-carpegna',
+      luogo: 'MONTE CARPEGNA (PU)',
+      quota: 1280,
+      fonte: 'www.meteoplanet.it',
+      immagine: 'https://www.meteoplanet.it/layout/webcam/view/?url=https://www.eremomontecarpegna.it/public/webcam/air2.jpg'
+    },
+    {
+      id: 'marche-frontino',
+      luogo: 'FRONTINO (PU)',
+      quota: 512,
+      fonte: 'www.meteoindiretta.it',
+      immagine: 'https://www.meteoindiretta.it/get_webcam.php?src=http%3A%2F%2Fftp.comune.frontino.pu.it%2Ffrontino.jpg&w=630'
+    },
+
+    // ========================================
+    // PROVINCIA DI FERMO
+    // ========================================
+
+    {
+      id: 'marche-fermo',
+      luogo: 'FERMO (FM)',
+      quota: 285,
+      fonte: 'www.windy.com',
+      immagine: 'https://images-webcams.windy.com/35/1661671535/current/full/1661671535.jpg',
+      windyId: '1661671535'
+    }
+
+    // ========================================
+    // WEBCAM TEMPORANEAMENTE DISABILITATE
+    // ========================================
+
+    /*
+    ,{
+      id: 'marche-piani-ragnolo',
+      luogo: 'PIANI DI RAGNOLO - ACQUACANINA (MC)',
+      quota: 1530,
+      fonte: 'www.scenaridigitali.com',
+      immagine: 'https://api.scenaridigitali.com/media/piani-ragnolo/image.jpg'
+    },
+    {
+      id: 'marche-fiastra',
+      luogo: 'FIASTRA (MC)',
+      quota: 690,
+      fonte: 'www.windy.com',
+      immagine: 'https://cdn.skylinewebcams.com/live4855.webp'
+    }
+    */
+
+  ];
+
+  constructor(
+    private seo: SEOService,
+    protected router: Router,
+    public utilityService: UtiliyService
+  ) {
+
     this.title = 'WebCam Marche Montagna - Meteo Campoli';
-    this.description = 'Tutte le Webcam marche di montagna ordinate per localita. Descrizione e altitudine facilmente visualizzabili. Focus sull\'appennino con link alle migliori fonti.';
-    this.keywords = 'webcam marche, webcam marche meteo campoli, webcam marche montagna, webcam appennino meteo campoli,web cam centro italia montagna,webcam marche montagna';
-    this.ogUrl = 'www.meteocampoli.altervista.org/webcam/montagna/marche';
+
+    this.description =
+      'Tutte le Webcam delle Marche di montagna ordinate per località e altitudine. ' +
+      'Focus sull\'Appennino marchigiano e sui Monti Sibillini, ' +
+      'con immagini e timelapse delle migliori fonti meteorologiche.';
+
+    this.keywords =
+      'webcam marche, webcam marche meteo campoli, ' +
+      'webcam marche montagna, webcam appennino, ' +
+      'webcam monti sibillini, webcam macerata, ' +
+      'webcam ascoli piceno, webcam ancona, ' +
+      'webcam pesaro urbino, webcam fermo, ' +
+      'web cam centro italia montagna';
+
+    this.ogUrl =
+      'www.meteocampoli.altervista.org/webcam/montagna/marche';
+
     this.ogImage = '';
-    this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
+
+    this.seo.updateMetaInfo(
+      this.title,
+      this.description,
+      this.keywords,
+      this.ogUrl,
+      this.ogImage
+    );
+
     this.seo.cleanCanonicalUrl();
     this.seo.setCanonicalURL();
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
   }
 }
