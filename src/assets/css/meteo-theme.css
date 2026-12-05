@@ -6067,3 +6067,222 @@ html body .rs-page.mc-rs-hud.mc-rs-hud .rs-profile-panel .rs-profile-more {margi
   html body .rs-page.mc-rs-hud.mc-rs-hud .rs-profile-panel .rs-profile-fit-grid .rs-profile-reference > span {font-size:13px !important;}
   html body .rs-page.mc-rs-hud.mc-rs-hud .rs-profile-panel .rs-profile-fit-grid .rs-profile-reference > small {font-size:11px !important;}
 }
+
+
+/* =========================================================
+   METEO CAMPOLI · TERREMOTI HUD — DATA INLINE E FILTRO DIGITALE
+   Solo liste Italia / Mondo; nessuna modifica ai parametri INGV.
+   ========================================================= */
+html body .mc-eq-hud .eq-table .terremoti-data-ora-header { width: 34% !important; }
+html body .mc-eq-hud .eq-table .terremoti-profondita-header { width: 14% !important; }
+html body .mc-eq-hud .eq-table .terremoti-zona-header { width: 35% !important; }
+html body .mc-eq-hud .eq-table .terremoti-magnitudo-header { width: 17% !important; }
+html body .mc-eq-hud .eq-table tbody td:first-child { padding-inline: 3px !important; }
+html body .mc-eq-hud .eq-table .eq-date-value {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: baseline;
+  justify-content: center;
+  width: 100%; min-width: 0;
+  gap: 4px !important;
+  container-type: inline-size;
+  white-space: nowrap !important;
+  font-variant-numeric: tabular-nums;
+  font-family: Arial, sans-serif;
+}
+html body .mc-eq-hud .eq-table .eq-date-value :is(.eq-date-day,.eq-time-value) {
+  display: inline-block !important;
+  flex: 0 0 auto;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: clamp(9px, 1.65vw, 22px) !important;
+  font-size: min(22px, 8.3cqi) !important;
+  line-height: 1.25 !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  letter-spacing: -.015em;
+}
+html body .mc-eq-hud .eq-table .eq-date-value .eq-date-day { color: #f0fbff !important; }
+html body .mc-eq-hud .eq-table .eq-date-value .eq-time-value { color: #a9e3fa !important; }
+html body .mc-eq-hud .eq-table .eq-date-value br { display: none !important; }
+html body .mc-eq-hud .filter-wrapper {
+  width: 100%; box-sizing: border-box;
+  gap: 10px !important; padding: 18px 0 24px !important;
+}
+html body .mc-eq-hud .eq-filter-label {
+  color: #9ce4ff !important;
+  font-weight: 700 !important;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+  font-size: clamp(14px, 1.7vw, 23px) !important;
+  text-shadow: 0 0 10px #63dfff44;
+}
+html body .mc-eq-hud .filter-box {
+  box-sizing: border-box;
+  width: 100% !important; max-width: 760px !important;
+  min-height: 62px; gap: 12px;
+  padding: 8px 14px !important;
+  background: linear-gradient(180deg,#193f59,#0b2235) !important;
+  border: 1px solid #78c9e8 !important;
+  border-radius: 9px !important;
+  box-shadow: inset 0 1px 0 #a9eaff33, inset 0 -2px 0 #07192c, 0 0 12px #63dfff22 !important;
+}
+html body .mc-eq-hud .filter-box:focus-within {
+  border-color: #63eaff !important;
+  outline: 2px solid #63eaff66;
+  outline-offset: 2px;
+  box-shadow: 0 0 14px #63eaff44 !important;
+}
+html body .mc-eq-hud .filter-box .filter-icon {
+  flex: 0 0 auto; margin: 0 !important;
+  color: #9ce4ff !important;
+  font-size: clamp(18px, 2.4vw, 28px) !important;
+}
+html body .mc-eq-hud .filter-box input.filter-input {
+  flex: 1 1 0; min-width: 0; width: 100% !important;
+  box-sizing: border-box;
+  padding: 8px 0 !important; margin: 0 !important;
+  height: auto !important;
+  background: transparent !important; border: 0 !important;
+  box-shadow: none !important; outline: none !important;
+  color: #f0fbff !important; caret-color: #63eaff;
+  font-family: inherit;
+  font-weight: 600 !important;
+  font-size: clamp(15px, 1.8vw, 23px) !important;
+}
+html body .mc-eq-hud .filter-box input.filter-input::placeholder { color: #a6c8dc !important; opacity: 1; }
+html body .mc-eq-hud .filter-box .filter-clear {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: 0 0 38px; width: 38px; height: 38px;
+  margin: 0 !important; padding: 0 !important;
+  background: linear-gradient(#315c78,#17354b) !important;
+  border: 1px solid #78c9e8 !important;
+  border-radius: 6px; color: #b5ebff !important;
+  font-size: 25px !important; font-weight: 700;
+  cursor: pointer;
+}
+html body .mc-eq-hud .filter-box .filter-clear:hover,
+html body .mc-eq-hud .filter-box .filter-clear:focus-visible {
+  background: #315d76 !important; color: #fff !important;
+  outline: 2px solid #9ce4ff;
+}
+@media (max-width: 1025px) and (orientation: portrait) {
+  html body .mc-eq-hud .eq-table .eq-date-value { gap: 3px !important; }
+  html body .mc-eq-hud .eq-table .eq-date-value :is(.eq-date-day,.eq-time-value) {
+    font-size: clamp(8px, 1.65vw, 25px) !important;
+    font-size: min(25px, 8.3cqi) !important;
+  }
+  html body .mc-eq-hud .filter-box { min-height: 58px; padding: 7px 10px !important; }
+  html body .mc-eq-hud .eq-filter-label { font-size: clamp(14px, 2.6vw, 26px) !important; }
+  html body .mc-eq-hud .filter-box input.filter-input { font-size: clamp(15px, 2.7vw, 27px) !important; }
+}
+@media (max-width: 480px) {
+  html body .mc-eq-hud .eq-table .eq-date-value { gap: 2px !important; }
+  html body .mc-eq-hud .eq-table tbody td:first-child { padding-inline: 1px !important; }
+  html body .mc-eq-hud .filter-box { gap: 8px; min-height: 48px; }
+  html body .mc-eq-hud .filter-box .filter-clear { flex-basis: 30px; width: 30px; height: 32px; }
+}
+
+/* TERREMOTI HUD V2 - filtro digitale senza lente, magnitudo compatta */
+html body .mc-eq-hud .filter-box .filter-icon { display: none !important; }
+html body .mc-eq-hud .filter-wrapper { gap: 8px !important; }
+html body .mc-eq-hud .eq-filter-label {
+  letter-spacing: .075em; color: #a9eaff !important;
+}
+html body .mc-eq-hud .filter-box {
+  position: relative; isolation: isolate;
+  padding: 8px 18px !important;
+  background: linear-gradient(90deg, #102d43, #142f45 50%, #102d43) !important;
+  border: 1px solid #6ab8d5 !important;
+  border-radius: 6px !important;
+  box-shadow: inset 0 2px 0 #83d9ff22, inset 0 -2px 0 #07192c, 0 3px 12px #07192c66 !important;
+}
+html body .mc-eq-hud .filter-box::before,
+html body .mc-eq-hud .filter-box::after {
+  content: ''; position: absolute; width: 14px; height: 12px;
+  pointer-events: none; border-color: #9ce4ff; border-style: solid;
+}
+html body .mc-eq-hud .filter-box::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; border-top-left-radius: 6px; }
+html body .mc-eq-hud .filter-box::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; border-bottom-right-radius: 6px; }
+html body .mc-eq-hud .filter-box:focus-within {
+  border-color: #9ce4ff !important; outline: 1px solid #63eaff66;
+  box-shadow: inset 0 0 15px #63eaff12, 0 0 12px #63eaff35 !important;
+}
+html body .mc-eq-hud .filter-box input.filter-input { letter-spacing: .025em; padding: 8px 2px !important; }
+html body .mc-eq-hud .eq-table .eq-magnitude-badge { font-size: calc(var(--eq-table-mag, 27px) * .85) !important; }
+@media (max-width: 1025px) and (orientation: portrait) {
+  html body .mc-eq-hud .filter-box { padding: 7px 14px !important; }
+}
+
+/* TERREMOTI HUD V3 - profondita e unita sulla stessa riga (Italia e Mondo) */
+html body .mc-eq-hud .eq-table .eq-depth-value,
+html body .mc-eq-hud .eq-table .eq-depth-chip {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: baseline !important;
+  justify-content: center !important;
+  flex-wrap: nowrap !important;
+  gap: 0.22em !important;
+  white-space: nowrap !important;
+  font-variant-numeric: tabular-nums;
+}
+html body .mc-eq-hud .eq-table .eq-depth-unit {
+  display: inline !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 0.78em !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
+
+/* TERREMOTI HUD V4 – navigazione nativa, senza CDK Overlay */
+html body .mc-eq-hud .eq-pagination .eq-internal-paginator { display: none !important; }
+html body .mc-eq-hud .eq-native-pagination {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; width: 100%; min-width: 0; container-type: inline-size;
+}
+html body .mc-eq-hud .eq-native-size {
+  display: flex; align-items: flex-start; flex-direction: column; gap: 6px; min-width: 0;
+  color: #b5ebff; font-weight: 700; font-size: clamp(12px, 2.2vw, 22px) !important;
+}
+html body .mc-eq-hud .eq-native-size select {
+  appearance: auto !important; width: 100px !important; max-width: 100%; min-width: 0 !important;
+  height: 48px !important; padding: 5px 10px !important; margin: 0 !important;
+  background: #10283e !important; color: #e4f8ff !important; color-scheme: dark;
+  border: 1px solid #83d9ff !important; border-radius: 6px !important;
+  font: inherit; font-weight: 700; box-shadow: inset 0 0 9px #83d9ff19;
+}
+html body .mc-eq-hud .eq-native-size select option { background: #10283e; color: #e4f8ff; }
+html body .mc-eq-hud .eq-native-navigation { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; min-width: 0; }
+html body .mc-eq-hud .eq-native-range { color: #b5ebff; font-weight: 700; font-size: clamp(12px, 2.2vw, 22px) !important; white-space: nowrap; }
+html body .mc-eq-hud .eq-native-arrows { display: flex; flex-wrap: nowrap; gap: 5px; }
+html body .mc-eq-hud .eq-pagination .eq-native-arrows button {
+  width: clamp(28px, 8cqi, 54px) !important; height: clamp(32px, 8cqi, 54px) !important;
+  margin: 0 !important; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center;
+  font-size: clamp(19px, 4vw, 32px) !important; font-weight: 600; line-height: 1; cursor: pointer;
+  border: 1px solid #83d9ff !important; border-radius: 6px !important;
+}
+html body .mc-eq-hud .eq-pagination .eq-native-arrows button:disabled { cursor: not-allowed; }
+html body .mc-eq-hud .eq-native-pagination :is(button,select):focus-visible { outline: 2px solid #b5ebff; outline-offset: 2px; }
+html body .mc-eq-hud .eq-search-actions .eq-search-button {
+  position: relative; color: #eafcff !important; border: 1px solid #8feaff !important;
+  background: linear-gradient(145deg,#285a75,#112c3f) !important;
+  box-shadow: inset 0 0 16px #74e8ff20, 0 3px 10px #06152166 !important;
+  text-shadow: 0 0 8px #9ce4ff40; letter-spacing: .04em;
+}
+html body .mc-eq-hud .eq-search-actions .eq-search-button::after {
+  content: ''; position: absolute; bottom: 5px; left: 12%; right: 12%; height: 2px;
+  background: linear-gradient(90deg,transparent,#7de7ff,transparent); pointer-events: none;
+}
+@media (max-width: 1025px) and (orientation: portrait) {
+  html body .mc-eq-hud .eq-native-size select { height: 44px !important; }
+  html body .mc-eq-hud .eq-native-pagination { gap: 8px; }
+}
+@media (max-width: 480px) {
+  html body .mc-eq-hud .eq-native-size select { width: 74px !important; height: 36px !important; }
+  html body .mc-eq-hud .eq-native-arrows { gap: 3px; }
+  html body .mc-eq-hud .eq-pagination { padding-inline: 5px; }
+}

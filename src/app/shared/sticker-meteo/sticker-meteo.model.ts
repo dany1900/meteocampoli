@@ -22,6 +22,8 @@ export interface StazioneMeteoSticker {
   massimaC?: number | null;
   umiditaPct?: number | null;
   pioggiaOggiMm?: number | null;
+  /** Intensita istantanea della pioggia, mm/h. */
+  rainRateMmH?: number | null;
   /** Pressione alla stazione in hPa, non ridotta al livello del mare. */
   pressioneHpa?: number | null;
   /** Stima della pressione al livello del mare (non QNH certificato). */

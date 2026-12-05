@@ -112,7 +112,7 @@
             <ng-container *ngFor="let r of conteggiRete; trackBy: trackConteggio">
               <button *ngIf="r.nome === op.valore || r.nome === op.etichetta"
                       type="button" class="msp-network-chip"
-                      [class.msp-chip-positive]="r.numero > 0"
+                      [class.msp-chip-positive]="r.numero > 0 && (reteSelezionata === 'Tutte' || reteSelezionata === op.valore)"
                       [class.msp-chip-selected]="reteSelezionata === op.valore"
                       [attr.aria-pressed]="reteSelezionata === op.valore"
                       [attr.aria-label]="op.etichetta + ': ' + r.numero + ' stazioni. ' + (reteSelezionata === op.valore ? 'Rimuovi filtro' : 'Filtra rete')"
@@ -136,7 +136,7 @@
           <ng-container *ngSwitchCase="'MeteoNetwork'">MeteoNetwork</ng-container>
           <ng-container *ngSwitchCase="'Protezione Civile'">Prot. Civile</ng-container>
           <ng-container *ngSwitchCase="'SIR Toscana'">SIR Toscana</ng-container>
-          <ng-container *ngSwitchCase="'Rete regionale Emilia-Romagna'">Rete Emilia-Romagna</ng-container>
+          <ng-container *ngSwitchCase="'Rete regionale Emilia-Romagna'">Emilia-Romagna</ng-container>
           <ng-container *ngSwitchCase="'TorinoMeteo'">TorinoMeteo</ng-container>
           <ng-container *ngSwitchCase="'Meteo Abruzzo'">Meteo Abruzzo</ng-container>
           <ng-container *ngSwitchCase="'Meteo Lazio'">Meteo Lazio</ng-container>
@@ -161,3 +161,5 @@
 
   </div>
 </div>
+
+<!-- Sintesi aerologica condivisa: prima degli avvisi delle stazioni. -->

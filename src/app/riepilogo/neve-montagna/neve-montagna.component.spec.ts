@@ -2,7 +2,7 @@ import {ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {NeveMontagnaComponent} from './neve-montagna.component';
 
-describe('TemperatureMareComponent', () => {
+describe('MonitoraggioMareComponent', () => {
   let component: NeveMontagnaComponent;
   let fixture: ComponentFixture<NeveMontagnaComponent>;
 

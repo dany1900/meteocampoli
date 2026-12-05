@@ -1198,8 +1198,8 @@ html body .rs-page.mc-rs-hud.mc-rs-hud .rs-profile-panel .rs-profile-more {margi
 
 /* V6.8 - Tre fonti, orari espliciti, gerarchia visiva. Nessun cambio allo zoom. */
 :host .rs-page .rs-v68-telemetry { --rs-accent: #8ce9c7; }
-:host .rs-page .rs-v68-archive { --rs-accent: #fff; }
-:host .rs-page .rs-v68-model { --rs-accent: #fff; }
+:host .rs-page .rs-v68-archive { --rs-accent: #8ce9c7; }
+:host .rs-page .rs-v68-model { --rs-accent: #8ce9c7; }
 :host .rs-page .rs-v68-guide { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:12px 0; }
 :host .rs-page .rs-v68-guide > div { display:flex; flex-direction:column; gap:5px; min-width:0; padding:10px 6px; background:#19394f!important; border:1px solid #638da5!important; border-top:3px solid var(--rs-accent)!important; border-radius:7px; color:#e4f4ff!important; }
 :host .rs-page .rs-v68-guide strong, :host .rs-page .rs-v68-source-label { color:var(--rs-accent)!important; font-weight:700!important; font-size:clamp(16px,2.2vw,30px)!important; }
@@ -1922,5 +1922,31 @@ html body .rs-page.mc-rs-hud.mc-rs-hud .rs-profile-panel .rs-profile-more {margi
 @media (max-width:1025px) and (orientation:portrait) {
   :host .rs-page.mc-rs-hud.rs-v70 .rs-recenti .rs84-resolution .rs-button {
     min-height:48px; font-size:clamp(14px,2.4vw,20px)!important;
+  }
+}
+
+/* V8.5 — Intestazioni 01 / 02 / 03 uniformi a SondeHub.
+   Open-Meteo ha un contenitore .rs-section intermedio. */
+:host .rs-page.mc-rs-hud.rs-v70 .rs-v68-section .rs-v68-source-label {
+  display: block !important;
+  color: #8ce9c7 !important;
+  font-size: clamp(16px, 2.2vw, 30px) !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  letter-spacing: .035em !important;
+  text-align: center !important;
+  margin: 0 0 12px !important;
+  text-shadow: 0 1px 3px #10243780;
+}
+@media (max-width: 1025px) and (orientation: portrait) {
+  :host .rs-page.mc-rs-hud.rs-v70 .rs-v68-section .rs-v68-source-label {
+    font-size: clamp(26px, 4.2vw, 40px) !important;
+    letter-spacing: .01em !important;
+    margin: 4px 0 14px !important;
+  }
+}
+@media (max-width: 480px) and (orientation: portrait) {
+  :host .rs-page.mc-rs-hud.rs-v70 .rs-v68-section .rs-v68-source-label {
+    font-size: clamp(19px, 5vw, 25px) !important;
   }
 }

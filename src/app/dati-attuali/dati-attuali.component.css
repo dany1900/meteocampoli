@@ -3,3 +3,12 @@ iframe {
   border: 0;
   display: block;
 }
+
+.mc-station-frame {
+  overflow: hidden;
+}
+
+.mc-station-frame iframe {
+  width: calc(100% + 17px) !important;
+  max-width: none !important;
+}

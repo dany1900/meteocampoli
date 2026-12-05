@@ -733,6 +733,11 @@ export class StazioniGeneraliComponent implements OnInit, OnDestroy {
     {"id": "dpcn-sicilia", "nome": "Protezione Civile", "url": "/assets/php/italiameteo.php", "regione": "Sicilia", "rete": "dpcn-sicilia", "snapshot": "italiameteo-sicilia-snapshot.json"},
     {"id": "sir-toscana", "nome": "SIR Toscana", "url": "/assets/php/italiameteo.php", "regione": "Toscana", "rete": "sir-toscana", "snapshot": "italiameteo-toscana-snapshot.json"},
     {"id": "locali", "nome": "Rete regionale Emilia-Romagna", "url": "/assets/php/italiameteo.php", "regione": "Emilia-Romagna", "rete": "locali", "snapshot": "italiameteo-emilia-romagna-snapshot.json"},
+    {"id": "simnpr", "nome": "Rete regionale Emilia-Romagna", "url": "/assets/php/italiameteo.php", "regione": "Emilia-Romagna", "rete": "simnpr"},
+    {"id": "simnbo", "nome": "Rete regionale Emilia-Romagna", "url": "/assets/php/italiameteo.php", "regione": "Emilia-Romagna", "rete": "simnbo"},
+    {"id": "agrmet", "nome": "Rete regionale Emilia-Romagna", "url": "/assets/php/italiameteo.php", "regione": "Emilia-Romagna", "rete": "agrmet"},
+    {"id": "spdsra", "nome": "Rete regionale Emilia-Romagna", "url": "/assets/php/italiameteo.php", "regione": "Emilia-Romagna", "rete": "spdsra"},
+    {"id": "urbane", "nome": "Rete regionale Emilia-Romagna", "url": "/assets/php/italiameteo.php", "regione": "Emilia-Romagna", "rete": "urbane"},
     {"id": "dpcn-piemonte", "nome": "Protezione Civile", "url": "/assets/php/italiameteo.php", "regione": "Piemonte", "rete": "dpcn-piemonte", "snapshot": "italiameteo-dpcn-piemonte-snapshot.json"},
     {"id": "dpcn-lombardia", "nome": "Protezione Civile", "url": "/assets/php/italiameteo.php", "regione": "Lombardia", "rete": "dpcn-lombardia", "snapshot": "italiameteo-dpcn-lombardia-snapshot.json"},
     {"id": "dpcn-liguria", "nome": "Protezione Civile", "url": "/assets/php/italiameteo.php", "regione": "Liguria", "rete": "dpcn-liguria", "snapshot": "italiameteo-dpcn-liguria-snapshot.json"},
@@ -745,6 +750,12 @@ export class StazioniGeneraliComponent implements OnInit, OnDestroy {
   ];
   readonly retiDisponibili = Array.from(new Set([...this.fontiConfigurate.map(f => f.nome), 'Ecowitt']))
     .map(nome => ({ valore: nome, etichetta: nome === 'Ecowitt' ? 'Ecowitt · Meteo Campoli' : nome }));
+  private readonly fontiEmilia: Record<string, string> = { locali: 'Reti locali', simnpr: 'SIMN Parma', simnbo: 'SIMN Bologna', agrmet: 'AGRMET', spdsra: 'SPDSRA', urbane: 'Urbane' };
+
+  private gruppoRete(s: StazioneGenerali): string {
+    return Object.values(this.fontiEmilia).includes(s.fonte) ? 'Rete regionale Emilia-Romagna' : s.fonte;
+  }
+
   conteggiRete: Array<{ nome: string; numero: number }> = [];
   fontiCompletate = 0;
   get totaleFonti(): number { return this.fontiConfigurate.length + 1; }
@@ -820,7 +831,7 @@ export class StazioniGeneraliComponent implements OnInit, OnDestroy {
       const provincia = codiceProvinciaItalia(provinciaDpcnPuglia(s.nome, s.comune), regione);
       if (provincia) return provincia;
     }
-    if (regione === 'Emilia-Romagna' && s.fonte === 'Rete regionale Emilia-Romagna') {
+    if (regione === 'Emilia-Romagna' && this.gruppoRete(s) === 'Rete regionale Emilia-Romagna') {
       const provinceLocali: Record<string, string> = {
         granarolofaentino: 'RA', martorano: 'FC', sassomarconiarpa: 'BO', sassomarconiappa: 'BO',
         mulazzano: 'RN', panocchia: 'PR', vignola: 'MO', imolamarioneri: 'BO',
@@ -883,9 +894,13 @@ export class StazioniGeneraliComponent implements OnInit, OnDestroy {
       const nome = this.normalizza(s.nome);
       const quota = this.misura(s, 'quotaM');
       // Non accorpare nomi omonimi di regioni differenti.
-      const chiave = nome && quota !== null
-        ? this.regioneStazione(s) + '|' + nome + '|' + quota
-        : 'singola:' + singola++;
+      const coordinateEmilia = this.gruppoRete(s) === 'Rete regionale Emilia-Romagna'
+        ? String(s.id || '').match(/-(\d{7})-(\d{6,7})$/) : null;
+      const chiave = coordinateEmilia
+        ? 'emilia|' + coordinateEmilia[1] + '|' + coordinateEmilia[2] + '|' + String(quota ?? 'ND')
+        : nome && quota !== null
+          ? this.regioneStazione(s) + '|' + nome + '|' + quota
+          : 'singola:' + singola++;
       const precedente = uniche.get(chiave);
       if (!precedente || this.timestamp(s) > this.timestamp(precedente) ||
         (this.timestamp(s) === this.timestamp(precedente) &&
@@ -916,7 +931,7 @@ export class StazioniGeneraliComponent implements OnInit, OnDestroy {
           if (f.id === 'mnw') return this.adattaStazione(s);
           const regione = normalizzaRegione(s.regione) || f.regione;
           const adattata: StazioneGenerali = { ...s, id: f.id + '-' + s.id,
-            fonte: f.nome, regione, tipo: 'meteo' };
+            fonte: this.fontiEmilia[f.id] || f.nome, regione, tipo: 'meteo' };
           if (f.id === 'dpcn-veneto') {
             const geo = geografiaDpcnVeneto(s.nome);
             if (geo) {
@@ -999,8 +1014,7 @@ export class StazioniGeneraliComponent implements OnInit, OnDestroy {
 
   cambiaRete(value: string): void {
     this.reteSelezionata = this.retiDisponibili.some(r => r.valore === value) ? value : 'Tutte';
-    this.regioneSelezionata = 'Tutte';
-    this.provinciaSelezionata = 'Tutte';
+    // Il cambio rete non modifica i filtri geografici correnti.
     this.aggiornaStatisticheRegioni();
     this.aggiornaStatisticheProvince();
     this.aggiornaFiltri();
@@ -1010,7 +1024,7 @@ export class StazioniGeneraliComponent implements OnInit, OnDestroy {
   private aggiornaStatisticheRegioni(): void {
     const conteggi: Record<string, number> = {};
     for (const s of this.tutteLeStazioni) {
-      if (this.reteSelezionata !== 'Tutte' && s.fonte !== this.reteSelezionata) continue;
+      if (this.reteSelezionata !== 'Tutte' && this.gruppoRete(s) !== this.reteSelezionata) continue;
       const regione = this.regioneStazione(s);
       conteggi[regione] = (conteggi[regione] || 0) + 1;
     }
@@ -1025,7 +1039,7 @@ export class StazioniGeneraliComponent implements OnInit, OnDestroy {
     let nonDeterminate = 0;
     let totale = 0;
     for (const s of this.tutteLeStazioni) {
-      if (this.reteSelezionata !== 'Tutte' && s.fonte !== this.reteSelezionata) continue;
+      if (this.reteSelezionata !== 'Tutte' && this.gruppoRete(s) !== this.reteSelezionata) continue;
       if (this.regioneSelezionata !== 'Tutte' &&
         this.regioneStazione(s) !== this.regioneSelezionata) continue;
       totale++;
@@ -1040,7 +1054,7 @@ export class StazioniGeneraliComponent implements OnInit, OnDestroy {
     this.provinceDisponibili = elenco.map(p => ({
       codice: p.codice, nome: p.nome, numero: conteggi[p.codice] || 0
     }));
-    if (nonDeterminate) {
+    if (nonDeterminate || this.provinciaSelezionata === 'ND') {
       this.provinceDisponibili.push({
         codice: 'ND', nome: 'Provincia non determinata', numero: nonDeterminate
       });
@@ -1084,8 +1098,8 @@ export class StazioniGeneraliComponent implements OnInit, OnDestroy {
   aggiornaFiltri(): void {
     this.limiteVisualizzazione = this.passoVisualizzazione;
     const ricerca = this.normalizza(this.ricercaStazione);
-    this.stazioniFiltrate = this.tutteLeStazioni.filter(s => {
-      if (this.reteSelezionata !== 'Tutte' && s.fonte !== this.reteSelezionata) return false;
+    // Base comune: tutti i filtri ad eccezione della rete.
+    const stazioniPerConteggi = this.tutteLeStazioni.filter(s => {
       if (this.regioneSelezionata !== 'Tutte' && this.regioneStazione(s) !== this.regioneSelezionata) return false;
       if (this.provinciaSelezionata !== 'Tutte' &&
         (this.codiceProvincia(s) || 'ND') !== this.provinciaSelezionata) return false;
@@ -1093,11 +1107,17 @@ export class StazioniGeneraliComponent implements OnInit, OnDestroy {
       if (ricerca && ![s.nome, s.comune, s.provincia, s.codiceStazione, s.fonte, this.regioneStazione(s)]
         .some(v => this.normalizza(v).includes(ricerca))) return false;
       return true;
-    }).map(s => ({ ...s, recente: this.isRecente(s) }));
+    });
+    this.stazioniFiltrate = stazioniPerConteggi
+      .filter(s => this.reteSelezionata === 'Tutte' || this.gruppoRete(s) === this.reteSelezionata)
+      .map(s => ({ ...s, recente: this.isRecente(s) }));
     this.stazioniFiltrate.sort((a, b) => this.confronta(a, b));
     this.recenti = this.stazioniFiltrate.filter(s => s.recente === true).length;
     const conteggi: Record<string, number> = {};
-    for (const s of this.stazioniFiltrate) conteggi[s.fonte] = (conteggi[s.fonte] || 0) + 1;
+    for (const s of stazioniPerConteggi) {
+      const gruppo = this.gruppoRete(s);
+      conteggi[gruppo] = (conteggi[gruppo] || 0) + 1;
+    }
     this.conteggiRete = this.retiDisponibili.map(r => ({ nome: r.valore, numero: conteggi[r.valore] || 0 }));
     this.aggiornaStazioniVisibili();
   }

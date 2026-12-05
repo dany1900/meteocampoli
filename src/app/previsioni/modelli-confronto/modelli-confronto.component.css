@@ -1,7 +1,28 @@
-img.zoomed {
-  -webkit-transform: scale(1.6);
-  cursor: zoom-out;
-  overflow: scroll;
-  overflow-x: hidden;
-  max-width: 680px;
-}
+:host{display:block;width:100%;min-width:0}
+.mc-animatore{--anim-text:20px;--anim-title:27px;--anim-gap:12px;width:100%;min-width:0;color:#e4f3fc;box-sizing:border-box}
+.mc-animatore *{box-sizing:border-box}
+.mc-mode,.mc-run-buttons,.mc-play-controls{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.mc-mode{margin:12px 0}
+.mc-animatore button{min-width:0;min-height:48px;padding:8px 5px;color:#eaf7ff;background:linear-gradient(145deg,#2b5671,#173b53);border:1px solid #729db7;border-radius:6px;cursor:pointer;font:inherit;font-size:var(--anim-text);font-weight:700;line-height:1.2}
+.mc-animatore button.mc-active{background:linear-gradient(145deg,#23778d,#19556e);border-color:#7beaff;box-shadow:inset 0 -3px #8ce9f7;color:#fff}
+.mc-animatore button:disabled{opacity:.45;cursor:default}
+.mc-animatore button:focus-visible,.mc-animatore input:focus-visible,.mc-animatore select:focus-visible{outline:2px solid #8ce9f7;outline-offset:2px}
+.mc-run{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#17384e;padding:10px;border:1px solid #648da7;border-radius:7px;margin-bottom:12px;font-size:var(--anim-text)}
+.mc-run-buttons{display:flex;flex:1;gap:6px}.mc-run-buttons button{flex:1;white-space:nowrap}
+.mc-player{background:#0b2235;border:1px solid #648da7;border-radius:8px;padding:var(--anim-gap);min-width:0}
+.mc-player-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;background:#224b63;border:1px solid #729db7;border-radius:5px;font-size:var(--anim-text);margin-bottom:8px;flex-wrap:wrap}
+.mc-hour{font-size:var(--anim-title);color:#ffd18a;white-space:nowrap}
+.mc-map-stage{position:relative;min-height:160px;background:#081c2c;border:1px solid #648da7;border-radius:5px;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.mc-map-stage img{width:100%;height:auto;display:block;cursor:zoom-in}
+.mc-map-message{position:absolute;bottom:8px;left:8px;right:8px;text-align:center;padding:8px;background:#10283eee;color:white;border-radius:5px;font-size:var(--anim-text)}
+.mc-map-error{padding:18px;text-align:center;color:#ffdc95;font-size:var(--anim-text);display:flex;flex-direction:column;gap:12px;align-items:center}
+.mc-play-controls{grid-template-columns:1fr 1fr 2.4fr 1fr 1fr;margin:12px 0}
+.mc-animatore .mc-play{background:linear-gradient(145deg,#1d796f,#154d51);color:#b6ffe5;border-color:#76d8bd;white-space:nowrap}
+.mc-slider-label{display:flex;justify-content:space-between;gap:8px;font-size:var(--anim-text);margin-top:10px;color:#d4ecfa}.mc-slider-label strong{color:#ffd18a}
+.mc-slider{display:block;width:100%;margin:12px 0 4px;accent-color:#74ddec;cursor:pointer;height:24px}
+.mc-ticks{display:flex;justify-content:space-between;color:#c3dfef;font-size:calc(var(--anim-text) * .8)}
+.mc-settings{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #466b82;margin-top:14px;padding-top:12px;font-size:var(--anim-text)}
+.mc-settings label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.mc-settings select{min-width:0;max-width:100%;background:#e2f1f8;color:#18394c;border:1px solid #80b7ce;border-radius:5px;padding:8px;font:inherit}.mc-repeat input{width:20px;height:20px;accent-color:#74ddec}
+.mc-animatore a{color:#9fe0fa}.mc-zoom{position:fixed;inset:0;z-index:10000;background:#06121bf5;display:flex;align-items:center;justify-content:center;padding:55px 10px 10px}.mc-zoom img{max-width:100%;max-height:100%;object-fit:contain}.mc-close{position:absolute;right:12px;top:8px}
+@media (max-width:1025px) and (orientation:portrait){.mc-animatore{--anim-text:24px;--anim-title:32px;--anim-gap:10px}.mc-animatore button{min-height:56px}.mc-run{padding:8px}.mc-settings{justify-content:center}}
+@media(max-width:600px){.mc-animatore{--anim-text:clamp(14px,3.8vw,20px);--anim-title:clamp(22px,6vw,29px);--anim-gap:6px}.mc-animatore button{min-height:42px;padding:7px 3px}.mc-play-controls{gap:4px}.mc-run{gap:6px}.mc-run-buttons{flex-basis:100%}.mc-settings{align-items:flex-start;flex-direction:column}.mc-ticks{font-size:12px}}

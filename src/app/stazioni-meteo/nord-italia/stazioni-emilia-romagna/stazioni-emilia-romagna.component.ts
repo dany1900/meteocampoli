@@ -10,7 +10,8 @@ import { METEONETWORK_STAZIONI, nomeStazioneMeteoNetwork, METEONETWORK_PROVINCE_
 import { provinciaComuneMNW } from '../../italia-meteo/meteonetwork-province.mapping';
 import { codiceProvinciaItalia, provinceDellaRegione } from '../../italia-meteo/province-italia.mapping';
 
-type ReteFiltro = 'Tutte' | 'MeteoNetwork' | 'Rete locali';
+type ReteFiltro = 'Tutte' | 'MeteoNetwork' | 'Reti locali' | 'SIMN Parma' | 'SIMN Bologna' | 'AGRMET' | 'SPDSRA' | 'Urbane';
+type ReteEmilia = 'mnw' | 'locali' | 'simnpr' | 'simnbo' | 'agrmet' | 'spdsra' | 'urbane';
 
 type Ordinamento =
   | 'quota-desc'
@@ -35,6 +36,7 @@ type CampoMisura =
 
 interface Stazione extends StazioneMeteoSticker {
   codiceStazione?: string;
+  reteDataset?: ReteEmilia;
 }
 
 interface Risposta extends StazioniMeteoRisposta {
@@ -64,6 +66,10 @@ export class StazioniEmiliaRomagnaComponent implements OnInit, OnDestroy {
 
   readonly sogliaMinuti = 180;
   readonly passoVisualizzazione = 24;
+  readonly retiEmilia: ReteEmilia[] = ['mnw', 'locali', 'simnpr', 'simnbo', 'agrmet', 'spdsra', 'urbane'];
+  readonly nomiRete: Record<ReteEmilia, ReteFiltro> = { mnw: 'MeteoNetwork', ...{ locali: 'Reti locali', simnpr: 'SIMN Parma', simnbo: 'SIMN Bologna', agrmet: 'AGRMET', spdsra: 'SPDSRA', urbane: 'Urbane' } } as Record<ReteEmilia, ReteFiltro>;
+  readonly retiDisponibili = this.retiEmilia.map(r => ({ valore: this.nomiRete[r], etichetta: this.nomiRete[r] }));
+  conteggiRete: Array<{ nome: string; numero: number }> = [];
   readonly province = provinceDellaRegione('Emilia-Romagna');
 
   readonly stickerStorici: string[] = [
@@ -222,7 +228,7 @@ export class StazioniEmiliaRomagnaComponent implements OnInit, OnDestroy {
 
   private adatta(
     s: Stazione,
-    rete: 'mnw' | 'dpcn'
+    rete: ReteEmilia
   ): Stazione | null {
 
     if (
@@ -274,22 +280,23 @@ export class StazioniEmiliaRomagnaComponent implements OnInit, OnDestroy {
 
     return {
       ...s,
-      id: 'locali-' + s.id,
+      id: rete + '-' + s.id,
+      reteDataset: rete,
       regione: 'Emilia-Romagna',
-      fonte: 'Rete locali',
+      fonte: this.nomiRete[rete],
       provincia:
         codiceProvinciaItalia(s.provincia, 'Emilia-Romagna') ||
         codiceProvinciaItalia(
           provinciaComuneMNW(String(s.comune || ''), 'Emilia-Romagna'),
           'Emilia-Romagna'
         ) ||
-        this.provinciaDaAnagrafica(s, rete) ||
+        this.provinciaDaAnagrafica(s, 'dpcn') ||
         null
     };
   }
 
-  private caricaFonte(rete: 'mnw' | 'dpcn') {
-    const retePhp = rete === 'mnw' ? 'mnw' : 'locali';
+  private caricaFonte(rete: ReteEmilia) {
+    const retePhp = rete;
 
     const url = this.locale
       ? (
@@ -363,7 +370,7 @@ export class StazioniEmiliaRomagnaComponent implements OnInit, OnDestroy {
         return of({
           stazioni: [],
           errore:
-            (rete === 'mnw' ? 'MeteoNetwork' : 'Rete locali') +
+            (rete === 'mnw' ? 'MeteoNetwork' : rete === 'locali' ? 'Rete locali' : rete.toUpperCase()) +
             ' non disponibile',
           messaggio: ''
         } as Esito);
@@ -382,42 +389,38 @@ export class StazioniEmiliaRomagnaComponent implements OnInit, OnDestroy {
     this.tutteLeStazioni = [];
     this.stazioniFiltrate = [];
 
-    const risultati: {
-      mnw?: Esito;
-      dpcn?: Esito;
-    } = {};
-
+    // In sviluppo locale i due snapshot esistenti restano utilizzabili.
+    // In produzione ogni dataset legge la sua cache pubblica indipendente.
+    const reti: ReteEmilia[] = this.locale ? ['mnw', 'locali'] : this.retiEmilia;
+    const risultati: Partial<Record<ReteEmilia, Esito>> = {};
     let completate = 0;
 
     this.richiesta = merge(
-      this.caricaFonte('mnw').pipe(
-        map(esito => ({ rete: 'mnw' as const, esito }))
-      ),
-      this.caricaFonte('dpcn').pipe(
-        map(esito => ({ rete: 'dpcn' as const, esito }))
-      )
+      ...reti.map(rete => this.caricaFonte(rete).pipe(
+        map(esito => ({ rete, esito }))
+      ))
     ).subscribe(({ rete, esito }) => {
       risultati[rete] = esito;
       completate++;
 
       this.rispostaRicevuta = true;
-      this.caricamentoStazioni = completate < 2;
+      this.caricamentoStazioni = completate < reti.length;
 
-      const tutte = [
-        ...(risultati.mnw?.stazioni || []),
-        ...(risultati.dpcn?.stazioni || [])
-      ];
+      const tutte: Stazione[] = [];
+      reti.forEach(r => tutte.push(...(risultati[r]?.stazioni || [])));
 
       const uniche = new Map<string, Stazione>();
 
       tutte.forEach(s => {
-        const key =
-          s.fonte + '|' +
-          (
-            s.codiceStazione ||
-            this.normalizza(s.nome) + '|' +
-            String(s.quotaM ?? 'ND')
-          );
+        // La stessa località può avere più strumenti a coordinate differenti.
+        // Per le reti Emilia usa le coordinate esatte e la quota, non il solo nome.
+        // MNW conserva l'identità tramite codice stazione.
+        const coordinate = String(s.id || '').match(/-(\d{7})-(\d{6,7})$/);
+        const key = s.fonte === 'MeteoNetwork'
+          ? 'mnw|' + (s.codiceStazione || s.id)
+          : coordinate
+            ? 'emilia|' + coordinate[1] + '|' + coordinate[2] + '|' + String(s.quotaM ?? 'ND')
+            : 'emilia|' + String(s.id || (this.normalizza(s.nome) + '|' + String(s.quotaM ?? 'ND')));
 
         const precedente = uniche.get(key);
 
@@ -434,10 +437,7 @@ export class StazioniEmiliaRomagnaComponent implements OnInit, OnDestroy {
 
       this.tutteLeStazioni = Array.from(uniche.values());
 
-      const esiti = [
-        risultati.mnw,
-        risultati.dpcn
-      ].filter((x): x is Esito => !!x);
+      const esiti = reti.map(r => risultati[r]).filter((x): x is Esito => !!x);
 
       const errori = esiti
         .map(x => x.errore)
@@ -455,8 +455,8 @@ export class StazioniEmiliaRomagnaComponent implements OnInit, OnDestroy {
         );
 
       this.erroreStazioni =
-        completate === 2 && errori.length === 2
-          ? 'Entrambe le reti sono temporaneamente non disponibili.'
+        completate === reti.length && errori.length === reti.length
+          ? 'Tutte le reti sono temporaneamente non disponibili.'
           : '';
 
       this.avvisoStazioni = [
@@ -501,7 +501,7 @@ export class StazioniEmiliaRomagnaComponent implements OnInit, OnDestroy {
       numero: conteggi[p.codice] || 0
     }));
 
-    if (nd) {
+    if (nd || this.provinciaSelezionata === 'ND') {
       lista.push({
         valore: 'ND',
         nome: 'Provincia non determinata',
@@ -521,15 +521,11 @@ export class StazioniEmiliaRomagnaComponent implements OnInit, OnDestroy {
   }
 
   get conteggioMeteoNetwork(): number {
-    return this.stazioniFiltrate.filter(
-      s => s.fonte === 'MeteoNetwork'
-    ).length;
+    return this.conteggiRete.find(r => r.nome === 'MeteoNetwork')?.numero || 0;
   }
 
   get conteggioSecondaRete(): number {
-    return this.stazioniFiltrate.filter(
-      s => s.fonte === 'Rete locali'
-    ).length;
+    return this.conteggiRete.filter(r => r.nome !== 'MeteoNetwork').reduce((n, r) => n + r.numero, 0);
   }
 
   get numeroRecenti(): number {
@@ -590,21 +586,16 @@ export class StazioniEmiliaRomagnaComponent implements OnInit, OnDestroy {
   }
 
   cambiaRete(v: string): void {
-    this.reteSelezionata =
-      v === 'MeteoNetwork' || v === 'Rete locali'
-        ? v
-        : 'Tutte';
-
-    this.provinciaSelezionata = 'Tutte';
+    this.reteSelezionata = this.retiDisponibili.some(r => r.valore === v)
+      ? v as ReteFiltro : 'Tutte';
     this.aggiornaFiltri();
   }
 
   aggiornaFiltri(): void {
     this.limiteVisualizzazione = this.passoVisualizzazione;
-
     const ricerca = this.normalizza(this.ricercaStazione);
 
-    this.stazioniFiltrate = this.tutteLeStazioni
+    const base = this.tutteLeStazioni
       .filter(s => {
         const p = codiceProvinciaItalia(
           s.provincia,
@@ -612,10 +603,6 @@ export class StazioniEmiliaRomagnaComponent implements OnInit, OnDestroy {
         );
 
         return (
-          (
-            this.reteSelezionata === 'Tutte' ||
-            s.fonte === this.reteSelezionata
-          ) &&
           (
             this.provinciaSelezionata === 'Tutte' ||
             (
@@ -635,13 +622,20 @@ export class StazioniEmiliaRomagnaComponent implements OnInit, OnDestroy {
               s.comune,
               s.provincia,
               s.codiceStazione,
+              s.reteDataset,
               s.fonte
             ].some(v =>
               this.normalizza(v).includes(ricerca)
             )
           )
         );
-      })
+      });
+
+    this.conteggiRete = this.retiDisponibili.map(r => ({
+      nome: r.valore, numero: base.filter(s => s.fonte === r.valore).length
+    }));
+    this.stazioniFiltrate = base
+      .filter(s => this.reteSelezionata === 'Tutte' || s.fonte === this.reteSelezionata)
       .map(s => ({
         ...s,
         recente: this.isRecente(s)

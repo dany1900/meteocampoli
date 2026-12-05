@@ -110,198 +110,112 @@
 
 /* V6.3 — riepilogo unico desktop e mobile; toolbar stile webcam. */
 :host .mc-summary-panel.msp-summary-v63 {
-  display:grid !important;
-  grid-template-columns:minmax(0,1fr) !important;
-  align-items:center;
-  gap:10px !important;
+  display:grid !important; grid-template-columns:minmax(0,1fr) !important;
+  align-items:center; gap:12px !important;
 }
-
 :host .msp-summary-v63 .msp-summary-toolbar {
-  display:flex;
-  align-items:flex-start;
-  justify-content:space-between;
-  gap:10px;
-  min-width:0;
-  width:calc(100% + 8px);
-  margin:-4px -4px 0;
-  padding:0;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:10px; min-width:0; width:100%;
 }
-
 :host .msp-summary-v63 .msp-summary-toolbar button.msp-summary-action {
-  display:inline-flex !important;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  width:auto !important;
-  min-width:0;
-  max-width:100%;
-  min-height:42px;
-  margin:0 !important;
-  padding:6px 15px !important;
-  border:1px solid #78b9d9 !important;
-  border-radius:10px !important;
+  display:inline-flex !important; align-items:center; justify-content:center;
+  gap:7px; width:auto !important; min-width:0; max-width:100%;
+  min-height:36px; margin:0 !important; padding:5px 12px !important;
+  border:1px solid #78b9d9 !important; border-radius:9px !important;
   background:linear-gradient(180deg,#296587,#194461) !important;
-  color:#eaf8ff !important;
-  font-family:inherit;
-  font-size:19px !important;
-  font-weight:700 !important;
-  line-height:1.15 !important;
-  white-space:nowrap;
-  box-shadow:inset 0 1px 0 #ffffff22 !important;
-  cursor:pointer;
+  color:#eaf8ff !important; font-family:inherit; font-size:18px !important;
+  font-weight:700 !important; line-height:1.15 !important; white-space:nowrap;
+  box-shadow:inset 0 1px 0 #ffffff22 !important; cursor:pointer;
 }
-
 :host .msp-summary-v63 .msp-summary-toolbar button.msp-refresh-action {
   background:linear-gradient(110deg,#24617d,#327a96) !important;
   border-color:#83d6e8 !important;
 }
-
 :host .msp-summary-v63 .msp-action-icon {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  width:25px;
-  height:25px;
-  flex:none;
-  border-radius:50%;
-  background:#113e56;
-  color:#b5efff;
-  border:1px solid #85c9e855;
+  display:inline-flex; align-items:center; justify-content:center;
+  width:24px; height:24px; flex:none; border-radius:50%;
+  background:#113e56; color:#b5efff; border:1px solid #85c9e855;
 }
-
 :host .msp-summary-v63 .msp-action-icon svg {width:16px;height:16px;}
 :host .msp-summary-v63 .msp-summary-action:disabled {opacity:.65;cursor:wait;}
 :host .msp-summary-v63 .msp-summary-action:focus-visible {outline:2px solid #b9f4ff;outline-offset:2px;}
 :host .msp-summary-v63 .msp-refresh-busy .msp-action-icon svg {animation:msp-refresh-turn 1.2s linear infinite;}
 @keyframes msp-refresh-turn {to {transform:rotate(360deg);}}
-
 :host .msp-summary-v63 .mc-summary-main {
-  display:grid !important;
-  grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
-  align-items:center;
-  gap:8px 14px;
-  padding:0 0 12px !important;
-  border-right:0 !important;
-  border-bottom:1px solid #b2d8ea35 !important;
-  width:100%;
-  box-sizing:border-box;
-  min-width:0;
+  display:grid !important; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+  align-items:center; gap:8px 14px; padding:0 0 12px !important;
+  border-right:0 !important; border-bottom:1px solid #b2d8ea35 !important;
+  width:100%; box-sizing:border-box; min-width:0;
 }
-
 :host .msp-summary-v63 .msp-count-block {
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  grid-column:1;
-  min-width:0;
-  gap:3px;
-  text-align:center;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  grid-column:1; min-width:0; gap:3px; text-align:center;
 }
-
 :host .msp-summary-v63 .mc-summary-main .msp-network-chips {
-  display:grid !important;
-  grid-column:2;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  width:100%;
-  margin:0;
-  gap:5px;
-  --msp-chip-font:20px;
-  --msp-chip-height:33px;
+  display:grid !important; grid-column:2; grid-template-columns:repeat(2,minmax(0,1fr));
+  width:100%; margin:0; gap:5px; --msp-chip-font:18px; --msp-chip-height:33px;
 }
-
 :host .msp-summary-v63 .mc-summary-main .msp-network-chips .msp-network-chip {
-  width:100%;
-  justify-content:space-between;
-  gap:3px;
-  padding:4px 7px !important;
+  width:100%; justify-content:space-between; gap:3px; padding:4px 7px !important;
 }
-
 :host .msp-summary-v63 .mc-summary-main .msp-network-chips .msp-chip-name {overflow-wrap:anywhere;}
 :host .msp-summary-v63 .mc-summary-main .mc-summary-subtitle {margin:3px 0 0; text-align:center;}
 :host .msp-summary-v63 .mc-summary-main:not(:has(.msp-network-chips)) .msp-count-block {grid-column:1/-1;}
 :host .msp-summary-v63 .mc-summary-info {width:100%; min-width:0; align-items:center !important; gap:0 !important;}
 :host .msp-summary-v63 .mc-summary-tags {justify-content:center; width:100%;}
-
 @media (hover:hover) {
-  :host .msp-summary-v63 .msp-summary-toolbar button.msp-summary-action:not(:disabled):hover {
-    filter:brightness(1.15);
-    border-color:#b2ecff !important;
-  }
+  :host .msp-summary-v63 .msp-summary-toolbar button.msp-summary-action:not(:disabled):hover {filter:brightness(1.15);border-color:#b2ecff !important;}
 }
-
 @media (max-width:1025px) and (orientation:portrait) {
-  :host .msp-summary-v63 .msp-summary-toolbar {
-    width:calc(100% + 6px);
-    margin:-2px -3px 2px;
-  }
-
-  :host .msp-summary-v63 .mc-summary-main {
-    grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
-    gap:8px 10px;
-  }
-
-  :host .msp-summary-v63 .mc-summary-main .msp-network-chips {
-    --msp-chip-font:clamp(16px,2.7vw,28px);
-    --msp-chip-height:40px;
-  }
-
-  :host .msp-summary-v63 .mc-summary-main .msp-network-chips .msp-network-chip {
-    padding:4px !important;
-  }
-
-  :host .msp-summary-v63 .msp-summary-toolbar button.msp-summary-action {
-    font-size:clamp(18px,3vw,30px) !important;
-    min-height:46px;
-    padding:6px 12px !important;
-  }
-
-  :host .msp-summary-v63 .msp-action-icon {
-    width:28px;
-    height:28px;
-  }
-
-  :host .msp-summary-v63 .msp-action-icon svg {
-    width:19px;
-    height:19px;
-  }
+  :host .msp-summary-v63 .mc-summary-main {grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px 10px;}
+  :host .msp-summary-v63 .mc-summary-main .msp-network-chips {--msp-chip-font:clamp(16px,2.7vw,28px);--msp-chip-height:40px;}
+  :host .msp-summary-v63 .mc-summary-main .msp-network-chips .msp-network-chip {padding:4px !important;}
+  :host .msp-summary-v63 .msp-summary-toolbar button.msp-summary-action {font-size:clamp(18px,3vw,30px) !important;min-height:44px;}
+  :host .msp-summary-v63 .msp-action-icon {width:28px;height:28px;}
+  :host .msp-summary-v63 .msp-action-icon svg {width:19px;height:19px;}
 }
-
 @media (max-width:480px) and (orientation:portrait) {
-  :host .msp-summary-v63 .msp-summary-toolbar {
-    width:100%;
-    margin:-1px 0 2px;
-  }
-
-  :host .msp-summary-v63 .mc-summary-main {
-    grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);
-    gap:5px;
-  }
-
-  :host .msp-summary-v63 .mc-summary-main .msp-network-chips {
-    --msp-chip-font:15px;
-    --msp-chip-height:34px;
-    gap:3px;
-  }
-
-  :host .msp-summary-v63 .msp-summary-toolbar button.msp-summary-action {
-    font-size:16px !important;
-    min-height:40px;
-    padding:4px 9px !important;
-    gap:5px;
-  }
-
-  :host .msp-summary-v63 .msp-action-icon {
-    width:22px;
-    height:22px;
-  }
-
-  :host .msp-summary-v63 .msp-action-icon svg {
-    width:15px;
-    height:15px
-  }
+  :host .msp-summary-v63 .mc-summary-main {grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:5px;}
+  :host .msp-summary-v63 .mc-summary-main .msp-network-chips {--msp-chip-font:15px;--msp-chip-height:34px;gap:3px;}
+  :host .msp-summary-v63 .msp-summary-toolbar button.msp-summary-action {font-size:16px !important;min-height:38px;padding:4px 7px !important;gap:4px;}
+  :host .msp-summary-v63 .msp-action-icon {width:22px;height:22px;}
+  :host .msp-summary-v63 .msp-action-icon svg {width:15px;height:15px;}
 }
-
 @media(prefers-reduced-motion:reduce) {
   :host .msp-summary-v63 .msp-refresh-busy .msp-action-icon svg {animation:none;}
+}
+
+/* V6.5 — mini-chip su una sola riga, anche in portrait. */
+:host .msp-summary-v63 .mc-summary-main .msp-network-chips .msp-network-chip {
+  white-space: nowrap;
+  text-align: left;
+  height: var(--msp-chip-height);
+}
+:host .msp-summary-v63 .mc-summary-main .msp-network-chips .msp-chip-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+:host .msp-summary-v63 .mc-summary-main .msp-network-chips .msp-chip-count {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+@media (max-width: 1025px) and (orientation: portrait) {
+  :host .msp-summary-v63 .mc-summary-main {
+    grid-template-columns: minmax(0,.65fr) minmax(0,1.35fr);
+    gap: 6px;
+  }
+  :host .msp-summary-v63 .mc-summary-main .msp-network-chips {
+    --msp-chip-font: clamp(12px,2.4vw,25px);
+    gap: 4px;
+  }
+  :host .msp-summary-v63 .mc-summary-main .msp-network-chips .msp-network-chip {
+    padding: 3px !important;
+    gap: 2px;
+  }
+  :host .msp-summary-v63 .mc-summary-main .msp-network-chips .msp-chip-count { padding: 1px 2px; }
 }

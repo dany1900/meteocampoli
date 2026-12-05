@@ -1,0 +1,103 @@
+:host{display:block;width:100%;color:#e2f5ff}
+.mm-page{width:95%;max-width:1100px;margin:0 auto 40px;padding:12px;box-sizing:border-box;background:linear-gradient(145deg,#173b51,#10283a);border:1px solid #6ba5c1;border-radius:12px;font-family:inherit}
+.mm-page *{box-sizing:border-box}.mm-title{text-align:center;background:linear-gradient(100deg,#184565,#276989);color:#fff!important;padding:14px;border:1px solid #82bfd8;border-radius:7px;margin:0 0 24px;font-size:28px;font-weight:700!important}
+.mm-intro,.mm-section{background:linear-gradient(145deg,#205576,#173d55);border:1px solid #79b4cd;border-radius:10px;padding:20px;margin:0 0 24px;min-width:0}
+.mm-section{border-top:3px solid #8ce9c7;scroll-margin-top:12px}.mm-section h2{color:#8ce9c7!important;text-align:center;font-size:24px;font-weight:700!important;margin:0 0 14px;line-height:1.3}.mm-intro p,.mm-description,.mm-sources p{color:#d5ecf9;line-height:1.55;text-align:center;font-size:16px;margin:0 0 16px}.mm-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:16px 0}.mm-nav a,.mm-page button,.mm-sources a{background:linear-gradient(145deg,#236789,#183f58);border:1px solid #82bdd5;border-radius:6px;color:#effaff!important;padding:10px;text-align:center;font-weight:700!important;font-size:15px;text-decoration:none;cursor:pointer}.mm-page button:disabled{opacity:.6;cursor:default}.mm-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.mm-toolbar strong{color:#a7e4f7;font-size:15px}.mm-stations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.mm-single{grid-template-columns:1fr}.mm-station{background:#12354a;border:1px solid #78aec7;border-radius:9px;padding:14px;min-width:0}.mm-station header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.mm-station h3,.mm-chart h3{margin:0;color:#b1f1d8;font-size:22px;font-weight:700!important}.mm-state{color:#adffe0;background:#17584c;border:1px solid #63cdb0;border-radius:5px;font-weight:700;padding:4px 7px;font-size:12px;text-align:center}.mm-old{color:#ffdc95;background:#54442a;border-color:#c3a36a}.mm-time{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;background:linear-gradient(100deg,#194866,#286a89);border:1px solid #83bed3;border-radius:6px;padding:11px;margin-bottom:12px}.mm-time span{font-size:13px;font-weight:700;color:#c1e3f3}.mm-time strong{font-size:24px;color:white;font-weight:700!important}.mm-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.mm-single .mm-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.mm-metric{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-width:0;gap:7px;padding:12px 5px;background:#102c40;border:1px solid #497d96;border-radius:6px;color:#b9dfef}.mm-metric>span{font-size:14px;font-weight:700;line-height:1.2}.mm-metric>strong{font-size:26px;font-weight:700!important;line-height:1.2;color:#86dfff;white-space:nowrap}.mm-metric small{font-size:11px;color:#c0d8e6;line-height:1.3}.mm-metric.mm-caldo strong{color:#ffc078}.mm-metric.mm-verde strong{color:#a6efcd}.mm-metric.mm-viola strong{color:#dcc5ff}.mm-metric.mm-oro strong{color:#ffcf7e}.mm-metric .mm-negative{color:#85dfff!important}.mm-old-measure{border-color:#b89a65}.mm-station footer{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:12px;font-size:12px;color:#c1ddea}.mm-station footer a{color:#9fe0fa}.mm-history-button{width:100%;margin-top:10px}.mm-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}.mm-controls label{display:flex;flex-direction:column;gap:7px;font-weight:700;color:#e3f4ff;min-width:0}.mm-controls select{width:100%;min-width:0;padding:9px;background:#e4f2fa;color:#18394c;border:1px solid #84bdd5;border-radius:5px;font-size:15px}.mm-chart{padding:10px;background:#102f43;border:1px solid #689bb4;border-radius:8px;text-align:center;overflow:hidden}.mm-chart svg{width:100%;height:auto;display:block;margin:10px auto}.mm-chart svg text{fill:#c8e5f3;font-size:12px}.mm-gridline{stroke:#52778b;stroke-width:1}.mm-line{fill:none;stroke:#84e2ff;stroke-width:2.5;stroke-linejoin:round}.mm-point{fill:#91ecdd}.mm-chart p,.mm-empty{color:#c6e2ef;text-align:center}.mm-warning,.mm-loading{padding:12px;margin:0 0 15px;border-radius:7px;background:#53432a;color:#ffe4a8;border:1px solid #c3a46b;text-align:center;font-weight:700}.mm-loading{background:#173e55;color:#a6e5fa;border-color:#6dbbd8}.mm-loading span{display:inline-block;width:17px;height:17px;border:2px solid #5b9ab2;border-top-color:#a6e5fa;border-radius:50%;vertical-align:middle;animation:mm-spin .8s linear infinite}@keyframes mm-spin{to{transform:rotate(360deg)}}.mm-sources{text-align:center}.mm-sources a{display:inline-block;margin-bottom:12px}.mm-sources>strong{color:#a9e3f6;letter-spacing:2px}
+@media (max-width:1025px) and (orientation:portrait){.mm-page{width:98%;padding:7px}.mm-title{font-size:23px;margin-bottom:16px}.mm-intro,.mm-section{padding:12px;margin-bottom:18px}.mm-section h2{font-size:19px}.mm-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.mm-stations{grid-template-columns:1fr}.mm-station{padding:9px}.mm-station h3{font-size:19px}.mm-time strong{font-size:22px}.mm-metrics,.mm-single .mm-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.mm-metric{padding:9px 3px}.mm-metric>span{font-size:12px}.mm-metric>strong{font-size:clamp(15px,4.7vw,23px)}.mm-metric small{font-size:10px}.mm-controls{grid-template-columns:1fr 1fr}.mm-controls label:first-child{grid-column:1/-1}.mm-chart svg text{font-size:16px}.mm-description,.mm-intro p{font-size:14px}}
+@media(max-width:360px){.mm-metrics,.mm-single .mm-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.mm-chart-scroll{width:100%;overflow-x:auto}.mm-chart-scroll svg{min-width:520px}
+
+
+/* METEO CAMPOLI · MARI E COSTE V1.1 — tipografia e leggibilità */
+.mm-page {
+  --mm-title-size: 38px;
+  --mm-section-size: 31px;
+  --mm-text-size: 22px;
+  --mm-control-size: 22px;
+  --mm-note-size: 18px;
+  --mm-metric-label: 20px;
+  --mm-metric-value: 34px;
+  --mm-metric-note: 16px;
+  font-size: var(--mm-text-size);
+}
+:host .mm-page .mm-title.header-macro-section {
+  font-size: var(--mm-title-size) !important;
+  line-height: 1.25 !important;
+  font-weight: 700 !important;
+  padding: 18px 10px;
+}
+:host .mm-page .mm-section h2 {
+  font-size: var(--mm-section-size) !important;
+  line-height: 1.3;
+  font-weight: 700 !important;
+  margin-bottom: 16px;
+}
+:host .mm-page :is(.mm-intro p,.mm-description,.mm-sources p,.mm-empty,.mm-chart p,.mm-warning,.mm-loading) {
+  font-size: var(--mm-text-size) !important;
+  line-height: 1.5;
+}
+:host .mm-page :is(.mm-nav a,button,.mm-sources a,.mm-controls label,.mm-controls select) {
+  font-size: var(--mm-control-size) !important;
+  font-weight: 700 !important;
+  line-height: 1.3;
+}
+.mm-page :is(.mm-nav button,.mm-nav a,.mm-toolbar button,.mm-history-button,.mm-controls select) {
+  min-height: 48px;
+  padding: 10px 7px;
+}
+.mm-page .mm-nav button { min-width: 0; overflow-wrap: normal; }
+:host .mm-page .mm-controls select { font-weight: 500 !important; }
+:host .mm-page :is(.mm-toolbar strong,.mm-sources > strong,.mm-station footer,.mm-state,.mm-time span) {
+  font-size: var(--mm-note-size) !important;
+}
+:host .mm-page :is(.mm-station h3,.mm-chart h3) { font-size: calc(var(--mm-section-size) - 3px) !important; }
+:host .mm-page .mm-time strong { font-size: var(--mm-metric-value) !important; }
+.mm-metric { container-type: inline-size; }
+:host .mm-page .mm-metric > span { font-size: var(--mm-metric-label) !important; }
+:host .mm-page .mm-metric > strong {
+  font-size: var(--mm-metric-value) !important;
+  font-size: min(var(--mm-metric-value), 12cqi) !important;
+  font-variant-numeric: tabular-nums;
+}
+:host .mm-page .mm-metric small { font-size: var(--mm-metric-note) !important; }
+.mm-page .mm-chart svg text { font-size: 15px; }
+.mm-page .mm-station header { flex-wrap: wrap; }
+@media (max-width: 1025px) and (orientation: portrait) {
+  .mm-page {
+    --mm-title-size: 40px;
+    --mm-section-size: 34px;
+    --mm-text-size: 26px;
+    --mm-control-size: 25px;
+    --mm-note-size: 22px;
+    --mm-metric-label: 23px;
+    --mm-metric-value: 38px;
+    --mm-metric-note: 18px;
+  }
+  .mm-page .mm-nav { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .mm-page .mm-intro, .mm-page .mm-section { padding: 15px; }
+  .mm-page .mm-chart svg text { font-size: 16px; }
+}
+@media (max-width: 600px) {
+  .mm-page {
+    --mm-title-size: clamp(24px,6vw,32px);
+    --mm-section-size: clamp(19px,4.7vw,27px);
+    --mm-text-size: clamp(15px,3.8vw,22px);
+    --mm-control-size: clamp(15px,3.6vw,21px);
+    --mm-note-size: clamp(13px,3.2vw,18px);
+    --mm-metric-label: clamp(13px,3.3vw,19px);
+    --mm-metric-value: clamp(20px,5vw,29px);
+    --mm-metric-note: clamp(10px,2.7vw,15px);
+  }
+  .mm-page .mm-intro, .mm-page .mm-section { padding: 10px; }
+  .mm-page .mm-toolbar { gap: 8px; }
+  .mm-page .mm-controls select { padding: 8px 4px; }
+}
+
+/* V1.2 · navigazione e qualità */
+.mm-page .mm-nav {grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.mm-page .mm-nav button {white-space:normal;overflow-wrap:anywhere;min-height:60px}
+.mm-page .mm-metric.mm-anomalia {border-color:#e6ad66;background:#453927}
+.mm-page .mm-metric .mm-quality {color:#ffd39a;font-weight:700;overflow-wrap:anywhere}
+.mm-page .mm-metric > strong {max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media (max-width:1025px) and (orientation:portrait){.mm-page .mm-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.mm-page .mm-nav button:last-child{grid-column:1/-1}}

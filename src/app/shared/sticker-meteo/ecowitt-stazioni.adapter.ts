@@ -12,6 +12,7 @@ interface EcowittRilievo {
   massima: string;
   umidita: string;
   pioggia: string;
+  rainRate?: string | number | null;
   vento: string;
   direzioneVento: string;
   rafficaOggi: string;
@@ -31,7 +32,7 @@ export interface EsitoEcowitt {
 function numero(raw: unknown): number | null {
   if (typeof raw === 'number') return Number.isFinite(raw) ? raw : null;
   if (typeof raw !== 'string') return null;
-  const match = raw.trim().replace(/−/g, '-').match(/^([+-]?\d+(?:[.,]\d+)?)\s*(?:°(?:C)?|%|mm|km\/h|hPa|m)?$/i);
+  const match = raw.trim().replace(/−/g, '-').match(/^([+-]?\d+(?:[.,]\d+)?)\s*(?:°(?:C)?|%|mm\/h|mm|km\/h|hPa|m)?$/i);
   return match ? Number(match[1].replace(',', '.')) : null;
 }
 
@@ -62,6 +63,7 @@ export function caricaStazioniEcowitt(http: HttpClient): Observable<EsitoEcowitt
           minimaC: estremiOggi ? numero(s.minima) : null,
           massimaC: estremiOggi ? numero(s.massima) : null,
           umiditaPct: numero(s.umidita), pioggiaOggiMm: numero(s.pioggia),
+          rainRateMmH: (() => { const v = numero(s.rainRate); return v !== null && v >= 0 ? v : null; })(),
           ventoKmh: numero(s.vento), direzioneVentoGradi: direzione(s.direzioneVento),
           rafficaMassimaOggiKmh: estremiOggi ? numero(s.rafficaOggi) : null,
           pressioneHpa: numero(s.pressione), rilevazione,

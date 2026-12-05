@@ -1,5 +1,5 @@
 /* =====================================================
-   METEO CAMPOLI - STICKER METEO COMPACT 1.7
+   METEO CAMPOLI - STICKER METEO COMPACT 1.9
 
    Grafica derivata da Ecowitt 10.9.
 
@@ -1465,3 +1465,62 @@ and (prefers-reduced-motion: no-preference) {
 .nmc-card-snow .nmc-update {padding:.6cqw .5cqw;border-color:#65cdeb;}
 .nmc-card.nmc-card-snow .nmc-update-value {font-size:4.7cqw !important;}
 .nmc-card-snow .nmc-footer {grid-template-columns:minmax(0,1fr) max-content max-content;}
+
+/* COMPACT 1.8 - Footer meteo: tre zone separate, neve invariata. */
+.nmc-card:not(.nmc-card-snow) .nmc-footer {
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr) max-content;
+  align-items: center;
+  column-gap: 1.25cqw;
+  padding-inline: .45cqw;
+}
+.nmc-card:not(.nmc-card-snow) .nmc-source {
+  justify-self: start;
+  text-align: left;
+  padding-right: .35cqw;
+  font-size: min(var(--nmc-source-size), 2.75cqw) !important;
+}
+.nmc-card:not(.nmc-card-snow) .nmc-brand {
+  justify-self: center;
+  text-align: center;
+  font-size: min(var(--nmc-brand-size), 3.5cqw) !important;
+  padding-inline: .5cqw;
+}
+.nmc-card:not(.nmc-card-snow) .nmc-update {
+  justify-self: end;
+  margin-left: .45cqw;
+  padding-inline: .45cqw;
+}
+@container (max-width: 230px) {
+  .nmc-card:not(.nmc-card-snow) .nmc-footer {
+    column-gap: .9cqw;
+    padding-inline: .35cqw;
+  }
+  .nmc-card:not(.nmc-card-snow) .nmc-brand {
+    font-size: min(var(--nmc-brand-size), 3.35cqw) !important;
+    padding-inline: .35cqw;
+  }
+  .nmc-card:not(.nmc-card-snow) .nmc-update {
+    margin-left: .3cqw;
+    padding-inline: .35cqw;
+  }
+}
+
+/* COMPACT 1.9 - intensita pioggia opzionale, stessa altezza della colonna. */
+.nmc-card .nmc-rainrate {
+  border-color: #71aaff;
+  background: linear-gradient(180deg, #214f87, #102d58);
+  gap: .15cqw;
+  padding-inline: .1cqw;
+}
+.nmc-card .nmc-rainrate-icon {
+  font-size: 3.2cqw !important;
+  color: #86c1ff;
+}
+.nmc-card .nmc-rainrate-value {
+  font-size: 3.75cqw !important;
+  color: #d7eaff;
+}
+.nmc-card .nmc-rainrate .nmc-unit {
+  font-size: 2.45cqw !important;
+  color: #b9d6ff;
+}

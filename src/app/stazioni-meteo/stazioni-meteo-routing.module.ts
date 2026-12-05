@@ -1,6 +1,7 @@
 import {NgModule} from '@angular/core';
 import {RouterModule} from '@angular/router';
 import {TabStazioniComponent} from './tab-stazioni/tab-stazioni.component';
+import {MonitoraggioMareComponent} from './monitoraggio-mare/monitoraggio-mare.component';
 
 
 @NgModule({
@@ -76,6 +77,10 @@ import {TabStazioniComponent} from './tab-stazioni/tab-stazioni.component';
           {
             path: 'rete-meteo',
             component: TabStazioniComponent,
+          },
+          {
+            path: 'monitoraggio-mare',
+            component: MonitoraggioMareComponent,
           },
         ],
       },

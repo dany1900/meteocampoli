@@ -454,21 +454,27 @@
         <!-- NOME E LOCALITA -->
 
         <div class="nmc-name-group">
+          <ng-container *ngIf="s.tipo !== 'neve' && (s.nome.trim().toLowerCase() === 'campoli appennino (loc. prato)' || s.nome.trim().toLowerCase() === 'campoli appennino (via treo)'); else nomeCompattoOriginale">
+            <strong class="nmc-name" [title]="nomeMeteoConProvincia(s)">Campoli Appennino</strong>
+            <span class="nmc-localita">{{ s.nome.trim().toLowerCase() === 'campoli appennino (loc. prato)' ? 'Loc. Prato' : 'Via Treo' }}</span>
+          </ng-container>
+          <ng-template #nomeCompattoOriginale>
 
-          <strong class="nmc-name"
-                  [title]="nomeMeteoConProvincia(s)">
+            <strong class="nmc-name"
+                    [title]="nomeMeteoConProvincia(s)">
 
-            {{ s.tipo === 'neve' ? s.nome : nomeMeteoCompatto(s) }}
+              {{ s.tipo === 'neve' ? s.nome : nomeMeteoCompatto(s) }}
 
-          </strong>
+            </strong>
 
-          <span *ngIf="s.tipo === 'neve' ? s.comune : localitaMeteo(s)"
-                class="nmc-localita"
-                [title]="localitaMeteo(s)">
+            <span *ngIf="s.tipo === 'neve' ? s.comune : localitaMeteo(s)"
+                  class="nmc-localita"
+                  [title]="localitaMeteo(s)">
 
             {{ s.tipo === 'neve' ? s.comune : localitaMeteo(s) }}
 
           </span>
+          </ng-template>
 
         </div>
 
@@ -652,7 +658,8 @@
 
         <!-- PIOGGIA -->
 
-        <div class="nmc-pair nmc-pair-single nmc-rain-column">
+        <div class="nmc-pair nmc-rain-column"
+             [class.nmc-pair-single]="!datoPresente(s.rainRateMmH)">
 
           <div class="nmc-metric nmc-rain"
                [title]="'Pioggia accumulata oggi: ' + numero(s.pioggiaOggiMm, 'mm', 1)">
@@ -670,6 +677,13 @@
 
             </strong>
 
+          </div>
+
+          <div *ngIf="datoPresente(s.rainRateMmH)"
+               class="nmc-metric nmc-rainrate"
+               [title]="'Intensità attuale della pioggia: ' + numero(s.rainRateMmH, 'mm/h', 1)">
+            <span class="nmc-metric-label nmc-rainrate-icon" aria-hidden="true">↧</span>
+            <strong class="nmc-metric-value nmc-rainrate-value">{{ numeroCompatto(s.rainRateMmH, 1) }}<small class="nmc-unit">mm/h</small></strong>
           </div>
 
         </div>
@@ -743,7 +757,7 @@
         <span class="nmc-source"
               [title]="fonteMeteo(s)">
 
-          {{ s.tipo === 'neve' ? s.fonte : fonteCompatta(s) }}
+          {{ s.tipo === 'neve' ? s.fonte : ($any(['SIMN Parma', 'SIMN Bologna', 'AGRMET', 'SPDSRA', 'Urbane', 'Reti locali']).includes(s.fonte) ? (s.fonte === 'Reti locali' ? 'RETE EMILIA' : s.fonte.toUpperCase()) : fonteCompatta(s)) }}
 
         </span>
 

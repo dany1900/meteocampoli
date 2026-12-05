@@ -27,13 +27,15 @@ import {StazioniCampaniaComponent} from './sud-italia/stazioni-campania/stazioni
 import {ItaliaMeteoStazioniComponent} from './italia-meteo/italiameteo-stazioni.component';
 import {MeteoregioneAbruzzoStazioniComponent} from './centro-italia/meteoregione-abruzzo-stazioni/meteoregione-abruzzo-stazioni.component';
 import {StazioniNordEstComponent} from './nord-italia/stazioni-nord-est/stazioni-nord-est.component';
+import {MonitoraggioMareComponent} from './monitoraggio-mare/monitoraggio-mare.component';
 
 
 @NgModule({
   imports: [
     StazioniMeteoRoutingModule,
     SharedModule,
-    CommonModule
+    CommonModule,
+    MonitoraggioMareComponent
   ],
 
   declarations: [

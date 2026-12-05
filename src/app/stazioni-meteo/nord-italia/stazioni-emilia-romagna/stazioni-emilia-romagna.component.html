@@ -1,213 +1,87 @@
-
 <div class="scroll-view"></div>
-
-<section
-  class="mc-stazioni-live"
-  aria-label="Stazioni Meteo Emilia-Romagna">
-
-  <!-- =================================================
-       FILTRI E RIEPILOGO CENTRALIZZATI
-       ================================================= -->
-
+<section class="mc-stazioni-live" aria-label="Stazioni Meteo Emilia-Romagna">
   <app-stazioni-meteo-panel
-
     [mostraFiltroProvincia]="true"
     [mostraFiltroRegione]="false"
     [mostraFiltroRete]="true"
-
     placeholderRicerca="Nome, comune, provincia o codice"
-
     [ricercaStazione]="ricercaStazione"
     [provinciaSelezionata]="provinciaSelezionata"
     [reteSelezionata]="reteSelezionata"
-
+    [retiDisponibili]="retiDisponibili"
     [soloRecenti]="soloRecenti"
     [sogliaMinuti]="sogliaMinuti"
     [ordinamento]="ordinamento"
-
     [provinceDisponibili]="provinceDisponibili"
     [ordinamenti]="ordinamenti"
-
-    [retiDisponibili]="[
-      {
-        valore: 'MeteoNetwork',
-        etichetta: 'MeteoNetwork'
-      },
-      {
-        valore: 'Rete locali',
-        etichetta: 'Reti locali'
-      }
-    ]"
-
     [mostraRiepilogo]="rispostaRicevuta || tutteLeStazioni.length > 0"
-
     [totaleStazioni]="tutteLeStazioni.length"
     [numeroStazioniFiltrate]="stazioniFiltrate.length"
     [numeroRecenti]="numeroRecenti"
-
-    [conteggiRete]="[
-      {
-        nome: 'MeteoNetwork',
-        numero: conteggioMeteoNetwork
-      },
-      {
-        nome: 'Reti locali',
-        numero: conteggioSecondaRete
-      }
-    ]"
-
+    [conteggiRete]="conteggiRete"
     [provinciaTesto]="nomeProvinciaSelezionata"
     [ordinamentoTesto]="etichettaOrdinamento"
     [caricamento]="caricamentoStazioni"
-
     (ricercaChange)="ricercaStazione = $event; aggiornaFiltri()"
-    (provinciaChange)="cambiaProvincia($any($event))"
-    (reteChange)="cambiaRete($any($event))"
+    (provinciaChange)="cambiaProvincia($event)"
+    (reteChange)="cambiaRete($event)"
     (soloRecentiChange)="soloRecenti = $event; aggiornaFiltri()"
     (ordinamentoChange)="ordinamento = $any($event); aggiornaFiltri()"
     (resetFiltri)="resetFiltri()"
     (aggiornaDati)="caricaStazioni()">
-
   </app-stazioni-meteo-panel>
 
-  <!-- =================================================
-       CARICAMENTO CENTRALIZZATO
-       ================================================= -->
-
-  <app-meteo-loading
-
-    [loading]="caricamentoStazioni"
-
-    rete="Emilia-Romagna · MeteoNetwork e Reti locali"
-
-    titolo="Caricamento stazioni in corso"
-
-    descrizione="Recupero le osservazioni delle due reti e preparo le stazioni ordinate e filtrabili.">
-
+  <app-meteo-loading [loading]="caricamentoStazioni"
+                     rete="Emilia-Romagna · MeteoNetwork e Rete locali"
+                     descrizione="Recupero le osservazioni e preparo le stazioni ordinate e filtrabili.">
   </app-meteo-loading>
-
-  <!-- =================================================
-       AVVISI CENTRALIZZATI
-       ================================================= -->
-
-  <app-stazioni-meteo-status
-
-    [errore]="erroreStazioni"
-    [mostraCacheObsoleta]="false"
-    [locale]="locale"
-
-    [caricamento]="caricamentoStazioni"
-    [rispostaRicevuta]="rispostaRicevuta"
-    [numeroStazioni]="stazioniFiltrate.length"
-
-    [soloRecenti]="soloRecenti"
-    [sogliaMinuti]="sogliaMinuti"
-
-    [mostraAvvisoFiltroTemporale]="true"
-    [mostraAvvisoRilieviDatati]="true"
-
-    messaggioLocale="Snapshot di test delle due reti: dati non in tempo reale.">
-
-  </app-stazioni-meteo-status>
-
-  <!-- =================================================
-       STICKER E PAGINAZIONE CENTRALIZZATI
-       ================================================= -->
-
+  <p *ngIf="erroreStazioni" class="mc-status-note mc-errore" role="alert">{{ erroreStazioni }}</p>
+  <p *ngIf="avvisoStazioni" class="mc-status-note" role="status">{{ avvisoStazioni }}</p>
+  <div *ngIf="locale" class="mc-info-note mc-info-note-local" role="status">
+    <span class="mc-info-note-title">Modalità locale</span>
+    In locale vengono richiesti gli snapshot delle reti. I dati potrebbero essere storici.
+  </div>
+  <div *ngIf="!soloRecenti && !locale" class="mc-info-note mc-info-note-warning">
+    <span class="mc-info-note-title">Rilievi storici inclusi</span>
+    Il filtro temporale è disattivato: alcune schede possono mostrare dati datati.
+  </div>
+  <p class="mc-status-note" *ngIf="rispostaRicevuta && !caricamentoStazioni && !stazioniFiltrate.length">
+    Nessuna stazione corrisponde ai filtri selezionati.
+  </p>
+  <!-- STICKER, SELETTORE MODALITÀ E PAGINAZIONE CENTRALIZZATI -->
   <app-sticker-meteo-list
-
     *ngIf="stazioniVisibili.length > 0"
-
     [stazioni]="stazioniVisibili"
     [sogliaMinuti]="sogliaMinuti"
-
     [totaleStazioni]="stazioniFiltrate.length"
     [limiteVisualizzazione]="limiteVisualizzazione"
     [dimensionePagina]="24"
-
     [mostraPaginazione]="true"
     [mostraConteggioPaginazione]="true"
-
     (mostraAltre)="mostraAltre()">
-
   </app-sticker-meteo-list>
-
-  <!-- =================================================
-       FONTI METEOROLOGICHE CENTRALIZZATE
-       ================================================= -->
-
-  <app-stazioni-meteo-fonti
-
-    [fonti]="[
-      {
-        nome: 'MeteoNetwork',
-        url: 'https://my.meteonetwork.it/',
-        descrizione: 'Rete di stazioni meteorologiche'
-      },
-      {
-        nome: 'Reti locali',
-        url: 'https://meteohub.agenziaitaliameteo.it/app/maps/observations',
-        descrizione: 'Osservazioni tramite ItaliaMeteo'
-      }
-    ]"
-
-    descrizione="Ogni scheda riporta l'orario della rilevazione e la fonte originale."
-
-    [mostraFirma]="true">
-
-  </app-stazioni-meteo-fonti>
-
+  <p class="mc-fonte">
+    Fonti: <a href="https://my.meteonetwork.it/" target="_blank" rel="noopener noreferrer">MeteoNetwork</a>
+    e reti regionali (locali, SIMNPR, SIMNBO, AGRMET, SPDSRA, URBANE) tramite ItaliaMeteo. Ogni scheda riporta l'orario della rilevazione e la fonte.
+  </p>
 </section>
 
-<!-- =====================================================
-     STICKER METEONETWORK ORIGINALI
-     ===================================================== -->
-
-<section
-  class="lazio-meteonetwork"
-  aria-label="Sticker MeteoNetwork Emilia-Romagna">
-
+<!-- Sticker MeteoNetwork originali, come nella pagina Lazio -->
+<section class="lazio-meteonetwork" aria-label="Sticker MeteoNetwork Emilia-Romagna">
   <div class="lazio-section-heading">
-
-    <h2 class="title-micro-section">
-      Altre stazioni meteo Emilia-Romagna — MeteoNetwork
-    </h2>
-
-    <p>
-      Consulta gli sticker originali MeteoNetwork,
-      suddivisi per località.
-    </p>
-
+    <h2 class="title-micro-section">Altre stazioni meteo Emilia-Romagna — MeteoNetwork</h2>
+    <p>Consulta gli sticker originali MeteoNetwork, suddivisi per località.</p>
   </div>
-
-  <table
-    border="0"
-    *ngFor="let coppia of stickerStoriciRighe">
-
+  <table border="0" *ngFor="let coppia of stickerStoriciRighe">
     <tr>
-
       <td *ngFor="let codice of coppia">
-
-        <a
-          [href]="'https://my.meteonetwork.it/station/' + codice"
-          target="_blank"
-          rel="noopener noreferrer">
-
-          <img
-            class="meteonetwork-sticker"
-            loading="lazy"
-            decoding="async"
-            [src]="'https://my.meteonetwork.it/station/' + codice + '/sticker-oriz1?v=' + preventCache"
-            width="524"
-            height="155"
-            [alt]="'Stazione MeteoNetwork ' + codice">
-
+        <a [href]="'https://my.meteonetwork.it/station/' + codice"
+           target="_blank" rel="noopener noreferrer">
+          <img class="meteonetwork-sticker" loading="lazy" decoding="async"
+               [src]="'https://my.meteonetwork.it/station/' + codice + '/sticker-oriz1?v=' + preventCache"
+               width="524" height="155" [alt]="'Stazione MeteoNetwork ' + codice">
         </a>
-
       </td>
-
     </tr>
-
   </table>
-
 </section>

@@ -1,4 +1,3 @@
-
 <div class="terremoti-page mc-eq-hud mc-eq-world">
 
   <!-- TESTATA E RICERCA -->
@@ -148,7 +147,7 @@
             [disabled]="caricamento"
             (click)="cercaTerremoti()">
 
-            {{ caricamento ? 'Ricerca in corso...' : '🔎 Cerca terremoti' }}
+            {{ caricamento ? 'Ricerca in corso...' : 'Cerca terremoti' }}
 
           </button>
 
@@ -239,10 +238,6 @@
         </div>
 
         <div class="filter-box">
-
-          <span class="filter-icon" aria-hidden="true">
-            🔎
-          </span>
 
           <input
             class="filter-input"
@@ -435,15 +430,27 @@
           Navigazione eventi sismici
         </div>
 
-        <mat-paginator
-          #paginator
-          [pageSize]="pageSize"
-          [pageSizeOptions]="[10, 20, 40, 100]"
-          [showFirstLastButtons]="true"
-          [pageIndex]="currentPage"
-          (page)="handlePage($event)"
-          aria-label="Seleziona pagina terremoti">
-
+        <div class="eq-native-pagination">
+          <label class="eq-native-size">
+            <span>Eventi per pagina</span>
+            <select [value]="pageSize" (change)="cambiaDimensionePagina($any($event.target).value)" aria-label="Eventi per pagina">
+              <option *ngFor="let dimensione of [10, 20, 40, 100]" [value]="dimensione">{{ dimensione }}</option>
+            </select>
+          </label>
+          <div class="eq-native-navigation">
+            <span class="eq-native-range" aria-live="polite">{{ totaleFiltrato ? currentPage * pageSize + 1 : 0 }} – {{ ultimoEventoPagina }} di {{ totaleFiltrato }}</span>
+            <div class="eq-native-arrows">
+              <button type="button" aria-label="Prima pagina" [disabled]="currentPage === 0 || caricamento" (click)="vaiAllaPagina(0)">«</button>
+              <button type="button" aria-label="Pagina precedente" [disabled]="currentPage === 0 || caricamento" (click)="vaiAllaPagina(currentPage - 1)">‹</button>
+              <button type="button" aria-label="Pagina successiva" [disabled]="currentPage >= ultimaPagina || caricamento" (click)="vaiAllaPagina(currentPage + 1)">›</button>
+              <button type="button" aria-label="Ultima pagina" [disabled]="currentPage >= ultimaPagina || caricamento" (click)="vaiAllaPagina(ultimaPagina)">»</button>
+            </div>
+          </div>
+        </div>
+        <!-- Paginatore interno: conserva la pipeline Material di filtro e ordinamento. -->
+        <mat-paginator hidden class="eq-internal-paginator"
+                       [pageSize]="pageSize" [pageIndex]="currentPage"
+                       [hidePageSize]="true" (page)="handlePage($event)">
         </mat-paginator>
 
       </div>

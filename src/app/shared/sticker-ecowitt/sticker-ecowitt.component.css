@@ -1366,6 +1366,7 @@ a.se-card.se-card-link:focus-visible {
 .se-card .se-rs-cell:first-child { border-left: 0; }
 .se-card .se-rs-key { font-size: 3.5cqw !important; color: #bcecff; }
 .se-card .se-rs-key-850 { font-size: 3.8cqw !important; color: #bcecff; }
+.se-card .se-rs-key-zero-t { font-size: 2.9cqw !important; color: #bcecff; }
 .se-card .se-rs-height { font-size: 3.6cqw !important; color: #b7c8db; font-weight: 700; }
 .se-card .se-rs-sep { font-size: 3.2cqw !important; color: #79dfff; font-weight: 700; }
 .se-card .se-rs-cell > * { flex: none; white-space: nowrap; }
@@ -1453,3 +1454,4 @@ a.se-card.se-card-link:focus-visible {
   .se-card .se-update-value { font-size: 4.7cqw !important; }
   .se-card .se-update { padding: .35cqw .45cqw !important; }
 }
+

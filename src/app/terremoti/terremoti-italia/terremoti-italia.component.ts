@@ -328,6 +328,36 @@ export class TerremotiItaliaComponent implements OnInit, OnDestroy {
     }
   }
 
+  get ultimaPagina(): number {
+    return Math.max(0, Math.ceil(this.totaleFiltrato / this.pageSize) - 1);
+  }
+
+  get ultimoEventoPagina(): number {
+    return Math.min((this.currentPage + 1) * this.pageSize, this.totaleFiltrato);
+  }
+
+  cambiaDimensionePagina(valore: string): void {
+    const dimensione = Number(valore);
+    if ([10, 20, 40, 100].indexOf(dimensione) === -1) { return; }
+    this.pageSize = dimensione;
+    this.vaiAllaPagina(0);
+  }
+
+  vaiAllaPagina(indice: number): void {
+    const precedente = this.currentPage;
+    this.currentPage = Math.max(0, Math.min(indice, this.ultimaPagina));
+    if (this.paginatorRef) {
+      this.paginatorRef.pageSize = this.pageSize;
+      this.paginatorRef.pageIndex = this.currentPage;
+      this.paginatorRef.page.emit({
+        previousPageIndex: precedente,
+        pageIndex: this.currentPage,
+        pageSize: this.pageSize,
+        length: this.totaleFiltrato
+      });
+    }
+  }
+
   handlePage(event: PageEvent): PageEvent {
     this.currentPage = event.pageIndex;
     this.pageSize = event.pageSize;

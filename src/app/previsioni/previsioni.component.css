@@ -521,9 +521,9 @@ img.zoomed {
   box-sizing: border-box;
   background: #091d30;
 }
-.mc-forecast-hud .mc-fc-embed-ilmeteo { --fc-native-width: 750px; --fc-native-height: 940px; }
+.mc-forecast-hud .mc-fc-embed-ilmeteo { --fc-native-width: 750px; --fc-native-height: 590px; }
 .mc-forecast-hud .mc-fc-embed-3b { --fc-native-width: 1030px; --fc-native-height: 510px; }
-.mc-forecast-hud .mc-fc-embed-giuliacci { --fc-native-width: 1030px; --fc-native-height: 700px; }
+.mc-forecast-hud .mc-fc-embed-giuliacci { --fc-native-width: 1030px; --fc-native-height: 480px; }
 .mc-forecast-hud .mc-fc-embed-windy { --fc-native-width: 1000px; --fc-native-height: 240px; }
 
 /* Fallback a gradini per browser con container query ma senza divisione CSS tipizzata. */
@@ -879,3 +879,47 @@ img.zoomed {
   -webkit-text-fill-color: currentColor !important;
 }
 
+/* V7 · 3bMeteo: zoom fisso 110%, senza barre di scorrimento. */
+.mc-forecast-hud .mc-fc-local .mc-fc-embed-3b {
+  overflow: hidden !important;
+  text-align: left;
+}
+@supports (container-type: inline-size) and (zoom: 0.5) {
+  .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe {
+    width: 1030px !important;
+    height: 510px !important;
+    max-width: none !important;
+    min-width: 1030px !important;
+    margin: 0 !important;
+    zoom: calc(var(--fc-widget-scale, .2) * 1.1) !important;
+  }
+}
+@supports (container-type: inline-size) and (zoom: calc(100px / 100px)) {
+  .mc-forecast-hud .mc-fc-local .mc-fc-embed-3b iframe {
+    zoom: calc(100cqw / 1030px * 1.1) !important;
+  }
+}
+
+/* V8 · MeteoGiuliacci: zoom fisso 112%, altezza ridotta, senza scroll. */
+.mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci {
+  overflow: hidden !important;
+  text-align: left;
+}
+.mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe {
+  height: 480px !important;
+}
+@supports (container-type: inline-size) and (zoom: 0.5) {
+  .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe {
+    width: 1030px !important;
+    height: 480px !important;
+    max-width: none !important;
+    min-width: 1030px !important;
+    margin: 0 !important;
+    zoom: calc(var(--fc-widget-scale, .2) * 1.12) !important;
+  }
+}
+@supports (container-type: inline-size) and (zoom: calc(100px / 100px)) {
+  .mc-forecast-hud .mc-fc-local .mc-fc-embed-giuliacci iframe {
+    zoom: calc(100cqw / 1030px * 1.12) !important;
+  }
+}

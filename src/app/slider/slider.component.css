@@ -235,7 +235,8 @@
   box-shadow: 0 0 0 3px rgba(178,228,255,.22);
 }
 
-@media (max-width: 700px) {
+@media screen and (max-width: 1025px)
+and (orientation: portrait) {
   .mc-slider-shell {
     padding: 5px;
     margin-bottom: 14px;
@@ -248,8 +249,8 @@
     max-height: none;
   }
   .mc-slide-caption { left: 14px; right: 52px; bottom: 14px; gap: 5px; }
-  .mc-slide-kicker { font-size: 20px; letter-spacing: .65px; }
-  .mc-slide-title { font-size: 18px; }
+  .mc-slide-kicker { font-size: 25px; letter-spacing: .65px; }
+  .mc-slide-title { font-size: 20px; }
   :host ::ng-deep .mc-future-carousel .carousel-control-prev,
   :host ::ng-deep .mc-future-carousel .carousel-control-next {
     width: 26px;

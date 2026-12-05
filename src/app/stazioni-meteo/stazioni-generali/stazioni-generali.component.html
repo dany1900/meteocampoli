@@ -94,30 +94,49 @@
     (mostraAltre)="mostraAltre()">
   </app-sticker-meteo-list>
 
-  <!-- FONTI -->
-  <app-stazioni-meteo-fonti
-    [fonti]="[
-      { nome: 'MeteoNetwork', url: 'https://my.meteonetwork.it/', descrizione: 'Rete di stazioni meteorologiche' },
-      { nome: 'MeteoHub', url: 'https://meteohub.agenziaitaliameteo.it/app/maps/observations', descrizione: 'Distribuzione delle osservazioni regionali, incluse Piemonte, Lombardia, Liguria, Veneto, Bolzano e Trentino' },
+  <!-- FONTI: quattro schede per riga, anche in portrait. -->
+  <section aria-label="Fonti dei dati meteorologici"
+           style="box-sizing:border-box;width:100%;margin:16px 0;padding:12px 10px;background:linear-gradient(145deg,#173b51,#24617c);border:1px solid #639bb4;border-radius:12px;color:#e3f5ff;text-align:center;">
+    <h3 style="display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 12px;font-size:clamp(12px,2.4vw,20px);font-weight:700;color:#d4edf9;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>
+      FONTI DEI DATI METEOROLOGICI
+    </h3>
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;align-items:stretch;">
+      <a *ngFor="let fonte of [
+      { nome: 'MeteoNetwork', url: 'https://my.meteonetwork.it/', descrizione: 'Rete meteorologica nazionale' },
+      { nome: 'MeteoHub', url: 'https://meteohub.agenziaitaliameteo.it/app/maps/observations', descrizione: 'Distribuzione dati ItaliaMeteo' },
+      { nome: 'Protezione Civile', url: 'https://meteohub.agenziaitaliameteo.it/app/maps/observations', descrizione: 'Reti regionali di monitoraggio' },
+      { nome: 'SIR Toscana', url: 'https://meteohub.agenziaitaliameteo.it/app/maps/observations', descrizione: 'Rete idrometeorologica' },
+      { nome: 'Emilia-Romagna', url: 'https://meteohub.agenziaitaliameteo.it/app/maps/observations', descrizione: 'Locali, SIMNPR, SIMNBO, AGRMET, SPDSRA, Urbane' },
+      { nome: 'Meteo Trentino', url: 'https://meteohub.agenziaitaliameteo.it/app/maps/observations', descrizione: 'Rete Open Trentino' },
       { nome: 'TorinoMeteo', url: 'https://www.torinometeo.org/', descrizione: 'Rete Nord Ovest' },
       { nome: 'Meteo Abruzzo', url: '/assets/php/meteoregione-abruzzo.php', descrizione: 'Rete regionale' },
       { nome: 'Meteo Lazio', url: '/assets/php/meteo-lazio.php', descrizione: 'Rete regionale' },
       { nome: 'Ecowitt · Meteo Campoli', url: 'https://meteocampoli.altervista.org/', descrizione: 'Stazioni Treo e Prato' }
     ]"
-    descrizione="Ogni scheda riporta il timestamp della rilevazione disponibile."
-    [mostraFirma]="true">
-  </app-stazioni-meteo-fonti>
+         [href]="fonte.url" [title]="fonte.nome + ' · ' + fonte.descrizione"
+         target="_blank" rel="noopener noreferrer"
+         style="box-sizing:border-box;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 3px;border:1px solid #477991;border-radius:7px;background:linear-gradient(145deg,#102f44,#17425a);color:#eaf7ff;text-decoration:none;text-align:center;overflow-wrap:anywhere;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a6d9ee" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="2"/><path d="M12 10l-5 12m5-12 5 12M9 17h6M7 3a7 7 0 0 0 0 10m10-10a7 7 0 0 1 0 10M4 1a11 11 0 0 0 0 14m16-14a11 11 0 0 1 0 14"/></svg>
+        <strong style="font-size:clamp(10px,2.3vw,16px);line-height:1.2;font-weight:700;">{{ fonte.nome }}</strong>
+        <span style="font-size:clamp(9px,1.85vw,13px);line-height:1.25;color:#bfd9e9;">{{ fonte.descrizione }}</span>
+        <svg style="margin-top:auto;flex:none;" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#a6d9ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h6v6m0-6-9 9M10 5H5v14h14v-5"/></svg>
+      </a>
+    </div>
+    <p style="margin:9px 0 0;padding:7px;background:#12374e;border-radius:5px;font-size:clamp(10px,2vw,14px);color:#d4edf9;">ⓘ Ogni scheda riporta il timestamp della rilevazione disponibile.</p>
+    <div style="margin-top:10px;font-size:clamp(11px,2vw,15px);font-weight:700;letter-spacing:2px;color:#aad9ee;">METEO CAMPOLI</div>
+  </section>
 
 </section>
 
 <!-- Il blocco storico non viene creato nel DOM finché non richiesto. -->
-<div class="mc-more">
+<!--<div class="mc-more">
   <button type="button" (click)="alternaStickerStorici()">
     {{ mostraStickerStorici ? 'Nascondi sticker storici' : 'Mostra sticker storici delle zone limitrofe' }}
   </button>
 </div>
 <ng-container *ngIf="mostraStickerStorici">
-  <!-- Sticker originali: mantenuti fuori dai filtri, per confronto storico. -->
+  &lt;!&ndash; Sticker originali: mantenuti fuori dai filtri, per confronto storico. &ndash;&gt;
   <hr>
   <h2 class="title-micro-section">Sticker MeteoNetwork storici delle zone limitrofe</h2>
 
@@ -170,12 +189,12 @@
   </table>
   <table border="0">
     <tr>
-      <!--<td> <span><a href="https://my.meteonetwork.it/station/mls006"
+      &lt;!&ndash;<td> <span><a href="https://my.meteonetwork.it/station/mls006"
                     target="_blank" rel="noopener"><img loading="lazy" decoding="async" style="border:none;"
                                                         [src]="'https://my.meteonetwork.it/station/mls006/sticker-oriz1?v=' + preventCache"
                                                         class="meteonetwork-sticker" width="524" height="155"
                                                         alt="Stazione meteo di Campitello Matese"/></a>
-  </span></td>-->
+  </span></td>&ndash;&gt;
       <td>
         <a  href="https://my.meteonetwork.it/station/laz474" target="_blank" rel="noopener"><img loading="lazy" decoding="async"
                                                                                                  style="border:none;" [src]="'https://my.meteonetwork.it/station/laz474/sticker-oriz1?v=' + preventCache"
@@ -476,4 +495,4 @@
   </table>
 
 
-</ng-container>
+</ng-container>-->
