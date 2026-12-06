@@ -540,6 +540,16 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
     this.seo.setCanonicalURL();
   }
 
+  vaiAllaSezione(id: string): void {
+    if (typeof document === 'undefined') { return; }
+    const sezione = document.getElementById('mc-rs-' + id);
+    if (!sezione) { return; }
+    const movimentoRidotto = typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    sezione.scrollIntoView({ behavior: movimentoRidotto ? 'auto' : 'smooth', block: 'start' });
+  }
+
   ngOnInit(): void {
     this.utilityService.scrollToSpecifyPosition();
 

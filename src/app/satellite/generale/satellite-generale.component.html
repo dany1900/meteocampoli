@@ -1,4 +1,41 @@
-<section class="mc-sat-dashboard">
+<section class="mc-sat-dashboard mc-sat-v2">
+  <header class="mc-sat-hero">
+    <nav class="mc-sat-nav" aria-label="Sezioni monitoraggio meteo">
+      <button type="button" class="mc-sat-shortcut mc-sat-shortcut-satellite" (click)="vaiAllaSezione('satellite')">
+        <svg class="mc-sat-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m13 7 4 4-6 6-4-4zM5 3l4 4-4 4-4-4zM17 15l4 4-4 4-4-4zM9 7l4 4m-2 6 4 4M16 3a5 5 0 0 1 5 5M16 0a8 8 0 0 1 8 8"/></svg>
+        <span class="mc-sat-shortcut-label">Satellite meteo</span>
+      </button>
+      <button type="button" class="mc-sat-shortcut mc-sat-shortcut-fulmini" (click)="vaiAllaSezione('fulmini')">
+        <svg class="mc-sat-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-9 12h7l-1 8 10-13h-7z"/></svg>
+        <span class="mc-sat-shortcut-label">Fulminazioni</span>
+      </button>
+      <button type="button" class="mc-sat-shortcut mc-sat-shortcut-cumulate" (click)="vaiAllaSezione('cumulate')">
+        <svg class="mc-sat-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c0 0-5 6-5 9a5 5 0 0 0 10 0c0-3-5-9-5-9zM17 7c0 0-4 5-4 8a4 4 0 0 0 8 0c0-3-4-8-4-8zM3 22h18"/></svg>
+        <span class="mc-sat-shortcut-label">Precipitazioni cumulate</span>
+      </button>
+      <button type="button" class="mc-sat-shortcut mc-sat-shortcut-radar" (click)="vaiAllaSezione('radar')">
+        <svg class="mc-sat-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 20 4"/><circle cx="12" cy="12" r="1"/><circle cx="8" cy="9" r="1"/></svg>
+        <span class="mc-sat-shortcut-label">Radar precipitazioni</span>
+      </button>
+      <button type="button" class="mc-sat-shortcut mc-sat-shortcut-temperature" (click)="vaiAllaSezione('temperature')">
+        <svg class="mc-sat-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0zM12 8v9"/><circle cx="12" cy="18" r="2"/></svg>
+        <span class="mc-sat-shortcut-label">Temperature</span>
+      </button>
+      <button type="button" class="mc-sat-shortcut mc-sat-shortcut-vento" (click)="vaiAllaSezione('vento')">
+        <svg class="mc-sat-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h14a3 3 0 1 0-3-3M2 12h18a2 2 0 1 1-2 2M2 16h10a3 3 0 1 1-3 3"/></svg>
+        <span class="mc-sat-shortcut-label">Vento</span>
+      </button>
+      <button type="button" class="mc-sat-shortcut mc-sat-shortcut-sinottica" (click)="vaiAllaSezione('sinottica')">
+        <svg class="mc-sat-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="10" ry="8"/><ellipse cx="12" cy="12" rx="6" ry="4"/><path d="M12 10v4m-2-2h4"/></svg>
+        <span class="mc-sat-shortcut-label">Analisi sinottica</span>
+      </button>
+      <button type="button" class="mc-sat-shortcut mc-sat-shortcut-neve" (click)="vaiAllaSezione('neve')">
+        <svg class="mc-sat-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M9 4l3 3 3-3M9 20l3-3 3 3M3.5 10l4-1-1-4M17.5 19l-1-4 4-1M3.5 14l4 1-1 4M17.5 5l-1 4 4 1"/></svg>
+        <span class="mc-sat-shortcut-label">Neve e gelo</span>
+      </button>
+    </nav>
+  </header>
+
   <p class="mc-sat-note mc-sat-note-clean">
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="10.5" cy="10.5" r="6.5"></circle>
@@ -7,120 +44,96 @@
     <span>Seleziona un'immagine per ingrandirla</span>
   </p>
 
-  <section class="mc-sat-section mc-sat-first-section" aria-label="Satellite e fulminazioni">
-
+  <section class="mc-sat-section" id="mc-sat-satellite">
+    <h2 class="mc-sat-section-title">01 · SATELLITE METEO</h2>
+    <!--<p class="mc-sat-intro">Immagini visibili e infrarosse delle nubi.</p>
+    <a class="mc-sat-source-link" href="https://view.eumetsat.int/" target="_blank" rel="noopener noreferrer">EUMETView – immagini satellitari ufficiali ↗</a>-->
     <article class="mc-sat-card">
       <satellite
         [titleImgRadar]="'Satellite Infrarossi - Animazione'"
-        [srcImage]="'https://www.meteo60.fr/satellites/animation-satellite-ir-france.gif?v=' + preventCache"
+        [srcImage]="'https://www.meteo60.fr/satellites/animation-satellite-ir-france.gif?v=' + cache.satellite"
         [infoAlt]="'Satellite Infrarossi - Animazione'"
         [class]="'radar'">
       </satellite>
       <footer class="mc-sat-footer">Fonte: meteo60.fr</footer>
     </article>
-
     <article class="mc-sat-card">
       <satellite
         [titleImgRadar]="'Satellite Europa'"
-        [srcImage]="'https://neige.meteociel.fr/satellite/latest-vis.jpg?v=' + preventCache"
+        [srcImage]="'https://neige.meteociel.fr/satellite/latest-vis.jpg?v=' + cache.satellite"
         [infoAlt]="'Satellite Europa'"
         [class]="'radar'">
       </satellite>
       <footer class="mc-sat-footer">Fonte: neige.meteociel.fr</footer>
     </article>
-
     <article class="mc-sat-card">
       <satellite
         [titleImgRadar]="'Satellite Meteosat Italia - Animazione'"
-        [srcImage]="'https://neige.meteociel.fr/satellite/anim_vis_it.gif?v=' + preventCache"
+        [srcImage]="'https://neige.meteociel.fr/satellite/anim_vis_it.gif?v=' + cache.satellite"
         [infoAlt]="'Satellite Meteosat Italia - Animazione'"
         [class]="'radar'">
       </satellite>
       <footer class="mc-sat-footer">Fonte: neige.meteociel.fr</footer>
     </article>
+    <!--<article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Satellite RGB Air Mass - Europa'"
+        [srcImage]="'https://neige.meteociel.fr/satellite/latest-airmass.png?v=' + cache.satellite"
+        [infoAlt]="'Satellite RGB Air Mass - Europa'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: Meteociel / EUMETSAT · Composizione multispettrale</footer>
+    </article>-->
+  </section>
 
+  <section class="mc-sat-section" id="mc-sat-fulmini">
+    <h2 class="mc-sat-section-title">02 · FULMINAZIONI</h2>
+    <p class="mc-sat-intro">Monitoraggio dell’attività elettrica dei temporali.</p>
+    <a class="mc-sat-source-link" href="https://view.eumetsat.int/" target="_blank" rel="noopener noreferrer">EUMETView – prodotti satellitari e Lightning Imager ↗</a>
     <article class="mc-sat-card">
       <satellite
         [titleImgRadar]="'Monitoraggio Fulminazioni Italia - Animazione'"
-        [srcImage]="'https://www.meteociel.fr/obs/foudre/anim2h_it.gif?v=' + preventCache"
+        [srcImage]="'https://www.meteociel.fr/obs/foudre/anim2h_it.gif?v=' + cache.fulmini"
         [infoAlt]="'Monitoraggio Fulminazioni Italia - Animazione'"
         [class]="'radar'">
       </satellite>
       <footer class="mc-sat-footer">Fonte: meteociel.fr</footer>
     </article>
-
     <article class="mc-sat-card">
       <satellite
-        [titleImgRadar]="'Satellite Fulminazioni Europa'"
-        [srcImage]="'https://www.blitzortung.org/en/Images/image_b_fr.png?t=27701165&amp;cache=' + preventCache"
-        [infoAlt]="'Satellite Fulminazioni Europa'"
+        [titleImgRadar]="'Fulminazioni Europa'"
+        [srcImage]="'https://www.blitzortung.org/en/Images/image_b_fr.png?t=27701165&amp;cache=' + cache.fulmini"
+        [infoAlt]="'Fulminazioni Europa'"
         [class]="'radar'">
       </satellite>
       <footer class="mc-sat-footer">Fonte: blitzortung.org</footer>
     </article>
-
-    <ng-container *ngIf="!isHttps">
-      <article class="mc-sat-card">
-        <satellite
-          [titleImgRadar]="'Monitoraggio Fulminazioni Centro Italia'"
-          [srcImage]="'http://radarweb.aquila.infn.it/cetempsite/fulmini.png?v=' + preventCache"
-          [infoAlt]="'Monitoraggio Fulminazioni Centro Italia'"
-          [class]="'radar'">
-        </satellite>
-        <footer class="mc-sat-footer">Fonte: radarweb.aquila.infn.it</footer>
-      </article>
-    </ng-container>
+    <article class="mc-sat-card">
+      <h3 class="mc-sat-card-title">Fulminazioni in tempo reale · Lazio e Centro Italia</h3>
+      <iframe loading="lazy" class="radar mc-sat-interactive"
+              src="https://map.blitzortung.org/index.php?interactive=1&amp;NavigationControl=1&amp;FullScreenControl=1&amp;ScaleControl=1&amp;MenuButtonDiv=1#8/41.735/13.684"
+              title="Mappa interattiva Blitzortung centrata su Campoli Appennino" frameborder="0" allowfullscreen>
+      </iframe>
+      <footer class="mc-sat-footer">Fonte: Blitzortung.org e contributori · <a href="https://map.blitzortung.org/index.php?interactive=1#8/41.735/13.684" target="_blank" rel="noopener noreferrer">Apri mappa originale ↗</a></footer>
+    </article>s
   </section>
 
-  <section class="mc-sat-section">
-    <h2 class="mc-sat-section-title">Radar Precipitazioni</h2>
-
-    <article class="mc-sat-card">
-      <h3 class="mc-sat-card-title">Radar Precipitazioni</h3>
-      <iframe class="radar mc-sat-interactive"
-              src="https://embed.windy.com/embed2.html?lat=42.11&amp;lon=13.30&amp;zoom=8&amp;level=surface&amp;overlay=radar&amp;menu=&amp;message=true&amp;marker=&amp;calendar=&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=42.11&amp;detailLon=13.30&amp;metricWind=&amp;metricTemp=&amp;radarRange=-1"
-              title="Radar Precipitazioni" frameborder="0" scrolling="no" allowfullscreen>
-      </iframe>
-      <footer class="mc-sat-footer">Fonte: Windy.com</footer>
-    </article>
-
-    <article class="mc-sat-card">
-      <h3 class="mc-sat-card-title">Radar Precipitazioni RainViewer - Zoom Animazione Live</h3>
-      <iframe class="radar mc-sat-interactive"
-              src="https://www.rainviewer.com/map.html?loc=41.6778,13.5786,10&amp;oS=1&amp;c=1&amp;o=83&amp;v=1&amp;run=1"
-              title="Radar Precipitazioni RainViewer - Zoom Animazione Live" frameborder="0" scrolling="no" allowfullscreen>
-      </iframe>
-      <footer class="mc-sat-footer">Fonte: www.rainviewer.com</footer>
-    </article>
-
-    <article class="mc-sat-card">
-      <satellite
-        [titleImgRadar]="'Radar Precipitazioni Italia - Animazione Ultima Ora'"
-        [srcImage]="'https://www.meteociel.fr/cartes_obs/radar/lastradar_it.gif?v=' + preventCache"
-        [infoAlt]="'Radar Precipitazioni Italia - Animazione Ultima Ora'"
-        [class]="'radar-no-heigth'">
-      </satellite>
-      <footer class="mc-sat-footer">Fonte: meteociel.fr</footer>
-    </article>
-  </section>
-
-  <section class="mc-sat-section">
-    <h2 class="mc-sat-section-title">Precipitazioni Cumulate</h2>
-
+  <section class="mc-sat-section" id="mc-sat-cumulate">
+    <h2 class="mc-sat-section-title">03 · PRECIPITAZIONI CUMULATE</h2>
+    <p class="mc-sat-intro">Accumuli osservati secondo l’intervallo indicato dalla fonte.</p>
     <article class="mc-sat-card">
       <satellite
         [titleImgRadar]="'Totale Precipitazioni Italia - Giornaliere'"
-        [srcImage]="'https://cdn1.meteonetwork.it/models/malawi/wnetwork/mappe_realtime/realtime_prec_italia.png?v=' + preventCache"
+        [srcImage]="'https://cdn1.meteonetwork.it/models/malawi/wnetwork/mappe_realtime/realtime_prec_italia.png?v=' + cache.cumulate"
         [infoAlt]="'Totale Precipitazioni Italia - Giornaliere'"
         [class]="'radar-no-heigth'">
       </satellite>
       <footer class="mc-sat-footer">Fonte: MeteoNetwork</footer>
     </article>
-
     <article class="mc-sat-card">
       <satellite
         [titleImgRadar]="'Totale Precipitazioni Centro Italia - Animazione Ultime 24 Ore'"
-        [srcImage]="'https://cdn1.meteonetwork.it/models/malawi/wnetwork/mappe_realtime/animazioni/centro/prec/mov_prec_centro.gif?v=' + preventCache"
+        [srcImage]="'https://cdn1.meteonetwork.it/models/malawi/wnetwork/mappe_realtime/animazioni/centro/prec/mov_prec_centro.gif?v=' + cache.cumulate"
         [infoAlt]="'Totale Precipitazioni Centro Italia - Animazione Ultime 24 Ore'"
         [class]="'radar-meteonetwork'">
       </satellite>
@@ -128,34 +141,77 @@
     </article>
   </section>
 
-  <section class="mc-sat-section">
-    <h2 class="mc-sat-section-title">Monitoraggio Temperature</h2>
+  <section class="mc-sat-section" id="mc-sat-radar">
+    <h2 class="mc-sat-section-title">04 · RADAR PRECIPITAZIONI</h2>
+    <p class="mc-sat-intro">Intensità e movimento delle precipitazioni osservate.</p>
+    <a class="mc-sat-source-link" href="https://mappe.protezionecivile.gov.it/it/mappe-e-dashboard-rischi/piattaforma-radar/" target="_blank" rel="noopener noreferrer">Radar nazionale Protezione Civile ↗</a>
+    <article class="mc-sat-card">
+      <h3 class="mc-sat-card-title">Radar Precipitazioni</h3>
+      <iframe loading="lazy" class="radar mc-sat-interactive"
+              src="https://embed.windy.com/embed2.html?lat=42.11&amp;lon=13.30&amp;zoom=8&amp;level=surface&amp;overlay=radar&amp;menu=&amp;message=true&amp;marker=&amp;calendar=&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=42.11&amp;detailLon=13.30&amp;metricWind=&amp;metricTemp=&amp;radarRange=-1"
+              title="Radar Precipitazioni" frameborder="0" scrolling="no" allowfullscreen>
+      </iframe>
+      <footer class="mc-sat-footer">Fonte: Windy.com</footer>
+    </article>
+    <article class="mc-sat-card">
+      <h3 class="mc-sat-card-title">Radar Precipitazioni RainViewer - Zoom Animazione Live</h3>
+      <iframe loading="lazy" class="radar mc-sat-interactive"
+              src="https://www.rainviewer.com/map.html?loc=41.6778,13.5786,10&amp;oS=1&amp;c=1&amp;o=83&amp;v=1&amp;run=1"
+              title="Radar Precipitazioni RainViewer - Zoom Animazione Live" frameborder="0" scrolling="no" allowfullscreen>
+      </iframe>
+      <footer class="mc-sat-footer">Fonte: www.rainviewer.com</footer>
+    </article>
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Radar Precipitazioni Italia - Animazione Ultima Ora'"
+        [srcImage]="'https://www.meteociel.fr/cartes_obs/radar/lastradar_it.gif?v=' + cache.radar"
+        [infoAlt]="'Radar Precipitazioni Italia - Animazione Ultima Ora'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: meteociel.fr</footer>
+    </article>
+  </section>
 
+  <section class="mc-sat-section" id="mc-sat-temperature">
+    <h2 class="mc-sat-section-title">05 · TEMPERATURE</h2>
+    <p class="mc-sat-intro">Temperature osservate nel Lazio.</p>
     <article class="mc-sat-card">
       <satellite
         [titleImgRadar]="'Temperature in Tempo Reale Lazio'"
-        [srcImage]="'https://cdn1.meteonetwork.it/models/malawi/wnetwork/mappe_realtime/realtime_temp_lazio.png?v=' + preventCache"
+        [srcImage]="'https://cdn1.meteonetwork.it/models/malawi/wnetwork/mappe_realtime/realtime_temp_lazio.png?v=' + cache.temperature"
         [infoAlt]="'Temperature in Tempo Reale Lazio'"
         [class]="'radar-zoomed'"
         [zoom]="1.2">
       </satellite>
       <footer class="mc-sat-footer">Fonte: MeteoNetwork</footer>
     </article>
-
     <article class="mc-sat-card">
       <satellite
         [titleImgRadar]="'Temperature Giornaliere Lazio - Animazione Ultime 24 Ore'"
-        [srcImage]="'https://cdn1.meteonetwork.it/models/malawi/wnetwork/mappe_realtime/animazioni/lazio/temp/mov_temp_lazio.gif?v=' + preventCache"
+        [srcImage]="'https://cdn1.meteonetwork.it/models/malawi/wnetwork/mappe_realtime/animazioni/lazio/temp/mov_temp_lazio.gif?v=' + cache.temperature"
         [infoAlt]="'Temperature Giornaliere Lazio - Animazione Ultime 24 Ore'"
         [class]="'radar-meteonetwork'"
         [zoom]="1.0">
       </satellite>
       <footer class="mc-sat-footer">Fonte: MeteoNetwork</footer>
     </article>
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Temperature massime Italia - Ultimo dato disponibile'"
+        [srcImage]="'https://www.meteociel.fr/cartes_obs/tx_it.png?v=' + cache.temperature"
+        [infoAlt]="'Temperature massime Italia - Ultimo dato disponibile'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: Meteociel</footer>
+    </article>
+  </section>
 
+  <section class="mc-sat-section" id="mc-sat-vento">
+    <h2 class="mc-sat-section-title">06 · VENTO</h2>
+    <p class="mc-sat-intro">Raffiche previste dal modello ECMWF: non sono misure osservate.</p>
     <article class="mc-sat-card">
       <h3 class="mc-sat-card-title">Raffiche di vento - Mappa interattiva</h3>
-      <iframe class="radar mc-sat-interactive" id="frame-mov"
+      <iframe loading="lazy" class="radar mc-sat-interactive" id="frame-mov"
               src="https://embed.windy.com/embed2.html?lat=41.874&amp;lon=12.651&amp;zoom=5&amp;level=surface&amp;overlay=gust&amp;product=ecmwf&amp;menu=&amp;message=true&amp;marker=&amp;calendar=now&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=41.890&amp;detailLon=12.512&amp;metricWind=km%2Fh&amp;metricTemp=%C2%B0C&amp;radarRange=-1"
               title="Raffiche di vento - Mappa interattiva" frameborder="0" scrolling="no" allowfullscreen>
       </iframe>
@@ -163,114 +219,67 @@
     </article>
   </section>
 
-  <section class="mc-sat-section">
-    <h2 class="mc-sat-section-title">Analisi Sinottica</h2>
-
+  <section class="mc-sat-section" id="mc-sat-sinottica">
+    <h2 class="mc-sat-section-title">07 · ANALISI SINOTTICA</h2>
+    <p class="mc-sat-intro">Pressione al suolo e analisi atmosferica.</p>
     <article class="mc-sat-card">
       <satellite
         [titleImgRadar]="'Sinottica al suolo (aggiornamento orario)'"
-        [srcImage]="'https://meteocentre.com/analyse/local/eur.gif?v=' + preventCache"
+        [srcImage]="'https://meteocentre.com/analyse/local/eur.gif?v=' + cache.sinottica"
         [infoAlt]="'Sinottica al suolo (aggiornamento orario)'"
         [class]="'radar'">
       </satellite>
       <footer class="mc-sat-footer">Fonte: meteocentre.com</footer>
     </article>
-
     <article class="mc-sat-card">
       <satellite
         [titleImgRadar]="'Sinottica con minimi e massimi barometrici'"
-        [srcImage]="'https://www.dwd.de/DWD/wetter/wv_spez/hobbymet/wetterkarten/bwk_bodendruck_na_ana.png?v=' + preventCache"
+        [srcImage]="'https://www.dwd.de/DWD/wetter/wv_spez/hobbymet/wetterkarten/bwk_bodendruck_na_ana.png?v=' + cache.sinottica"
         [infoAlt]="'Sinottica con minimi e massimi barometrici'"
         [class]="'radar'">
       </satellite>
       <footer class="mc-sat-footer">Fonte: dwd.de</footer>
     </article>
-
     <article class="mc-sat-card">
       <satellite
         [titleImgRadar]="'Sinottica Italia'"
-        [srcImage]="'https://www.meteociel.fr/cartes_obs/pression2_it.png?v=' + preventCache"
+        [srcImage]="'https://www.meteociel.fr/cartes_obs/pression2_it.png?v=' + cache.sinottica"
         [infoAlt]="'Sinottica Italia'"
         [class]="'radar-no-heigth'">
       </satellite>
       <footer class="mc-sat-footer">Fonte: meteociel.fr</footer>
     </article>
-
     <article class="mc-sat-card">
       <satellite
         [titleImgRadar]="'Analisi con isobare e temperature a 500 hPa - modello ECMWF'"
-        [srcImage]="'https://www.wetterzentrale.de/maps/ECMOPEU00_0_1.png?v=' + preventCache"
+        [srcImage]="'https://www.wetterzentrale.de/maps/ECMOPEU00_0_1.png?v=' + cache.sinottica"
         [infoAlt]="'Analisi con isobare e temperature a 500 hPa - modello ECMWF'"
         [class]="'radar'">
       </satellite>
       <footer class="mc-sat-footer">Fonte: wetterzentrale.de</footer>
     </article>
   </section>
-
-  <ng-container *ngIf="!isHttps">
-    <section class="mc-sat-section">
-      <h2 class="mc-sat-section-title">Radar CETEMPS</h2>
-
-      <article class="mc-sat-card">
-        <satellite
-          [titleImgRadar]="'Radar Precipitazioni Ultime 3 ore'"
-          [srcImage]="'http://satollo.aquila.infn.it/midia/ref/ultimo_srt3h_noclass.png?v=' + preventCache"
-          [infoAlt]="'Radar Precipitazioni Ultime 3 ore'"
-          [class]="'radar'">
-        </satellite>
-        <footer class="mc-sat-footer">Fonte: satollo.aquila.infn.it</footer>
-      </article>
-
-      <article class="mc-sat-card">
-        <satellite
-          [titleImgRadar]="'Radar Precipitazioni Ultime 12 ore'"
-          [srcImage]="'http://satollo.aquila.infn.it/midia/ref/ultimo_srt12h_noclass.png?v=' + preventCache"
-          [infoAlt]="'Radar Precipitazioni Ultime 12 ore'"
-          [class]="'radar'">
-        </satellite>
-        <footer class="mc-sat-footer">Fonte: satollo.aquila.infn.it</footer>
-      </article>
-
-      <article class="mc-sat-card">
-        <satellite
-          [titleImgRadar]="'Radar Precipitazioni Ultime 24 ore'"
-          [srcImage]="'http://satollo.aquila.infn.it/midia/ref/ultimo_srt24h_giornaliero_cetcest_noclass.png?v=' + preventCache"
-          [infoAlt]="'Radar Precipitazioni Ultime 24 ore'"
-          [class]="'radar'">
-        </satellite>
-        <footer class="mc-sat-footer">Fonte: satollo.aquila.infn.it</footer>
-      </article>
-
-      <article class="mc-sat-card">
-        <satellite
-          [titleImgRadar]="'Radar Precipitazioni Live'"
-          [srcImage]="'http://satollo.aquila.infn.it/midia/ref/ultimo.15.png?v=' + preventCache"
-          [infoAlt]="'Radar Precipitazioni Live'"
-          [class]="'radar'">
-        </satellite>
-        <footer class="mc-sat-footer">Fonte: satollo.aquila.infn.it</footer>
-      </article>
-
-      <article class="mc-sat-card">
-        <h3 class="mc-sat-card-title">Radar precipitazioni in tempo reale Zoom</h3>
-        <iframe class="radar mc-sat-interactive"
-                src="../../../assets/php/radar_zoom.html"
-                title="Radar precipitazioni in tempo reale Zoom" frameborder="0" scrolling="no" allowfullscreen>
-        </iframe>
-        <footer class="mc-sat-footer">Fonte: CETEMPS</footer>
-      </article>
-
-      <article class="mc-sat-card">
-        <h3 class="mc-sat-card-title">Radar precipitazioni 24h Zoom</h3>
-        <iframe class="radar mc-sat-interactive"
-                src="../../../assets/php/radar_zoom_24.html"
-                title="Radar precipitazioni 24h Zoom" frameborder="0" scrolling="no" allowfullscreen>
-        </iframe>
-        <footer class="mc-sat-footer">Fonte: CETEMPS</footer>
-      </article>
-    </section>
-  </ng-container>
-
+  <section class="mc-sat-section" id="mc-sat-neve">
+    <h2 class="mc-sat-section-title">08 · NEVE E GELO</h2>
+    <p class="mc-sat-intro">Copertura nevosa visibile da satellite e temperature minime osservate. La mappa RGB richiede luce solare e non misura lo spessore della neve; nubi e oscurità possono impedire la rilevazione.</p>
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Satellite RGB Neve e ghiaccio - Europa (diurno)'"
+        [srcImage]="'https://neige.meteociel.fr/satellite/latest-snow.png?v=' + cache.satellite"
+        [infoAlt]="'Satellite RGB Neve e ghiaccio - Europa (diurno)'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: Meteociel / EUMETSAT · Immagine diurna, copertura variabile</footer>
+    </article>-->
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Temperature minime Italia - Ultimo dato disponibile'"
+        [srcImage]="'https://www.meteociel.fr/cartes_obs/tn_it.png?v=' + cache.temperature"
+        [infoAlt]="'Temperature minime Italia - Ultimo dato disponibile'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: Meteociel · Valori negativi indicano possibili gelate</footer>
+    </article>
+  </section>
   <!-- Fonti disattivate: https://www.centrometeomolise.it/radar/gif.php ; https://www.cotemeteo.fr/donnees/public/cartes/temperature_europe.jpg ; http://satollo.aquila.infn.it/midia/ref/ultimo_srt6h_noclass.png -->
 </section>
-

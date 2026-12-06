@@ -1,44 +1,92 @@
-import {Compiler, Component, OnInit} from '@angular/core';
-import {SEOService} from '../../service/seoservice.service';
-import {Router} from '@angular/router';
-import {UtiliyService} from '../../service/utiliy.service';
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Router } from '@angular/router';
+import { SEOService } from '../../service/seoservice.service';
+import { UtiliyService } from '../../service/utiliy.service';
+import { interval, Subscription } from 'rxjs';
+
+type GruppoSatellite = 'satellite' | 'fulmini' | 'radar' | 'sinottica';
 
 @Component({
   selector: 'satellite-mondo',
   templateUrl: './satellite-mondo.component.html',
-  styleUrls: ['./satellite-mondo.component.css']
+  styleUrls: ['../satellite.component.css']
 })
-
-export class SatelliteMondoComponent implements OnInit {
-
+export class SatelliteMondoComponent implements OnInit, OnDestroy {
   imageLoader = true;
   imageLoaderMovimento = true;
-  title: string;
-  description: string;
-  keywords: string;
-  ogUrl: string;
-  ogImage: string;
-  urlSat: string;
-  preventCache: number;
+  title = 'Radar e Satellite Mondo - Meteo Campoli';
+  description = 'Radar pioggia e immagini satellitari nel mondo: Americhe, Europa, Africa, Asia e Oceania. Consulta fulmini, vento e analisi sinottica.';
+  keywords = 'radar Mondo, radar pioggia Mondo, meteo Mondo, precipitazioni Mondo, Meteo Campoli';
+  ogUrl = 'https://meteocampoli.altervista.org/satellite/mondo';
+  ogImage = '';
+  preventCache = Date.now();
+  urlSat = 'https://www.meteo60.fr/satellites/animation-satellite-ir-france.gif?v=' + this.preventCache;
+  isHttps = typeof location !== 'undefined' && location.protocol === 'https:';
+  aggiornamentoAutomatico = true;
+  ultimoAggiornamento = new Date();
+  private timer?: Subscription;
 
-  constructor(private seo: SEOService, public utilityService: UtiliyService, protected router: Router, private _compiler: Compiler) {
-    this.title = 'Radar Precipitazioni Mondo - Satellite Meteo';
-    this.description = 'Monitoraggio del meteo nel mondo. Satellite infrarossi, meteosat, fulminazioni e sinottica. Radar dettagliato delle precipitazioni in tempo reale.';
-    this.keywords = 'meteo satellite mondo, meteo satellitare estero, satellite estero meteo campoli, radar meteo mondo , radar precipitazioni mondo meteo campoli, radar fulmini estero meteo campoli, radar precipitazioni mondo zoom, radar pioggia mondo meteo campoli';
-    this.ogUrl = 'www.meteocampoli.altervista.org/satellite/mondo';
-    this.ogImage = '';
+  private readonly frequenze: Record<GruppoSatellite, number> = {
+    satellite: 10, fulmini: 5, radar: 5, sinottica: 60
+  };
+  private readonly gruppi: GruppoSatellite[] = [
+    'satellite', 'fulmini', 'radar', 'sinottica'
+  ];
+  cache: Record<GruppoSatellite, number> = {
+    satellite: this.preventCache,
+    fulmini: this.preventCache,
+    radar: this.preventCache,
+    sinottica: this.preventCache
+  };
+
+  constructor(private seo: SEOService, public utilityService: UtiliyService, protected router: Router) {
     this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
-    this._compiler.clearCache();
     this.seo.cleanCanonicalUrl();
     this.seo.setCanonicalURL();
-    this.urlSat = 'https:///www.meteo60.fr/satellites/animation-satellite-ir-france.gif?v=' + Math.random();
-    this.preventCache = Math.random();
   }
 
-
-  ngOnInit() {
+  ngOnInit(): void {
     this.utilityService.scrollToSpecifyPosition();
+    this.timer = interval(30000).subscribe(() => this.aggiornaSeNecessario());
   }
 
+  ngOnDestroy(): void {
+    this.timer?.unsubscribe();
+  }
 
+  aggiornaImmagini(): void {
+    const now = Date.now();
+    this.gruppi.forEach(gruppo => this.cache[gruppo] = now);
+    this.aggiornaRiferimenti(now);
+  }
+
+  private aggiornaSeNecessario(): void {
+    if (!this.aggiornamentoAutomatico || (typeof document !== 'undefined' && document.hidden)) { return; }
+    const now = Date.now();
+    let aggiornato = false;
+    this.gruppi.forEach(gruppo => {
+      if (now - this.cache[gruppo] >= this.frequenze[gruppo] * 60000) {
+        this.cache[gruppo] = now;
+        aggiornato = true;
+      }
+    });
+    if (aggiornato) { this.aggiornaRiferimenti(now); }
+  }
+
+  private aggiornaRiferimenti(now: number): void {
+    this.preventCache = now;
+    this.urlSat = 'https://www.meteo60.fr/satellites/animation-satellite-ir-france.gif?v=' + now;
+    this.ultimoAggiornamento = new Date(now);
+  }
+
+  cambiaAggiornamento(event: Event): void {
+    this.aggiornamentoAutomatico = (event.target as HTMLInputElement).checked;
+    if (this.aggiornamentoAutomatico) { this.aggiornaSeNecessario(); }
+  }
+
+  vaiAllaSezione(id: string): void {
+    if (typeof document === 'undefined') { return; }
+    const sezione = document.getElementById('mc-sat-' + id);
+    if (sezione) { sezione.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  }
 }

@@ -9,6 +9,7 @@ import {TabModelliConfrontoComponent} from './modelli-confronto/tab-modelli-conf
 import {TabModelliTipologiaComponent} from './modelli-confronto/tab-modelli-tipologia/tab-modelli-tipologia.component';
 import {ModelliConfrontoComponent} from './modelli-confronto/modelli-confronto.component';
 import {BollettinoMeteoComponent} from './bollettino-meteo/bollettino-meteo.component';
+import {MeteoUiModule} from '../shared/meteo-ui/meteo-ui.module';
 
 
 @NgModule({
@@ -16,7 +17,8 @@ import {BollettinoMeteoComponent} from './bollettino-meteo/bollettino-meteo.comp
     PrevisioniRoutingModule,
     SharedModule,
     CommonModule,
-    MainPipe
+    MainPipe,
+    MeteoUiModule
   ],
 
   declarations: [

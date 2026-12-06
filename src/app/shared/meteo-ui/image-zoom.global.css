@@ -1,0 +1,76 @@
+/* Meteo Campoli - visualizzatore universale V1.2. CSS GLOBALE. */
+img[mcImageZoom], img[mcimagezoom] { cursor: zoom-in; }
+body dialog.mc-image-viewer {
+  position: fixed !important; inset: 0 !important; box-sizing: border-box !important;
+  width: 98vw !important; height: 97vh !important; height: 97dvh !important;
+  max-width: none !important; max-height: none !important; margin: auto !important;
+  padding: 0 !important; border: 1px solid #63c6e8 !important; border-radius: 16px !important;
+  background: #081724 !important; color: #eefaff !important; overflow: hidden !important;
+  box-shadow: 0 0 0 4px #63c6e81a, 0 24px 90px #000b;
+  font-family: Arial, sans-serif; font-size: 18px !important; line-height: 1.4;
+}
+body dialog.mc-image-viewer[open] { display: flex !important; flex-direction: column !important; }
+body dialog.mc-image-viewer:not([open]) { display: none !important; }
+body dialog.mc-image-viewer::backdrop { background: rgba(3,12,23,.88); backdrop-filter: blur(5px); }
+body .mc-image-viewer .mc-iv-toolbar {
+  display: flex !important; flex: 0 0 auto; align-items: center; flex-wrap: wrap;
+  gap: 10px; padding: 14px 18px !important; margin: 0 !important;
+  background: linear-gradient(110deg,#12344b,#1d536b) !important;
+  border-bottom: 1px solid #467d96; box-sizing: border-box; width: 100%;
+}
+body .mc-image-viewer .mc-iv-title {
+  flex: 1 1 220px; min-width: 0; color: #f0faff !important;
+  font-size: 21px !important; font-weight: 700; overflow-wrap: anywhere;
+}
+body .mc-image-viewer .mc-iv-toolbar button {
+  display: inline-flex !important; align-items: center; justify-content: center;
+  box-sizing: border-box; flex: 0 0 auto; width: 50px !important; height: 50px !important;
+  min-width: 50px !important; min-height: 50px !important; margin: 0 !important; padding: 0 !important;
+  font-family: Arial,sans-serif; font-size: 29px !important; font-weight: 700;
+  line-height: 1 !important; color: #e9faff !important;
+  border: 1px solid #6abbd8 !important; border-radius: 10px !important;
+  background: #163d55 !important; cursor: pointer; box-shadow: none !important;
+}
+body .mc-image-viewer .mc-iv-toolbar button:hover { background: #287c99 !important; }
+body .mc-image-viewer .mc-iv-toolbar button[data-action="close"] {
+  background: #763341 !important; border-color: #ed8995 !important; margin-left: 8px !important;
+}
+body .mc-image-viewer .mc-iv-toolbar button[data-action="close"]:hover { background: #a94858 !important; }
+body .mc-image-viewer .mc-iv-toolbar button:focus-visible { outline: 3px solid #b6f3ff; outline-offset: 3px; }
+body .mc-image-viewer .mc-iv-toolbar output {
+  display: inline-flex !important; align-items: center; justify-content: center;
+  min-width: 76px; min-height: 44px; padding: 0 6px; border-radius: 8px;
+  background: #0a2335; color: #80e6ff !important; font-size: 20px !important;
+  font-weight: 700; font-variant-numeric: tabular-nums;
+}
+body .mc-image-viewer .mc-iv-stage {
+  position: relative; flex: 1 1 0; min-height: 0; min-width: 0; width: 100%;
+  display: flex !important; align-items: center; justify-content: center;
+  overflow: hidden !important; touch-action: none; user-select: none;
+  background: radial-gradient(ellipse at center,#182d3c,#050f19);
+}
+body .mc-image-viewer .mc-iv-stage img {
+  display: block !important; width: var(--mc-fit-width, auto) !important; height: var(--mc-fit-height, auto) !important;
+  max-width: 100% !important; max-height: 100% !important; margin: 0 !important;
+  padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+  zoom: 1 !important; object-fit: contain; transform-origin: center; pointer-events: none; flex: 0 0 auto;
+}
+body .mc-image-viewer footer {
+  display: block !important; flex: 0 0 auto; width: 100%; box-sizing: border-box;
+  margin: 0 !important; padding: 12px 14px !important; text-align: center;
+  background: #102b3e !important; color: #c5e5f4 !important;
+  font-size: 15px !important; border-top: 1px solid #31566b;
+}
+@media (max-width: 1025px) and (orientation: portrait) {
+  body dialog.mc-image-viewer { width: 98vw !important; height: 97vh !important; height: 97dvh !important; }
+  body .mc-image-viewer .mc-iv-toolbar { justify-content: center; gap: 10px; padding: 12px !important; }
+  body .mc-image-viewer .mc-iv-title { flex-basis: 100%; text-align: center; font-size: 22px !important; }
+  body .mc-image-viewer .mc-iv-toolbar button { width: 54px !important; height: 54px !important; }
+}
+@media (max-width: 600px) {
+  body .mc-image-viewer .mc-iv-toolbar { gap: 6px; padding: 10px 6px !important; }
+  body .mc-image-viewer .mc-iv-title { font-size: 17px !important; }
+  body .mc-image-viewer .mc-iv-toolbar button { width: 44px !important; height: 44px !important; min-width: 44px !important; }
+  body .mc-image-viewer .mc-iv-toolbar output { min-width: 56px; font-size: 17px !important; }
+  body .mc-image-viewer footer { font-size: 12px !important; padding: 9px !important; }
+}

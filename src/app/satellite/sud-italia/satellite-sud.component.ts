@@ -1,40 +1,89 @@
-import {Component, OnInit} from '@angular/core';
-import {SEOService} from '../../service/seoservice.service';
-import {UtiliyService} from '../../service/utiliy.service';
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { SEOService } from '../../service/seoservice.service';
+import { UtiliyService } from '../../service/utiliy.service';
+import { interval, Subscription } from 'rxjs';
 
+type GruppoSatellite = 'satellite' | 'cumulate' | 'radar' | 'temperature';
 
 @Component({
   selector: 'satellite-sud',
   templateUrl: './satellite-sud.component.html',
-  styleUrls: ['./satellite-sud.component.css']
+  styleUrls: ['../satellite.component.css']
 })
-export class SatelliteSudComponent implements OnInit {
-
+export class SatelliteSudComponent implements OnInit, OnDestroy {
   imageLoader = true;
-  title: string;
-  description: string;
-  keywords: string;
-  ogUrl: string;
-  ogImage: string;
-  preventCache: number;
+  imageLoaderMovimento = true;
+  title = 'Radar e Satellite Sud Italia - Meteo Campoli';
+  description = 'Radar pioggia e satellite Sud Italia: nuvolosità, precipitazioni cumulate e temperature osservate, con mappe e animazioni.';
+  keywords = 'radar Sud Italia, radar pioggia Sud Italia, meteo Sud Italia, precipitazioni Sud Italia, Meteo Campoli';
+  ogUrl = 'https://meteocampoli.altervista.org/satellite/sud-italia';
+  ogImage = '';
+  preventCache = Date.now();
+  isHttps = typeof location !== 'undefined' && location.protocol === 'https:';
+  aggiornamentoAutomatico = true;
+  ultimoAggiornamento = new Date();
+  private timer?: Subscription;
 
+  private readonly frequenze: Record<GruppoSatellite, number> = {
+    satellite: 10, cumulate: 15, radar: 5, temperature: 10
+  };
+  private readonly gruppi: GruppoSatellite[] = [
+    'satellite', 'cumulate', 'radar', 'temperature'
+  ];
+  cache: Record<GruppoSatellite, number> = {
+    satellite: this.preventCache,
+    cumulate: this.preventCache,
+    radar: this.preventCache,
+    temperature: this.preventCache
+  };
 
   constructor(private seo: SEOService, public utilityService: UtiliyService) {
-    this.title = 'Radar Precipitazioni Sud Italia - Satellite Meteo';
-    this.description = 'Radar dettagliato delle precipitazioni del sud italia. Satellite infrarossi, meteosat, fulminazioni e sinottica relativi al sud italia.';
-    this.keywords = 'satellite sud meteo campoli, radar sud meteo campoli, radar precipitazioni sud italia meteo campoli, radar fulmini sud italia, radar precipitazioni zoom sud italia, radar pioggia sud italia, satellite sud italia';
-    this.ogUrl = 'www.meteocampoli.altervista.org/satellite/sud-italia';
-    this.ogImage = '';
     this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
     this.seo.cleanCanonicalUrl();
     this.seo.setCanonicalURL();
-    this.preventCache = Math.random();
   }
 
-
-  ngOnInit() {
+  ngOnInit(): void {
     this.utilityService.scrollToSpecifyPosition();
+    this.timer = interval(30000).subscribe(() => this.aggiornaSeNecessario());
   }
 
-}
+  ngOnDestroy(): void {
+    this.timer?.unsubscribe();
+  }
 
+  aggiornaImmagini(): void {
+    const now = Date.now();
+    this.gruppi.forEach(gruppo => this.cache[gruppo] = now);
+    this.aggiornaRiferimenti(now);
+  }
+
+  private aggiornaSeNecessario(): void {
+    if (!this.aggiornamentoAutomatico || (typeof document !== 'undefined' && document.hidden)) { return; }
+    const now = Date.now();
+    let aggiornato = false;
+    this.gruppi.forEach(gruppo => {
+      if (now - this.cache[gruppo] >= this.frequenze[gruppo] * 60000) {
+        this.cache[gruppo] = now;
+        aggiornato = true;
+      }
+    });
+    if (aggiornato) { this.aggiornaRiferimenti(now); }
+  }
+
+  private aggiornaRiferimenti(now: number): void {
+    this.preventCache = now;
+    this.ultimoAggiornamento = new Date(now);
+  }
+
+  cambiaAggiornamento(event: Event): void {
+    this.aggiornamentoAutomatico = (event.target as HTMLInputElement).checked;
+    if (this.aggiornamentoAutomatico) { this.aggiornaSeNecessario(); }
+  }
+
+  vaiAllaSezione(id: string): void {
+    if (typeof document === 'undefined') { return; }
+    const sezione = document.getElementById('mc-sat-' + id);
+    if (sezione) { sezione.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  }
+}

@@ -9,6 +9,49 @@
   </mat-spinner>
 
 
+  <nav class="qa-quick-nav" aria-label="Accesso rapido alle sezioni della qualità dell’aria">
+    <button type="button" class="qa-quick-button" style="--qa-shortcut-accent: #70dcff"
+            (click)="vaiAllaSezione('aqi')" aria-controls="mc-qa-aqi">
+      <svg class="qa-quick-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h12a3 3 0 1 0-3-3M3 12h17a2 2 0 1 1-2 2M3 16h10a3 3 0 1 1-3 3"/></svg>
+      <span>Qualità aria · AQI</span>
+    </button>
+    <button type="button" class="qa-quick-button" style="--qa-shortcut-accent: #ffd36b"
+            (click)="vaiAllaSezione('inquinanti')" aria-controls="mc-qa-inquinanti">
+      <svg class="qa-quick-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="6" r="2"/><circle cx="15" cy="16" r="4"/><circle cx="5" cy="18" r="2"/></svg>
+      <span>Inquinanti e UV</span>
+    </button>
+    <button type="button" class="qa-quick-button" style="--qa-shortcut-accent: #74a9ff"
+            (click)="vaiAllaSezione('localita')" aria-controls="mc-qa-localita">
+      <svg class="qa-quick-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-7 8-13a8 8 0 1 0-16 0c0 6 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg>
+      <span>Confronto località</span>
+    </button>
+    <button type="button" class="qa-quick-button" style="--qa-shortcut-accent: #a1e8e8"
+            (click)="vaiAllaSezione('andamento')" aria-controls="mc-qa-andamento">
+      <svg class="qa-quick-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M5 16l5-6 4 4 6-9"/></svg>
+      <span>Andamento AQI</span>
+    </button>
+    <button type="button" class="qa-quick-button" style="--qa-shortcut-accent: #c4b5ff"
+            (click)="vaiAllaSezione('previsioni')" aria-controls="mc-qa-previsioni">
+      <svg class="qa-quick-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M7 15h4M7 18h8"/></svg>
+      <span>Previsioni 48 ore</span>
+    </button>
+    <button type="button" class="qa-quick-button" style="--qa-shortcut-accent: #74efb7"
+            (click)="vaiAllaSezione('pollini')" aria-controls="mc-qa-pollini">
+      <svg class="qa-quick-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V10M12 16C3 16 3 7 3 7s9 0 9 9M12 12c0-9 9-9 9-9s0 9-9 9"/></svg>
+      <span>Pollini</span>
+    </button>
+    <button type="button" class="qa-quick-button" style="--qa-shortcut-accent: #ffad85"
+            (click)="vaiAllaSezione('legende')" aria-controls="mc-qa-legende">
+      <svg class="qa-quick-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg>
+      <span>Guida agli indici</span>
+    </button>
+    <button type="button" class="qa-quick-button" style="--qa-shortcut-accent: #91dfbd"
+            (click)="vaiAllaSezione('arpa')" aria-controls="mc-qa-arpa">
+      <svg class="qa-quick-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-6 9 6H3zM5 10v9M10 10v9M14 10v9M19 10v9M3 21h18"/></svg>
+      <span>Dati ARPA Lazio</span>
+    </button>
+  </nav>
+
   <!-- INTRODUZIONE -->
   <div class="qa-intro">
     <p>
@@ -37,7 +80,7 @@
   </div>
 
   <!-- QUALITÀ DELL'ARIA -->
-  <section class="qa-section">
+  <section id="mc-qa-aqi" class="qa-section">
 
     <h2 class="title-micro-section">
       Qualità dell'Aria (AQI) in Tempo Reale
@@ -120,7 +163,7 @@
     </div>
 
     <!-- NUOVI INQUINANTI -->
-    <h3 class="qa-subheading">Altri inquinanti e condizioni atmosferiche</h3>
+    <h3 id="mc-qa-inquinanti" class="qa-subheading">Altri inquinanti e condizioni atmosferiche</h3>
     <p class="qa-section-description">
       Valori stimati per Campoli Appennino. L'indice UV non è un inquinante.
     </p>
@@ -162,7 +205,7 @@
     </div>
 
     <!-- ALTRE LOCALITÀ -->
-    <h3 class="qa-subheading">
+    <h3 id="mc-qa-localita" class="qa-subheading">
       Confronto con le altre località
     </h3>
 
@@ -212,7 +255,7 @@
     </div>
 
     <!-- LEGENDA AQI -->
-    <div class="qa-legend">
+    <div id="mc-qa-legende" class="qa-legend">
 
       <span>Scala AQI europea:</span>
 
@@ -409,7 +452,7 @@
   </section>
 
   <!-- STORICO E PREVISIONI AQI CAMPOLI -->
-  <section class="qa-section">
+  <section id="mc-qa-andamento" class="qa-section">
     <h2 class="title-micro-section">Andamento AQI – ultime 24 ore e prossime 48 ore</h2>
     <p class="qa-section-description">
       Confronto tra le ultime 24 ore modellistiche e la previsione per Campoli Appennino.
@@ -469,7 +512,7 @@
   </section>
 
   <!-- PREVISIONE ORARIA CAMPOLI -->
-  <section class="qa-section">
+  <section id="mc-qa-previsioni" class="qa-section">
     <h2 class="title-micro-section">Previsione Qualità dell'Aria – 48 ore</h2>
     <p class="qa-section-description">
       Evoluzione modellistica prevista per Campoli Appennino.
@@ -504,7 +547,7 @@
   </section>
 
   <!-- POLLINI -->
-  <section class="qa-section qa-bottom-section qa-pollen-full">
+  <section id="mc-qa-pollini" class="qa-section qa-bottom-section qa-pollen-full">
 
     <h2 class="title-micro-section">
       Concentrazione Pollini nell'Aria
@@ -621,7 +664,7 @@
   </section>
 
   <!-- DATI UFFICIALI ARPA LAZIO -->
-  <section class="qa-section">
+  <section id="mc-qa-arpa" class="qa-section">
     <h2 class="title-micro-section">Confronta con ARPA Lazio</h2>
     <p class="qa-section-description">
       I valori di Meteo Campoli sono stime modellistiche. Per consultare

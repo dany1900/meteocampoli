@@ -1,40 +1,89 @@
-import {Component, OnInit} from '@angular/core';
-import {SEOService} from '../../service/seoservice.service';
-import {UtiliyService} from '../../service/utiliy.service';
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { SEOService } from '../../service/seoservice.service';
+import { UtiliyService } from '../../service/utiliy.service';
+import { interval, Subscription } from 'rxjs';
 
+type GruppoSatellite = 'satellite' | 'cumulate' | 'radar' | 'temperature';
 
 @Component({
   selector: 'satellite-sardegna',
   templateUrl: './satellite-sardegna.component.html',
-  styleUrls: ['./satellite-sardegna.component.css']
+  styleUrls: ['../satellite.component.css']
 })
-export class SatelliteSardegnaComponent implements OnInit {
-
+export class SatelliteSardegnaComponent implements OnInit, OnDestroy {
   imageLoader = true;
-  title: string;
-  description: string;
-  keywords: string;
-  ogUrl: string;
-  ogImage: string;
-  preventCache: number;
+  imageLoaderMovimento = true;
+  title = 'Radar e Satellite Sardegna - Meteo Campoli';
+  description = 'Radar pioggia e satellite Sardegna: nuvolosità, precipitazioni cumulate e rete meteorologica regionale.';
+  keywords = 'radar Sardegna, radar pioggia Sardegna, meteo Sardegna, precipitazioni Sardegna, Meteo Campoli';
+  ogUrl = 'https://meteocampoli.altervista.org/satellite/sardegna';
+  ogImage = '';
+  preventCache = Date.now();
+  isHttps = typeof location !== 'undefined' && location.protocol === 'https:';
+  aggiornamentoAutomatico = true;
+  ultimoAggiornamento = new Date();
+  private timer?: Subscription;
 
+  private readonly frequenze: Record<GruppoSatellite, number> = {
+    satellite: 10, cumulate: 15, radar: 5, temperature: 10
+  };
+  private readonly gruppi: GruppoSatellite[] = [
+    'satellite', 'cumulate', 'radar', 'temperature'
+  ];
+  cache: Record<GruppoSatellite, number> = {
+    satellite: this.preventCache,
+    cumulate: this.preventCache,
+    radar: this.preventCache,
+    temperature: this.preventCache
+  };
 
   constructor(private seo: SEOService, public utilityService: UtiliyService) {
-    this.title = 'Radar Precipitazioni Sardegna - Satellite Meteo';
-    this.description = 'Radar dettagliato delle precipitazioni  in sardegna. Satelliti infrarossi, meteosat, fulminazioni e sinottica relativi alla sardegna.';
-    this.keywords = 'satellite sardegna meteo campoli, radar sardegna meteo campoli, radar precipitazioni sardegna, radar fulmini sardegna, radar pioggia sardegna sicilia, satellite sardegna';
-    this.ogUrl = 'www.meteocampoli.altervista.org/satellite/sardegna';
-    this.ogImage = '';
     this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
     this.seo.cleanCanonicalUrl();
     this.seo.setCanonicalURL();
-    this.preventCache = Math.random();
   }
 
-
-  ngOnInit() {
+  ngOnInit(): void {
     this.utilityService.scrollToSpecifyPosition();
+    this.timer = interval(30000).subscribe(() => this.aggiornaSeNecessario());
   }
 
-}
+  ngOnDestroy(): void {
+    this.timer?.unsubscribe();
+  }
 
+  aggiornaImmagini(): void {
+    const now = Date.now();
+    this.gruppi.forEach(gruppo => this.cache[gruppo] = now);
+    this.aggiornaRiferimenti(now);
+  }
+
+  private aggiornaSeNecessario(): void {
+    if (!this.aggiornamentoAutomatico || (typeof document !== 'undefined' && document.hidden)) { return; }
+    const now = Date.now();
+    let aggiornato = false;
+    this.gruppi.forEach(gruppo => {
+      if (now - this.cache[gruppo] >= this.frequenze[gruppo] * 60000) {
+        this.cache[gruppo] = now;
+        aggiornato = true;
+      }
+    });
+    if (aggiornato) { this.aggiornaRiferimenti(now); }
+  }
+
+  private aggiornaRiferimenti(now: number): void {
+    this.preventCache = now;
+    this.ultimoAggiornamento = new Date(now);
+  }
+
+  cambiaAggiornamento(event: Event): void {
+    this.aggiornamentoAutomatico = (event.target as HTMLInputElement).checked;
+    if (this.aggiornamentoAutomatico) { this.aggiornaSeNecessario(); }
+  }
+
+  vaiAllaSezione(id: string): void {
+    if (typeof document === 'undefined') { return; }
+    const sezione = document.getElementById('mc-sat-' + id);
+    if (sezione) { sezione.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  }
+}

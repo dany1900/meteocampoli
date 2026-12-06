@@ -87,6 +87,14 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
     this.linkGfs = this.calculateDateGfs();
   }
 
+  vaiAllaSezione(id: string): void {
+    if (typeof document === 'undefined') { return; }
+    const sezione = document.getElementById('mc-fc-' + id);
+    if (sezione) {
+      sezione.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
   ngOnInit(): void {
     this.utilityService.scrollToSpecifyPosition();
     this.buildCapeImages();

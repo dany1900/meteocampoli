@@ -1,4 +1,3 @@
-
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Subject, forkJoin, of, timer } from 'rxjs';
@@ -281,6 +280,16 @@ export class QualitaAriaComponent implements OnInit, OnDestroy {
 
     this.seo.cleanCanonicalUrl();
     this.seo.setCanonicalURL();
+  }
+
+  vaiAllaSezione(id: string): void {
+    if (typeof document === 'undefined') { return; }
+    const sezione = document.getElementById('mc-qa-' + id);
+    if (!sezione) { return; }
+    const movimentoRidotto = typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    sezione.scrollIntoView({ behavior: movimentoRidotto ? 'auto' : 'smooth', block: 'start' });
   }
 
   ngOnInit(): void {

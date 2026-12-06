@@ -17,6 +17,7 @@ import {SatelliteMondoComponent} from './mondo/satellite-mondo.component';
 import {SatelliteSardegnaComponent} from './sardegna/satellite-sardegna.component';
 import {TabSatelliteSudComponent} from './tab-satellite-sud/tab-satellite-sud.component';
 import {SatelliteSiciliaComponent} from './sicilia/satellite-sicilia.component';
+import {MeteoUiModule} from '../shared/meteo-ui/meteo-ui.module';
 
 
 @NgModule({
@@ -24,7 +25,8 @@ import {SatelliteSiciliaComponent} from './sicilia/satellite-sicilia.component';
     SatelliteRoutingModule,
     SharedModule,
     CommonModule,
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
+    MeteoUiModule
   ],
 
   declarations: [

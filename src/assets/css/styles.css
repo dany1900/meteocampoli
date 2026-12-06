@@ -1,11 +1,13 @@
 /* STAZIONI METEO - STILI CONDIVISI */
 @import './stazioni-meteo-live.css';
 
-
+/* METEO CAMPOLI - ZOOM UNIVERSALE */
+@import '../../app/shared/meteo-ui/image-zoom.global.css';
 
 html, body {
   height: 100%;
 }
+
 
 body {
   font: 10pt Arial, Helvetica, sans-serif;

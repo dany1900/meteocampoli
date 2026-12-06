@@ -1,0 +1,68 @@
+/* V3.0 - Posizione inferiore calibrata: mobile 120px, desktop 145px. */
+.mc-back-top { position: fixed; right: 24px; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 58px; height: 64px; border: 1px solid #8cecff; border-radius: 16px; background: linear-gradient(145deg,#126c86,#12394e); color: #fff; box-shadow: 0 4px 18px #001c3666; font-family: inherit; line-height: 1.1; font-size: 13px; font-weight: 700; cursor: pointer; }
+.mc-back-top svg { width: 26px; height: 26px; }
+.mc-back-top:hover { background: #197e99; }
+.mc-back-top:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (max-width: 1025px) and (orientation: portrait) { .mc-back-top { right: 14px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); } }
+
+
+/* V2.8 - Pulsante globale mobile, compensazione del ridimensionamento del sito. */
+@media (max-width: 1025px) and (orientation: portrait) {
+  .mc-back-top {
+    box-sizing: border-box;
+    right: 24px !important;
+    /* Spazio riservato al banner pubblicitario mobile, regolabile. */
+    --mc-ad-clearance: 120px;
+    bottom: calc(var(--mc-ad-clearance) + env(safe-area-inset-bottom, 0px)) !important;
+    width: 92px !important;
+    height: 100px !important;
+    min-width: 92px !important;
+    min-height: 100px !important;
+    padding: 8px !important;
+    gap: 4px;
+    border: 2px solid #8cecff !important;
+    border-radius: 22px !important;
+    background: linear-gradient(145deg, #1785a2, #10455f) !important;
+    box-shadow: 0 5px 20px #001c3688, 0 0 12px #63dfff44;
+    color: #fff !important;
+    font-size: 22px !important;
+    font-weight: 700;
+    touch-action: manipulation;
+  }
+  .mc-back-top svg {
+    width: 40px !important;
+    height: 40px !important;
+    color: #b7f4ff;
+    flex-shrink: 0;
+  }
+  .mc-back-top span { font-size: inherit !important; line-height: 1.1; }
+  .mc-back-top:active { background: #197e99 !important; }
+}
+
+
+/* V2.9 - Desktop: accesso rapido sopra il banner pubblicitario. */
+@media (min-width: 1026px), (orientation: landscape) {
+  .mc-back-top {
+    box-sizing: border-box;
+    /* Distanza stimata dalla colonna centrale, regolabile senza cambiare il layout. */
+    right: max(24px, calc(50% - 690px)) !important;
+    --mc-ad-clearance: 145px;
+    bottom: calc(var(--mc-ad-clearance) + env(safe-area-inset-bottom, 0px)) !important;
+    width: 86px !important;
+    height: 94px !important;
+    min-width: 86px !important;
+    min-height: 94px !important;
+    padding: 8px !important;
+    gap: 4px;
+    border: 2px solid #8cecff !important;
+    border-radius: 20px !important;
+    background: linear-gradient(145deg,#1785a2,#10455f) !important;
+    color: #fff !important;
+    font-size: 20px !important;
+    font-weight: 700;
+    box-shadow: 0 5px 20px #001c3688, 0 0 12px #63dfff44;
+  }
+  .mc-back-top svg { width: 38px !important; height: 38px !important; color: #b7f4ff; flex-shrink: 0; }
+  .mc-back-top span { font-size: inherit !important; line-height: 1.1; }
+  .mc-back-top:hover { background: #197e99 !important; }
+}

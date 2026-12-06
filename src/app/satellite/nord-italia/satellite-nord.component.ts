@@ -1,36 +1,88 @@
-import {Component, OnInit} from '@angular/core';
-import {SEOService} from '../../service/seoservice.service';
-import {UtiliyService} from '../../service/utiliy.service';
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { SEOService } from '../../service/seoservice.service';
+import { UtiliyService } from '../../service/utiliy.service';
+import { interval, Subscription } from 'rxjs';
+
+type GruppoSatellite = 'cumulate' | 'radar' | 'temperature';
 
 @Component({
   selector: 'satellite-nord',
   templateUrl: './satellite-nord.component.html',
-  styleUrls: ['./satellite-nord.component.css']
+  styleUrls: ['../satellite.component.css']
 })
-export class SatelliteNordComponent implements OnInit {
-
+export class SatelliteNordComponent implements OnInit, OnDestroy {
   imageLoader = true;
-  title: string;
-  description: string;
-  keywords: string;
-  ogUrl: string;
-  ogImage: string;
-  preventCache: number;
+  imageLoaderMovimento = true;
+  title = 'Radar Pioggia Nord Italia - Meteo Campoli';
+  description = 'Radar pioggia Nord Italia, precipitazioni cumulate e temperature osservate. Consulta mappe meteorologiche e animazioni radar.';
+  keywords = 'radar Nord Italia, radar pioggia Nord Italia, meteo Nord Italia, precipitazioni Nord Italia, Meteo Campoli';
+  ogUrl = 'https://meteocampoli.altervista.org/satellite/nord-italia';
+  ogImage = '';
+  preventCache = Date.now();
+  isHttps = typeof location !== 'undefined' && location.protocol === 'https:';
+  aggiornamentoAutomatico = true;
+  ultimoAggiornamento = new Date();
+  private timer?: Subscription;
+
+  private readonly frequenze: Record<GruppoSatellite, number> = {
+    cumulate: 15, radar: 5, temperature: 10
+  };
+  private readonly gruppi: GruppoSatellite[] = [
+    'cumulate', 'radar', 'temperature'
+  ];
+  cache: Record<GruppoSatellite, number> = {
+    cumulate: this.preventCache,
+    radar: this.preventCache,
+    temperature: this.preventCache
+  };
 
   constructor(private seo: SEOService, public utilityService: UtiliyService) {
-    this.title = 'Radar Precipitazioni Nord Italia - Satellite Meteo';
-    this.description = 'Radar dettagliato delle precipitazioni del nord italia. Satellite infrarossi, meteosat, fulminazioni e sinottica relativi al nord italia.';
-    this.keywords = 'satellite nord meteo campoli, radar nord meteo campoli, radar precipitazioni nord italia meteo campoli, radar fulmini nord italia, radar precipitazioni zoom nord italia, radar pioggia nord italia, satellite nord italia';
-    this.ogUrl = 'www.meteocampoli.altervista.org/satellite/nord-italia';
-    this.ogImage = '';
     this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
     this.seo.cleanCanonicalUrl();
     this.seo.setCanonicalURL();
-    this.preventCache = Math.random();
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.utilityService.scrollToSpecifyPosition();
+    this.timer = interval(30000).subscribe(() => this.aggiornaSeNecessario());
   }
 
+  ngOnDestroy(): void {
+    this.timer?.unsubscribe();
+  }
+
+  aggiornaImmagini(): void {
+    const now = Date.now();
+    this.gruppi.forEach(gruppo => this.cache[gruppo] = now);
+    this.aggiornaRiferimenti(now);
+  }
+
+  private aggiornaSeNecessario(): void {
+    if (!this.aggiornamentoAutomatico || (typeof document !== 'undefined' && document.hidden)) { return; }
+    const now = Date.now();
+    let aggiornato = false;
+    this.gruppi.forEach(gruppo => {
+      if (now - this.cache[gruppo] >= this.frequenze[gruppo] * 60000) {
+        this.cache[gruppo] = now;
+        aggiornato = true;
+      }
+    });
+    if (aggiornato) { this.aggiornaRiferimenti(now); }
+  }
+
+  private aggiornaRiferimenti(now: number): void {
+    this.preventCache = now;
+    this.ultimoAggiornamento = new Date(now);
+  }
+
+  cambiaAggiornamento(event: Event): void {
+    this.aggiornamentoAutomatico = (event.target as HTMLInputElement).checked;
+    if (this.aggiornamentoAutomatico) { this.aggiornaSeNecessario(); }
+  }
+
+  vaiAllaSezione(id: string): void {
+    if (typeof document === 'undefined') { return; }
+    const sezione = document.getElementById('mc-sat-' + id);
+    if (sezione) { sezione.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  }
 }

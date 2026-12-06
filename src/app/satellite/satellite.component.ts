@@ -1,45 +1,25 @@
-import {Component, Input, OnInit, Renderer2} from '@angular/core';
-
+import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 
 @Component({
   selector: 'satellite',
   templateUrl: './satellite.component.html',
   styleUrls: ['./satellite.component.css']
-
 })
-export class SatelliteComponent implements OnInit {
-
+export class SatelliteComponent implements OnChanges {
   @Input() titleImgRadar: string;
   @Input() srcImage: string;
   @Input() infoAlt: string;
   @Input() class = 'radar-test';
-  @Input() zoom: string;
+  @Input() zoom: string | number;
   imageLoader = true;
+  immagineCorrente = '';
+  private readonly fallback = './assets/img/immagine-indisponibile.png';
 
-  constructor(public renderer: Renderer2) {
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes.srcImage) { this.immagineCorrente = this.srcImage || this.fallback; }
   }
 
-  ngOnInit() {
+  errorHandler(): void {
+    if (this.immagineCorrente !== this.fallback) { this.immagineCorrente = this.fallback; }
   }
-
-  errorHandler() {
-    this.srcImage = './assets/img/immagine-indisponibile.png';
-  }
-
-  toggleClass(event: any, classe: string) {
-    const hasClass = event.target.classList.contains(classe);
-    if (hasClass) {
-      this.renderer.removeClass(event.target, classe);
-    } else {
-      this.renderer.addClass(event.target, classe);
-    }
-  }
-
-  timeout() {
-    setTimeout(() => {
-      console.log('Test');
-      this.timeout();
-    }, 1000 / 60);
-  }
-
 }

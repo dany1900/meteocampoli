@@ -1,51 +1,52 @@
-<section class="mc-sat-dashboard">
-  <header class="mc-sat-header">
-    <h2>Monitoraggio Meteorologico Sicilia</h2>
-    <p>Radar · Satellite · Precipitazioni · Temperature</p>
+<section class="mc-sat-dashboard mc-sat-v2">
+  <header class="mc-sat-hero">
+    <nav class="mc-sat-nav" aria-label="Sezioni monitoraggio meteo">
+      <button type="button" class="mc-sat-shortcut mc-sat-shortcut-satellite" (click)="vaiAllaSezione('satellite')">
+        <svg class="mc-sat-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m13 7 4 4-6 6-4-4zM5 3l4 4-4 4-4-4zM17 15l4 4-4 4-4-4zM9 7l4 4m-2 6 4 4M16 3a5 5 0 0 1 5 5M16 0a8 8 0 0 1 8 8"/></svg>
+        <span class="mc-sat-shortcut-label">Satellite meteo</span>
+      </button>
+      <button type="button" class="mc-sat-shortcut mc-sat-shortcut-cumulate" (click)="vaiAllaSezione('cumulate')">
+        <svg class="mc-sat-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c0 0-5 6-5 9a5 5 0 0 0 10 0c0-3-5-9-5-9zM17 7c0 0-4 5-4 8a4 4 0 0 0 8 0c0-3-4-8-4-8zM3 22h18"/></svg>
+        <span class="mc-sat-shortcut-label">Precipitazioni cumulate</span>
+      </button>
+      <button type="button" class="mc-sat-shortcut mc-sat-shortcut-radar" (click)="vaiAllaSezione('radar')">
+        <svg class="mc-sat-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 20 4"/><circle cx="12" cy="12" r="1"/><circle cx="8" cy="9" r="1"/></svg>
+        <span class="mc-sat-shortcut-label">Radar precipitazioni</span>
+      </button>
+      <button type="button" class="mc-sat-shortcut mc-sat-shortcut-temperature" (click)="vaiAllaSezione('temperature')">
+        <svg class="mc-sat-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0zM12 8v9"/><circle cx="12" cy="18" r="2"/></svg>
+        <span class="mc-sat-shortcut-label">Temperature</span>
+      </button>
+    </nav>
   </header>
-  <p class="mc-sat-note">⛶ Cliccare sulle immagini per ingrandirle</p>
 
-  <section class="mc-sat-section">
-    <h2 class="mc-sat-section-title">Radar Precipitazioni</h2>
+  <p class="mc-sat-note mc-sat-note-clean">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="10.5" cy="10.5" r="6.5"></circle>
+      <path d="m16 16 4 4M8 10.5h5m-2.5-2.5v5"></path>
+    </svg>
+    <span>Seleziona un'immagine per ingrandirla</span>
+  </p>
 
-    <article class="mc-sat-card">
-      <h3 class="mc-sat-card-title">Radar Precipitazioni Sicilia - Animazione</h3>
-      <iframe class="radar-sardegna-windy mc-sat-interactive"
-              src="https://embed.windy.com/embed2.html?lat=37.55&amp;lon=14.60&amp;zoom=7.5&amp;level=surface&amp;overlay=radar&amp;menu=&amp;message=true&amp;marker=&amp;calendar=&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=37.55&amp;detailLon=14.60&amp;metricWind=&amp;metricTemp=&amp;radarRange=-1"
-              title="Radar Precipitazioni Sicilia - Animazione" frameborder="0" scrolling="no" allowfullscreen>
-      </iframe>
-      <footer class="mc-sat-footer">Fonte: Windy.com</footer>
-    </article>
-
-    <article class="mc-sat-card">
-      <satellite
-        [titleImgRadar]="'Radar Precipitazioni Sud Italia - Animazione Ultima Ora'"
-        [srcImage]="'https://www.meteociel.fr/cartes_obs/radar/lastradar_it_s.gif?v=' + preventCache"
-        [infoAlt]="'Radar Precipitazioni Sud Italia - Animazione Ultima Ora'"
-        [class]="'radar-no-heigth'">
-      </satellite>
-      <footer class="mc-sat-footer">Fonte: meteociel.fr</footer>
-    </article>
-  </section>
-
-  <section class="mc-sat-section">
-    <h2 class="mc-sat-section-title">Satellite e Precipitazioni</h2>
-
+  <section class="mc-sat-section" id="mc-sat-satellite">
+    <h2 class="mc-sat-section-title">01 · SATELLITE METEO</h2>
     <article class="mc-sat-card">
       <satellite
         [titleImgRadar]="'Satellite - Nuvolosità'"
-        [srcImage]="'https://media.ilmeteo.it/sat/sat-ita.gif?v=' + preventCache"
+        [srcImage]="'https://media.ilmeteo.it/sat/sat-ita.gif?v=' + cache.satellite"
         [infoAlt]="'Satellite - Nuvolosità'"
-        [class]="'radar-meteonetwork'"
-        [zoom]="1.1">
+        [class]="'radar-meteonetwork'" [zoom]="1.1">
       </satellite>
       <footer class="mc-sat-footer">Fonte: media.ilmeteo.it</footer>
     </article>
+  </section>
 
+  <section class="mc-sat-section" id="mc-sat-cumulate">
+    <h2 class="mc-sat-section-title">02 · PRECIPITAZIONI CUMULATE</h2>
     <article class="mc-sat-card">
       <satellite
         [titleImgRadar]="'Totale Precipitazioni Sud Italia - Giornaliere'"
-        [srcImage]="'https://cdn1.meteonetwork.it/models/malawi/wnetwork/mappe_realtime/realtime_prec_sud.png?v=' + preventCache"
+        [srcImage]="'https://cdn1.meteonetwork.it/models/malawi/wnetwork/mappe_realtime/realtime_prec_sud.png?v=' + cache.cumulate"
         [infoAlt]="'Totale Precipitazioni Sud Italia - Giornaliere'"
         [class]="'radar-meteonetwork'">
       </satellite>
@@ -53,16 +54,35 @@
     </article>
   </section>
 
-  <section class="mc-sat-section">
-    <h2 class="mc-sat-section-title">Monitoraggio Temperature</h2>
+  <section class="mc-sat-section" id="mc-sat-radar">
+    <h2 class="mc-sat-section-title">03 · RADAR PRECIPITAZIONI</h2>
+    <article class="mc-sat-card">
+      <h3 class="mc-sat-card-title">Radar Precipitazioni Sicilia - Animazione</h3>
+      <iframe loading="lazy" class="radar-sardegna-windy mc-sat-interactive"
+              src="https://embed.windy.com/embed2.html?lat=37.55&amp;lon=14.60&amp;zoom=7.5&amp;level=surface&amp;overlay=radar&amp;menu=&amp;message=true&amp;marker=&amp;calendar=&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=37.55&amp;detailLon=14.60&amp;metricWind=&amp;metricTemp=&amp;radarRange=-1"
+              title="Radar Precipitazioni Sicilia - Animazione" frameborder="0" scrolling="no" allowfullscreen>
+      </iframe>
+      <footer class="mc-sat-footer">Fonte: Windy.com</footer>
+    </article>
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Radar Precipitazioni Sud Italia - Animazione Ultima Ora'"
+        [srcImage]="'https://www.meteociel.fr/cartes_obs/radar/lastradar_it_s.gif?v=' + cache.radar"
+        [infoAlt]="'Radar Precipitazioni Sud Italia - Animazione Ultima Ora'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: www.meteociel.fr</footer>
+    </article>
+  </section>
 
+  <section class="mc-sat-section" id="mc-sat-temperature">
+    <h2 class="mc-sat-section-title">04 · TEMPERATURE</h2>
     <article class="mc-sat-card">
       <satellite
         [titleImgRadar]="'Temperature in Tempo Reale Sud Italia'"
-        [srcImage]="'https://cdn1.meteonetwork.it/models/malawi/wnetwork/mappe_realtime/realtime_temp_sud.png?v=' + preventCache"
+        [srcImage]="'https://cdn1.meteonetwork.it/models/malawi/wnetwork/mappe_realtime/realtime_temp_sud.png?v=' + cache.temperature"
         [infoAlt]="'Temperature in Tempo Reale Sud Italia'"
-        [class]="'radar-zoomed-centro'"
-        [zoom]="1.2">
+        [class]="'radar-zoomed-centro'" [zoom]="1.2">
       </satellite>
       <footer class="mc-sat-footer">Fonte: MeteoNetwork</footer>
     </article>

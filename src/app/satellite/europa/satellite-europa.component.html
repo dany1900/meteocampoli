@@ -1,78 +1,167 @@
-<section class="mc-sat-dashboard">
-  <header class="mc-sat-header">
-    <h2>Monitoraggio Meteorologico Europa</h2>
-    <p>Radar · Satellite · Precipitazioni · Temperature</p>
+<section class="mc-sat-dashboard mc-sat-v2">
+  <header class="mc-sat-hero">
+    <nav class="mc-sat-nav" aria-label="Sezioni monitoraggio meteo">
+      <button type="button" class="mc-sat-shortcut mc-sat-shortcut-satellite" (click)="vaiAllaSezione('satellite')">
+        <svg class="mc-sat-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m13 7 4 4-6 6-4-4zM5 3l4 4-4 4-4-4zM17 15l4 4-4 4-4-4zM9 7l4 4m-2 6 4 4M16 3a5 5 0 0 1 5 5M16 0a8 8 0 0 1 8 8"/></svg>
+        <span class="mc-sat-shortcut-label">Satellite meteo</span>
+      </button>
+      <button type="button" class="mc-sat-shortcut mc-sat-shortcut-fulmini" (click)="vaiAllaSezione('fulmini')">
+        <svg class="mc-sat-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-9 12h7l-1 8 10-13h-7z"/></svg>
+        <span class="mc-sat-shortcut-label">Fulminazioni</span>
+      </button>
+      <button type="button" class="mc-sat-shortcut mc-sat-shortcut-cumulate" (click)="vaiAllaSezione('cumulate')">
+        <svg class="mc-sat-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c0 0-5 6-5 9a5 5 0 0 0 10 0c0-3-5-9-5-9zM17 7c0 0-4 5-4 8a4 4 0 0 0 8 0c0-3-4-8-4-8zM3 22h18"/></svg>
+        <span class="mc-sat-shortcut-label">Precipitazioni cumulate</span>
+      </button>
+      <button type="button" class="mc-sat-shortcut mc-sat-shortcut-radar" (click)="vaiAllaSezione('radar')">
+        <svg class="mc-sat-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 20 4"/><circle cx="12" cy="12" r="1"/><circle cx="8" cy="9" r="1"/></svg>
+        <span class="mc-sat-shortcut-label">Radar precipitazioni</span>
+      </button>
+      <button type="button" class="mc-sat-shortcut mc-sat-shortcut-temperature" (click)="vaiAllaSezione('temperature')">
+        <svg class="mc-sat-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0zM12 8v9"/><circle cx="12" cy="18" r="2"/></svg>
+        <span class="mc-sat-shortcut-label">Temperature</span>
+      </button>
+      <button type="button" class="mc-sat-shortcut mc-sat-shortcut-vento" (click)="vaiAllaSezione('vento')">
+        <svg class="mc-sat-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h14a3 3 0 1 0-3-3M2 12h18a2 2 0 1 1-2 2M2 16h10a3 3 0 1 1-3 3"/></svg>
+        <span class="mc-sat-shortcut-label">Vento</span>
+      </button>
+      <button type="button" class="mc-sat-shortcut mc-sat-shortcut-sinottica" (click)="vaiAllaSezione('sinottica')">
+        <svg class="mc-sat-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="10" ry="8"/><ellipse cx="12" cy="12" rx="6" ry="4"/><path d="M12 10v4m-2-2h4"/></svg>
+        <span class="mc-sat-shortcut-label">Analisi sinottica</span>
+      </button>
+    </nav>
   </header>
-  <p class="mc-sat-note">⛶ Cliccare sulle immagini per ingrandirle</p>
 
-  <section class="mc-sat-section">
-    <h2 class="mc-sat-section-title">Radar Precipitazioni</h2>
+  <p class="mc-sat-note mc-sat-note-clean">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="10.5" cy="10.5" r="6.5"></circle>
+      <path d="m16 16 4 4M8 10.5h5m-2.5-2.5v5"></path>
+    </svg>
+    <span>Seleziona un'immagine per ingrandirla</span>
+  </p>
 
-    <article class="mc-sat-card">
-      <h3 class="mc-sat-card-title">Radar Precipitazioni Europa</h3>
-      <iframe class="radar mc-sat-interactive"
-              src="https://embed.windy.com/embed2.html?lat=50.00&amp;lon=14.50&amp;zoom=4&amp;level=surface&amp;overlay=radar&amp;menu=&amp;message=true&amp;marker=&amp;calendar=&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=42.11&amp;detailLon=13.30&amp;metricWind=&amp;metricTemp=&amp;radarRange=-1"
-              title="Radar Precipitazioni Europa" frameborder="0" scrolling="no" allowfullscreen>
-      </iframe>
-      <footer class="mc-sat-footer">Fonte: Windy.com</footer>
-    </article>
-
-    <article class="mc-sat-card">
-      <h3 class="mc-sat-card-title">Precipitazioni Europa - Animazione</h3>
-      <iframe class="radar-no-heigth mc-sat-interactive mc-sat-eumetnet" id="frame-europ-mov"
-              src="https://cdn.fmi.fi/demos/eumetnet-web-site-radar-animator"
-              title="Precipitazioni Europa - Animazione" frameborder="0" scrolling="no" allowfullscreen height="1195">
-      </iframe>
-      <footer class="mc-sat-footer">Fonte: EUMETNET / FMI</footer>
-    </article>
-  </section>
-
-  <section class="mc-sat-section">
-    <h2 class="mc-sat-section-title">Satellite e Fulminazioni</h2>
-
+  <section class="mc-sat-section" id="mc-sat-satellite">
+    <h2 class="mc-sat-section-title">01 · SATELLITE METEO</h2>
     <article class="mc-sat-card">
       <satellite
         [titleImgRadar]="'Satellite Europa'"
-        [srcImage]="'https://neige.meteociel.fr/satellite/latest-vis.jpg?v=' + preventCache"
+        [srcImage]="'https://neige.meteociel.fr/satellite/latest-vis.jpg?v=' + cache.satellite"
         [infoAlt]="'Satellite Europa'"
         [class]="'radar'">
       </satellite>
       <footer class="mc-sat-footer">Fonte: neige.meteociel.fr</footer>
     </article>
-
     <article class="mc-sat-card">
       <satellite
         [titleImgRadar]="'Satellite Infrarossi Europa - Animazione Giornaliera'"
-        [srcImage]="'https://www.meteosatonline.it/anim2022/espana_infra.php?v=' + preventCache"
+        [srcImage]="'https://www.meteosatonline.it/anim2022/espana_infra.php?v=' + cache.satellite"
         [infoAlt]="'Satellite Infrarossi Europa - Animazione Giornaliera'"
         [class]="'radar'">
       </satellite>
-      <footer class="mc-sat-footer">Fonte: meteosatonline.it</footer>
+      <footer class="mc-sat-footer">Fonte: www.meteosatonline.it</footer>
     </article>
-
     <article class="mc-sat-card">
       <satellite
         [titleImgRadar]="'Satellite Infrarossi Europa - Animazione'"
-        [srcImage]="'https://www.meteo60.fr/satellites/animation-satellite-ir-france.gif?v=' + preventCache"
+        [srcImage]="'https://www.meteo60.fr/satellites/animation-satellite-ir-france.gif?v=' + cache.satellite"
         [infoAlt]="'Satellite Infrarossi Europa - Animazione'"
         [class]="'radar'">
       </satellite>
-      <footer class="mc-sat-footer">Fonte: meteo60.fr</footer>
+      <footer class="mc-sat-footer">Fonte: www.meteo60.fr</footer>
     </article>
+  </section>
 
+  <section class="mc-sat-section" id="mc-sat-fulmini">
+    <h2 class="mc-sat-section-title">02 · FULMINAZIONI</h2>
     <article class="mc-sat-card">
       <satellite
         [titleImgRadar]="'Satellite Fulminazioni Europa'"
-        [srcImage]="'https://images.lightningmaps.org/blitzortung/europe/index.php?map=0'"
+        [srcImage]="'https://images.lightningmaps.org/blitzortung/europe/index.php?map=0&amp;cache=' + cache.fulmini"
         [infoAlt]="'Satellite Fulminazioni Europa'"
         [class]="'radar'">
       </satellite>
       <footer class="mc-sat-footer">Fonte: images.lightningmaps.org</footer>
     </article>
+  </section>
 
+  <section class="mc-sat-section" id="mc-sat-cumulate">
+    <h2 class="mc-sat-section-title">03 · PRECIPITAZIONI CUMULATE</h2>
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Totale Precipitazioni Europa - Ultime 24H'"
+        [srcImage]="'https://www.meteociel.fr/cartes_obs/rr_eur2.png?v=' + cache.cumulate"
+        [infoAlt]="'Totale Precipitazioni Europa - Ultime 24H'"
+        [class]="'radar-mondo'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: www.meteociel.fr</footer>
+    </article>
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Pioggia Europa - Ultime 24H'"
+        [srcImage]="'https://www.meteociel.fr/cartes_obs/rr_eur2.png?v=' + cache.cumulate"
+        [infoAlt]="'Pioggia Europa - Ultime 24H'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: www.meteociel.fr</footer>
+    </article>
+  </section>
+
+  <section class="mc-sat-section" id="mc-sat-radar">
+    <h2 class="mc-sat-section-title">04 · RADAR PRECIPITAZIONI</h2>
+    <article class="mc-sat-card">
+      <h3 class="mc-sat-card-title">Radar Precipitazioni Europa</h3>
+      <iframe loading="lazy" class="radar mc-sat-interactive"
+              src="https://embed.windy.com/embed2.html?lat=50.00&amp;lon=14.50&amp;zoom=4&amp;level=surface&amp;overlay=radar&amp;menu=&amp;message=true&amp;marker=&amp;calendar=&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=42.11&amp;detailLon=13.30&amp;metricWind=&amp;metricTemp=&amp;radarRange=-1"
+              title="Radar Precipitazioni Europa" frameborder="0" scrolling="no" allowfullscreen>
+      </iframe>
+      <footer class="mc-sat-footer">Fonte: Windy.com</footer>
+    </article>
+    <article class="mc-sat-card">
+      <h3 class="mc-sat-card-title">Precipitazioni Europa - Animazione</h3>
+      <iframe loading="lazy" class="radar-no-heigth mc-sat-interactive mc-sat-eumetnet" id="frame-europ-mov" height="1195" style="height: 1195px;"
+              src="https://cdn.fmi.fi/demos/eumetnet-web-site-radar-animator"
+              title="Precipitazioni Europa - Animazione" frameborder="0" scrolling="no" allowfullscreen>
+      </iframe>
+      <footer class="mc-sat-footer">Fonte: EUMETNET / FMI</footer>
+    </article>
+  </section>
+
+  <section class="mc-sat-section" id="mc-sat-temperature">
+    <h2 class="mc-sat-section-title">05 · TEMPERATURE</h2>
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Temperature Europa Live'"
+        [srcImage]="'https://www.meteociel.fr/cartes_obs/temp_eur2.png?v=' + cache.temperature"
+        [infoAlt]="'Temperature Europa Live'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: www.meteociel.fr</footer>
+    </article>
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Temperature Minime Europa Oggi'"
+        [srcImage]="'https://www.meteociel.fr/cartes_obs/tn_eur2.png?v=' + cache.temperature"
+        [infoAlt]="'Temperature Minime Europa Oggi'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: www.meteociel.fr</footer>
+    </article>
+    <article class="mc-sat-card">
+      <satellite
+        [titleImgRadar]="'Temperature Massime Europa Oggi'"
+        [srcImage]="'https://www.meteociel.fr/cartes_obs/txint_eur2.png?v=' + cache.temperature"
+        [infoAlt]="'Temperature Massime Europa Oggi'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer">Fonte: www.meteociel.fr</footer>
+    </article>
+  </section>
+
+  <section class="mc-sat-section" id="mc-sat-vento">
+    <h2 class="mc-sat-section-title">06 · VENTO</h2>
     <article class="mc-sat-card">
       <h3 class="mc-sat-card-title">Raffiche di vento Europa - Mappa interattiva</h3>
-      <iframe class="radar mc-sat-interactive" id="frame-mov"
+      <iframe loading="lazy" class="radar mc-sat-interactive" id="frame-mov"
               src="https://embed.windy.com/embed2.html?lat=49.500&amp;lon=12.651&amp;zoom=4&amp;level=surface&amp;overlay=gust&amp;product=ecmwf&amp;menu=&amp;message=true&amp;marker=&amp;calendar=now&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=49.500&amp;detailLon=12.512&amp;metricWind=km%2Fh&amp;metricTemp=%C2%B0C&amp;radarRange=-1"
               title="Raffiche di vento Europa - Mappa interattiva" frameborder="0" scrolling="no" allowfullscreen>
       </iframe>
@@ -80,97 +169,35 @@
     </article>
   </section>
 
-  <section class="mc-sat-section">
-    <h2 class="mc-sat-section-title">Precipitazioni Cumulate</h2>
-
-    <article class="mc-sat-card">
-      <satellite
-        [titleImgRadar]="'Totale Precipitazioni Europa - Ultime 24H'"
-        [srcImage]="'https://www.meteociel.fr/cartes_obs/rr_eur2.png?v=' + preventCache"
-        [infoAlt]="'Totale Precipitazioni Europa - Ultime 24H'"
-        [class]="'radar-mondo'">
-      </satellite>
-      <footer class="mc-sat-footer">Fonte: meteociel.fr</footer>
-    </article>
-
-    <article class="mc-sat-card">
-      <satellite
-        [titleImgRadar]="'Pioggia Europa - Ultime 24H'"
-        [srcImage]="'https://www.meteociel.fr/cartes_obs/rr_eur2.png?v=' + preventCache"
-        [infoAlt]="'Pioggia Europa - Ultime 24H'"
-        [class]="'radar-no-heigth'">
-      </satellite>
-      <footer class="mc-sat-footer">Fonte: meteociel.fr</footer>
-    </article>
-  </section>
-
-  <section class="mc-sat-section">
-    <h2 class="mc-sat-section-title">Monitoraggio Temperature</h2>
-
-    <article class="mc-sat-card">
-      <satellite
-        [titleImgRadar]="'Temperature Europa Live'"
-        [srcImage]="'https://www.meteociel.fr/cartes_obs/temp_eur2.png?v=' + preventCache"
-        [infoAlt]="'Temperature Europa Live'"
-        [class]="'radar-no-heigth'">
-      </satellite>
-      <footer class="mc-sat-footer">Fonte: meteociel.fr</footer>
-    </article>
-
-    <article class="mc-sat-card">
-      <satellite
-        [titleImgRadar]="'Temperature Minime Europa Oggi'"
-        [srcImage]="'https://www.meteociel.fr/cartes_obs/tn_eur2.png?v=' + preventCache"
-        [infoAlt]="'Temperature Minime Europa Oggi'"
-        [class]="'radar-no-heigth'">
-      </satellite>
-      <footer class="mc-sat-footer">Fonte: meteociel.fr</footer>
-    </article>
-
-    <article class="mc-sat-card">
-      <satellite
-        [titleImgRadar]="'Temperature Massime Europa Oggi'"
-        [srcImage]="'https://www.meteociel.fr/cartes_obs/txint_eur2.png?v=' + preventCache"
-        [infoAlt]="'Temperature Massime Europa Oggi'"
-        [class]="'radar-no-heigth'">
-      </satellite>
-      <footer class="mc-sat-footer">Fonte: meteociel.fr</footer>
-    </article>
-  </section>
-
-  <section class="mc-sat-section">
-    <h2 class="mc-sat-section-title">Analisi Sinottica e Previsioni</h2>
-
+  <section class="mc-sat-section" id="mc-sat-sinottica">
+    <h2 class="mc-sat-section-title">07 · ANALISI SINOTTICA E PREVISIONI</h2>
     <article class="mc-sat-card">
       <satellite
         [titleImgRadar]="'Sinottica Europa al suolo (aggiornamento orario)'"
-        [srcImage]="'https://meteocentre.com/analyse/local/eur.gif?v=' + preventCache"
+        [srcImage]="'https://meteocentre.com/analyse/local/eur.gif?v=' + cache.sinottica"
         [infoAlt]="'Sinottica Europa al suolo (aggiornamento orario)'"
         [class]="'radar'">
       </satellite>
       <footer class="mc-sat-footer">Fonte: meteocentre.com</footer>
     </article>
-
     <article class="mc-sat-card">
       <satellite
         [titleImgRadar]="'Sinottica Europa con minimi e massimi barometrici'"
-        [srcImage]="'https://www.dwd.de/DWD/wetter/wv_spez/hobbymet/wetterkarten/bwk_bodendruck_na_ana.png?v=' + preventCache"
+        [srcImage]="'https://www.dwd.de/DWD/wetter/wv_spez/hobbymet/wetterkarten/bwk_bodendruck_na_ana.png?v=' + cache.sinottica"
         [infoAlt]="'Sinottica Europa con minimi e massimi barometrici'"
         [class]="'radar'">
       </satellite>
-      <footer class="mc-sat-footer">Fonte: dwd.de</footer>
+      <footer class="mc-sat-footer">Fonte: www.dwd.de</footer>
     </article>
-
     <article class="mc-sat-card">
       <satellite
         [titleImgRadar]="'Previsioni Europa Oggi'"
-        [srcImage]="'https://www.dwd.de/DWD/wetter/aktuell/welt/bilder/wx_europa_akt.jpg?v=' + preventCache"
+        [srcImage]="'https://www.dwd.de/DWD/wetter/aktuell/welt/bilder/wx_europa_akt.jpg?v=' + cache.sinottica"
         [infoAlt]="'Previsioni Europa Oggi'"
         [class]="'radar-no-heigth'">
       </satellite>
-      <footer class="mc-sat-footer">Fonte: dwd.de</footer>
+      <footer class="mc-sat-footer">Fonte: www.dwd.de</footer>
     </article>
   </section>
-
   <!-- Fonte disattivata: https://images.blitzortung.org/Images/image_b_eu.png -->
 </section>

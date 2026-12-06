@@ -1,83 +1,89 @@
-import {Component, OnInit} from '@angular/core';
-import {Router} from '@angular/router';
-import {SEOService} from '../../service/seoservice.service';
-import {UtiliyService} from '../../service/utiliy.service';
-import {Observable} from 'rxjs';
-import {HttpClient} from '@angular/common/http';
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Router } from '@angular/router';
+import { SEOService } from '../../service/seoservice.service';
+import { UtiliyService } from '../../service/utiliy.service';
+import { interval, Subscription } from 'rxjs';
+
+type GruppoSatellite = 'satellite' | 'fulmini' | 'cumulate' | 'radar' | 'temperature' | 'sinottica';
 
 @Component({
   selector: 'satellite-centro',
   templateUrl: './satellite-centro.component.html',
-  styleUrls: ['./satellite-centro.component.css']
+  styleUrls: ['../satellite.component.css']
 })
-export class SatelliteCentroComponent implements OnInit {
-
+export class SatelliteCentroComponent implements OnInit, OnDestroy {
   imageLoader = true;
   imageLoaderMovimento = true;
-  title: string;
-  description: string;
-  keywords: string;
-  ogUrl: string;
-  ogImage: string;
-  urlSatellite: string;
-  preventCache: number;
-  imageToShow: any;
-  isImageLoading: boolean;
-  isHttps: boolean;
+  title = 'Radar e Satellite Centro Italia - Meteo Campoli';
+  description = 'Radar pioggia e satellite del Centro Italia in tempo reale. Consulta fulmini, precipitazioni cumulate, temperature e analisi sinottiche.';
+  keywords = 'radar Centro Italia, radar pioggia, satellite Centro Italia, fulmini, precipitazioni cumulate, temperature Centro Italia, Meteo Campoli';
+  ogUrl = 'https://meteocampoli.altervista.org/satellite/centro-italia';
+  ogImage = '';
+  preventCache = Date.now();
+  isHttps = typeof location !== 'undefined' && location.protocol === 'https:';
+  aggiornamentoAutomatico = true;
+  ultimoAggiornamento = new Date();
+  private timer?: Subscription;
 
-  constructor(private seo: SEOService, public utilityService: UtiliyService, protected router: Router, private http: HttpClient) {
-    this.title = 'Radar Precipitazioni Centro Italia - Satellite Meteo';
-    this.description = 'Satellite infrarossi, meteosat, fulminazioni e sinottica. Radar dettagliato delle precipitazioni in tempo reale. Focus sul centro italia.';
-    this.keywords = 'satellite centro meteo campoli, radar centro meteo campoli, radar precipitazioni centro italia meteo campoli, radar fulmini centro italia, radar precipitazioni zoom centro italia, radar pioggia centro italia, satellite centro italia, radar pioggie toscana';
-    this.ogUrl = 'www.meteocampoli.altervista.org/satellite/centro-italia';
-    this.ogImage = '';
+  private readonly frequenze: Record<GruppoSatellite, number> = {
+    satellite: 10, fulmini: 5, cumulate: 15, radar: 5, temperature: 10, sinottica: 60
+  };
+  private readonly gruppi: GruppoSatellite[] = [
+    'satellite', 'fulmini', 'cumulate', 'radar', 'temperature', 'sinottica'
+  ];
+  cache: Record<GruppoSatellite, number> = {
+    satellite: this.preventCache, fulmini: this.preventCache,
+    cumulate: this.preventCache, radar: this.preventCache,
+    temperature: this.preventCache, sinottica: this.preventCache
+  };
+
+  constructor(private seo: SEOService, public utilityService: UtiliyService, protected router: Router) {
     this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
-    this.preventCache = Math.random();
+    this.seo.cleanCanonicalUrl();
+    this.seo.setCanonicalURL();
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.utilityService.scrollToSpecifyPosition();
-    if (location.protocol === 'https:') {
-      this.isHttps = true;
-    }
-    // this.getImageFromService();
-    /*const frm = frames['iframe1'].document;
-    const otherhead = frm.getElementsByTagName('head')[0];
-    const css = '<style type="text/css">' +
-      '#plugin-radar #radar-wrapper .sound-onoff, #plugin-radar #radar-wrapper .play-pause {font-size: 52px!important;\n' +
-      '</style>';
-    otherhead.append(css);*/
-    //frames['iframe1'].document.head.append(css);
+    this.timer = interval(30000).subscribe(() => this.aggiornaSeNecessario());
   }
 
-  errorHandler() {
-    this.urlSatellite = './assets/img/webcam-offline.png';
+  ngOnDestroy(): void {
+    this.timer?.unsubscribe();
   }
 
-  getImage(imageUrl: string): Observable<Blob> {
-    return this.http.get(imageUrl, {responseType: 'blob'});
+  aggiornaImmagini(): void {
+    const now = Date.now();
+    this.gruppi.forEach(gruppo => this.cache[gruppo] = now);
+    this.aggiornaRiferimenti(now);
   }
 
-  createImageFromBlob(image: Blob) {
-    const reader = new FileReader();
-    reader.addEventListener('load', () => {
-      this.imageToShow = reader.result;
-    }, false);
-
-    if (image) {
-      reader.readAsDataURL(image);
-    }
-  }
-
-  getImageFromService() {
-    this.isImageLoading = true;
-    this.getImage('http://satollo.aquila.infn.it/midia/ref/ultimo.6.png').subscribe(data => {
-      this.createImageFromBlob(data);
-      this.isImageLoading = false;
-    }, error => {
-      this.isImageLoading = false;
-      console.log(error);
+  private aggiornaSeNecessario(): void {
+    if (!this.aggiornamentoAutomatico || (typeof document !== 'undefined' && document.hidden)) { return; }
+    const now = Date.now();
+    let aggiornato = false;
+    this.gruppi.forEach(gruppo => {
+      if (now - this.cache[gruppo] >= this.frequenze[gruppo] * 60000) {
+        this.cache[gruppo] = now;
+        aggiornato = true;
+      }
     });
+    if (aggiornato) { this.aggiornaRiferimenti(now); }
   }
 
+  private aggiornaRiferimenti(now: number): void {
+    this.preventCache = now;
+    this.ultimoAggiornamento = new Date(now);
+  }
+
+  cambiaAggiornamento(event: Event): void {
+    this.aggiornamentoAutomatico = (event.target as HTMLInputElement).checked;
+    if (this.aggiornamentoAutomatico) { this.aggiornaSeNecessario(); }
+  }
+
+  vaiAllaSezione(id: string): void {
+    if (typeof document === 'undefined') { return; }
+    const sezione = document.getElementById('mc-sat-' + id);
+    if (sezione) { sezione.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  }
 }

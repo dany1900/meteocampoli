@@ -1,48 +1,93 @@
-import {Compiler, Component, OnInit} from '@angular/core';
-import {SEOService} from '../../service/seoservice.service';
-import {Router} from '@angular/router';
-import {UtiliyService} from '../../service/utiliy.service';
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Router } from '@angular/router';
+import { SEOService } from '../../service/seoservice.service';
+import { UtiliyService } from '../../service/utiliy.service';
+import { interval, Subscription } from 'rxjs';
+
+type GruppoSatellite = 'satellite' | 'fulmini' | 'cumulate' | 'temperature' | 'sinottica';
 
 @Component({
   selector: 'satellite-europa',
   templateUrl: './satellite-europa.component.html',
-  styleUrls: ['./satellite-europa.component.css']
+  styleUrls: ['../satellite.component.css']
 })
-
-export class SatelliteEuropaComponent implements OnInit {
-
+export class SatelliteEuropaComponent implements OnInit, OnDestroy {
   imageLoader = true;
   imageLoaderMovimento = true;
-  title: string;
-  description: string;
-  keywords: string;
-  ogUrl: string;
-  ogImage: string;
-  urlSat: string;
-  preventCache: number;
-  isHttps: boolean;
+  title = 'Radar e Satellite Europa - Meteo Campoli';
+  description = 'Radar pioggia e satellite Europa: immagini delle nubi, fulmini, precipitazioni cumulate, temperature, vento e analisi sinottiche.';
+  keywords = 'radar Europa, radar pioggia Europa, meteo Europa, precipitazioni Europa, Meteo Campoli';
+  ogUrl = 'https://meteocampoli.altervista.org/satellite/europa';
+  ogImage = '';
+  preventCache = Date.now();
+  urlSat = 'https://www.meteo60.fr/satellites/animation-satellite-ir-france.gif?v=' + this.preventCache;
+  isHttps = typeof location !== 'undefined' && location.protocol === 'https:';
+  aggiornamentoAutomatico = true;
+  ultimoAggiornamento = new Date();
+  private timer?: Subscription;
 
-  constructor(private seo: SEOService, public utilityService: UtiliyService, protected router: Router, private _compiler: Compiler) {
-    this.title = 'Radar Precipitazioni Europa - Satellite Meteo';
-    this.description = 'Monitoraggio del meteo in europa. Satelliti infrarossi, meteosat, fulminazioni e sinottica. Radar dettagliato delle precipitazioni in tempo reale.';
-    this.keywords = 'meteo satellite europa, meteo satellitare, satellite europa meteo campoli, radar meteo europa , radar precipitazioni europa meteo campoli, radar fulmini europa meteo campoli, radar precipitazioni europa zoom, radar pioggia europa meteo campoli';
-    this.ogUrl = 'www.meteocampoli.altervista.org/satellite/europa';
-    this.ogImage = '';
+  private readonly frequenze: Record<GruppoSatellite, number> = {
+    satellite: 10, fulmini: 5, cumulate: 15, temperature: 10, sinottica: 60
+  };
+  private readonly gruppi: GruppoSatellite[] = [
+    'satellite', 'fulmini', 'cumulate', 'temperature', 'sinottica'
+  ];
+  cache: Record<GruppoSatellite, number> = {
+    satellite: this.preventCache,
+    fulmini: this.preventCache,
+    cumulate: this.preventCache,
+    temperature: this.preventCache,
+    sinottica: this.preventCache
+  };
+
+  constructor(private seo: SEOService, public utilityService: UtiliyService, protected router: Router) {
     this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
-    this._compiler.clearCache();
     this.seo.cleanCanonicalUrl();
     this.seo.setCanonicalURL();
-    this.urlSat = 'https:///www.meteo60.fr/satellites/animation-satellite-ir-france.gif?v=' + Math.random();
-    this.preventCache = Math.random();
   }
 
-
-  ngOnInit() {
+  ngOnInit(): void {
     this.utilityService.scrollToSpecifyPosition();
-    if (location.protocol === 'https:') {
-      this.isHttps = true;
-    }
+    this.timer = interval(30000).subscribe(() => this.aggiornaSeNecessario());
   }
 
+  ngOnDestroy(): void {
+    this.timer?.unsubscribe();
+  }
 
+  aggiornaImmagini(): void {
+    const now = Date.now();
+    this.gruppi.forEach(gruppo => this.cache[gruppo] = now);
+    this.aggiornaRiferimenti(now);
+  }
+
+  private aggiornaSeNecessario(): void {
+    if (!this.aggiornamentoAutomatico || (typeof document !== 'undefined' && document.hidden)) { return; }
+    const now = Date.now();
+    let aggiornato = false;
+    this.gruppi.forEach(gruppo => {
+      if (now - this.cache[gruppo] >= this.frequenze[gruppo] * 60000) {
+        this.cache[gruppo] = now;
+        aggiornato = true;
+      }
+    });
+    if (aggiornato) { this.aggiornaRiferimenti(now); }
+  }
+
+  private aggiornaRiferimenti(now: number): void {
+    this.preventCache = now;
+    this.urlSat = 'https://www.meteo60.fr/satellites/animation-satellite-ir-france.gif?v=' + now;
+    this.ultimoAggiornamento = new Date(now);
+  }
+
+  cambiaAggiornamento(event: Event): void {
+    this.aggiornamentoAutomatico = (event.target as HTMLInputElement).checked;
+    if (this.aggiornamentoAutomatico) { this.aggiornaSeNecessario(); }
+  }
+
+  vaiAllaSezione(id: string): void {
+    if (typeof document === 'undefined') { return; }
+    const sezione = document.getElementById('mc-sat-' + id);
+    if (sezione) { sezione.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  }
 }

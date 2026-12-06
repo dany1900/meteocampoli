@@ -26,6 +26,7 @@ import {MainPipe} from './utils/pipe/main-pipe.module';
 import {MdbCarouselModule} from 'mdb-angular-ui-kit/carousel';
 import {NgxGoogleAnalyticsModule} from 'ngx-google-analytics';
 import {SharedModule} from './shared/shared.module';
+import {MeteoUiModule} from './shared/meteo-ui/meteo-ui.module';
 
 @NgModule({
 
@@ -64,6 +65,7 @@ import {SharedModule} from './shared/shared.module';
             registrationStrategy: 'registerWhenStable:30000'
         }),
         SharedModule,
+      MeteoUiModule
     ],
   exports: [
     PublicitaComponent
