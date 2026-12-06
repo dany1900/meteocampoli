@@ -21,10 +21,10 @@ export class ImmaginiComponent implements OnInit {
 
 
   constructor(private seo: SEOService, public matDialog: MatDialog, private deviceService: DeviceDetectorService, public utilityService: UtiliyService) {
-    this.title = 'Immagini e WebCam - Meteo Campoli';
-    this.description = 'Immagini di Campoli Appennino, paese della Valle di Comino. Tutte le Webcam del centro italia montano e limitrofe, ordinate per regione e localita.';
+    this.title = 'Immagini di Campoli Appennino - Foto e Panorami';
+    this.description = 'Galleria fotografica di Campoli Appennino: dolina, neve, panorami degli Appennini e immagini del canyon del Lacerno.';
     this.keywords = 'immagini meteo campoli, immagini campoli, immagini stazioni meteo campoli, meteo campoli images, immagini e webcam meteo campoli, webcam meteo campoli';
-    this.ogUrl = 'www.meteocampoli.altervista.org/webcam/immagini';
+    this.ogUrl = 'https://meteocampoli.altervista.org/webcam/immagini';
     this.ogImage = '';
     this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
     this.seo.cleanCanonicalUrl();

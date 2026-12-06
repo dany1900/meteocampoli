@@ -33,7 +33,7 @@ export class TabIsoleStazioniComponent implements OnInit {
 
   ngOnInit() {
     const el = this.myElement.nativeElement.querySelector('mat-tab-group');
-    el.scrollIntoView();
+    this.utility.scrollIntoView(el);
   }
 
   tabSelectionChanged(event) {

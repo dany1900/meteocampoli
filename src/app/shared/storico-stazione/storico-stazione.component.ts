@@ -1,3 +1,5 @@
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, EventEmitter, Input, Output, OnChanges, SimpleChanges, AfterViewInit, AfterViewChecked, OnDestroy, ElementRef, NgZone } from '@angular/core';
 @Component({
   selector: 'app-storico-stazione',
@@ -5,6 +7,8 @@ import { Component, EventEmitter, Input, Output, OnChanges, SimpleChanges, After
   styleUrls: ['./storico-stazione.component.css']
 })
 export class StoricoStazioneComponent implements OnChanges, AfterViewInit, AfterViewChecked, OnDestroy {
+  private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
+
   @Input()
   nome = '';
   @Input()
@@ -128,7 +132,7 @@ export class StoricoStazioneComponent implements OnChanges, AfterViewInit, After
   constructor(private host: ElementRef<HTMLElement>, private zone: NgZone) {}
 
   ngAfterViewInit(): void {
-    if (typeof window === 'undefined') return;
+    if (!this.mcIsBrowser) return;
     this.fitReady = true;
     this.zone.runOutsideAngular(() => {
       window.addEventListener('resize', this.onFitResize);
@@ -153,7 +157,7 @@ export class StoricoStazioneComponent implements OnChanges, AfterViewInit, After
   ngOnDestroy(): void {
     this.fitDestroyed = true;
     this.fitObserver?.disconnect();
-    if (typeof window !== 'undefined') {
+    if (this.mcIsBrowser) {
       window.removeEventListener('resize', this.onFitResize);
       if (this.fitFrame !== null) window.cancelAnimationFrame(this.fitFrame);
     }

@@ -1,3 +1,5 @@
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
 import { SEOService } from '../../service/seoservice.service';
@@ -12,6 +14,8 @@ type GruppoSatellite = 'satellite' | 'fulmini' | 'cumulate' | 'radar' | 'tempera
   styleUrls: ['../satellite.component.css']
 })
 export class SatelliteGeneraleComponent implements OnInit, OnDestroy {
+  private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
+
   imageLoader = true;
   imageLoaderMovimento = true;
   title = 'Radar Pioggia e Satellite Meteo - Meteo Campoli';
@@ -21,7 +25,7 @@ export class SatelliteGeneraleComponent implements OnInit, OnDestroy {
   ogImage = '';
   urlSat = '';
   preventCache = Date.now();
-  isHttps = typeof location !== 'undefined' && location.protocol === 'https:';
+  isHttps = !this.mcIsBrowser || (typeof location !== 'undefined' && location.protocol === 'https:');
   aggiornamentoAutomatico = true;
   ultimoAggiornamento = new Date();
   private timer?: Subscription;
@@ -47,7 +51,9 @@ export class SatelliteGeneraleComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.utilityService.scrollToSpecifyPosition();
-    this.timer = interval(30000).subscribe(() => this.aggiornaSeNecessario());
+    if (this.mcIsBrowser) {
+      this.timer = interval(30000).subscribe(() => this.aggiornaSeNecessario());
+    }
   }
 
   ngOnDestroy(): void {

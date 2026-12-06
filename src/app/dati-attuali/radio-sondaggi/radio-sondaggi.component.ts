@@ -1,4 +1,5 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, Inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import * as JSZip from 'jszip';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Router } from '@angular/router';
@@ -508,7 +509,8 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
     private seo: SEOService,
     protected router: Router,
     public utilityService: UtiliyService,
-    private http: HttpClient
+    private http: HttpClient,
+    @Inject(PLATFORM_ID) private readonly platformId: object
   ) {
 
     this.title =
@@ -551,6 +553,12 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    // Evita timer e richieste live durante la generazione HTML statica.
+    if (!isPlatformBrowser(this.platformId)) {
+      this.caricamentoSintesi = false;
+      return;
+    }
+
     this.utilityService.scrollToSpecifyPosition();
 
     // Ricarica i dati ogni 30 minuti.

@@ -1,3 +1,5 @@
+
+import {Injectable} from '@angular/core';
 import {NativeDateAdapter} from '@angular/material/core';
 
 export const MY_DATE_FORMATS = {
@@ -12,10 +14,17 @@ export const MY_DATE_FORMATS = {
   },
 };
 
+@Injectable()
 export class MyDateAdapter extends NativeDateAdapter {
+
   override format(date: Date, displayFormat: Object): string {
+
     const month = date.getMonth() + 1;
+
     const year = date.getFullYear();
+
     return `${month < 10 ? '0' + month : month}/${year}`;
+
   }
+
 }

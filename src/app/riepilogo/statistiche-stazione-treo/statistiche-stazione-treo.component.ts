@@ -1,3 +1,5 @@
+import { inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import {Component, EventEmitter, OnInit, Output, Renderer2} from '@angular/core';
 import {MatTableDataSource} from '@angular/material/table';
 import {FormBuilder, FormControl} from '@angular/forms';
@@ -15,6 +17,7 @@ import {dataRoma, GiornoAnnuale, giornoApiAnnuale, riepilogoAnnuale} from '../st
   templateUrl: './statistiche-stazione-treo.component.html'
 })
 export class StatisticheStazioneTreoComponent implements OnInit {
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   title: string;
   description: string;
@@ -71,7 +74,7 @@ export class StatisticheStazioneTreoComponent implements OnInit {
     this.title = 'Statistiche Stazione Via Treo - Meteo Campoli';
     this.description = 'Riepilogo stazione meteo Campoli Appennino Via Treo. Tutte le statistiche giornaliere, mensili e annuali complete.';
     this.keywords = 'statistiche meteo campoli, stazione meteo treo campoli';
-    this.ogUrl = 'www.meteocampoli.altervista.org/riepilogo/stazione-treo';
+    this.ogUrl = 'https://meteocampoli.altervista.org/riepilogo';
     this.ogImage = '';
     this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
     this.seo.cleanCanonicalUrl();
@@ -103,6 +106,11 @@ export class StatisticheStazioneTreoComponent implements OnInit {
   }
 
   async loadCumulusDayFileData(): Promise<void> {
+    if (!this.isBrowser) {
+      this.imageLoader = false;
+      this.imageLoaderAnno = false;
+      return;
+    }
     const richiesta = ++this.richiestaStorico;
     this.avvisoStorico = '';
     this.dettagliEcowitt = '';

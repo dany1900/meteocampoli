@@ -1,0 +1,623 @@
+
+/* =====================================================
+   METEO CAMPOLI - PAGINA ERRORE 404
+   ===================================================== */
+
+:host {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.mc-error-page {
+  width: 97%;
+  max-width: 1200px;
+  margin: 20px auto 30px;
+  padding: 18px;
+  box-sizing: border-box;
+  background: linear-gradient(
+    155deg,
+    #203e53 0%,
+    #142e43 48%,
+    #102536 100%
+  );
+  border: 1px solid #6394af;
+  border-radius: 12px;
+  color: #edf8ff;
+  box-shadow: 0 5px 16px rgba(0, 25, 45, 0.26);
+}
+
+/* =====================================================
+   HEADER PRINCIPALE
+   ===================================================== */
+
+.mc-error-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 12px 18px;
+  box-sizing: border-box;
+  background: linear-gradient(
+    135deg,
+    #194767,
+    #286a89
+  );
+  border: 1px solid #7ab9d5;
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
+}
+
+.mc-error-header .fa {
+  flex-shrink: 0;
+  color: #b7eeff;
+  font-size: 25px;
+}
+
+/* =====================================================
+   HERO
+   ===================================================== */
+
+.mc-error-hero {
+  margin-top: 20px;
+  padding: 32px 28px;
+  box-sizing: border-box;
+  background: radial-gradient(
+    ellipse at top,
+    #214f69 0%,
+    #122e43 52%,
+    #0d2335 100%
+  );
+  border: 1px solid #4d849f;
+  border-radius: 12px;
+  text-align: center;
+}
+
+/* =====================================================
+   SIMBOLO 404
+   ===================================================== */
+
+.mc-error-symbol {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 260px;
+  max-width: 100%;
+  height: 150px;
+  margin: 0 auto 15px;
+}
+
+.mc-error-symbol > .fa {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: 175px;
+  color: rgba(99, 193, 230, 0.11);
+  transform: translate(-50%, -50%);
+}
+
+.mc-error-code {
+  position: relative;
+  z-index: 1;
+  color: #89dfff;
+  font-size: 112px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 5px;
+  text-shadow:
+    0 4px 0 #174b65,
+    0 0 25px rgba(74, 199, 255, 0.25);
+}
+
+/* =====================================================
+   TESTI PRINCIPALI
+   ===================================================== */
+
+.mc-error-hero h1 {
+  margin: 8px 0 18px;
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.mc-error-description {
+  max-width: 680px;
+  margin: 0 auto 22px;
+  color: #c9e2f1;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.mc-error-info {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 20px auto 26px;
+  padding: 12px 18px;
+  max-width: 650px;
+  box-sizing: border-box;
+  background: rgba(66, 161, 206, 0.09);
+  border: 1px solid rgba(108, 197, 234, 0.28);
+  border-radius: 8px;
+  color: #a7e6ff;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.mc-error-info .fa {
+  flex-shrink: 0;
+  font-size: 20px;
+}
+
+/* =====================================================
+   PULSANTE HOMEPAGE
+   ===================================================== */
+
+.mc-error-home {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 650px;
+  min-height: 76px;
+  margin: 0 auto;
+  padding: 16px 48px;
+  box-sizing: border-box;
+  background: linear-gradient(
+    180deg,
+    #2585ab,
+    #155675
+  );
+  border: 1px solid #75d4f7;
+  border-radius: 8px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 4px 10px rgba(0, 0, 0, 0.2);
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none !important;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.mc-error-home > .fa-home {
+  flex-shrink: 0;
+  font-size: 28px;
+}
+
+.mc-error-home-arrow {
+  position: absolute;
+  right: 20px;
+  font-size: 17px;
+  color: #c6f2ff;
+}
+
+.mc-error-home:hover {
+  background: linear-gradient(
+    180deg,
+    #329dc4,
+    #1b6a8b
+  );
+  border-color: #b2edff;
+  color: #ffffff;
+  box-shadow:
+    0 4px 15px rgba(48, 177, 229, 0.2);
+  transform: translateY(-2px);
+}
+
+.mc-error-home:focus-visible {
+  outline: 3px solid #adf1ff;
+  outline-offset: 4px;
+}
+
+/* =====================================================
+   COLLEGAMENTI RAPIDI
+   ===================================================== */
+
+.mc-error-navigation {
+  margin-top: 22px;
+  padding: 18px;
+  box-sizing: border-box;
+  background: rgba(10, 30, 45, 0.32);
+  border: 1px solid #517d97;
+  border-radius: 10px;
+}
+
+.mc-error-navigation-header {
+  margin: 0 0 20px;
+  padding: 8px 10px 18px;
+  border-bottom: 1px solid rgba(124, 177, 207, 0.3);
+  text-align: center;
+}
+
+.mc-error-navigation-header h2 {
+  margin: 0 0 8px;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.mc-error-navigation-header p {
+  margin: 0;
+  color: #b6d4e5;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* =====================================================
+   GRID
+   ===================================================== */
+
+.mc-error-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* =====================================================
+   CARD
+   ===================================================== */
+
+.mc-error-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 148px;
+  padding: 18px 10px;
+  box-sizing: border-box;
+  background: linear-gradient(
+    150deg,
+    #254f69,
+    #19384f
+  );
+  border: 1px solid #5b92b0;
+  border-radius: 8px;
+  color: #ffffff;
+  text-align: center;
+  text-decoration: none !important;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.mc-error-card:hover {
+  background: linear-gradient(
+    150deg,
+    #2d7292,
+    #214c67
+  );
+  border-color: #8edfff;
+  color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 13px rgba(0, 0, 0, 0.2);
+}
+
+.mc-error-card:focus-visible {
+  outline: 3px solid #adf1ff;
+  outline-offset: 3px;
+}
+
+.mc-error-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 3px;
+  background: rgba(110, 211, 255, 0.08);
+  border: 1px solid rgba(125, 213, 250, 0.25);
+  border-radius: 12px;
+  color: #92e3ff;
+}
+
+.mc-error-card-icon .fa {
+  font-size: 29px;
+}
+
+.mc-error-card-title {
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.mc-error-card-description {
+  color: #bedbe9;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+.mc-error-footer {
+  margin-top: 22px;
+  padding: 22px 15px;
+  box-sizing: border-box;
+  background: #10283a;
+  border: 1px solid #456b82;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.mc-error-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #a5e5ff;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1.4;
+}
+
+.mc-error-brand .fa {
+  font-size: 25px;
+}
+
+.mc-error-footer-description {
+  margin: 6px 0 14px;
+  color: #bdd7e5;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.mc-error-contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  color: #93cce7;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.mc-error-contact:hover {
+  color: #e2f7ff;
+  text-decoration: underline;
+}
+
+/* =====================================================
+   RESPONSIVE TABLET E SMARTPHONE
+   ===================================================== */
+
+@media (max-width: 1025px) and (orientation: portrait) {
+
+  .mc-error-page {
+    width: 98%;
+    margin: 14px auto 22px;
+    padding: 12px;
+    border-radius: 10px;
+  }
+
+  .mc-error-header {
+    min-height: 76px !important;
+    padding: 14px 10px;
+    gap: 9px;
+    font-size: 19px;
+    font-weight: 700;
+  }
+
+  .mc-error-header .fa {
+    font-size: 23px;
+  }
+
+  .mc-error-hero {
+    margin-top: 14px;
+    padding: 24px 16px;
+  }
+
+  .mc-error-symbol {
+    height: 135px;
+    margin-bottom: 12px;
+  }
+
+  .mc-error-symbol > .fa {
+    font-size: 150px;
+  }
+
+  .mc-error-code {
+    font-size: 100px;
+  }
+
+  .mc-error-hero h1 {
+    margin-bottom: 16px;
+    font-size: 28px;
+  }
+
+  .mc-error-description {
+    font-size: 19px;
+    line-height: 1.6;
+  }
+
+  .mc-error-info {
+    margin: 18px auto 22px;
+    padding: 14px 10px;
+    font-size: 17px;
+  }
+
+  .mc-error-home {
+    min-height: 76px !important;
+    padding: 14px 34px 14px 12px;
+    gap: 10px;
+    font-size: 18px;
+  }
+
+  .mc-error-home > .fa-home {
+    font-size: 25px;
+  }
+
+  .mc-error-home-arrow {
+    right: 12px;
+  }
+
+  .mc-error-navigation {
+    margin-top: 16px;
+    padding: 12px;
+  }
+
+  .mc-error-navigation-header {
+    margin-bottom: 14px;
+    padding: 8px 5px 14px;
+  }
+
+  .mc-error-navigation-header h2 {
+    font-size: 20px;
+  }
+
+  .mc-error-navigation-header p {
+    font-size: 16px;
+  }
+
+  .mc-error-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .mc-error-card {
+    min-height: 145px;
+    padding: 15px 7px;
+  }
+
+  .mc-error-card-icon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .mc-error-card-icon .fa {
+    font-size: 27px;
+  }
+
+  .mc-error-card-title {
+    font-size: 18px;
+  }
+
+  .mc-error-card-description {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .mc-error-footer {
+    margin-top: 16px;
+    padding: 20px 10px;
+  }
+
+  .mc-error-brand {
+    font-size: 22px;
+  }
+
+  .mc-error-footer-description {
+    font-size: 16px;
+  }
+
+  .mc-error-contact {
+    font-size: 15px;
+  }
+
+}
+
+/* =====================================================
+   SMARTPHONE COMPATTI
+   ===================================================== */
+
+@media (max-width: 480px) {
+
+  .mc-error-page {
+    padding: 8px;
+  }
+
+  .mc-error-header {
+    font-size: 16px;
+  }
+
+  .mc-error-hero {
+    padding: 20px 12px;
+  }
+
+  .mc-error-code {
+    font-size: 88px;
+  }
+
+  .mc-error-hero h1 {
+    font-size: 25px;
+  }
+
+  .mc-error-description {
+    font-size: 17px;
+  }
+
+  .mc-error-home {
+    font-size: 15px;
+  }
+
+  .mc-error-navigation {
+    padding: 8px;
+  }
+
+  .mc-error-grid {
+    gap: 8px;
+  }
+
+  .mc-error-card {
+    min-height: 142px;
+    padding: 13px 5px;
+  }
+
+  .mc-error-card-title {
+    font-size: 16px;
+  }
+
+  .mc-error-card-description {
+    font-size: 13px;
+  }
+
+}
+
+/* =====================================================
+   ACCESSIBILITA - MOVIMENTO RIDOTTO
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .mc-error-home,
+  .mc-error-card {
+    transition: none;
+  }
+
+  .mc-error-home:hover,
+  .mc-error-card:hover {
+    transform: none;
+  }
+
+}

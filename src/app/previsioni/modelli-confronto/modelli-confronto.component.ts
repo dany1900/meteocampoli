@@ -1,3 +1,5 @@
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, Input, OnInit, OnDestroy, Renderer2 } from '@angular/core';
 import { SEOService } from '../../service/seoservice.service';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -11,6 +13,8 @@ import { Subscription } from 'rxjs';
   styleUrls: ['./modelli-confronto.component.css']
 })
 export class ModelliConfrontoComponent implements OnInit, OnDestroy {
+  private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
+
   @Input() modello: any;
   imageLoader = true;
   title = '';
@@ -50,7 +54,14 @@ export class ModelliConfrontoComponent implements OnInit, OnDestroy {
       this.modelsRun = this.calculateRunModel();
       this.immagini.clear();
       this.aggiornaSeo();
-      this.seleziona(0);
+      if (this.mcIsBrowser) {
+        this.seleziona(0);
+      } else {
+        this.indice = 0;
+        this.srcAttuale = this.urlMappa(this.ore[0]);
+        this.caricamento = false;
+        this.errore = false;
+      }
     });
     this.utilityService.scrollToSpecifyPosition();
   }
@@ -137,6 +148,7 @@ export class ModelliConfrontoComponent implements OnInit, OnDestroy {
   }
 
   async seleziona(indice: number): Promise<void> {
+    if (!this.mcIsBrowser) { return; }
     const ticket = ++this.generazione;
     const prossimo = Math.max(0, Math.min(this.ultimoIndice, Math.round(indice)));
     const url = this.urlMappa(this.ore[prossimo]);

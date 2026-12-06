@@ -1,3 +1,5 @@
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { geografiaDpcnVeneto } from '../../../stazioni-meteo/italia-meteo/veneto-dpcn.mapping';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
@@ -62,6 +64,8 @@ interface EsitoFonte {
   styleUrls: ['./stazioni-nord-est.component.css']
 })
 export class StazioniNordEstComponent implements OnInit, OnDestroy {
+  private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
+
   readonly preventCache = Math.random();
   readonly stickerStorici: string[] = ["trn235", "trn226", "trn236", "trn228", "trn306", "trn245", "trn259", "trn023", "trn258", "trn263", "trn282", "trn272", "vnt489", "vnt344", "vnt133", "vnt288", "vnt567", "vnt490", "vnt457", "vnt397", "vnt614", "vnt296", "vnt092", "vnt292", "vnt339", "vnt374", "vnt245", "vnt294", "vnt235", "vnt491", "vnt291", "vnt371", "vnt104", "vnt295", "vnt475", "vnt492", "vnt449"];
   get stickerStoriciRighe(): string[][] {
@@ -78,7 +82,7 @@ export class StazioniNordEstComponent implements OnInit, OnDestroy {
   readonly locale = [
     'localhost',
     '127.0.0.1'
-  ].includes(window.location.hostname);
+  ].includes((this.mcIsBrowser ? window.location.hostname : ''));
 
   readonly urlTorino = this.locale
     ? '/assets/data/torinometeo-snapshot.json'
@@ -533,6 +537,7 @@ export class StazioniNordEstComponent implements OnInit, OnDestroy {
   }
 
   caricaStazioni(): void {
+    if (!this.mcIsBrowser) { return; }
     this.richiesta?.unsubscribe();
     this.caricamentoStazioni = true;
     this.erroreStazioni = '';
@@ -995,5 +1000,3 @@ export class StazioniNordEstComponent implements OnInit, OnDestroy {
     return s.id;
   }
 }
-
-

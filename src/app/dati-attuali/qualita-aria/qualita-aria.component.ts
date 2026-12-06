@@ -1,3 +1,5 @@
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Subject, forkJoin, of, timer } from 'rxjs';
@@ -87,6 +89,8 @@ interface Polline {
   styleUrls: ['./qualita-aria.component.css']
 })
 export class QualitaAriaComponent implements OnInit, OnDestroy {
+
+  private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
 
   title: string;
   description: string;
@@ -266,7 +270,7 @@ export class QualitaAriaComponent implements OnInit, OnDestroy {
 
 
     this.ogUrl =
-      'https://meteocampoli.altervista.org/qualita-aria';
+      'https://meteocampoli.altervista.org/dati-attuali/qualita-aria';
 
     this.ogImage = '';
 
@@ -283,6 +287,7 @@ export class QualitaAriaComponent implements OnInit, OnDestroy {
   }
 
   vaiAllaSezione(id: string): void {
+    if (!this.mcIsBrowser) { return; }
     if (typeof document === 'undefined') { return; }
     const sezione = document.getElementById('mc-qa-' + id);
     if (!sezione) { return; }
@@ -293,6 +298,7 @@ export class QualitaAriaComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    if (!this.mcIsBrowser) { this.imageLoader = false; return; }
     this.utilityService.scrollToSpecifyPosition();
 
     // Prima lettura immediata e aggiornamento ogni 15 minuti.
@@ -307,6 +313,7 @@ export class QualitaAriaComponent implements OnInit, OnDestroy {
   }
 
   caricaDati(): void {
+    if (!this.mcIsBrowser) { return; }
     if (this.caricamento) {
       return;
     }
@@ -762,6 +769,7 @@ export class QualitaAriaComponent implements OnInit, OnDestroy {
   }
 
   apriFonte(url: string): void {
+    if (!this.mcIsBrowser) { return; }
     window.open(url, '_blank', 'noopener,noreferrer');
   }
 }

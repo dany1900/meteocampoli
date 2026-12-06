@@ -1,4 +1,6 @@
+
 import {Component, OnInit} from '@angular/core';
+import {SEOService} from '../service/seoservice.service';
 
 @Component({
   selector: 'app-page-error',
@@ -7,10 +9,18 @@ import {Component, OnInit} from '@angular/core';
 })
 export class PageErrorComponent implements OnInit {
 
-  constructor() {
+  constructor(
+    private seoService: SEOService
+  ) {
   }
 
   ngOnInit(): void {
+
+    // Impedisce l'indicizzazione delle pagine inesistenti.
+    // Rimuove canonical e dati strutturati residui.
+
+    this.seoService.setPageNotFound();
+
   }
 
 }

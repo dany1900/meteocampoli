@@ -1,3 +1,5 @@
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Router } from '@angular/router';
@@ -75,6 +77,8 @@ interface EsitoFonteLazio {
 })
 export class StazioniLazioComponent implements OnInit, OnDestroy {
 
+  private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
+
   // Cache busting per gli sticker orizzontali storici.
   preventCache = Math.random();
   // Partenza senza overlay: la griglia moderna carica indipendentemente.
@@ -87,8 +91,8 @@ export class StazioniLazioComponent implements OnInit, OnDestroy {
   ogImage: string;
 
   readonly locale =
-    window.location.hostname === 'localhost' ||
-    window.location.hostname === '127.0.0.1';
+    (this.mcIsBrowser ? window.location.hostname : '') === 'localhost' ||
+    (this.mcIsBrowser ? window.location.hostname : '') === '127.0.0.1';
 
   readonly urlMeteoLazio = this.locale
     ? '/assets/data/meteo-lazio-snapshot.json'
@@ -732,6 +736,7 @@ export class StazioniLazioComponent implements OnInit, OnDestroy {
    */
   /** Esegue tre chiamate parallele e unisce i dati solo dopo tutte le risposte. */
   caricaStazioni(): void {
+    if (!this.mcIsBrowser) { return; }
     this.richiesta?.unsubscribe();
     this.caricamentoStazioni = true;
     this.rispostaRicevuta = false;

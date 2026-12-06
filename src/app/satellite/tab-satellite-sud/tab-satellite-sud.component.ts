@@ -37,7 +37,7 @@ export class TabSatelliteSudComponent implements OnInit {
 
   ngOnInit() {
     const el = this.myElement.nativeElement.querySelector('mat-tab-group');
-    el.scrollIntoView();
+    this.utility.scrollIntoView(el);
   }
 
   tabSelectionChanged(event) {
@@ -45,10 +45,10 @@ export class TabSatelliteSudComponent implements OnInit {
       this.utility.titleMatTab = 'Radar Precipitazioni Sud Italia - Satellite Meteo';
       this.router.navigate([this.pathWebSud]);
     } else if (event === 1) {
-      this.utility.titleMatTab = 'Radar Precipitazioni Sardegna';
+      this.utility.titleMatTab = 'Radar Precipitazioni Sardegna - Satellite Meteo';
       this.router.navigate([this.pathWebSardegna]);
     } else if (event === 2) {
-      this.utility.titleMatTab = 'Radar Precipitazioni Sicilia';
+      this.utility.titleMatTab = 'Radar Precipitazioni Sicilia - Satellite Meteo';
       this.router.navigate([this.pathWebSicilia]);
     }
   }

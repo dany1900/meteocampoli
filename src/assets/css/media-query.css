@@ -15,13 +15,15 @@
     width: 1123px;
   }
 
-  h1 {
+  h1,
+  h2.mc-seo-h1 {
     color: #337ab7 !important;
     font-style: italic !important;
     font-size: 38px !important;
   }
 
-  h2 {
+  h2:not(.mc-seo-h1),
+  h3.mc-seo-h2 {
     font-size: 30px !important;
   }
 

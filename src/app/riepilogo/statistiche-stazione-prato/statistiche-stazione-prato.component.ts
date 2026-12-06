@@ -1,3 +1,5 @@
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import {timeout} from 'rxjs/operators';
 import {AfterViewInit, Component, OnInit, OnDestroy, Renderer2, ViewChild} from '@angular/core';
 import {MatTableDataSource} from '@angular/material/table';
@@ -19,6 +21,8 @@ import {caricaAnnualiMisti} from '../statistiche-annuali.util';
   templateUrl: './statistiche-stazione-prato.component.html'
 })
 export class StatisticheStazionePratoComponent implements OnInit, AfterViewInit, OnDestroy {
+
+  private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
 
   title: string;
   description: string;
@@ -208,8 +212,13 @@ export class StatisticheStazionePratoComponent implements OnInit, AfterViewInit,
     if (Number(this.month) <= 9) {
       this.month = '0' + this.month.toString();
     }
-    this.loadCSVMeseData();
-    this.loadCSVAnnoData();
+    if (this.mcIsBrowser) {
+      this.loadCSVMeseData();
+      this.loadCSVAnnoData();
+    } else {
+      this.imageLoader = false;
+      this.imageLoaderAnno = false;
+    }
   }
 
   cambiaPeriodoStorico(data: Date): void {
@@ -757,4 +766,3 @@ export class StatisticheStazionePratoComponent implements OnInit, AfterViewInit,
     this.filterData(selectedDate, true);
   }
 }
-

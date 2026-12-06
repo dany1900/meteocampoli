@@ -1,6 +1,7 @@
 import {Component, ElementRef, OnChanges, OnInit} from '@angular/core';
 import {Router} from '@angular/router';
 import {ViewportScroller} from '@angular/common';
+import {UtiliyService} from '../../../../service/utiliy.service';
 
 @Component({
   selector: 'fico',
@@ -10,13 +11,13 @@ import {ViewportScroller} from '@angular/common';
 export class FicoComponent implements OnInit, OnChanges {
 
 
-  constructor(private myElement: ElementRef, protected router: Router, private scroll: ViewportScroller) {
+  constructor(private myElement: ElementRef, protected router: Router, private scroll: ViewportScroller, private utility: UtiliyService) {
   }
 
 
   ngOnInit(): void {
     const el = this.myElement.nativeElement.querySelector('.header-macro-section');
-    el.scrollIntoView({behavior: 'smooth'});
+    this.utility.scrollIntoView(el, {behavior: 'smooth'});
   }
 
   ngOnChanges() {

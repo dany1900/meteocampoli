@@ -6,8 +6,12 @@ import {
   AfterViewChecked,
   OnDestroy,
   ElementRef,
-  NgZone
+  NgZone,
+  Inject,
+  PLATFORM_ID
 } from '@angular/core';
+
+import { isPlatformBrowser } from '@angular/common';
 
 import {
   StazioneMeteoSticker
@@ -61,11 +65,12 @@ export class StickerMeteoComponent implements OnChanges, AfterViewChecked, OnDes
 
   constructor(
     private readonly elemento: ElementRef<HTMLElement>,
-    private readonly zona: NgZone
+    private readonly zona: NgZone,
+    @Inject(PLATFORM_ID) private readonly platformId: object
   ) {}
 
   ngAfterViewChecked(): void {
-    if (!this.testoDaAdattare) return;
+    if (!isPlatformBrowser(this.platformId) || !this.testoDaAdattare) return;
     this.testoDaAdattare = false;
     this.programmaAdattamento();
   }
@@ -73,13 +78,15 @@ export class StickerMeteoComponent implements OnChanges, AfterViewChecked, OnDes
   ngOnDestroy(): void {
     this.distrutto = true;
     this.osservatoreDimensioni?.disconnect();
-    if (this.frameAdattamento !== null && typeof window !== 'undefined') {
+    if (isPlatformBrowser(this.platformId) &&
+      this.frameAdattamento !== null && typeof window !== 'undefined') {
       window.cancelAnimationFrame(this.frameAdattamento);
     }
   }
 
   private programmaAdattamento(): void {
-    if (this.distrutto || typeof window === 'undefined' ||
+    if (!isPlatformBrowser(this.platformId) || this.distrutto ||
+      typeof window === 'undefined' ||
       this.frameAdattamento !== null) return;
 
     this.zona.runOutsideAngular(() => {

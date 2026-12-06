@@ -1,3 +1,5 @@
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
@@ -25,6 +27,8 @@ interface Punto { t: number; v: number; }
   styleUrls: ['./monitoraggio-mare.component.css']
 })
 export class MonitoraggioMareComponent implements OnInit, OnDestroy {
+  private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
+
   readonly title = 'Monitoraggio Mare, Boe e Maree | Meteo Campoli';
   readonly description = 'Monitora il mare Adriatico. altezza delle onde, maree, temperatura del mare, vento costiero e qualità delle acque.';
   readonly keywords = 'monitoraggio mare Adriatico, boe marine Emilia-Romagna, altezza onde Adriatico, temperatura mare Adriatico, maree, mareografi, meteo costiero, qualità acqua, Porto Garibaldi, boa Calipso, Cervia, Cattolica, MeteoHub, ItaliaMeteo, MAREFE, BOA, Meteo Campoli';
@@ -100,6 +104,7 @@ export class MonitoraggioMareComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    if (!this.mcIsBrowser) { return; }
     this.aggiorna();
     this.timer = interval(300000).subscribe(() => this.aggiorna());
     try {
@@ -110,6 +115,7 @@ export class MonitoraggioMareComponent implements OnInit, OnDestroy {
   }
   ngOnDestroy(): void { this.timer?.unsubscribe(); this.request?.unsubscribe(); }
   aggiorna(): void {
+    if (!this.mcIsBrowser) { return; }
     if (this.caricamento) return;
     this.caricamento = true; this.errore = '';
     this.request = this.http.get<Risposta>(this.url).subscribe({next: r => {

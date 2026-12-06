@@ -1,3 +1,5 @@
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Router } from '@angular/router';
@@ -23,6 +25,8 @@ interface Esito { stazioni: StazioneMarche[]; errore: string; messaggio: string;
   styleUrls: ['./stazioni-marche.component.css']
 })
 export class StazioniMarcheComponent implements OnInit, OnDestroy {
+  private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
+
   imageLoader = true;
   title: string;
   description: string;
@@ -30,7 +34,7 @@ export class StazioniMarcheComponent implements OnInit, OnDestroy {
   ogUrl: string;
   ogImage: string;
   preventCache: number;
-  readonly locale = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+  readonly locale = ['localhost', '127.0.0.1'].includes((this.mcIsBrowser ? window.location.hostname : ''));
   readonly endpoint = '/assets/php/italiameteo.php';
   readonly urlMarche = this.locale ? '/assets/data/italiameteo-marche-snapshot.json' : this.endpoint;
   readonly urlMeteoNetwork = this.locale ? '/assets/data/italiameteo-mnw-snapshot.json' : this.endpoint;
@@ -277,6 +281,7 @@ export class StazioniMarcheComponent implements OnInit, OnDestroy {
   }
   /** Avvia le due reti in parallelo e aggiorna la griglia solo alla fine. */
   caricaStazioni(): void {
+    if (!this.mcIsBrowser) { return; }
     this.richiesta?.unsubscribe();
     this.caricamentoStazioni = true;
     this.rispostaRicevuta = false;

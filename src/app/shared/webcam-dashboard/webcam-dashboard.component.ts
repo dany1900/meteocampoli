@@ -1,3 +1,5 @@
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, Input, Output, EventEmitter, OnInit, TemplateRef, HostListener, AfterViewInit, OnDestroy, ElementRef, NgZone } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
@@ -22,6 +24,8 @@ type Ordine = 'originale' | 'quota' | 'nome';
   styleUrls: ['./webcam-dashboard.component.css']
 })
 export class WebcamDashboardComponent implements OnInit, AfterViewInit, OnDestroy {
+  private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
+
   // Compatibilità con le regioni che gestiscono già il filtro nel padre.
   @Input() province: { codice: string; nome: string }[] = [];
   @Input() provincia = '';
@@ -161,6 +165,7 @@ export class WebcamDashboardComponent implements OnInit, AfterViewInit, OnDestro
   ) {}
 
   ngAfterViewInit(): void {
+    if (!this.mcIsBrowser) { return; }
     // Nessuna misurazione deve innescare un nuovo ciclo Angular.
     this.zone.runOutsideAngular(() => {
       const root = this.host.nativeElement;
@@ -202,12 +207,15 @@ export class WebcamDashboardComponent implements OnInit, AfterViewInit, OnDestro
     this.annullaRetry();
     this.observer?.disconnect();
     this.mutations?.disconnect();
-    cancelAnimationFrame(this.frame);
-    this.chiudiZoom();
+    if (this.mcIsBrowser) {
+      cancelAnimationFrame(this.frame);
+      this.chiudiZoom();
+    }
   }
 
   @HostListener('window:resize')
   programmaTitoli(): void {
+    if (!this.mcIsBrowser) { return; }
     if (this.destroyed || this.frame) return;
     this.zone.runOutsideAngular(() => {
       this.frame = requestAnimationFrame(() => {
@@ -404,6 +412,7 @@ export class WebcamDashboardComponent implements OnInit, AfterViewInit, OnDestro
   }
 
   ngOnInit(): void {
+    if (!this.mcIsBrowser) { return; }
     try {
       const l = localStorage.getItem(this.storageKey('layout-compatta-v1'));
       const c = localStorage.getItem(this.storageKey('contenuto'));
@@ -561,7 +570,7 @@ export class WebcamDashboardComponent implements OnInit, AfterViewInit, OnDestro
 
   private urlProxyWebcam(originale: string): string {
     try {
-      const url = new URL(originale, document.baseURI);
+      const url = new URL(originale, this.mcIsBrowser ? document.baseURI : 'https://meteocampoli.altervista.org/');
       const regola = this.proxyWebcamMatchers.find(item => item.match(url));
       return regola ? 'https://meteocampoli.altervista.org/assets/php/webcam-proxy.php?cam=' + encodeURIComponent(regola.cam) : originale;
     } catch { return originale; }
@@ -636,6 +645,7 @@ export class WebcamDashboardComponent implements OnInit, AfterViewInit, OnDestro
   }
 
   errore(webcam: WebcamDashboardItem): void {
+    if (!this.mcIsBrowser) { return; }
     const id = webcam.id;
     if (this.destroyed || this.inAttesaRetry.has(id) || this.errori.has(id)) return;
     const tentativo = this.tentativi.get(id) || 0;

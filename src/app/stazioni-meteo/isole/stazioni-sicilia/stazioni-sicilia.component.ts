@@ -1,3 +1,5 @@
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Router } from '@angular/router';
@@ -27,9 +29,11 @@ interface Esito { stazioni: Stazione[]; errore: string; messaggio: string; }
   styleUrls: ['./stazioni-sicilia.component.css']
 })
 export class StazioniSiciliaComponent implements OnInit, OnDestroy {
+  private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
+
   imageLoader = false;
   preventCache = Math.random();
-  readonly locale = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  readonly locale = (this.mcIsBrowser ? window.location.hostname : '') === 'localhost' || (this.mcIsBrowser ? window.location.hostname : '') === '127.0.0.1';
   readonly sogliaMinuti = 180;
   readonly passoVisualizzazione = 24;
   readonly province = provinceDellaRegione('Sicilia');
@@ -152,6 +156,7 @@ export class StazioniSiciliaComponent implements OnInit, OnDestroy {
     }));
   }
   caricaStazioni(): void {
+    if (!this.mcIsBrowser) { return; }
     this.richiesta?.unsubscribe();
     this.caricamentoStazioni = true;
     this.rispostaRicevuta = false;

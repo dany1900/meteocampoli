@@ -1,3 +1,5 @@
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { geografiaDpcnLiguria } from '../italia-meteo/liguria-dpcn.mapping';
 import { provinciaDpcnPiemonte } from '../italia-meteo/piemonte-dpcn.mapping';
 import { provinciaDpcnLombardia } from '../italia-meteo/lombardia-dpcn.mapping';
@@ -38,6 +40,8 @@ interface RispostaMeteoNetwork extends StazioniMeteoRisposta { cacheObsoleta?: b
   styleUrls: ['./stazioni-generali.component.css']
 })
 export class StazioniGeneraliComponent implements OnInit, OnDestroy {
+  private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
+
   imageLoader = true;
   preventCache = Math.random();
   mostraStickerStorici = false;
@@ -47,7 +51,7 @@ export class StazioniGeneraliComponent implements OnInit, OnDestroy {
   ogUrl: string;
   ogImage: string;
 
-  readonly locale = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+  readonly locale = ['localhost', '127.0.0.1'].includes((this.mcIsBrowser ? window.location.hostname : ''));
   readonly sogliaMinuti = 180;
   readonly passoVisualizzazione = 24;
   readonly regioni = Object.keys(PROVINCE_PER_REGIONE);
@@ -767,7 +771,7 @@ export class StazioniGeneraliComponent implements OnInit, OnDestroy {
     this.description = 'Stazioni meteorologiche delle reti italiane e stazioni Ecowitt di Meteo Campoli, con filtri per regione e provincia, temperature, piogge e ordinamento per altitudine.';
     this.keywords = 'stazioni meteo Italia, MeteoNetwork, stazioni meteo per regione e provincia, temperature, altitudine, Meteo Campoli';
     // Mantieni qui l'URL canonico effettivo della rotta Generali se diverso.
-    this.ogUrl = 'https://meteocampoli.altervista.org/stazioni-meteo/generali';
+    this.ogUrl = 'https://meteocampoli.altervista.org/stazioni-meteo/generale';
     this.ogImage = '';
     this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
     this.seo.cleanCanonicalUrl();
@@ -777,9 +781,11 @@ export class StazioniGeneraliComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.utilityService.scrollToSpecifyPosition();
 
-    setTimeout(() => {
-      this.caricaStazioni();
-    }, 0);
+    if (this.mcIsBrowser) {
+      setTimeout(() => {
+        this.caricaStazioni();
+      }, 0);
+    }
   }
 
   ngOnDestroy(): void { this.richiesta?.unsubscribe(); }
@@ -972,6 +978,7 @@ export class StazioniGeneraliComponent implements OnInit, OnDestroy {
   }
 
   caricaStazioni(): void {
+    if (!this.mcIsBrowser) { return; }
     this.richiesta?.unsubscribe();
     this.caricamentoStazioni = true;
     this.rispostaRicevuta = false;

@@ -14,37 +14,36 @@ export class TabArticoliComponent implements OnInit, OnChanges {
   pathArticoliGiardinaggio = '/info/articoli/giardinaggio';
 
   constructor(private router: Router, private myElement: ElementRef, public utility: UtiliyService) {
-    let paramTab: any;
-    paramTab = this.router.url;
-    switch (paramTab) {
-      case this.pathArticoliMeteo:
-        this.id = 0;
-        break;
-      case this.pathArticoliGiardinaggio:
-        this.id = 1;
-        break;
-      default:
-        this.id = 0;
-        break;
-    }
-    this.tabSelectionChanged(this.id);
+    const paramTab = this.router.url.split(/[?#]/)[0];
+    const giardinaggio = paramTab === this.pathArticoliGiardinaggio ||
+      paramTab.startsWith(this.pathArticoliGiardinaggio + '/');
+
+    this.id = giardinaggio ? 1 : 0;
+    this.utility.titleMatTab = giardinaggio
+      ? 'Curiosità Giardinaggio - Articoli - Meteo Campoli'
+      : 'Curiosità Metereologia - Articoli - Meteo Campoli';
   }
 
   ngOnInit(): void {
     const el = this.myElement.nativeElement.querySelector('mat-tab-group');
-    el.scrollIntoView();
+    this.utility.scrollIntoView(el);
   }
 
   ngOnChanges() {
   }
 
   tabSelectionChanged(event) {
+    const current = this.router.url.split(/[?#]/)[0];
     if (event === 0) {
       this.utility.titleMatTab = 'Curiosità Metereologia - Articoli - Meteo Campoli';
-      this.router.navigate([this.pathArticoliMeteo]);
+      if (current !== this.pathArticoliMeteo && !current.startsWith(this.pathArticoliMeteo + '/')) {
+        this.router.navigate([this.pathArticoliMeteo]);
+      }
     } else if (event === 1) {
       this.utility.titleMatTab = 'Curiosità Giardinaggio - Articoli - Meteo Campoli';
-      this.router.navigate([this.pathArticoliGiardinaggio]);
+      if (current !== this.pathArticoliGiardinaggio && !current.startsWith(this.pathArticoliGiardinaggio + '/')) {
+        this.router.navigate([this.pathArticoliGiardinaggio]);
+      }
     }
   }
 }

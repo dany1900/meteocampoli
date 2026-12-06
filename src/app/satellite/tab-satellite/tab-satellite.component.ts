@@ -28,7 +28,11 @@ export class TabSatelliteComponent implements OnInit {
 
   constructor(private router: Router, public utility: UtiliyService) {
     this.isEstero = false;
-    this.paramTab = this.router.url;
+    this.isSudIsole = false;
+    this.paramTab = this.router.url.split(/[?#]/)[0];
+    if (this.paramTab === this.pathTabEstero) {
+      this.paramTab = this.pathEuropa;
+    }
     if (this.paramTab === this.pathEuropa || this.paramTab === this.pathMondo) {
       this.isEstero = true;
       switch (this.paramTab) {
@@ -43,7 +47,7 @@ export class TabSatelliteComponent implements OnInit {
           this.utility.titleMatTab = 'Radar Precipitazioni Mondo - Satellite Meteo';
           break;
       }
-    } else if (this.paramTab === this.pathSudItalia || this.paramTab === this.pathSardegna) {
+    } else if (this.paramTab === this.pathSudItalia || this.paramTab === this.pathSardegna || this.paramTab === this.pathSicilia) {
       this.isSudIsole = true;
       switch (this.paramTab) {
         case this.pathSudItalia:
@@ -116,7 +120,9 @@ export class TabSatelliteComponent implements OnInit {
           break;
       }
     }
-    this.router.navigate([this.pathGlobale]);
+    if (this.router.url.split(/[?#]/)[0] !== this.pathGlobale) {
+      this.router.navigate([this.pathGlobale]);
+    }
   }
 
   ngOnInit() {

@@ -1,3 +1,5 @@
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { SEOService } from '../../service/seoservice.service';
 import { UtiliyService } from '../../service/utiliy.service';
@@ -11,6 +13,8 @@ type GruppoSatellite = 'satellite' | 'cumulate' | 'radar' | 'temperature';
   styleUrls: ['../satellite.component.css']
 })
 export class SatelliteSiciliaComponent implements OnInit, OnDestroy {
+  private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
+
   imageLoader = true;
   imageLoaderMovimento = true;
   title = 'Radar e Satellite Sicilia - Meteo Campoli';
@@ -19,7 +23,7 @@ export class SatelliteSiciliaComponent implements OnInit, OnDestroy {
   ogUrl = 'https://meteocampoli.altervista.org/satellite/sicilia';
   ogImage = '';
   preventCache = Date.now();
-  isHttps = typeof location !== 'undefined' && location.protocol === 'https:';
+  isHttps = !this.mcIsBrowser || (typeof location !== 'undefined' && location.protocol === 'https:');
   aggiornamentoAutomatico = true;
   ultimoAggiornamento = new Date();
   private timer?: Subscription;
@@ -45,7 +49,9 @@ export class SatelliteSiciliaComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.utilityService.scrollToSpecifyPosition();
-    this.timer = interval(30000).subscribe(() => this.aggiornaSeNecessario());
+    if (this.mcIsBrowser) {
+      this.timer = interval(30000).subscribe(() => this.aggiornaSeNecessario());
+    }
   }
 
   ngOnDestroy(): void {

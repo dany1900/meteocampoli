@@ -1,3 +1,5 @@
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { geografiaDpcnLiguria } from '../../../stazioni-meteo/italia-meteo/liguria-dpcn.mapping';
 import { provinciaDpcnPiemonte } from '../../../stazioni-meteo/italia-meteo/piemonte-dpcn.mapping';
 import { provinciaDpcnLombardia } from '../../../stazioni-meteo/italia-meteo/lombardia-dpcn.mapping';
@@ -65,6 +67,8 @@ interface EsitoFonte {
   styleUrls: ['./stazioni-nord-ovest.component.css']
 })
 export class StazioniNordOvestComponent implements OnInit, OnDestroy {
+  private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
+
   title: string;
   description: string;
   keywords: string;
@@ -74,7 +78,7 @@ export class StazioniNordOvestComponent implements OnInit, OnDestroy {
   readonly locale = [
     'localhost',
     '127.0.0.1'
-  ].includes(window.location.hostname);
+  ].includes((this.mcIsBrowser ? window.location.hostname : ''));
 
   readonly urlTorino = this.locale
     ? '/assets/data/torinometeo-snapshot.json'
@@ -530,6 +534,7 @@ export class StazioniNordOvestComponent implements OnInit, OnDestroy {
   }
 
   caricaStazioni(): void {
+    if (!this.mcIsBrowser) { return; }
     this.richiesta?.unsubscribe();
     this.caricamentoStazioni = true;
     this.erroreStazioni = '';
@@ -995,5 +1000,3 @@ export class StazioniNordOvestComponent implements OnInit, OnDestroy {
     return s.id;
   }
 }
-
-

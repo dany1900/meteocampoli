@@ -1,3 +1,5 @@
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import {
   Component,
   Input,
@@ -32,6 +34,8 @@ import Hls from 'hls.js';
 })
 export class WebcamComponent
   implements OnInit, OnChanges, OnDestroy {
+
+  private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
 
   @Input() luogo: string;
   @Input() altitudine: string;
@@ -170,6 +174,7 @@ export class WebcamComponent
     ref: ElementRef<HTMLVideoElement> | undefined
   ) {
     if (
+      !this.mcIsBrowser ||
       !ref ||
       this.tipo !== 'hls' ||
       !this.videoAvviato ||
@@ -215,6 +220,13 @@ export class WebcamComponent
     }
 
     if (this.tipo === 'immagine') {
+      if (!this.mcIsBrowser) {
+        this.imageInput = this.resolveImageInput(this.urlWebcam || '');
+        this.imageSrc = this.imageInput || this.IMAGE_OFFLINE_URL;
+        this.imageOffline = !this.imageInput;
+        this.imageLoader = false;
+        return;
+      }
       // ngOnChanges precede ngOnInit: non avviare due volte la stessa foto.
       if (this.imageInput !== this.resolveImageInput(this.urlWebcam || '')) {
         this.riprovaImmagine();
@@ -802,7 +814,7 @@ src="https://webcams.windy.com/webcams/public/embed/v2/script/player.js">
     }
 
     try {
-      const url = new URL(originale, document.baseURI);
+      const url = new URL(originale, this.mcIsBrowser ? document.baseURI : 'https://meteocampoli.altervista.org/');
       const normalizzata = this.normalizzaUrlPerConfronto(url);
       const candidato = new URL(normalizzata);
       const regola = this.proxyWebcamMatchers.find(item => item.match(candidato));
@@ -823,6 +835,7 @@ src="https://webcams.windy.com/webcams/public/embed/v2/script/player.js">
   }
 
   riprovaImmagine(): void {
+    if (!this.mcIsBrowser) { return; }
     if (this.tipo !== 'immagine' || this.distrutto) return;
     this.annullaTimerImmagine();
     this.imageInput = this.resolveImageInput(this.urlWebcam || '');
@@ -845,7 +858,7 @@ src="https://webcams.windy.com/webcams/public/embed/v2/script/player.js">
     }
 
     try {
-      const url = new URL(originale, document.baseURI);
+      const url = new URL(originale, this.mcIsBrowser ? document.baseURI : 'https://meteocampoli.altervista.org/');
       const usaProxy = /\/assets\/php\/webcam-proxy\.php$/i.test(url.pathname);
 
       if (usaProxy) {
@@ -873,6 +886,7 @@ src="https://webcams.windy.com/webcams/public/embed/v2/script/player.js">
   }
 
   private caricaTentativoImmagine(): void {
+    if (!this.mcIsBrowser) { return; }
     this.annullaTimerImmagine();
     if (this.distrutto || this.tipo !== 'immagine') return;
     if (!this.imageInput || this.imageAttempt >= this.IMAGE_MAX_ATTEMPTS) {

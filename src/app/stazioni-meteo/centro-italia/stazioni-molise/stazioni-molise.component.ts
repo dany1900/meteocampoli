@@ -1,3 +1,5 @@
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Router } from '@angular/router';
@@ -77,6 +79,8 @@ interface EsitoFonteMolise {
 })
 export class StazioniMoliseComponent implements OnInit, OnDestroy {
 
+  private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
+
   title: string;
   description: string;
   keywords: string;
@@ -86,7 +90,7 @@ export class StazioniMoliseComponent implements OnInit, OnDestroy {
   readonly locale = [
     'localhost',
     '127.0.0.1'
-  ].includes(window.location.hostname);
+  ].includes((this.mcIsBrowser ? window.location.hostname : ''));
 
   readonly endpoint = '/assets/php/italiameteo.php';
 
@@ -647,6 +651,7 @@ export class StazioniMoliseComponent implements OnInit, OnDestroy {
    * fino al completamento di entrambe le richieste (anche in errore).
    */
   caricaStazioni(): void {
+    if (!this.mcIsBrowser) { return; }
     this.richiesta?.unsubscribe();
 
     this.caricamentoStazioni = true;
@@ -1053,4 +1058,3 @@ export class StazioniMoliseComponent implements OnInit, OnDestroy {
     return s.id;
   }
 }
-

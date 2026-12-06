@@ -1,8 +1,12 @@
 import {
   Component,
   OnInit,
-  OnDestroy
+  OnDestroy,
+  Inject,
+  PLATFORM_ID
 } from '@angular/core';
+
+import { isPlatformBrowser } from '@angular/common';
 
 import {
   HttpClient
@@ -194,7 +198,8 @@ export class StickerEcowittComponent
      =============================================== */
 
   constructor(
-    private http: HttpClient
+    private http: HttpClient,
+    @Inject(PLATFORM_ID) private readonly platformId: object
   ) {}
 
   /* ===============================================
@@ -202,6 +207,12 @@ export class StickerEcowittComponent
      =============================================== */
 
   ngOnInit(): void {
+
+    // I dati live e i timer partono solo nel browser.
+    if (!isPlatformBrowser(this.platformId)) {
+      this.loading = false;
+      return;
+    }
 
     this.avviaAggiornamentoAutomatico();
     this.avviaRadiosondaggio();

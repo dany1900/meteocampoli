@@ -1,3 +1,5 @@
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Subscription } from 'rxjs';
@@ -45,6 +47,8 @@ interface RispostaItaliaMeteo extends StazioniMeteoRisposta {
 export class ItaliaMeteoStazioniComponent
   implements OnInit, OnChanges, OnDestroy {
 
+  private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
+
   @Input() rete: ReteItaliaMeteo = 'dpcn-molise';
   @Input() regione = 'Molise';
   @Input() titolo = 'Stazioni meteo ItaliaMeteo';
@@ -53,7 +57,7 @@ export class ItaliaMeteoStazioniComponent
 
   readonly endpoint = '/assets/php/italiameteo.php';
   readonly locale = ['localhost', '127.0.0.1']
-    .includes(window.location.hostname);
+    .includes((this.mcIsBrowser ? window.location.hostname : ''));
 
   readonly passoVisualizzazione = 24;
 
@@ -163,6 +167,7 @@ export class ItaliaMeteoStazioniComponent
   }
 
   ngOnInit(): void {
+    if (!this.mcIsBrowser) { return; }
     try {
       const scelta = localStorage.getItem(this.chiaveModalitaSticker);
       if (scelta === 'classica' || scelta === 'compatta' || scelta === 'confronto') {
@@ -198,6 +203,7 @@ export class ItaliaMeteoStazioniComponent
   }
 
   caricaStazioni(): void {
+    if (!this.mcIsBrowser) { return; }
     this.richiesta?.unsubscribe();
 
     this.caricamentoStazioni = true;

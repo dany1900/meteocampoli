@@ -1,3 +1,5 @@
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import {Component, OnDestroy, OnInit, Renderer2} from '@angular/core';
 import {SEOService} from '../service/seoservice.service';
 import {Router} from '@angular/router';
@@ -10,6 +12,8 @@ import {DeviceDetectorService} from 'ngx-device-detector';
   styleUrls: ['./previsioni.component.css']
 })
 export class PrevisioniComponent implements OnInit, OnDestroy {
+
+  private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
 
   title: string;
   description: string;
@@ -88,6 +92,7 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
   }
 
   vaiAllaSezione(id: string): void {
+    if (!this.mcIsBrowser) { return; }
     if (typeof document === 'undefined') { return; }
     const sezione = document.getElementById('mc-fc-' + id);
     if (sezione) {
@@ -96,6 +101,7 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    if (!this.mcIsBrowser) { return; }
     this.utilityService.scrollToSpecifyPosition();
     this.buildCapeImages();
     this.buildDustImages();
@@ -175,6 +181,7 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
   }
 
   private verificaImmagine(src: string): Promise<boolean> {
+    if (!this.mcIsBrowser) { return Promise.resolve(false); }
     return new Promise(resolve => {
       const prova = new Image();
       let risolto = false;
@@ -348,6 +355,7 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
   }
 
   startCapeAnimation(): void {
+    if (!this.mcIsBrowser) { return; }
     if (!this.capeImages.length) {
       return;
     }
@@ -361,6 +369,7 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
   }
 
   startDustAnimation(): void {
+    if (!this.mcIsBrowser) { return; }
     if (!this.dustImages.length) {
       return;
     }
@@ -377,6 +386,7 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
   }
 
   startLammaMolochGfsAnimation(): void {
+    if (!this.mcIsBrowser) { return; }
     if (!this.lammaMolochGfsImages.length) {
       return;
     }
@@ -393,6 +403,7 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
   }
 
   startLammaMolochIfsAnimation(): void {
+    if (!this.mcIsBrowser) { return; }
     if (!this.lammaMolochIfsImages.length) {
       return;
     }
@@ -409,6 +420,7 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
   }
 
   startLammaWrfIfsAnimation(): void {
+    if (!this.mcIsBrowser) { return; }
     if (!this.lammaWrfIfsImages.length) {
       return;
     }
@@ -425,6 +437,7 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
   }
 
   startLammaMolochIfs850Animation(): void {
+    if (!this.mcIsBrowser) { return; }
     if (!this.lammaMolochIfs850Images.length) {
       return;
     }

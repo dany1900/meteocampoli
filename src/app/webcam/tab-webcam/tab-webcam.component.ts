@@ -145,7 +145,7 @@ export class TabWebcamComponent implements OnInit, OnChanges {
 
   ngOnInit() {
     const el = this.myElement.nativeElement.querySelector('.header-macro-section');
-    el.scrollIntoView();
+    this.utility.scrollIntoView(el);
   }
 
   ngOnChanges() {

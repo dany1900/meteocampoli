@@ -1,4 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+
+import {
+  Component,
+  OnInit,
+  Inject,
+  PLATFORM_ID
+} from '@angular/core';
+
+import { isPlatformBrowser } from '@angular/common';
+
 import { DeviceDetectorService } from 'ngx-device-detector';
 
 @Component({
@@ -10,9 +19,19 @@ export class PublicitaComponent implements OnInit {
 
   isMobile = false;
 
-  constructor(private deviceService: DeviceDetectorService) {}
+  constructor(
+    private deviceService: DeviceDetectorService,
+    @Inject(PLATFORM_ID) private platformId: object
+  ) {}
 
   ngOnInit(): void {
+
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
     this.isMobile = this.deviceService.isMobile();
+
   }
+
 }

@@ -1,8 +1,10 @@
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { HttpClient } from '@angular/common/http';
 import { finalize } from 'rxjs/operators';
-import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf';
+type PdfJsModule = typeof import('pdfjs-dist/legacy/build/pdf');
 import { SEOService } from '../../service/seoservice.service';
 import { Router } from '@angular/router';
 import { UtiliyService } from '../../service/utiliy.service';
@@ -48,6 +50,8 @@ interface RispostaAllerteZonaG {
   styleUrls: ['./bollettino-meteo.component.css']
 })
 export class BollettinoMeteoComponent implements OnInit {
+  private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
+
   title: string;
   description: string;
   keywords: string;
@@ -258,16 +262,20 @@ export class BollettinoMeteoComponent implements OnInit {
   }
 
   private async leggiLivelliDaPdf(dataDocumento: string, richiesta: number): Promise<void> {
+    if (!this.mcIsBrowser) { return; }
     this.allerteCaricamento = true;
     this.allerteErrore = '';
     this.allerteZonaG = null;
 
     // Evita un caricamento infinito se il worker PDF.js non risponde.
     let timeoutId: ReturnType<typeof setTimeout> | null = null;
-    let loadingTask: ReturnType<typeof pdfjsLib.getDocument> | null = null;
+    let pdfjsLib: PdfJsModule | undefined;
+    let loadingTask: ReturnType<PdfJsModule['getDocument']> | null = null;
     let worker: Worker | null = null;
 
     try {
+      pdfjsLib = await import('pdfjs-dist/legacy/build/pdf');
+      if (richiesta !== this.richiestaPdf) { return; }
       console.log('[Zona G] Inizio lettura PDF:', dataDocumento);
       console.log('[Zona G] Versione PDF.js:', pdfjsLib.version);
 
@@ -374,7 +382,7 @@ export class BollettinoMeteoComponent implements OnInit {
       // Se getDocument resta bloccato, rilascia le risorse senza aspettare.
       if (loadingTask) { void loadingTask.destroy().catch(() => {}); }
       if (worker) {
-        if (pdfjsLib.GlobalWorkerOptions.workerPort === worker) {
+        if (pdfjsLib && pdfjsLib.GlobalWorkerOptions.workerPort === worker) {
           pdfjsLib.GlobalWorkerOptions.workerPort = null as any;
         }
         worker.terminate();
@@ -384,6 +392,7 @@ export class BollettinoMeteoComponent implements OnInit {
   }
 
   caricaBollettino(): void {
+    if (!this.mcIsBrowser) { return; }
     if (this.bollettinoCaricamento) { return; }
     const richiesta = ++this.richiestaPdf;
     this.bollettinoCaricamento = true;

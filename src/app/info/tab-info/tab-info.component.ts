@@ -16,36 +16,37 @@ export class TabInfoComponent implements OnInit {
   pathContattaci = '/info/contatti';
 
   constructor(private router: Router, private myElement: ElementRef, public utility: UtiliyService) {
-    let paramTab: any;
-    paramTab = this.router.url;
-    switch (paramTab) {
-      case this.pathArticoli:
-        this.id = 0;
-        this.utility.titleMatTab = 'Curiosità Metereologia - Articoli - Meteo Campoli';
-        break;
-      case this.pathCuriosita:
-        this.id = 1;
-        this.utility.titleMatTab = 'Curiosita - Meteo Campoli';
-        break;
-      case this.pathEffemeridi:
-        this.id = 2;
-        this.utility.titleMatTab = 'Orari Alba Tramonto - Meteo Campoli';
-        break;
-      case this.pathContattaci:
-        this.id = 3;
-        this.utility.titleMatTab = 'Contattaci - Meteo Campoli';
-        break;
-      default:
-        this.id = 0;
-        break;
+    const paramTab = this.router.url.split(/[?#]/)[0];
+
+    if (paramTab === this.pathCuriosita || paramTab.startsWith(this.pathCuriosita + '/')) {
+      this.id = 1;
+      this.utility.titleMatTab = 'Curiosita - Meteo Campoli';
+    } else if (paramTab === this.pathEffemeridi) {
+      this.id = 2;
+      this.utility.titleMatTab = 'Orari Alba Tramonto - Meteo Campoli';
+    } else if (paramTab === this.pathContattaci) {
+      this.id = 3;
+      this.utility.titleMatTab = 'Contattaci - Meteo Campoli';
+    } else {
+      this.id = 0;
+      const giardinaggio = '/info/articoli/giardinaggio';
+      this.utility.titleMatTab =
+        paramTab === giardinaggio || paramTab.startsWith(giardinaggio + '/')
+          ? 'Curiosità Giardinaggio - Articoli - Meteo Campoli'
+          : 'Curiosità Metereologia - Articoli - Meteo Campoli';
     }
-    this.tabSelectionChanged(this.id);
   }
 
   tabSelectionChanged(event) {
     if (event === 0) {
+      const current = this.router.url.split(/[?#]/)[0];
+      if (current === '/info/articoli' || current.startsWith('/info/articoli/')) {
+        return;
+      }
       this.router.navigate([this.pathArticoli]);
     } else if (event === 1) {
+      const current = this.router.url.split(/[?#]/)[0];
+      if (current === this.pathCuriosita || current.startsWith(this.pathCuriosita + '/')) { return; }
       this.router.navigate([this.pathCuriosita]);
     } else if (event === 2) {
       this.router.navigate([this.pathEffemeridi]);
@@ -56,7 +57,7 @@ export class TabInfoComponent implements OnInit {
 
   ngOnInit() {
     const el = this.myElement.nativeElement.querySelector('mat-tab-group');
-    el.scrollIntoView();
+    this.utility.scrollIntoView(el);
   }
 
 }

@@ -1,17 +1,19 @@
+
 {
   "extends": "./tsconfig.app.json",
   "compilerOptions": {
-    "outDir": "./out-tsc/app-server",
+    "outDir": "../out-tsc/app-server",
     "module": "commonjs",
     "moduleResolution": "node",
     "types": [
       "node"
     ]
   },
-
   "angularCompilerOptions": {
-    "debug": true,
-    "enableIvy": false,
-    "entryModule": "./src/app/app.server.module#AppServerModule"
-  }
+    "enableIvy": true
+  },
+  "files": [
+    "main.server.ts",
+    "../server.ts"
+  ]
 }

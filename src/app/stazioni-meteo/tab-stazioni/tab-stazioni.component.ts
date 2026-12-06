@@ -94,7 +94,7 @@ export class TabStazioniComponent implements OnInit, OnChanges, OnDestroy {
 
     // Mantiene lo scroll iniziale, includendo il titolo sopra i tab.
     const el = this.myElement.nativeElement.querySelector('.mc-navigation-panel');
-    if (el) { el.scrollIntoView(); }
+    this.utility.scrollIntoView(el);
   }
 
   ngOnChanges(): void {}
