@@ -2,12 +2,12 @@
   <h1 class="header-macro-section mm-title">Monitoraggio Mari e Coste</h1>
   <div class="mm-intro">
     <p>Osservazioni meteorologiche costiere, moto ondoso, livello marino e qualità dell’acqua</p>
-    <nav class="mm-nav" aria-label="Sezioni monitoraggio">
-      <button type="button" (click)="vaiAllaSezione('mm-costa')">Meteo costiero</button>
-      <button type="button" (click)="vaiAllaSezione('mm-boa')">Boe marine</button>
-      <button type="button" (click)="vaiAllaSezione('mm-mareografo')">Mareografi</button>
-      <button type="button" (click)="vaiAllaSezione('mm-acqua')">Qualità acqua</button>
-      <button type="button" (click)="vaiAllaSezione('mm-storico')">Grafici</button>
+    <nav class="mm-nav mc-choice-group mc-choice-group--marine" aria-label="Sezioni monitoraggio">
+      <button type="button" class="mc-choice-button mc-choice-button--compact" (click)="vaiAllaSezione('mm-costa')">Meteo costiero</button>
+      <button type="button" class="mc-choice-button mc-choice-button--compact" (click)="vaiAllaSezione('mm-boa')">Boe marine</button>
+      <button type="button" class="mc-choice-button mc-choice-button--compact" (click)="vaiAllaSezione('mm-mareografo')">Mareografi</button>
+      <button type="button" class="mc-choice-button mc-choice-button--compact" (click)="vaiAllaSezione('mm-acqua')">Qualità acqua</button>
+      <button type="button" class="mc-choice-button mc-choice-button--compact" (click)="vaiAllaSezione('mm-storico')">Grafici</button>
     </nav>
     <div class="mm-toolbar"><button type="button" (click)="aggiorna()" [disabled]="caricamento">{{ caricamento ? 'Aggiornamento…' : '⟳ Aggiorna dati' }}</button></div>
   </div>
@@ -15,11 +15,11 @@
   <div class="mm-warning" *ngIf="errore" role="alert">{{ errore }}</div>
   <div class="mm-warning" *ngIf="!caricamento && mancanti.length">Cache non ancora disponibile: {{ mancanti.join(', ') }}.</div>
   <section class="mm-section" *ngFor="let sezione of sezioni" [id]="'mm-'+sezione.id">
-    <h2>{{ sezione.titolo }}</h2><p class="mm-description">{{ sezione.descrizione }}</p>
+    <h2 class="mc-section-title">{{ sezione.titolo }}</h2><p class="mm-description">{{ sezione.descrizione }}</p>
     <p class="mm-empty" *ngIf="!perTipo(sezione.id).length && !caricamento">Nessuna osservazione disponibile.</p>
     <div class="mm-stations" [class.mm-single]="perTipo(sezione.id).length === 1">
       <article class="mm-station" *ngFor="let s of perTipo(sezione.id); trackBy: trackStazione">
-        <header><h3>{{ s.nome }}</h3><span class="mm-state" [class.mm-old]="!recente(ultimaSezione(s,sezione.id))">{{ recente(ultimaSezione(s,sezione.id)) ? 'Recente' : 'Dato precedente' }}</span></header>
+        <header><h3 class="mc-content-title">{{ s.nome }}</h3><span class="mm-state" [class.mm-old]="!recente(ultimaSezione(s,sezione.id))">{{ recente(ultimaSezione(s,sezione.id)) ? 'Recente' : 'Dato precedente' }}</span></header>
         <div class="mm-time"><span>Ultima osservazione disponibile · Italia</span><strong>{{ data(ultimaSezione(s,sezione.id)) }}</strong></div>
         <div class="mm-metrics">
           <div class="mm-metric" *ngFor="let p of misure(s,sezione.id)" [ngClass]="'mm-'+p.colore" [class.mm-anomalia]="!!s.valori[p.key].avviso" [class.mm-old-measure]="!recente(s.valori[p.key].dataUtc)">

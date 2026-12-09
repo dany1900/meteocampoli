@@ -1,3 +1,6 @@
+import { CommonModule } from '@angular/common';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatDialogModule } from '@angular/material/dialog';
 import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import {
@@ -25,9 +28,11 @@ import {
 import { DeviceDetectorService } from 'ngx-device-detector';
 import { ModalComponent } from '../modal/modal.component';
 
-import Hls from 'hls.js';
+import type Hls from 'hls.js';
 
 @Component({
+  standalone: true,
+  imports: [CommonModule, MatProgressSpinnerModule, MatDialogModule, ModalComponent],
   selector: 'webcam',
   templateUrl: './webcam.component.html',
   styleUrls: ['./webcam.component.css']
@@ -154,6 +159,7 @@ export class WebcamComponent
   // ==========================================
 
   private hls: Hls | null = null;
+  private hlsGeneration = 0;
   private hlsUrl = '';
   private videoElement: HTMLVideoElement | null = null;
 
@@ -564,9 +570,9 @@ src="https://webcams.windy.com/webcams/public/embed/v2/script/player.js">
   // HLS - INIZIALIZZAZIONE
   // ==========================================
 
-  private inizializzaHls(
+  private async inizializzaHls(
     video: HTMLVideoElement
-  ): void {
+  ): Promise<void> {
     if (!this.hlsUrl || this.distrutto) {
       return;
     }
@@ -579,6 +585,23 @@ src="https://webcams.windy.com/webcams/public/embed/v2/script/player.js">
     video.controls = true;
     video.playsInline = true;
     video.preload = 'none';
+
+    const generation = this.hlsGeneration;
+    let Hls: typeof import('hls.js').default;
+    try {
+      Hls = (await import('hls.js')).default;
+    } catch {
+      if (this.distrutto || generation !== this.hlsGeneration) { return; }
+      if (video.canPlayType('application/vnd.apple.mpegurl')) {
+        video.src = this.hlsUrl;
+        video.load();
+        this.tentaRiproduzione(video);
+      } else {
+        this.videoError = 'Caricamento del player non riuscito. Riprova.';
+      }
+      return;
+    }
+    if (this.distrutto || generation !== this.hlsGeneration || this.videoElement !== video) { return; }
 
     // Prima Hls.js: alcuni browser dichiarano il supporto
     // HLS nativo ma non riescono a decodificare certi stream.
@@ -703,6 +726,7 @@ src="https://webcams.windy.com/webcams/public/embed/v2/script/player.js">
   // ==========================================
 
   private distruggiHls(): void {
+    this.hlsGeneration++;
     if (this.hls) {
       this.hls.destroy();
       this.hls = null;

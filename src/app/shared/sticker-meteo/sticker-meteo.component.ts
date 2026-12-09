@@ -19,7 +19,7 @@ import {
 
 import {
   METEONETWORK_STAZIONI
-} from './meteonetwork-stazioni.mapping';
+} from './meteonetwork-stazioni.loader';
 
 /* =====================================================
    METEO CAMPOLI - STICKER METEO
@@ -56,6 +56,13 @@ export class StickerMeteoComponent implements OnChanges, AfterViewChecked, OnDes
   @Input() modalita: 'classica' | 'compatta' | 'confronto' = 'classica';
 
   recente = false;
+
+  private static readonly formatiNumerici = new Map<number, Intl.NumberFormat>();
+  private static readonly formatoData = new Intl.DateTimeFormat('it-IT', {
+    timeZone: 'Europe/Rome', day: '2-digit', month: '2-digit',
+    year: 'numeric', hour: '2-digit', minute: '2-digit'
+  });
+
 
   private testoDaAdattare = true;
   private frameAdattamento: number | null = null;
@@ -228,13 +235,15 @@ export class StickerMeteoComponent implements OnChanges, AfterViewChecked, OnDes
       return 'N/D';
     }
 
-    return valore.toLocaleString('it-IT', {
-
-      minimumFractionDigits: decimali,
-
-      maximumFractionDigits: decimali
-
-    }) + ' ' + unita;
+    let formato = StickerMeteoComponent.formatiNumerici.get(decimali);
+    if (!formato) {
+      formato = new Intl.NumberFormat('it-IT', {
+        minimumFractionDigits: decimali,
+        maximumFractionDigits: decimali
+      });
+      StickerMeteoComponent.formatiNumerici.set(decimali, formato);
+    }
+    return formato.format(valore) + ' ' + unita;
   }
 
   temperatura(
@@ -276,21 +285,7 @@ export class StickerMeteoComponent implements OnChanges, AfterViewChecked, OnDes
       return s.rilevazioneTesto || 'N/D';
     }
 
-    return new Intl.DateTimeFormat('it-IT', {
-
-      timeZone: 'Europe/Rome',
-
-      day: '2-digit',
-
-      month: '2-digit',
-
-      year: 'numeric',
-
-      hour: '2-digit',
-
-      minute: '2-digit'
-
-    }).format(t);
+    return StickerMeteoComponent.formatoData.format(t);
   }
 
   /* =====================================================

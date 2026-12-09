@@ -9,7 +9,7 @@
     <article class="mc-sea-card">
       <header class="mc-sea-card-head"><h3>Europa</h3><span>Meteociel</span></header>
       <div class="mc-sea-image">
-        <img class="previsioni-frame" src="https://www.meteociel.fr/obs/sst/world/sstEurope_{{todayDate}}.png" alt="Europa" referrerpolicy="no-referrer"
+        <img class="previsioni-frame" decoding="async" src="https://www.meteociel.fr/obs/sst/world/sstEurope_{{todayDate}}.png" alt="Europa" referrerpolicy="no-referrer"
              (load)="imageLoader = false; seaError0.hidden = true; $any($event.target).hidden = false" (error)="imageLoader = false; seaError0.hidden = false; $any($event.target).hidden = true" (click)="toggleClass($event,'zoomed')">
         <p #seaError0 hidden class="mc-sea-error">Mappa momentaneamente non disponibile. <a href="https://www.meteociel.fr/obs/sst/world/sstEurope_{{todayDate}}.png" target="_blank" rel="noopener noreferrer">Apri la fonte</a></p>
       </div>
@@ -17,7 +17,7 @@
     <article class="mc-sea-card">
       <header class="mc-sea-card-head"><h3>Italia e Mediterraneo</h3><span>Meteociel</span></header>
       <div class="mc-sea-image">
-        <img class="previsioni-frame" src="https://www.meteociel.fr/cartes_obs/sstit.gif" alt="Italia e Mediterraneo" referrerpolicy="no-referrer"
+        <img class="previsioni-frame" loading="lazy" decoding="async" src="https://www.meteociel.fr/cartes_obs/sstit.gif" alt="Italia e Mediterraneo" referrerpolicy="no-referrer"
              (load)="imageLoader = false; seaError1.hidden = true; $any($event.target).hidden = false" (error)="imageLoader = false; seaError1.hidden = false; $any($event.target).hidden = true" (click)="toggleClass($event,'zoomed')">
         <p #seaError1 hidden class="mc-sea-error">Mappa momentaneamente non disponibile. <a href="https://www.meteociel.fr/cartes_obs/sstit.gif" target="_blank" rel="noopener noreferrer">Apri la fonte</a></p>
       </div>
@@ -25,7 +25,7 @@
     <article class="mc-sea-card">
       <header class="mc-sea-card-head"><h3>Mondo</h3><span>NOAA</span></header>
       <div class="mc-sea-image">
-        <img class="previsioni-frame" src="https://www.esrl.noaa.gov/psd/map/images/sst/sst.daily.gif" alt="Mondo" referrerpolicy="no-referrer"
+        <img class="previsioni-frame" loading="lazy" decoding="async" src="https://www.esrl.noaa.gov/psd/map/images/sst/sst.daily.gif" alt="Mondo" referrerpolicy="no-referrer"
              (load)="imageLoader = false; seaError2.hidden = true; $any($event.target).hidden = false" (error)="imageLoader = false; seaError2.hidden = false; $any($event.target).hidden = true" (click)="toggleClass($event,'zoomed')">
         <p #seaError2 hidden class="mc-sea-error">Mappa momentaneamente non disponibile. <a href="https://www.esrl.noaa.gov/psd/map/images/sst/sst.daily.gif" target="_blank" rel="noopener noreferrer">Apri la fonte</a></p>
       </div>
@@ -33,7 +33,7 @@
     <article class="mc-sea-card">
       <header class="mc-sea-card-head"><h3>Mondo – seconda analisi</h3><span>SSEC</span></header>
       <div class="mc-sea-image">
-        <img class="previsioni-frame" src="https://www.ssec.wisc.edu/data/sst/latest_sst.gif" alt="Mondo – seconda analisi" referrerpolicy="no-referrer"
+        <img class="previsioni-frame" loading="lazy" decoding="async" src="https://www.ssec.wisc.edu/data/sst/latest_sst.gif" alt="Mondo – seconda analisi" referrerpolicy="no-referrer"
              (load)="imageLoader = false; seaError3.hidden = true; $any($event.target).hidden = false" (error)="imageLoader = false; seaError3.hidden = false; $any($event.target).hidden = true" (click)="toggleClass($event,'zoomed')">
         <p #seaError3 hidden class="mc-sea-error">Mappa momentaneamente non disponibile. <a href="https://www.ssec.wisc.edu/data/sst/latest_sst.gif" target="_blank" rel="noopener noreferrer">Apri la fonte</a></p>
       </div>
@@ -41,7 +41,7 @@
     <article class="mc-sea-card">
       <header class="mc-sea-card-head"><h3>Media degli ultimi 7 giorni – Europa</h3><span>LaMMA</span></header>
       <div class="mc-sea-image">
-        <img class="previsioni-frame" src="https://www.lamma.rete.toscana.it/previ/ita/sst_msg/msg_ave_7gg.png" alt="Media degli ultimi 7 giorni – Europa" referrerpolicy="no-referrer"
+        <img class="previsioni-frame" loading="lazy" decoding="async" src="https://www.lamma.rete.toscana.it/previ/ita/sst_msg/msg_ave_7gg.png" alt="Media degli ultimi 7 giorni – Europa" referrerpolicy="no-referrer"
              (load)="imageLoader = false; seaError4.hidden = true; $any($event.target).hidden = false" (error)="imageLoader = false; seaError4.hidden = false; $any($event.target).hidden = true" (click)="toggleClass($event,'zoomed')">
         <p #seaError4 hidden class="mc-sea-error">Mappa momentaneamente non disponibile. <a href="https://www.lamma.rete.toscana.it/previ/ita/sst_msg/msg_ave_7gg.png" target="_blank" rel="noopener noreferrer">Apri la fonte</a></p>
       </div>
@@ -53,7 +53,7 @@
     <article class="mc-sea-card">
       <header class="mc-sea-card-head"><h3>Anomalia SST – Europa</h3><span>Meteociel</span></header>
       <div class="mc-sea-image">
-        <img class="previsioni-frame" src="https://www.meteociel.fr/obs/sst/world/sstEurope_anom_{{todayDate}}.png" alt="Anomalia SST – Europa" referrerpolicy="no-referrer"
+        <img class="previsioni-frame" loading="lazy" decoding="async" src="https://www.meteociel.fr/obs/sst/world/sstEurope_anom_{{todayDate}}.png" alt="Anomalia SST – Europa" referrerpolicy="no-referrer"
              (load)="imageLoader = false; seaError5.hidden = true; $any($event.target).hidden = false" (error)="imageLoader = false; seaError5.hidden = false; $any($event.target).hidden = true" (click)="toggleClass($event,'zoomed')">
         <p #seaError5 hidden class="mc-sea-error">Mappa momentaneamente non disponibile. <a href="https://www.meteociel.fr/obs/sst/world/sstEurope_anom_{{todayDate}}.png" target="_blank" rel="noopener noreferrer">Apri la fonte</a></p>
       </div>
@@ -61,7 +61,7 @@
     <article class="mc-sea-card">
       <header class="mc-sea-card-head"><h3>Anomalia SST – Mondo</h3><span>Meteociel</span></header>
       <div class="mc-sea-image">
-        <img class="previsioni-frame" src="https://www.meteociel.fr/cartes_obs/sstMonde_anom.png" alt="Anomalia SST – Mondo" referrerpolicy="no-referrer"
+        <img class="previsioni-frame" loading="lazy" decoding="async" src="https://www.meteociel.fr/cartes_obs/sstMonde_anom.png" alt="Anomalia SST – Mondo" referrerpolicy="no-referrer"
              (load)="imageLoader = false; seaError6.hidden = true; $any($event.target).hidden = false" (error)="imageLoader = false; seaError6.hidden = false; $any($event.target).hidden = true" (click)="toggleClass($event,'zoomed')">
         <p #seaError6 hidden class="mc-sea-error">Mappa momentaneamente non disponibile. <a href="https://www.meteociel.fr/cartes_obs/sstMonde_anom.png" target="_blank" rel="noopener noreferrer">Apri la fonte</a></p>
       </div>
@@ -73,7 +73,7 @@
     <article class="mc-sea-card">
       <header class="mc-sea-card-head"><h3>Anomalia della temperatura superficiale</h3><span>NOAA CPC</span></header>
       <div class="mc-sea-image">
-        <img class="previsioni-no-heigth" src="https://www.cpc.ncep.noaa.gov/products/GODAS/pent_gif/xy/movie.oisst.gif" alt="Anomalia della temperatura superficiale" referrerpolicy="no-referrer"
+        <img class="previsioni-no-heigth" loading="lazy" decoding="async" src="https://www.cpc.ncep.noaa.gov/products/GODAS/pent_gif/xy/movie.oisst.gif" alt="Anomalia della temperatura superficiale" referrerpolicy="no-referrer"
              (load)="imageLoader = false; seaError7.hidden = true; $any($event.target).hidden = false" (error)="imageLoader = false; seaError7.hidden = false; $any($event.target).hidden = true" (click)="toggleClass($event,'zoomed')">
         <p #seaError7 hidden class="mc-sea-error">Mappa momentaneamente non disponibile. <a href="https://www.cpc.ncep.noaa.gov/products/GODAS/pent_gif/xy/movie.oisst.gif" target="_blank" rel="noopener noreferrer">Apri la fonte</a></p>
       </div>
@@ -81,7 +81,7 @@
     <article class="mc-sea-card">
       <header class="mc-sea-card-head"><h3>Anomalia del livello del mare</h3><span>NOAA CPC</span></header>
       <div class="mc-sea-image">
-        <img class="previsioni-no-heigth" src="https://www.cpc.ncep.noaa.gov/products/GODAS/pent_gif/xy/movie.sl.gif" alt="Anomalia del livello del mare" referrerpolicy="no-referrer"
+        <img class="previsioni-no-heigth" loading="lazy" decoding="async" src="https://www.cpc.ncep.noaa.gov/products/GODAS/pent_gif/xy/movie.sl.gif" alt="Anomalia del livello del mare" referrerpolicy="no-referrer"
              (load)="imageLoader = false; seaError8.hidden = true; $any($event.target).hidden = false" (error)="imageLoader = false; seaError8.hidden = false; $any($event.target).hidden = true" (click)="toggleClass($event,'zoomed')">
         <p #seaError8 hidden class="mc-sea-error">Mappa momentaneamente non disponibile. <a href="https://www.cpc.ncep.noaa.gov/products/GODAS/pent_gif/xy/movie.sl.gif" target="_blank" rel="noopener noreferrer">Apri la fonte</a></p>
       </div>
@@ -93,10 +93,11 @@
     <article class="mc-sea-card">
       <header class="mc-sea-card-head"><h3>Andamento climatico SST</h3><span>CEAM / Meteoplanet</span></header>
       <div class="mc-sea-image">
-        <img class="previsioni-frame" src="https://www.meteoplanet.it/view/?url=http://www.ceam.es/ceamet/SST/MAPS/NCEI/TREND/SST-NCEI-Mediterranean-global-daily-trend-deseason.png" alt="Andamento climatico SST" referrerpolicy="no-referrer"
+        <img class="previsioni-frame" loading="lazy" decoding="async" src="https://www.meteoplanet.it/view/?url=http://www.ceam.es/ceamet/SST/MAPS/NCEI/TREND/SST-NCEI-Mediterranean-global-daily-trend-deseason.png" alt="Andamento climatico SST" referrerpolicy="no-referrer"
              (load)="imageLoader = false; seaError9.hidden = true; $any($event.target).hidden = false" (error)="imageLoader = false; seaError9.hidden = false; $any($event.target).hidden = true" (click)="toggleClass($event,'zoomed')">
         <p #seaError9 hidden class="mc-sea-error">Mappa momentaneamente non disponibile. <a href="https://www.meteoplanet.it/view/?url=http://www.ceam.es/ceamet/SST/MAPS/NCEI/TREND/SST-NCEI-Mediterranean-global-daily-trend-deseason.png" target="_blank" rel="noopener noreferrer">Apri la fonte</a></p>
       </div>
     </article>
   </section>
 </section>
+<mc-sea-route-theme></mc-sea-route-theme>

@@ -4,7 +4,7 @@ import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges } from '@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Subscription } from 'rxjs';
 import { provinceDellaRegione, codiceProvinciaItalia, normalizzaRegione } from './province-italia.mapping';
-import { METEONETWORK_STAZIONI, nomeStazioneMeteoNetwork } from '../../shared/sticker-meteo/meteonetwork-stazioni.mapping';
+import { conMappaturaMeteoNetwork, METEONETWORK_STAZIONI, nomeStazioneMeteoNetwork } from '../../shared/sticker-meteo/meteonetwork-stazioni.loader';
 import { provinciaComuneMNW } from './meteonetwork-province.mapping';
 import { StazioneMeteoSticker, StazioniMeteoRisposta } from '../../shared/sticker-meteo/sticker-meteo.model';
 
@@ -242,11 +242,11 @@ export class ItaliaMeteoStazioniComponent
     const usaSnapshot = this.locale && this.usaSnapshotLocale;
     const url = usaSnapshot ? snapshot : this.endpoint;
 
-    this.richiesta = this.http
+    this.richiesta = conMappaturaMeteoNetwork(this.http
       .get<RispostaItaliaMeteo>(
         url,
         { params: usaSnapshot ? undefined : params }
-      )
+      ), this.rete === 'mnw')
       .subscribe({
         next: data => {
           this.caricamentoStazioni = false;

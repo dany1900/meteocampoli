@@ -4,6 +4,15 @@ import {PageErrorComponent} from './page-error/page-error.component';
 
 export const routes: Routes = [
   {path: '', redirectTo: '/dati-attuali', pathMatch: 'full'},
+  // V9.42: rotte autonome prima dei moduli contenitori. URL invariati.
+  {path: 'stazioni-meteo/monitoraggio-mare', pathMatch: 'full', loadComponent: () => import('./stazioni-meteo/monitoraggio-mare/monitoraggio-mare.component').then(m => m.MonitoraggioMareComponent)},
+  {path: 'webcam/immagini', pathMatch: 'full', loadComponent: () => import('./webcam/immagini/immagini.component').then(m => m.ImmaginiComponent)},
+  {path: 'riepilogo/temperature-mare', pathMatch: 'full', loadComponent: () => import('./riepilogo/temperature-mare/temperature-mare.component').then(m => m.TemperatureMareComponent)},
+  {path: 'riepilogo/anomalie', pathMatch: 'full', loadComponent: () => import('./riepilogo/anomalie/anomalie.component').then(m => m.AnomalieComponent)},
+  {path: 'riepilogo/neve-montagna', pathMatch: 'full', loadComponent: () => import('./riepilogo/neve-montagna/neve-montagna.component').then(m => m.NeveMontagnaComponent)},
+  {path: 'dati-attuali/radio-sondaggi', pathMatch: 'full', loadChildren: () => import('./dati-attuali/radio-sondaggi/radio-sondaggi.module').then(m => m.RadioSondaggiModule), data: {title: 'RadioSondaggi - Meteo Campoli'}},
+  {path: 'dati-attuali/incendi', pathMatch: 'full', loadChildren: () => import('./dati-attuali/incendi/incendi.module').then(m => m.IncendiModule), data: {title: 'Mappa Incendi Live - Meteo Campoli'}},
+  {path: 'dati-attuali/qualita-aria', pathMatch: 'full', loadChildren: () => import('./dati-attuali/qualita-aria/qualita-aria.module').then(m => m.QualitaAriaModule), data: {title: 'Qualità Aria - Meteo Campoli'}},
   // tslint:disable-next-line:max-line-length
   {
     path: 'cumulus-site',
@@ -66,7 +75,7 @@ export const routes: Routes = [
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes, {onSameUrlNavigation: 'reload', initialNavigation: 'enabledNonBlocking'})],
+  imports: [RouterModule.forRoot(routes, {onSameUrlNavigation: 'ignore', initialNavigation: 'enabledNonBlocking'})],
   exports: [RouterModule]
 })
 

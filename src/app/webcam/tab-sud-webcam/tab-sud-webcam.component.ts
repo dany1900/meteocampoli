@@ -18,7 +18,7 @@ export class TabSudWebcamComponent implements OnInit {
 
   constructor(private myElement: ElementRef, protected router: Router, public utility: UtiliyService) {
     let paramTab: any;
-    paramTab = this.router.url;
+    paramTab = this.utility.currentTabPath(this.router);
     switch (paramTab) {
       case this.pathCampania:
         this.id = 0;
@@ -36,7 +36,6 @@ export class TabSudWebcamComponent implements OnInit {
         this.id = 0;
         break;
     }
-    this.tabSelectionChanged(this.id);
   }
 
   ngOnInit() {
@@ -45,18 +44,20 @@ export class TabSudWebcamComponent implements OnInit {
   }
 
   tabSelectionChanged(event) {
+    if (event === this.id) { return; }
+    this.id = event;
     if (event === 0) {
       this.utility.titleMatTab = 'WebCam Campania Montagna';
-      this.router.navigate([this.pathCampania]);
+      this.utility.navigateTab(this.router, this.pathCampania);
     } else if (event === 1) {
       this.utility.titleMatTab = 'WebCam Calabria Montagna';
-      this.router.navigate([this.pathCalabria]);
+      this.utility.navigateTab(this.router, this.pathCalabria);
     } else if (event === 2) {
       this.utility.titleMatTab = 'WebCam Puglia Montagna';
-      this.router.navigate([this.pathPuglia]);
+      this.utility.navigateTab(this.router, this.pathPuglia);
     } else if (event === 3) {
       this.utility.titleMatTab = 'WebCam Basilicata Montagna';
-      this.router.navigate([this.pathBasilicata]);
+      this.utility.navigateTab(this.router, this.pathBasilicata);
     }
   }
 }

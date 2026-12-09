@@ -8,7 +8,7 @@ describe('StazioniGeneraliComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [StazioniGeneraliComponent]
+      imports: [StazioniGeneraliComponent]
     })
       .compileComponents();
   }));

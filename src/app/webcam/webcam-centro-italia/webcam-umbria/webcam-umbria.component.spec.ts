@@ -8,7 +8,7 @@ describe('UmbriaComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [WebcamUmbriaComponent]
+      imports: [WebcamUmbriaComponent]
     })
       .compileComponents();
   }));

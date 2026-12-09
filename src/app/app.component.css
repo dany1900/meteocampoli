@@ -1,10 +1,4 @@
-/* METEO CAMPOLI · TELEVIDEO RAI PREMIUM v4
-   v4: recupera le proporzioni VISIVE del Televideo originale (529x430)
-   per evitare il testo schiacciato; sempre 2 card affiancate anche su mobile.
-   Da AGGIUNGERE alla fine del CSS del componente che contiene
-   <div class="bg_clouds"> (es. app.component.css), SENZA cancellare
-   le regole già presenti. Classi isolate: mc-teletext__*.
-   Font Awesome 4 già presente nel sito; nessun TS o pacchetto aggiuntivo. */
+/* METEO CAMPOLI · TELEVIDEO RAI: proporzioni originali 644 x 400. */
 
 .mc-teletext {
   width: 100%;
@@ -102,9 +96,7 @@
   position: relative;
   margin: 0 8px;
   padding: 0;
-  /* La visualizzazione originale era alta 430px su 529px di larghezza.
-     Le immagini Rai 16_9, lasciate a height:auto, appiattiscono i caratteri. */
-  aspect-ratio: 529 / 430;
+  aspect-ratio: auto;
   border: 3px solid rgba(202, 233, 255, .27);
   border-radius: 8px;
   background: rgba(0, 12, 31, .75);
@@ -112,22 +104,22 @@
   box-sizing: border-box;
 }
 
-/* Imponiamo il formato di visualizzazione originale 529x430: non taglia
-   il testo, ma lo riallunga verticalmente come nel Televideo precedente. */
+/* Dimensioni naturali e spazio riservato tramite gli attributi HTML. */
 .mc-teletext .mc-teletext__image {
-  position: absolute !important;
-  inset: 0;
+  position: static !important;
   display: block !important;
   width: 100% !important;
   max-width: none !important;
-  height: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
   border-radius: 3px;
   box-shadow: none !important;
-  object-fit: fill !important;
-  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  aspect-ratio: 644 / 400 !important;
 }
 
 .mc-teletext__card-footer {
@@ -175,7 +167,7 @@
   .mc-teletext__image-wrap {
     margin: 0 4px;
     border-width: 2px;
-    aspect-ratio: 529 / 430;
+    aspect-ratio: auto;
   }
 
   .mc-teletext__card-footer {
@@ -228,3 +220,13 @@
     transform: none;
   }
 }
+
+#mc-sticker-start { display: block; scroll-margin-top: 12px; }
+
+/* v9.44: fixed indicator; no document reflow or initial load animation. */
+#mc-route-start { height: 0; scroll-margin-top: 12px; }
+.mc-nav-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 9999; pointer-events: none; visibility: hidden; overflow: hidden; }
+.mc-nav-progress--active { visibility: visible; }
+.mc-nav-progress--active::after { content: ''; display: block; width: 35%; height: 100%; background: #5de7ff; animation: mc-nav-progress 1s linear infinite; }
+@keyframes mc-nav-progress { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
+@media (prefers-reduced-motion: reduce) { .mc-nav-progress--active::after { width: 100%; animation: none; } }

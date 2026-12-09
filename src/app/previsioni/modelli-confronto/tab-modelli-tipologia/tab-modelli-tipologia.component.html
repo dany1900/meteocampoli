@@ -1,6 +1,6 @@
 <section class="mc-models-types">
-  <h2 class="mc-models-section-title">Mappe previsionali — {{ modello }}</h2>
-  <mat-tab-group class="mc-navigation-tabs mc-models-tabs"
+  <h2 class="mc-models-section-title mc-section-title">Mappe previsionali — {{ modello }}</h2>
+  <mat-tab-group animationDuration="0ms" class="mc-navigation-tabs mc-models-tabs"
                  [selectedIndex]="id" (selectedIndexChange)="tabSelectionChanged($event)">
     <mat-tab label="500Hpa">
       <ng-template matTabContent>

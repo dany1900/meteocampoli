@@ -1,3 +1,5 @@
+import { CommonModule } from '@angular/common';
+import { SharedModule } from '../../shared/shared.module';
 import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { geografiaDpcnLiguria } from '../italia-meteo/liguria-dpcn.mapping';
@@ -10,7 +12,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Subscription, from, of } from 'rxjs';
 import { catchError, timeout, map, mergeMap } from 'rxjs/operators';
-import {METEONETWORK_STAZIONI, nomeStazioneMeteoNetwork, METEONETWORK_PROVINCE_PER_CODICE} from '../../shared/sticker-meteo/meteonetwork-stazioni.mapping';
+import { conMappaturaMeteoNetwork, METEONETWORK_STAZIONI, nomeStazioneMeteoNetwork, METEONETWORK_PROVINCE_PER_CODICE} from '../../shared/sticker-meteo/meteonetwork-stazioni.loader';
 import {
   codiceProvinciaItalia,
   normalizzaRegione,
@@ -35,6 +37,8 @@ interface EsitoGenerali { stazioni: StazioneGenerali[]; errore: string; cacheObs
 interface RispostaMeteoNetwork extends StazioniMeteoRisposta { cacheObsoleta?: boolean; messaggio?: string | null; ultimoFile?: string | null; }
 
 @Component({
+  standalone: true,
+  imports: [CommonModule, SharedModule],
   selector: 'stazioni-generali',
   templateUrl: './stazioni-generali.component.html',
   styleUrls: ['./stazioni-generali.component.css']
@@ -927,7 +931,7 @@ export class StazioniGeneraliComponent implements OnInit, OnDestroy {
       ? this.http.get<RispostaMeteoNetwork>('/assets/data/' + f.snapshot).pipe(
         timeout(5000), catchError(() => remoto()))
       : remoto();
-    return richiesta.pipe(map(r => {
+    return conMappaturaMeteoNetwork(richiesta, f.id === 'mnw').pipe(map(r => {
       if (!r || !Array.isArray(r.stazioni)) throw new Error('Risposta non valida');
       const stazioni = r.stazioni.filter(s => !!s && (!s.tipo || s.tipo === 'meteo'))
         // Le cinque postazioni estere note non appartengono al monitoraggio Italia.

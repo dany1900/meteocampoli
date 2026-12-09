@@ -1,4 +1,9 @@
-import {SharedModule} from '../shared/shared.module';
+import {MatSortModule} from '@angular/material/sort';
+import {MatPaginatorModule} from '@angular/material/paginator';
+import {MatTableModule} from '@angular/material/table';
+import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
+import {MatTabsModule} from '@angular/material/tabs';
+import {TerremotiThemeComponent} from './terremoti-theme.component';
 import {TerremotiItaliaComponent} from './terremoti-italia/terremoti-italia.component';
 import {TerremotiComponent} from './terremoti.component';
 import {NgModule} from '@angular/core';
@@ -11,11 +16,16 @@ import {CommonModule} from '@angular/common';
 @NgModule({
   imports: [
     TerremotiRoutingModule,
-    SharedModule,
+    MatTabsModule,
+    MatProgressSpinnerModule,
+    MatTableModule,
+    MatPaginatorModule,
+    MatSortModule,
     CommonModule
   ],
 
   declarations: [
+    TerremotiThemeComponent,
     TerremotiComponent,
     TerremotiItaliaComponent,
     TerremotiMondoComponent,

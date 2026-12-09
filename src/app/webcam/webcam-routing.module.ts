@@ -1,7 +1,6 @@
 import {NgModule} from '@angular/core';
 import {RouterModule} from '@angular/router';
 import {TabWebcamComponent} from './tab-webcam/tab-webcam.component';
-import {ImmaginiComponent} from './immagini/immagini.component';
 
 
 @NgModule({
@@ -10,10 +9,6 @@ import {ImmaginiComponent} from './immagini/immagini.component';
       {
         path: '',
         children: [
-          {
-            path: 'immagini',
-            component: ImmaginiComponent,
-          },
           {
             path: 'montagna',
             children: [

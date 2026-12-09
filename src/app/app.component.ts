@@ -3,6 +3,8 @@ import {
   Component,
   Inject,
   OnInit,
+  OnDestroy,
+  NgZone,
   PLATFORM_ID
 } from '@angular/core';
 
@@ -11,16 +13,91 @@ import {
   ViewportScroller
 } from '@angular/common';
 
+import {Router, NavigationStart, NavigationEnd, NavigationCancel, NavigationError, RouteConfigLoadStart, RouteConfigLoadEnd, Route} from '@angular/router';
+import {Subscription} from 'rxjs';
 import {SEOService} from './service/seoservice.service';
 import {UtiliyService} from './service/utiliy.service';
 import {DeviceDetectorService} from 'ngx-device-detector';
+import {NavigationWarmupService} from './service/navigation-warmup.service';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
-export class AppComponent implements OnInit {
+export class AppComponent implements OnInit, OnDestroy {
+
+  private navSub?: Subscription;
+  private frame = 0;
+  private lastId = 0;
+  private restoreId: number | null = null;
+  private readonly positions = new Map<number, [number, number]>();
+  private lastPath = '';
+  private oldRestoration: ScrollRestoration = 'auto';
+  private navigating = false;
+  private pendingScroll = false;
+  private pendingUserIntent = false;
+  private scrollDestination: 'title' | 'sticker' = 'title';
+  private initialNavigationCompleted = false;
+  private progressTimer = 0;
+  private activeNavigationId = 0;
+  private navStartedAt = 0;
+  private navTarget = '';
+  private scrollRetries = 0;
+  private debugNavigation = false;
+  private destroyed = false;
+  private readonly routeLoadTimes = new Map<Route, number>();
+
+  private readonly onMenuHint = (event: Event): void => {
+    if ('pointerType' in event && (event as PointerEvent).pointerType !== 'mouse') { return; }
+    const target = event.target as Element | null;
+    const link = target?.closest?.('app-menu a[href], .mc-station-nav a[href]') as HTMLAnchorElement | null;
+    if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) { return; }
+    const url = new URL(link.href, window.location.href);
+    if (url.origin === window.location.origin && !url.hash && this.normalizePath(url.pathname) !== this.lastPath) {
+      this.warmup.hint(url.pathname);
+    }
+  };
+
+  private readonly onMenuLeave = (event: PointerEvent): void => {
+    const from = (event.target as Element | null)?.closest?.('app-menu a[href], .mc-station-nav a[href]');
+    if (!from) { return; }
+    const to = event.relatedTarget as Node | null;
+    if (!(to instanceof Node) || !from.contains(to)) { this.warmup.cancelHint(); }
+  };
+
+  // Capture before the Material tab / RouterLink changes route. A genuine
+  // click remains pending across nested or same-URL Angular navigations.
+  private readonly onNavigationClick = (event: MouseEvent): void => {
+    if (!event.isTrusted || event.defaultPrevented || event.button !== 0 ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    const target = event.target as Element | null;
+    if (!target?.closest) { return; }
+    if (target.closest('[role="tab"], .mc-station-nav a[href]')) {
+      this.requestUserNavigation('title');
+      return;
+    }
+    const link = target.closest('app-menu a[href]') as HTMLAnchorElement | null;
+    if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) { return; }
+    const href = link.getAttribute('href');
+    if (!href || href.startsWith('#')) { return; }
+    const url = new URL(link.href, window.location.href);
+    if (url.origin === window.location.origin && !url.hash &&
+        /^\/(dati-attuali|riepilogo|stazioni-meteo|previsioni|satellite|webcam|terremoti|info|cumulus-site)(\/|$)/.test(url.pathname)) {
+      this.requestUserNavigation('sticker');
+    }
+  };
+
+  private readonly onTabKeydown = (event: KeyboardEvent): void => {
+    const target = event.target as Element | null;
+    if (event.isTrusted && !event.repeat && !event.defaultPrevented &&
+        !event.ctrlKey && !event.metaKey && !event.altKey &&
+        (event.key === 'Enter' || event.key === ' ') && target?.closest?.('[role="tab"]')) {
+      this.requestUserNavigation('title');
+    }
+  };
 
   data: any;
 
@@ -28,30 +105,241 @@ export class AppComponent implements OnInit {
 
   constructor(
     private seo: SEOService,
+    private router: Router,
+    private zone: NgZone,
     private scroll: ViewportScroller,
     public utilityService: UtiliyService,
     private deviceService: DeviceDetectorService,
+    private warmup: NavigationWarmupService,
     @Inject(PLATFORM_ID) private platformId: object
   ) {
   }
 
   ngOnInit(): void {
-
-    // Inizializzazione centralizzata SEO.
-    // Aggiornamento automatico ad ogni navigazione.
-
     this.seo.initialize();
+    if (!isPlatformBrowser(this.platformId)) { return; }
 
-    // Operazioni disponibili soltanto nel browser.
+    try { this.debugNavigation = sessionStorage.getItem('mc-nav-debug') === '1'; } catch { /* optional diagnostics */ }
+    this.oldRestoration = window.history.scrollRestoration;
+    window.history.scrollRestoration = 'manual';
+    this.lastPath = this.normalizePath(this.router.url);
+    this.initialNavigationCompleted = this.router.navigated && !this.router.getCurrentNavigation();
+    this.lastId = this.initialNavigationCompleted ? (window.history.state?.navigationId || 0) : 0;
+    this.isMobile = this.deviceService.isMobile();
 
-    if (isPlatformBrowser(this.platformId)) {
+    this.navSub = this.router.events.subscribe(event => {
+      if (event instanceof RouteConfigLoadStart) {
+        if (this.debugNavigation) { this.routeLoadTimes.set(event.route, performance.now()); }
+      } else if (event instanceof RouteConfigLoadEnd) {
+        if (this.debugNavigation) {
+          const start = this.routeLoadTimes.get(event.route);
+          if (start !== undefined) {
+            console.debug('[Meteo Campoli lazy route]', event.route.path, Math.round(performance.now() - start) + ' ms');
+            this.routeLoadTimes.delete(event.route);
+          }
+        }
+      } else if (event instanceof NavigationStart) {
+        this.navigating = true;
+        this.warmup.cancelHint();
+        this.activeNavigationId = event.id;
+        this.navStartedAt = performance.now();
+        this.navTarget = event.url;
+        this.startProgress();
+        this.cancelScheduledScroll();
+        if (this.lastId) {
+          this.positions.set(this.lastId, this.scroll.getScrollPosition());
+          if (this.positions.size > 100) {
+            const first = this.positions.keys().next();
+            if (!first.done) { this.positions.delete(first.value); }
+          }
+        }
+        if (event.navigationTrigger === 'popstate') {
+          this.restoreId = event.restoredState?.navigationId ?? null;
+          this.pendingUserIntent = false;
+          this.scrollDestination = 'title';
+          this.pendingScroll = false;
+          this.utilityService.setEcowittNavigationPath('');
+        } else if (this.normalizePath(event.url) !== this.lastPath) {
+          this.utilityService.setEcowittNavigationPath('');
+        }
+      } else if (event instanceof NavigationEnd) {
+        this.navigating = false;
+        this.stopProgress();
+        this.logNavigation('end', event.id);
+        this.warmup.markVisited(event.urlAfterRedirects);
+        if (!this.initialNavigationCompleted) { this.warmup.scheduleIdle(); }
+        const path = this.normalizePath(event.urlAfterRedirects);
+        const firstNavigation = !this.initialNavigationCompleted;
+        const changed = path !== this.lastPath;
+        this.initialNavigationCompleted = true;
+        this.lastId = event.id;
+        this.lastPath = path;
+        if (event.urlAfterRedirects.includes('#') && this.restoreId === null) {
+          this.pendingScroll = false;
+          this.pendingUserIntent = false;
+          this.scrollDestination = 'title';
+          return;
+        }
+        // Preserve the click origin; programmatic navigation defaults to the title.
+        // Other direct URLs retain their initial position.
+        if ((!firstNavigation && changed) || (firstNavigation && path.startsWith('/webcam/'))) {
+          this.scrollRetries = 0;
+          this.pendingScroll = true;
+        }
+        this.scheduleScroll();
+      } else if (event instanceof NavigationCancel) {
+        if (event.id !== this.activeNavigationId) { return; }
+        this.navigating = false;
+        this.stopProgress();
+        this.logNavigation('cancel', event.id);
+        // Redirect / nested navigation can immediately start a new navigation.
+        // Retain the request until the final successful NavigationEnd.
+        this.scheduleScroll();
+      } else if (event instanceof NavigationError) {
+        if (event.id !== this.activeNavigationId) { return; }
+        this.navigating = false;
+        this.stopProgress();
+        this.logNavigation('error', event.id);
+        this.pendingScroll = false;
+        this.pendingUserIntent = false;
+        this.scrollDestination = 'title';
+        this.restoreId = null;
+        this.cancelScheduledScroll();
+      }
+    });
 
-      this.scroll.scrollToPosition([0, 570]);
+    this.zone.runOutsideAngular(() => {
+      document.addEventListener('click', this.onNavigationClick, true);
+      document.addEventListener('keydown', this.onTabKeydown, true);
+      document.addEventListener('pointerover', this.onMenuHint, true);
+      document.addEventListener('pointerout', this.onMenuLeave, true);
+      document.addEventListener('focusin', this.onMenuHint, true);
+    });
 
-      this.isMobile = this.deviceService.isMobile();
-
+    if (this.initialNavigationCompleted) {
+      this.warmup.markVisited(this.lastPath);
+      this.warmup.scheduleIdle();
     }
-
+    if (this.initialNavigationCompleted && this.lastPath.startsWith('/webcam/') && !this.router.url.includes('#')) {
+      this.pendingScroll = true;
+      this.scheduleScroll();
+    }
   }
 
+  private normalizePath(url: string): string {
+    return url.split(/[?#]/)[0].replace(/\/$/, '') || '/';
+  }
+
+  private requestUserNavigation(destination: 'title' | 'sticker'): void {
+    this.scrollDestination = destination;
+    this.restoreId = null;
+    this.pendingScroll = true;
+    this.pendingUserIntent = true;
+    this.scrollRetries = 0;
+    // Also covers clicking the tab or menu item already selected.
+    this.scheduleScroll();
+  }
+
+  private cancelScheduledScroll(): void {
+    if (this.frame) { cancelAnimationFrame(this.frame); this.frame = 0; }
+  }
+
+  private scheduleScroll(): void {
+    if (this.navigating || (!this.pendingScroll && this.restoreId === null)) { return; }
+    this.zone.runOutsideAngular(() => {
+      this.cancelScheduledScroll();
+      // Wait until lazy route and Material tab views have been rendered.
+      this.frame = requestAnimationFrame(() => {
+        this.frame = requestAnimationFrame(() => {
+          this.frame = 0;
+          if (this.navigating) { return; }
+          if (this.router.getCurrentNavigation()) { this.scheduleScroll(); return; }
+          if (this.restoreId !== null) {
+            const position = this.positions.get(this.restoreId) || [0, 0];
+            this.restoreId = null;
+            this.pendingScroll = false;
+            this.pendingUserIntent = false;
+            this.scroll.scrollToPosition(position);
+            return;
+          }
+          if (!this.pendingScroll) { return; }
+          const userIntent = this.pendingUserIntent;
+          this.pendingScroll = false;
+          this.pendingUserIntent = false;
+          if (userIntent) {
+            const path = this.normalizePath(this.router.url);
+            // Replay only to the station that actually won the navigation.
+            if (path === '/dati-attuali' || path === '/dati-attuali/stazione-prato') {
+              this.utilityService.setEcowittNavigationPath(path);
+            }
+          }
+          const sticker = this.scrollDestination === 'sticker' ? document.getElementById('mc-sticker-start') : null;
+          const destination = sticker && sticker.getClientRects().length > 0 ? sticker : this.findRouteTitle();
+          if (destination) {
+            if (this.debugNavigation) {
+              console.debug('[Meteo Campoli scroll]', this.scrollDestination, destination.id || destination.className);
+            }
+            this.scrollDestination = 'title';
+            destination.scrollIntoView({behavior: 'instant' as ScrollBehavior, block: 'start', inline: 'nearest'});
+          } else if (++this.scrollRetries <= 8) {
+            // Some lazy views are attached one or more frames after NavigationEnd.
+            this.pendingScroll = true;
+            this.scheduleScroll();
+          } else {
+            this.scrollDestination = 'title';
+            document.getElementById('mc-route-start')?.scrollIntoView({behavior: 'instant' as ScrollBehavior, block: 'start'});
+          }
+
+        });
+      });
+    });
+  }
+
+  private findRouteTitle(): HTMLElement | undefined {
+    const anchor = document.getElementById('mc-route-start');
+    const content = document.getElementById('main-content');
+    if (!anchor || !content) { return undefined; }
+    const headings = Array.from(content.querySelectorAll<HTMLElement>('.header-macro-section, h1, .mc-seo-h1'));
+    return headings.find(heading => (anchor.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0 &&
+      heading.getClientRects().length > 0 && !!heading.textContent?.trim());
+  }
+
+  private startProgress(): void {
+    this.stopProgress();
+    if (!this.initialNavigationCompleted) { return; }
+    this.zone.runOutsideAngular(() => {
+      this.progressTimer = window.setTimeout(() => {
+        if (this.navigating && !this.destroyed) {
+          document.getElementById('mc-nav-progress')?.classList.add('mc-nav-progress--active');
+        }
+      }, 80);
+    });
+  }
+
+  private stopProgress(): void {
+    if (this.progressTimer) { window.clearTimeout(this.progressTimer); this.progressTimer = 0; }
+    document.getElementById('mc-nav-progress')?.classList.remove('mc-nav-progress--active');
+  }
+
+  private logNavigation(status: string, id: number): void {
+    if (this.debugNavigation && this.activeNavigationId === id) {
+      console.debug('[Meteo Campoli navigazione]', status, this.navTarget, Math.round(performance.now() - this.navStartedAt) + ' ms');
+    }
+  }
+
+  ngOnDestroy(): void {
+    this.destroyed = true;
+    this.navSub?.unsubscribe();
+    if (isPlatformBrowser(this.platformId)) {
+      document.removeEventListener('click', this.onNavigationClick, true);
+      document.removeEventListener('keydown', this.onTabKeydown, true);
+      document.removeEventListener('pointerover', this.onMenuHint, true);
+      document.removeEventListener('pointerout', this.onMenuLeave, true);
+      document.removeEventListener('focusin', this.onMenuHint, true);
+      this.stopProgress();
+      this.warmup.destroy();
+      this.cancelScheduledScroll();
+      window.history.scrollRestoration = this.oldRestoration;
+    }
+  }
 }

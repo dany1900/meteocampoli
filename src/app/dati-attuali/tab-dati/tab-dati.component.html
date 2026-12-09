@@ -1,22 +1,13 @@
 <section class="mc-navigation-panel mc-stations-dashboard">
-  <h1 class="header-macro-section">Stazioni Meteo Campoli Appennino</h1>
-  <mat-tab-group class="mc-navigation-tabs mc-stations-tabs"
-                 [selectedIndex]="id"
-                 (selectedIndexChange)="tabSelectionChanged($event)">
-    <mat-tab label="STAZIONE VIA TREO">
-      <ng-template matTabContent>
-        <dati-attuali></dati-attuali>
-      </ng-template>
-    </mat-tab>
-    <mat-tab label="STAZIONE LOCALITÀ PRATO">
-      <ng-template mat-tab-label>
-        STAZIONE LOCALITÀ PRATO &nbsp;
-        <img src="../../assets/img/new.gif" alt="Nuova sezione"
-             class="img-new" width="28" height="11">
-      </ng-template>
-      <ng-template matTabContent>
-        <stazione-prato></stazione-prato>
-      </ng-template>
-    </mat-tab>
-  </mat-tab-group>
+  <h1 class="header-macro-section">{{ id < 2 ? 'Stazioni Meteo Campoli Appennino' : 'Stazione Meteo Campoli Appennino - ' + titles[id] }}</h1>
+  <nav class="mc-station-nav" aria-label="Stazioni meteorologiche locali">
+    <a *ngFor="let path of paths; let i = index" [routerLink]="path"
+       [class.is-active]="id === i" [attr.aria-current]="id === i ? 'page' : null">{{ labels[i] }}</a>
+  </nav>
+  <div class="mc-station-content" [ngSwitch]="id">
+    <dati-attuali *ngSwitchCase="0"></dati-attuali>
+    <stazione-prato *ngSwitchCase="1"></stazione-prato>
+    <mc-stazione-lazio *ngSwitchCase="2" stazione="cicerone"></mc-stazione-lazio>
+    <mc-stazione-lazio *ngSwitchCase="3" stazione="san-pancrazio"></mc-stazione-lazio>
+  </div>
 </section>

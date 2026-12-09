@@ -8,7 +8,7 @@ describe('LazioComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [WebcamLazioComponent]
+      imports: [WebcamLazioComponent]
     })
       .compileComponents();
   }));

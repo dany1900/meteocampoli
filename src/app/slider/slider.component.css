@@ -1,24 +1,14 @@
-/* ============================================================
-   METEO CAMPOLI · SLIDER FUTURISTICO v1.5
-   CSS esclusivo del componente <slider>.
-   Mantiene MDB Carousel, le immagini e il cambio ogni 5 secondi.
-   Nessuna modifica necessaria a styles.css o a TypeScript.
-   ============================================================ */
-
+/* METEO CAMPOLI - Slider Premium Performance v9.5.
+   Controlli nativi, didascalia trasparente, nessuna libreria aggiuntiva. */
 :host {
   display: block;
   position: relative;
-  z-index: 1; /* Il menu Premium ha z-index superiore: dropdown in primo piano */
+  z-index: 1;
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
 }
-
-:host *,
-:host *::before,
-:host *::after {
-  box-sizing: border-box;
-}
+:host *, :host *::before, :host *::after { box-sizing: border-box; }
 
 .mc-slider-shell {
   position: relative;
@@ -26,57 +16,37 @@
   max-width: 1100px;
   margin: 0 auto 20px;
   padding: 8px;
-  border: 1px solid rgba(222, 243, 255, .86);
+  border: 1px solid rgba(222,243,255,.86);
   border-radius: 22px;
-  background:
-    linear-gradient(155deg, rgba(255,255,255,.82), rgba(207,233,255,.24) 51%, rgba(245,251,255,.66)),
-    rgba(235,246,255,.16);
-  box-shadow:
-    0 14px 36px rgba(5,35,86,.23),
-    0 0 0 1px rgba(33,114,199,.08),
-    inset 0 1px 0 rgba(255,255,255,.96);
-  -webkit-backdrop-filter: blur(8px) saturate(115%);
-  backdrop-filter: blur(8px) saturate(115%);
+  background: linear-gradient(155deg,rgba(255,255,255,.82),rgba(207,233,255,.24) 51%,rgba(245,251,255,.66)),rgba(235,246,255,.16);
+  box-shadow: 0 14px 36px rgba(5,35,86,.23),0 0 0 1px rgba(33,114,199,.08),inset 0 1px 0 rgba(255,255,255,.96);
   overflow: visible;
 }
-
 .mc-slider-frame {
+  container-type: inline-size;
   position: relative;
   overflow: hidden;
   border-radius: 16px;
   isolation: isolate;
   background: #10366a;
-  box-shadow: inset 0 0 0 1px rgba(240,251,255,.32);
+  box-shadow: inset 0 0 0 1px rgba(240,251,255,.32),0 10px 28px rgba(4,22,54,.18);
 }
-
+.mc-slider-topline,.mc-slider-bottomline {
+  position: absolute;
+  z-index: 4;
+  height: 2px;
+  pointer-events: none;
+}
 .mc-slider-topline {
-  position: absolute;
-  z-index: 4;
-  top: 0;
-  left: 12%;
-  right: 12%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(183,232,255,.96), transparent);
-  pointer-events: none;
+  top: 0; left: 12%; right: 12%;
+  background: linear-gradient(90deg,transparent,rgba(183,232,255,.96),transparent);
 }
-
 .mc-slider-bottomline {
-  position: absolute;
-  z-index: 4;
-  bottom: 0;
-  left: 25%;
-  right: 25%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(124,209,255,.85), transparent);
-  pointer-events: none;
+  bottom: 0; left: 25%; right: 25%;
+  background: linear-gradient(90deg,transparent,rgba(124,209,255,.85),transparent);
 }
-
 .mc-future-carousel {
   display: block;
-  width: 100%;
-}
-
-.mc-slide {
   position: relative;
   width: 100%;
   aspect-ratio: 950 / 330;
@@ -85,7 +55,11 @@
   overflow: hidden;
   background: #0c2d59;
 }
-
+.mc-slide { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; background: #0c2d59; }
+.mc-slide-previous { z-index: 0; animation: none; }
+.mc-slide-current { z-index: 1; }
+.mc-slide-fade { transition: none !important; animation: mcSlideFade .6s ease both; }
+@keyframes mcSlideFade { from { opacity: 0; } to { opacity: 1; } }
 .mc-slide .img-slider {
   display: block !important;
   width: 100% !important;
@@ -98,189 +72,295 @@
   border-radius: 0 !important;
   object-fit: cover;
   object-position: center center;
-  filter: saturate(1.06) contrast(1.035);
-  transition: transform 7s ease;
-}
-
-.mc-slider-frame:hover .mc-slide .img-slider {
-  transform: scale(1.025);
+  filter: none;
+  transition: none !important;
 }
 
 .mc-slide-shade {
   position: absolute;
   z-index: 1;
   inset: 0;
-  background:
-    linear-gradient(90deg, rgba(4,23,54,.54), rgba(4,23,54,.08) 56%, transparent),
-    linear-gradient(0deg, rgba(3,19,45,.75), transparent 49%);
+  background: linear-gradient(180deg,rgba(6,25,58,.12),transparent 25%),linear-gradient(0deg,rgba(3,19,45,.72),rgba(3,19,45,.32) 24%,transparent 55%);
   pointer-events: none;
 }
-
+/* Titolo e sottotitolo direttamente sulla fotografia, senza riquadro. */
 .mc-slide-caption {
   position: absolute;
   z-index: 2;
-  left: clamp(18px, 3.2vw, 42px);
-  right: 70px;
-  bottom: clamp(18px, 2.7vw, 34px);
+  left: clamp(18px,3.2vw,34px);
+  right: 22px;
+  bottom: 55px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 7px;
-  color: #f3f3f3;
-  text-shadow: 0 2px 12px rgba(1,17,45,.65);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: #e5edf5;
+  text-shadow: 0 2px 6px rgba(7,27,52,.85);
   pointer-events: none;
 }
-
 .mc-slide-kicker {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: clamp(14px, 1.45vw, 20px);
+  font-family: Arial,Helvetica,sans-serif;
+  font-size: clamp(14px,1.25vw,18px);
   font-weight: 700;
-  letter-spacing: 1.5px;
-  color: #d7efff;
+  line-height: 1.15;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  color: #dff4ff;
 }
-
 .mc-status-dot {
   display: inline-block;
   flex: none;
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #9de2ff;
-  box-shadow: 0 0 8px rgba(155,226,255,.7);
+  background: #8fddff;
+  box-shadow: 0 0 0 3px rgba(143,221,255,.16),0 0 8px rgba(143,221,255,.65);
 }
-
 .mc-slide-title {
   font-family: Arial, Helvetica, sans-serif;
-  font-size: clamp(19px, 2.5vw, 34px);
+  font-size: clamp(23px, 2.45vw, 36px);
   font-weight: 700;
-  line-height: 1.16;
-  letter-spacing: -.5px;
-  color: #f3f3f3;
+  line-height: 1.12;
+  letter-spacing: -.4px;
+  color: #e5edf5;
+  text-shadow: 0 2px 5px rgba(0, 15, 35, .75);
 }
 
-/* Componenti generati internamente da MDB Carousel.
-   ::ng-deep è limitato a :host per evitare effetti sugli altri caroselli. */
-:host ::ng-deep .mc-future-carousel .carousel,
-:host ::ng-deep .mc-future-carousel .carousel-inner,
-:host ::ng-deep .mc-future-carousel .carousel-item {
-  border-radius: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
+/* Controlli blu metallizzato, senza backdrop-filter o timer CSS/JS aggiuntivi. */
+.mc-slider-control,.mc-slider-pause,.mc-slider-counter,.mc-slider-auto {
+  font-family: Arial,Helvetica,sans-serif;
+  font-weight: 700;
 }
-
-:host ::ng-deep .mc-future-carousel .carousel-item {
-  overflow: hidden;
-}
-
-:host ::ng-deep .mc-future-carousel .carousel-control-prev,
-:host ::ng-deep .mc-future-carousel .carousel-control-next {
+.mc-slider-control {
+  position: absolute;
+  z-index: 6;
   top: 50%;
-  bottom: auto;
-  width: 38px;
-  height: 46px;
-  margin-top: -23px;
-  opacity: .8;
-  border: 1px solid rgba(236,248,255,.35);
+  transform: translateY(-50%);
+  width: 54px;
+  height: 62px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(178,233,255,.82);
+  border-radius: 18px;
+  background: linear-gradient(180deg,rgba(58,150,212,.92),rgba(19,73,130,.95) 58%,rgba(10,37,74,.98));
+  color: #f2fbff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.16),0 8px 22px rgba(3,23,58,.42),0 0 0 1px rgba(97,198,255,.18);
+  cursor: pointer;
+  transition: none !important;
+}
+.mc-slider-control::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 13px;
+  border: 1px solid rgba(220,246,255,.18);
+  pointer-events: none;
+}
+.mc-slider-prev { left: 14px; }
+.mc-slider-next { right: 14px; }
+.mc-slider-control svg,.mc-slider-pause svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.mc-slider-control:hover,.mc-slider-control:focus-visible {
+  transform: translateY(-50%) scale(1.04);
+  border-color: rgba(214,246,255,.98);
+  background: linear-gradient(180deg,rgba(82,178,235,.98),rgba(26,92,158,.98) 58%,rgba(11,46,89,.99));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.48),0 10px 26px rgba(3,23,58,.54),0 0 18px rgba(115,218,255,.34);
+}
+.mc-slider-toolbar {
+  position: absolute;
+  z-index: 6;
+  top: 12px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 7px;
+  border: 1px solid rgba(177,232,255,.30);
+  border-radius: 16px;
+  background: linear-gradient(180deg,rgba(10,36,69,.78),rgba(7,29,57,.88));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12),0 8px 24px rgba(2,16,44,.32);
+}
+.mc-slider-auto,.mc-slider-pause,.mc-slider-counter {
+  min-height: 34px;
+  border: 1px solid rgba(141,220,255,.86);
   border-radius: 12px;
-  background: rgba(5,36,81,.34);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  transition: opacity .2s ease, background .2s ease;
+  background: linear-gradient(180deg,rgba(53,138,196,.96),rgba(14,62,113,.98) 62%,rgba(8,35,69,.99));
+  color: #eefbff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.24),0 3px 10px rgba(2,16,44,.20);
+  white-space: nowrap;
 }
-
-:host ::ng-deep .mc-future-carousel .carousel-control-prev { left: 12px; }
-:host ::ng-deep .mc-future-carousel .carousel-control-next { right: 12px; }
-
-:host ::ng-deep .mc-future-carousel .carousel-control-prev:hover,
-:host ::ng-deep .mc-future-carousel .carousel-control-next:hover,
-:host ::ng-deep .mc-future-carousel .carousel-control-prev:focus,
-:host ::ng-deep .mc-future-carousel .carousel-control-next:focus {
-  opacity: 1;
-  background: rgba(8,67,133,.78);
+.mc-slider-auto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  font-size: 11px;
+  letter-spacing: .55px;
 }
-
-:host ::ng-deep .mc-future-carousel .carousel-control-prev-icon,
-:host ::ng-deep .mc-future-carousel .carousel-control-next-icon {
-  width: 18px;
-  height: 18px;
-  filter: drop-shadow(0 1px 3px rgba(0,0,0,.4));
+.mc-slider-auto.is-paused {
+  color: #e7eef5;
+  border-color: rgba(187,203,216,.82);
+  background: linear-gradient(180deg,rgba(101,124,145,.92),rgba(49,68,87,.96) 62%,rgba(29,43,58,.98));
 }
-
-:host ::ng-deep .mc-future-carousel .carousel-indicators {
-  z-index: 5;
-  justify-content: flex-end;
-  right: 16px;
-  left: auto;
-  bottom: 9px;
+.mc-slider-pause {
+  position: static;
+  width: auto;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  letter-spacing: .45px;
+  cursor: pointer;
+  transition: none !important;
+}
+.mc-slider-pause svg { width: 20px; height: 20px; }
+.mc-slider-pause .mc-play-symbol { fill: currentColor; stroke: none; }
+.mc-slider-pause:hover,.mc-slider-pause:focus-visible {
+  transform: translateY(-1px);
+  background: linear-gradient(180deg,rgba(79,175,230,.98),rgba(23,82,143,.99) 62%,rgba(10,43,83,.99));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.30),0 6px 15px rgba(2,16,44,.28),0 0 14px rgba(115,218,255,.24);
+}
+.mc-slider-counter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 11px;
+  min-width: 56px;
+  font-size: 12px;
+  letter-spacing: .3px;
+  font-variant-numeric: tabular-nums;
+}
+.mc-slider-indicators {
+  position: absolute;
+  z-index: 6;
+  right: 12px;
+  bottom: 7px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 6px;
+  border: 1px solid rgba(170,229,255,.26);
+  border-radius: 999px;
+  background: linear-gradient(180deg,rgba(9,35,65,.76),rgba(8,29,55,.88));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08),0 4px 16px rgba(2,16,44,.28);
+}
+.mc-slider-indicators button {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  padding: 0;
   margin: 0;
-}
-
-:host ::ng-deep .mc-future-carousel .carousel-indicators [data-mdb-target],
-:host ::ng-deep .mc-future-carousel .carousel-indicators button {
-  width: 7px;
-  height: 7px;
-  margin: 0 3px;
-  border: none;
+  border: 0;
   border-radius: 50%;
-  background: #dcefff;
-  opacity: .45;
+  background: transparent;
+  cursor: pointer;
 }
-
-:host ::ng-deep .mc-future-carousel .carousel-indicators .active {
-  opacity: 1;
-  background: #fff;
-  box-shadow: 0 0 0 3px rgba(178,228,255,.22);
+.mc-slider-indicators button::after {
+  content: '';
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 7px; height: 7px;
+  transform: translate(-50%,-50%);
+  border-radius: 999px;
+  background: rgba(182,229,250,.72);
+  transition: none !important;
 }
-
-@media screen and (max-width: 1025px)
-and (orientation: portrait) {
-  .mc-slider-shell {
-    padding: 5px;
-    margin-bottom: 14px;
-    border-radius: 15px;
-  }
-  .mc-slider-frame { border-radius: 11px; }
-  .mc-slide {
-    aspect-ratio: 16 / 8;
-    min-height: 155px;
-    max-height: none;
-  }
-  .mc-slide-caption { left: 14px; right: 52px; bottom: 14px; gap: 5px; }
-  .mc-slide-kicker { font-size: 25px; letter-spacing: .65px; }
-  .mc-slide-title { font-size: 20px; }
-  :host ::ng-deep .mc-future-carousel .carousel-control-prev,
-  :host ::ng-deep .mc-future-carousel .carousel-control-next {
-    width: 26px;
-    height: 35px;
-    margin-top: -17px;
-    border-radius: 9px;
-  }
-  :host ::ng-deep .mc-future-carousel .carousel-control-prev { left: 6px; }
-  :host ::ng-deep .mc-future-carousel .carousel-control-next { right: 6px; }
-  :host ::ng-deep .mc-future-carousel .carousel-indicators { right: 10px; bottom: 5px; }
+.mc-slider-indicators button:hover::after { background: #ecfbff; }
+.mc-slider-indicators button.active::after {
+  width: 16px;
+  background: #ecfbff;
+  box-shadow: 0 0 0 2px rgba(134,223,255,.24),0 0 8px rgba(134,223,255,.40);
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .mc-slide .img-slider,
-  :host ::ng-deep .mc-future-carousel .carousel-control-prev,
-  :host ::ng-deep .mc-future-carousel .carousel-control-next { transition: none !important; }
-  .mc-slider-frame:hover .mc-slide .img-slider { transform: none; }
+.mc-slider-progress {
+  position: absolute;
+  z-index: 6;
+  left: 0; right: 0; bottom: 0;
+  height: 4px;
+  background: rgba(15,47,85,.44);
+  pointer-events: none;
 }
-
-/* PREMIUM 1.7 · Fotogramma REALE della cascata delle Gole del Lacerno.
-   Nessuno stiramento, nessun riempimento artificiale o sfocato.
-   L'originale è più alto del riquadro panoramico: la vista viene ritagliata
-   verticalmente con object-fit: cover, mantenendo invariata la proporzione. */
-.mc-slide--lacerno {
-  background: #152d2b;
+.mc-slider-progress-fill {
+  display: block;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg,#1f8fe0,#8defff);
+  transition: none !important;
+  transform: scaleX(0);
+  transform-origin: left center;
 }
-
+.mc-slider-control:focus-visible,.mc-slider-indicators button:focus-visible,.mc-slider-pause:focus-visible {
+  outline: 2px solid #d5f2ff;
+  outline-offset: 3px;
+}
+.mc-slide--lacerno { background: #152d2b; }
 .mc-slide--lacerno > .img-slider {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
   object-position: center 58% !important;
+}
+
+/* Touch target indipendenti dalla dimensione visiva dei puntini. */
+.mc-slider-control,.mc-slider-pause,.mc-slider-indicators button { touch-action: manipulation; }
+.mc-slide,.mc-slider-progress-fill,.mc-slider-indicators button,.mc-slider-indicators button::after { transition: none !important; }
+.mc-slider-indicators button { flex: 0 0 auto; }
+.mc-slider-indicators button::after { pointer-events: none; }
+.mc-slider-control:focus-visible,.mc-slider-pause:focus-visible,.mc-slider-indicators button:focus-visible { outline-offset: -3px; }
+@media screen and (max-width: 1025px) and (orientation: portrait) {
+  .mc-slider-shell { padding: 5px; margin-bottom: 14px; border-radius: 15px; }
+  .mc-slider-frame { border-radius: 11px; }
+  .mc-future-carousel { aspect-ratio: 16 / 8; min-height: 155px; max-height: none; }
+  .mc-slide-caption { left: 18px; right: 18px; bottom: 68px; gap: 5px; }
+  .mc-slide-kicker { font-size: 20px; letter-spacing: .45px; }
+  .mc-slide-title { font-size: 30px; line-height: 1.12; }
+  .mc-slider-control { width: 70px; height: 70px; border-radius: 18px; top: 45%; }
+  .mc-slider-control::before { inset: 4px; border-radius: 13px; }
+  .mc-slider-control svg { width: 36px; height: 36px; }
+  .mc-slider-prev { left: 10px; }
+  .mc-slider-next { right: 10px; }
+  .mc-slider-toolbar { top: 9px; right: 9px; gap: 6px; padding: 5px; border-radius: 15px; max-width: calc(100% - 18px); }
+  .mc-slider-auto,.mc-slider-pause,.mc-slider-counter { min-height: 52px; border-radius: 13px; }
+  .mc-slider-auto { padding: 0 12px; font-size: 16px; }
+  .mc-slider-pause { padding: 0 13px; gap: 7px; font-size: 16px; }
+  .mc-slider-pause svg { width: 26px; height: 26px; }
+  .mc-slider-counter { min-width: 62px; padding: 0 12px; font-size: 16px; }
+  .mc-slider-indicators { right: 8px; bottom: 5px; gap: 0; padding: 2px 4px; width: min(424px, calc(100% - 16px)); display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .mc-slider-indicators button { width: 100%; height: 52px; min-width: 0; }
+  .mc-slider-indicators button::after { width: 12px; height: 12px; }
+  .mc-slider-indicators button.active::after { width: 24px; }
+  .mc-slider-progress { height: 4px; }
+}
+/* Per viewport realmente stretti: niente sovrapposizioni fra comandi e testo. */
+@container (max-width: 480px) {
+  .mc-future-carousel { min-height: 235px; }
+  .mc-slider-control { width: 48px; height: 48px; top: 43%; }
+  .mc-slider-control svg { width: 29px; height: 29px; }
+  .mc-slider-auto,.mc-slider-pause,.mc-slider-counter { min-height: 44px; font-size: 14px; padding: 0 8px; }
+  .mc-slider-pause svg { width: 22px; height: 22px; }
+  .mc-slide-caption { bottom: 58px; }
+  .mc-slide-kicker { font-size: 15px; }
+  .mc-slide-title { font-size: 23px; }
+  .mc-slider-indicators button { height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mc-slide-fade { transition: none !important; animation: none; }
+  .mc-slide .img-slider,.mc-slider-control,.mc-slider-pause,.mc-slider-indicators button::after { transition: none !important; }
+  .mc-slider-frame:hover .mc-slide .img-slider { transform: none; }
+  .mc-slider-progress { display: none; }
 }

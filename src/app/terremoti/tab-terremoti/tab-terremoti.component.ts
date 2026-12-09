@@ -17,7 +17,7 @@ export class TabTerremotiComponent implements OnInit {
 
   constructor(private seo: SEOService, private myElement: ElementRef, protected router: Router, public utility: UtiliyService) {
     let paramTab: any;
-    paramTab = this.router.url;
+    paramTab = this.utility.currentTabPath(this.router);
     switch (paramTab) {
       case this.pathItalia:
         this.id = 0;
@@ -45,11 +45,11 @@ export class TabTerremotiComponent implements OnInit {
 
   tabSelectionChanged(event) {
     if (event === 0) {
-      this.router.navigate([this.pathItalia]);
+      this.utility.navigateTab(this.router, this.pathItalia);
     } else if (event === 1) {
-      this.router.navigate([this.pathMondo]);
+      this.utility.navigateTab(this.router, this.pathMondo);
     } else if (event === 2) {
-      this.router.navigate([this.pathInformazioni]);
+      this.utility.navigateTab(this.router, this.pathInformazioni);
     }
   }
 }

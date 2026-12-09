@@ -18,7 +18,7 @@ export class TabSudStazioniComponent implements OnInit {
 
   constructor(private myElement: ElementRef, protected router: Router, public utility: UtiliyService) {
     let paramTab: any;
-    paramTab = this.router.url;
+    paramTab = this.utility.currentTabPath(this.router);
     switch (paramTab) {
       case this.pathCampania:
         this.id = 0;
@@ -36,7 +36,6 @@ export class TabSudStazioniComponent implements OnInit {
         this.id = 0;
         break;
     }
-    this.tabSelectionChanged(this.id);
   }
 
   ngOnInit() {
@@ -45,18 +44,20 @@ export class TabSudStazioniComponent implements OnInit {
   }
 
   tabSelectionChanged(event) {
+    if (event === this.id) { return; }
+    this.id = event;
     if (event === 0) {
       this.utility.titleMatTab = 'Stazioni Meteo Campania ';
-      this.router.navigate([this.pathCampania]);
+      this.utility.navigateTab(this.router, this.pathCampania);
     } else if (event === 1) {
       this.utility.titleMatTab = 'Stazioni Meteo Calabria ';
-      this.router.navigate([this.pathCalabria]);
+      this.utility.navigateTab(this.router, this.pathCalabria);
     } else if (event === 2) {
       this.utility.titleMatTab = 'Stazioni Meteo Puglia ';
-      this.router.navigate([this.pathPuglia]);
+      this.utility.navigateTab(this.router, this.pathPuglia);
     } else if (event === 3) {
       this.utility.titleMatTab = 'Stazioni Meteo Basilicata ';
-      this.router.navigate([this.pathBasilicata]);
+      this.utility.navigateTab(this.router, this.pathBasilicata);
     }
   }
 }

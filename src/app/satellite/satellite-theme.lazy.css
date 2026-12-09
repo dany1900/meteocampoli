@@ -1,0 +1,327 @@
+.mc-sat-dashboard {
+  --sat-bg: #14283d;
+  --sat-section-bg: #10283e;
+  --sat-card-bg: #091d30;
+  --sat-title-bg: #204960;
+  --sat-border: #648da7;
+  --sat-accent: #9ce4ff;
+  --sat-text: #e4f3fc;
+  --sat-font-title: 34px;
+  --sat-font-subtitle: 21px;
+  --sat-font-section: 26px;
+  --sat-font-card-title: 25px;
+  --sat-font-note: 19px;
+  --sat-font-source: 17px;
+  --sat-font-error: 22px;
+  --sat-gap: 12px;
+  --sat-padding: 7px;
+  --sat-radius: 9px;
+  width: 96%;
+  max-width: 1440px;
+  min-width: 0;
+  margin: 18px auto;
+  padding: var(--sat-padding);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sat-gap);
+  color: var(--sat-text);
+  background: linear-gradient(165deg, #203d54, #14283d 40%, #102337);
+  border: 1px solid var(--sat-border);
+  border-top: 2px solid #83d9ff;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,20,40,.25), inset 0 1px 0 rgba(150,224,255,.10);
+}
+.mc-sat-dashboard .mc-sat-header {
+  padding: 14px 8px;
+  text-align: center;
+  background: linear-gradient(180deg,#24475e,#152d43);
+  border: 1px solid var(--sat-border);
+  border-radius: var(--sat-radius);
+}
+.mc-sat-dashboard .mc-sat-header h2 {
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #f0faff !important;
+  font-size: var(--sat-font-title) !important;
+  font-weight: 700 !important;
+  font-style: normal !important;
+  line-height: 1.15;
+}
+.mc-sat-dashboard .mc-sat-header p {
+  margin: 7px 0 0;
+  color: #b6d8ec;
+  font-size: var(--sat-font-subtitle);
+  line-height: 1.3;
+}
+.mc-sat-dashboard .mc-sat-note {
+  margin: 0;
+  padding: 8px 10px;
+  font-size: var(--sat-font-note);
+  color: var(--sat-accent);
+  text-align: center;
+  font-weight: 600;
+  background: #203b51;
+  border: 1px solid #416780;
+  border-radius: 5px;
+}
+.mc-sat-dashboard .mc-sat-section,
+.mc-sat-dashboard .mc-sat-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.mc-sat-dashboard .mc-sat-section {
+  gap: var(--sat-gap);
+  padding: var(--sat-padding);
+  background: var(--sat-section-bg);
+  border: 1px solid #416780;
+  border-radius: var(--sat-radius);
+}
+.mc-sat-dashboard .mc-sat-card {
+  gap: 4px;
+  margin: 0;
+  padding: 4px;
+  background: var(--sat-card-bg);
+  border: 1px solid var(--sat-border);
+  border-radius: 7px;
+}
+html body .mc-sat-dashboard .mc-sat-card .title-micro-section {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+  margin: 0 0 4px !important;
+  padding: 10px 6px !important;
+  color: var(--sat-text) !important;
+  font-size: var(--sat-font-card-title) !important;
+  font-weight: 700 !important;
+  font-style: normal !important;
+  text-align: center;
+  line-height: 1.2;
+  background: linear-gradient(180deg,#28536d,#1a3b52) !important;
+  border: 1px solid #507b95 !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  overflow-wrap: anywhere;
+}
+html body .mc-sat-dashboard satellite .title-micro-section:empty { display: none !important; }
+.mc-sat-dashboard satellite {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  color: var(--sat-text);
+  background: transparent;
+}
+.mc-sat-dashboard satellite .center {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box;
+  background: transparent !important;
+}
+html body .mc-sat-dashboard satellite img:not(.zoomed) {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  box-sizing: border-box;
+  object-fit: contain;
+  border: 0 !important;
+  border-radius: 4px !important;
+  background: #091d30 !important;
+  color: #ffe4a3 !important;
+  cursor: zoom-in;
+}
+html body .mc-sat-dashboard .mc-sat-interactive {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 420px !important;
+  max-height: none !important;
+  aspect-ratio: 4 / 3;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  box-sizing: border-box;
+  zoom: 1 !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+  background: #091d30 !important;
+}
+html body .mc-sat-dashboard iframe[src*="eumetnet-web-site-radar-animator"] { height: 1195px !important; }
+html body .mc-sat-dashboard iframe[src*="sardegna-clima.it/google_earth/mappe/webmaps.php"] { height: 1000px !important; }
+.mc-sat-dashboard .mc-sat-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 5px 8px;
+  color: var(--sat-accent);
+  font-size: var(--sat-font-source);
+  font-weight: 600;
+  line-height: 1.25;
+  background: #203b51;
+  border-radius: 3px;
+}
+.mc-sat-dashboard .mc-sat-footer a { color: var(--sat-accent) !important; text-decoration: none; }
+.mc-sat-dashboard .mc-sat-footer a:hover { color: #fff !important; text-decoration: underline; }
+html body .mc-sat-dashboard :is(.mc-sat-unavailable,.mc-sat-loading,.satellite-unavailable,.satellite-error,.image-unavailable) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100px;
+  box-sizing: border-box;
+  padding: 20px 10px;
+  color: #ffe4a3 !important;
+  font-size: var(--sat-font-error) !important;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.4;
+  background: #203344 !important;
+  border: 1px dashed #aa9566;
+  border-radius: 5px;
+}
+html body .mc-sat-dashboard .mc-sat-loading { color: var(--sat-accent) !important; border-color: var(--sat-border); }
+html body .mc-sat-dashboard :is(.mc-sat-unavailable,.satellite-unavailable,.satellite-error,.image-unavailable) :is(p,span,strong) { color: inherit !important; }
+@media only screen and (max-width: 1025px) and (orientation: portrait) {.mc-sat-dashboard {
+    --sat-font-title: 38px;
+    --sat-font-subtitle: 27px;
+    --sat-font-section: 32px;
+    --sat-font-card-title: 30px;
+    --sat-font-note: 25px;
+    --sat-font-source: 22px;
+    --sat-font-error: 27px;
+    --sat-gap: 9px;
+    --sat-padding: 5px;
+    --sat-radius: 7px;
+    width: 98%;
+    margin: 12px auto;
+  }.mc-sat-dashboard .mc-sat-card { padding: 3px; }.mc-sat-dashboard .mc-sat-header { padding: 10px 5px; }html body .mc-sat-dashboard .mc-sat-interactive { aspect-ratio: 4 / 4.5; min-height: 350px !important; }.mc-sat-dashboard .mc-sat-footer { padding: 5px 6px; }}
+@media screen and (max-width: 480px) {.mc-sat-dashboard {
+    --sat-font-title: 24px;
+    --sat-font-subtitle: 16px;
+    --sat-font-section: 21px;
+    --sat-font-card-title: 20px;
+    --sat-font-note: 16px;
+    --sat-font-source: 14px;
+    --sat-font-error: 18px;
+    --sat-gap: 7px;
+    --sat-padding: 3px;
+  }}
+html body .mc-sat-dashboard .mc-sat-card satellite img:is(.radar-zoomed, .radar-zoomed-centro, .radar-zoomed-nord, .radar-meteonetwork):not(.zoomed) {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  zoom: 1 !important;
+  transform: none !important;
+  -webkit-transform: none !important;
+  scale: none !important;
+  margin: 0 auto !important;
+  object-fit: contain;
+}
+.mc-sat-dashboard .mc-sat-interactive.mc-sat-eumetnet {
+  aspect-ratio: auto;
+  height: 1195px !important;
+}
+.mc-sat-dashboard .mc-sat-interactive.mc-sat-sardegna-rete {
+  aspect-ratio: auto;
+  height: 1000px !important;
+}
+@media (max-width: 1025px) and (orientation: portrait) {html body .mc-sat-dashboard {
+    --sat-font-title:var(--mc-mobile-title); --sat-font-section:var(--mc-mobile-section);
+    --sat-font-subtitle:var(--mc-mobile-body); --sat-font-card-title:var(--mc-mobile-label);
+    --sat-font-note:var(--mc-mobile-note); --sat-font-source:var(--mc-mobile-note); --sat-font-error:var(--mc-mobile-body);
+  }}
+html body .mc-navigation-panel.mc-satellite-hud {
+  display:block !important; width:98% !important; max-width:1440px !important;
+  min-width:0; box-sizing:border-box; margin:18px auto 36px !important;
+  padding:8px !important; color:#e4f3fc;
+  background:linear-gradient(165deg,#203d54,#14283d 40%,#102337) !important;
+  border:1px solid #648da7 !important; border-top:2px solid #83d9ff !important;
+  border-radius:12px !important; box-shadow:0 5px 15px #00142840 !important;
+}
+html body .mc-navigation-panel.mc-satellite-hud > h1.header-macro-section.header-macro-section.header-macro-section {
+  width:96% !important; margin:0 auto !important; box-shadow:none !important;
+  border-radius:9px 9px 0 0 !important;
+}
+html body .mc-navigation-panel.mc-satellite-hud > .mc-navigation-tabs.mc-navigation-tabs {
+  display:flex !important; width:100% !important; max-width:none !important;
+  min-width:0; box-sizing:border-box; margin:0 !important; padding:0 !important;
+  background:transparent !important; border:0 !important; box-shadow:none !important;
+}
+html body .mc-navigation-panel.mc-satellite-hud > .mc-navigation-tabs.mc-navigation-tabs > :is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header) {
+  width:100% !important; max-width:none !important; box-sizing:border-box;
+  margin:0 0 12px !important;
+}
+html body .mc-satellite-hud .mc-sat-dashboard {
+  width:100% !important; max-width:none !important; margin:0 auto !important;
+  background:transparent !important; border:0 !important; box-shadow:none !important;
+}
+html body .mc-satellite-hud .mc-sat-dashboard .mc-sat-header {
+  background:transparent !important; border:0 !important; box-shadow:none !important;
+  text-align:left; padding:12px 10px 6px;
+}
+html body .mc-satellite-hud .mc-sat-dashboard .mc-sat-header h2 {
+  text-align:left !important; background:transparent !important; border:0 !important;
+  box-shadow:none !important; color:#fff !important;
+}
+html body .mc-satellite-hud .mc-sat-dashboard .mc-sat-header p {
+  text-align:left !important; color:#bcd8e9 !important;
+}
+html body .mc-satellite-hud .mc-sat-dashboard .mc-sat-note {
+  background:#1c4058 !important; border-color:#6496b3 !important; color:#d5efff !important;
+}
+@media (max-width:1025px) and (orientation:portrait) {html body .mc-navigation-panel.mc-satellite-hud {padding:5px !important;}html body .mc-satellite-hud .mc-sat-dashboard .mc-sat-header {padding:10px 6px 5px;}}
+@media (max-width:600px) {html body .mc-navigation-panel.mc-satellite-hud {padding:4px !important;margin:12px auto 24px !important;}}
+html body .mc-navigation-panel.mc-satellite-hud > h1.header-macro-section.header-macro-section.header-macro-section:has(+ .mc-navigation-tabs) {
+  width:100% !important; max-width:none !important; margin:0 !important;
+  border-radius:9px 9px 0 0 !important;
+}
+html body .mc-navigation-panel.mc-satellite-hud > .mc-navigation-tabs.mc-navigation-tabs {
+  margin:0 !important; padding:0 !important;
+}
+html body .mc-navigation-panel.mc-satellite-hud > .mc-navigation-tabs.mc-navigation-tabs > :is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header) {
+  margin:0 0 10px !important; border-radius:0 0 8px 8px !important;
+}
+html body .mc-satellite-hud .mc-sat-dashboard .mc-sat-note {
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  margin:0 !important; padding:5px 4px !important;
+  background:transparent !important; border:0 !important; box-shadow:none !important;
+  color:#cee3f0 !important; font-weight:400 !important;
+  font-size:var(--sat-font-note) !important; line-height:1.35;
+}
+html body .mc-satellite-hud .mc-sat-note-clean svg {
+  width:1.15em; height:1.15em; flex:0 0 1.15em; color:#9ce4ff;
+}
+html body .mc-satellite-hud .mc-sat-note-clean span {font:inherit !important; color:inherit !important;}
+html body .mc-satellite-hud .mc-sat-dashboard .mc-sat-section {
+  background:transparent !important; border:0 !important; box-shadow:none !important;
+  padding:0 !important;
+}
+@media (max-width:1025px) and (orientation:portrait) {html body .mc-satellite-hud .mc-sat-dashboard .mc-sat-note {padding:6px 3px !important; gap:6px;}}
+@media (max-width:480px) {html body .mc-satellite-hud .mc-sat-dashboard .mc-sat-note {padding:4px 2px !important; gap:4px;}}
+@media (max-width:1025px) and (orientation:portrait) {html body .mc-sat-dashboard .mc-sat-card {padding:2px!important;}}
+/* V9.16: restore late shared theme cascade for this section. */
+html body .mc-sat-dashboard .mc-sat-card .title-micro-section {
+  background:var(--mc-steel-summary) !important;
+  border-color:var(--mc-steel-line) !important;
+  box-shadow:var(--mc-steel-glow) !important;
+}

@@ -1,0 +1,74 @@
+/* Meteo Campoli v9.12: regole dedicate, estratte da meteo-theme.css. */
+html body .mc-navigation-panel.mc-webcam-dashboard {
+  display:block !important;
+  width:98% !important; max-width:1440px !important; min-width:0;
+  box-sizing:border-box;
+  margin:18px auto 36px !important; padding:8px !important;
+  background:linear-gradient(165deg,#203d54,#14283d 40%,#102337) !important;
+  color:#e4f3fc !important;
+  border:1px solid #648da7 !important; border-top:2px solid #83d9ff !important;
+  border-radius:12px !important; box-shadow:0 5px 15px #00142840 !important;
+}
+
+html body .mc-webcam-dashboard > .header-macro-section {
+  width:100% !important; max-width:none !important; box-sizing:border-box;
+  margin:0 0 8px !important; padding:14px 8px !important; box-shadow:none !important;
+}
+
+html body .mc-webcam-dashboard > .mc-navigation-help {
+  width:100% !important; box-sizing:border-box; margin:0 !important;
+  padding:12px 6px !important; text-align:center;
+  color:#c4deef !important; font-size:clamp(17px,2vw,24px) !important;
+  line-height:1.4; background:transparent !important;
+}
+
+html body .mc-webcam-dashboard > .mc-webcam-tabs {
+  display:flex !important; width:100% !important; max-width:none !important; min-width:0;
+  box-sizing:border-box; margin:0 !important; padding:0 !important;
+  background:transparent !important; border:0 !important; box-shadow:none !important;
+}
+
+html body .mc-webcam-dashboard > .mc-webcam-tabs > :is(.mat-tab-header,.mat-mdc-tab-header) {
+  width:100% !important; max-width:none !important; box-sizing:border-box;
+  margin:0 0 12px !important; padding:5px !important;
+  background:#10283e !important; border:1px solid #648da7 !important;
+  border-radius:7px !important; box-shadow:none !important;
+}
+
+html body .mc-webcam-dashboard > .mc-webcam-tabs > :is(.mat-tab-header,.mat-mdc-tab-header) :is(.mat-tab-label,.mat-mdc-tab) {
+  flex:1 1 0 !important; width:auto !important; min-width:0 !important;
+  min-height:48px; height:auto !important; padding:8px 4px !important;
+}
+
+html body .mc-webcam-dashboard > .mc-webcam-tabs > :is(.mat-tab-header,.mat-mdc-tab-header) :is(.mat-tab-label-content,.mdc-tab__text-label) {
+  white-space:normal !important; text-align:center; line-height:1.25;
+  font-size:clamp(13px,1.8vw,22px) !important;
+}
+
+html body .mc-webcam-dashboard > .mc-webcam-tabs > :is(.mat-tab-body-wrapper,.mat-mdc-tab-body-wrapper) {
+  width:100% !important; min-width:0; background:transparent !important;
+}
+
+html body .mc-webcam-dashboard :is(tab-centro-webcam,webcam-limitrofe,tab-nord-webcam,tab-sud-webcam,tab-isole-webcam) {
+  display:block !important; width:100% !important; max-width:none !important;
+  min-width:0; margin:0 !important; box-sizing:border-box;
+}
+
+html body .mc-webcam-dashboard :is(tab-centro-webcam,webcam-limitrofe,tab-nord-webcam,tab-sud-webcam,tab-isole-webcam) > br:first-child {display:none;}
+
+@media (max-width:1025px) and (orientation:portrait) {
+html body .mc-navigation-panel.mc-webcam-dashboard {padding:5px !important;}
+}
+
+@media (max-width:600px) {
+html body .mc-navigation-panel.mc-webcam-dashboard {padding:4px !important; margin:12px auto 24px !important;}
+html body .mc-webcam-dashboard > .mc-navigation-help {font-size:15px !important; padding:8px 3px !important;}
+html body .mc-webcam-dashboard > .mc-webcam-tabs > :is(.mat-tab-header,.mat-mdc-tab-header) {padding:3px !important; margin-bottom:7px !important;}
+html body .mc-webcam-dashboard > .mc-webcam-tabs > :is(.mat-tab-header,.mat-mdc-tab-header) :is(.mat-tab-label,.mat-mdc-tab) {min-height:44px; padding:6px 2px !important;}
+html body .mc-webcam-dashboard > .mc-webcam-tabs > :is(.mat-tab-header,.mat-mdc-tab-header) :is(.mat-tab-label-content,.mdc-tab__text-label) {font-size:clamp(10px,2.6vw,15px) !important;}
+}
+
+@media (max-width:1025px) and (orientation:portrait) {
+html body .wc-shell.wc-shell .wc-control :is(input[type=search],select) {font-size:clamp(18px,3.4vw,32px)!important;min-height:48px;}
+html body .wc-shell.wc-shell .wc-controls .wc-check {font-size:clamp(17px,3.1vw,28px)!important;}
+}

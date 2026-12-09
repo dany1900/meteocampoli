@@ -8,7 +8,7 @@ describe('LimitrofeComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [WebCamLimitrofeComponent]
+      imports: [WebCamLimitrofeComponent]
     })
       .compileComponents();
   }));

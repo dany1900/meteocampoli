@@ -32,7 +32,7 @@ export class TabWebcamComponent implements OnInit, OnChanges {
   isSud: boolean;
 
   constructor(private myElement: ElementRef, protected router: Router, public utility: UtiliyService) {
-    this.paramTab = this.router.url;
+    this.paramTab = this.utility.currentTabPath(this.router);
     if (this.paramTab === this.pathNordOvest || this.paramTab === this.pathNordEst || this.paramTab === this.pathEmiliaRomagna) {
       this.isNord = true;
       switch (this.paramTab) {
@@ -140,7 +140,6 @@ export class TabWebcamComponent implements OnInit, OnChanges {
           break;
       }
     }
-    this.router.navigate([this.pathGlobale]);
   }
 
   ngOnInit() {
@@ -152,18 +151,20 @@ export class TabWebcamComponent implements OnInit, OnChanges {
   }
 
   tabSelectionChanged(event) {
+    if (event === this.id) { return; }
+    this.id = event;
     if (event === 0) {
-      this.router.navigate([this.pathMontagnaLazio]);
+      this.utility.navigateTab(this.router, this.pathMontagnaLazio);
     } else if (event === 1) {
-      this.router.navigate([this.pathLimitrofe]);
+      this.utility.navigateTab(this.router, this.pathLimitrofe);
     } else if (event === 2) {
-      this.router.navigate([this.pathNordEst]);
+      this.utility.navigateTab(this.router, this.pathNordEst);
       this.isNord = false;
     } else if (event === 3) {
-      this.router.navigate([this.pathCampania]);
+      this.utility.navigateTab(this.router, this.pathCampania);
       this.isSud = false;
     } else if (event === 4) {
-      this.router.navigate([this.pathSardegna]);
+      this.utility.navigateTab(this.router, this.pathSardegna);
       this.isSud = false;
     }
   }

@@ -1,12 +1,12 @@
 
 <section
-  class="msf-panel"
+  class="msf-panel mc-panel"
   *ngIf="fonti.length"
   aria-label="Fonti dei dati meteorologici">
 
   <!-- TITOLO -->
 
-  <div class="msf-heading">
+  <div class="msf-heading mc-panel-title">
 
     <svg
       viewBox="0 0 24 24"
@@ -33,7 +33,7 @@
   <div class="msf-grid">
 
     <a
-      class="msf-source"
+      class="msf-source mc-panel-secondary"
       *ngFor="let fonte of fonti; trackBy: trackFonte"
       [href]="fonte.url"
       target="_blank"
@@ -106,7 +106,7 @@
   <!-- INFORMAZIONI -->
 
   <div
-    class="msf-info"
+    class="msf-info mc-panel-secondary"
     *ngIf="descrizione">
 
     <svg

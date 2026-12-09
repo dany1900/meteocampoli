@@ -1,6 +1,10 @@
+import { CommonModule } from '@angular/common';
+import { WebcamDashboardComponent } from '../../../shared/webcam-dashboard/webcam-dashboard.component';
 import { Component } from '@angular/core';
 
 @Component({
+  standalone: true,
+  imports: [CommonModule, WebcamDashboardComponent],
   selector: 'webcam-nord-ovest',
   templateUrl: './webcam-nord-ovest.component.html',
   styleUrls: ['./webcam-nord-ovest.component.css']

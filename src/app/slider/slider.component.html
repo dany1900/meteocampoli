@@ -1,373 +1,48 @@
-
-<!-- =====================================================
-     METEO CAMPOLI - SLIDER FUTURISTICO v1.8
-
-     Compatibilità Angular Universal / SSR / Prerendering
-
-     Browser:
-     - MDB Carousel
-     - 8 immagini
-     - Animazione fade
-     - Rotazione automatica ogni 5000 ms
-
-     Server:
-     - Prima immagine panoramica statica
-     - Nessun componente MDB inizializzato
-     - Nessun timer ricorrente
-     - Immagine e testi disponibili nell'HTML
-     ===================================================== -->
-
-<section class="mc-slider-shell"
-         aria-label="Panorami di Campoli Appennino">
-
+<section class="mc-slider-shell" aria-label="Panorami di Campoli Appennino" aria-roledescription="Carosello"
+         (mouseenter)="setHover(true)" (mouseleave)="setHover(false)"
+         (focusin)="setFocus(true)" (focusout)="setFocus(false)">
   <div class="mc-slider-frame">
+    <div class="mc-slider-topline" aria-hidden="true"></div>
+    <div class="mc-future-carousel">
+      <ng-container *ngFor="let slide of slides; let i = index; trackBy: trackSlide">
+        <div *ngIf="i === activeIndex || i === previousIndex"
+             class="mc-slide" role="group" aria-roledescription="Diapositiva" [attr.aria-label]="(i + 1) + ' di ' + slides.length" [class.mc-slide--lacerno]="slide.lacerno"
+             [class.mc-slide-current]="i === activeIndex"
+             [class.mc-slide-previous]="i === previousIndex"
+             [class.mc-slide-fade]="i === activeIndex && previousIndex !== -1"
+             [attr.aria-hidden]="i === activeIndex ? null : 'true'">
+          <img [attr.sizes]="imageSizes" [attr.srcset]="slide.srcset || null" [src]="slide.src" class="img-slider" [alt]="slide.alt"
 
-    <div class="mc-slider-topline"
-         aria-hidden="true"></div>
 
-    <!-- =================================================
-         CAROSELLO COMPLETO - SOLO BROWSER
-         ================================================= -->
-
-    <mdb-carousel
-      *ngIf="isBrowser; else sliderStatico"
-      class="mc-future-carousel"
-      [controls]="true"
-      [animation]="'fade'"
-      [interval]="carouselInterval">
-
-      <!-- PRIMA SLIDE - CAMPOLI VERDE -->
-
-      <mdb-carousel-item>
-
-        <div class="mc-slide">
-
-          <img
-            src="/assets/img/campoli-verde-min.jpg"
-            class="img-slider"
-            alt="Panorama verde di Campoli Appennino"
-            width="950"
-            height="330"
-            fetchpriority="high">
-
-          <div class="mc-slide-shade"
-               aria-hidden="true"></div>
-
+               [attr.width]="slide.width" [attr.height]="slide.height"
+               [attr.fetchpriority]="i === 0 ? 'high' : null" [attr.decoding]="i === 0 ? null : 'async'">
+          <div class="mc-slide-shade" aria-hidden="true"></div>
           <div class="mc-slide-caption">
-
-            <span class="mc-slide-kicker">
-              <span class="mc-status-dot"></span>
-              PAESAGGI · CAMPOLI APPENNINO
-            </span>
-
-            <span class="mc-slide-title">
-              La natura di Campoli
-            </span>
-
+            <span class="mc-slide-kicker"><span class="mc-status-dot" aria-hidden="true"></span>{{ slide.kicker }}</span>
+            <span class="mc-slide-title">{{ slide.title }}</span>
           </div>
-
         </div>
-
-      </mdb-carousel-item>
-
-      <!-- SECONDA SLIDE - CAMPOLI INNEVATA -->
-
-      <mdb-carousel-item>
-
-        <div class="mc-slide">
-
-          <img
-            src="/assets/img/campoli-neve-min.jpg"
-            loading="lazy"
-            class="img-slider"
-            alt="Campoli Appennino con la neve"
-            width="950"
-            height="330">
-
-          <div class="mc-slide-shade"
-               aria-hidden="true"></div>
-
-          <div class="mc-slide-caption">
-
-            <span class="mc-slide-kicker">
-              <span class="mc-status-dot"></span>
-              INVERNO · CAMPOLI APPENNINO
-            </span>
-
-            <span class="mc-slide-title">
-              Campoli sotto la neve
-            </span>
-
-          </div>
-
-        </div>
-
-      </mdb-carousel-item>
-
-      <!-- TERZA SLIDE - RIFUGIO INNEVATO -->
-
-      <mdb-carousel-item>
-
-        <div class="mc-slide">
-
-          <img
-            src="/assets/img/rifugio-neve-vicino.png"
-            loading="lazy"
-            class="img-slider"
-            alt="Rifugio tra gli alberi innevati e le montagne"
-            width="1080"
-            height="608">
-
-          <div class="mc-slide-shade"
-               aria-hidden="true"></div>
-
-          <div class="mc-slide-caption">
-
-            <span class="mc-slide-kicker">
-              <span class="mc-status-dot"></span>
-              INVERNO · PAESAGGI INNEVATI
-            </span>
-
-            <span class="mc-slide-title">
-              Il rifugio sotto la neve
-            </span>
-
-          </div>
-
-        </div>
-
-      </mdb-carousel-item>
-
-      <!-- QUARTA SLIDE - DOLINA -->
-
-      <mdb-carousel-item>
-
-        <div class="mc-slide">
-
-          <img
-            src="/assets/img/dolina-alto-min.jpg"
-            loading="lazy"
-            class="img-slider"
-            alt="Panorama della dolina dall'alto"
-            width="950"
-            height="330">
-
-          <div class="mc-slide-shade"
-               aria-hidden="true"></div>
-
-          <div class="mc-slide-caption">
-
-            <span class="mc-slide-kicker">
-              <span class="mc-status-dot"></span>
-              TERRITORIO · PANORAMI
-            </span>
-
-            <span class="mc-slide-title">
-              La dolina dall'alto
-            </span>
-
-          </div>
-
-        </div>
-
-      </mdb-carousel-item>
-
-      <!-- QUINTA SLIDE - TARTUFI -->
-
-      <mdb-carousel-item>
-
-        <div class="mc-slide">
-
-          <img
-            src="/assets/img/tartufi-min.jpg"
-            loading="lazy"
-            class="img-slider"
-            alt="Tartufi del territorio di Campoli Appennino"
-            width="950"
-            height="330">
-
-          <div class="mc-slide-shade"
-               aria-hidden="true"></div>
-
-          <div class="mc-slide-caption">
-
-            <span class="mc-slide-kicker">
-              <span class="mc-status-dot"></span>
-              TERRITORIO · TRADIZIONI
-            </span>
-
-            <span class="mc-slide-title">
-              I tesori del territorio
-            </span>
-
-          </div>
-
-        </div>
-
-      </mdb-carousel-item>
-
-      <!-- SESTA SLIDE - CAMPOLI NOTTURNA -->
-
-      <mdb-carousel-item>
-
-        <div class="mc-slide">
-
-          <img
-            src="/assets/img/campoli-notturna-2.png"
-            loading="lazy"
-            class="img-slider"
-            alt="Panorama notturno di Campoli Appennino con il borgo illuminato"
-            width="950"
-            height="678">
-
-          <div class="mc-slide-shade"
-               aria-hidden="true"></div>
-
-          <div class="mc-slide-caption">
-
-            <span class="mc-slide-kicker">
-              <span class="mc-status-dot"></span>
-              NOTTE · CAMPOLI APPENNINO
-            </span>
-
-            <span class="mc-slide-title">
-              Il borgo illuminato sotto la luna
-            </span>
-
-          </div>
-
-        </div>
-
-      </mdb-carousel-item>
-
-      <!-- SETTIMA SLIDE - BIG BENCH -->
-
-      <mdb-carousel-item>
-
-        <div class="mc-slide">
-
-          <img
-            src="/assets/img/big-bench-panoramica.png"
-            class="img-slider"
-            loading="lazy"
-            alt="Big Bench verde affacciata sul panorama della valle e delle montagne"
-            width="2048"
-            height="682">
-
-          <div class="mc-slide-shade"
-               aria-hidden="true"></div>
-
-          <div class="mc-slide-caption">
-
-            <span class="mc-slide-kicker">
-              <span class="mc-status-dot"></span>
-              TERRITORIO · PANORAMI
-            </span>
-
-            <span class="mc-slide-title">
-              La Big Bench panoramica
-            </span>
-
-          </div>
-
-        </div>
-
-      </mdb-carousel-item>
-
-      <!-- OTTAVA SLIDE - GOLE DEL LACERNO -->
-
-      <mdb-carousel-item>
-
-        <div class="mc-slide mc-slide--lacerno">
-
-          <img
-            src="/assets/img/lacerno-cascata-reale.jpg"
-            class="img-slider"
-            loading="lazy"
-            alt="Cascata del Cuccetto dell’Inferno tra le pareti rocciose delle Gole del Lacerno"
-            width="950"
-            height="330">
-
-          <div class="mc-slide-shade"
-               aria-hidden="true"></div>
-
-          <div class="mc-slide-caption">
-
-            <span class="mc-slide-kicker">
-              <span class="mc-status-dot"></span>
-              NATURA · GOLE DEL LACERNO
-            </span>
-
-            <span class="mc-slide-title">
-              La cascata del Cuccetto dell’Inferno
-            </span>
-
-          </div>
-
-        </div>
-
-      </mdb-carousel-item>
-
-    </mdb-carousel>
-
-    <!-- =================================================
-         FALLBACK STATICO - SSR / PRERENDERING
-
-         Non contiene componenti MDB e non avvia timer.
-         Mantiene la struttura grafica della prima slide.
-         ================================================= -->
-
-    <ng-template #sliderStatico>
-
-      <div class="mc-future-carousel mc-slider-static">
-
-        <div class="carousel slide">
-
-          <div class="carousel-inner">
-
-            <div class="carousel-item active">
-
-              <div class="mc-slide">
-
-                <img
-                  src="/assets/img/campoli-verde-min.jpg"
-                  class="img-slider"
-                  alt="Panorama verde di Campoli Appennino"
-                  width="950"
-                  height="330"
-                  fetchpriority="high">
-
-                <div class="mc-slide-shade"
-                     aria-hidden="true"></div>
-
-                <div class="mc-slide-caption">
-
-                  <span class="mc-slide-kicker">
-                    <span class="mc-status-dot"></span>
-                    PAESAGGI · CAMPOLI APPENNINO
-                  </span>
-
-                  <span class="mc-slide-title">
-                    La natura di Campoli
-                  </span>
-
-                </div>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
+      </ng-container>
+      <div class="mc-slider-toolbar" role="group" aria-label="Controlli della rotazione">
+        <span class="mc-slider-auto" [class.is-paused]="paused">{{ paused ? 'STOP' : 'AUTO' }}</span>
+        <button type="button" class="mc-slider-pause" [attr.aria-label]="paused ? 'Riprendi rotazione' : 'Sospendi rotazione'" (click)="togglePause()">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path *ngIf="paused" d="M7 4L21 12L7 20Z" class="mc-play-symbol"/>
+            <path *ngIf="!paused" d="M8 5V19M16 5V19"/>
+          </svg>
+          <span>{{ paused ? 'PLAY' : 'PAUSA' }}</span>
+        </button>
+        <span class="mc-slider-counter" [attr.aria-label]="'Immagine ' + (activeIndex + 1) + ' di ' + slides.length" role="group">{{ activeIndex + 1 }} / {{ slides.length }}</span>
       </div>
-
-    </ng-template>
-
-    <div class="mc-slider-bottomline"
-         aria-hidden="true"></div>
-
+      <button type="button" class="mc-slider-control mc-slider-prev" aria-label="Immagine precedente" (click)="select(activeIndex - 1)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 3L7 12L16 21"/></svg></button>
+      <button type="button" class="mc-slider-control mc-slider-next" aria-label="Immagine successiva" (click)="select(activeIndex + 1)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3L17 12L8 21"/></svg></button>
+      <div class="mc-slider-indicators" role="group" aria-label="Seleziona fotografia">
+        <button type="button" *ngFor="let slide of slides; let i = index; trackBy: trackSlide"
+                [class.active]="i === activeIndex" [attr.aria-current]="i === activeIndex ? 'true' : null"
+                [attr.aria-label]="'Mostra immagine ' + (i + 1) + ': ' + slide.title" (click)="select(i)"></button>
+      </div>
+      <div class="mc-slider-progress" aria-hidden="true"><span class="mc-slider-progress-fill"></span></div>
+    </div>
+    <div class="mc-slider-bottomline" aria-hidden="true"></div>
   </div>
-
 </section>

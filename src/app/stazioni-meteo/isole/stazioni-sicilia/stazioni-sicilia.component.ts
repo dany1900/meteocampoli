@@ -1,3 +1,5 @@
+import { CommonModule } from '@angular/common';
+import { SharedModule } from '../../../shared/shared.module';
 import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, OnInit, OnDestroy } from '@angular/core';
@@ -8,7 +10,7 @@ import { catchError, map, switchMap } from 'rxjs/operators';
 import { SEOService } from '../../../service/seoservice.service';
 import { UtiliyService } from '../../../service/utiliy.service';
 import { StazioneMeteoSticker, StazioniMeteoRisposta } from '../../../shared/sticker-meteo/sticker-meteo.model';
-import { METEONETWORK_STAZIONI, nomeStazioneMeteoNetwork } from '../../../shared/sticker-meteo/meteonetwork-stazioni.mapping';
+import { conMappaturaMeteoNetwork, METEONETWORK_STAZIONI, nomeStazioneMeteoNetwork } from '../../../shared/sticker-meteo/meteonetwork-stazioni.loader';
 import { provinciaComuneMNW } from '../../italia-meteo/meteonetwork-province.mapping';
 import { codiceProvinciaItalia, provinceDellaRegione } from '../../italia-meteo/province-italia.mapping';
 
@@ -24,6 +26,8 @@ interface Risposta extends StazioniMeteoRisposta { errore?: string; messaggio?: 
 interface Esito { stazioni: Stazione[]; errore: string; messaggio: string; }
 
 @Component({
+  standalone: true,
+  imports: [CommonModule, SharedModule],
   selector: 'stazioni-sicilia',
   templateUrl: './stazioni-sicilia.component.html',
   styleUrls: ['./stazioni-sicilia.component.css']
@@ -142,7 +146,7 @@ export class StazioniSiciliaComponent implements OnInit, OnDestroy {
         });
       }))
       : richiesta();
-    return risposta$.pipe(map(r => {
+    return conMappaturaMeteoNetwork(risposta$, rete === 'mnw').pipe(map(r => {
       if (!r || !Array.isArray(r.stazioni)) throw new Error('Risposta non valida');
       if (r.errore && !r.stazioni.length) throw new Error(r.errore);
       const stazioni = r.stazioni.filter(s => !!s && (!s.tipo || s.tipo === 'meteo'))

@@ -28,7 +28,7 @@ export class TabModelliConfrontoComponent implements OnInit {
 
   constructor(private myElement: ElementRef, protected router: Router, public utility: UtiliyService) {
     let paramTab: any;
-    paramTab = this.router.url;
+    paramTab = this.utility.currentTabPath(this.router);
     switch (paramTab) {
       case this.pathGFS500Hpa:
         this.utility.titleMatTab = 'GFS Temperature 500Hpa - Modelli Meteo ';
@@ -81,41 +81,41 @@ export class TabModelliConfrontoComponent implements OnInit {
   tabSelectionChanged(event, paramTab?: string) {
     if (event === 0 && !paramTab) {
       this.utility.titleMatTab = 'Previsione Modelli Meteo - GFS 500Hpa';
-      this.router.navigate([this.pathGFS500Hpa]);
+      this.utility.navigateTab(this.router, this.pathGFS500Hpa);
     } else if (event === 1 && !paramTab) {
       this.utility.titleMatTab = 'Previsione Modelli Meteo - ECMWF 500Hpa';
-      this.router.navigate([this.pathECMWF500Hpa]);
+      this.utility.navigateTab(this.router, this.pathECMWF500Hpa);
     } else if (event === 2 && !paramTab) {
       this.utility.titleMatTab = 'Previsione Modelli Meteo - GEM 500Hpa';
-      this.router.navigate([this.pathGEM500Hpa]);
+      this.utility.navigateTab(this.router, this.pathGEM500Hpa);
     }
     if (event === 0 && this.path === this.pathGFS500Hpa) {
       this.utility.titleMatTab = 'Previsione Modelli Meteo - GFS 500Hpa';
-      this.router.navigate([this.pathGFS500Hpa]);
+      this.utility.navigateTab(this.router, this.pathGFS500Hpa);
     } else if (event === 0 && this.path === this.pathGFS850Hpa) {
       this.utility.titleMatTab = 'Previsione Modelli Meteo - ECMWF 500Hpa';
-      this.router.navigate([this.pathGFS850Hpa]);
+      this.utility.navigateTab(this.router, this.pathGFS850Hpa);
     } else if (event === 0 && this.path === this.pathGFSPrecipitazioni) {
       this.utility.titleMatTab = 'Previsione Modelli Meteo - GEM 500Hpa';
-      this.router.navigate([this.pathGFSPrecipitazioni]);
+      this.utility.navigateTab(this.router, this.pathGFSPrecipitazioni);
     }  if (event === 1 && this.path === this.pathGFS850Hpa) {
       this.utility.titleMatTab = 'Previsione Modelli Meteo - GFS 850Hpa';
-      this.router.navigate([this.pathGFS850Hpa]);
+      this.utility.navigateTab(this.router, this.pathGFS850Hpa);
     } else if (event === 1 && this.path === this.pathECMWF850Hpa) {
       this.utility.titleMatTab = 'Previsione Modelli Meteo - ECMWF 850Hpa';
-      this.router.navigate([this.pathECMWF850Hpa]);
+      this.utility.navigateTab(this.router, this.pathECMWF850Hpa);
     } else if (event === 1 && this.path === this.pathGEM850Hpa) {
       this.utility.titleMatTab = 'Previsione Modelli Meteo - GEM 850Hpa';
-      this.router.navigate([this.pathGEM850Hpa]);
+      this.utility.navigateTab(this.router, this.pathGEM850Hpa);
     } if (event === 2 && this.path === this.pathGFSPrecipitazioni) {
       this.utility.titleMatTab = 'Previsione Modelli Meteo - GFS Precipitazioni';
-      this.router.navigate([this.pathGFSPrecipitazioni]);
+      this.utility.navigateTab(this.router, this.pathGFSPrecipitazioni);
     } else if (event === 2 && this.path === this.pathECMWFPrecipitazioni) {
       this.utility.titleMatTab = 'Previsione Modelli Meteo - ECMWF Precipitazioni';
-      this.router.navigate([this.pathECMWFPrecipitazioni]);
+      this.utility.navigateTab(this.router, this.pathECMWFPrecipitazioni);
     } else if (event === 2 && this.path === this.pathGEMPrecipitazioni) {
       this.utility.titleMatTab = 'Previsione Modelli Meteo - GEM Precipitazioni';
-      this.router.navigate([this.pathGEMPrecipitazioni]);
+      this.utility.navigateTab(this.router, this.pathGEMPrecipitazioni);
     }
   }
 }

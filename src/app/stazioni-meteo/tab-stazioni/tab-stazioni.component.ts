@@ -39,7 +39,7 @@ export class TabStazioniComponent implements OnInit, OnChanges, OnDestroy {
     private myElement: ElementRef,
     public utility: UtiliyService
   ) {
-    this.sincronizzaTab(this.router.url);
+    this.sincronizzaTab(this.utility.currentTabPath(this.router));
   }
 
   private get configurazioneTab(): Array<{ path: string; id: number; titolo: string }> {
@@ -87,7 +87,7 @@ export class TabStazioniComponent implements OnInit, OnChanges, OnDestroy {
       this.sincronizzaTab(event.urlAfterRedirects);
     });
 
-    if (!this.sincronizzaTab(this.router.url)) {
+    if (!this.sincronizzaTab(this.utility.currentTabPath(this.router))) {
       this.sincronizzaTab(this.pathGenerale);
       this.router.navigateByUrl(this.pathGenerale, { replaceUrl: true });
     }

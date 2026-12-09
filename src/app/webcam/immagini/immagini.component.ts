@@ -1,17 +1,18 @@
-import {Component, OnInit} from '@angular/core';
-import {SEOService} from '../../service/seoservice.service';
-import {MatDialog, MatDialogConfig} from '@angular/material/dialog';
-import {ModalComponent} from '../../modal/modal.component';
-import {DeviceDetectorService} from 'ngx-device-detector';
-import {UtiliyService} from '../../service/utiliy.service';
+import { CommonModule } from '@angular/common';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MeteoUiModule } from '../../shared/meteo-ui/meteo-ui.module';
+import { Component, OnInit } from '@angular/core';
+import { SEOService } from '../../service/seoservice.service';
+import { UtiliyService } from '../../service/utiliy.service';
 
 @Component({
   selector: 'immagini',
+  standalone: true,
+  imports: [CommonModule, MatProgressSpinnerModule, MeteoUiModule],
   templateUrl: './immagini.component.html',
   styleUrls: ['./immagini.component.css']
 })
 export class ImmaginiComponent implements OnInit {
-
   imageLoader = true;
   title: string;
   description: string;
@@ -19,8 +20,7 @@ export class ImmaginiComponent implements OnInit {
   ogUrl: string;
   ogImage: string;
 
-
-  constructor(private seo: SEOService, public matDialog: MatDialog, private deviceService: DeviceDetectorService, public utilityService: UtiliyService) {
+  constructor(private seo: SEOService, public utilityService: UtiliyService) {
     this.title = 'Immagini di Campoli Appennino - Foto e Panorami';
     this.description = 'Galleria fotografica di Campoli Appennino: dolina, neve, panorami degli Appennini e immagini del canyon del Lacerno.';
     this.keywords = 'immagini meteo campoli, immagini campoli, immagini stazioni meteo campoli, meteo campoli images, immagini e webcam meteo campoli, webcam meteo campoli';
@@ -31,25 +31,15 @@ export class ImmaginiComponent implements OnInit {
     this.seo.setCanonicalURL();
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.utilityService.scrollToSpecifyPosition();
   }
 
-  openModal(url: string) {
-    if (!this.deviceService.isMobile()) {
-      const dialogConfig = new MatDialogConfig();
-      dialogConfig.id = 'modal-component';
-      dialogConfig.width = '95%';
-      dialogConfig.height = '100%';
-      dialogConfig.data = url;
-      // dialogConfig.maxHeight = '100vh';
-      dialogConfig.maxWidth = 'none';
-      dialogConfig.panelClass = 'full-screen-modal';
-      dialogConfig.autoFocus = true;
-      this.matDialog.open(ModalComponent, dialogConfig);
-    } else {
-      window.location.href = url;
+  vaiAllaSezione(id: string): void {
+    if (typeof document === 'undefined') { return; }
+    const sezione = document.getElementById('mc-gallery-' + id);
+    if (sezione) {
+      sezione.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
-
 }

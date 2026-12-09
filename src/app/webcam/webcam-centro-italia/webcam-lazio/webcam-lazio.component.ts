@@ -1,3 +1,6 @@
+import { CommonModule } from '@angular/common';
+import { WebcamDashboardComponent } from '../../../shared/webcam-dashboard/webcam-dashboard.component';
+import { WebcamComponent } from '../../webcam.component';
 import { Component, OnInit } from '@angular/core';
 import { SEOService } from '../../../service/seoservice.service';
 import { Router } from '@angular/router';
@@ -7,6 +10,8 @@ import { WebcamDashboardItem } from '../../../shared/webcam-dashboard/webcam-das
 type ProvinciaLazio = '' | 'FR' | 'RM' | 'RI' | 'LT' | 'VT';
 
 @Component({
+  standalone: true,
+  imports: [CommonModule, WebcamDashboardComponent, WebcamComponent],
   selector: 'webcam-lazio',
   templateUrl: './webcam-lazio.html',
   styleUrls: ['./webcam-lazio.css']

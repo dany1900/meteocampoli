@@ -1,60 +1,34 @@
-import {Component, OnInit} from '@angular/core';
-import {Router} from '@angular/router';
+import {Component, OnInit, OnDestroy} from '@angular/core';
+import {ActivatedRoute, Router, NavigationEnd} from '@angular/router';
+import {Subject} from 'rxjs';
+import {filter, takeUntil} from 'rxjs/operators';
 import {UtiliyService} from '../../service/utiliy.service';
-
-
-@Component({
-  selector: 'tab-dati',
-  templateUrl: './tab-dati.component.html',
-  styleUrls: ['./tab-dati.component.css']
-})
-export class TabDatiComponent implements OnInit {
-
-  id: number;
-  pathStazioneTreo = '/dati-attuali';
-  pathStazionePrato = '/dati-attuali/stazione-prato';
-  paramTab: string;
-  pathGlobale: string;
-
-  constructor(private router: Router, public utility: UtiliyService) {
-    this.paramTab = this.router.url;
-    switch (this.paramTab) {
-      case this.pathStazioneTreo:
-        this.id = 0;
-        this.pathGlobale = this.pathStazioneTreo;
-        this.utility.titleMatTab = 'Stazione Meteo Via treo - Monitoraggio Meteo';
-        break;
-      case this.pathStazionePrato:
-        this.id = 1;
-        this.pathGlobale = this.pathStazionePrato;
-        this.utility.titleMatTab = 'Stazione Meteo Loc Prato - Monitoraggio Meteo';
-        break;
-      default:
-        this.pathGlobale = this.pathStazioneTreo;
-        this.utility.titleMatTab = 'Stazione Meteo Via treo - Monitoraggio Meteo';
-        this.id = 0;
-        break;
-    }
-    this.router.navigate([this.pathGlobale]);
+@Component({selector: 'tab-dati', templateUrl: './tab-dati.component.html', styleUrls: ['./tab-dati.component.css']})
+export class TabDatiComponent implements OnInit, OnDestroy {
+  id = 0;
+  readonly paths = ['/dati-attuali', '/dati-attuali/stazione-prato', '/dati-attuali/cicerone', '/dati-attuali/san-pancrazio'];
+  readonly titles = ['Via Treo', 'Località Prato', 'Cicerone', 'San Pancrazio'];
+  readonly labels = ['VIA TREO', 'LOCALITÀ PRATO', 'CICERONE', 'S. PANCRAZIO'];
+  private destroy$ = new Subject<void>();
+  constructor(private router: Router, public utility: UtiliyService, private route: ActivatedRoute) {
+    const child = this.route.snapshot.routeConfig?.path || '';
+    this.impostaIndice(child ? '/dati-attuali/' + child : '/dati-attuali');
   }
-
-  ngOnInit() {
+  ngOnInit(): void {
+    this.router.events.pipe(filter(e => e instanceof NavigationEnd), takeUntil(this.destroy$)).subscribe(() => this.sincronizza());
   }
-
-  tabSelectionChanged(event) {
-    if (event === 0) {
-      this.router.navigate([this.pathStazioneTreo]);
-    } else if (event === 1) {
-      this.router.navigate([this.pathStazionePrato]);
-    }
+  private sincronizza(): void {
+    const path = this.router.url.split(/[?#]/)[0].replace(/\/$/, '');
+    this.impostaIndice(path);
   }
-
-
-  tabSelectionTabs(event) {
-    if (event === 0) {
-      this.router.navigate([this.pathStazioneTreo]);
-    } else if (event === 1) {
-      this.router.navigate([this.pathStazionePrato]);
-    }
+  private impostaIndice(path: string): void {
+    const index = this.paths.indexOf(path);
+    this.id = index < 0 ? 0 : index;
+    this.utility.titleMatTab = 'Stazione Meteo ' + this.titles[this.id] + ' - Monitoraggio Meteo';
   }
+  tabSelectionChanged(event: number): void {
+    if (this.paths[event] && event !== this.id) this.router.navigateByUrl(this.paths[event]);
+  }
+  tabSelectionTabs(event: number): void { this.tabSelectionChanged(event); }
+  ngOnDestroy(): void { this.destroy$.next(); this.destroy$.complete(); }
 }

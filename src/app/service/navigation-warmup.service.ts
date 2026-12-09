@@ -1,0 +1,95 @@
+import {Inject, Injectable, NgZone, PLATFORM_ID} from '@angular/core';
+import {isPlatformBrowser} from '@angular/common';
+import {Route, Router} from '@angular/router';
+
+/** Warm up code only: no route activation, HTTP meteo requests or SSR work. */
+@Injectable({providedIn: 'root'})
+export class NavigationWarmupService {
+  private readonly browser: boolean;
+  private readonly warmed = new Set<Route>();
+  private timer = 0;
+  private idleTimer = 0;
+  private inFlight = false;
+  private attempts = 0;
+  private candidate = '';
+  private stopped = false;
+  private idleHandle = 0;
+
+  constructor(private router: Router, private zone: NgZone, @Inject(PLATFORM_ID) platformId: object) {
+    this.browser = isPlatformBrowser(platformId);
+  }
+
+  private connectionAllowsPrefetch(idle: boolean): boolean {
+    if (!this.browser || this.stopped || document.hidden || !navigator.onLine) { return false; }
+    const connection = (navigator as Navigator & {connection?: {saveData?: boolean; effectiveType?: string}}).connection;
+    if (connection?.saveData || (connection?.effectiveType && connection.effectiveType !== '4g')) { return false; }
+    // Without a network signal, only explicit hover/focus is used.
+    return !idle || connection?.effectiveType === '4g';
+  }
+
+  private routeFor(path: string): Route | undefined {
+    const clean = path.split(/[?#]/)[0].replace(/^\/+|\/+$/g, '');
+    return this.router.config.find(route => !!route.path && (route.loadChildren || route.loadComponent) &&
+      (clean === route.path || (route.pathMatch !== 'full' && clean.startsWith(route.path + '/'))));
+  }
+
+  hint(path: string): void {
+    if (!this.browser || path === this.candidate) { return; }
+    this.cancelHint();
+    this.candidate = path;
+    this.zone.runOutsideAngular(() => {
+      this.timer = window.setTimeout(() => { this.timer = 0; this.warm(path, false); }, 140);
+    });
+  }
+
+  cancelHint(): void {
+    if (!this.browser) { return; }
+    if (this.timer) { window.clearTimeout(this.timer); }
+    this.timer = 0;
+    this.candidate = '';
+  }
+
+  /** A single small shell, well after initial render; never preload all modules. */
+  scheduleIdle(): void {
+    if (!this.browser || this.idleTimer) { return; }
+    this.zone.runOutsideAngular(() => {
+      this.idleTimer = window.setTimeout(() => {
+        this.idleTimer = 0;
+        if (typeof window.requestIdleCallback === 'function') {
+          this.idleHandle = window.requestIdleCallback(() => { this.idleHandle = 0; this.warm('/stazioni-meteo/generale', true); });
+        } else {
+          this.warm('/stazioni-meteo/generale', true);
+        }
+      }, 9000);
+    });
+  }
+
+  markVisited(path: string): void {
+    const route = this.routeFor(path);
+    if (route) { this.warmed.add(route); }
+  }
+
+  private warm(path: string, idle: boolean): void {
+    if (!this.connectionAllowsPrefetch(idle) || this.inFlight || this.attempts >= 3 || this.router.getCurrentNavigation()) { return; }
+    const route = this.routeFor(path);
+    if (!route || this.warmed.has(route)) { return; }
+    const load = (route.loadChildren || route.loadComponent) as (() => Promise<unknown>) | undefined;
+    if (!load) { return; }
+    this.inFlight = true;
+    this.attempts++;
+    // These callbacks in app-routing.module are plain dynamic-import promises.
+    // Webpack shares in-flight and resolved imports with normal Router navigation.
+    Promise.resolve().then(() => load()).then(() => { this.warmed.add(route); })
+      .catch(() => { /* An actual navigation can retry a failed speculative import. */ })
+      .finally(() => { this.inFlight = false; });
+  }
+
+  destroy(): void {
+    this.stopped = true;
+    this.cancelHint();
+    if (this.browser && this.idleHandle && typeof window.cancelIdleCallback === 'function') { window.cancelIdleCallback(this.idleHandle); }
+    this.idleHandle = 0;
+    if (this.browser && this.idleTimer) { window.clearTimeout(this.idleTimer); }
+    this.idleTimer = 0;
+  }
+}

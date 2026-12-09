@@ -58,6 +58,18 @@ export const SEO_PAGES: {[path: string]: SeoPageConfig} = {
     breadcrumb: 'Stazione Prato'
   },
 
+  '/dati-attuali/cicerone': {
+    title: 'Stazione Meteo Cicerone - Dati Attuali | Meteo Campoli',
+    description: 'Consulta le osservazioni della stazione meteorologica Cicerone: temperatura, umidità, vento, precipitazioni e grafici delle ultime 24 ore.',
+    breadcrumb: 'Stazione Cicerone'
+  },
+
+  '/dati-attuali/san-pancrazio': {
+    title: 'Stazione Meteo San Pancrazio - Dati Attuali | Meteo Campoli',
+    description: 'Consulta le osservazioni della stazione meteorologica San Pancrazio: temperatura, umidità, vento, precipitazioni e grafici delle ultime 24 ore.',
+    breadcrumb: 'Stazione San Pancrazio'
+  },
+
   '/dati-attuali/radio-sondaggi': {
     title: 'Radiosondaggi Italia - 850, 500 hPa e Zero Termico',
     description:
@@ -137,14 +149,14 @@ export const SEO_PAGES: {[path: string]: SeoPageConfig} = {
   // ==================================================
 
   '/stazioni-meteo/generale': {
-    title: 'Meteo Italia Live - Temperature, Pioggia e Vento',
+    title: 'Stazioni Meteo Italia - Temperature, Pioggia e Vento',
     description:
       'Consulta le stazioni meteo italiane in tempo reale: temperature, pioggia, vento, umidità e osservazioni meteorologiche sul territorio.',
     breadcrumb: 'Stazioni meteo Italia'
   },
 
   '/stazioni-meteo/rete-meteo': {
-    title: 'Reti Stazioni Meteo Italia - Mappe e Dati Live',
+    title: 'Stazioni Meteo Italia - Reti e Mappe in Tempo Reale',
     description:
       'Esplora le reti di stazioni meteorologiche italiane, le mappe e le osservazioni disponibili per seguire le condizioni atmosferiche.',
     breadcrumb: 'Reti meteorologiche'
@@ -430,8 +442,12 @@ Object.keys(SEO_REGIONS).forEach(key => {
 
   SEO_PAGES['/stazioni-meteo/' + key] = {
     title:
-      'Meteo ' + region + ' Live - ' +
-      (region.length > 12 ? 'Pioggia e Temperature' : 'Temperature, Pioggia e Vento'),
+      'Stazioni Meteo ' + region + ' - ' +
+      (key === 'nord-est' || key === 'nord-ovest'
+        ? 'Dati in Tempo Reale'
+        : key === 'emilia-romagna' || key === 'basilicata'
+          ? 'Pioggia e Temperature'
+          : 'Temperature, Pioggia e Vento'),
     description:
       'Consulta le stazioni meteo ' + regionComplement +
       ' in tempo reale: temperature, precipitazioni, umidità, vento e mappe regionali.',

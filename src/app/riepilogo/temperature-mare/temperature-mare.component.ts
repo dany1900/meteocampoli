@@ -1,9 +1,13 @@
+import {SeaRouteThemeComponent} from '../../shared/meteo-ui/route-themes/sea-route-theme.component';
+import { CommonModule } from '@angular/common';
 import {Component, OnInit, Renderer2} from '@angular/core';
 import {SEOService} from '../../service/seoservice.service';
 import {Router} from '@angular/router';
 import {UtiliyService} from '../../service/utiliy.service';
 
 @Component({
+  standalone: true,
+  imports: [SeaRouteThemeComponent, CommonModule],
   selector: 'app-temperature-mare',
   templateUrl: './temperature-mare.component.html',
   styleUrls: ['./temperature-mare.component.css']

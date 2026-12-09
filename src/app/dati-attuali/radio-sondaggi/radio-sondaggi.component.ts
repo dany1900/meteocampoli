@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy, Inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import * as JSZip from 'jszip';
+import type { JSZipObject } from 'jszip';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Subject, timer } from 'rxjs';
@@ -1364,15 +1364,19 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
         throw new Error('Archivio NOAA vuoto');
       }
 
+      if (richiesta !== this.richiestaOsservazioni) { return; }
+      const zipModule = await import('jszip');
+      const JSZip = ((zipModule as any).default || zipModule) as typeof import('jszip');
+      if (richiesta !== this.richiestaOsservazioni) { return; }
       const zip = await JSZip.loadAsync(buffer);
 
-      const files: JSZip.JSZipObject[] =
+      const files: JSZipObject[] =
         Object.keys(zip.files).map(
           nome => zip.files[nome]
         );
 
       const file = files.find(
-        (item: JSZip.JSZipObject) =>
+        (item: JSZipObject) =>
           !item.dir &&
           item.name.toLowerCase().endsWith('.txt')
       );

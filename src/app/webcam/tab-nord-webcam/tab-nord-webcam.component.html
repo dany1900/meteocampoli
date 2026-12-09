@@ -1,24 +1,24 @@
 <br>
-<mat-tab-group [selectedIndex]="id" (selectedIndexChange)="tabSelectionChanged($event)">
+<mat-tab-group animationDuration="0ms" [selectedIndex]="id" (selectedIndexChange)="tabSelectionChanged($event)">
   <mat-tab label="NORD EST">
     <br>
     <ng-template matTabContent>
       <br>
-      <webcam-nord-est></webcam-nord-est>
+      <ng-container mcWebcamRegional="webcam-nord-est"></ng-container>
     </ng-template>
   </mat-tab>
   <mat-tab label="NORD OVEST">
     <br>
     <ng-template matTabContent>
       <br>
-      <webcam-nord-ovest></webcam-nord-ovest>
+      <ng-container mcWebcamRegional="webcam-nord-ovest"></ng-container>
     </ng-template>
   </mat-tab>
   <mat-tab label="EMILIA ROMAGNA">
     <br>
     <ng-template matTabContent>
       <br>
-      <webcam-emilia-romagna></webcam-emilia-romagna>
+      <ng-container mcWebcamRegional="webcam-emilia-romagna"></ng-container>
     </ng-template>
   </mat-tab>
 </mat-tab-group>

@@ -1,9 +1,13 @@
+import { CommonModule } from '@angular/common';
+import { WebcamDashboardComponent } from '../../../shared/webcam-dashboard/webcam-dashboard.component';
 import {Component, OnInit} from '@angular/core';
 import {SEOService} from '../../../service/seoservice.service';
 import {Router} from '@angular/router';
 import {UtiliyService} from '../../../service/utiliy.service';
 
 @Component({
+  standalone: true,
+  imports: [CommonModule, WebcamDashboardComponent],
   selector: 'webcam-umbria',
   templateUrl: './webcam-umbria.component.html',
   styleUrls: ['./webcam-umbria.component.css']

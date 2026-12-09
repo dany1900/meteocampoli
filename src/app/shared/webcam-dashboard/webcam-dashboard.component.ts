@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, Input, Output, EventEmitter, OnInit, TemplateRef, HostListener, AfterViewInit, OnDestroy, ElementRef, NgZone } from '@angular/core';
@@ -20,6 +21,8 @@ type Ordine = 'originale' | 'quota' | 'nome';
 
 @Component({
   selector: 'app-webcam-dashboard',
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './webcam-dashboard.component.html',
   styleUrls: ['./webcam-dashboard.component.css']
 })
@@ -466,8 +469,17 @@ export class WebcamDashboardComponent implements OnInit, AfterViewInit, OnDestro
     return this.webcam.filter((camera) => !!camera.windyId).length;
   }
 
+  private cachedFilterSource: WebcamDashboardItem[] | null = null;
+  private cachedFilterLength = -1;
+  private cachedFilterKey = '';
+  private cachedFilterResult: WebcamDashboardItem[] = [];
+
   get filtrate(): WebcamDashboardItem[] {
     const query = this.ricerca.trim().toLocaleLowerCase('it-IT');
+    const key = JSON.stringify([query, this.filtroRegione, this.regione, this.province.length, this.provincia, this.soloTimelapse, this.ordine]);
+    if (this.cachedFilterSource === this.webcam && this.cachedFilterLength === this.webcam.length && this.cachedFilterKey === key) {
+      return this.cachedFilterResult;
+    }
 
     const lista = this.webcam.filter((camera) =>
       (!this.filtroRegione || !this.regione || this.getRegione(camera.luogo) === this.regione) &&
@@ -487,6 +499,10 @@ export class WebcamDashboardComponent implements OnInit, AfterViewInit, OnDestro
       lista.sort((a, b) => a.luogo.localeCompare(b.luogo, 'it'));
     }
 
+    this.cachedFilterSource = this.webcam;
+    this.cachedFilterLength = this.webcam.length;
+    this.cachedFilterKey = key;
+    this.cachedFilterResult = lista;
     return lista;
   }
 

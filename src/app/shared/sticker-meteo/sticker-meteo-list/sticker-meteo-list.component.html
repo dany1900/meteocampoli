@@ -7,7 +7,7 @@
     *ngIf="mostraSelettore"
     class="msl-view">
 
-    <div class="msl-view-title">
+    <div class="msl-view-title mc-panel-title">
       Visualizzazione stazioni
     </div>
 
@@ -125,7 +125,7 @@
   <!-- PAGINAZIONE CENTRALIZZATA -->
 
   <div
-    class="msl-pagination"
+    class="msl-pagination mc-panel-secondary"
     *ngIf="mostraPaginazione &&
            totaleStazioni > 0 &&
            (mostraConteggioPaginazione || paginazioneVisibile)">
@@ -133,7 +133,7 @@
     <!-- TITOLO E CONTATORE -->
 
     <div
-      class="msl-pagination-counter"
+      class="msl-pagination-counter mc-panel-secondary"
       *ngIf="mostraConteggioPaginazione"
       aria-live="polite">
 
@@ -174,7 +174,7 @@
       *ngIf="mostraConteggioPaginazione">
 
       <div
-        class="msl-pagination-progress"
+        class="msl-pagination-progress mc-panel-secondary"
         role="progressbar"
         aria-label="Stazioni visualizzate"
         [attr.aria-valuenow]="numeroStazioniVisualizzate"
@@ -200,7 +200,7 @@
     <!-- MOSTRA ALTRE STAZIONI -->
 
     <div
-      class="mc-more msl-more"
+      class="mc-more msl-more mc-panel-secondary"
       *ngIf="paginazioneVisibile">
 
       <button
@@ -253,7 +253,7 @@
     <!-- PAGINAZIONE COMPLETATA -->
 
     <div
-      class="msl-pagination-complete"
+      class="msl-pagination-complete mc-panel-secondary"
       *ngIf="mostraConteggioPaginazione &&
              numeroStazioniRimanenti === 0">
 

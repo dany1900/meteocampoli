@@ -1,8 +1,7 @@
 /* =========================================================
    METEO CAMPOLI - STAZIONI METEO LIVE
    Stile condiviso per Lazio e Nord Ovest.
-   Importare UNA SOLA VOLTA da src/assets/css/styles.css:
-   @import './stazioni-meteo-live.css';
+   Caricato dal componente StationsLiveThemeComponent nelle rotte stazioni e neve.
    ========================================================= */
 
 .mc-stazioni-live {
@@ -506,7 +505,6 @@
 
 /* Gruppo filtri: effetto vetro tenue, nessun blur oneroso */
 :is(.mc-stazioni-live, .mc-stazioni-live > :where(app-stazioni-meteo-panel)) > .mc-filtri:not(.mc-filtri-misure) {
-  position: relative;
   z-index: 1;
   display: flex;
   align-items: end;
@@ -539,7 +537,6 @@
   box-shadow: 0 3px 9px rgba(38, 91, 131, .045);
   color: #24485f;
   font-weight: 600;
-  line-height: 1.3;
   font-family: inherit;
   font-size: 16px;
   transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
@@ -568,7 +565,6 @@
   margin: 0 0 24px;
   padding: 3px 25px 24px;
   border: 1px solid var(--atm-line);
-  border-top: 0;
   border-radius: 0 0 24px 24px;
   background: linear-gradient(152deg, rgba(255,255,255,.97), rgba(235,247,255,.94));
   box-shadow: 0 12px 27px rgba(24,74,115,.065);
@@ -577,12 +573,10 @@
 
 /* Pannello risultati: elemento indipendente dai filtri */
 .mc-stazioni-live .mc-summary-panel {
-  position: relative;
   display: grid;
   grid-template-columns: minmax(230px,.7fr) minmax(0,1.5fr);
   gap: 26px;
   align-items: center;
-  overflow: hidden;
   margin: 30px 0 32px;
   padding: 28px 30px;
   border: 1px solid rgba(112, 183, 219, .44);
@@ -594,12 +588,8 @@
   box-shadow: var(--atm-shadow);
 }
 .mc-stazioni-live .mc-summary-panel::before {
-  content: "";
-  position: absolute;
   inset: 0 0 auto 0;
-  height: 3px;
   background: linear-gradient(90deg, #1672ad, #36c5df, #729ce5, #1672ad);
-  pointer-events: none;
 }
 .mc-stazioni-live .mc-summary-main {
   padding: 2px 25px 2px 0;
@@ -639,7 +629,6 @@
 .mc-stazioni-live .mc-summary-tag {
   max-width: 100%;
   padding: 8px 12px;
-  border-radius: 999px;
   border: 1px solid #d2e6f3;
   background: rgba(231, 244, 253, .88);
   color: #416883;
@@ -670,7 +659,6 @@
 .mc-stazioni-live .mc-summary-info .mc-azioni .mc-reset {
   background: #e7f0f8;
   border: 1px solid #cedeea;
-  box-shadow: none;
   color: #2f607f;
 }
 .mc-stazioni-live .mc-summary-info .mc-azioni button:focus-visible {
@@ -698,7 +686,6 @@
   box-shadow: 0 16px 32px rgba(19,69,107,.15);
 }
 .mc-stazioni-live .mc-status-note {font-size: 17px;}
-.mc-stazioni-live .mc-info-note {font-size: 15px;}
 .mc-stazioni-live .mc-more button {border-radius: 12px;}
 
 /* Tablet: due schede leggibili e riepilogo non affollato */
@@ -868,9 +855,6 @@
 
 /* Il gruppo ricerca / filtri appare come un unico pannello di vetro */
 :is(.mc-stazioni-live, .mc-stazioni-live > :where(app-stazioni-meteo-panel)) > .mc-filtri:not(.mc-filtri-misure) {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   margin-bottom: 0;
   padding: 23px 22px 15px;
   border: 1px solid rgba(91,208,245,.84);
@@ -900,7 +884,6 @@
   bottom:0;
   left:14%;
   width:72%;
-  height:2px;
   background:linear-gradient(90deg,transparent,#56e4ff,transparent);
   box-shadow:0 0 11px rgba(25,201,239,.5);
   pointer-events:none;
@@ -929,8 +912,6 @@
 
 /* Scheda risultati indipendente, bagliore ciano come il pannello Neve */
 .mc-stazioni-live .mc-summary-panel {
-  position:relative;
-  isolation:isolate;
   overflow:hidden;
   margin-top:32px;
   margin-bottom:32px;
@@ -945,10 +926,8 @@
 .mc-stazioni-live .mc-summary-panel::before {
   content:"";
   position:absolute;
-  top:0;
   left:11%;
   right:11%;
-  height:2px;
   background:linear-gradient(90deg,transparent,#47e6ff,#fff,#3fcded,transparent);
   box-shadow:0 0 13px rgba(11,196,235,.65);
   pointer-events:none;
@@ -1080,7 +1059,6 @@
 }
 :is(.mc-stazioni-live, .mc-stazioni-live > :where(app-stazioni-meteo-panel)) > .mc-filtri-misure::after {
   background: linear-gradient(90deg,transparent,#337fae,transparent);
-  box-shadow: none;
   opacity: .65;
 }
 
@@ -1119,7 +1097,6 @@
   right:17%;
   height:3px;
   background:linear-gradient(90deg,transparent,#267ea9 24%,#136e9e 76%,transparent);
-  box-shadow:none;
 }
 /* Piccolo marker di stato sul bordo inferiore, non una griglia */
 .mc-stazioni-live .mc-summary-panel::after {
@@ -1138,7 +1115,6 @@
 .mc-stazioni-live .mc-summary-eyebrow { color:#426c89; }
 .mc-stazioni-live .mc-summary-number {
   color:#086da5;
-  text-shadow:none;
   font-variant-numeric:tabular-nums;
 }
 .mc-stazioni-live .mc-summary-label { color:#153e62; }
@@ -1815,10 +1791,10 @@
 
 /* V5.2 - Solo estetica, tipografia originale */
 html body .mc-stazioni-live {color:#eaf4fc;}
-html body .mc-stazioni-live .mc-filtri {background:linear-gradient(145deg,#285b7b,#1d415b) !important;border-color:#73aac9 !important;box-shadow:none !important;}
+html body .mc-stazioni-live .mc-filtri {background:var(--mc-steel-panel) !important;border-color:var(--mc-steel-line) !important;box-shadow:var(--mc-steel-glow) !important;}
 html body .mc-stazioni-live .mc-filtri label {color:#edf6ff !important;font-weight:700 !important;}
 html body .mc-stazioni-live .mc-filtri :is(select,input[type=search],input[type=number]) {background:#e6f4fb !important;color:#17364e !important;border:1px solid #82a9c2 !important;}
-html body .mc-stazioni-live .mc-summary-panel {background:linear-gradient(125deg,#1b3c54,#24516a) !important;border:1px solid #6496b3 !important;border-radius:14px;box-shadow:none !important;}
+html body .mc-stazioni-live .mc-summary-panel {background:var(--mc-steel-summary) !important;border:1px solid var(--mc-steel-line) !important;border-radius:14px;box-shadow:var(--mc-steel-glow) !important;}
 html body .mc-stazioni-live .mc-summary-panel::before {background:linear-gradient(90deg,transparent,#82cee9,transparent);}
 html body .mc-stazioni-live .mc-summary-number {color:#ffe1a0 !important;font-weight:700 !important;}
 html body .mc-stazioni-live .mc-summary-eyebrow,html body .mc-stazioni-live .mc-summary-label {color:#fff !important;}
@@ -1852,7 +1828,7 @@ html body .mc-stazioni-live .mc-avviso {color:#ffe1a0 !important;}
   min-height: 56px; box-sizing: border-box;
 }
 .mc-stazioni-live .mc-network-diagnostics-summary::-webkit-details-marker { display: none; }
-.mc-stazioni-live .mc-network-diagnostics-summary::marker { content: ''; }
+.mc-stazioni-live .mc-network-diagnostics-summary::marker { content: ""; }
 .mc-stazioni-live .mc-network-diagnostics-summary:focus-visible { outline: 2px solid #8ceaff; outline-offset: -3px; border-radius: 10px; }
 .mc-stazioni-live .mc-network-diagnostics-icon,
 .mc-stazioni-live .mc-network-diagnostics-chevron {

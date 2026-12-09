@@ -1,3 +1,5 @@
+import { CommonModule } from '@angular/common';
+import { SharedModule } from '../../../shared/shared.module';
 import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, OnInit, OnDestroy } from '@angular/core';
@@ -8,7 +10,7 @@ import { catchError, map, switchMap } from 'rxjs/operators';
 import { SEOService } from '../../../service/seoservice.service';
 import { UtiliyService } from '../../../service/utiliy.service';
 import { StazioneMeteoSticker, StazioniMeteoRisposta } from '../../../shared/sticker-meteo/sticker-meteo.model';
-import { METEONETWORK_STAZIONI, nomeStazioneMeteoNetwork, METEONETWORK_PROVINCE_PER_CODICE } from '../../../shared/sticker-meteo/meteonetwork-stazioni.mapping';
+import { conMappaturaMeteoNetwork, METEONETWORK_STAZIONI, nomeStazioneMeteoNetwork, METEONETWORK_PROVINCE_PER_CODICE } from '../../../shared/sticker-meteo/meteonetwork-stazioni.loader';
 import { provinciaComuneMNW } from '../../italia-meteo/meteonetwork-province.mapping';
 import { codiceProvinciaItalia, provinceDellaRegione } from '../../italia-meteo/province-italia.mapping';
 
@@ -53,6 +55,8 @@ interface Esito {
 }
 
 @Component({
+  standalone: true,
+  imports: [CommonModule, SharedModule],
   selector: 'stazioni-emilia-romagna',
   templateUrl: './stazioni-emilia-romagna.component.html',
   styleUrls: ['./stazioni-emilia-romagna.component.css']
@@ -347,7 +351,7 @@ export class StazioniEmiliaRomagnaComponent implements OnInit, OnDestroy {
       )
       : richiesta();
 
-    return risposta$.pipe(
+    return conMappaturaMeteoNetwork(risposta$, rete === 'mnw').pipe(
       map(r => {
         if (!r || !Array.isArray(r.stazioni)) {
           throw new Error('Risposta non valida');

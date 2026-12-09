@@ -328,12 +328,6 @@
   background: #10283e; border: 1px solid #416780;
   border-radius: 8px; min-width: 0;
 }
-.mc-forecast-hud .mc-fc-group-title {
-  color: var(--fc-accent); font-size: var(--fc-group) !important;
-  font-weight: 850; line-height: 1.25; margin: 5px 0 14px;
-  padding: 8px 4px; border-bottom: 1px solid #5689a5;
-  text-transform: uppercase; letter-spacing: .6px;
-}
 .mc-forecast-hud .mc-fc-card {
   min-width: 0; margin: 0 0 12px; padding: 6px;
   border: 1px solid var(--fc-line); border-radius: 8px;
@@ -917,94 +911,7 @@
 }
 
 /* Accessi rapidi Previsioni - stile Satellite, senza modifiche alle mappe. */
-.mc-forecast-hud .mc-fc-shortcuts {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  margin: 20px 0 24px;
-}
-.mc-forecast-hud .mc-fc-shortcuts button.mc-fc-shortcut {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  min-width: 0;
-  box-sizing: border-box;
-  min-height: 142px !important;
-  padding: 12px 6px;
-  border: 1px solid var(--fc-shortcut-accent) !important;
-  border-bottom: 4px solid var(--fc-shortcut-accent) !important;
-  border-radius: 16px;
-  background: linear-gradient(155deg,#102735,#091b29) !important;
-  color: #f3fbff !important;
-  font-size: 24px !important;
-  font-weight: 700 !important;
-  line-height: 1.18;
-  text-align: center;
-  text-transform: uppercase;
-  white-space: normal !important;
-  box-shadow: 0 5px 13px #06152166, inset 0 1px 0 #ffffff12;
-  cursor: pointer;
-  transition: transform .18s ease, box-shadow .18s ease;
-}
-.mc-forecast-hud .mc-fc-shortcut span {
-  display: block;
-  max-width: 100%;
-  font-size: inherit !important;
-  font-weight: 700 !important;
-  line-height: inherit;
-  color: inherit !important;
-  white-space: normal !important;
-  overflow-wrap: anywhere;
-  text-wrap: balance;
-}
-.mc-forecast-hud .mc-fc-shortcut-icon {
-  display: block;
-  box-sizing: content-box;
-  width: 50px;
-  height: 50px;
-  padding: 7px;
-  border-radius: 50%;
-  background: #ffffff0b;
-  color: var(--fc-shortcut-accent);
-  flex-shrink: 0;
-}
-.mc-forecast-hud .mc-fc-shortcuts button.mc-fc-shortcut:hover,
-.mc-forecast-hud .mc-fc-shortcuts button.mc-fc-shortcut:focus-visible {
-  background: #203d4b !important;
-  color: var(--fc-shortcut-accent) !important;
-  box-shadow: 0 0 14px var(--fc-shortcut-accent);
-  transform: translateY(-2px);
-}
-.mc-forecast-hud .mc-fc-shortcuts button.mc-fc-shortcut:focus-visible {
-  outline: 3px solid #e8a447;
-  outline-offset: 3px;
-}
 .mc-forecast-hud .mc-fc-group[id] { scroll-margin-top: 100px; }
-@media (max-width: 1025px) and (orientation: portrait) {
-  .mc-forecast-hud .mc-fc-shortcuts { gap: 9px; margin: 18px 0 22px; }
-  .mc-forecast-hud .mc-fc-shortcuts button.mc-fc-shortcut {
-    min-height: 158px !important;
-    font-size: 24px !important;
-    padding: 10px 4px;
-  }
-  .mc-forecast-hud .mc-fc-shortcut-icon { width: 52px; height: 52px; }
-}
-@media (max-width: 600px) and (orientation: portrait) {
-  .mc-forecast-hud .mc-fc-shortcuts { gap: 5px; }
-  .mc-forecast-hud .mc-fc-shortcuts button.mc-fc-shortcut {
-    min-height: 112px !important;
-    font-size: clamp(11px, 3.2vw, 18px) !important;
-    padding: 8px 3px;
-    gap: 6px;
-    border-radius: 11px;
-  }
-  .mc-forecast-hud .mc-fc-shortcut-icon { width: 32px; height: 32px; padding: 4px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .mc-forecast-hud .mc-fc-shortcuts button.mc-fc-shortcut { transition: none; transform: none; }
-}
 
 /* V1.3 – Zoom interattivo condiviso */
 .mc-forecast-hud img[mcImageZoom] { cursor: zoom-in; }

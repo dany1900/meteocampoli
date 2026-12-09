@@ -20,7 +20,7 @@ export class TabRiepilogoComponent implements OnInit, OnDestroy {
   private routerSubscription: Subscription;
 
   constructor(private router: Router, public utility: UtiliyService) {
-    this.sincronizzaTab(this.router.url);
+    this.sincronizzaTab(this.utility.currentTabPath(this.router));
   }
   private get configurazioneTab() {
     return [

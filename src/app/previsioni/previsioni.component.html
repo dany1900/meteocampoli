@@ -3,46 +3,46 @@
     <h2 class="header-macro-section h1 mc-seo-h1">Previsioni e Indici Climatici</h2>
   </header>
 
-  <nav class="mc-fc-shortcuts" aria-label="Accesso rapido alle sezioni delle previsioni">
-    <button type="button" class="mc-fc-shortcut" style="--fc-shortcut-accent: #70dcff"
+  <nav class="mc-fc-shortcuts mc-choice-group" aria-label="Accesso rapido alle sezioni delle previsioni">
+    <button type="button" class="mc-fc-shortcut mc-choice-button" style="--mc-choice-accent: #70dcff"
             (click)="vaiAllaSezione('locali')" aria-controls="mc-fc-locali">
-      <svg class="mc-fc-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M5 15l4-5 4 3 6-8M5 18l5-3 5 2 5-6"/></svg>
-      <span>Meteogrammi e ensemble</span>
+      <svg class="mc-fc-shortcut-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M5 15l4-5 4 3 6-8M5 18l5-3 5 2 5-6"/></svg>
+      <span class="mc-choice-label">Meteogrammi e ensemble</span>
     </button>
-    <button type="button" class="mc-fc-shortcut" style="--fc-shortcut-accent: #74a9ff"
+    <button type="button" class="mc-fc-shortcut mc-choice-button" style="--mc-choice-accent: #74a9ff"
             (click)="vaiAllaSezione('piogge')" aria-controls="mc-fc-piogge">
-      <svg class="mc-fc-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3s-5 6-5 9a5 5 0 0 0 10 0c0-3-5-9-5-9zM17 7s-4 5-4 8a4 4 0 0 0 8 0c0-3-4-8-4-8z"/></svg>
-      <span>Precipitazioni previste</span>
+      <svg class="mc-fc-shortcut-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3s-5 6-5 9a5 5 0 0 0 10 0c0-3-5-9-5-9zM17 7s-4 5-4 8a4 4 0 0 0 8 0c0-3-4-8-4-8z"/></svg>
+      <span class="mc-choice-label">Precipitazioni previste</span>
     </button>
-    <button type="button" class="mc-fc-shortcut" style="--fc-shortcut-accent: #74efb7"
+    <button type="button" class="mc-fc-shortcut mc-choice-button" style="--mc-choice-accent: #74efb7"
             (click)="vaiAllaSezione('animazioni')" aria-controls="mc-fc-animazioni">
-      <svg class="mc-fc-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg>
-      <span>Animazioni meteo</span>
+      <svg class="mc-fc-shortcut-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg>
+      <span class="mc-choice-label">Animazioni meteo</span>
     </button>
-    <button type="button" class="mc-fc-shortcut" style="--fc-shortcut-accent: #c4b5ff"
+    <button type="button" class="mc-fc-shortcut mc-choice-button" style="--mc-choice-accent: #c4b5ff"
             (click)="vaiAllaSezione('tendenza')" aria-controls="mc-fc-tendenza">
-      <svg class="mc-fc-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 10h18m-14 5h3m4 0h3"/></svg>
-      <span>Medio termine</span>
+      <svg class="mc-fc-shortcut-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 10h18m-14 5h3m4 0h3"/></svg>
+      <span class="mc-choice-label">Medio termine</span>
     </button>
-    <button type="button" class="mc-fc-shortcut" style="--fc-shortcut-accent: #ffd36b"
+    <button type="button" class="mc-fc-shortcut mc-choice-button" style="--mc-choice-accent: #ffd36b"
             (click)="vaiAllaSezione('polveri')" aria-controls="mc-fc-polveri">
-      <svg class="mc-fc-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h14a3 3 0 1 0-3-3M2 12h18a2 2 0 1 1-2 2M2 16h10a3 3 0 1 1-3 3"/></svg>
-      <span>Polveri sahariane</span>
+      <svg class="mc-fc-shortcut-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h14a3 3 0 1 0-3-3M2 12h18a2 2 0 1 1-2 2M2 16h10a3 3 0 1 1-3 3"/></svg>
+      <span class="mc-choice-label">Polveri sahariane</span>
     </button>
-    <button type="button" class="mc-fc-shortcut" style="--fc-shortcut-accent: #a1e8e8"
+    <button type="button" class="mc-fc-shortcut mc-choice-button" style="--mc-choice-accent: #a1e8e8"
             (click)="vaiAllaSezione('altre-fonti')" aria-controls="mc-fc-altre-fonti">
-      <svg class="mc-fc-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7M5 9v12h14V9M10 21v-7h4v7"/></svg>
-      <span>Previsioni locali</span>
+      <svg class="mc-fc-shortcut-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7M5 9v12h14V9M10 21v-7h4v7"/></svg>
+      <span class="mc-choice-label">Previsioni locali</span>
     </button>
-    <button type="button" class="mc-fc-shortcut" style="--fc-shortcut-accent: #ffad85"
+    <button type="button" class="mc-fc-shortcut mc-choice-button" style="--mc-choice-accent: #ffad85"
             (click)="vaiAllaSezione('clima')" aria-controls="mc-fc-clima">
-      <svg class="mc-fc-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 17v-5m5 5V7m5 10V4"/></svg>
-      <span>Clima e verifica modelli</span>
+      <svg class="mc-fc-shortcut-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 17v-5m5 5V7m5 10V4"/></svg>
+      <span class="mc-choice-label">Clima e verifica modelli</span>
     </button>
-    <button type="button" class="mc-fc-shortcut" style="--fc-shortcut-accent: #91dfbd"
+    <button type="button" class="mc-fc-shortcut mc-choice-button" style="--mc-choice-accent: #91dfbd"
             (click)="vaiAllaSezione('lazio-italia')" aria-controls="mc-fc-lazio-italia">
-      <svg class="mc-fc-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>
-      <span>Lazio e Italia</span>
+      <svg class="mc-fc-shortcut-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>
+      <span class="mc-choice-label">Lazio e Italia</span>
     </button>
   </nav>
 
@@ -57,10 +57,10 @@
 
   <div class="mc-fc-content">
     <section class="mc-fc-group" id="mc-fc-locali">
-      <h2 class="mc-fc-group-title">Previsioni locali e modelli ensemble</h2>
+      <h2 class="mc-fc-group-title mc-section-title">Previsioni locali e modelli ensemble</h2>
       <article class="mc-fc-card">
-        <h2 class="title-micro-section">Meteogramma Campoli Appennino</h2>
-        <img class="previsioni-frame" width="95%" height="650"
+        <h2 class="title-micro-section mc-content-title">Meteogramma Campoli Appennino</h2>
+        <img decoding="async" loading="eager" class="previsioni-frame" width="95%" height="650"
              src="https://my.meteoblue.com/visimage/meteogram_web_hd?look=KILOMETER_PER_HOUR%2CCELSIUS%2CMILLIMETER&apikey=5838a18e295d&temperature=C&windspeed=kmh&precipitationamount=mm&winddirection=3char&city=Campoli+Appennino&iso2=it&lat=41.7354&lon=13.6833&asl=650&tz=Europe%2FRome&lang=it&sig=1be2d034299438e91d58e3781c53787f"
              alt="meteogramma" rel="noreferrer"
              (load)="$any($event.target).classList.remove('mc-fc-image-failed')"
@@ -69,69 +69,69 @@
         <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span>
       </article>
       <article class="mc-fc-card">
-        <h2 class="title-micro-section">Spaghi modello GFS Campoli Appennino</h2>
-        <img class="previsioni-spaghi" rel="noreferrer" width="95%" height="100" alt="spaghi modello GFS"
+        <h2 class="title-micro-section mc-content-title">Spaghi modello GFS Campoli Appennino</h2>
+        <img decoding="async" loading="lazy" class="previsioni-spaghi" rel="noreferrer" width="95%" height="100" alt="spaghi modello GFS"
              [src]="linkGfs | safe"
              mcImageZoom tabindex="0" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
         <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span>
       </article>
       <article class="mc-fc-card">
-        <h2 class="title-micro-section">Spaghi modello ECMWF Campoli Appennino</h2>
-        <img class="previsioni-spaghi" rel="noreferrer" width="95%" height="100" alt="spaghi modello ECMWF"
+        <h2 class="title-micro-section mc-content-title">Spaghi modello ECMWF Campoli Appennino</h2>
+        <img decoding="async" loading="lazy" class="previsioni-spaghi" rel="noreferrer" width="95%" height="100" alt="spaghi modello ECMWF"
              [src]="linkEcmwf | safe"
              mcImageZoom tabindex="0" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
         <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span>
       </article>
       <article class="mc-fc-card">
-        <h2 class="title-micro-section">Spaghi modello GEM Campoli Appennino</h2>
-        <img class="previsioni-spaghi" rel="noreferrer" width="95%" height="100" alt="spaghi modello GEM"
+        <h2 class="title-micro-section mc-content-title">Spaghi modello GEM Campoli Appennino</h2>
+        <img decoding="async" loading="lazy" class="previsioni-spaghi" rel="noreferrer" width="95%" height="100" alt="spaghi modello GEM"
              [src]="linkGem | safe"
              mcImageZoom tabindex="0" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
         <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span>
       </article>
     </section>
     <section class="mc-fc-group" id="mc-fc-piogge">
-      <h2 class="mc-fc-group-title">Precipitazioni previste · confronto modelli</h2>
+      <h2 class="mc-fc-group-title mc-section-title">Precipitazioni previste · confronto modelli</h2>
       <article class="mc-fc-card">
-        <h2 class="title-micro-section">Pioggia modello ECMWF prossime 72H</h2>
-        <img class="previsioni-no-heigth" width="95%" height="797" alt="pioggia ecmwf 72h" rel="noreferrer"
+        <h2 class="title-micro-section mc-content-title">Pioggia modello ECMWF prossime 72H</h2>
+        <img decoding="async" loading="lazy" class="previsioni-no-heigth" width="95%" height="797" alt="pioggia ecmwf 72h" rel="noreferrer"
              src="https://services.meteored.com/img/models/ecmwf/ECMWF_072_IT_APC_es-ES_es.png"
              mcImageZoom tabindex="0" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
         <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span>
       </article>
       <article class="mc-fc-card">
-        <h2 class="title-micro-section">Pioggia modello GFS prossime 72H</h2>
-        <img class="previsioni-no-heigth" width="95%" height="797" alt="pioggia gfs 72h" rel="noreferrer"
+        <h2 class="title-micro-section mc-content-title">Pioggia modello GFS prossime 72H</h2>
+        <img decoding="async" loading="lazy" class="previsioni-no-heigth" width="95%" height="797" alt="pioggia gfs 72h" rel="noreferrer"
              src="https://www.wetterzentrale.de/maps/GFSOPIT{{runGfs}}_72_18.png"
              mcImageZoom tabindex="0" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
         <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span>
       </article>
       <article class="mc-fc-card">
-        <h2 class="title-micro-section">Pioggia modello UKMO prossime 72H</h2>
-        <img class="previsioni-no-heigth" width="95%" height="797" alt="pioggia ukmo 72h" rel="noreferrer"
+        <h2 class="title-micro-section mc-content-title">Pioggia modello UKMO prossime 72H</h2>
+        <img decoding="async" loading="lazy" class="previsioni-no-heigth" width="95%" height="797" alt="pioggia ukmo 72h" rel="noreferrer"
              src="https://www.wetterzentrale.de/maps/UKMHDOPIT{{runGem}}_72_18.png"
              mcImageZoom tabindex="0" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
         <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span>
       </article>
       <article class="mc-fc-card">
-        <h2 class="title-micro-section">Pioggia modello GEM prossime 72H</h2>
-        <img class="previsioni-no-heigth" width="95%" height="797" alt="pioggia gem 72h" rel="noreferrer"
+        <h2 class="title-micro-section mc-content-title">Pioggia modello GEM prossime 72H</h2>
+        <img decoding="async" loading="lazy" class="previsioni-no-heigth" width="95%" height="797" alt="pioggia gem 72h" rel="noreferrer"
              src="https://www.wetterzentrale.de/maps/GEMOPIT{{runGem}}_72_18.png"
              mcImageZoom tabindex="0" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
         <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span>
       </article>
       <article class="mc-fc-card">
-        <h2 class="title-micro-section">Pioggia modello ICON prossime 72H</h2>
-        <img class="previsioni-no-heigth" width="95%" height="797" alt="pioggia icon 72h" rel="noreferrer"
+        <h2 class="title-micro-section mc-content-title">Pioggia modello ICON prossime 72H</h2>
+        <img decoding="async" loading="lazy" class="previsioni-no-heigth" width="95%" height="797" alt="pioggia icon 72h" rel="noreferrer"
              src="https://www.wetterzentrale.de/maps/ICOOPIT{{runGfs}}_72_18.png"
              mcImageZoom tabindex="0" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
         <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span>
       </article>
     </section>
     <section class="mc-fc-group" id="mc-fc-animazioni">
-      <h2 class="mc-fc-group-title">Animazioni meteorologiche</h2>
+      <h2 class="mc-fc-group-title mc-section-title">Animazioni meteorologiche</h2>
       <article class="mc-fc-card">
-        <h2 class="title-micro-section">Animazione Instabilità Atmosferica (CAPE & LIFTED INDEX) 48H - Modello GFS</h2>
+        <h2 class="title-micro-section mc-content-title">Animazione Instabilità Atmosferica (CAPE & LIFTED INDEX) 48H - Modello GFS</h2>
 
         <!-- NOTA ESPANDIBILE -->
         <details class="forecast-note">
@@ -173,7 +173,7 @@
                class="forecast-animation-status forecast-animation-unavailable" role="status">
             Immagini temporaneamente non disponibili dalla fonte.
           </div>
-          <img class="previsioni-no-heigth"
+          <img decoding="async" loading="lazy" class="previsioni-no-heigth"
                *ngIf="currentCapeImage"
                width="95%"
                height="797"
@@ -194,7 +194,7 @@
         </div>
       </article>
       <article class="mc-fc-card">
-        <h2 class="title-micro-section">
+        <h2 class="title-micro-section mc-content-title">
           Animazione Precipitazioni 3h - LAMMA WRF IFS (ECMWF)
         </h2>
 
@@ -221,7 +221,7 @@
                class="forecast-animation-status forecast-animation-unavailable" role="status">
             Immagini temporaneamente non disponibili dalla fonte.
           </div>
-          <img class="previsioni-no-heigth"
+          <img decoding="async" loading="lazy" class="previsioni-no-heigth"
                *ngIf="currentLammaWrfIfsImage"
                width="95%"
                height="797"
@@ -244,7 +244,7 @@
         </div>
       </article>
       <article class="mc-fc-card">
-        <h2 class="title-micro-section">
+        <h2 class="title-micro-section mc-content-title">
           Animazione Precipitazioni 3h - LAMMA Moloch GFS
         </h2>
         <details class="forecast-note">
@@ -269,7 +269,7 @@
                class="forecast-animation-status forecast-animation-unavailable" role="status">
             Immagini temporaneamente non disponibili dalla fonte.
           </div>
-          <img class="previsioni-no-heigth"
+          <img decoding="async" loading="lazy" class="previsioni-no-heigth"
                *ngIf="currentLammaMolochGfsImage"
                width="95%"
                height="797"
@@ -292,7 +292,7 @@
         </div>
       </article>
       <article class="mc-fc-card">
-        <h2 class="title-micro-section">
+        <h2 class="title-micro-section mc-content-title">
           Animazione Precipitazioni 3h - LAMMA Moloch IFS (ECMWF)
         </h2>
 
@@ -319,7 +319,7 @@
                class="forecast-animation-status forecast-animation-unavailable" role="status">
             Immagini temporaneamente non disponibili dalla fonte.
           </div>
-          <img class="previsioni-no-heigth"
+          <img decoding="async" loading="lazy" class="previsioni-no-heigth"
                *ngIf="currentLammaMolochIfsImage"
                width="95%"
                height="797"
@@ -342,7 +342,7 @@
         </div>
       </article>
       <article class="mc-fc-card">
-        <h2 class="title-micro-section">
+        <h2 class="title-micro-section mc-content-title">
           Animazione Temperatura 850 hPa - LAMMA Moloch IFS (ECMWF)
         </h2>
 
@@ -369,7 +369,7 @@
                class="forecast-animation-status forecast-animation-unavailable" role="status">
             Immagini temporaneamente non disponibili dalla fonte.
           </div>
-          <img class="previsioni-no-heigth"
+          <img decoding="async" loading="lazy" class="previsioni-no-heigth"
                *ngIf="currentLammaMolochIfs850Image"
                width="95%"
                height="797"
@@ -393,26 +393,26 @@
       </article>
     </section>
     <section class="mc-fc-group" id="mc-fc-tendenza">
-      <h2 class="mc-fc-group-title">Evoluzione a medio termine</h2>
+      <h2 class="mc-fc-group-title mc-section-title">Evoluzione a medio termine</h2>
       <article class="mc-fc-card">
-        <h2 class="title-micro-section">Previsioni 9 giorni ECMWF - AVG 850Hpa - Mosaico</h2>
-        <img class="previsioni-no-heigth" width="95%" height="797" alt="mosaico 850hpa ecmwf 9 giorni" rel="noreferrer"
+        <h2 class="title-micro-section mc-content-title">Previsioni 9 giorni ECMWF - AVG 850Hpa - Mosaico</h2>
+        <img decoding="async" loading="lazy" class="previsioni-no-heigth" width="95%" height="797" alt="mosaico 850hpa ecmwf 9 giorni" rel="noreferrer"
              src="https://www.wetterzentrale.de/maps/ECMPANELAVGEU{{runEcmwf}}_2.png"
              mcImageZoom tabindex="0" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
         <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span>
       </article>
       <article class="mc-fc-card">
-        <h2 class="title-micro-section">Previsioni 9 giorni GFS - OPE Precipitazioni - Mosaico</h2>
-        <img class="previsioni-no-heigth" width="95%" height="797" alt="mosaico precipitazioni gfs 9 giorni" rel="noreferrer"
+        <h2 class="title-micro-section mc-content-title">Previsioni 9 giorni GFS - OPE Precipitazioni - Mosaico</h2>
+        <img decoding="async" loading="lazy" class="previsioni-no-heigth" width="95%" height="797" alt="mosaico precipitazioni gfs 9 giorni" rel="noreferrer"
              src="https://www.wetterzentrale.de/maps/GFSPANELOPEU{{runGfs}}_4.png"
              mcImageZoom tabindex="0" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
         <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span>
       </article>
     </section>
     <section class="mc-fc-group" id="mc-fc-polveri">
-      <h2 class="mc-fc-group-title">Polveri sahariane</h2>
+      <h2 class="mc-fc-group-title mc-section-title">Polveri sahariane</h2>
       <article class="mc-fc-card">
-        <h2 class="title-micro-section">Animazione Polveri Sahariane 48H - Europa</h2>
+        <h2 class="title-micro-section mc-content-title">Animazione Polveri Sahariane 48H - Europa</h2>
 
         <div class="cape-wrapper">
           <div *ngIf="statoAnimazioni['dust'] === 'caricamento'"
@@ -423,7 +423,7 @@
                class="forecast-animation-status forecast-animation-unavailable" role="status">
             Immagini temporaneamente non disponibili dalla fonte.
           </div>
-          <img class="previsioni-no-heigth"
+          <img decoding="async" loading="lazy" class="previsioni-no-heigth"
                *ngIf="currentDustImage"
                width="95%"
                height="797"
@@ -445,9 +445,9 @@
       </article>
     </section>
     <section class="mc-fc-group mc-fc-local" id="mc-fc-altre-fonti">
-      <h2 class="mc-fc-group-title">Previsioni locali · altre fonti</h2>
+      <h2 class="mc-fc-group-title mc-section-title">Previsioni locali · altre fonti</h2>
       <article class="mc-fc-card">
-        <h2 class="title-micro-section">Previsioni 5 Giorni Campoli Appennino ilMeteo</h2>
+        <h2 class="title-micro-section mc-content-title">Previsioni 5 Giorni Campoli Appennino ilMeteo</h2>
         <div class="mc-fc-embed mc-fc-embed-ilmeteo">
           <iframe width="750" height="940" scrolling="no" frameborder="no"
                   title="previsioni campoli appennino IlMeteo" rel="noreferrer" noresize="noresize"
@@ -456,7 +456,7 @@
         <div class="mc-fc-source"><a href="https://www.ilmeteo.it/meteo/Campoli+Appennino" target="_blank" rel="noopener noreferrer">Apri su ilMeteo ↗</a></div>
       </article>
       <article class="mc-fc-card">
-        <h2 class="title-micro-section">Previsioni 7 Giorni Campoli Appennino 3bMeteo</h2>
+        <h2 class="title-micro-section mc-content-title">Previsioni 7 Giorni Campoli Appennino 3bMeteo</h2>
         <div class="mc-fc-embed mc-fc-embed-3b">
           <iframe src="https://www.3bmeteo.com/moduli_esterni/localita_7_giorni_orario/1194/ffffff/286fe2/d02525/ffffff/it"
                   width="1030" height="510" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"
@@ -465,7 +465,7 @@
         <div class="mc-fc-source"><a href="https://www.3bmeteo.com/meteo/campoli+appennino" target="_blank" rel="noopener noreferrer">Apri su 3bMeteo ↗</a></div>
       </article>
       <article class="mc-fc-card">
-        <h2 class="title-micro-section">Previsioni Campoli Appennino MeteoGiuliacci</h2>
+        <h2 class="title-micro-section mc-content-title">Previsioni Campoli Appennino MeteoGiuliacci</h2>
         <div class="mc-fc-embed mc-fc-embed-giuliacci">
           <iframe rel="noreferrer" src="https://www.meteogiuliacci.it/previsioni/widget_comunali.php?staz=Campoli Appennino"
                   title="previsioni campoli meteogiuliacci" width="1030" height="480" scrolling="no" border="0"
@@ -476,7 +476,7 @@
       <article class="mc-fc-card">
         <!-- WIDGET METEO2 - CAMPOLI APPENNINO -->
         <!-- <section class="mc-meteo2-section" aria-label="Previsioni Meteo2 Campoli Appennino">
-           <h2 class="title-micro-section">Previsioni Campoli Appennino - Meteo2</h2>
+           <h2 class="title-micro-section mc-content-title">Previsioni Campoli Appennino - Meteo2</h2>
            <div class="mc-meteo2-card">
              <iframe
                title="Previsioni Meteo2 Campoli Appennino"
@@ -494,7 +494,7 @@
       <article class="mc-fc-card">
         <!-- NUOVI WIDGET CAMPOLI APPENNINO: WINDY.COM -->
         <section class="mc-windy-section" aria-label="Previsioni Windy Campoli Appennino">
-          <h2 class="title-micro-section">Previsioni orarie Campoli Appennino - Windy.com</h2>
+          <h2 class="title-micro-section mc-content-title">Previsioni orarie Campoli Appennino - Windy.com</h2>
           <div class="mc-windy-card">
             <div class="mc-windy-forecast-scroll mc-fc-embed mc-fc-embed-windy">
               <iframe
@@ -525,18 +525,18 @@
       </article>
     </section>
     <section class="mc-fc-group" id="mc-fc-clima">
-      <h2 class="mc-fc-group-title">Monitoraggio climatico e verifica modelli</h2>
+      <h2 class="mc-fc-group-title mc-section-title">Monitoraggio climatico e verifica modelli</h2>
       <article class="mc-fc-card">
-        <h2 class="title-micro-section">Anomalie termiche ultimi 10 giorni</h2>
-        <img class="previsioni-frame" width="95%" height="650" alt="anomalie termiche"
+        <h2 class="title-micro-section mc-content-title">Anomalie termiche ultimi 10 giorni</h2>
+        <img decoding="async" loading="lazy" class="previsioni-frame" width="95%" height="650" alt="anomalie termiche"
              src="https://www.cpc.ncep.noaa.gov/products/CFSv2/imagesInd3/glbT850MonInd1.gif"
              title="Anomalie termiche ultimi 10 giorni" rel="noreferrer"
              mcImageZoom tabindex="0" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
         <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span>
       </article>
       <article class="mc-fc-card">
-        <h2 class="title-micro-section">Precisione Modelli - Confronto 30 giorni</h2>
-        <img class="previsioni-no-heigth" width="95%" alt="confronto precisione modelli 30 giorni" rel="noreferrer"
+        <h2 class="title-micro-section mc-content-title">Precisione Modelli - Confronto 30 giorni</h2>
+        <img decoding="async" loading="lazy" class="previsioni-no-heigth" width="95%" alt="confronto precisione modelli 30 giorni" rel="noreferrer"
              src="https://www.emc.ncep.noaa.gov/users/verification/global/gfs/prod/atmos/headline/images/evs.global_det.acc.hgt_p500.last31days.timeseries_valid00z_f120.g004_nhem.png"
              mcImageZoom tabindex="0" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
         <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span>
@@ -546,50 +546,50 @@
       </article>
     </section>
     <section class="mc-fc-group" id="mc-fc-lazio-italia">
-      <h2 class="mc-fc-group-title">Previsioni Lazio e Italia</h2>
+      <h2 class="mc-fc-group-title mc-section-title">Previsioni Lazio e Italia</h2>
       <article class="mc-fc-card">
-        <h2 class="title-micro-section">Previsioni Meteo Lazio 6 Giorni</h2>
+        <h2 class="title-micro-section mc-content-title">Previsioni Meteo Lazio 6 Giorni</h2>
         <div class="mc-fc-lazio-grid">
           <a href="https://www.ilmeteo.it/Lazio" title="Meteo Lazio" target="_blank" rel="noreferrer">
-            <img src="https://www.ilmeteo.it/cartine2/0.LAZ.png" alt="Meteo Lazio" width="315" height="315" border="0"
+            <img decoding="async" loading="lazy" src="https://www.ilmeteo.it/cartine2/0.LAZ.png" alt="Meteo Lazio" width="315" height="315" border="0"
                  rel="noreferrer" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
             <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span>
           </a>
           <a href="https://www.ilmeteo.it/Lazio" title="Meteo Lazio" target="_blank" rel="noreferrer">
-            <img src="https://www.ilmeteo.it/cartine2/1.LAZ.png" alt="Meteo Lazio" width="315" height="315" border="0"
+            <img decoding="async" loading="lazy" src="https://www.ilmeteo.it/cartine2/1.LAZ.png" alt="Meteo Lazio" width="315" height="315" border="0"
                  rel="noreferrer" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
             <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span>
           </a>
           <a href="https://www.ilmeteo.it/Lazio" title="Meteo Lazio" target="_blank" rel="noreferrer">
-            <img src="https://www.ilmeteo.it/cartine2/2.LAZ.png" alt="Meteo Lazio" width="315" height="315" border="0"
+            <img decoding="async" loading="lazy" src="https://www.ilmeteo.it/cartine2/2.LAZ.png" alt="Meteo Lazio" width="315" height="315" border="0"
                  rel="noreferrer" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
             <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span>
           </a>
           <a href="https://www.ilmeteo.it/Lazio" title="Meteo Lazio" target="_blank" rel="noreferrer">
-            <img src="https://www.ilmeteo.it/cartine2/3.LAZ.png" alt="Meteo Lazio" width="315" height="315" border="0"
+            <img decoding="async" loading="lazy" src="https://www.ilmeteo.it/cartine2/3.LAZ.png" alt="Meteo Lazio" width="315" height="315" border="0"
                  rel="noreferrer" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
             <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span>
           </a>
           <a href="https://www.ilmeteo.it/Lazio" title="Meteo Lazio" target="_blank" rel="noreferrer">
-            <img src="https://www.ilmeteo.it/cartine2/4.LAZ.png" alt="Meteo Lazio" width="315" height="315" border="0"
+            <img decoding="async" loading="lazy" src="https://www.ilmeteo.it/cartine2/4.LAZ.png" alt="Meteo Lazio" width="315" height="315" border="0"
                  rel="noreferrer" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
             <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span>
           </a>
           <a href="https://www.ilmeteo.it/LAzio" title="Meteo Lazio" target="_blank" rel="noreferrer">
-            <img src="https://www.ilmeteo.it/cartine2/5.LAZ.png" alt="Meteo Lazio" width="315" height="315" border="0"
+            <img decoding="async" loading="lazy" src="https://www.ilmeteo.it/cartine2/5.LAZ.png" alt="Meteo Lazio" width="315" height="315" border="0"
                  rel="noreferrer" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
             <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span>
           </a>
         </div>
       </article>
       <article class="mc-fc-card">
-        <h2 class="title-micro-section">Previsioni Meteo Italia Oggi</h2>
-        <a title="Meteo in Italia" href="/"><img src="https://www.meteo2.it/custom/widget/italia/meteo-italia-widget.php?giorno=0" width="95%" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
+        <h2 class="title-micro-section mc-content-title">Previsioni Meteo Italia Oggi</h2>
+        <a title="Meteo in Italia" href="/"><img decoding="async" loading="lazy" src="https://www.meteo2.it/custom/widget/italia/meteo-italia-widget.php?giorno=0" width="95%" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
           <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span></a>
       </article>
       <article class="mc-fc-card">
-        <h2 class="title-micro-section">Previsioni Meteo Italia Domani</h2>
-        <a title="Meteo in Italia" href="/"><img src="https://www.meteo2.it/custom/widget/italia/meteo-italia-widget.php?giorno=1" width="95%" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
+        <h2 class="title-micro-section mc-content-title">Previsioni Meteo Italia Domani</h2>
+        <a title="Meteo in Italia" href="/"><img decoding="async" loading="lazy" src="https://www.meteo2.it/custom/widget/italia/meteo-italia-widget.php?giorno=1" width="95%" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
           <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span></a>
       </article>
     </section>

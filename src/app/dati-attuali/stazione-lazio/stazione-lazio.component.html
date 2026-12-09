@@ -1,0 +1,64 @@
+<section class="mc-lazio" [attr.aria-busy]="caricamento">
+  <div class="ml-heading">
+    <div class="ml-heading-text">
+<!--      <div class="ml-kicker">METEO CAMPOLI · DATI ATTUALI</div>-->
+      <h2>STAZIONE METEO {{ nome | uppercase }}</h2>
+      <div class="ml-source">Protezione Civile Lazio · ItaliaMeteo</div>
+    </div>
+    <div class="ml-altitude" *ngIf="dati?.quota != null"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 22L12 3L22 22M17 13L22 6L30 22M8 11L12 15L16 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>ALTITUDINE</span><strong>{{ dati?.quota }} <small>m s.l.m.</small></strong></div>
+  </div>
+  <div class="ml-toolbar">
+    <span *ngIf="dati" class="ml-status" [class.ml-fresh]="stato === 'recente'" [class.ml-stale]="stato !== 'recente'">Ultima rilevazione: {{ ora(dati.rilevazione) }}</span>
+    <button type="button" (click)="aggiorna()" [disabled]="caricamento"><span class="ml-refresh-symbol" aria-hidden="true">↻</span> {{ caricamento ? 'Aggiornamento…' : 'Aggiorna' }}</button>
+  </div>
+  <p class="ml-message" *ngIf="!dati && !caricamento && !errore">Dati meteorologici osservati, statistiche giornaliere e grafici delle ultime 24 ore. I dati aggiornati vengono caricati nel browser.</p>
+  <p class="ml-message" *ngIf="caricamento && !dati" role="status">Caricamento osservazioni…</p>
+  <p class="ml-message ml-warning" *ngIf="errore" role="alert">{{ errore }} <span *ngIf="dati">Ultima risposta conservata.</span></p>
+  <ng-container *ngIf="dati as d">
+    <div class="ml-temperature">
+      <div class="ml-label">TEMPERATURA ATTUALE</div>
+      <div class="ml-temperature-value">{{ fmt(d.misure.temp?.valore) }}<span> °C</span></div>
+      <div class="ml-extremes">
+        <div class="ml-min" *ngIf="disponibile(d.oggi.tempMin)"><span>▼ MIN OGGI</span><strong>{{ fmt(d.oggi.tempMin) }} °C</strong></div>
+        <div class="ml-max" *ngIf="disponibile(d.oggi.tempMax)"><span>▲ MAX OGGI</span><strong>{{ fmt(d.oggi.tempMax) }} °C</strong></div>
+      </div>
+      <div class="ml-note">Rilevata: {{ ora(d.misure.temp?.ora) }}</div>
+    </div>
+    <div class="ml-grid" *ngIf="sensori.length">
+      <div class="ml-tile" *ngFor="let c of sensori" [attr.data-metric]="c.key"><div class="ml-label">{{ c.nome }}</div><div class="ml-value">{{ fmt(d.misure[c.key]?.valore) }} <span>{{ c.unita }}</span></div><div class="ml-note">{{ ora(d.misure[c.key]?.ora) }}</div></div>
+    </div>
+    <div class="ml-note ml-missing" *ngIf="sensori.length < campi.length">I sensori senza misure disponibili non sono visualizzati.</div>
+    <h3 class="ml-section-title mc-section-title">STATISTICHE GIORNALIERE · {{ d.giorno }}</h3>
+    <div class="ml-grid" *ngIf="statistiche.length; else noStats">
+      <div class="ml-tile" *ngFor="let s of statistiche" [attr.data-metric]="s.key"><div class="ml-label">{{ s.nome }}</div><div class="ml-value">{{ fmt(d.oggi[s.key]) }} <span>{{ s.unita }}</span></div></div>
+    </div>
+    <ng-template #noStats><p class="ml-note">Nessun dato statistico aggiuntivo disponibile.</p></ng-template>
+    <p class="ml-note">Statistiche provvisorie sui campioni disponibili. Copertura pioggia oggi: {{ d.coperturaMinuti }} min. Intervallo campioni temperatura: {{ d.ciclo || 'N/D' }}.</p>
+    <h3 class="ml-section-title mc-section-title">ANDAMENTO ULTIME 24 ORE</h3>
+    <p class="ml-note" *ngIf="!d.archivioDisponibile">Archivio non disponibile.</p>
+    <div class="ml-chart" *ngFor="let g of charts" [class.ml-humidity-chart]="g.unita === '%'">
+      <h4>{{ g.nome }} ({{ g.unita }})</h4>
+      <div class="ml-extremes ml-chart-extremes"><span class="ml-min">MIN {{ fmt(g.min) }}</span><span class="ml-max">MAX {{ fmt(g.max) }}</span></div>
+      <svg viewBox="0 0 750 225" role="img" [attr.aria-label]="g.nome + ' ultime 24 ore'">
+        <g *ngFor="let tick of g.ticks"><line x1="65" x2="720" [attr.y1]="tick.y" [attr.y2]="tick.y" class="ml-gridline"/><text x="56" [attr.y]="tick.y+5" text-anchor="end">{{ tick.label }}</text></g>
+        <polyline *ngFor="let line of g.linee" [attr.points]="line" class="ml-series"/>
+        <circle *ngFor="let point of g.punti" [attr.cx]="point.x" [attr.cy]="point.y" r="1.7" class="ml-point"/>
+        <text x="65" y="216">−24 h</text><text x="229" y="216" text-anchor="middle">−18 h</text><text x="392" y="216" text-anchor="middle">−12 h</text><text x="556" y="216" text-anchor="middle">−6 h</text><text x="720" y="216" text-anchor="end">Ora</text>
+      </svg>
+    </div>
+    <div class="ml-chart ml-rain-chart">
+      <h4>PRECIPITAZIONI · ULTIME 24 ORE</h4>
+      <ng-container *ngIf="barre.length; else noRain">
+        <div class="ml-rain-summary"><strong>{{ fmt(rainTotal) }} mm</strong><span>Totale degli intervalli osservati</span></div>
+        <svg viewBox="0 0 750 225" role="img" aria-label="Precipitazioni osservate negli intervalli delle ultime 24 ore">
+          <g *ngFor="let tick of rainTicks"><line x1="65" x2="720" [attr.y1]="tick.y" [attr.y2]="tick.y" class="ml-gridline"/><text x="56" [attr.y]="tick.y+5" text-anchor="end">{{ tick.label }}</text></g>
+          <rect *ngFor="let b of barre" [attr.x]="b.x" [attr.y]="b.zero ? 188 : b.y" [attr.width]="b.width" [attr.height]="b.zero ? 2 : b.height" [attr.class]="b.zero ? 'ml-zero' : 'ml-bar'"><title>{{ b.label }}</title></rect>
+          <text x="65" y="216">−24 h</text><text x="229" y="216" text-anchor="middle">−18 h</text><text x="392" y="216" text-anchor="middle">−12 h</text><text x="556" y="216" text-anchor="middle">−6 h</text><text x="720" y="216" text-anchor="end">Ora</text>
+        </svg>
+        <p class="ml-note">Copertura osservata: {{ rainCoverage }} / 1440 min. Tratti sulla base: 0 mm osservati; spazi vuoti: dati mancanti. Barre riferite agli intervalli, non a intensità istantanee.</p>
+      </ng-container>
+      <ng-template #noRain><p class="ml-note">Nessun intervallo di precipitazione disponibile.</p></ng-template>
+    </div>
+    <div class="ml-footer">Fonte: Protezione Civile Lazio · ItaliaMeteo / MeteoHub.<br>Cache aggiornata nella pagina ogni minuto; frequenza delle misure indipendente.</div>
+  </ng-container>
+</section>

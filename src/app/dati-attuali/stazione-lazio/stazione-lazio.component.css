@@ -1,0 +1,92 @@
+/* Meteo Campoli — Premium Glass & Neon. Local styles only. */
+:host { display:block; width:100%; min-width:0; }
+.mc-lazio {
+  --ml-cyan:#8beaff; --ml-muted:#b9dbe9; --ml-line:#386780;
+  box-sizing:border-box; width:100%; min-width:0; padding:24px;
+  color:#eaf8ff; font-size:24px; line-height:1.45; text-align:left;
+  background:radial-gradient(ellipse at 10% 0%,#17455d 0,transparent 30%),linear-gradient(155deg,#102c40,#081c2e 65%,#102b3c);
+  border:2px solid #61bddc; border-radius:20px;
+  box-shadow:inset 0 0 0 3px #102e43,0 8px 22px #06182666;
+}
+.mc-lazio * { box-sizing:border-box; }
+.ml-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px; padding:8px 0 22px; border-bottom:1px solid var(--ml-line); }
+.ml-heading-text { flex:1 1 400px; min-width:0; }
+.mc-lazio .ml-heading h2 { position:static!important; margin:8px 0!important; padding:0!important; font-size:39px; line-height:1.2!important; font-weight:700; color:#f4fcff; text-align:left; overflow-wrap:anywhere; }
+.ml-kicker { color:var(--ml-cyan); font-size:21px; font-weight:700; letter-spacing:1.5px; }
+.ml-source,.ml-note { color:var(--ml-muted); font-size:22px; line-height:1.5!important; overflow-wrap:anywhere; }
+.ml-altitude { display:flex; flex-direction:column; align-items:center; gap:5px; padding:12px 20px; border:1px solid #63c8c0; border-radius:15px; background:linear-gradient(140deg,#16494f,#102d40); color:#a0f4dc; text-align:center; }
+.ml-altitude svg { width:42px; height:32px; }
+.ml-altitude>span { font-size:18px; letter-spacing:1px; font-weight:700; }
+.mc-lazio .ml-altitude strong { position:static!important; font-size:46px; line-height:1.15!important; font-weight:700; }
+.ml-altitude small { font-size:20px; }
+.ml-toolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; margin:20px 0; }
+.ml-status { display:inline-flex; align-items:center; gap:10px; padding:12px 15px; border:1px solid currentColor; border-radius:12px; font-size:23px; line-height:1.4!important; background:#0b2637; }
+.ml-status:before { content:''; flex:none; width:12px; height:12px; border-radius:50%; background:currentColor; box-shadow:0 0 8px currentColor; }
+.ml-fresh { color:#a2f5d6; } .ml-stale { color:#ffd09a; }
+.mc-lazio .ml-toolbar button { display:inline-flex; align-items:center; justify-content:center; gap:10px; margin-left:auto; min-height:64px; padding:14px 24px; border:1px solid #83e8ff; border-radius:13px; background:linear-gradient(135deg,#145675,#197398); box-shadow:0 0 12px #42c8ee30,inset 0 1px 0 #b5f6ff33; color:#fff; font-size:25px; font-weight:700; line-height:1.2!important; cursor:pointer; }
+.ml-refresh-symbol { font-size:35px; line-height:1; }
+.mc-lazio .ml-toolbar button:hover:not(:disabled) { background:#206d8b; }
+.mc-lazio .ml-toolbar button:focus-visible { outline:3px solid #ffda91; outline-offset:3px; }
+.mc-lazio .ml-toolbar button:disabled { opacity:.65; cursor:default; }
+.ml-message { padding:18px; border:1px solid var(--ml-line); border-radius:12px; text-align:center; line-height:1.5!important; }
+.ml-warning { color:#ffd09a; }
+.ml-temperature { display:flex; flex-direction:column; align-items:center; gap:14px; margin:16px 0 22px; padding:30px 20px 24px; border:2px solid #68cbe8; border-radius:18px; background:radial-gradient(ellipse at 50% 25%,#24647e,#163e55 55%,#0d2b40); box-shadow:inset 0 0 0 3px #c4f5ff09,0 0 18px #42c8ee20; text-align:center; }
+.ml-label { font-size:25px; line-height:1.3!important; font-weight:700; color:#d5effa; }
+.mc-lazio .ml-temperature-value { display:block; position:static!important; float:none!important; margin:0!important; padding:0!important; font-size:116px; line-height:1.12!important; font-weight:700; letter-spacing:-3px; color:#effcff; font-variant-numeric:tabular-nums; text-shadow:0 0 18px #6ddfff40; }
+.ml-temperature-value span { font-size:.43em; line-height:1!important; letter-spacing:0; }
+.ml-extremes { display:flex; justify-content:center; flex-wrap:wrap; gap:14px; width:100%; }
+.ml-extremes>div { flex:1 1 180px; min-width:0; max-width:380px; display:flex; flex-direction:column; gap:7px; padding:18px 12px; border:1px solid currentColor; border-radius:13px; background:#0b2a43; }
+.ml-extremes>div.ml-max { background:#382c32; }
+.ml-extremes>div>span { font-size:22px; font-weight:700; }
+.mc-lazio .ml-extremes strong { position:static!important; font-size:43px; line-height:1.2!important; font-weight:700; }
+.ml-min { color:#9cddff; } .ml-max { color:#ffc28d; }
+.ml-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:15px; margin:14px 0; }
+.ml-tile { --metric:#a9eaff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; min-width:0; min-height:142px; padding:18px 12px; text-align:center; overflow-wrap:anywhere; border:1px solid var(--ml-line); border-top:3px solid var(--metric); border-radius:15px; background:linear-gradient(150deg,#1b4058,#102b40); }
+.ml-tile[data-metric=ur],.ml-tile[data-metric=urMin],.ml-tile[data-metric=urMax] { --metric:#93e5ea; }
+.ml-tile[data-metric=pressione],.ml-tile[data-metric=tempMedia] { --metric:#c1baff; background:linear-gradient(150deg,#303c5b,#192c45); }
+.ml-tile[data-metric=vento],.ml-tile[data-metric=direzione] { --metric:#ffd18a; }
+.ml-tile[data-metric=pioggia],.ml-tile[data-metric=pioggiaOra] { --metric:#97f2d5; background:linear-gradient(150deg,#17464b,#102f3c); }
+.ml-value { font-size:48px; font-weight:700; line-height:1.2!important; color:var(--metric); font-variant-numeric:tabular-nums; }
+.ml-value span { font-size:.54em; }
+.ml-missing { text-align:center; margin:12px 0; }
+.ml-chart { --chart-color:#8de9ff; margin:16px 0; padding:20px 16px; border:1px solid #4f91ac; border-radius:16px; min-width:0; background:linear-gradient(160deg,#14394f,#0a2539); }
+.ml-humidity-chart { --chart-color:#87eadf; }
+.ml-rain-chart { --chart-color:#8aebd2; }
+.mc-lazio .ml-chart h4 { position:static!important; margin:3px 0 14px!important; text-align:center; font-size:29px; line-height:1.3!important; color:var(--chart-color); font-weight:700; }
+.ml-chart-extremes { font-size:23px; font-weight:700; margin:10px 0; }
+.ml-chart-extremes>span { padding:8px 16px; border:1px solid currentColor; border-radius:10px; background:#0d293d; }
+.ml-chart svg { width:100%; height:auto; display:block; margin:12px auto 0; overflow:visible; }
+.ml-chart svg text { fill:#d3eaf5; stroke:none; font-family:inherit; font-size:19px; }
+.ml-gridline { stroke:#45677d; stroke-width:1; stroke-dasharray:4 5; }
+.ml-series { fill:none; stroke:var(--chart-color); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+.ml-point { fill:var(--chart-color); } .ml-bar { fill:#5edbc9; } .ml-zero { fill:#92eadc; }
+.ml-rain-summary { display:flex; flex-direction:column; align-items:center; gap:6px; color:#c8e8f4; font-size:23px; text-align:center; }
+.mc-lazio .ml-rain-summary strong { position:static!important; font-size:48px; font-weight:700; line-height:1.2!important; color:var(--chart-color); }
+.ml-footer { text-align:center; border-top:1px solid var(--ml-line); padding:20px 0 0; margin-top:24px; font-size:20px; color:var(--ml-muted); line-height:1.5!important; }
+@media (max-width:1025px) and (orientation:portrait) {
+  .mc-lazio { padding:18px; }
+  .ml-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .ml-label { font-size:27px; } .ml-note,.ml-source,.ml-status { font-size:24px; }
+  .ml-chart svg text { font-size:21px; }
+}
+@media (max-width:600px) {
+  .mc-lazio { padding:12px; font-size:18px; border-radius:14px; }
+  .ml-heading { gap:12px; padding-bottom:14px; }
+  .ml-heading-text { flex:1 1 180px; }
+  .mc-lazio .ml-heading h2 { font-size:27px; }
+  .ml-kicker,.ml-source,.ml-note,.ml-status { font-size:17px; }
+  .ml-altitude { padding:8px 12px; } .ml-altitude>span { font-size:14px; }
+  .mc-lazio .ml-altitude strong { font-size:32px; } .ml-altitude small { font-size:15px; }
+  .mc-lazio .ml-toolbar button { width:100%; font-size:20px; min-height:48px; }
+  .ml-temperature { padding:20px 10px; } .ml-label { font-size:19px; }
+  .mc-lazio .ml-temperature-value { font-size:76px; }
+  .ml-extremes { gap:9px; } .ml-extremes>div { flex:1 1 100px; padding:12px 6px; }
+  .ml-extremes>div>span { font-size:16px; } .mc-lazio .ml-extremes strong { font-size:29px; }
+  .ml-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .ml-tile { min-height:108px; padding:12px 8px; } .ml-value { font-size:33px; }
+  .mc-lazio .ml-chart h4 { font-size:22px; }
+  .ml-chart { padding:10px 8px; } .ml-chart-extremes { font-size:17px; }
+  .ml-chart svg text { font-size:23px; }
+  .ml-rain-summary { font-size:17px; } .mc-lazio .ml-rain-summary strong { font-size:36px; }
+  .ml-footer { font-size:16px; }
+}

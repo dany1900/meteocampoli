@@ -22,7 +22,7 @@
 </div>
 
 <!-- FILTRI PRINCIPALI -->
-<div class="mc-filtri">
+<div class="mc-filtri mc-panel">
   <label>
     Cerca stazione
     <input type="search" [placeholder]="placeholderRicerca"
@@ -74,7 +74,7 @@
 </div>
 
 <!-- ORDINAMENTO -->
-<div class="mc-filtri mc-filtri-misure">
+<div class="mc-filtri mc-filtri-misure mc-panel">
   <label>
     Ordina le stazioni
     <select [value]="ordinamento" (change)="ordinamentoChange.emit($any($event.target).value)">
@@ -85,7 +85,7 @@
 </div>
 
 <!-- RIEPILOGO STAZIONI -->
-<div class="mc-summary-panel msp-summary-v63" *ngIf="mostraRiepilogo">
+<div class="mc-summary-panel msp-summary-v63 mc-panel" *ngIf="mostraRiepilogo">
   <div class="msp-summary-toolbar">
     <button class="msp-summary-action msp-reset-action" type="button" (click)="resetFiltri.emit()">
       <span class="msp-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2 6"/><path d="M4 4v7h7"/></svg></span> Azzera filtri
@@ -96,9 +96,9 @@
   </div>
   <div class="mc-summary-main">
     <div class="msp-count-block">
-      <span class="mc-summary-eyebrow">STAZIONI DISPONIBILI</span>
+      <span class="mc-summary-eyebrow mc-panel-title">STAZIONI DISPONIBILI</span>
       <div class="mc-summary-number">{{ numeroStazioniFiltrate }}</div>
-      <div class="mc-summary-label">stazioni trovate</div>
+      <div class="mc-summary-label mc-panel-title">stazioni trovate</div>
       <div class="mc-summary-subtitle" *ngIf="testoRiepilogo">{{ testoRiepilogo }}</div>
       <div class="mc-summary-subtitle" *ngIf="!testoRiepilogo">{{ numeroRecenti }} recenti</div>
     </div>
@@ -149,14 +149,14 @@
 
   </div>
 
-  <div class="mc-summary-info">
+  <div class="mc-summary-info mc-filter-group">
     <div class="mc-summary-tags">
-      <span class="mc-summary-tag" *ngIf="mostraFiltroRegione"><strong>Regione:</strong> {{ regioneVisualizzata }}</span>
-      <span class="mc-summary-tag" *ngIf="mostraFiltroProvincia"><strong>Provincia:</strong> {{ provinciaVisualizzata }}</span>
-      <span class="mc-summary-tag" *ngIf="mostraFiltroRete || reteFissa"><strong>Rete:</strong> {{ reteTesto }}</span>
-      <span class="mc-summary-tag" *ngIf="soloRecenti"><strong>Rilievi:</strong> ultimi {{ sogliaMinuti }} minuti</span>
-      <span class="mc-summary-tag"><strong>Ordine:</strong> {{ ordinamentoTesto }}</span>
-      <!-- <span class="mc-summary-tag" *ngIf="aggiornamentoTesto"><strong>Ultimo controllo:</strong> {{ aggiornamentoTesto }}</span> -->
+      <span class="mc-summary-tag mc-panel-secondary" *ngIf="mostraFiltroRegione"><strong>Regione:</strong> {{ regioneVisualizzata }}</span>
+      <span class="mc-summary-tag mc-panel-secondary" *ngIf="mostraFiltroProvincia"><strong>Provincia:</strong> {{ provinciaVisualizzata }}</span>
+      <span class="mc-summary-tag mc-panel-secondary" *ngIf="mostraFiltroRete || reteFissa"><strong>Rete:</strong> {{ reteTesto }}</span>
+      <span class="mc-summary-tag mc-panel-secondary" *ngIf="soloRecenti"><strong>Rilievi:</strong> ultimi {{ sogliaMinuti }} minuti</span>
+      <span class="mc-summary-tag mc-panel-secondary"><strong>Ordine:</strong> {{ ordinamentoTesto }}</span>
+      <!-- <span class="mc-summary-tag mc-panel-secondary" *ngIf="aggiornamentoTesto"><strong>Ultimo controllo:</strong> {{ aggiornamentoTesto }}</span> -->
     </div>
 
   </div>

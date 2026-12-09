@@ -1,9 +1,10 @@
+<mc-webcam-theme></mc-webcam-theme>
 <section class="mc-navigation-panel mc-webcam-dashboard">
   <h1 class="header-macro-section" data-navigation-label="METEO CAMPOLI / WEBCAM NETWORK">
     {{ utility.titleMatTab }}
   </h1>
 
-  <mat-tab-group
+  <mat-tab-group animationDuration="0ms"
     class="mc-navigation-tabs mc-webcam-tabs"
     [selectedIndex]="id"
     (selectedIndexChange)="tabSelectionChanged($event)">
@@ -16,7 +17,7 @@
 
     <mat-tab label="LIMITROFE">
       <ng-template matTabContent>
-        <webcam-limitrofe></webcam-limitrofe>
+        <ng-container mcWebcamRegional="webcam-limitrofe"></ng-container>
       </ng-template>
     </mat-tab>
 

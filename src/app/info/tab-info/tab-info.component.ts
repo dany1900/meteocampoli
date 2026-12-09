@@ -16,7 +16,7 @@ export class TabInfoComponent implements OnInit {
   pathContattaci = '/info/contatti';
 
   constructor(private router: Router, private myElement: ElementRef, public utility: UtiliyService) {
-    const paramTab = this.router.url.split(/[?#]/)[0];
+    const paramTab = this.utility.currentTabPath(this.router);
 
     if (paramTab === this.pathCuriosita || paramTab.startsWith(this.pathCuriosita + '/')) {
       this.id = 1;
@@ -39,19 +39,19 @@ export class TabInfoComponent implements OnInit {
 
   tabSelectionChanged(event) {
     if (event === 0) {
-      const current = this.router.url.split(/[?#]/)[0];
+      const current = this.utility.currentTabPath(this.router);
       if (current === '/info/articoli' || current.startsWith('/info/articoli/')) {
         return;
       }
-      this.router.navigate([this.pathArticoli]);
+      this.utility.navigateTab(this.router, this.pathArticoli);
     } else if (event === 1) {
-      const current = this.router.url.split(/[?#]/)[0];
+      const current = this.utility.currentTabPath(this.router);
       if (current === this.pathCuriosita || current.startsWith(this.pathCuriosita + '/')) { return; }
-      this.router.navigate([this.pathCuriosita]);
+      this.utility.navigateTab(this.router, this.pathCuriosita);
     } else if (event === 2) {
-      this.router.navigate([this.pathEffemeridi]);
+      this.utility.navigateTab(this.router, this.pathEffemeridi);
     } else if (event === 3) {
-      this.router.navigate([this.pathContattaci]);
+      this.utility.navigateTab(this.router, this.pathContattaci);
     }
   }
 

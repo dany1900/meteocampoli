@@ -1,0 +1,68 @@
+
+
+html body .mc-models-types *,
+html body .mc-models-maps * {box-sizing:border-box;}
+
+html body .mc-models-types .mc-models-tabs {width:100% !important; max-width:none !important; min-width:0; margin:0 !important; padding:0 !important; background:transparent !important; border:0 !important; box-shadow:none !important;}
+
+html body .mc-models-types,
+html body .mc-models-maps {width:100%; min-width:0; margin:0 !important; padding:10px; color:#e4f3fc; background:#10283e; border:1px solid #507b95; border-radius:8px; --models-title:30px; --models-text:21px; --models-hour:26px; --models-gap:14px;}
+
+html body .mc-models-types .mc-models-maps {background:transparent; border:0; padding:0;}
+
+html body .mc-models-maps .mc-models-meta {display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:0 0 12px;}
+
+html body .mc-models-maps .mc-models-meta span {flex:1 1 140px; min-width:0; padding:10px 8px; text-align:center; background:#203d54; border:1px solid #648da7; border-radius:6px; color:#e4f3fc !important; font-size:var(--models-text) !important;}
+
+html body .mc-models-maps .mc-models-meta strong {color:#b5ebff !important; font-size:inherit !important;}
+
+html body .mc-models-maps .mc-models-note {font-size:var(--models-text) !important; line-height:1.45; color:#c4deef !important; text-align:center; margin:12px 0 20px !important;}
+
+html body .mc-models-maps .mc-models-period {margin:0 0 var(--models-gap); padding:5px; background:#091d30; border:1px solid #648da7; border-radius:8px; min-width:0;}
+
+html body .mc-models-maps .mc-models-period > .title-micro-section {width:100% !important; max-width:none !important; margin:0 0 6px !important; padding:10px 4px !important; font-size:var(--models-hour) !important; background:linear-gradient(#2b5671,#1d425a) !important; border:1px solid #729bb8 !important; box-shadow:none !important;}
+
+html body .mc-models-maps .mc-models-grid {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; align-items:start;}
+
+html body .mc-models-maps .mc-models-grid.mc-models-single {grid-template-columns:minmax(0,1fr);}
+
+html body .mc-models-maps .mc-models-card {min-width:0; width:100%; margin:0; padding:3px; background:#14283d; border:1px solid #507b95; border-radius:5px;}
+
+html body .mc-models-maps .mc-models-single .mc-models-card {max-width:720px; margin:0 auto;}
+
+html body .mc-models-maps .mc-models-card figcaption {padding:6px; margin:0 0 3px; color:#b5ebff !important; font-size:var(--models-text) !important; font-weight:700; text-align:center; background:#203d54; border-radius:3px;}
+
+html body .mc-models-maps img.modelli:not(.zoomed) {display:block; width:100% !important; max-width:100% !important; min-width:0 !important; height:auto !important; max-height:none !important; margin:0 !important; padding:0 !important; object-fit:contain; border:0 !important; border-radius:3px; cursor:zoom-in;}
+
+@media (max-width:1025px) and (orientation:portrait) {
+html body :is(.mc-models-types,.mc-models-maps) {--models-title:32px; --models-text:25px; --models-hour:28px; padding:6px;}
+}
+
+@media (max-width:600px) {
+html body :is(.mc-models-types,.mc-models-maps) {--models-title:22px; --models-text:16px; --models-hour:20px; --models-gap:12px; padding:4px;}
+ html body .mc-models-maps .mc-models-grid {grid-template-columns:minmax(0,1fr);}
+ html body .mc-models-maps .mc-models-meta span {flex:1 1 90px; padding:7px 3px;}
+}
+
+html body .mc-models-maps .mc-models-meta strong {color:#ffe1a0 !important;font-weight:700 !important;}
+
+html body .mc-models-maps .mc-models-card figcaption {color:#f6fbff !important;font-weight:700 !important;}
+
+@media (max-width: 1025px) and (orientation: portrait) {
+
+  
+  
+
+  
+
+  
+
+  html body :is(.mc-models-types,.mc-models-maps) {--models-title:var(--mc-mobile-section);--models-text:var(--mc-mobile-body);--models-hour:var(--mc-mobile-label);}
+
+}
+
+html body .mc-models-maps .mc-models-card figcaption {
+  background:var(--mc-steel-summary) !important;
+  border-color:var(--mc-steel-line) !important;
+  box-shadow:var(--mc-steel-glow) !important;
+}

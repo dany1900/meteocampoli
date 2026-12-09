@@ -1,3 +1,5 @@
+import { CommonModule } from '@angular/common';
+import { SharedModule } from '../../../shared/shared.module';
 import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, OnInit, OnDestroy } from '@angular/core';
@@ -14,10 +16,9 @@ import {
   StazioniMeteoRisposta
 } from '../../../shared/sticker-meteo/sticker-meteo.model';
 
-import {
-  METEONETWORK_STAZIONI,
+import { conMappaturaMeteoNetwork, METEONETWORK_STAZIONI,
   nomeStazioneMeteoNetwork
-} from '../../../shared/sticker-meteo/meteonetwork-stazioni.mapping';
+} from '../../../shared/sticker-meteo/meteonetwork-stazioni.loader';
 
 import {
   provinciaComuneMNW
@@ -61,6 +62,8 @@ interface EsitoFonteAbruzzo {
 }
 
 @Component({
+  standalone: true,
+  imports: [CommonModule, SharedModule],
   selector: 'stazioni-abruzzo',
   templateUrl: './stazioni-abruzzo.component.html',
   styleUrls: ['./stazioni-abruzzo.component.css']
@@ -257,10 +260,10 @@ export class StazioniAbruzzoComponent implements OnInit, OnDestroy {
         .set('regione', 'Abruzzo');
     }
 
-    return this.http.get<RispostaAbruzzo>(
+    return conMappaturaMeteoNetwork(this.http.get<RispostaAbruzzo>(
       url,
       { params }
-    ).pipe(
+    ), rete === 'MeteoNetwork').pipe(
       map(risposta => {
         if (
           !risposta ||

@@ -8,7 +8,7 @@ describe('WebcamComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [WebcamComponent]
+      imports: [WebcamComponent]
     })
       .compileComponents();
   }));

@@ -1,13 +1,14 @@
+<div id="mc-nav-progress" class="mc-nav-progress" aria-hidden="true"></div>
 <div class="bg_clouds">
   <div class="main">
     <header></header>
     <app-menu></app-menu>
     <slider></slider>
 
-    <div class="content">
+    <div class="content" role="main" id="main-content">
       <br>
 
-      <!-- Televideo Rai Premium v2 -->
+      <!-- Televideo Rai Premium -->
       <section class="mc-teletext" aria-label="Notizie Televideo Rai">
         <div class="mc-teletext__grid">
 
@@ -15,22 +16,19 @@
              href="https://www.rainews.it/televideo/teletext/nazionale/101/1"
              rel="noopener noreferrer"
              aria-label="Apri Televideo Rai, pagina 101, Ultim'ora (nuova scheda)">
-
             <div class="mc-teletext__card-header">
               <span class="mc-teletext__card-name">
                 <i class="fa fa-bolt" aria-hidden="true"></i> Ultim'ora
               </span>
               <span class="mc-teletext__page">PAG. 101</span>
             </div>
-
             <div class="mc-teletext__image-wrap">
               <img class="mc-teletext__image televideo"
                    src="https://www.rainews.it/tlvd/images/nazionale/16_9_page-101.png"
                    alt="Televideo Rai: pagina 101, notizie Ultim'ora"
                    title="Ultim'ora Televideo Rai, pagina 101"
-                   width="529" height="430">
+                   width="644" height="400" loading="eager" fetchpriority="auto" decoding="async">
             </div>
-
             <div class="mc-teletext__card-footer">
               <span>Fonte: Rai Televideo</span>
               <span class="mc-teletext__link-text">
@@ -44,22 +42,19 @@
              href="https://www.rainews.it/televideo/teletext/nazionale/103/1"
              rel="noopener noreferrer"
              aria-label="Apri Televideo Rai, pagina 103, Prima pagina (nuova scheda)">
-
             <div class="mc-teletext__card-header">
               <span class="mc-teletext__card-name">
                 <i class="fa fa-file-text-o" aria-hidden="true"></i> Prima pagina
               </span>
               <span class="mc-teletext__page">PAG. 103</span>
             </div>
-
             <div class="mc-teletext__image-wrap">
               <img class="mc-teletext__image televideo"
                    src="https://www.rainews.it/tlvd/images/nazionale/16_9_page-103.png"
                    alt="Televideo Rai: pagina 103, Prima pagina"
                    title="Prima pagina Televideo Rai, pagina 103"
-                   width="529" height="430">
+                   width="644" height="400" loading="lazy" decoding="async">
             </div>
-
             <div class="mc-teletext__card-footer">
               <span>Fonte: Rai Televideo</span>
               <span class="mc-teletext__link-text">
@@ -72,7 +67,7 @@
         </div>
       </section>
 
-      <app-sticker-ecowitt></app-sticker-ecowitt>
+      <app-sticker-ecowitt id="mc-sticker-start"></app-sticker-ecowitt>
 
       <ng-container *ngIf="isMobile">
         <publicita></publicita>
@@ -80,6 +75,7 @@
 
       <br>
 
+      <div id="mc-route-start" aria-hidden="true"></div>
       <router-outlet></router-outlet>
 
       <br>

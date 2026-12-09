@@ -16,7 +16,7 @@ export class TabSatelliteEsteroComponent implements OnInit {
 
   constructor(private myElement: ElementRef, protected router: Router, public utility: UtiliyService) {
     let paramTab: any;
-    paramTab = this.router.url;
+    paramTab = this.utility.currentTabPath(this.router);
     switch (paramTab) {
       case this.pathSatEuropa:
         this.id = 0;
@@ -39,10 +39,10 @@ export class TabSatelliteEsteroComponent implements OnInit {
   tabSelectionChanged(event) {
     if (event === 0) {
       this.utility.titleMatTab = 'Radar Precipitazioni Europa - Satellite Meteo';
-      this.router.navigate([this.pathSatEuropa]);
+      this.utility.navigateTab(this.router, this.pathSatEuropa);
     } else if (event === 1) {
       this.utility.titleMatTab = 'Radar Precipitazioni Mondo - Satellite Meteo';
-      this.router.navigate([this.pathSatMondo]);
+      this.utility.navigateTab(this.router, this.pathSatMondo);
     }
   }
 }

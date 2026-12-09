@@ -146,9 +146,9 @@
         <button *ngIf="!immaginiErrore[mappa.id]" class="am-image-button" type="button"
                 (click)="apriImmagine(mappa)" [disabled]="!immaginiCaricate[mappa.id]"
                 [attr.aria-label]="'Ingrandisci ' + mappa.titolo">
-          <img [src]="mappa.immagine" [alt]="mappa.titolo" loading="eager" decoding="async"
+          <img [src]="mappa.immagine" [alt]="mappa.titolo" loading="lazy" decoding="async"
                (load)="immagineCaricata(mappa.id)" (error)="immagineFallita(mappa.id)"
-               [hidden]="!immaginiCaricate[mappa.id]" />
+               [style.visibility]="immaginiCaricate[mappa.id] ? null : 'hidden'" />
         </button>
         <div *ngIf="immaginiErrore[mappa.id]" class="am-error mc-body-text">La mappa non è al momento raggiungibile dalla fonte.</div>
       </div>
@@ -171,3 +171,4 @@
     <img [src]="aperta.immagine" [alt]="aperta.titolo" (click)="$event.stopPropagation()" />
   </div>
 </section>
+<mc-anomalies-route-theme></mc-anomalies-route-theme>

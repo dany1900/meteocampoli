@@ -1,6 +1,6 @@
 <br>
 <h2 class="title-micro-section">{{ titleImgRadar }}</h2>
-<img [ngClass]="class" [src]="immagineCorrente" [alt]="infoAlt" width="1048"
+<img decoding="async" [ngClass]="class" [src]="immagineCorrente" [alt]="infoAlt" width="1048"
      (error)="errorHandler()" [mcImageZoom]="titleImgRadar" tabindex="0"
      [ngStyle]="{zoom: zoom}" loading="lazy" referrerpolicy="no-referrer"/>
 <br/>

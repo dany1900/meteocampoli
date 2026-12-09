@@ -8,7 +8,7 @@ describe('ToscanaComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [WebcamToscanaComponent]
+      imports: [WebcamToscanaComponent]
     })
       .compileComponents();
   }));

@@ -121,7 +121,7 @@
   <p class="wc-note" *ngIf="contenuto === 'timelapse'">Avvia il timelapse sulle webcam abilitate</p>
   <p class="wc-empty" *ngIf="!filtrate.length" role="status">Nessuna webcam corrisponde ai filtri.</p>
   <div class="wc-grid" [class.compact]="layout === 'compatta'">
-    <article class="wc-card" *ngFor="let w of filtrate; trackBy: track">
+    <article class="wc-card" *ngFor="let w of filtrate; let first = first; trackBy: track">
       <header class="wc-card-head">
         <div class="wc-title-group">
           <h3 class="wc-title-main wc-fit" [class.wc-has-detail]="!!getDettaglioLuogo(w.luogo)" [title]="w.luogo">{{ getNomePrincipale(w.luogo) }}</h3>
@@ -146,9 +146,9 @@
       </div>
       <ng-template #standardMedia>
         <div class="wc-media" *ngIf="playerAttivo !== w.id; else player">
-          <ng-container *ngIf="immagine(w) && !errori.has(w.id); else unavailable">
-            <img [src]="immagine(w)" [alt]="w.luogo" [attr.loading]="tentativi.has(w.id) ? 'eager' : 'lazy'"
-                 decoding="async" (load)="caricata(w)" (error)="errore(w)" (click)="apriZoom(w)">
+          <ng-container *ngIf="(!errori.has(w.id) && immagine(w)) as imageUrl; else unavailable">
+            <img [src]="imageUrl" [alt]="w.luogo" [attr.loading]="first || tentativi.has(w.id) ? 'eager' : 'lazy'"
+                 [attr.fetchpriority]="first ? 'high' : 'auto'" decoding="async" (load)="caricata(w)" (error)="errore(w)" (click)="apriZoom(w)">
             <div *ngIf="inAttesaRetry.has(w.id)" class="wc-unavailable" role="status" style="background: #061827; pointer-events: none;">
               <span>Ricaricamento webcam…</span>
               <small>Tentativo {{ (tentativi.get(w.id) || 0) + 2 }} di 4</small>

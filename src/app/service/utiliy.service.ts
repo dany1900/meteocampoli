@@ -12,6 +12,8 @@ import {
 } from '@angular/common';
 
 import {HttpClient} from '@angular/common/http';
+import {Router} from '@angular/router';
+import {BehaviorSubject} from 'rxjs';
 import {MESSAGE} from '../utils/message';
 
 @Injectable({
@@ -26,6 +28,29 @@ export class UtiliyService {
   private readonly isBrowser: boolean;
 
   private titoloMatTab = '';
+
+  // Retain an explicit navigation intent until a lazily created station
+  // subscribes. It is reset when leaving the route or going back/forward.
+  private readonly ecowittNavigationSubject = new BehaviorSubject<string>('');
+  readonly ecowittNavigation$ = this.ecowittNavigationSubject.asObservable();
+
+  setEcowittNavigationPath(path: string): void {
+    if (this.isBrowser && this.ecowittNavigationSubject.value !== path) {
+      this.ecowittNavigationSubject.next(path);
+    }
+  }
+
+
+  // URL being activated, including initial SSR navigation and lazy tabs.
+  currentTabPath(router: Router): string {
+    const url = router.getCurrentNavigation()?.finalUrl?.toString() || router.url;
+    return url.split(/[?#]/)[0].replace(/\/+$/, '') || '/';
+  }
+
+  navigateTab(router: Router, path: string): void {
+    if (!path || this.currentTabPath(router) === path) { return; }
+    void router.navigateByUrl(path).catch(error => console.error('Navigazione tab fallita', path, error));
+  }
 
   /* =====================================================
      TITOLO TAB CENTRALIZZATO
@@ -80,6 +105,14 @@ export class UtiliyService {
   ): void {
 
     if (!this.isBrowser || !elemento) {
+      return;
+    }
+
+    // Legacy tab ngOnInit calls scrollIntoView(el) with no options.
+    // Ignore only these known navigation containers. Explicit section jumps,
+    // scroll-to-top, and scrollIntoViewIfNeeded retain their original behavior.
+    if (opzioni === undefined && !soloSeNecessario &&
+        elemento.matches('mat-tab-group, .header-macro-section, .mc-navigation-panel')) {
       return;
     }
 
@@ -150,22 +183,8 @@ export class UtiliyService {
 
   scrollToSpecifyPosition(isDati?: boolean): void {
 
-    if (!this.isBrowser) {
-      return;
-    }
-
-    if (this.isMobile()) {
-
-      this.scroll.scrollToPosition([0, 1130]);
-
-    } else {
-
-      this.scroll.scrollToPosition([
-        0,
-        !isDati ? 845 : 810
-      ]);
-
-    }
+    // Lo scroll di navigazione e gestito centralmente da AppComponent.
+    // Evita spostamenti automatici durante l\'inizializzazione.
 
   }
 

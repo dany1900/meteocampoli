@@ -837,3 +837,19 @@
     gap: 20px;
   }
 }
+
+/* v9.6: Angular gestisce apertura e chiusura. Bootstrap CSS rimane. */
+.mc-nav-v2 .btn-group-vertical > .dropdown-menu { display: none; }
+.mc-nav-v2 .btn-group-vertical.open > .dropdown-menu { display: block; }
+
+/* v9.38: mobile portrait - no color animation on menu icons.
+   Desktop, colors, focus and dropdown states remain unchanged. */
+@media (max-width: 1025px) and (orientation: portrait) {
+  .mc-nav-v2 .mc-nav-items .btn-group-vertical .mc-menu-icon {
+    transition-property: transform !important;
+  }
+}
+
+/* v9.44: feedback while pressed, without changing layout or hit targets. */
+.mc-nav-v2 a:active { background-color: rgba(99, 211, 255, .24) !important; }
+.mc-nav-v2 .btn-pulup { touch-action: manipulation; }

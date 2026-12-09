@@ -1,8 +1,10 @@
 import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
-import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
+import { CommonModule, isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, EventEmitter, Input, Output, OnChanges, SimpleChanges, AfterViewInit, AfterViewChecked, OnDestroy, ElementRef, NgZone } from '@angular/core';
 @Component({
   selector: 'app-storico-stazione',
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './storico-stazione.component.html',
   styleUrls: ['./storico-stazione.component.css']
 })

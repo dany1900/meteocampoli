@@ -3,6 +3,7 @@ import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material/dialog';
 
 @Component({
   selector: 'app-modal',
+  standalone: true,
   templateUrl: './modal.component.html',
   styleUrls: ['./modal.component.css']
 })

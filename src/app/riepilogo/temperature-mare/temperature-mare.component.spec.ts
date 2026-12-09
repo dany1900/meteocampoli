@@ -8,7 +8,7 @@ describe('MonitoraggioMareComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ TemperatureMareComponent ]
+      imports: [ TemperatureMareComponent ]
     })
     .compileComponents();
   });

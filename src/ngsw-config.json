@@ -13,6 +13,20 @@
           "/index.html",
           "/manifest.webmanifest",
           "/*.css",
+          "/main.*.js",
+          "/runtime.*.js",
+          "/vendor.*.js",
+          "/polyfills.*.js",
+          "/scripts.*.js"
+        ]
+      }
+    },
+    {
+      "name": "lazy-chunks",
+      "installMode": "lazy",
+      "updateMode": "lazy",
+      "resources": {
+        "files": [
           "/*.js",
           "!/ngsw-worker.js",
           "!/safety-worker.js",
@@ -34,7 +48,26 @@
           "/assets/**/*.otf",
           "/assets/**/*.eot",
           "/assets/**/*.svg",
-          "/assets/icons/*.png"
+          "/assets/icons/*.png",
+          "/assets/img/campoli-verde-min-slider-v95.webp",
+          "/assets/img/campoli-verde-min-slider-v95-v937-950.webp",
+          "/assets/img/campoli-neve-min-slider-v95.webp",
+          "/assets/img/rifugio-neve-vicino-slider-v93.webp",
+          "/assets/img/dolina-alto-min-slider-v93.webp",
+          "/assets/img/tartufi-min-slider-v93.webp",
+          "/assets/img/campoli-notturna-2-slider-v93.webp",
+          "/assets/img/big-bench-panoramica-slider-v93.webp",
+          "/assets/img/lacerno-cascata-reale-slider-v93.webp",
+          "/assets/img/campoli-verde-min-slider-v95-v936-760.webp",
+          "/assets/img/campoli-neve-min-slider-v95-v936-760.webp",
+          "/assets/img/rifugio-neve-vicino-slider-v93-v936-760.webp",
+          "/assets/img/dolina-alto-min-slider-v93-v936-760.webp",
+          "/assets/img/dolina-alto-min-slider-v93-v936-1080.webp",
+          "/assets/img/tartufi-min-slider-v93-v936-760.webp",
+          "/assets/img/tartufi-min-slider-v93-v936-1080.webp",
+          "/assets/img/campoli-notturna-2-slider-v93-v936-760.webp",
+          "/assets/img/big-bench-panoramica-slider-v93-v936-1080.webp",
+          "/assets/img/lacerno-cascata-reale-slider-v93-v936-760.webp"
         ]
       }
     }

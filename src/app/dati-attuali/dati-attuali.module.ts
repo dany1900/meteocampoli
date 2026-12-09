@@ -1,39 +1,29 @@
-import {SharedModule} from '../shared/shared.module';
 import {NgModule} from '@angular/core';
+import {CommonModule} from '@angular/common';
 import {DatiAttualiRoutingModule} from './dati-attuali-routing.module';
 import {DatiAttualiComponent} from './dati-attuali.component';
-import {RadioSondaggiComponent} from './radio-sondaggi/radio-sondaggi.component';
-import {CommonModule} from '@angular/common';
-import {MainPipe} from '../utils/pipe/main-pipe.module';
-import {IncendiComponent} from './incendi/incendi.component';
 import {StazionePratoComponent} from './stazione-prato/stazione-prato.component';
 import {TabDatiComponent} from './tab-dati/tab-dati.component';
-import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
-import {QualitaAriaComponent} from './qualita-aria/qualita-aria.component';
+import {StazioneLazioComponent} from './stazione-lazio/stazione-lazio.component';
+import {MainPipe} from '../utils/pipe/main-pipe.module';
+import {StickerEcowittModule} from '../shared/sticker-ecowitt/sticker-ecowitt.module';
+import {MeteoLoadingModule} from '../shared/meteo-loading/meteo-loading.module';
 
-
+// Solo la UI delle quattro stazioni. Le altre pagine sono lazy-loaded.
 @NgModule({
   imports: [
     DatiAttualiRoutingModule,
-    SharedModule,
     CommonModule,
     MainPipe,
-    MatProgressSpinnerModule
+    StickerEcowittModule,
+    MeteoLoadingModule
   ],
-
   declarations: [
     DatiAttualiComponent,
-    RadioSondaggiComponent,
-    IncendiComponent,
     StazionePratoComponent,
-    QualitaAriaComponent,
-    TabDatiComponent
+    TabDatiComponent,
+    StazioneLazioComponent
   ],
   exports: []
 })
-export class DatiAttualiModule {
-
-  constructor() {
-  }
-
-}
+export class DatiAttualiModule {}

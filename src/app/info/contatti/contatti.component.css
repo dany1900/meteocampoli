@@ -1,44 +1,27 @@
-.contact-card {
-  max-width: 95%;
-  margin: 50px auto;
-  padding: 20px;
-  border-radius: 20px;
-  border: 10px;
-  border-style: solid;
-  border-color: #ffffff;
-}
-
-mat-form-field {
-  width: 100%;
-  margin-bottom: 20px;
-}
-
-.button-container {
-  text-align: right;
-}
-
-.custom-button {
-  font-size: 20px;
-  padding: 12px 24px;
-  border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  transition: background-color 0.3s, box-shadow 0.3s;
-  background-color: #15beff; /* Cambia il colore di sfondo quando il mouse è sopra */
-  color: #fbf7f7;
-}
-
-.custom-button:hover {
-  background-color: #FFFFFF; /* Cambia il colore di sfondo quando il mouse è sopra */
-  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
-  color: black;
-}
-
-.custom-button:disabled {
-  background-color: #bdbdbd; /* Colore del pulsante quando è disabilitato */
-  color: #646161;
-  box-shadow: none;
-}
-
-::ng-deep .mat-error ::ng-deep {
-  font-size: 19px!important;
-}
+:host { display:block; width:100%; min-width:0; }
+.cp-card { display:block; box-sizing:border-box; width:100%; margin:0 auto; padding:24px; border:1px solid #65cbe8; border-radius:16px; background:radial-gradient(ellipse at top left,#1a4e65 0%,transparent 55%),linear-gradient(145deg,#102c43,#0a2335); color:#eaf8ff; box-shadow:inset 0 1px 0 #ffffff18,0 6px 20px #061c3840; }
+.cp-card[hidden] { display:none !important; }
+.cp-card * { box-sizing:border-box; }
+.cp-intro { display:flex; align-items:center; gap:18px; padding:0 0 22px; margin-bottom:22px; border-bottom:1px solid #42748a; text-align:left; }
+.cp-intro > span { display:grid; place-items:center; flex:0 0 72px; height:72px; border:1px solid #65d8ef; border-radius:16px; background:#17475d; color:#9af0ff; font-size:42px; line-height:1; }
+.cp-card .cp-intro strong { font-size:30px; font-weight:700; line-height:1.3; color:#eefaff; }
+.cp-intro p { margin:5px 0 0; font-size:22px; line-height:1.45; color:#c0deec; }
+.cp-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; width:100%; text-align:left; }
+.cp-field { min-width:0; display:flex; flex-direction:column; gap:9px; }
+.cp-field label { display:block; font-size:24px; line-height:1.35; font-weight:700; color:#e4f6ff; margin:0; }
+.cp-field label span { color:#80e7fa; }
+:host .cp-card .cp-form .cp-field :is(input,textarea) { display:block; width:100% !important; min-width:0; margin:0 !important; padding:16px 18px !important; border:1px solid #699ab2 !important; border-radius:10px !important; background:#e9f4fa !important; color:#102f45 !important; font:inherit; font-size:24px !important; line-height:1.45 !important; box-shadow:none !important; outline-offset:3px; }
+.cp-field input { min-height:65px; }
+.cp-field textarea { min-height:190px; resize:vertical; }
+.cp-field :is(input,textarea)::placeholder { color:#526b80 !important; opacity:1; }
+.cp-field :is(input,textarea):focus { outline:3px solid #7ae9ff; }
+.cp-field :is(input,textarea).ng-invalid.ng-touched { border-color:#ff9b94 !important; }
+.cp-message,.cp-actions { grid-column:1/-1; }
+.cp-error { color:#ffc0b8; font-size:20px; line-height:1.4; margin:0; }
+:host .cp-card .cp-form .cp-actions .cp-send { width:100%; min-height:68px; padding:15px 20px; border:1px solid #8ce8ff !important; border-radius:12px; background:linear-gradient(135deg,#a2f4ff,#55c9ef) !important; color:#092b40 !important; font-size:27px !important; font-weight:700 !important; line-height:1.3; cursor:pointer; text-shadow:none !important; }
+:host .cp-card .cp-form .cp-actions .cp-send:disabled { background:#29485c !important; color:#c0d3de !important; border-color:#63889c !important; cursor:not-allowed; box-shadow:none !important; }
+.cp-send:focus-visible { outline:3px solid #aff1ff; outline-offset:4px; }
+.mc-contact-loading,.mc-contact-result { text-align:center; font-size:23px; line-height:1.5; padding:20px; }
+.mc-contact-loading mat-spinner { margin:auto; }
+@media (max-width:1025px) and (orientation:portrait) { .cp-card { padding:20px; } .cp-form { grid-template-columns:1fr; gap:18px; } .cp-field label { font-size:26px; } :host .cp-card .cp-form .cp-field :is(input,textarea) { font-size:26px !important; } }
+@media (max-width:600px) { .cp-card { padding:12px; } .cp-intro { gap:12px; } .cp-intro > span { flex-basis:48px; height:48px; font-size:29px; } .cp-card .cp-intro strong { font-size:23px; } .cp-intro p { font-size:17px; } .cp-form { grid-template-columns:1fr; gap:14px; } .cp-field label { font-size:20px; } :host .cp-card .cp-form .cp-field :is(input,textarea) { font-size:19px !important; padding:12px !important; } .cp-field input { min-height:48px; } .cp-error { font-size:16px; } :host .cp-card .cp-form .cp-actions .cp-send { font-size:21px !important; min-height:54px; } }

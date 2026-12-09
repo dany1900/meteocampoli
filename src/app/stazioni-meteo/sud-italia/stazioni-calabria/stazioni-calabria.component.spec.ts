@@ -8,7 +8,7 @@ describe('AbruzzoComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [StazioniCalabriaComponent]
+      imports: [StazioniCalabriaComponent]
     })
       .compileComponents();
   }));

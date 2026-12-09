@@ -1,3 +1,4 @@
+import {SatelliteThemeComponent} from './satellite-theme.component';
 import {NgModule} from '@angular/core';
 import {SatelliteItaliaComponent} from './italia/satellite-italia.component';
 import {SatelliteSudComponent} from './sud-italia/satellite-sud.component';
@@ -6,7 +7,7 @@ import {SatelliteGeneraleComponent} from './generale/satellite-generale.componen
 import {SatelliteCentroComponent} from './centro-italia/satellite-centro.component';
 import {TabSatelliteComponent} from './tab-satellite/tab-satellite.component';
 import {SatelliteRoutingModule} from './satellite-routing.module';
-import {SharedModule} from '../shared/shared.module';
+import {MatTabsModule} from '@angular/material/tabs';
 import {SatelliteComponent} from './satellite.component';
 import {CommonModule} from '@angular/common';
 import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
@@ -23,13 +24,14 @@ import {MeteoUiModule} from '../shared/meteo-ui/meteo-ui.module';
 @NgModule({
   imports: [
     SatelliteRoutingModule,
-    SharedModule,
+    MatTabsModule,
     CommonModule,
     MatProgressSpinnerModule,
     MeteoUiModule
   ],
 
   declarations: [
+    SatelliteThemeComponent,
     SatelliteItaliaComponent,
     SatelliteSudComponent,
     SatelliteNordComponent,
@@ -43,7 +45,6 @@ import {MeteoUiModule} from '../shared/meteo-ui/meteo-ui.module';
     SatelliteMondoComponent,
     SatelliteSardegnaComponent,
     TabSatelliteSudComponent,
-    SatelliteSardegnaComponent,
     SatelliteSiciliaComponent,
   ],
   exports: []

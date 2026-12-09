@@ -1,3 +1,7 @@
+import {StationsLiveThemeComponent} from '../../shared/meteo-ui/route-themes/stations-live-theme.component';
+import {SnowRouteThemeComponent} from '../../shared/meteo-ui/route-themes/snow-route-theme.component';
+import { CommonModule } from '@angular/common';
+import { SharedModule } from '../../shared/shared.module';
 import { Component, OnInit, Renderer2 } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { SEOService } from '../../service/seoservice.service';
@@ -46,6 +50,8 @@ interface StazioneMeteomont {
 }
 
 @Component({
+  standalone: true,
+  imports: [StationsLiveThemeComponent, SnowRouteThemeComponent, CommonModule, SharedModule],
   selector: 'app-neve-montagna',
   templateUrl: './neve-montagna.component.html',
   styleUrls: ['./neve-montagna.component.css']

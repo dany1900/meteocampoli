@@ -1,0 +1,1209 @@
+/* Stili globali circoscritti alla sezione, caricati dal modulo lazy. */
+html body .qualita-aria-page.mc-qa-hud {
+  width: 95%;
+  max-width: 1350px;
+  margin: 0 auto 45px;
+  padding: 10px 0 30px;
+  box-sizing: border-box;
+  color: #e4f3fc;
+}
+html body .mc-qa-hud .qa-intro {
+  text-align: center;
+  margin: 10px auto 25px;
+}
+html body .mc-qa-hud .qa-intro p {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #e4f3fc;
+  max-width: 950px;
+  margin: 12px auto 24px;
+}
+html body .mc-qa-hud .qa-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 15px;
+  color: #c4deef;
+  font-size: 15px;
+}
+html body .mc-qa-hud .qa-refresh {
+  padding: 11px 20px;
+  background: #1769aa;
+  color: white;
+  font-weight: 600;
+  font-size: 15px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+html body .mc-qa-hud .qa-refresh:hover {
+  background: #104d80;
+}
+html body .mc-qa-hud .qa-refresh:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+html body .mc-qa-hud .qa-error {
+  padding: 15px;
+  margin: 15px auto;
+  border: 1px solid #a96168;
+  background: #3b242b;
+  color: #ffd0d0;
+  text-align: center;
+  border-radius: 8px;
+}
+html body .mc-qa-hud .qa-section {
+  margin: 25px 0;
+}
+html body .qualita-aria-page.mc-qa-hud .title-micro-section {
+  font-size: 30px !important;
+  font-weight: 700 !important;
+  line-height: 1.35;
+  color: #e4f3fc !important;
+  text-align: center;
+}
+html body .mc-qa-hud .qa-section-description {
+  margin: 8px auto 20px;
+  max-width: 900px;
+  color: #c4deef;
+  text-align: center;
+  line-height: 1.65;
+  font-size: 17px;
+  font-weight: 500;
+}
+html body .mc-qa-hud .qa-eyebrow {
+  display: block;
+  color: #9ce4ff;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+html body .mc-qa-hud .qa-main-card {
+  width: 100%;
+  padding: 30px;
+  border: 1px solid #648da7;
+  border-radius: 12px;
+  background: #203b51;
+  box-shadow: 0 4px 16px rgba(20, 61, 95, 0.08);
+  box-sizing: border-box;
+}
+html body .mc-qa-hud .qa-card-heading {
+  text-align: center;
+  margin-bottom: 20px;
+}
+html body .mc-qa-hud .qa-card-heading h3 {
+  margin: 9px 0 6px;
+  color: #e4f3fc;
+  font-weight: 700;
+  font-size: 32px;
+}
+html body .mc-qa-hud .qa-card-heading p {
+  margin: 0;
+  color: #c4deef;
+  font-size: 16px;
+  line-height: 1.5;
+}
+html body .mc-qa-hud .qa-main-values {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 24px 0;
+}
+html body .mc-qa-hud .qa-aqi-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 125px;
+  height: 125px;
+  padding: 10px;
+  border: 3px solid;
+  border-radius: 16px;
+  background: #10283e;
+  box-sizing: border-box;
+  font-size: 55px;
+  font-weight: 700;
+  line-height: 1;
+}
+html body .mc-qa-hud .qa-aqi-description {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 160px;
+}
+html body .mc-qa-hud .qa-quality-label {
+  font-size: 28px;
+  font-weight: 700;
+}
+html body .mc-qa-hud .qa-aqi-caption {
+  font-size: 16px;
+  color: #c4deef;
+}
+html body .mc-qa-hud .qa-pm-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+html body .mc-qa-hud .qa-pm-values > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 150px;
+  padding: 18px 22px;
+  background: #10283e;
+  border: 1px solid #416780;
+  border-radius: 9px;
+}
+html body .mc-qa-hud .qa-pm-values span {
+  font-size: 15px;
+  font-weight: 700;
+  color: #b9d6e8;
+}
+html body .mc-qa-hud .qa-pm-values strong {
+  color: #9ce4ff;
+  font-size: 22px;
+}
+html body .mc-qa-hud .qa-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 17px;
+  margin-top: 15px;
+  border-top: 1px solid #416780;
+  color: #b9d6e8;
+  font-size: 14px;
+}
+html body .mc-qa-hud .qa-cities-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 15px;
+}
+html body .mc-qa-hud .qa-city-card {
+  min-width: 0;
+  padding: 22px 15px;
+  border: 1px solid #416780;
+  border-radius: 10px;
+  background: #10283e;
+  text-align: center;
+  box-shadow: 0 2px 9px rgba(30, 61, 91, 0.06);
+  box-sizing: border-box;
+}
+html body .mc-qa-hud .qa-city-name {
+  min-height: 20px;
+  color: #dff4ff;
+  font-size: 18px;
+  font-weight: 700;
+}
+html body .mc-qa-hud .qa-city-aqi {
+  margin: 15px 0 6px;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+html body .mc-qa-hud .qa-city-aqi small {
+  font-size: 15px;
+  font-weight: bold;
+}
+html body .mc-qa-hud .qa-city-quality {
+  min-height: 22px;
+  font-size: 15px;
+  font-weight: 700;
+}
+html body .mc-qa-hud .qa-city-pm {
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid #37566b;
+}
+html body .mc-qa-hud .qa-city-pm > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+html body .mc-qa-hud .qa-city-pm span {
+  color: #c4deef;
+  font-weight: 600;
+}
+html body .mc-qa-hud .qa-city-pm strong {
+  color: #a5e5ff;
+  font-weight: 700;
+}
+html body .mc-qa-hud .qa-legend {
+  margin: 22px auto;
+  padding: 18px;
+  text-align: center;
+  border-radius: 8px;
+  background: #203b51;
+  font-size: 15px;
+}
+html body .mc-qa-hud .qa-legend > span {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: 700;
+}
+html body .mc-qa-hud .qa-legend-items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+html body .mc-qa-hud .qa-legend-items span {
+  padding: 9px 12px;
+  border-radius: 5px;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+}
+html body .mc-qa-hud .qa-legend-good {
+  background: #00b89c;
+}
+html body .mc-qa-hud .qa-legend-fair {
+  background: #3498db;
+}
+html body .mc-qa-hud .qa-legend-moderate {
+  background: #d89914;
+}
+html body .mc-qa-hud .qa-legend-poor {
+  background: #ee793e;
+}
+html body .mc-qa-hud .qa-legend-very-poor {
+  background: #d9534f;
+}
+html body .mc-qa-hud .qa-legend-extreme {
+  background: #963ca9;
+}
+html body .mc-qa-hud .qa-limits-panel {
+  margin: 20px auto;
+  padding: 20px;
+  background: #203b51;
+  border: 1px solid #648da7;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+html body .mc-qa-hud .qa-limits-description {
+  margin: 10px auto 16px;
+  max-width: 900px;
+  color: #c4deef;
+  font-size: 14px;
+  font-weight: normal;
+  line-height: 1.6;
+  text-align: center;
+}
+html body .mc-qa-hud .qa-limits-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+html body .mc-qa-hud .qa-limits-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #10283e;
+  font-size: 14px;
+}
+html body .mc-qa-hud .qa-limits-table th {
+  padding: 12px;
+  background: #31556d;
+  color: #e4f3fc;
+  font-weight: bold;
+  text-align: center;
+  border-bottom: 1px solid #416780;
+}
+html body .mc-qa-hud .qa-limits-table td {
+  padding: 11px 12px;
+  color: #e4f3fc;
+  border-bottom: 1px solid #37566b;
+  text-align: center;
+}
+html body .mc-qa-hud .qa-limits-table tr:last-child td {
+  border-bottom: none;
+}
+html body .mc-qa-hud .qa-limits-table td:first-child {
+  text-align: left;
+  font-weight: 600;
+}
+html body .mc-qa-hud .qa-limit-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+html body .mc-qa-hud .qa-limit-good {
+  background: #00b89c;
+}
+html body .mc-qa-hud .qa-limit-fair {
+  background: #3498db;
+}
+html body .mc-qa-hud .qa-limit-moderate {
+  background: #d89914;
+}
+html body .mc-qa-hud .qa-limit-poor {
+  background: #ee793e;
+}
+html body .mc-qa-hud .qa-limit-very-poor {
+  background: #d9534f;
+}
+html body .mc-qa-hud .qa-limit-extreme {
+  background: #963ca9;
+}
+html body .mc-qa-hud .qa-limits-note {
+  margin: 14px auto 0;
+  color: #bdd9eb;
+  font-size: 12px;
+  font-weight: normal;
+  line-height: 1.6;
+  text-align: center;
+}
+html body .mc-qa-hud .qa-bottom-section {
+  min-width: 0;
+  margin: 10px 0 25px;
+}
+html body .mc-qa-hud .qa-bottom-section .title-micro-section {
+  line-height: 1.3;
+}
+html body .mc-qa-hud .qa-pollen-full {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+html body .mc-qa-hud .qa-pollen-full .qa-pollen-panel {
+  width: 100%;
+  box-sizing: border-box;
+}
+html body .mc-qa-hud .qa-pollen-panel {
+  padding: 23px;
+  background: #203b51;
+  border: 1px solid #648da7;
+  border-radius: 12px;
+}
+html body .mc-qa-hud .qa-pollen-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed #416780;
+  color: #b9d6e8;
+  font-size: 13px;
+  letter-spacing: 0.6px;
+  font-weight: 700;
+}
+html body .mc-qa-hud .qa-pollen-row {
+  padding: 19px 0 13px;
+}
+html body .mc-qa-hud .qa-pollen-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+html body .mc-qa-hud .qa-pollen-info strong {
+  color: #e4f3fc;
+  font-size: 16px;
+}
+html body .mc-qa-hud .qa-pollen-info span {
+  font-size: 15px;
+  font-weight: 700;
+}
+html body .mc-qa-hud .qa-pollen-track {
+  width: 100%;
+  height: 9px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #091d30;
+}
+html body .mc-qa-hud .qa-pollen-fill {
+  height: 100%;
+  border-radius: 9px;
+  transition: width 0.4s ease;
+}
+html body .mc-qa-hud .qa-pollen-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid #416780;
+  color: #c4deef;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+html body .mc-qa-hud .qa-info-text {
+  margin: 14px 4px;
+  color: #bdd9eb;
+  font-size: 14px;
+  line-height: 1.7;
+}
+html body .mc-qa-hud .qa-pollen-legend {
+  margin: 20px auto;
+  padding: 20px;
+  background: #203b51;
+  border: 1px solid #648da7;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+html body .mc-qa-hud .qa-pollen-legend-description {
+  margin: 10px auto 16px;
+  color: #c4deef;
+  font-size: 14px;
+  font-weight: normal;
+  line-height: 1.6;
+  text-align: center;
+}
+html body .mc-qa-hud .qa-pollen-legend-items {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+html body .mc-qa-hud .qa-pollen-legend-items > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 14px 10px;
+  background: #10283e;
+  border: 1px solid #416780;
+  border-radius: 8px;
+  text-align: center;
+}
+html body .mc-qa-hud .qa-pollen-legend-items strong {
+  color: #e4f3fc;
+  font-size: 14px;
+  font-weight: bold;
+}
+html body .mc-qa-hud .qa-pollen-legend-items span {
+  color: #bdd9eb;
+  font-size: 12px;
+  line-height: 1.5;
+}
+html body .mc-qa-hud .qa-sources {
+  padding: 22px;
+  margin-top: 15px;
+  background: #14283d;
+  border: 1px solid #416780;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+html body .mc-qa-hud .qa-sources p {
+  margin: 10px 0;
+  color: #c4deef;
+  line-height: 1.6;
+  font-size: 16px;
+}
+html body .mc-qa-hud .qa-source-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+html body .mc-qa-hud .qa-source-links a {
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: 7px;
+  background: #1769aa;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+html body .mc-qa-hud .qa-source-links a:hover {
+  background: #104d80;
+  color: #fff;
+  text-decoration: none;
+}
+@media (min-width: 769px) and (max-width: 1100px) {
+html body .mc-qa-hud .qa-cities-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+html body .mc-qa-hud .qa-city-name {
+    font-size: 17px;
+  }
+html body .mc-qa-hud .qa-city-pm > div {
+    font-size: 13px;
+  }
+html body .mc-qa-hud .qa-main-values {
+    gap: 20px;
+  }
+html body .mc-qa-hud .qa-pollen-legend-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 768px) {
+html body .qualita-aria-page.mc-qa-hud {
+    width: 95%;
+    padding: 5px 0 25px;
+  }
+html body .mc-qa-hud .qa-intro p {
+    font-size: 16px;
+  }
+html body .mc-qa-hud .qa-section-description {
+    font-size: 15px;
+  }
+html body .mc-qa-hud .qa-main-card {
+    padding: 20px 14px;
+  }
+html body .mc-qa-hud .qa-card-heading h3 {
+    font-size: 26px;
+  }
+html body .mc-qa-hud .qa-card-heading p {
+    font-size: 14px;
+  }
+html body .mc-qa-hud .qa-main-values {
+    gap: 16px;
+  }
+html body .mc-qa-hud .qa-aqi-number {
+    min-width: 95px;
+    height: 95px;
+    font-size: 42px;
+  }
+html body .mc-qa-hud .qa-quality-label {
+    font-size: 22px;
+  }
+html body .mc-qa-hud .qa-aqi-caption {
+    font-size: 14px;
+  }
+html body .mc-qa-hud .qa-pm-values {
+    width: 100%;
+    justify-content: center;
+    gap: 10px;
+  }
+html body .mc-qa-hud .qa-pm-values > div {
+    min-width: 0;
+    flex: 1;
+    padding: 13px;
+  }
+html body .mc-qa-hud .qa-pm-values span {
+    font-size: 13px;
+  }
+html body .mc-qa-hud .qa-pm-values strong {
+    font-size: 16px;
+  }
+html body .mc-qa-hud .qa-card-footer {
+    justify-content: center;
+    text-align: center;
+    font-size: 12px;
+  }
+html body .mc-qa-hud .qa-cities-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+html body .mc-qa-hud .qa-city-card {
+    padding: 16px 11px;
+  }
+html body .mc-qa-hud .qa-city-name {
+    font-size: 15px;
+  }
+html body .mc-qa-hud .qa-city-aqi {
+    font-size: 36px;
+  }
+html body .mc-qa-hud .qa-city-quality {
+    font-size: 13px;
+  }
+html body .mc-qa-hud .qa-city-pm > div {
+    flex-wrap: wrap;
+    font-size: 12px;
+  }
+html body .mc-qa-hud .qa-legend-items span {
+    font-size: 11px;
+  }
+html body .mc-qa-hud .qa-limits-panel {
+    padding: 14px;
+  }
+html body .mc-qa-hud .qa-limits-description {
+    font-size: 13px;
+  }
+html body .mc-qa-hud .qa-limits-table {
+    font-size: 12px;
+  }
+html body .mc-qa-hud .qa-limits-table th,
+html body .mc-qa-hud .qa-limits-table td {
+    padding: 9px 6px;
+  }
+html body .mc-qa-hud .qa-limit-dot {
+    width: 10px;
+    height: 10px;
+    margin-right: 5px;
+  }
+html body .mc-qa-hud .qa-limits-note {
+    font-size: 12px;
+  }
+html body .mc-qa-hud .qa-pollen-panel {
+    padding: 16px;
+  }
+html body .mc-qa-hud .qa-pollen-header {
+    font-size: 11px;
+  }
+html body .mc-qa-hud .qa-pollen-info {
+    align-items: flex-start;
+  }
+html body .mc-qa-hud .qa-pollen-info strong {
+    font-size: 14px;
+  }
+html body .mc-qa-hud .qa-pollen-info span {
+    font-size: 13px;
+  }
+html body .mc-qa-hud .qa-pollen-footer {
+    font-size: 12px;
+  }
+html body .mc-qa-hud .qa-info-text {
+    font-size: 12px;
+  }
+html body .mc-qa-hud .qa-pollen-legend {
+    padding: 14px;
+  }
+html body .mc-qa-hud .qa-pollen-legend-description {
+    font-size: 13px;
+  }
+html body .mc-qa-hud .qa-pollen-legend-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+html body .mc-qa-hud .qa-pollen-legend-items strong {
+    font-size: 12px;
+  }
+html body .mc-qa-hud .qa-pollen-legend-items span {
+    font-size: 11px;
+  }
+html body .mc-qa-hud .qa-sources {
+    padding: 15px;
+  }
+html body .mc-qa-hud .qa-sources p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 370px) {
+html body .mc-qa-hud .qa-cities-grid {
+    grid-template-columns: 1fr;
+  }
+html body .mc-qa-hud .qa-pm-values {
+    flex-direction: column;
+  }
+html body .mc-qa-hud .qa-pm-values > div {
+    width: 100%;
+    box-sizing: border-box;
+  }
+html body .mc-qa-hud .qa-pollen-legend-items {
+    grid-template-columns: 1fr;
+  }
+html body .mc-qa-hud .qa-limits-table th,
+html body .mc-qa-hud .qa-limits-table td {
+    padding: 8px 4px;
+    font-size: 11px;
+  }
+}
+html body .mc-qa-hud .qa-extra-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+html body .mc-qa-hud .qa-extra-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  background: #10283e;
+  border: 1px solid #416780;
+  border-radius: 10px;
+  text-align: center;
+  min-width: 0;
+}
+html body .mc-qa-hud .qa-extra-name { font-size: 14px; color: #c4deef; }
+html body .mc-qa-hud .qa-extra-card > strong { font-size: 19px; color: #e4f3fc; }
+html body .mc-qa-hud .qa-extra-value { color: #9ce4ff; font-size: 23px; font-weight: 700; }
+html body .mc-qa-hud .qa-extra-value small { font-size: 12px; font-weight: normal; }
+html body .mc-qa-hud .qa-extra-note { font-size: 12px; color: #bdd9eb; }
+html body .mc-qa-hud .qa-extra-index { font-size: 13px; font-weight: 700; }
+html body .mc-qa-hud .qa-subindices-panel,
+html body .mc-qa-hud .qa-forecast-panel {
+  margin: 20px auto;
+  padding: 20px;
+  border: 1px solid #648da7;
+  border-radius: 12px;
+  background: #203b51;
+}
+html body .mc-qa-hud .qa-subindex-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 12px; }
+html body .mc-qa-hud .qa-subindex-item { background: #10283e; border: 1px solid #416780; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+html body .mc-qa-hud .qa-subindex-item span { font-size: 14px; color: #e4f3fc; }
+html body .mc-qa-hud .qa-subindex-item strong { font-size: 21px; }
+html body .mc-qa-hud .qa-subindex-track,
+html body .mc-qa-hud .qa-forecast-track { overflow: hidden; background: #091d30; border-radius: 6px; height: 9px; }
+html body .mc-qa-hud .qa-subindex-track > div,
+html body .mc-qa-hud .qa-forecast-track > div { height: 100%; border-radius: 6px; }
+html body .mc-qa-hud .qa-forecast-selector { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+html body .mc-qa-hud .qa-forecast-selector button { padding: 9px 20px; color: #b5ebff; background: #10283e; border: 1px solid #729bb8; border-radius: 7px; cursor: pointer; font-size: 14px; }
+html body .mc-qa-hud .qa-forecast-selector button.active { color: #fff; background: #337ab7; }
+html body .mc-qa-hud .qa-forecast-row { display: grid; grid-template-columns: 78px 1fr 70px; gap: 12px; align-items: center; margin: 8px 0; }
+html body .mc-qa-hud .qa-forecast-hour { color: #c4deef; font-size: 13px; }
+html body .mc-qa-hud .qa-forecast-row strong { color: #e4f3fc; font-size: 14px; text-align: right; }
+@media (max-width: 1100px) {
+html body .mc-qa-hud .qa-extra-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+html body .mc-qa-hud .qa-subindex-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 768px) {
+html body .mc-qa-hud .qa-extra-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+html body .mc-qa-hud .qa-extra-card { padding: 12px 8px; }
+html body .mc-qa-hud .qa-extra-value { font-size: 19px; }
+html body .mc-qa-hud .qa-subindex-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+html body .mc-qa-hud .qa-subindices-panel,
+html body .mc-qa-hud .qa-forecast-panel { padding: 13px; }
+html body .mc-qa-hud .qa-forecast-row { grid-template-columns: 66px 1fr 52px; gap: 7px; }
+html body .mc-qa-hud .qa-forecast-hour { font-size: 11px; }
+html body .mc-qa-hud .qa-forecast-row strong { font-size: 12px; }
+}
+html body .mc-qa-hud .qa-interpret-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+html body .mc-qa-hud .qa-interpret-card {
+  padding: 16px;
+  background: #10283e;
+  border: 1px solid #416780;
+  border-radius: 9px;
+  min-width: 0;
+}
+html body .mc-qa-hud .qa-interpret-card h4 {
+  margin: 0 0 9px;
+  color: #e4f3fc;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+html body .mc-qa-hud .qa-interpret-card p {
+  margin: 0;
+  color: #c4deef;
+  font-size: 14px;
+  line-height: 1.6;
+}
+html body .mc-qa-hud .qa-uv-scale {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin: 16px 0 5px;
+}
+html body .mc-qa-hud .qa-uv-scale span {
+  display: inline-block;
+  padding: 9px 13px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+}
+html body .mc-qa-hud .qa-uv-low { background: #388e3c; }
+html body .mc-qa-hud .qa-uv-moderate { background: #e0bd19; color: #e4f3fc !important; }
+html body .mc-qa-hud .qa-uv-high { background: #ec842c; }
+html body .mc-qa-hud .qa-uv-very-high { background: #d9534f; }
+html body .mc-qa-hud .qa-uv-extreme { background: #8f3db2; }
+@media (max-width: 768px) {
+html body .mc-qa-hud .qa-interpret-grid { grid-template-columns: 1fr; }
+html body .mc-qa-hud .qa-interpret-card { padding: 13px; }
+html body .mc-qa-hud .qa-interpret-card h4 { font-size: 15px; }
+html body .mc-qa-hud .qa-interpret-card p { font-size: 13px; }
+html body .mc-qa-hud .qa-uv-scale span { font-size: 12px; padding: 8px 10px; }
+}
+html body .mc-qa-hud .qa-history-panel,
+html body .mc-qa-hud .qa-arpa-panel {
+  margin: 20px auto;
+  padding: 20px;
+  background: #203b51;
+  border: 1px solid #648da7;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+html body .mc-qa-hud .qa-chart-head { display:flex; gap:22px; flex-wrap:wrap; justify-content:center;
+  font-size:14px; color:#c4deef; margin-bottom:12px; }
+html body .mc-qa-hud .qa-chart-key { display:inline-block; width:20px; height:3px;
+  vertical-align:middle; margin-right:7px; background:#337ab7; }
+html body .mc-qa-hud .qa-chart-future { background:#de873b; }
+html body .mc-qa-hud .qa-history-svg { display:block; width:100%; height:auto; max-height:290px;
+  background:#10283e; border-radius:8px; overflow:visible; }
+html body .mc-qa-hud .qa-chart-labels { display:flex; justify-content:space-between;
+  color:#c4deef; font-size:13px; padding:8px 2px 0; }
+html body .mc-qa-hud .qa-bestworst-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px; margin:18px 0 5px; }
+html body .mc-qa-hud .qa-bestworst-card { display:flex; flex-direction:column; gap:8px;
+  background:#203b51; border:1px solid #648da7; border-radius:10px;
+  padding:18px; text-align:center; }
+html body .mc-qa-hud .qa-bestworst-card > span:first-child { font-size:14px; color:#c4deef; }
+html body .mc-qa-hud .qa-bestworst-card strong { font-size:20px; color:#e4f3fc; }
+html body .mc-qa-hud .qa-bestworst-card > span:last-child { font-size:15px; font-weight:700; }
+html body .mc-qa-hud .qa-arpa-panel h3 { margin:0 0 12px; text-align:center;
+  color:#e4f3fc; font-size:19px; }
+html body .mc-qa-hud .qa-arpa-panel p { color:#c4deef; font-size:15px; line-height:1.65; }
+@media (max-width:768px) {
+html body .mc-qa-hud .qa-history-panel,
+html body .mc-qa-hud .qa-arpa-panel { padding:13px; }
+html body .mc-qa-hud .qa-chart-head { font-size:12px; gap:14px; }
+html body .mc-qa-hud .qa-chart-labels { font-size:11px; }
+html body .mc-qa-hud .qa-bestworst-grid { grid-template-columns:1fr; gap:10px; }
+html body .mc-qa-hud .qa-bestworst-card { padding:13px; }
+html body .mc-qa-hud .qa-arpa-panel p { font-size:13px; }
+}
+html body .qualita-aria-page.mc-qa-hud .qa-intro p { font-size: 23px; }
+html body .qualita-aria-page.mc-qa-hud .title-micro-section { font-size: 30px !important; }
+html body .qualita-aria-page.mc-qa-hud .qa-section-description { font-size: 21px; }
+html body .qualita-aria-page.mc-qa-hud .qa-toolbar,
+html body .qualita-aria-page.mc-qa-hud .qa-refresh { font-size: 19px; }
+html body .qualita-aria-page.mc-qa-hud .qa-eyebrow { font-size: 17px; }
+html body .qualita-aria-page.mc-qa-hud .qa-card-heading p,
+html body .qualita-aria-page.mc-qa-hud .qa-aqi-caption,
+html body .qualita-aria-page.mc-qa-hud .qa-pm-values span { font-size: 19px; }
+html body .qualita-aria-page.mc-qa-hud .qa-card-footer { font-size: 18px; }
+html body .qualita-aria-page.mc-qa-hud .qa-city-name { font-size: 21px; }
+html body .qualita-aria-page.mc-qa-hud .qa-city-quality { font-size: 19px; }
+html body .qualita-aria-page.mc-qa-hud .qa-city-pm > div { font-size: 18px; }
+html body .qualita-aria-page.mc-qa-hud .qa-city-aqi small { font-size: 18px; }
+html body .qualita-aria-page.mc-qa-hud .qa-legend,
+html body .qualita-aria-page.mc-qa-hud .qa-legend > span { font-size: 19px; }
+html body .qualita-aria-page.mc-qa-hud .qa-legend-items span { font-size: 17px; }
+html body .qualita-aria-page.mc-qa-hud .qa-limits-description,
+html body .qualita-aria-page.mc-qa-hud .qa-pollen-legend-description { font-size: 19px; }
+html body .qualita-aria-page.mc-qa-hud .qa-limits-table { font-size: 19px; }
+html body .qualita-aria-page.mc-qa-hud .qa-limits-table th,
+html body .qualita-aria-page.mc-qa-hud .qa-limits-table td { padding: 14px 12px; }
+html body .qualita-aria-page.mc-qa-hud .qa-limits-note { font-size: 17px; }
+html body .qualita-aria-page.mc-qa-hud .qa-extra-name,
+html body .qualita-aria-page.mc-qa-hud .qa-extra-index { font-size: 18px; }
+html body .qualita-aria-page.mc-qa-hud .qa-extra-card > strong { font-size: 22px; }
+html body .qualita-aria-page.mc-qa-hud .qa-extra-value { font-size: 27px; }
+html body .qualita-aria-page.mc-qa-hud .qa-extra-value small,
+html body .qualita-aria-page.mc-qa-hud .qa-extra-note { font-size: 16px; }
+html body .qualita-aria-page.mc-qa-hud .qa-subindex-item span { font-size: 18px; }
+html body .qualita-aria-page.mc-qa-hud .qa-subindex-item strong { font-size: 25px; }
+html body .qualita-aria-page.mc-qa-hud .qa-forecast-selector button { font-size: 18px; }
+html body .qualita-aria-page.mc-qa-hud .qa-forecast-row { grid-template-columns: 125px minmax(0,1fr) 75px; }
+html body .qualita-aria-page.mc-qa-hud .qa-forecast-hour,
+html body .qualita-aria-page.mc-qa-hud .qa-forecast-row strong { font-size: 18px; }
+html body .qualita-aria-page.mc-qa-hud .qa-pollen-header { font-size: 17px; }
+html body .qualita-aria-page.mc-qa-hud .qa-pollen-info strong { font-size: 21px; }
+html body .qualita-aria-page.mc-qa-hud .qa-pollen-info span { font-size: 19px; }
+html body .qualita-aria-page.mc-qa-hud .qa-pollen-footer,
+html body .qualita-aria-page.mc-qa-hud .qa-info-text { font-size: 18px; }
+html body .qualita-aria-page.mc-qa-hud .qa-pollen-legend-items strong { font-size: 18px; }
+html body .qualita-aria-page.mc-qa-hud .qa-pollen-legend-items span { font-size: 16px; }
+html body .qualita-aria-page.mc-qa-hud .qa-interpret-card h4 { font-size: 21px; }
+html body .qualita-aria-page.mc-qa-hud .qa-interpret-card p { font-size: 18px; }
+html body .qualita-aria-page.mc-qa-hud .qa-uv-scale span { font-size: 17px; }
+html body .qualita-aria-page.mc-qa-hud .qa-chart-head { font-size: 18px; }
+html body .qualita-aria-page.mc-qa-hud .qa-chart-labels { font-size: 16px; }
+html body .qualita-aria-page.mc-qa-hud .qa-bestworst-card > span:first-child,
+html body .qualita-aria-page.mc-qa-hud .qa-bestworst-card > span:last-child { font-size: 19px; }
+html body .qualita-aria-page.mc-qa-hud .qa-bestworst-card strong { font-size: 24px; }
+html body .qualita-aria-page.mc-qa-hud .qa-arpa-panel h3 { font-size: 24px; }
+html body .qualita-aria-page.mc-qa-hud .qa-arpa-panel p,
+html body .qualita-aria-page.mc-qa-hud .qa-sources p { font-size: 19px; }
+html body .qualita-aria-page.mc-qa-hud .qa-source-links a { font-size: 18px; }
+@media (max-width: 768px) {
+html body .qualita-aria-page.mc-qa-hud .qa-intro p { font-size: 19px; }
+html body .qualita-aria-page.mc-qa-hud .title-micro-section { font-size: 26px !important; }
+html body .qualita-aria-page.mc-qa-hud .qa-section-description { font-size: 18px; }
+html body .qualita-aria-page.mc-qa-hud .qa-toolbar,
+html body .qualita-aria-page.mc-qa-hud .qa-refresh { font-size: 16px; }
+html body .qualita-aria-page.mc-qa-hud .qa-eyebrow,
+html body .qualita-aria-page.mc-qa-hud .qa-card-heading p,
+html body .qualita-aria-page.mc-qa-hud .qa-aqi-caption,
+html body .qualita-aria-page.mc-qa-hud .qa-pm-values span,
+html body .qualita-aria-page.mc-qa-hud .qa-card-footer { font-size: 16px; }
+html body .qualita-aria-page.mc-qa-hud .qa-city-name { font-size: 18px; }
+html body .qualita-aria-page.mc-qa-hud .qa-city-quality,
+html body .qualita-aria-page.mc-qa-hud .qa-city-pm > div { font-size: 16px; }
+html body .qualita-aria-page.mc-qa-hud .qa-legend,
+html body .qualita-aria-page.mc-qa-hud .qa-legend > span { font-size: 17px; }
+html body .qualita-aria-page.mc-qa-hud .qa-legend-items span { font-size: 15px; }
+html body .qualita-aria-page.mc-qa-hud .qa-limits-description,
+html body .qualita-aria-page.mc-qa-hud .qa-pollen-legend-description { font-size: 17px; }
+html body .qualita-aria-page.mc-qa-hud .qa-limits-table { font-size: 16px; }
+html body .qualita-aria-page.mc-qa-hud .qa-limits-table th,
+html body .qualita-aria-page.mc-qa-hud .qa-limits-table td { padding: 10px 7px; }
+html body .qualita-aria-page.mc-qa-hud .qa-limits-note { font-size: 15px; }
+html body .qualita-aria-page.mc-qa-hud .qa-extra-name,
+html body .qualita-aria-page.mc-qa-hud .qa-extra-index,
+html body .qualita-aria-page.mc-qa-hud .qa-subindex-item span { font-size: 16px; }
+html body .qualita-aria-page.mc-qa-hud .qa-extra-note,
+html body .qualita-aria-page.mc-qa-hud .qa-extra-value small { font-size: 14px; }
+html body .qualita-aria-page.mc-qa-hud .qa-forecast-selector button { font-size: 16px; }
+html body .qualita-aria-page.mc-qa-hud .qa-forecast-row { grid-template-columns: 95px minmax(0,1fr) 55px; gap: 7px; }
+html body .qualita-aria-page.mc-qa-hud .qa-forecast-hour,
+html body .qualita-aria-page.mc-qa-hud .qa-forecast-row strong { font-size: 15px; }
+html body .qualita-aria-page.mc-qa-hud .qa-pollen-header { font-size: 15px; }
+html body .qualita-aria-page.mc-qa-hud .qa-pollen-info strong,
+html body .qualita-aria-page.mc-qa-hud .qa-pollen-info span { font-size: 17px; }
+html body .qualita-aria-page.mc-qa-hud .qa-pollen-footer,
+html body .qualita-aria-page.mc-qa-hud .qa-info-text { font-size: 16px; }
+html body .qualita-aria-page.mc-qa-hud .qa-pollen-legend-items strong { font-size: 16px; }
+html body .qualita-aria-page.mc-qa-hud .qa-pollen-legend-items span { font-size: 15px; }
+html body .qualita-aria-page.mc-qa-hud .qa-interpret-card h4 { font-size: 19px; }
+html body .qualita-aria-page.mc-qa-hud .qa-interpret-card p { font-size: 16px; }
+html body .qualita-aria-page.mc-qa-hud .qa-uv-scale span { font-size: 15px; }
+html body .qualita-aria-page.mc-qa-hud .qa-chart-head { font-size: 16px; }
+html body .qualita-aria-page.mc-qa-hud .qa-chart-labels { font-size: 14px; }
+html body .qualita-aria-page.mc-qa-hud .qa-bestworst-card > span:first-child,
+html body .qualita-aria-page.mc-qa-hud .qa-bestworst-card > span:last-child,
+html body .qualita-aria-page.mc-qa-hud .qa-arpa-panel p,
+html body .qualita-aria-page.mc-qa-hud .qa-sources p { font-size: 17px; }
+html body .qualita-aria-page.mc-qa-hud .qa-arpa-panel h3 { font-size: 21px; }
+html body .qualita-aria-page.mc-qa-hud .qa-source-links a { font-size: 16px; }
+}
+html body .qualita-aria-page.mc-qa-hud {
+  --qa-title: 34px;
+  --qa-section-title: 29px;
+  --qa-body: 21px;
+  --qa-note: 17px;
+  --qa-value: 30px;
+  --qa-gap: 18px;
+  width: 96% !important;
+  max-width: 1440px !important;
+  min-width: 0 !important;
+  padding: clamp(6px, 1.2vw, 18px) !important;
+  background: linear-gradient(160deg, #1c3851, #10283e 60%, #14283d) !important;
+  border: 1px solid #729bb8;
+  border-top: 3px solid #83d9ff;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px #091d3040;
+  color: #e4f3fc;
+}
+html body .mc-qa-hud *,
+html body .mc-qa-hud *::before,
+html body .mc-qa-hud *::after { box-sizing: border-box; }
+html body .mc-qa-hud .header-macro-section {
+  width: 100%; margin: 0 0 var(--qa-gap); font-size: var(--qa-title) !important;
+}
+html body .mc-qa-hud :is(.qa-section,.qa-sources) {
+  min-width: 0; width: 100%; max-width: 100%;
+  margin: 28px 0 0; padding: clamp(8px, 1.3vw, 20px);
+  background: #10283e !important; border: 1px solid #648da7;
+  border-top: 3px solid #83d9ff; border-radius: 10px;
+  box-shadow: 0 5px 14px #06121b40;
+}
+html body .mc-qa-hud .title-micro-section {
+  width: 100%; margin: 0 0 16px; padding: 12px 8px;
+  background: linear-gradient(#2a5671,#1d4259) !important;
+  color: #f6fbff !important; font-size: var(--qa-section-title) !important;
+  border-bottom: 2px solid #83d9ff !important;
+}
+html body .mc-qa-hud :is(.qa-intro,.qa-main-card,.qa-subindices-panel,.qa-limits-panel,.qa-legend,.qa-history-panel,.qa-forecast-panel,.qa-pollen-panel,.qa-pollen-legend,.qa-arpa-panel) {
+  min-width: 0; max-width: 100%; background: #203b51 !important;
+  border: 1px solid #648da7; border-radius: 9px;
+}
+html body .mc-qa-hud .qa-intro { padding: 12px; margin: 0; }
+html body .mc-qa-hud .qa-intro p { margin: 0 auto 12px; }
+html body .mc-qa-hud .qa-main-card { border: 1px solid #83d9ff; border-top: 3px solid #83d9ff; background: linear-gradient(#24455d,#132d43) !important; box-shadow: 0 5px 18px #06121b66; }
+html body .mc-qa-hud .qa-main-values { gap: var(--qa-gap); }
+html body .mc-qa-hud .qa-aqi-number { background: #091d30 !important; font-size: clamp(44px,5vw,76px) !important; }
+html body .mc-qa-hud .qa-pm-values { flex: 1 1 300px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+html body .mc-qa-hud .qa-pm-values > div { min-width: 0; padding: 14px 8px; text-align: center; }
+html body .mc-qa-hud :is(.qa-pm-values > div,.qa-city-card,.qa-extra-card,.qa-subindex-item,.qa-interpret-card,.qa-bestworst-card,.qa-pollen-legend-items > div) {
+  min-width: 0; background: linear-gradient(#294960,#173347) !important;
+  border: 1px solid #648da7; border-top: 2px solid #83d9ff;
+  box-shadow: 0 3px 8px #06121b33; overflow-wrap: anywhere;
+}
+html body .mc-qa-hud :is(.qa-pm-values strong,.qa-city-pm strong,.qa-extra-value,.qa-extra-card > strong,.qa-bestworst-card strong) { color: #b5ebff !important; }
+html body .mc-qa-hud :is(.qa-pm-values strong,.qa-extra-value) { font-size: var(--qa-value) !important; font-variant-numeric: tabular-nums; }
+html body .mc-qa-hud :is(.qa-intro p,.qa-section-description,.qa-limits-description,.qa-pollen-legend-description,.qa-arpa-panel p,.qa-sources p) { font-size: var(--qa-body) !important; color: #e4f3fc !important; line-height: 1.6; overflow-wrap: anywhere; }
+html body .mc-qa-hud :is(.qa-limits-note,.qa-info-text,.qa-card-footer,.qa-toolbar,.qa-pollen-footer,.qa-chart-labels) { font-size: var(--qa-note) !important; color: #c4deef !important; }
+html body .mc-qa-hud :is(.qa-refresh,.qa-source-links a,.qa-forecast-selector button) {
+  background: linear-gradient(#315c78,#18364f) !important; color: #e4f3fc !important;
+  border: 1px solid #729bb8; border-radius: 7px; padding: 10px 14px;
+  font-size: var(--qa-note) !important; font-weight: 700; min-height: 42px; white-space: normal;
+}
+html body .mc-qa-hud .qa-forecast-selector button.active { background: linear-gradient(#d5f4ff,#83d9ef) !important; color: #10283e !important; }
+html body .mc-qa-hud :is(button,a):focus-visible { outline: 2px solid #9ce4ff; outline-offset: 3px; }
+html body .mc-qa-hud .qa-limits-table-wrapper { width: 100%; max-width: 100%; min-width: 0; overflow: visible !important; }
+html body .mc-qa-hud .qa-limits-table { width: 100% !important; min-width: 0 !important; max-width: 100%; table-layout: fixed; background: #091d30 !important; }
+html body .mc-qa-hud .qa-limits-table :is(th,td) { display: table-cell; border: 0; border-bottom: 1px solid #37566b; color: #e4f3fc !important; overflow-wrap: anywhere; padding: 10px 6px; }
+html body .mc-qa-hud .qa-limits-table th { background: #31556d !important; }
+html body .mc-qa-hud .qa-limits-table td { background: #091d30 !important; }
+html body .mc-qa-hud .qa-limits-table tr:nth-child(even) td { background: #183449 !important; }
+html body .mc-qa-hud .qa-limits-table :is(th,td):first-child { width: 40%; }
+html body .mc-qa-hud .qa-limits-table td:not(:first-child) { font-weight: 700; font-variant-numeric: tabular-nums; }
+html body .mc-qa-hud :is(.qa-subindex-track,.qa-forecast-track,.qa-pollen-track) { background: #091d30 !important; height: 12px; border: 1px solid #416780; }
+html body .mc-qa-hud .qa-history-svg { background: #091d30 !important; max-height: none; overflow: hidden; }
+html body .mc-qa-hud .qa-chart-key { background: #79d8ff; }
+html body .mc-qa-hud .qa-chart-future { background: #ffc27a; }
+html body .mc-qa-hud .qa-error { background: #3b242b !important; color: #ffd0d0 !important; }
+html body .mc-qa-hud .qa-legend-items span,
+html body .mc-qa-hud .qa-uv-scale span { color: #fff !important; }
+html body .mc-qa-hud :is(.qa-legend-good,.qa-uv-low) { background: #146650 !important; }
+html body .mc-qa-hud .qa-legend-fair { background: #205e87 !important; }
+html body .mc-qa-hud :is(.qa-legend-moderate,.qa-uv-moderate) { background: #79500d !important; }
+html body .mc-qa-hud :is(.qa-legend-poor,.qa-uv-high) { background: #934718 !important; }
+html body .mc-qa-hud :is(.qa-legend-very-poor,.qa-uv-very-high) { background: #982f43 !important; }
+html body .mc-qa-hud :is(.qa-legend-extreme,.qa-uv-extreme) { background: #71398c !important; }
+html body .mc-qa-hud :is(.qa-city-aqi,.qa-quality-label,.qa-aqi-number,.qa-extra-index,.qa-city-quality,.qa-subindex-item strong,.qa-pollen-info span,.qa-bestworst-card > span:last-child) { font-weight: 700; text-shadow: 0 1px 2px #06121b; }
+html body .mc-qa-hud .qa-cities-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); }
+html body .mc-qa-hud .qa-forecast-row { grid-template-columns: minmax(0,1.3fr) minmax(0,3fr) minmax(0,.8fr); gap: 8px; padding: 6px 0; }
+html body .mc-qa-hud .qa-forecast-hour { overflow-wrap: anywhere; }
+html body .mc-qa-hud .qa-pollen-row { border-bottom: 1px solid #37566b; }
+@media only screen and (max-width: 1025px) and (orientation: portrait) {
+html body .qualita-aria-page.mc-qa-hud { --qa-title: 40px; --qa-section-title: 34px; --qa-body: 27px; --qa-note: 23px; --qa-value: 36px; --qa-gap: 14px; }
+html body .mc-qa-hud .qa-cities-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+html body .mc-qa-hud .qa-forecast-selector button { flex: 1 1 25%; }
+}
+@media screen and (max-width: 600px) {
+html body .qualita-aria-page.mc-qa-hud { --qa-title: clamp(22px,5vw,30px); --qa-section-title: clamp(20px,4.5vw,27px); --qa-body: clamp(16px,3.8vw,22px); --qa-note: clamp(14px,3.5vw,19px); --qa-value: clamp(20px,5vw,30px); --qa-gap: 10px; padding: 5px !important; }
+html body .mc-qa-hud :is(.qa-section,.qa-sources) { padding: 7px; margin-top: 20px; }
+html body .mc-qa-hud .qa-limits-table :is(th,td) { font-size: clamp(11px,3vw,16px) !important; padding: 9px 3px; }
+html body .mc-qa-hud .qa-main-card { padding: 10px; }
+html body .mc-qa-hud .qa-aqi-description { min-width: 0; }
+html body .mc-qa-hud .qa-pm-values { flex-basis: 100%; }
+html body .mc-qa-hud .qa-pollen-header { flex-wrap: wrap; }
+html body .mc-qa-hud .qa-city-pm > div { flex-wrap: wrap; }
+}
+html body .qualita-aria-page.mc-qa-hud {
+  --qa-title: 38px;
+  --qa-section-title: 32px;
+  --qa-body: 23px;
+  --qa-note: 19px;
+  --qa-value: 36px;
+  --qa-gap: 22px;
+}
+html body .qualita-aria-page.mc-qa-hud :is(.qa-section,.qa-sources) {
+  padding: clamp(14px,2vw,28px) !important;
+  margin-top: 32px !important;
+}
+html body .qualita-aria-page.mc-qa-hud .title-micro-section {
+  margin: 0 0 20px !important;
+  padding: 16px 10px !important;
+}
+html body .qualita-aria-page.mc-qa-hud .qa-section-description {
+  margin: 14px auto 24px;
+  line-height: 1.65;
+}
+html body .qualita-aria-page.mc-qa-hud .qa-main-card {
+  padding: clamp(18px,3vw,34px);
+  border: 2px solid #83d9ff;
+  border-radius: 16px;
+}
+html body .qualita-aria-page.mc-qa-hud .qa-card-heading { margin-bottom: 24px; }
+html body .qualita-aria-page.mc-qa-hud .qa-eyebrow { font-size: 20px; letter-spacing: 1px; }
+html body .qualita-aria-page.mc-qa-hud .qa-card-heading h3 { font-size: 38px; margin: 10px 0; }
+html body .qualita-aria-page.mc-qa-hud .qa-card-heading p { font-size: var(--qa-body); }
+html body .qualita-aria-page.mc-qa-hud .qa-main-values {
+  display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr) minmax(0, 3fr);
+  align-items: stretch; gap: var(--qa-gap); padding: 16px 0 30px;
+}
+html body .qualita-aria-page.mc-qa-hud .qa-aqi-number {
+  min-width: 0; width: 100%; height: auto; min-height: 138px;
+  font-size: clamp(54px,7vw,92px) !important;
+  border-width: 3px; border-radius: 16px;
+  box-shadow: inset 0 0 18px #83d9ff12,0 6px 12px #06121b55;
+}
+html body .qualita-aria-page.mc-qa-hud .qa-aqi-description {
+  min-width: 0; justify-content: center; align-items: center; text-align: center; gap: 12px;
+}
+html body .qualita-aria-page.mc-qa-hud .qa-quality-label { font-size: clamp(24px,3vw,36px); overflow-wrap: anywhere; }
+html body .qualita-aria-page.mc-qa-hud .qa-aqi-caption { font-size: var(--qa-note); }
+html body .qualita-aria-page.mc-qa-hud .qa-pm-values { gap: 16px; }
+html body .qualita-aria-page.mc-qa-hud .qa-pm-values > div {
+  justify-content: center; align-items: center; min-height: 138px; padding: 20px 10px;
+  border: 2px solid #83d9ff; border-radius: 14px;
+  background: linear-gradient(160deg,#355e78,#193b53) !important;
+  box-shadow: inset 0 2px 0 #b5ebff25,0 5px 12px #06121b55;
+}
+html body .qualita-aria-page.mc-qa-hud .qa-pm-values span { font-size: 23px; color: #d7efff; }
+html body .qualita-aria-page.mc-qa-hud .qa-pm-values strong { font-size: var(--qa-value) !important; color: #e8faff !important; }
+html body .qualita-aria-page.mc-qa-hud .qa-card-footer { gap: 12px; padding-top: 20px; flex-wrap: wrap; }
+html body .qualita-aria-page.mc-qa-hud .qa-extra-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+html body .qualita-aria-page.mc-qa-hud .qa-extra-card {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 22px 12px; border-radius: 13px; text-align: center;
+}
+html body .qualita-aria-page.mc-qa-hud .qa-extra-name { font-size: 21px; font-weight: 700; }
+html body .qualita-aria-page.mc-qa-hud .qa-extra-card > strong { font-size: 24px; }
+html body .qualita-aria-page.mc-qa-hud .qa-extra-value { font-size: var(--qa-value) !important; line-height: 1.2; }
+html body .qualita-aria-page.mc-qa-hud .qa-extra-value small { font-size: 16px; }
+html body .qualita-aria-page.mc-qa-hud .qa-extra-note { font-size: var(--qa-note); line-height: 1.5; }
+html body .qualita-aria-page.mc-qa-hud .qa-extra-index {
+  display: inline-block; margin-top: auto; padding: 8px 12px; font-size: 19px;
+  background: #10283e; border: 1px solid currentColor; border-radius: 9px;
+}
+html body .qualita-aria-page.mc-qa-hud :is(.qa-subindices-panel,.qa-limits-panel,.qa-history-panel,.qa-forecast-panel,.qa-pollen-panel,.qa-pollen-legend,.qa-arpa-panel,.qa-legend) {
+  padding: clamp(14px,2vw,26px); margin-top: 26px; border-radius: 13px;
+}
+html body .qualita-aria-page.mc-qa-hud .qa-subindices-panel .qa-limits-description strong {
+  display: inline-block; padding: 7px 18px; margin: 5px; background: #10283e;
+  color: #b5ebff; border: 1px solid #83d9ff; border-radius: 9px; font-size: 25px;
+}
+html body .qualita-aria-page.mc-qa-hud .qa-subindex-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 12px; }
+html body .qualita-aria-page.mc-qa-hud .qa-subindex-item { padding: 16px 10px; border-radius: 12px; }
+html body .qualita-aria-page.mc-qa-hud .qa-subindex-item span { font-size: 20px; }
+html body .qualita-aria-page.mc-qa-hud .qa-subindex-item strong { font-size: 36px; margin: 8px 0; }
+html body .qualita-aria-page.mc-qa-hud :is(.qa-subindex-track,.qa-forecast-track,.qa-pollen-track) { height: 17px; border-radius: 20px; overflow: hidden; }
+html body .qualita-aria-page.mc-qa-hud .qa-cities-grid { gap: 16px; }
+html body .qualita-aria-page.mc-qa-hud .qa-city-card { padding: 20px 12px; border-radius: 13px; }
+html body .qualita-aria-page.mc-qa-hud .qa-city-name { font-size: 25px; }
+html body .qualita-aria-page.mc-qa-hud .qa-city-aqi { font-size: 46px; }
+html body .qualita-aria-page.mc-qa-hud .qa-city-quality { font-size: 23px; }
+html body .qualita-aria-page.mc-qa-hud .qa-city-pm strong { font-size: 22px; }
+html body .qualita-aria-page.mc-qa-hud :is(.qa-refresh,.qa-source-links a,.qa-forecast-selector button) {
+  min-height: 54px; padding: 14px 22px; font-size: var(--qa-body) !important;
+  border-radius: 10px; border: 1px solid #83d9ff;
+  box-shadow: inset 0 1px 0 #b5ebff30,0 4px 8px #06121b55;
+}
+html body .qualita-aria-page.mc-qa-hud .qa-refresh { background: linear-gradient(#a6e8ff,#63b7db) !important; color: #10283e !important; }
+html body .qualita-aria-page.mc-qa-hud .qa-forecast-selector { gap: 12px; margin-bottom: 22px; }
+html body .qualita-aria-page.mc-qa-hud .qa-forecast-row { padding: 12px 0; gap: 12px; }
+html body .qualita-aria-page.mc-qa-hud :is(.qa-forecast-hour,.qa-forecast-row strong,.qa-pollen-info strong,.qa-pollen-info span) { font-size: var(--qa-body); }
+html body .qualita-aria-page.mc-qa-hud .qa-pollen-row { padding: 18px 0; }
+html body .qualita-aria-page.mc-qa-hud .qa-limits-table :is(th,td) { font-size: var(--qa-note) !important; padding: 14px 8px; }
+html body .qualita-aria-page.mc-qa-hud :is(.qa-interpret-card,.qa-bestworst-card,.qa-pollen-legend-items > div) { padding: 20px 14px; border-radius: 12px; }
+html body .qualita-aria-page.mc-qa-hud .qa-bestworst-card strong { font-size: 30px; }
+html body .qualita-aria-page.mc-qa-hud :is(.qa-legend-items,.qa-uv-scale,.qa-source-links,.qa-bestworst-grid,.qa-interpret-grid,.qa-pollen-legend-items) { gap: 14px; }
+html body .qualita-aria-page.mc-qa-hud :is(.qa-legend-items span,.qa-uv-scale span) { padding: 10px 15px; font-size: var(--qa-note); border-radius: 8px; }
+@media (max-width: 900px) {
+html body .qualita-aria-page.mc-qa-hud .qa-main-values { grid-template-columns: repeat(2,minmax(0,1fr)); }
+html body .qualita-aria-page.mc-qa-hud .qa-pm-values { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+html body .qualita-aria-page.mc-qa-hud { --qa-title: 26px; --qa-section-title: 23px; --qa-body: 18px; --qa-note: 15px; --qa-value: 27px; --qa-gap: 12px; }
+html body .qualita-aria-page.mc-qa-hud :is(.qa-section,.qa-sources) { padding: 12px !important; margin-top: 24px !important; }
+html body .qualita-aria-page.mc-qa-hud .qa-main-card { padding: 15px; }
+html body .qualita-aria-page.mc-qa-hud .qa-card-heading h3 { font-size: 29px; }
+html body .qualita-aria-page.mc-qa-hud .qa-eyebrow { font-size: 15px; }
+html body .qualita-aria-page.mc-qa-hud .qa-aqi-number { min-height: 100px; }
+html body .qualita-aria-page.mc-qa-hud .qa-pm-values > div { min-height: 108px; padding: 14px 6px; }
+html body .qualita-aria-page.mc-qa-hud .qa-pm-values span { font-size: 19px; }
+html body .qualita-aria-page.mc-qa-hud .qa-extra-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+html body .qualita-aria-page.mc-qa-hud .qa-extra-card { padding: 16px 8px; }
+html body .qualita-aria-page.mc-qa-hud .qa-extra-name { font-size: 16px; }
+html body .qualita-aria-page.mc-qa-hud .qa-extra-index { font-size: 14px; padding: 7px; }
+html body .qualita-aria-page.mc-qa-hud .qa-subindex-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+html body .qualita-aria-page.mc-qa-hud .qa-subindex-item { padding: 12px 6px; }
+html body .qualita-aria-page.mc-qa-hud .qa-subindex-item strong { font-size: 29px; }
+html body .qualita-aria-page.mc-qa-hud .qa-limits-table :is(th,td) { font-size: 13px !important; padding: 10px 3px; }
+}
+html body .mc-qa-hud .title-micro-section,
+html body .qualita-aria-page.mc-qa-hud .title-micro-section {
+  color:var(--mc-focus-title)!important;
+  font-weight:700!important;
+  background:linear-gradient(90deg,#294960,#1e384d 55%,#173247)!important;
+  border:1px solid #648da7!important;
+  border-left:4px solid var(--mc-focus-line)!important;
+  border-radius:8px;
+  text-shadow:none!important;
+}
+html body .mc-qa-hud .qa-eyebrow {color:#8cf0cf !important;font-weight:700 !important;}
+html body .qualita-aria-page.mc-qa-hud .qa-pm-values strong {color:#f6fbff !important;font-weight:700 !important;}
+html body .mc-qa-hud :is(.qa-extra-card > strong,.qa-extra-value) {color:#ffe1a0 !important;font-weight:700 !important;}
+@media (max-width: 1025px) and (orientation: portrait) {
+html body .qualita-aria-page.mc-qa-hud {--qa-title:var(--mc-mobile-title);--qa-section-title:var(--mc-mobile-section);--qa-body:var(--mc-mobile-body);--qa-note:var(--mc-mobile-note);--qa-value:var(--mc-mobile-value);}
+}
+html body .mc-qa-hud :is(.qa-limits-panel,.qa-history-panel,.qa-forecast-panel,.qa-pollen-panel,.qa-arpa-panel) {
+  background:var(--mc-steel-panel) !important;
+  border-color:var(--mc-steel-line) !important;
+  box-shadow:var(--mc-steel-glow) !important;
+}

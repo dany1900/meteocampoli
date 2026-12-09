@@ -14,7 +14,7 @@ export class TabArticoliComponent implements OnInit, OnChanges {
   pathArticoliGiardinaggio = '/info/articoli/giardinaggio';
 
   constructor(private router: Router, private myElement: ElementRef, public utility: UtiliyService) {
-    const paramTab = this.router.url.split(/[?#]/)[0];
+    const paramTab = this.utility.currentTabPath(this.router);
     const giardinaggio = paramTab === this.pathArticoliGiardinaggio ||
       paramTab.startsWith(this.pathArticoliGiardinaggio + '/');
 
@@ -33,16 +33,16 @@ export class TabArticoliComponent implements OnInit, OnChanges {
   }
 
   tabSelectionChanged(event) {
-    const current = this.router.url.split(/[?#]/)[0];
+    const current = this.utility.currentTabPath(this.router);
     if (event === 0) {
       this.utility.titleMatTab = 'Curiosità Metereologia - Articoli - Meteo Campoli';
       if (current !== this.pathArticoliMeteo && !current.startsWith(this.pathArticoliMeteo + '/')) {
-        this.router.navigate([this.pathArticoliMeteo]);
+        this.utility.navigateTab(this.router, this.pathArticoliMeteo);
       }
     } else if (event === 1) {
       this.utility.titleMatTab = 'Curiosità Giardinaggio - Articoli - Meteo Campoli';
       if (current !== this.pathArticoliGiardinaggio && !current.startsWith(this.pathArticoliGiardinaggio + '/')) {
-        this.router.navigate([this.pathArticoliGiardinaggio]);
+        this.utility.navigateTab(this.router, this.pathArticoliGiardinaggio);
       }
     }
   }

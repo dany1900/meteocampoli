@@ -26,3 +26,6 @@
 .am-lightbox img { display:block; max-width:97%; max-height:93%; object-fit:contain; background:#fff; cursor:default; }
 .am-close { position:absolute; right:20px; top:15px; background:#fff; color:#174268; border:0; border-radius:8px; padding:10px 17px; cursor:pointer; font-weight:800; }
 @media(max-width:768px) { .am-page { padding-top:5px; } .am-menu { gap:8px; margin-bottom:22px; } .am-menu a { padding:9px 12px; } .am-section { margin:26px 0 32px; } .am-map-card { padding:14px 10px; margin-bottom:18px; } .am-map-container { padding:5px; } .am-footer { justify-content:center; } .am-lightbox { padding:65px 7px 14px; } }
+
+/* V9.42: lascia un box osservabile al lazy loading anche prima del download. */
+.am-image-button img { min-height: 1px; }

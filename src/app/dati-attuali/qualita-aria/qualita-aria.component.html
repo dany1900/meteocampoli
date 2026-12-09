@@ -9,46 +9,46 @@
   </mat-spinner>
 
 
-  <nav class="qa-quick-nav" aria-label="Accesso rapido alle sezioni della qualità dell’aria">
-    <button type="button" class="qa-quick-button" style="--qa-shortcut-accent: #70dcff"
+  <nav class="qa-quick-nav mc-choice-group" aria-label="Accesso rapido alle sezioni della qualità dell’aria">
+    <button type="button" class="qa-quick-button mc-choice-button" style="--mc-choice-accent: #70dcff"
             (click)="vaiAllaSezione('aqi')" aria-controls="mc-qa-aqi">
-      <svg class="qa-quick-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h12a3 3 0 1 0-3-3M3 12h17a2 2 0 1 1-2 2M3 16h10a3 3 0 1 1-3 3"/></svg>
-      <span>Qualità aria · AQI</span>
+      <svg class="qa-quick-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h12a3 3 0 1 0-3-3M3 12h17a2 2 0 1 1-2 2M3 16h10a3 3 0 1 1-3 3"/></svg>
+      <span class="mc-choice-label">Qualità aria · AQI</span>
     </button>
-    <button type="button" class="qa-quick-button" style="--qa-shortcut-accent: #ffd36b"
+    <button type="button" class="qa-quick-button mc-choice-button" style="--mc-choice-accent: #ffd36b"
             (click)="vaiAllaSezione('inquinanti')" aria-controls="mc-qa-inquinanti">
-      <svg class="qa-quick-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="6" r="2"/><circle cx="15" cy="16" r="4"/><circle cx="5" cy="18" r="2"/></svg>
-      <span>Inquinanti e UV</span>
+      <svg class="qa-quick-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="6" r="2"/><circle cx="15" cy="16" r="4"/><circle cx="5" cy="18" r="2"/></svg>
+      <span class="mc-choice-label">Inquinanti e UV</span>
     </button>
-    <button type="button" class="qa-quick-button" style="--qa-shortcut-accent: #74a9ff"
+    <button type="button" class="qa-quick-button mc-choice-button" style="--mc-choice-accent: #74a9ff"
             (click)="vaiAllaSezione('localita')" aria-controls="mc-qa-localita">
-      <svg class="qa-quick-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-7 8-13a8 8 0 1 0-16 0c0 6 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg>
-      <span>Confronto località</span>
+      <svg class="qa-quick-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-7 8-13a8 8 0 1 0-16 0c0 6 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg>
+      <span class="mc-choice-label">Confronto località</span>
     </button>
-    <button type="button" class="qa-quick-button" style="--qa-shortcut-accent: #a1e8e8"
+    <button type="button" class="qa-quick-button mc-choice-button" style="--mc-choice-accent: #a1e8e8"
             (click)="vaiAllaSezione('andamento')" aria-controls="mc-qa-andamento">
-      <svg class="qa-quick-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M5 16l5-6 4 4 6-9"/></svg>
-      <span>Andamento AQI</span>
+      <svg class="qa-quick-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M5 16l5-6 4 4 6-9"/></svg>
+      <span class="mc-choice-label">Andamento AQI</span>
     </button>
-    <button type="button" class="qa-quick-button" style="--qa-shortcut-accent: #c4b5ff"
+    <button type="button" class="qa-quick-button mc-choice-button" style="--mc-choice-accent: #c4b5ff"
             (click)="vaiAllaSezione('previsioni')" aria-controls="mc-qa-previsioni">
-      <svg class="qa-quick-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M7 15h4M7 18h8"/></svg>
-      <span>Previsioni 48 ore</span>
+      <svg class="qa-quick-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M7 15h4M7 18h8"/></svg>
+      <span class="mc-choice-label">Previsioni 48 ore</span>
     </button>
-    <button type="button" class="qa-quick-button" style="--qa-shortcut-accent: #74efb7"
+    <button type="button" class="qa-quick-button mc-choice-button" style="--mc-choice-accent: #74efb7"
             (click)="vaiAllaSezione('pollini')" aria-controls="mc-qa-pollini">
-      <svg class="qa-quick-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V10M12 16C3 16 3 7 3 7s9 0 9 9M12 12c0-9 9-9 9-9s0 9-9 9"/></svg>
-      <span>Pollini</span>
+      <svg class="qa-quick-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V10M12 16C3 16 3 7 3 7s9 0 9 9M12 12c0-9 9-9 9-9s0 9-9 9"/></svg>
+      <span class="mc-choice-label">Pollini</span>
     </button>
-    <button type="button" class="qa-quick-button" style="--qa-shortcut-accent: #ffad85"
+    <button type="button" class="qa-quick-button mc-choice-button" style="--mc-choice-accent: #ffad85"
             (click)="vaiAllaSezione('legende')" aria-controls="mc-qa-legende">
-      <svg class="qa-quick-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg>
-      <span>Guida agli indici</span>
+      <svg class="qa-quick-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg>
+      <span class="mc-choice-label">Guida agli indici</span>
     </button>
-    <button type="button" class="qa-quick-button" style="--qa-shortcut-accent: #91dfbd"
+    <button type="button" class="qa-quick-button mc-choice-button" style="--mc-choice-accent: #91dfbd"
             (click)="vaiAllaSezione('arpa')" aria-controls="mc-qa-arpa">
-      <svg class="qa-quick-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-6 9 6H3zM5 10v9M10 10v9M14 10v9M19 10v9M3 21h18"/></svg>
-      <span>Dati ARPA Lazio</span>
+      <svg class="qa-quick-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-6 9 6H3zM5 10v9M10 10v9M14 10v9M19 10v9M3 21h18"/></svg>
+      <span class="mc-choice-label">Dati ARPA Lazio</span>
     </button>
   </nav>
 
@@ -82,7 +82,7 @@
   <!-- QUALITÀ DELL'ARIA -->
   <section id="mc-qa-aqi" class="qa-section">
 
-    <h2 class="title-micro-section">
+    <h2 class="title-micro-section mc-content-title">
       Qualità dell'Aria (AQI) in Tempo Reale
     </h2>
 
@@ -163,7 +163,7 @@
     </div>
 
     <!-- NUOVI INQUINANTI -->
-    <h3 id="mc-qa-inquinanti" class="qa-subheading">Altri inquinanti e condizioni atmosferiche</h3>
+    <h3 id="mc-qa-inquinanti" class="qa-subheading mc-content-title">Altri inquinanti e condizioni atmosferiche</h3>
     <p class="qa-section-description">
       Valori stimati per Campoli Appennino. L'indice UV non è un inquinante.
     </p>
@@ -185,7 +185,7 @@
 
     <!-- SOTTOINDICI EUROPEI -->
     <div class="qa-subindices-panel">
-      <h3 class="qa-limits-title">Quale inquinante incide di più sull'AQI?</h3>
+      <h3 class="qa-limits-title mc-content-title">Quale inquinante incide di più sull'AQI?</h3>
       <p class="qa-limits-description">
         L'indice complessivo corrisponde al massimo dei sottoindici disponibili.
         Inquinante prevalente: <strong>{{ inquinantePrevalente }}</strong>.
@@ -205,7 +205,7 @@
     </div>
 
     <!-- ALTRE LOCALITÀ -->
-    <h3 id="mc-qa-localita" class="qa-subheading">
+    <h3 id="mc-qa-localita" class="qa-subheading mc-content-title">
       Confronto con le altre località
     </h3>
 
@@ -290,7 +290,7 @@
     <!-- NUOVA LEGENDA PM2.5 E PM10 -->
     <div class="qa-limits-panel">
 
-      <h3 class="qa-limits-title">
+      <h3 class="qa-limits-title mc-content-title">
         Come interpretare PM2.5 e PM10
       </h3>
 
@@ -387,7 +387,7 @@
 
     <!-- LEGENDA NO2, O3 E SO2 -->
     <div class="qa-limits-panel">
-      <h3 class="qa-limits-title">Come interpretare NO₂, O₃ e SO₂</h3>
+      <h3 class="qa-limits-title mc-content-title">Come interpretare NO₂, O₃ e SO₂</h3>
       <p class="qa-limits-description">
         Fasce dell'indice europeo EEA in µg/m³. I valori sono concentrazioni
         stimate e non soglie di legge giornaliere o annuali.
@@ -416,7 +416,7 @@
 
     <!-- LEGENDA CO, DUST E UV -->
     <div class="qa-limits-panel">
-      <h3 class="qa-limits-title">Come leggere CO, polveri sahariane e indice UV</h3>
+      <h3 class="qa-limits-title mc-content-title">Come leggere CO, polveri sahariane e indice UV</h3>
       <div class="qa-interpret-grid">
         <div class="qa-interpret-card">
           <h4>Monossido di carbonio (CO)</h4>
@@ -453,7 +453,7 @@
 
   <!-- STORICO E PREVISIONI AQI CAMPOLI -->
   <section id="mc-qa-andamento" class="qa-section">
-    <h2 class="title-micro-section">Andamento AQI – ultime 24 ore e prossime 48 ore</h2>
+    <h2 class="title-micro-section mc-content-title">Andamento AQI – ultime 24 ore e prossime 48 ore</h2>
     <p class="qa-section-description">
       Confronto tra le ultime 24 ore modellistiche e la previsione per Campoli Appennino.
       La linea continua indica il passato, quella tratteggiata il futuro.
@@ -513,7 +513,7 @@
 
   <!-- PREVISIONE ORARIA CAMPOLI -->
   <section id="mc-qa-previsioni" class="qa-section">
-    <h2 class="title-micro-section">Previsione Qualità dell'Aria – 48 ore</h2>
+    <h2 class="title-micro-section mc-content-title">Previsione Qualità dell'Aria – 48 ore</h2>
     <p class="qa-section-description">
       Evoluzione modellistica prevista per Campoli Appennino.
       Le barre mostrano un campione ogni tre ore; non sono misure di centraline.
@@ -549,7 +549,7 @@
   <!-- POLLINI -->
   <section id="mc-qa-pollini" class="qa-section qa-bottom-section qa-pollen-full">
 
-    <h2 class="title-micro-section">
+    <h2 class="title-micro-section mc-content-title">
       Concentrazione Pollini nell'Aria
     </h2>
 
@@ -612,7 +612,7 @@
     <!-- NUOVA LEGENDA POLLINI -->
     <div class="qa-pollen-legend">
 
-      <h3 class="qa-limits-title">
+      <h3 class="qa-limits-title mc-content-title">
         Come leggere la concentrazione dei pollini
       </h3>
 
@@ -665,7 +665,7 @@
 
   <!-- DATI UFFICIALI ARPA LAZIO -->
   <section id="mc-qa-arpa" class="qa-section">
-    <h2 class="title-micro-section">Confronta con ARPA Lazio</h2>
+    <h2 class="title-micro-section mc-content-title">Confronta con ARPA Lazio</h2>
     <p class="qa-section-description">
       I valori di Meteo Campoli sono stime modellistiche. Per consultare
       le misure effettive delle centraline della rete regionale,
@@ -693,7 +693,7 @@
   <!-- FONTI E NOTE -->
   <section class="qa-sources">
 
-    <h2 class="title-micro-section">
+    <h2 class="title-micro-section mc-content-title">
       Fonti dei Dati e Aggiornamento
     </h2>
 
@@ -728,3 +728,4 @@
   </section>
 
 </div>
+<mc-qa-theme></mc-qa-theme>

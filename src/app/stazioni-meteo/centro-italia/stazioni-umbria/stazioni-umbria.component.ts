@@ -1,3 +1,5 @@
+import { CommonModule } from '@angular/common';
+import { SharedModule } from '../../../shared/shared.module';
 import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, OnInit, OnDestroy } from '@angular/core';
@@ -14,10 +16,9 @@ import {
   StazioniMeteoRisposta
 } from '../../../shared/sticker-meteo/sticker-meteo.model';
 
-import {
-  METEONETWORK_STAZIONI,
+import { conMappaturaMeteoNetwork, METEONETWORK_STAZIONI,
   nomeStazioneMeteoNetwork
-} from '../../../shared/sticker-meteo/meteonetwork-stazioni.mapping';
+} from '../../../shared/sticker-meteo/meteonetwork-stazioni.loader';
 
 import {
   provinciaComuneMNW
@@ -73,6 +74,8 @@ interface EsitoFonteUmbria {
 }
 
 @Component({
+  standalone: true,
+  imports: [CommonModule, SharedModule],
   selector: 'stazioni-umbria',
   templateUrl: './stazioni-umbria.component.html',
   styleUrls: ['./stazioni-umbria.component.css']
@@ -473,8 +476,8 @@ export class StazioniUmbriaComponent implements OnInit, OnDestroy {
         .set('regione', 'Umbria');
     }
 
-    return this.http
-      .get<RispostaUmbria>(url, { params })
+    return conMappaturaMeteoNetwork(this.http
+      .get<RispostaUmbria>(url, { params }), rete === 'MeteoNetwork')
       .pipe(
         map(risposta => {
           if (

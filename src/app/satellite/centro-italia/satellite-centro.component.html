@@ -1,34 +1,34 @@
 <section class="mc-sat-dashboard mc-sat-v2">
   <header class="mc-sat-hero">
-    <nav class="mc-sat-nav" aria-label="Sezioni monitoraggio meteo">
-      <button type="button" class="mc-sat-shortcut mc-sat-shortcut-satellite" (click)="vaiAllaSezione('satellite')">
-        <svg class="mc-sat-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m13 7 4 4-6 6-4-4zM5 3l4 4-4 4-4-4zM17 15l4 4-4 4-4-4zM9 7l4 4m-2 6 4 4M16 3a5 5 0 0 1 5 5M16 0a8 8 0 0 1 8 8"/></svg>
-        <span class="mc-sat-shortcut-label">Satellite meteo</span>
+    <nav class="mc-sat-nav mc-choice-group" aria-label="Sezioni monitoraggio meteo">
+      <button type="button" class="mc-sat-shortcut mc-sat-shortcut-satellite mc-choice-button" (click)="vaiAllaSezione('satellite')">
+        <svg class="mc-sat-shortcut-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m13 7 4 4-6 6-4-4zM5 3l4 4-4 4-4-4zM17 15l4 4-4 4-4-4zM9 7l4 4m-2 6 4 4M16 3a5 5 0 0 1 5 5M16 0a8 8 0 0 1 8 8"/></svg>
+        <span class="mc-sat-shortcut-label mc-choice-label">Satellite meteo</span>
       </button>
-      <button type="button" class="mc-sat-shortcut mc-sat-shortcut-fulmini" (click)="vaiAllaSezione('fulmini')">
-        <svg class="mc-sat-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-9 12h7l-1 8 10-13h-7z"/></svg>
-        <span class="mc-sat-shortcut-label">Fulminazioni</span>
+      <button type="button" class="mc-sat-shortcut mc-sat-shortcut-fulmini mc-choice-button" (click)="vaiAllaSezione('fulmini')">
+        <svg class="mc-sat-shortcut-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-9 12h7l-1 8 10-13h-7z"/></svg>
+        <span class="mc-sat-shortcut-label mc-choice-label">Fulminazioni</span>
       </button>
-      <button type="button" class="mc-sat-shortcut mc-sat-shortcut-cumulate" (click)="vaiAllaSezione('cumulate')">
-        <svg class="mc-sat-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c0 0-5 6-5 9a5 5 0 0 0 10 0c0-3-5-9-5-9zM17 7c0 0-4 5-4 8a4 4 0 0 0 8 0c0-3-4-8-4-8zM3 22h18"/></svg>
-        <span class="mc-sat-shortcut-label">Precipitazioni cumulate</span>
+      <button type="button" class="mc-sat-shortcut mc-sat-shortcut-cumulate mc-choice-button" (click)="vaiAllaSezione('cumulate')">
+        <svg class="mc-sat-shortcut-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c0 0-5 6-5 9a5 5 0 0 0 10 0c0-3-5-9-5-9zM17 7c0 0-4 5-4 8a4 4 0 0 0 8 0c0-3-4-8-4-8zM3 22h18"/></svg>
+        <span class="mc-sat-shortcut-label mc-choice-label">Precipitazioni cumulate</span>
       </button>
-      <button type="button" class="mc-sat-shortcut mc-sat-shortcut-radar" (click)="vaiAllaSezione('radar')">
-        <svg class="mc-sat-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 20 4"/><circle cx="12" cy="12" r="1"/><circle cx="8" cy="9" r="1"/></svg>
-        <span class="mc-sat-shortcut-label">Radar precipitazioni</span>
+      <button type="button" class="mc-sat-shortcut mc-sat-shortcut-radar mc-choice-button" (click)="vaiAllaSezione('radar')">
+        <svg class="mc-sat-shortcut-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 20 4"/><circle cx="12" cy="12" r="1"/><circle cx="8" cy="9" r="1"/></svg>
+        <span class="mc-sat-shortcut-label mc-choice-label">Radar precipitazioni</span>
       </button>
-      <button type="button" class="mc-sat-shortcut mc-sat-shortcut-temperature" (click)="vaiAllaSezione('temperature')">
-        <svg class="mc-sat-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0zM12 8v9"/><circle cx="12" cy="18" r="2"/></svg>
-        <span class="mc-sat-shortcut-label">Temperature</span>
+      <button type="button" class="mc-sat-shortcut mc-sat-shortcut-temperature mc-choice-button" (click)="vaiAllaSezione('temperature')">
+        <svg class="mc-sat-shortcut-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0zM12 8v9"/><circle cx="12" cy="18" r="2"/></svg>
+        <span class="mc-sat-shortcut-label mc-choice-label">Temperature</span>
       </button>
-      <button type="button" class="mc-sat-shortcut mc-sat-shortcut-sinottica" (click)="vaiAllaSezione('sinottica')">
-        <svg class="mc-sat-shortcut-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="10" ry="8"/><ellipse cx="12" cy="12" rx="6" ry="4"/><path d="M12 10v4m-2-2h4"/></svg>
-        <span class="mc-sat-shortcut-label">Analisi sinottica</span>
+      <button type="button" class="mc-sat-shortcut mc-sat-shortcut-sinottica mc-choice-button" (click)="vaiAllaSezione('sinottica')">
+        <svg class="mc-sat-shortcut-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="10" ry="8"/><ellipse cx="12" cy="12" rx="6" ry="4"/><path d="M12 10v4m-2-2h4"/></svg>
+        <span class="mc-sat-shortcut-label mc-choice-label">Analisi sinottica</span>
       </button>
     </nav>
   </header>
 
-  <p class="mc-sat-note mc-sat-note-clean">
+  <p class="mc-sat-note mc-sat-note-clean mc-panel-secondary">
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="10.5" cy="10.5" r="6.5"></circle>
       <path d="m16 16 4 4M8 10.5h5m-2.5-2.5v5"></path>
@@ -36,148 +36,148 @@
     <span>Seleziona un'immagine per ingrandirla</span>
   </p>
 
-  <section class="mc-sat-section" id="mc-sat-satellite">
-    <h2 class="mc-sat-section-title">01 · SATELLITE METEO</h2>
-    <article class="mc-sat-card">
+  <section class="mc-sat-section mc-panel" id="mc-sat-satellite">
+    <h2 class="mc-sat-section-title mc-panel-title mc-section-title">01 · SATELLITE METEO</h2>
+    <article class="mc-sat-card mc-panel">
       <satellite
         [titleImgRadar]="'Satellite Meteosat Immagine Italia'"
         [srcImage]="'https://neige.meteociel.fr/satellite/latest-vis-it.jpg?v=' + cache.satellite"
         [infoAlt]="'Satellite Meteosat Italia'"
         [class]="'radar'">
       </satellite>
-      <footer class="mc-sat-footer">Fonte: Meteociel</footer>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: Meteociel</footer>
     </article>
   </section>
 
-  <section class="mc-sat-section" id="mc-sat-fulmini">
-    <h2 class="mc-sat-section-title">02 · FULMINAZIONI</h2>
-    <article class="mc-sat-card">
+  <section class="mc-sat-section mc-panel" id="mc-sat-fulmini">
+    <h2 class="mc-sat-section-title mc-panel-title mc-section-title">02 · FULMINAZIONI</h2>
+    <article class="mc-sat-card mc-panel">
       <satellite
         [titleImgRadar]="'Monitoraggio Fulminazioni - Animazione'"
         [srcImage]="'https://www.meteociel.fr/obs/foudre/anim2h_it.gif?v=' + cache.fulmini"
         [infoAlt]="'Satellite fulminazioni in movimento'"
         [class]="'radar'">
       </satellite>
-      <footer class="mc-sat-footer">Fonte: Meteociel</footer>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: Meteociel</footer>
     </article>
     <ng-container *ngIf="!isHttps">
-      <article class="mc-sat-card">
+      <article class="mc-sat-card mc-panel">
         <satellite
           [titleImgRadar]="'Radar Fulminazioni Centro Italia'"
           [srcImage]="'http://radarweb.aquila.infn.it/cetempsite/fulmini.png?' + cache.fulmini"
           [infoAlt]="'Radar fulminazioni Centro Italia'"
           [class]="'radar'">
         </satellite>
-        <footer class="mc-sat-footer">Fonte: CETEMPS</footer>
+        <footer class="mc-sat-footer mc-panel-secondary">Fonte: CETEMPS</footer>
       </article>
     </ng-container>
   </section>
 
-  <section class="mc-sat-section" id="mc-sat-cumulate">
-    <h2 class="mc-sat-section-title">03 · PRECIPITAZIONI CUMULATE</h2>
-    <article class="mc-sat-card">
+  <section class="mc-sat-section mc-panel" id="mc-sat-cumulate">
+    <h2 class="mc-sat-section-title mc-panel-title mc-section-title">03 · PRECIPITAZIONI CUMULATE</h2>
+    <article class="mc-sat-card mc-panel">
       <satellite
         [titleImgRadar]="'Totale Precipitazioni Centro Italia - Giornaliere'"
         [srcImage]="'https://cdn1.meteonetwork.it/models/malawi/wnetwork/mappe_realtime/realtime_prec_centro.png?' + cache.cumulate"
         [infoAlt]="'Totale precipitazioni Centro Italia'"
         [class]="'radar-meteonetwork'">
       </satellite>
-      <footer class="mc-sat-footer">Fonte: MeteoNetwork</footer>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: MeteoNetwork</footer>
     </article>
-    <article class="mc-sat-card">
+    <article class="mc-sat-card mc-panel">
       <satellite
         [titleImgRadar]="'Totale Precipitazioni Centro Italia - Animazione Ultime 24 Ore'"
         [srcImage]="'https://cdn1.meteonetwork.it/models/malawi/wnetwork/mappe_realtime/animazioni/centro/prec/mov_prec_centro.gif?v=1638446096&amp;cache=' + cache.cumulate"
         [infoAlt]="'Totale precipitazioni Centro Italia in movimento'"
         [class]="'radar-meteonetwork'">
       </satellite>
-      <footer class="mc-sat-footer">Fonte: MeteoNetwork</footer>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: MeteoNetwork</footer>
     </article>
     <ng-container *ngIf="!isHttps">
-      <article class="mc-sat-card">
-        <h3 class="mc-sat-card-title">Radar Precipitazioni Ultime 3 Ore - Zoom</h3>
+      <article class="mc-sat-card mc-panel">
+        <h3 class="mc-sat-card-title mc-content-title">Radar Precipitazioni Ultime 3 Ore - Zoom</h3>
         <iframe loading="lazy" class="radar mc-sat-interactive"
                 src="../../../assets/php/radar_zoom_3.html" title="Radar Precipitazioni Ultime 3 Ore - Zoom" frameborder="0" allowfullscreen></iframe>
 
       </article>
-      <article class="mc-sat-card">
-        <h3 class="mc-sat-card-title">Radar Precipitazioni Ultime 6 Ore - Zoom</h3>
+      <article class="mc-sat-card mc-panel">
+        <h3 class="mc-sat-card-title mc-content-title">Radar Precipitazioni Ultime 6 Ore - Zoom</h3>
         <iframe loading="lazy" class="radar mc-sat-interactive"
                 src="../../../assets/php/radar_zoom_6.html" title="Radar Precipitazioni Ultime 6 Ore - Zoom" frameborder="0" allowfullscreen></iframe>
 
       </article>
-      <article class="mc-sat-card">
+      <article class="mc-sat-card mc-panel">
         <satellite
           [titleImgRadar]="'Radar Precipitazioni Ultime 12 Ore'"
           [srcImage]="'http://satollo.aquila.infn.it/midia/ref/ultimo_srt12h_noclass.png?v=' + cache.cumulate"
           [infoAlt]="'Radar precipitazioni ultime 12 ore'"
           [class]="'radar'">
         </satellite>
-        <footer class="mc-sat-footer">Fonte: CETEMPS</footer>
+        <footer class="mc-sat-footer mc-panel-secondary">Fonte: CETEMPS</footer>
       </article>
     </ng-container>
   </section>
 
-  <section class="mc-sat-section" id="mc-sat-radar">
-    <h2 class="mc-sat-section-title">04 · RADAR PRECIPITAZIONI</h2>
-    <article class="mc-sat-card">
-      <h3 class="mc-sat-card-title">Radar Precipitazioni Centro Italia</h3>
+  <section class="mc-sat-section mc-panel" id="mc-sat-radar">
+    <h2 class="mc-sat-section-title mc-panel-title mc-section-title">04 · RADAR PRECIPITAZIONI</h2>
+    <article class="mc-sat-card mc-panel">
+      <h3 class="mc-sat-card-title mc-content-title">Radar Precipitazioni Centro Italia</h3>
       <iframe loading="lazy" class="radar-centro-precipitazioni-windy mc-sat-interactive" name="iframe1" id="iframe1"
               src="https://embed.windy.com/embed2.html?lat=42.75&amp;lon=12.40&amp;zoom=7.5&amp;level=surface&amp;overlay=radar&amp;menu=&amp;message=true&amp;marker=&amp;calendar=&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=42.75&amp;detailLon=12.40&amp;metricWind=&amp;metricTemp=&amp;radarRange=-1" title="Radar Precipitazioni Centro Italia" frameborder="0" allowfullscreen></iframe>
-      <footer class="mc-sat-footer">Fonte: Windy.com</footer>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: Windy.com</footer>
     </article>
-    <article class="mc-sat-card">
+    <article class="mc-sat-card mc-panel">
       <satellite
         [titleImgRadar]="'Radar Precipitazioni Centro Italia - Animazione'"
         [srcImage]="'https://www.ilmeteo.it/altro/radar-centro.gif?' + cache.radar"
         [infoAlt]="'Radar precipitazioni Centro Italia in movimento'"
         [class]="'radar'">
       </satellite>
-      <footer class="mc-sat-footer">Fonte: ilMeteo</footer>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: ilMeteo</footer>
     </article>
-    <article class="mc-sat-card">
+    <article class="mc-sat-card mc-panel">
       <satellite
         [titleImgRadar]="'Radar Precipitazioni Centro Italia - Animazione Ultima Ora'"
         [srcImage]="'https://www.meteociel.fr/cartes_obs/radar/lastradar_it_c.gif?' + cache.radar"
         [infoAlt]="'Radar precipitazioni Centro Italia ultima ora'"
         [class]="'radar-no-heigth'">
       </satellite>
-      <footer class="mc-sat-footer">Fonte: Meteociel</footer>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: Meteociel</footer>
     </article>
   </section>
 
-  <section class="mc-sat-section" id="mc-sat-temperature">
-    <h2 class="mc-sat-section-title">05 · TEMPERATURE</h2>
-    <article class="mc-sat-card">
+  <section class="mc-sat-section mc-panel" id="mc-sat-temperature">
+    <h2 class="mc-sat-section-title mc-panel-title mc-section-title">05 · TEMPERATURE</h2>
+    <article class="mc-sat-card mc-panel">
       <satellite
         [titleImgRadar]="'Temperature in Tempo Reale Centro Italia'"
         [srcImage]="'https://cdn1.meteonetwork.it/models/malawi/wnetwork/mappe_realtime/realtime_temp_centro.png?v=' + cache.temperature"
         [infoAlt]="'Temperature live Centro Italia'"
         [class]="'radar-zoomed-centro'" [zoom]="1.2">
       </satellite>
-      <footer class="mc-sat-footer">Fonte: MeteoNetwork</footer>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: MeteoNetwork</footer>
     </article>
-    <article class="mc-sat-card">
+    <article class="mc-sat-card mc-panel">
       <satellite
         [titleImgRadar]="'Temperature Giornaliere Centro Italia - Animazione Ultime 24 Ore'"
         [srcImage]="'https://cdn1.meteonetwork.it/models/malawi/wnetwork/mappe_realtime/animazioni/centro/temp/mov_temp_centro.gif?v=1638446096&amp;cache=' + cache.temperature"
         [infoAlt]="'Temperature giornaliere Centro Italia in movimento'"
         [class]="'radar-meteonetwork'" [zoom]="1.2">
       </satellite>
-      <footer class="mc-sat-footer">Fonte: MeteoNetwork</footer>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: MeteoNetwork</footer>
     </article>
   </section>
 
-  <section class="mc-sat-section" id="mc-sat-sinottica">
-    <h2 class="mc-sat-section-title">06 · ANALISI SINOTTICA</h2>
-    <article class="mc-sat-card">
+  <section class="mc-sat-section mc-panel" id="mc-sat-sinottica">
+    <h2 class="mc-sat-section-title mc-panel-title mc-section-title">06 · ANALISI SINOTTICA</h2>
+    <article class="mc-sat-card mc-panel">
       <satellite
         [titleImgRadar]="'Sinottica Italia'"
         [srcImage]="'https://meteocentre.com/analysis/local/it.gif?' + cache.sinottica"
         [infoAlt]="'Sinottica Italia'"
         [class]="''">
       </satellite>
-      <footer class="mc-sat-footer">Fonte: Meteocentre</footer>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: Meteocentre</footer>
     </article>
   </section>
   <!-- FONTI PRECEDENTEMENTE DISATTIVATE

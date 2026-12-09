@@ -1202,11 +1202,10 @@ html body .rs-page.mc-rs-hud.mc-rs-hud .rs-profile-panel .rs-profile-more {margi
 :host .rs-page .rs-v68-model { --rs-accent: #8ce9c7; }
 :host .rs-page .rs-v68-guide { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:12px 0; }
 :host .rs-page .rs-v68-guide > div { display:flex; flex-direction:column; gap:5px; min-width:0; padding:10px 6px; background:#19394f!important; border:1px solid #638da5!important; border-top:3px solid var(--rs-accent)!important; border-radius:7px; color:#e4f4ff!important; }
-:host .rs-page .rs-v68-guide strong, :host .rs-page .rs-v68-source-label { color:var(--rs-accent)!important; font-weight:700!important; font-size:clamp(16px,2.2vw,30px)!important; }
+:host .rs-page .rs-v68-guide strong { color:var(--rs-accent)!important; font-weight:700!important; font-size:clamp(16px,2.2vw,30px)!important; }
 :host .rs-page .rs-v68-guide span { color:#d5e8f4!important; font-size:clamp(14px,1.8vw,18px)!important; line-height:1.35; }
 :host .rs-page .rs-v68-clock { color:#c5e1f3!important; margin:8px 0!important; font-weight:600!important; }
 :host .rs-page .rs-v68-section { border-top:3px solid var(--rs-accent)!important; }
-:host .rs-page .rs-v68-source-label { text-align:center; letter-spacing:.035em; margin:0 0 8px; }
 :host .rs-page .rs-v68-section .rs-v68-datetime, :host .rs-page .rs-v68-section .rs-recent-date { display:block!important; font-size:clamp(20px,3vw,30px)!important; font-weight:700!important; color:#f0faff!important; line-height:1.3!important; }
 :host .rs-page .rs-v68-check { margin:8px 0; text-align:center; color:#c5e1f3!important; font-size:clamp(16px,2.1vw,21px)!important; }
 :host .rs-page .rs-v68-check strong { color:#e6f7ff!important; font-size:inherit!important; font-weight:700!important; }
@@ -1231,7 +1230,6 @@ html body .rs-page.mc-rs-hud.mc-rs-hud .rs-profile-panel .rs-profile-more {margi
 
 /* V7.0 — separazione delle fonti e gerarchia di data e temperatura */
 :host .rs-page.rs-v70 .rs-v68-section { margin:30px 0 42px!important; padding:24px!important; border-radius:14px!important; border-top:4px solid var(--rs-accent)!important; }
-:host .rs-page.rs-v70 .rs-v68-source-label { margin:0 0 12px!important; }
 :host .rs-page.rs-v70 .rs-v68-section .rs-description,
 :host .rs-page.rs-v70 .rs-v68-section .rs-recent-intro { margin:12px auto 18px!important; line-height:1.55!important; }
 :host .rs-page.rs-v70 .rs-v70-time { display:flex!important; flex-direction:column; align-items:center; justify-content:center; gap:5px; width:100%; min-width:0; box-sizing:border-box; padding:13px 8px!important; border:1px solid var(--rs-accent)!important; border-radius:8px; background:#102a40!important; color:#eaf7ff!important; text-align:center; }
@@ -1376,12 +1374,6 @@ html body .rs-page.mc-rs-hud.mc-rs-hud .rs-profile-panel .rs-profile-more {margi
 }
 
 /* Etichette identificative delle fonti */
-
-:host .rs-page.mc-rs-hud.rs-v70
-.rs-v68-source-label {
-  color: var(--rs-accent) !important;
-  text-shadow: 0 1px 3px #10243780;
-}
 
 /* Open-Meteo: testo bianco invece che viola */
 :host .rs-v70-openmeteo .rs-v70-time,
@@ -1538,7 +1530,6 @@ html body .rs-page.mc-rs-hud.mc-rs-hud .rs-profile-panel .rs-profile-more {margi
 @media (max-width:1025px) and (orientation:portrait) {
   :host .rs-page.mc-rs-hud.rs-v70 .rs-v68-guide strong {font-size:clamp(17px,2.7vw,27px)!important;}
   :host .rs-page.mc-rs-hud.rs-v70 .rs-v68-guide span {font-size:clamp(15px,2.3vw,23px)!important;}
-  :host .rs-page.mc-rs-hud.rs-v70 .rs-recenti .rs-v68-source-label {font-size:clamp(20px,3vw,30px)!important;}
   :host .rs-page.mc-rs-hud.rs-v70 .rs-recenti > .title-micro-section {font-size:clamp(25px,4vw,36px)!important;}
   :host .rs-page.mc-rs-hud.rs-v70 .rs-recenti .rs73-current-label {font-size:clamp(23px,3.3vw,34px)!important;}
   :host .rs-page.mc-rs-hud.rs-v70 .rs-recenti .rs-v70-time > span {font-size:clamp(19px,2.8vw,27px)!important;}
@@ -1732,15 +1723,6 @@ html body .rs-page.mc-rs-hud.mc-rs-hud .rs-profile-panel .rs-profile-more {margi
   margin: 0 !important;
 }
 @media (max-width:1025px) and (orientation:portrait) {
-  :host .rs-page.mc-rs-hud.rs-v70 .rs-v68-section > .rs-v68-source-label {
-    display: block !important;
-    font-size: clamp(26px, 4.2vw, 40px) !important;
-    font-weight: 700 !important;
-    line-height: 1.25 !important;
-    margin: 4px 0 14px !important;
-    text-align: center !important;
-    letter-spacing: .01em !important;
-  }
   :host .rs-page.mc-rs-hud.rs-v70 .rs-v68-guide {
     grid-template-columns: repeat(3,minmax(0,1fr)) !important;
     gap: 8px !important;
@@ -1780,9 +1762,6 @@ html body .rs-page.mc-rs-hud.mc-rs-hud .rs-profile-panel .rs-profile-more {margi
   }
 }
 @media (max-width:480px) and (orientation:portrait) {
-  :host .rs-page.mc-rs-hud.rs-v70 .rs-v68-section > .rs-v68-source-label {
-    font-size: clamp(19px, 5vw, 25px) !important;
-  }
   :host .rs-page.mc-rs-hud.rs-v70 .rs-v68-guide > div {
     min-height: 96px !important;
     padding: 9px 3px !important;
@@ -1927,119 +1906,9 @@ html body .rs-page.mc-rs-hud.mc-rs-hud .rs-profile-panel .rs-profile-more {margi
 
 /* V8.5 — Intestazioni 01 / 02 / 03 uniformi a SondeHub.
    Open-Meteo ha un contenitore .rs-section intermedio. */
-:host .rs-page.mc-rs-hud.rs-v70 .rs-v68-section .rs-v68-source-label {
-  display: block !important;
-  color: #8ce9c7 !important;
-  font-size: clamp(16px, 2.2vw, 30px) !important;
-  font-weight: 700 !important;
-  line-height: 1.25 !important;
-  letter-spacing: .035em !important;
-  text-align: center !important;
-  margin: 0 0 12px !important;
-  text-shadow: 0 1px 3px #10243780;
-}
-@media (max-width: 1025px) and (orientation: portrait) {
-  :host .rs-page.mc-rs-hud.rs-v70 .rs-v68-section .rs-v68-source-label {
-    font-size: clamp(26px, 4.2vw, 40px) !important;
-    letter-spacing: .01em !important;
-    margin: 4px 0 14px !important;
-  }
-}
-@media (max-width: 480px) and (orientation: portrait) {
-  :host .rs-page.mc-rs-hud.rs-v70 .rs-v68-section .rs-v68-source-label {
-    font-size: clamp(19px, 5vw, 25px) !important;
-  }
-}
 
 /* V8.6 – Accessi rapidi Radiosondaggi, stile Satellite / Previsioni. */
-:host .rs-page.mc-rs-hud.rs-v70 .rs-quick-nav {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  margin: 20px 0 24px;
-}
-:host .rs-page.mc-rs-hud.rs-v70 .rs-quick-nav button.rs-quick-button {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  min-width: 0;
-  box-sizing: border-box;
-  min-height: 142px !important;
-  padding: 12px 6px;
-  border: 1px solid var(--rs-shortcut-accent) !important;
-  border-bottom: 4px solid var(--rs-shortcut-accent) !important;
-  border-radius: 16px;
-  background: linear-gradient(155deg,#102735,#091b29) !important;
-  color: #f3fbff !important;
-  font-size: 24px !important;
-  font-weight: 700 !important;
-  line-height: 1.18;
-  text-align: center;
-  text-transform: uppercase;
-  white-space: normal !important;
-  box-shadow: 0 5px 13px #06152166, inset 0 1px 0 #ffffff12;
-  cursor: pointer;
-  transition: transform .18s ease, box-shadow .18s ease;
-}
-:host .rs-page.mc-rs-hud.rs-v70 .rs-quick-button span {
-  display: block;
-  max-width: 100%;
-  font-size: inherit !important;
-  font-weight: 700 !important;
-  line-height: inherit;
-  color: inherit !important;
-  white-space: normal !important;
-  overflow-wrap: anywhere;
-  text-wrap: balance;
-}
-:host .rs-page.mc-rs-hud.rs-v70 .rs-quick-icon {
-  display: block;
-  box-sizing: content-box;
-  width: 50px;
-  height: 50px;
-  padding: 7px;
-  border-radius: 50%;
-  background: #ffffff0b;
-  color: var(--rs-shortcut-accent);
-  flex-shrink: 0;
-}
-:host .rs-page.mc-rs-hud.rs-v70 .rs-quick-nav button.rs-quick-button:hover,
-:host .rs-page.mc-rs-hud.rs-v70 .rs-quick-nav button.rs-quick-button:focus-visible {
-  background: #203d4b !important;
-  color: var(--rs-shortcut-accent) !important;
-  box-shadow: 0 0 14px var(--rs-shortcut-accent);
-  transform: translateY(-2px);
-}
-:host .rs-page.mc-rs-hud.rs-v70 .rs-quick-nav button.rs-quick-button:focus-visible {
-  outline: 3px solid #e8a447;
-  outline-offset: 3px;
-}
 :host .rs-page.mc-rs-hud.rs-v70 section[id^="mc-rs-"] { scroll-margin-top: 100px; }
-@media (max-width: 1025px) and (orientation: portrait) {
-  :host .rs-page.mc-rs-hud.rs-v70 .rs-quick-nav { gap: 9px; margin: 18px 0 22px; }
-  :host .rs-page.mc-rs-hud.rs-v70 .rs-quick-nav button.rs-quick-button {
-    min-height: 158px !important;
-    font-size: 24px !important;
-    padding: 10px 4px;
-  }
-  :host .rs-page.mc-rs-hud.rs-v70 .rs-quick-icon { width: 52px; height: 52px; }
-}
-@media (max-width: 600px) and (orientation: portrait) {
-  :host .rs-page.mc-rs-hud.rs-v70 .rs-quick-nav { gap: 5px; }
-  :host .rs-page.mc-rs-hud.rs-v70 .rs-quick-nav button.rs-quick-button {
-    min-height: 112px !important;
-    font-size: clamp(11px, 3.2vw, 18px) !important;
-    padding: 8px 3px;
-    gap: 6px;
-    border-radius: 11px;
-  }
-  :host .rs-page.mc-rs-hud.rs-v70 .rs-quick-icon { width: 32px; height: 32px; padding: 4px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  :host .rs-page.mc-rs-hud.rs-v70 .rs-quick-nav button.rs-quick-button { transition: none; transform: none; }
-}
 
 
 :host .rs-page.mc-rs-hud.rs-v70 .rs-quick-guide {

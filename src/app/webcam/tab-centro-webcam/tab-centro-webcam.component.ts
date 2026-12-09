@@ -20,7 +20,7 @@ export class TabCentroWebcamComponent implements OnInit {
 
   constructor(private myElement: ElementRef, protected router: Router, public utility: UtiliyService) {
     let paramTab: any;
-    paramTab = this.router.url;
+    paramTab = this.utility.currentTabPath(this.router);
     switch (paramTab) {
       case this.pathWebLazio:
         this.id = 0;
@@ -44,7 +44,6 @@ export class TabCentroWebcamComponent implements OnInit {
         this.id = 0;
         break;
     }
-    this.tabSelectionChanged(this.id);
   }
 
   ngOnInit() {
@@ -53,24 +52,26 @@ export class TabCentroWebcamComponent implements OnInit {
   }
 
   tabSelectionChanged(event) {
+    if (event === this.id) { return; }
+    this.id = event;
     if (event === 0) {
       this.utility.titleMatTab = 'WebCam Lazio Montagna';
-      this.router.navigate([this.pathWebLazio]);
+      this.utility.navigateTab(this.router, this.pathWebLazio);
     } else if (event === 1) {
       this.utility.titleMatTab = 'WebCam Abruzzo Montagna';
-      this.router.navigate([this.pathWebAbruzzo]);
+      this.utility.navigateTab(this.router, this.pathWebAbruzzo);
     } else if (event === 2) {
       this.utility.titleMatTab = 'WebCam Molise Montagna';
-      this.router.navigate([this.pathWebMolise]);
+      this.utility.navigateTab(this.router, this.pathWebMolise);
     } else if (event === 3) {
       this.utility.titleMatTab = 'WebCam Umbria Montagna';
-      this.router.navigate([this.pathWebUmbria]);
+      this.utility.navigateTab(this.router, this.pathWebUmbria);
     } else if (event === 4) {
       this.utility.titleMatTab = 'WebCam Marche Montagna';
-      this.router.navigate([this.pathWebMarche]);
+      this.utility.navigateTab(this.router, this.pathWebMarche);
     } else if (event === 5) {
       this.utility.titleMatTab = 'WebCam Toscana Montagna';
-      this.router.navigate([this.pathWebToscana]);
+      this.utility.navigateTab(this.router, this.pathWebToscana);
     }
   }
 }

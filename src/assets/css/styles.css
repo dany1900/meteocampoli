@@ -1,5 +1,4 @@
-/* STAZIONI METEO - STILI CONDIVISI */
-@import './stazioni-meteo-live.css';
+/* Gli stili stazioni live sono caricati dal tema condiviso delle rotte. */
 
 /* METEO CAMPOLI - ZOOM UNIVERSALE */
 @import '../../app/shared/meteo-ui/image-zoom.global.css';
@@ -252,9 +251,7 @@ h4 {
   cursor: pointer;
 }
 
-.center {
-  text-align: center;
-}
+
 
 .color-opaco {
   background-color: #eff3f4;
@@ -725,9 +722,6 @@ h4 {
   display: unset !important;
 }
 
-.mat-tab-label-container {
-}
-
 ::ng-deep .mat-tab-body-content {
   overflow: visible !important;
 }
@@ -901,9 +895,6 @@ legend {
   width: 90px !important;
 }
 
-.scroll-view {
-}
-
 .button-fb {
   margin-top: 38px;
   zoom: 1.1;
@@ -998,9 +989,6 @@ legend {
 
 .carousel-control-next, .carousel-control-prev {
   width: 0% !important;
-}
-
-.carousel-control-next, .carousel-control-prev {
   visibility: hidden;
 }
 
@@ -1273,12 +1261,6 @@ th.mat-header-cell, td.mat-cell, td.mat-footer-cell {
   font-weight: bold!important;
 }
 
-.mat-paginator-container {
-  /*
-  font-size: 20px !important;
-  */
-}
-
 .mat-paginator, .mat-paginator-page-size .mat-select-trigger {
   font-size: 20px!important;
 }
@@ -1297,19 +1279,6 @@ table.mat-table {
   cursor: -webkit-zoom-in;
 }
 
-iframe#aswift_1 {
-  width: 1080px!important;
-  /*
-  margin-left: 5px;
-  */
-}
-
-/*
-iframe#aswift_3 {
-  width: 1320px!important;
-}
-*/
-
 #mys-wrapper {
   width: 1070px!important;
 }
@@ -1319,10 +1288,6 @@ iframe#aswift_3 {
 }
 
 .example_responsive_1 { width: 728px !important; height: 90px!important; }
-
-.adsbygoogle{
-  width: 100%!important;
-}
 
 /* =========================================================
    METEO CAMPOLI - TIPOGRAFIA CONDIVISA
@@ -1456,21 +1421,6 @@ html body
 
 /* TITOLI DELLE SCHEDE */
 
-html body
-:is(.rs-page, .qualita-aria-page, .bm-page)
-:is(
-  .bm-header h3,
-  .bm-link-content h4,
-  .qa-subheading,
-  .qa-limits-title,
-  .qa-arpa-panel h3,
-  .qa-interpret-card h4,
-  .mc-card-title
-) {
-  font-size: var(--mc-font-card-title) !important;
-  line-height: 1.4 !important;
-}
-
 /* PULSANTI E COLLEGAMENTI */
 
 html body
@@ -1592,7 +1542,9 @@ html body .rs-page .title-micro-section { font-size: var(--mc-font-title) !impor
    ========================================== */
 
 h1.header-macro-section,
-h2.header-macro-section.mc-seo-h1 {
+h2.header-macro-section.mc-seo-h1,
+h2.title-micro-section,
+h3.title-micro-section.mc-seo-h2{
   display: block !important;
   width: 100%;
   box-sizing: border-box;
@@ -1601,11 +1553,7 @@ h2.header-macro-section.mc-seo-h1 {
   padding: 0;
 
   text-align: center !important;
-
-  font-size: 33px !important;
-  font-weight: 800 !important;
   line-height: 1.3 !important;
-  color: #287fbd !important;
 
   background: transparent !important;
   border: none !important;
@@ -1613,26 +1561,20 @@ h2.header-macro-section.mc-seo-h1 {
   text-shadow: 0 1px 0 rgba(255,255,255,.55);
 }
 
+h1.header-macro-section,
+h2.header-macro-section.mc-seo-h1 {
+
+  font-size: 33px !important;
+  font-weight: 800 !important;
+  color: #287fbd !important;
+}
+
 h2.title-micro-section,
 h3.title-micro-section.mc-seo-h2 {
-  display: block !important;
-  width: 100%;
-  box-sizing: border-box;
-
-  margin: 20px auto 24px;
-  padding: 0;
-
-  text-align: center !important;
 
   font-size: 26px !important;
   font-weight: 700 !important;
-  line-height: 1.3 !important;
   color: #124d80 !important;
-
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  text-shadow: 0 1px 0 rgba(255,255,255,.55);
 }
 
 /* Mobile - dimensioni Neve Montagna */
@@ -1652,16 +1594,7 @@ and (orientation: portrait) {
    Titoli globali e tab Angular Material legacy.
    Nessuna modifica allo zoom o ai contenuti dei tab.
    ========================================================= */
-:root {
-  --mc-nav-bg: #14283d;
-  --mc-nav-panel: #294960;
-  --mc-nav-line: #729bb8;
-  --mc-nav-accent: #9ce4ff;
-  --mc-nav-text: #e0f1fc;
-  --mc-nav-title-size: 33px;
-  --mc-nav-section-size: 26px;
-  --mc-nav-tab-size: 21px;
-}
+
 
 /* Titolo principale: cornice HUD, senza aggiungere testo. */
 html body .header-macro-section {
@@ -1686,106 +1619,14 @@ html body .header-macro-section {
 }
 
 /* Titoli secondari: gerarchia più leggera rispetto alla testata. */
-html body .title-micro-section {
-  box-sizing: border-box;
-  width: 96%;
-  max-width: 1440px;
-  margin: 20px auto 24px;
-  padding: 9px 14px;
-  text-align: center !important;
-  font-size: var(--mc-nav-section-size) !important;
-  font-weight: 700 !important;
-  font-style: normal !important;
-  line-height: 1.3;
-  color: #e6f5ff !important;
-  background: linear-gradient(110deg, #1c3851, #294960, #1c3851) !important;
-  border: 1px solid var(--mc-nav-line) !important;
-  border-radius: 7px;
-  box-shadow: inset 0 -2px 0 #79c9ec70 !important;
-  text-shadow: none !important;
-  overflow-wrap: anywhere;
-}
+
 
 /* I due livelli di tab usano la stessa palette.
    Manteniamo il layout e la paginazione Angular Material esistenti. */
-html body .mat-tab-group > .mat-tab-header {
-  box-sizing: border-box;
-  max-width: 98%;
-  background: linear-gradient(155deg, #294960, #14283d) !important;
-  border: 2px solid var(--mc-nav-line) !important;
-  border-radius: 10px !important;
-  box-shadow: inset 0 0 12px #07172550, 0 4px 10px #10283e30;
-}
 
-html body .mat-tab-group > .mat-tab-header .mat-tab-label {
-  background: linear-gradient(180deg, #39566d, #233e54);
-  border: 1px solid #668ca5;
-  border-radius: 5px;
-  color: var(--mc-nav-text);
-  opacity: 1 !important;
-  transition: background .16s ease, box-shadow .16s ease;
-}
 
-html body .mat-tab-group > .mat-tab-header .mat-tab-label .mat-tab-label-content {
-  color: var(--mc-nav-text) !important;
-  font-size: var(--mc-nav-tab-size) !important;
-  font-weight: 700;
-  margin-left: 0 !important;
-}
-
-html body .mat-tab-group > .mat-tab-header .mat-tab-label.mat-tab-label-active {
-  background: linear-gradient(180deg, #e1f7ff, #8ed9f3) !important;
-  border-color: #c5f5ff;
-  box-shadow: inset 0 0 8px #43eaff30, 0 0 8px #43eaff35;
-}
-
-html body .mat-tab-group > .mat-tab-header .mat-tab-label.mat-tab-label-active .mat-tab-label-content {
-  color: #10334b !important;
-}
-
-html body .mat-tab-group > .mat-tab-header .mat-ink-bar {
-  background: linear-gradient(90deg, transparent, #9ce4ff, transparent) !important;
-  height: 4px;
-  margin-left: 0;
-}
-
-html body .mat-tab-group > .mat-tab-header .mat-tab-header-pagination-chevron {
-  border-color: var(--mc-nav-accent);
-}
-
-@media (hover: hover) {
-  html body .mat-tab-group > .mat-tab-header .mat-tab-label:not(.mat-tab-disabled):not(.mat-tab-label-active):hover {
-    background: #355a73;
-    border-color: #9ce4ff;
-  }
-}
-html body .mat-tab-group > .mat-tab-header .mat-tab-label:focus-visible {
-  outline: 2px solid #9ce4ff;
-  outline-offset: -3px;
-}
-html body .mat-tab-group > .mat-tab-header .mat-tab-label.mat-tab-disabled {
-  opacity: .5 !important;
-}
 
 /* Stesse dimensioni effettive dei titoli globali originali. */
-@media screen and (max-width: 1025px) and (orientation: portrait) {
-  :root {
-    --mc-nav-title-size: 36px;
-    --mc-nav-section-size: 36px;
-    --mc-nav-tab-size: 28px;
-  }
-  html body .header-macro-section {
-    width: 98%;
-    padding: 12px 10px 16px;
-  }
-  html body .title-micro-section {
-    width: 98%;
-    padding: 8px 10px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  html body .mat-tab-group > .mat-tab-header .mat-tab-label { transition: none; }
-}
 
 /* =========================================================
    METEO CAMPOLI · NAVIGATION PANEL V3
@@ -1821,7 +1662,6 @@ html body .mc-navigation-panel > h1.header-macro-section {
   background: linear-gradient(155deg, #203e56, #14283d) !important;
   border: 1px solid var(--mc-w-nav-border) !important;
   border-bottom: 0 !important;
-  border-radius: 12px 12px 0 0;
   box-shadow: none !important;
   text-shadow: 0 0 12px #9ce4ff25;
 }
@@ -1860,7 +1700,6 @@ html body .mc-navigation-panel .mat-tab-header .mat-tab-label {
   min-width: 0;
   margin: 0 !important;
   padding: 0 14px;
-  border-radius: 5px;
 }
 html body .mc-navigation-panel .mat-tab-label .mat-tab-label-content {
   font-size: var(--mc-w-nav-label) !important;
@@ -2017,106 +1856,26 @@ and (orientation: portrait) {
 
 /* Meteo Campoli · Forecast HUD V1
    Aggiungere IN FONDO al CSS esistente del componente Previsioni. */
-.mc-forecast-hud {
-  --fc-bg: #14283d;
-  --fc-panel: #203b51;
-  --fc-line: #729bb8;
-  --fc-accent: #9ce4ff;
-  --fc-title: 33px;
-  --fc-group: 25px;
-  --fc-card: 26px;
-  --fc-control: 21px;
-  --fc-note: 21px;
-  width: 96%;
-  max-width: 1440px;
-  margin: 20px auto;
-  box-sizing: border-box;
-  padding: 10px;
-  color: #e0f1fc;
-  background: linear-gradient(155deg,#14283d,#1c3851 45%,#11263a);
-  border: 1px solid var(--fc-line);
-  border-radius: 12px;
-  box-shadow: inset 0 2px 0 #83d9ff, 0 5px 16px #091d3033;
-  text-align: center;
-}
-.mc-forecast-hud .mc-fc-header h1.header-macro-section,
-.mc-forecast-hud .mc-fc-header h2.header-macro-section.mc-seo-h1 {
-  width: 100%; margin: 0 0 12px; padding: 18px 10px;
-  font-size: var(--fc-title) !important; font-style: normal !important;
-  color: #f0fbff !important; line-height: 1.25 !important;
-  background: linear-gradient(145deg,#294960,#14283d) !important;
-  border: 1px solid #668ca5 !important; border-radius: 7px;
-  box-shadow: none !important; text-shadow: none;
-}
-.mc-forecast-hud .mc-fc-content { min-width: 0; }
-.mc-forecast-hud .mc-fc-group {
-  margin: 0 0 18px; padding: 10px;
-  background: #10283e; border: 1px solid #416780;
-  border-radius: 8px; min-width: 0;
-}
-.mc-forecast-hud .mc-fc-group-title {
-  color: var(--fc-accent); font-size: var(--fc-group) !important;
-  font-weight: 850; line-height: 1.25; margin: 5px 0 14px;
-  padding: 8px 4px; border-bottom: 1px solid #5689a5;
-  text-transform: uppercase; letter-spacing: .6px;
-}
-.mc-forecast-hud .mc-fc-card {
-  min-width: 0; margin: 0 0 12px; padding: 6px;
-  border: 1px solid var(--fc-line); border-radius: 8px;
-  background: #091d30; box-shadow: 0 3px 8px #00000030;
-}
-.mc-forecast-hud .mc-fc-card:last-child { margin-bottom: 0; }
-.mc-forecast-hud .mc-fc-card .title-micro-section {
-  display: block; width: 100%; box-sizing: border-box;
-  padding: 12px 8px; margin: 0 0 6px;
-  color: #e0f1fc !important; font-size: var(--fc-card) !important;
-  font-weight: 800 !important; line-height: 1.25 !important;
-  font-style: normal !important; background: linear-gradient(110deg,#22506c,#173a53) !important;
-  border: 1px solid #507d99 !important; border-radius: 5px;
-  text-shadow: none; box-shadow: none !important;
-}
-.mc-forecast-hud .mc-fc-card img:is(.previsioni-frame,.previsioni-spaghi,.previsioni-no-heigth),
-.mc-forecast-hud .mc-fc-card > a > img {
-  display: block; width: 100% !important; max-width: 100%; height: auto !important;
-  box-sizing: border-box; margin: 0 auto; border: 2px solid #a2bfd3 !important;
-  border-radius: 5px; background: #fff;
-}
-.mc-forecast-hud .mc-fc-card .cape-wrapper { width: 100%; max-width: 100%; margin: 0 auto; }
-.mc-forecast-hud .mc-fc-card .forecast-note {
-  margin: 8px 0; padding: 10px; text-align: left; color: #d3e8f7;
-  border: 1px solid #507d99; border-radius: 5px; background: #203b51;
-  font-size: var(--fc-note); line-height: 1.45;
-}
-.mc-forecast-hud .forecast-note p { color: inherit; }
-.mc-forecast-hud .forecast-note strong { font-size: inherit !important; }
-.mc-forecast-hud .forecast-note-title { color: var(--fc-accent); font-size: var(--fc-note); cursor: pointer; }
-.mc-forecast-hud .cape-controls-wrapper { width: 100%; margin: 8px auto; }
-.mc-forecast-hud .cape-controls {
-  display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px;
-  width: 100%; box-sizing: border-box; margin: 8px auto 0;
-}
-.mc-forecast-hud .cape-controls button {
-  min-width: 0; min-height: 42px; padding: 8px 3px;
-  font-size: var(--fc-control) !important; font-weight: 750; line-height: 1.2;
-  color: #e0f1fc; background: linear-gradient(#39566d,#1c354b);
-  border: 1px solid #729bb8; border-radius: 5px; cursor: pointer;
-}
-.mc-forecast-hud .cape-controls button:hover,
-.mc-forecast-hud .cape-controls button:focus-visible { background: #b5e8fa; color: #10334b; }
-.mc-forecast-hud .forecast-animation-status { padding: 12px; color: #bce7fa; font-size: var(--fc-note); }
-.mc-forecast-hud .mc-fc-embed { max-width: 100%; overflow-x: auto; }
-.mc-forecast-hud .mc-fc-embed iframe { display: block; margin: 0 auto; border: 0; }
-.mc-forecast-hud .mc-fc-lazio-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
-.mc-forecast-hud .mc-fc-lazio-grid img { display: block; width: 100%; height: auto; border-radius: 5px; }
-@media screen and (max-width: 1025px) and (orientation: portrait) {
-  .mc-forecast-hud { --fc-title: 36px; --fc-group: 30px; --fc-card: 34px; --fc-control: 27px; --fc-note: 27px; width: 98%; padding: 6px; }
-  .mc-forecast-hud .mc-fc-group { padding: 5px; }
-  .mc-forecast-hud .mc-fc-card { padding: 4px; }
-}
-@media screen and (max-width: 600px) {
-  .mc-forecast-hud { --fc-title: 26px; --fc-group: 22px; --fc-card: 23px; --fc-control: 16px; --fc-note: 18px; }
-  .mc-forecast-hud .mc-fc-lazio-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.mc-forecast-hud .mc-fc-embed { overflow-x: auto; }
 
 /* ==========================================
    FIX LEGGIBILITA' INTERNA PANNELLI PREVISIONI
@@ -2420,12 +2179,6 @@ and (orientation: portrait) {
   margin: 0 0 18px; padding: 10px;
   background: #10283e; border: 1px solid #416780;
   border-radius: 8px; min-width: 0;
-}
-.mc-forecast-hud .mc-fc-group-title {
-  color: var(--fc-accent); font-size: var(--fc-group) !important;
-  font-weight: 850; line-height: 1.25; margin: 5px 0 14px;
-  padding: 8px 4px; border-bottom: 1px solid #5689a5;
-  text-transform: uppercase; letter-spacing: .6px;
 }
 .mc-forecast-hud .mc-fc-card {
   min-width: 0; margin: 0 0 12px; padding: 6px;

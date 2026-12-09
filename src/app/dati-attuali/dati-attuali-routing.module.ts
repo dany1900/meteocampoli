@@ -1,9 +1,6 @@
 import {NgModule} from '@angular/core';
 import {RouterModule} from '@angular/router';
-import {RadioSondaggiComponent} from './radio-sondaggi/radio-sondaggi.component';
-import {IncendiComponent} from './incendi/incendi.component';
 import {TabDatiComponent} from './tab-dati/tab-dati.component';
-import {QualitaAriaComponent} from './qualita-aria/qualita-aria.component';
 
 
 @NgModule({
@@ -30,24 +27,19 @@ import {QualitaAriaComponent} from './qualita-aria/qualita-aria.component';
             },
           },
           {
-            path: 'radio-sondaggi',
-            component: RadioSondaggiComponent,
+            path: 'cicerone',
+            component: TabDatiComponent,
             data: {
-              title: 'RadioSondaggi - Meteo Campoli',
+              title: 'Stazione Meteo Cicerone - Dati Attuali | Meteo Campoli',
+              description: 'Consulta le osservazioni della stazione meteorologica Cicerone: temperatura, umidità, vento, precipitazioni e grafici delle ultime 24 ore.'
             },
           },
           {
-            path: 'incendi',
-            component: IncendiComponent,
+            path: 'san-pancrazio',
+            component: TabDatiComponent,
             data: {
-              title: 'Mappa Incendi Live - Meteo Campoli',
-            },
-          },
-          {
-            path: 'qualita-aria',
-            component: QualitaAriaComponent,
-            data: {
-              title: 'Qualità Aria - Meteo Campoli',
+              title: 'Stazione Meteo San Pancrazio - Dati Attuali | Meteo Campoli',
+              description: 'Consulta le osservazioni della stazione meteorologica San Pancrazio: temperatura, umidità, vento, precipitazioni e grafici delle ultime 24 ore.'
             },
           },
         ],

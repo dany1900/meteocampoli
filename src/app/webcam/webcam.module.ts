@@ -1,10 +1,6 @@
+import { WebcamRegionalOutletDirective } from './regional-outlet.directive';
+import {WebcamThemeComponent} from './webcam-theme.component';
 import {WebcamComponent} from './webcam.component';
-import {WebcamMarcheComponent} from './webcam-centro-italia/webcam-marche/webcam-marche.component';
-import {WebcamToscanaComponent} from './webcam-centro-italia/webcam-toscana/webcam-toscana.component';
-import {WebcamUmbriaComponent} from './webcam-centro-italia/webcam-umbria/webcam-umbria.component';
-import {WebcamMoliseComponent} from './webcam-centro-italia/webcam-molise/webcam-molise.component';
-import {WebcamAbruzzoComponent} from './webcam-centro-italia/webcam-abruzzo/webcam-abruzzo.component';
-import {WebCamLimitrofeComponent} from './webcam-centro-italia/webcam-limitrofe/webcamLimitrofe.component';
 import {WebcamTerniComponent} from './webcam-centro-italia/webcam-umbria/webcam-terni/webcam-terni.component';
 import {WebcamPerugiaComponent} from './webcam-centro-italia/webcam-umbria/webcam-perugia/webcam-perugia.component';
 import {WebcamAnconaComponent} from './webcam-centro-italia/webcam-marche/webcam-ancona/webcam-ancona.component';
@@ -24,55 +20,50 @@ import {WebcamRietiComponent} from './webcam-centro-italia/webcam-lazio/webcam-r
 import {WebcamRomaComponent} from './webcam-centro-italia/webcam-lazio/webcam-roma/webcam-roma.component';
 import {WebcamViterboComponent} from './webcam-centro-italia/webcam-lazio/webcam-viterbo/webcam-viterbo.component';
 import {NgModule} from '@angular/core';
-import {WebcamLazioComponent} from './webcam-centro-italia/webcam-lazio/webcam-lazio.component';
 import {TabCentroWebcamComponent} from './tab-centro-webcam/tab-centro-webcam.component';
 import {WebcamCentroItaliaComponent} from './webcam-centro-italia/webcam-centro-italia.component';
 import {WebcamSudItaliaComponent} from './webcam-sud-italia/webcam-sud-italia.component';
 import {WebcamNordItaliaComponent} from './webcam-nord-italia/webcam-nord-italia.component';
-import {ImmaginiComponent} from './immagini/immagini.component';
 import {TabWebcamComponent} from './tab-webcam/tab-webcam.component';
 import {WebcamValleCominoComponent} from './webcam-centro-italia/webcam-valle-comino/webcam-valle-comino.component';
 import {WebcamRoutingModule} from './webcam-routing.module';
-import {SharedModule} from '../shared/shared.module';
+import {MatTabsModule} from '@angular/material/tabs';
+import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
+import {MatDialogModule} from '@angular/material/dialog';
+import {ModalComponent} from '../modal/modal.component';
+import {WebcamDashboardComponent} from '../shared/webcam-dashboard/webcam-dashboard.component';
 import {CommonModule} from '@angular/common';
 import {WebcamPistoiaComponent} from './webcam-centro-italia/webcam-toscana/webcam-pistoia/webcam-pistoia.component';
 import {WebcamFirenzeComponent} from './webcam-centro-italia/webcam-toscana/webcam-firenze/webcam-firenze.component';
 import {WebcamGrossetoComponent} from './webcam-centro-italia/webcam-toscana/webcam-grosseto/webcam-grosseto.component';
 import {WebcamSienaComponent} from './webcam-centro-italia/webcam-toscana/webcam-siena/webcam-siena.component';
-import {WebcamNordEstComponent} from './webcam-nord-italia/webcam-nord-est/webcam-nord-est.component';
-import {WebcamNordOvestComponent} from './webcam-nord-italia/webcam-nord-ovest/webcam-nord-ovest.component';
 import {WebcamTeramoComponent} from './webcam-centro-italia/webcam-abruzzo/webcam-teramo/webcam-teramo.component';
-import {WebcamSardegnaComponent} from './webcam-isole/webcam-sardegna/webcam-sardegna.component';
-import {WebcamSiciliaComponent} from './webcam-isole/webcam-sicilia/webcam-sicilia.component';
 import {WebcamIsoleComponent} from './webcam-isole/webcam-isole.component';
 import {TabIsoleWebcamComponent} from './tab-isole-webcam/tab-isole-webcam.component';
 import {TabNordWebcamComponent} from './tab-nord-webcam/tab-nord-webcam.component';
-import {WebcamEmiliaRomagnaComponent} from './webcam-nord-italia/webcam-emilia-romagna/webcam-emilia-romagna.component';
 import {TabSudWebcamComponent} from './tab-sud-webcam/tab-sud-webcam.component';
-import {WebcamCampaniaComponent} from './webcam-sud-italia/webcam-campania/webcam-campania.component';
-import {WebcamPugliaComponent} from './webcam-sud-italia/webcam-puglia/webcam-puglia.component';
-import {WebcamBasilicataComponent} from './webcam-sud-italia/webcam-basilicata/webcam-basilicata.component';
-import {WebcamCalabriaComponent} from './webcam-sud-italia/webcam-calabria/webcam-calabria.component';
 import {WebcamPisaComponent} from './webcam-centro-italia/webcam-toscana/webcam-pisa/webcam-pisa.component';
 import {WebcamArezzoComponent} from './webcam-centro-italia/webcam-toscana/webcam-arezzo/webcam-arezzo.component';
+import {MeteoUiModule} from '../shared/meteo-ui/meteo-ui.module';
 
 
 @NgModule({
   imports: [
     WebcamRoutingModule,
-    SharedModule,
+    WebcamComponent,
+    MatTabsModule,
+    MatProgressSpinnerModule,
+    MatDialogModule,
+    ModalComponent,
+    WebcamDashboardComponent,
     CommonModule,
+    MeteoUiModule
   ],
 
   declarations: [
-    WebcamComponent,
-    WebcamMarcheComponent,
-    WebcamToscanaComponent,
-    WebcamUmbriaComponent,
-    WebcamMoliseComponent,
-    WebcamAbruzzoComponent,
-    WebcamLazioComponent,
-    WebCamLimitrofeComponent,
+    WebcamRegionalOutletDirective,
+    WebcamThemeComponent,
+
     WebcamMontagnaComponent,
     WebcamTerniComponent,
     WebcamPerugiaComponent,
@@ -96,7 +87,6 @@ import {WebcamArezzoComponent} from './webcam-centro-italia/webcam-toscana/webca
     WebcamNordItaliaComponent,
     WebcamSudItaliaComponent,
     WebcamCentroItaliaComponent,
-    ImmaginiComponent,
     TabWebcamComponent,
     TabIsoleWebcamComponent,
     TabNordWebcamComponent,
@@ -104,24 +94,14 @@ import {WebcamArezzoComponent} from './webcam-centro-italia/webcam-toscana/webca
     WebcamFirenzeComponent,
     WebcamGrossetoComponent,
     WebcamSienaComponent,
-    WebcamNordEstComponent,
-    WebcamNordOvestComponent,
+
     WebcamTeramoComponent,
-    WebcamSudItaliaComponent,
-    WebcamSardegnaComponent,
-    WebcamSiciliaComponent,
+
     WebcamIsoleComponent,
-    WebcamEmiliaRomagnaComponent,
+
     TabSudWebcamComponent,
-    WebcamCampaniaComponent,
-    WebcamPugliaComponent,
-    WebcamBasilicataComponent,
-    WebcamCalabriaComponent,
-    WebcamSienaComponent,
+
     WebcamPisaComponent,
-    WebcamPistoiaComponent,
-    WebcamFirenzeComponent,
-    WebcamGrossetoComponent,
     WebcamArezzoComponent
   ],
   exports: []

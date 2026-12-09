@@ -1,4 +1,3 @@
-
 import {Inject, Injectable} from '@angular/core';
 import {DOCUMENT} from '@angular/common';
 import {Meta, Title} from '@angular/platform-browser';
@@ -413,8 +412,6 @@ export class SEOService {
         '@id': SEO_SITE_URL + '/#website',
 
         name: SEO_SITE_NAME,
-
-        alternateName: 'Meteo Campoli Appennino',
 
         url: SEO_SITE_URL + '/',
 

@@ -1,37 +1,46 @@
-mat-dialog-container#modal-component {
-  border: 3px solid #262626;
-  border-radius: 11px;
-  background-color: #1a1a1a;
+/* METEO CAMPOLI · Galleria fotografica V2 */
+:host { display: block; width: 100%; }
+.mc-gallery { width: 95%; max-width: 1350px; margin: 0 auto 48px; color: #e8f7ff; background: #19374b; border: 1px solid #547f99; border-radius: 14px; padding: 18px; box-sizing: border-box; }
+.mc-gallery .header-macro-section { margin: 0 0 16px; padding: 16px 10px; text-align: center; color: #fff !important; background: #22536e; border: 1px solid #80bdd8; border-radius: 9px; font-size: 33px; font-weight: 700; }
+.mc-gallery-intro { text-align: center; font-size: 22px; line-height: 1.5; color: #cce9fa; margin: 12px 0 20px; }
+.mc-gallery .mc-gallery-panorami { --accent: #74efb7; }
+.mc-gallery .mc-gallery-neve { --accent: #9ce6ff; }
+.mc-gallery .mc-gallery-lacerno { --accent: #74a9ff; }
+.mc-gallery-webcam:focus-visible,
+.mc-gallery img:focus-visible { outline: 2px solid #80dfff; outline-offset: 3px; }
+.mc-gallery-zoom-note { display: flex; align-items: center; justify-content: center; gap: 14px; border: 1px solid #65cdeb; border-radius: 10px; padding: 15px; background: #102d40; margin: 0 0 16px; text-align: center; }
+.mc-gallery-zoom-note svg { flex: none; width: 44px; height: 44px; color: #80eaff; }
+.mc-gallery-zoom-note strong, .mc-gallery-zoom-note span { display: block; }
+.mc-gallery-zoom-note strong { color: #9cecff; font-size: 23px; font-weight: 700; }
+.mc-gallery-zoom-note span { color: #e8faff; font-size: 20px; margin-top: 5px; }
+.mc-gallery-webcam { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 15px; border: 1px solid #659eb7; border-radius: 9px; background: #22536e; color: #fff !important; font-size: 21px; font-weight: 600; text-align: center; text-decoration: none; margin-bottom: 25px; }
+.mc-gallery-webcam:hover { background: #2c6684; text-decoration: underline; }
+.mc-gallery-webcam span { font-size: 30px; }
+.mc-gallery mat-spinner { margin: 20px auto; }
+.mc-gallery-section { margin: 22px 0; padding: 15px; border: 1px solid #547f99; border-radius: 12px; background: #102b3e; scroll-margin-top: 24px; }
+.mc-gallery-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+.mc-gallery-card { min-width: 0; margin: 0; display: flex; flex-direction: column; border: 1px solid #659eb7; border-radius: 10px; padding: 7px; background: #193b50; box-sizing: border-box; }
+.mc-gallery-card img { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; background: #0b2434; border-radius: 6px; cursor: zoom-in; }
+.mc-gallery-card figcaption { flex: 1; display: flex; align-items: center; justify-content: center; padding: 12px 5px; text-align: center; font-size: 21px; font-weight: 600; line-height: 1.3; color: #e8f7ff; }
+.mc-gallery-fallback { display: none; padding: 25px 6px; text-align: center; color: #cce9fa; }
+.mc-gallery-card img.mc-gallery-failed { display: none; }
+.mc-gallery-failed + .mc-gallery-fallback { display: block; }
+@media (max-width: 1025px) and (orientation: portrait) {
+  .mc-gallery { padding: 12px; }
+  .mc-gallery .header-macro-section { font-size: 36px; }
+  .mc-gallery-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .mc-gallery-card figcaption { font-size: 24px; }
 }
-
-#logout-button {
-  color: white;
-  background-color: #16163f;
-  border: 1px solid black;
-}
-
-#delete-product-button {
-  color: white;
-  background-color: #145214;
-  border: 1px solid black;
-}
-
-.thumbnail {
-  display: block;
-  /* padding: 4px; */
-  margin-bottom: 20px;
-  line-height: 1.42857143;
-  background-color: #fff;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  -webkit-transition: border .2s ease-in-out;
-  -o-transition: border .2s ease-in-out;
-  transition: border .2s ease-in-out;
-  /* border-radius: 100px; */
-  /* border-radius: 30px; */
-  border: 15px;
-  border-style: solid;
-  border-color: #ffffff;
-  margin-right: 35px;
-  cursor: pointer;
+@media (max-width: 600px) {
+  .mc-gallery { width: 96%; padding: 9px; }
+  .mc-gallery .header-macro-section { font-size: 26px; }
+  .mc-gallery-intro { font-size: 16px; }
+  .mc-gallery-zoom-note { padding: 10px; gap: 8px; }
+  .mc-gallery-zoom-note svg { width: 32px; height: 32px; }
+  .mc-gallery-zoom-note strong { font-size: 17px; }
+  .mc-gallery-zoom-note span, .mc-gallery-webcam { font-size: 15px; }
+  .mc-gallery-section { padding: 8px; }
+  .mc-gallery-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .mc-gallery-card { padding: 4px; }
+  .mc-gallery-card figcaption { font-size: 15px; padding: 8px 3px; }
 }

@@ -1,26 +1,24 @@
-<section class="mc-info-section mc-contact-section">
-  <h2 class="mc-info-heading">Contatta Meteo Campoli</h2>
+<section class="mc-info-section mc-contact-section mc-panel">
+  <h2 class="mc-info-heading mc-panel-title">Contatta Meteo Campoli</h2>
   <p class="mc-info-intro">Hai domande, suggerimenti o segnalazioni? Scrivici attraverso il modulo.</p>
-  <mat-card [hidden]="imageLoader" *ngIf="isVisible" class="contact-card mc-contact-card">
-    <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="mc-contact-form">
-      <mat-form-field appearance="outline">
-        <mat-label>Nome</mat-label>
-        <input matInput formControlName="name" placeholder="Inserisci il tuo nome" autocomplete="name" />
-        <mat-error *ngIf="contactForm.get('name').hasError('required')">Il nome è obbligatorio</mat-error>
-      </mat-form-field>
-      <mat-form-field appearance="outline">
-        <mat-label>Email</mat-label>
-        <input matInput type="email" formControlName="email" placeholder="Inserisci la tua email" autocomplete="email" />
-        <mat-error *ngIf="contactForm.get('email').hasError('required')">L'email è obbligatoria</mat-error>
-        <mat-error *ngIf="contactForm.get('email').hasError('email')">Inserisci un'email valida</mat-error>
-      </mat-form-field>
-      <mat-form-field appearance="outline" class="mc-contact-message">
-        <mat-label>Messaggio</mat-label>
-        <textarea matInput formControlName="message" rows="5" placeholder="Scrivi il tuo messaggio"></textarea>
-        <mat-error *ngIf="contactForm.get('message').hasError('required')">Il messaggio è obbligatorio</mat-error>
-      </mat-form-field>
-      <div class="button-container mc-contact-actions">
-        <button mat-raised-button color="primary" type="submit" [disabled]="contactForm.invalid || imageLoader" class="custom-button">Invia messaggio <span aria-hidden="true">↗</span></button>
+  <mat-card [hidden]="imageLoader" *ngIf="isVisible" class="cp-card">
+    <div class="cp-intro"><span aria-hidden="true">✉</span><div><strong>Scrivici direttamente</strong><p>Compila tutti i campi per inviarci il tuo messaggio.</p></div></div>
+    <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="cp-form">
+      <div class="cp-field"><label for="cp-name">Nome <span aria-hidden="true">*</span></label>
+        <input id="cp-name" required formControlName="name" placeholder="Inserisci il tuo nome" autocomplete="name" />
+        <p class="cp-error" *ngIf="contactForm.get('name').touched && contactForm.get('name').hasError('required')" role="alert">Il nome è obbligatorio</p>
+      </div>
+      <div class="cp-field"><label for="cp-email">Email <span aria-hidden="true">*</span></label>
+        <input id="cp-email" required type="email" formControlName="email" placeholder="Inserisci la tua email" autocomplete="email" />
+        <p class="cp-error" *ngIf="contactForm.get('email').touched && contactForm.get('email').hasError('required')" role="alert">L'email è obbligatoria</p>
+        <p class="cp-error" *ngIf="contactForm.get('email').touched && contactForm.get('email').hasError('email')" role="alert">Inserisci un'email valida</p>
+      </div>
+      <div class="cp-field cp-message"><label for="cp-message">Messaggio <span aria-hidden="true">*</span></label>
+        <textarea id="cp-message" required formControlName="message" rows="5" placeholder="Scrivi il tuo messaggio"></textarea>
+        <p class="cp-error" *ngIf="contactForm.get('message').touched && contactForm.get('message').hasError('required')" role="alert">Il messaggio è obbligatorio</p>
+      </div>
+      <div class="cp-actions">
+        <button type="submit" [disabled]="contactForm.invalid || imageLoader" class="cp-send">Invia messaggio <span aria-hidden="true">↗</span></button>
       </div>
     </form>
   </mat-card>

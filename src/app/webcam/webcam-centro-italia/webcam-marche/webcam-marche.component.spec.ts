@@ -8,7 +8,7 @@ describe('MarcheComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [WebcamMarcheComponent]
+      imports: [WebcamMarcheComponent]
     })
       .compileComponents();
   }));

@@ -29,7 +29,7 @@ export class TabSatelliteComponent implements OnInit {
   constructor(private router: Router, public utility: UtiliyService) {
     this.isEstero = false;
     this.isSudIsole = false;
-    this.paramTab = this.router.url.split(/[?#]/)[0];
+    this.paramTab = this.utility.currentTabPath(this.router);
     if (this.paramTab === this.pathTabEstero) {
       this.paramTab = this.pathEuropa;
     }
@@ -121,7 +121,7 @@ export class TabSatelliteComponent implements OnInit {
       }
     }
     if (this.router.url.split(/[?#]/)[0] !== this.pathGlobale) {
-      this.router.navigate([this.pathGlobale]);
+      this.utility.navigateTab(this.router, this.pathGlobale);
     }
   }
 
@@ -130,22 +130,22 @@ export class TabSatelliteComponent implements OnInit {
 
   tabSelectionChanged(event) {
       if (event === 0) {
-        this.router.navigate([this.pathGenerale]);
+        this.utility.navigateTab(this.router, this.pathGenerale);
         this.isEstero = false;
       } else if (event === 1) {
-        this.router.navigate([this.pathCentroItalia]);
+        this.utility.navigateTab(this.router, this.pathCentroItalia);
         this.isEstero = false;
       } else if (event === 2) {
-        this.router.navigate([this.pathNordItalia]);
+        this.utility.navigateTab(this.router, this.pathNordItalia);
         this.isEstero = false;
       } else if (event === 3) {
-        this.router.navigate([this.pathSudItalia]);
+        this.utility.navigateTab(this.router, this.pathSudItalia);
         this.isEstero = false;
       } else if (event === 4) {
-        this.router.navigate([this.pathItalia]);
+        this.utility.navigateTab(this.router, this.pathItalia);
         this.isEstero = false;
       } else if (event === 5) {
-        this.router.navigate([this.pathEuropa]);
+        this.utility.navigateTab(this.router, this.pathEuropa);
         this.isEstero = true;
       }
   }
@@ -154,23 +154,23 @@ export class TabSatelliteComponent implements OnInit {
   tabSelectionTabs(event) {
     if (this.isEstero) {
       if (event === 0 || event === 5) {
-        this.router.navigate([this.pathEuropa]);
+        this.utility.navigateTab(this.router, this.pathEuropa);
       } else if (event === 1 || event === 6) {
-        this.router.navigate([this.pathMondo]);
+        this.utility.navigateTab(this.router, this.pathMondo);
       }
     }  else {
       if (event === 0) {
-        this.router.navigate([this.pathGenerale]);
+        this.utility.navigateTab(this.router, this.pathGenerale);
       } else if (event === 1) {
-        this.router.navigate([this.pathCentroItalia]);
+        this.utility.navigateTab(this.router, this.pathCentroItalia);
       } else if (event === 2) {
-        this.router.navigate([this.pathNordItalia]);
+        this.utility.navigateTab(this.router, this.pathNordItalia);
       } else if (event === 3) {
-        this.router.navigate([this.pathSudItalia]);
+        this.utility.navigateTab(this.router, this.pathSudItalia);
       } else if (event === 4) {
-        this.router.navigate([this.pathItalia]);
+        this.utility.navigateTab(this.router, this.pathItalia);
       } else if (event === 5) {
-        this.router.navigate([this.pathEuropa]);
+        this.utility.navigateTab(this.router, this.pathEuropa);
       }
     }
   }

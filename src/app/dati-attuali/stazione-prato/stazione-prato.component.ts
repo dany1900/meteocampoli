@@ -1,4 +1,6 @@
-import {Component, OnInit} from '@angular/core';
+import {AfterViewInit, Component, ElementRef, Inject, NgZone, OnDestroy, OnInit, PLATFORM_ID, ViewChild} from '@angular/core';
+import {isPlatformBrowser} from '@angular/common';
+import {Subscription} from 'rxjs';
 import {SEOService} from '../../service/seoservice.service';
 import {Router} from '@angular/router';
 import {UtiliyService} from '../../service/utiliy.service';
@@ -7,9 +9,43 @@ import {HttpClient} from '@angular/common/http';
 @Component({
   selector: 'stazione-prato',
   templateUrl: './stazione-prato.component.html',
+  styles: [`
+    .mc-ecowitt-wait {
+      min-height: 240px; padding: 28px 20px; box-sizing: border-box;
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 12px; text-align: center;
+      background: linear-gradient(145deg, #102d42, #163d55);
+      color: #e8f7ff;
+    }
+    .mc-ecowitt-wait--loading {
+      position: absolute; z-index: 1; inset: 0 0 auto;
+      min-height: 240px; pointer-events: none;
+    }
+    .mc-ecowitt-wait strong { font-size: 24px; font-weight: 700; }
+    .mc-ecowitt-wait p { font-size: 18px; margin: 0; line-height: 1.4; }
+    .mc-ecowitt-open {
+      font: inherit; font-size: 20px; font-weight: 700;
+      border: 1px solid #78d7ee; border-radius: 10px;
+      color: #effbff; background: #205775;
+      padding: 12px 24px; cursor: pointer;
+    }
+    .mc-ecowitt-open:hover, .mc-ecowitt-open:focus-visible { background: #286d8b; }
+    .mc-ecowitt-spinner {
+      width: 36px; height: 36px; border: 4px solid rgba(173,226,246,.3);
+      border-top-color: #9cecff; border-radius: 50%;
+      animation: mc-ecowitt-spin .9s linear infinite;
+    }
+    @keyframes mc-ecowitt-spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .mc-ecowitt-spinner { animation: none; } }
+    @media (max-width: 1025px) and (orientation: portrait) {
+      .mc-ecowitt-wait { padding: 24px 12px; }
+      .mc-ecowitt-wait strong { font-size: 22px; }
+      .mc-ecowitt-wait p { font-size: 18px; }
+    }
+  `],
   styleUrls: ['./stazione-prato.component.css']
 })
-export class StazionePratoComponent implements OnInit {
+export class StazionePratoComponent implements OnInit, AfterViewInit, OnDestroy {
 
   title: string;
   description: string;
@@ -17,8 +53,36 @@ export class StazionePratoComponent implements OnInit {
   ogUrl: string;
   ogImage: string;
   height: string;
+  ecowittVisible = false;
+  ecowittLoaded = false;
+  private ecowittNavigationSub?: Subscription;
+  @ViewChild('ecowittFrame', {static: true}) private ecowittFrame: ElementRef<HTMLElement>;
+  private ecowittObserver: IntersectionObserver | null = null;
+  private ecowittInView = false;
+  private ecowittIntent = false;
+  private ecowittDestroyed = false;
+  private readonly ecowittUserIntent = (event: Event): void => {
+    if (!event.isTrusted || this.ecowittDestroyed) {
+      return;
+    }
+    if (event.type === 'keydown') {
+      const keyEvent = event as KeyboardEvent;
+      const target = keyEvent.target as HTMLElement | null;
+      if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(target.tagName))) {
+        return;
+      }
+      if (!['ArrowDown', 'PageDown', 'End', ' '].includes(keyEvent.key) || keyEvent.ctrlKey || keyEvent.altKey || keyEvent.metaKey) {
+        return;
+      }
+    }
+    this.ecowittIntent = true;
+    this.removeEcowittIntentListeners();
+    if (this.ecowittInView) {
+      this.caricaEcowitt();
+    }
+  };
 
-  constructor(private seo: SEOService, protected router: Router, public utilityService: UtiliyService, private http: HttpClient) {
+  constructor(private seo: SEOService, protected router: Router, public utilityService: UtiliyService, private http: HttpClient, @Inject(PLATFORM_ID) private platformId: Object, private ngZone: NgZone) {
     this.title = 'Stazione Meteo Loc Prato - Meteo Campoli';
     this.description = 'Stazione meteo località prato (587mt). Tutti i dati in tempo reale e le statistiche aggiornate 24/24 della nuova stazione';
     this.keywords = 'stazione meteo campoli, stazione meteo prato, stazione meteo località prato, stazione campoli';
@@ -36,6 +100,71 @@ export class StazionePratoComponent implements OnInit {
     } else {
       this.height = '3900';
     }
+  }
+
+  ngAfterViewInit(): void {
+    if (!isPlatformBrowser(this.platformId)) { return; }
+    this.ecowittNavigationSub = this.utilityService.ecowittNavigation$.subscribe(path => {
+      if (path !== '/dati-attuali/stazione-prato') { return; }
+      // A lazy Material tab may subscribe after NavigationEnd. The replayed
+      // intent starts only the matching station, never the hidden sibling.
+      Promise.resolve().then(() => {
+        if (!this.ecowittDestroyed && this.router.url.split(/[?#]/)[0].replace(/\/$/, '') === path) {
+          this.caricaEcowitt();
+        }
+      });
+    });
+    if (typeof IntersectionObserver === 'undefined') { return; }
+    // On touch devices too, visibility alone is not a request for the full dashboard.
+    this.ecowittIntent = false;
+    this.ngZone.runOutsideAngular(() => {
+      if (!this.ecowittIntent) {
+        window.addEventListener('wheel', this.ecowittUserIntent, {passive: true});
+        window.addEventListener('touchmove', this.ecowittUserIntent, {passive: true});
+        window.addEventListener('keydown', this.ecowittUserIntent);
+      }
+      this.ecowittObserver = new IntersectionObserver(entries => {
+        if (this.ecowittDestroyed) {
+          return;
+        }
+        this.ecowittInView = entries.some(entry => entry.isIntersecting && entry.intersectionRect.height > 0);
+        if (this.ecowittInView && this.ecowittIntent) {
+          this.caricaEcowitt();
+        }
+      }, {rootMargin: '0px', threshold: 0});
+      this.ecowittObserver.observe(this.ecowittFrame.nativeElement);
+    });
+  }
+
+  caricaEcowitt(): void {
+    if (this.ecowittVisible || this.ecowittDestroyed || !isPlatformBrowser(this.platformId)) {
+      return;
+    }
+    this.stopEcowittObserver();
+    this.ngZone.run(() => { this.ecowittVisible = true; });
+  }
+
+  private removeEcowittIntentListeners(): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+    window.removeEventListener('wheel', this.ecowittUserIntent);
+    window.removeEventListener('touchmove', this.ecowittUserIntent);
+    window.removeEventListener('keydown', this.ecowittUserIntent);
+  }
+
+  private stopEcowittObserver(): void {
+    if (this.ecowittObserver) {
+      this.ecowittObserver.disconnect();
+      this.ecowittObserver = null;
+    }
+    this.removeEcowittIntentListeners();
+  }
+
+  ngOnDestroy(): void {
+    this.ecowittDestroyed = true;
+    this.ecowittNavigationSub?.unsubscribe();
+    this.stopEcowittObserver();
   }
 
   indietro(): void {

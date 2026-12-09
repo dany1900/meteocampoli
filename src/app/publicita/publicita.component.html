@@ -1,16 +1,16 @@
 <div class="advertising-container">
 
   <ng2-adsense
-    *ngIf="!isMobile"
+    *ngIf="adReady && !isMobile"
     [adClient]="'ca-pub-6215193089819382'"
     [adSlot]="7409641293"
-    [adFormat]="'auto'"
+    [adFormat]="'horizontal'"
     [display]="'block'"
     [fullWidthResponsive]="true">
   </ng2-adsense>
 
   <ng2-adsense
-    *ngIf="isMobile"
+    *ngIf="adReady && isMobile"
     [adClient]="'ca-pub-6215193089819382'"
     [adSlot]="7040002445"
     [adFormat]="'auto'"

@@ -1,12 +1,11 @@
-
-<nav class="menu mc-nav-v2" aria-label="Navigazione principale Meteo Campoli">
+<nav class="menu mc-nav-v2" aria-label="Navigazione principale Meteo Campoli" (focusout)="onFocusOut($event)">
   <div class="mc-nav-items">
-    <div class="btn-group-vertical">
+    <div class="btn-group-vertical" [class.open]="openIndex === 0">
       <a type="button" class="btn btn-pulup" routerLink="dati-attuali/stazione-prato" title="Dati Attuali"><i class="fa fa-thermometer-half mc-menu-icon" aria-hidden="true"></i><span class="mc-menu-label">Dati Attuali</span></a>
-      <button type="button" class="btn btn-puldown" aria-label="Apri sottomenu Dati Attuali" data-toggle="dropdown" data-display="static">
+      <button type="button" class="btn btn-puldown" aria-label="Apri sottomenu Dati Attuali" [attr.aria-expanded]="openIndex === 0" aria-controls="mc-submenu-0" (click)="toggle(0)">
         <i class="fa fa-caret-down arrow"></i>
       </button>
-      <ul class="dropdown-menu" role="menu">
+      <ul class="dropdown-menu" id="mc-submenu-0" [attr.aria-hidden]="openIndex !== 0" (click)="closeOnLink($event)">
         <li>
           <a routerLink="dati-attuali" title="stazione meteo via treo">Stazione Meteo Treo Bassa (500mt)</a></li>
         <li class="divider"></li>
@@ -14,9 +13,23 @@
           <a routerLink="dati-attuali/stazione-prato" title="stazione meteo località prato">Stazione Meteo Loc. Prato (587mt)&nbsp;</a></li>
         <li class="divider"></li>
         <li>
+          <a routerLink="/dati-attuali/cicerone" title="stazione meteo cicerone">Stazione Meteo Cicerone (915mt) <img
+            src="../../assets/img/new.gif"
+            alt="nuova sezione" class="img-new"
+            width="28" height="11"></a>
+        </li>
+        <li class="divider"></li>
+        <li>
+          <a routerLink="/dati-attuali/san-pancrazio" title="stazione meteo san pancrazio">Stazione Meteo San Pancrazio (680mt) <img
+            src="../../assets/img/new.gif"
+            alt="nuova sezione" class="img-new"
+            width="28" height="11"></a>
+        </li>
+        <li class="divider"></li>
+        <li>
           <a href="https://meteoregionelazio.it/rete/stazione.php?id=FR-035" target="_blank"
              rel="noreferrer"
-             title="stazione meteo campoli colle di sora" rel="noreferrer">Stazione Meteo Campoli Appennino Colle di Sora
+             title="stazione meteo campoli colle di sora">Stazione Meteo Campoli Appennino Colle di Sora
             (470mt)</a></li>
         <li class="divider"></li>
         <li><a href="https://temporeale.regione.lazio.it/aegis/data/data?elementId=18350"
@@ -64,13 +77,13 @@
     </div>
 
     <!-- Large button group -->
-    <div class="btn-group-vertical">
+    <div class="btn-group-vertical" [class.open]="openIndex === 1">
       <a type="button" class="btn btn-pulup" routerLink="riepilogo"
          title="Statistiche Complessive"><i class="fa fa-bar-chart mc-menu-icon" aria-hidden="true"></i><span class="mc-menu-label">Statistiche</span></a>
-      <button type="button" class="btn btn-puldown" aria-label="Apri sottomenu Statistiche" data-display="static" data-toggle="dropdown">
+      <button type="button" class="btn btn-puldown" aria-label="Apri sottomenu Statistiche" [attr.aria-expanded]="openIndex === 1" aria-controls="mc-submenu-1" (click)="toggle(1)">
         <i class="fa fa-caret-down arrow"></i>
       </button>
-      <ul class="dropdown-menu" role="menu">
+      <ul class="dropdown-menu" id="mc-submenu-1" [attr.aria-hidden]="openIndex !== 1" (click)="closeOnLink($event)">
         <li><a routerLink="riepilogo" title="statistiche stazione meteo treo">Storico Campoli Treo bassa (500mt)</a>
         </li>
         <li class="divider"></li>
@@ -138,13 +151,13 @@
 
 
     <!-- Large button group -->
-    <div class="btn-group-vertical">
+    <div class="btn-group-vertical" [class.open]="openIndex === 2">
       <a type="button" class="btn btn-pulup " [routerLink]="['/stazioni-meteo/generale']"
          title="Temperature Limitrofe"><i class="fa fa-sun-o mc-menu-icon" aria-hidden="true"></i><span class="mc-menu-label">Temperature</span></a>
-      <button type="button" class="btn btn-puldown" aria-label="Apri sottomenu Temperature" data-display="static" data-toggle="dropdown">
+      <button type="button" class="btn btn-puldown" aria-label="Apri sottomenu Temperature" [attr.aria-expanded]="openIndex === 2" aria-controls="mc-submenu-2" (click)="toggle(2)">
         <i class="fa fa-caret-down arrow"></i>
       </button>
-      <ul class="dropdown-menu" role="menu">
+      <ul class="dropdown-menu" id="mc-submenu-2" [attr.aria-hidden]="openIndex !== 2" (click)="closeOnLink($event)">
         <li><a [routerLink]="['/stazioni-meteo/generale']" title="temperature principali">Temperature Limitrofe</a></li>
         <li class="divider"></li>
         <li><a [routerLink]="['/stazioni-meteo/lazio']" title="stazioni meteo lazio">Temperature Lazio</a></li>
@@ -187,12 +200,12 @@
 
 
     <!-- Large button group -->
-    <div class="btn-group-vertical">
+    <div class="btn-group-vertical" [class.open]="openIndex === 3">
       <a type="button" class="btn btn-pulup " routerLink="previsioni" title="Previsioni Meteo"><i class="fa fa-cloud mc-menu-icon" aria-hidden="true"></i><span class="mc-menu-label">Previsioni</span></a>
-      <button type="button" class="btn btn-puldown " aria-label="Apri sottomenu Previsioni" data-display="static" data-toggle="dropdown">
+      <button type="button" class="btn btn-puldown " aria-label="Apri sottomenu Previsioni" [attr.aria-expanded]="openIndex === 3" aria-controls="mc-submenu-3" (click)="toggle(3)">
         <i class="fa fa-caret-down arrow"></i>
       </button>
-      <ul class="dropdown-menu" role="menu">
+      <ul class="dropdown-menu" id="mc-submenu-3" [attr.aria-hidden]="openIndex !== 3" (click)="closeOnLink($event)">
         <li><a routerLink="previsioni/indici-climatici" title="indici climatici teleconnessioni" >Teleconnessioni - Indici Climatici </a></li>
         <li class="divider"></li>
         <li><a href="https://www.lamma.toscana.it/modelli/atmo/mappe/atmosfera?model=mol01ecm"
@@ -239,12 +252,12 @@
     </div>
 
     <!-- Large button group -->
-    <div class="btn-group-vertical">
+    <div class="btn-group-vertical" [class.open]="openIndex === 4">
       <a type="button" class="btn btn-pulup " routerLink="webcam/montagna/lazio" title="WebCam"><i class="fa fa-video-camera mc-menu-icon" aria-hidden="true"></i><span class="mc-menu-label">WebCam</span></a>
-      <button type="button" class="btn btn-puldown " aria-label="Apri sottomenu WebCam" data-display="static" data-toggle="dropdown">
+      <button type="button" class="btn btn-puldown " aria-label="Apri sottomenu WebCam" [attr.aria-expanded]="openIndex === 4" aria-controls="mc-submenu-4" (click)="toggle(4)">
         <i class="fa fa-caret-down arrow"></i>
       </button>
-      <ul class="dropdown-menu" role="menu">
+      <ul class="dropdown-menu" id="mc-submenu-4" [attr.aria-hidden]="openIndex !== 4" (click)="closeOnLink($event)">
         <li><a routerLink="webcam/montagna/lazio" title="webcam montagna centro italia">WebCam Montagna Centro
           Italia </a></li>
         <li class="divider"></li>
@@ -262,12 +275,12 @@
     </div>
 
     <!-- Large button group -->
-    <div class="btn-group-vertical">
+    <div class="btn-group-vertical" [class.open]="openIndex === 5">
       <a type="button" class="btn btn-pulup " routerLink="satellite/generale" title="Satellite"><i class="fa fa-globe mc-menu-icon" aria-hidden="true"></i><span class="mc-menu-label">Satellite</span></a>
-      <button type="button" class="btn btn-puldown " aria-label="Apri sottomenu Satellite" data-display="static" data-toggle="dropdown">
+      <button type="button" class="btn btn-puldown " aria-label="Apri sottomenu Satellite" [attr.aria-expanded]="openIndex === 5" aria-controls="mc-submenu-5" (click)="toggle(5)">
         <i class="fa fa-caret-down arrow"></i>
       </button>
-      <ul class="dropdown-menu" role="menu">
+      <ul class="dropdown-menu" id="mc-submenu-5" [attr.aria-hidden]="openIndex !== 5" (click)="closeOnLink($event)">
         <li><a routerLink="satellite/generale" title="monitoraggio satelliti e radar generale">Satellite Generale</a>
         </li>
         <li class="divider"></li>
@@ -289,12 +302,12 @@
     </div>
 
     <!-- Large button group -->
-    <div class="btn-group-vertical">
+    <div class="btn-group-vertical" [class.open]="openIndex === 6">
       <a type="button" class="btn btn-pulup " routerLink="terremoti/italia" title="Terremoti"><i class="fa fa-bolt mc-menu-icon" aria-hidden="true"></i><span class="mc-menu-label">Terremoti</span></a>
-      <button type="button" class="btn btn-puldown" aria-label="Apri sottomenu Terremoti" data-display="static" data-toggle="dropdown">
+      <button type="button" class="btn btn-puldown" aria-label="Apri sottomenu Terremoti" [attr.aria-expanded]="openIndex === 6" aria-controls="mc-submenu-6" (click)="toggle(6)">
         <i class="fa fa-caret-down arrow"></i>
       </button>
-      <ul class="dropdown-menu" role="menu">
+      <ul class="dropdown-menu" id="mc-submenu-6" [attr.aria-hidden]="openIndex !== 6" (click)="closeOnLink($event)">
         <li><a routerLink="terremoti/italia" title="lista terremoti italia">Terremoti Italia</a></li>
         <li class="divider"></li>
         <li><a href="terremoti/mondo" title="mappa terremoti mondo">Terremoti Mondo</a></li>
@@ -304,13 +317,13 @@
     </div>
 
     <!-- Large button group -->
-    <div class="btn-group-vertical">
+    <div class="btn-group-vertical" [class.open]="openIndex === 7">
       <a type="button" class="btn btn-pulup " routerLink="info/articoli/meteo"
          title="Info & Curiosita"><i class="fa fa-lightbulb-o mc-menu-icon" aria-hidden="true"></i><span class="mc-menu-label">Curiosita</span></a>
-      <button type="button" class="btn btn-puldown " aria-label="Apri sottomenu Curiosita" data-display="static" data-toggle="dropdown">
+      <button type="button" class="btn btn-puldown " aria-label="Apri sottomenu Curiosita" [attr.aria-expanded]="openIndex === 7" aria-controls="mc-submenu-7" (click)="toggle(7)">
         <i class="fa fa-caret-down arrow"></i>
       </button>
-      <ul class="dropdown-menu" role="menu">
+      <ul class="dropdown-menu" id="mc-submenu-7" [attr.aria-hidden]="openIndex !== 7" (click)="closeOnLink($event)">
         <li><a routerLink="info/articoli/meteo" title="articoli meteo"> Articoli</a></li>
         <li class="divider"></li>
         <li><a routerLink="info/curiosita" title="curiosita meteo">Curiosita</a></li>
@@ -325,4 +338,3 @@
     </div>
   </div>
 </nav>
-

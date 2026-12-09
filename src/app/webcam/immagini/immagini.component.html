@@ -1,82 +1,120 @@
-<h1 class="header-macro-section">Immagini di Campoli Appennino</h1>
-<br>
-<h2 class="title-micro-section">Cliccare sulle immagini per ingrandirle</h2>
-<p class="center">Per le webcam in diretta consulta le <a href="/webcam/limitrofe">webcam della Valle di Comino e delle località limitrofe</a>.</p>
-<mat-spinner *ngIf="imageLoader" mode="indeterminate"></mat-spinner>
-<br>
-<div>
-  <div class="row">
-    <div class="col-md-4 col-xs-4 col-sm-4 col-lg-4">
-      <a (click)="openModal('/assets/img/dolina-neve-min.jpg')" class="thumbnail">
-        <p></p>
-        <img src="/assets/img/dolina-neve-min.jpg" alt="dolina campoli appennino"
-             class="image-gallery" width="100%" height="246"
-             (load)="imageLoader = false;" (error)="imageLoader = false;">
-      </a>
-    </div>
-    <div class="col-md-4 col-xs-4 col-sm-4 col-lg-4">
-      <a (click)="openModal('/assets/img/campoli-vallata.png')" class="thumbnail">
-        <p></p>
-        <img src="/assets/img/campoli-vallata.png" alt="campoli foto vallata" class="image-gallery" width="100%"
-             height="246">
-      </a>
-    </div>
-    <div class="col-md-4 col-xs-4 col-sm-4 col-lg-4">
-      <a (click)="openModal('/assets/img/campoli-appennino-verde.png')" class="thumbnail">
-        <p></p>
-        <img src="/assets/img/campoli-appennino-verde.png" alt="campoli appennino" class="image-gallery"
-             width="100%" height="246">
-      </a>
-    </div>
+<div class="mc-gallery">
+  <h1 class="header-macro-section">Immagini di Campoli Appennino</h1>
+  <p class="mc-gallery-intro">Paesaggi, nevicate e natura nel cuore dell’Appennino.</p>
+  <nav class="mc-gallery-nav mc-choice-group" aria-label="Sezioni della galleria fotografica">
+    <button type="button" class="mc-gallery-shortcut mc-gallery-panorami mc-choice-button" (click)="vaiAllaSezione('panorami')">
+      <svg class="mc-choice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 19 7-11 5 7 3-4 5 8H2z"/><circle cx="17" cy="5" r="2"/></svg>
+      <span class="mc-choice-label">Panorami di Campoli</span>
+      <small>7 fotografie</small>
+    </button>
+    <button type="button" class="mc-gallery-shortcut mc-gallery-neve mc-choice-button" (click)="vaiAllaSezione('neve')">
+      <svg class="mc-choice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3"/></svg>
+      <span class="mc-choice-label">Neve e inverno</span>
+      <small>4 fotografie</small>
+    </button>
+    <button type="button" class="mc-gallery-shortcut mc-gallery-lacerno mc-choice-button" (click)="vaiAllaSezione('lacerno')">
+      <svg class="mc-choice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6l3 7-3 4 2 7H2M22 3h-6l-3 7 3 4-2 7h8M12 15v7"/></svg>
+      <span class="mc-choice-label">Canyon del Lacerno</span>
+      <small>2 fotografie</small>
+    </button>
+  </nav>
+  <div class="mc-gallery-zoom-note">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>
+    <div><strong>ZOOM INTERATTIVO</strong><span>Seleziona una fotografia per ingrandirla</span></div>
   </div>
-  <br>
-  <br>
-  <div class="row">
-    <div class="col-md-4 col-xs-4 col-sm-4 col-lg-4">
-      <a (click)="openModal('/assets/img/albero-neve-2012.png')" class="thumbnail">
-        <p></p>
-        <img src="/assets/img/albero-neve-2012.png" alt="Neve 2012" class="image-gallery" width="100%"
-             height="246">
-      </a>
+  <a class="mc-gallery-webcam" href="/webcam/limitrofe">Webcam in diretta · Valle di Comino e località limitrofe <span aria-hidden="true">›</span></a>
+  <mat-spinner *ngIf="imageLoader" mode="indeterminate" aria-label="Caricamento fotografie"></mat-spinner>
+  <section class="mc-gallery-section" id="mc-gallery-panorami">
+    <h2 class="mc-gallery-section-title mc-section-title">Panorami di Campoli</h2>
+    <div class="mc-gallery-grid">
+      <figure class="mc-gallery-card">
+        <img decoding="async" src="/assets/img/campoli-vallata.png" alt="Campoli e la vallata" mcImageZoom="Campoli e la vallata" tabindex="0"
+             (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
+        <span class="mc-gallery-fallback">Fotografia non disponibile</span>
+        <figcaption>Campoli e la vallata</figcaption>
+      </figure>
+      <figure class="mc-gallery-card">
+        <img decoding="async" loading="lazy" src="/assets/img/campoli-appennino-verde.png" alt="Campoli Appennino nel verde" mcImageZoom="Campoli Appennino nel verde" tabindex="0"
+             (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
+        <span class="mc-gallery-fallback">Fotografia non disponibile</span>
+        <figcaption>Campoli Appennino nel verde</figcaption>
+      </figure>
+      <figure class="mc-gallery-card">
+        <img decoding="async" loading="lazy" src="/assets/img/campoli-appennini.png" alt="Vista sugli Appennini" mcImageZoom="Vista sugli Appennini" tabindex="0"
+             (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
+        <span class="mc-gallery-fallback">Fotografia non disponibile</span>
+        <figcaption>Vista sugli Appennini</figcaption>
+      </figure>
+      <figure class="mc-gallery-card">
+        <img decoding="async" loading="lazy" src="/assets/img/campoli-aerea-borgo.jpg" alt="Campoli e la dolina del Tomolo dall’alto" mcImageZoom="Campoli e la dolina del Tomolo dall’alto" tabindex="0"
+             (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
+        <span class="mc-gallery-fallback">Fotografia non disponibile</span>
+        <figcaption>Campoli e la dolina del Tomolo dall’alto · Foto: Marco Cirelli</figcaption>
+      </figure>
+      <figure class="mc-gallery-card">
+        <img decoding="async" loading="lazy" src="/assets/img/campoli-notturna.jpg" alt="Campoli di notte, la torre e la luna" mcImageZoom="Campoli di notte, la torre e la luna" tabindex="0"
+             (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
+        <span class="mc-gallery-fallback">Fotografia non disponibile</span>
+        <figcaption>Campoli di notte, la torre e la luna</figcaption>
+      </figure>
+      <figure class="mc-gallery-card">
+        <img decoding="async" loading="lazy" src="/assets/img/campoli-panorama-estivo.jpg" alt="Panorama di Campoli tra le montagne" mcImageZoom="Panorama di Campoli tra le montagne" tabindex="0"
+             (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
+        <span class="mc-gallery-fallback">Fotografia non disponibile</span>
+        <figcaption>Panorama di Campoli tra le montagne</figcaption>
+      </figure>
+      <figure class="mc-gallery-card">
+        <img decoding="async" loading="lazy" src="/assets/img/campoli-big-bench.jpg" alt="Panchina gigante e panorama sulla vallata" mcImageZoom="Panchina gigante e panorama sulla vallata" tabindex="0"
+             (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
+        <span class="mc-gallery-fallback">Fotografia non disponibile</span>
+        <figcaption>Panchina gigante e panorama sulla vallata</figcaption>
+      </figure>
     </div>
-    <div class="col-md-4 col-xs-4 col-sm-4 col-lg-4">
-      <a (click)="openModal('/assets/img/campoli-appennini.png')" class="thumbnail">
-        <p></p>
-        <img src="/assets/img/campoli-appennini.png" alt="Campoli vista appennini"
-             class="image-gallery" width="100%" height="246">
-      </a>
+  </section>
+  <section class="mc-gallery-section" id="mc-gallery-neve">
+    <h2 class="mc-gallery-section-title mc-section-title">Neve e inverno</h2>
+    <div class="mc-gallery-grid">
+      <figure class="mc-gallery-card">
+        <img decoding="async" loading="lazy" src="/assets/img/dolina-neve-min.jpg" alt="La dolina innevata" mcImageZoom="La dolina innevata" tabindex="0"
+             (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
+        <span class="mc-gallery-fallback">Fotografia non disponibile</span>
+        <figcaption>La dolina innevata</figcaption>
+      </figure>
+      <figure class="mc-gallery-card">
+        <img decoding="async" loading="lazy" src="/assets/img/albero-neve-2012.png" alt="Neve del 2012" mcImageZoom="Neve del 2012" tabindex="0"
+             (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
+        <span class="mc-gallery-fallback">Fotografia non disponibile</span>
+        <figcaption>Neve del 2012</figcaption>
+      </figure>
+      <figure class="mc-gallery-card">
+        <img decoding="async" loading="lazy" src="/assets/img/campoli-innevata.png" alt="Campoli innevata" mcImageZoom="Campoli innevata" tabindex="0"
+             (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
+        <span class="mc-gallery-fallback">Fotografia non disponibile</span>
+        <figcaption>Campoli innevata</figcaption>
+      </figure>
+      <figure class="mc-gallery-card">
+        <img decoding="async" loading="lazy" src="/assets/img/rifugio-innevato.webp" alt="Rifugio innevato" mcImageZoom="Rifugio innevato" tabindex="0"
+             (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
+        <span class="mc-gallery-fallback">Fotografia non disponibile</span>
+        <figcaption>Rifugio innevato</figcaption>
+      </figure>
     </div>
-    <div class="col-md-4 col-xs-4 col-sm-4 col-lg-4">
-      <a (click)="openModal('/assets/img/lacerno.png')" class="thumbnail">
-        <p></p>
-        <img src="/assets/img/lacerno.png" alt="Canyon Lacerno Campoli" class="image-gallery" width="100%"
-             height="246">
-      </a>
+  </section>
+  <section class="mc-gallery-section" id="mc-gallery-lacerno">
+    <h2 class="mc-gallery-section-title mc-section-title">Canyon del Lacerno</h2>
+    <div class="mc-gallery-grid">
+      <figure class="mc-gallery-card">
+        <img decoding="async" loading="lazy" src="/assets/img/lacerno.png" alt="Canyon del Lacerno" mcImageZoom="Canyon del Lacerno" tabindex="0"
+             (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
+        <span class="mc-gallery-fallback">Fotografia non disponibile</span>
+        <figcaption>Canyon del Lacerno</figcaption>
+      </figure>
+      <figure class="mc-gallery-card">
+        <img decoding="async" loading="lazy" src="/assets/img/cascata-lacerno.png" alt="Cascata del Lacerno" mcImageZoom="Cascata del Lacerno" tabindex="0"
+             (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
+        <span class="mc-gallery-fallback">Fotografia non disponibile</span>
+        <figcaption>Cascata del Lacerno</figcaption>
+      </figure>
     </div>
-  </div>
-  <br>
-  <br>
-  <div class="row">
-    <div class="col-md-4 col-xs-4 col-sm-4 col-lg-4">
-      <a (click)="openModal('/assets/img/dolina-alto-min.jpg')" class="thumbnail">
-        <p></p>
-        <img src="/assets/img/dolina-alto-min.jpg" alt="Dolina campoli dall'alto"
-             class="image-gallery" width="100%" height="246">
-      </a>
-    </div>
-    <div class="col-md-4 col-xs-4 col-sm-4 col-lg-4">
-      <a (click)="openModal('/assets/img/campoli-innevata.png')" class="thumbnail">
-        <p></p>
-        <img src="/assets/img/campoli-innevata.png" alt="Campoli Innevata" class="image-gallery" width="100%"
-             height="246">
-      </a>
-    </div>
-    <div class="col-md-4 col-xs-4 col-sm-4 col-lg-4">
-      <a (click)="openModal('/assets/img/cascata-lacerno.png')" class="thumbnail">
-        <p></p>
-        <img src="/assets/img/cascata-lacerno.png" alt="Cascata Lacerno Campoli"
-             class="image-gallery" width="100%" height="246">
-      </a>
-    </div>
-  </div>
+  </section>
 </div>

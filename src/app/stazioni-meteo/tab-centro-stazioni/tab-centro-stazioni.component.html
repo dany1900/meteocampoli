@@ -1,45 +1,45 @@
 <br>
-<mat-tab-group [selectedIndex]="id" (selectedIndexChange)="tabSelectionChanged($event)">
+<mat-tab-group animationDuration="0ms" [selectedIndex]="id" (selectedIndexChange)="tabSelectionChanged($event)">
   <mat-tab label="LAZIO">
     <br>
     <ng-template matTabContent>
       <br>
-      <stazioni-lazio></stazioni-lazio>
+      <ng-container mcStazioniRegional="stazioni-lazio"></ng-container>
     </ng-template>
   </mat-tab>
   <mat-tab label="ABRUZZO">
     <br>
     <ng-template matTabContent>
       <br>
-      <stazioni-abruzzo></stazioni-abruzzo>
+      <ng-container mcStazioniRegional="stazioni-abruzzo"></ng-container>
     </ng-template>
   </mat-tab>
   <mat-tab label="MOLISE">
     <br>
     <ng-template matTabContent>
       <br>
-      <stazioni-molise></stazioni-molise>
+      <ng-container mcStazioniRegional="stazioni-molise"></ng-container>
     </ng-template>
   </mat-tab>
   <mat-tab label="UMBRIA">
     <br>
     <ng-template matTabContent>
       <br>
-      <stazioni-umbria></stazioni-umbria>
+      <ng-container mcStazioniRegional="stazioni-umbria"></ng-container>
     </ng-template>
   </mat-tab>
   <mat-tab label="MARCHE">
     <br>
     <ng-template matTabContent>
       <br>
-      <stazioni-marche></stazioni-marche>
+      <ng-container mcStazioniRegional="stazioni-marche"></ng-container>
     </ng-template>
   </mat-tab>
   <mat-tab label="TOSCANA">
     <br>
     <ng-template matTabContent>
       <br>
-      <stazioni-toscana></stazioni-toscana>
+      <ng-container mcStazioniRegional="stazioni-toscana"></ng-container>
     </ng-template>
   </mat-tab>
 </mat-tab-group>

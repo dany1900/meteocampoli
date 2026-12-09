@@ -1,15 +1,17 @@
+<mc-stations-live-theme></mc-stations-live-theme>
+<mc-stazioni-network-theme></mc-stazioni-network-theme>
 <section class="mc-navigation-panel mc-network-dashboard">
   <h1 class="header-macro-section" data-navigation-label="METEO CAMPOLI / RETE STAZIONI METEO">
     {{ utility.titleMatTab }}
   </h1>
 <!--  <p class="mc-navigation-help">Clicca sul nome delle stazioni per accedere ai dati completi</p>-->
 
-  <mat-tab-group class="mc-navigation-tabs mc-network-tabs"
+  <mat-tab-group animationDuration="0ms" class="mc-navigation-tabs mc-network-tabs"
                  [selectedIndex]="id"
                  (selectedIndexChange)="tabSelectionChanged($event)">
     <mat-tab label="GENERALI">
       <ng-template matTabContent>
-        <stazioni-generali></stazioni-generali>
+        <ng-container mcStazioniRegional="stazioni-generali"></ng-container>
       </ng-template>
     </mat-tab>
 

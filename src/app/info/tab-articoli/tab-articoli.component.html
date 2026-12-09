@@ -1,6 +1,6 @@
-<section class="mc-info-section mc-articles-section">
-  <h2 class="mc-info-heading">Articoli e approfondimenti</h2>
-  <mat-tab-group class="mc-navigation-tabs mc-article-tabs" [selectedIndex]="id"
+<section class="mc-info-section mc-articles-section mc-panel">
+  <h2 class="mc-info-heading mc-panel-title">Articoli e approfondimenti</h2>
+  <mat-tab-group animationDuration="0ms" class="mc-navigation-tabs mc-article-tabs" [selectedIndex]="id"
                  (selectedIndexChange)="tabSelectionChanged($event)">
     <mat-tab label="METEO">
       <ng-template matTabContent><articoli-meteo></articoli-meteo></ng-template>

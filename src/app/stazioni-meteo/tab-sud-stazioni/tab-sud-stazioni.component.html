@@ -1,31 +1,31 @@
 <br>
-<mat-tab-group [selectedIndex]="id" (selectedIndexChange)="tabSelectionChanged($event)">
+<mat-tab-group animationDuration="0ms" [selectedIndex]="id" (selectedIndexChange)="tabSelectionChanged($event)">
   <mat-tab label="CAMPANIA">
     <br>
     <ng-template matTabContent>
       <br>
-      <stazioni-campania></stazioni-campania>
+      <ng-container mcStazioniRegional="stazioni-campania"></ng-container>
     </ng-template>
   </mat-tab>
   <mat-tab label="CALABRIA">
     <br>
     <ng-template matTabContent>
       <br>
-      <stazioni-calabria></stazioni-calabria>
+      <ng-container mcStazioniRegional="stazioni-calabria"></ng-container>
     </ng-template>
   </mat-tab>
   <mat-tab label="PUGLIA">
     <br>
     <ng-template matTabContent>
       <br>
-      <stazioni-puglia></stazioni-puglia>
+      <ng-container mcStazioniRegional="stazioni-puglia"></ng-container>
     </ng-template>
   </mat-tab>
   <mat-tab label="BASILICATA">
     <br>
     <ng-template matTabContent>
       <br>
-      <stazioni-basilicata></stazioni-basilicata>
+      <ng-container mcStazioniRegional="stazioni-basilicata"></ng-container>
     </ng-template>
   </mat-tab>
 </mat-tab-group>

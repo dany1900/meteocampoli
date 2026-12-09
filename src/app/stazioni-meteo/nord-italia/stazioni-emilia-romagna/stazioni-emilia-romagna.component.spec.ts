@@ -8,7 +8,7 @@ describe('MoliseComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [StazioniEmiliaRomagnaComponent]
+      imports: [StazioniEmiliaRomagnaComponent]
     })
       .compileComponents();
   }));

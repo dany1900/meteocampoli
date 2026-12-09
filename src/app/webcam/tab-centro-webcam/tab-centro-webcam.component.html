@@ -1,45 +1,45 @@
 <br>
-<mat-tab-group [selectedIndex]="id" (selectedIndexChange)="tabSelectionChanged($event)">
+<mat-tab-group animationDuration="0ms" [selectedIndex]="id" (selectedIndexChange)="tabSelectionChanged($event)">
   <mat-tab label="LAZIO">
     <br>
     <ng-template matTabContent>
       <br>
-      <webcam-lazio></webcam-lazio>
+      <ng-container mcWebcamRegional="webcam-lazio"></ng-container>
     </ng-template>
   </mat-tab>
   <mat-tab label="ABRUZZO">
     <br>
     <ng-template matTabContent>
       <br>
-      <webcam-abruzzo></webcam-abruzzo>
+      <ng-container mcWebcamRegional="webcam-abruzzo"></ng-container>
     </ng-template>
   </mat-tab>
   <mat-tab label="MOLISE">
     <br>
     <ng-template matTabContent>
       <br>
-      <webcam-molise></webcam-molise>
+      <ng-container mcWebcamRegional="webcam-molise"></ng-container>
     </ng-template>
   </mat-tab>
   <mat-tab label="UMBRIA">
     <br>
     <ng-template matTabContent>
       <br>
-      <webcam-umbria></webcam-umbria>
+      <ng-container mcWebcamRegional="webcam-umbria"></ng-container>
     </ng-template>
   </mat-tab>
   <mat-tab label="MARCHE">
     <br>
     <ng-template matTabContent>
       <br>
-      <webcam-marche></webcam-marche>
+      <ng-container mcWebcamRegional="webcam-marche"></ng-container>
     </ng-template>
   </mat-tab>
   <mat-tab label="TOSCANA">
     <br>
     <ng-template matTabContent>
       <br>
-      <webcam-toscana></webcam-toscana>
+      <ng-container mcWebcamRegional="webcam-toscana"></ng-container>
     </ng-template>
   </mat-tab>
 </mat-tab-group>

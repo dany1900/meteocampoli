@@ -8,6 +8,14 @@
 
   <base href="/">
 
+  <link rel="preconnect" href="https://www.rainews.it">
+  <!-- v9.39: discover the first panoramic image before Angular starts. -->
+  <link rel="preload" as="image"
+        imagesrcset="/assets/img/campoli-verde-min-slider-v95-v936-760.webp 760w, /assets/img/campoli-verde-min-slider-v95-v937-950.webp 950w"
+        imagesizes="(max-width: 1025px) and (orientation: portrait) 1100px, (min-width: 1001px) and (max-width: 4999px) and (orientation: landscape) 760px, 1100px"
+        fetchpriority="high">
+
+
   <meta
     name="viewport"
     content="width=device-width, initial-scale=1"
@@ -15,10 +23,10 @@
 
   <meta
     name="description"
-    content="Tutte le stazioni locali e del centro Italia visualizzabili con comodi script. Completo di Mappe, Radar, WebCam e Previsioni. Il miglior sito meteo di monitoraggio."
+    content="Meteo in tempo reale con temperature, pioggia, vento, webcam, radar, radiosondaggi e previsioni. Monitora il meteo locale e nazionale."
   >
 
-  <title>Meteo Campoli - Monitoraggio Meteo</title>
+  <title>Meteo Campoli - Webcam, Dati Live e Previsioni</title>
 
   <meta
     property="og:locale"
@@ -27,12 +35,12 @@
 
   <meta
     property="og:title"
-    content="Meteo Campoli - Monitoraggio Meteo"
+    content="Meteo Campoli - Webcam, Dati Live e Previsioni"
   >
 
   <meta
     property="og:description"
-    content="Tutte le stazioni locali e del centro Italia visualizzabili con comodi script. Completo di Mappe, Radar, WebCam e Previsioni. Il miglior sito meteo di monitoraggio."
+    content="Meteo in tempo reale con temperature, pioggia, vento, webcam, radar, radiosondaggi e previsioni. Monitora il meteo locale e nazionale."
   >
 
   <meta
@@ -50,15 +58,36 @@
     content="1frZgR33vxPhT8_2Gpa6kRw2Y5WjtutFscEt0KhLjzM"
   >
 
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+
   <link
     rel="apple-touch-icon"
-    href="favicon.ico"
+    href="/favicon.ico"
   >
+
+  <link rel="preload" href="/assets/fonts/fontawesome-webfont-v470.woff2" as="font" type="font/woff2" crossorigin="anonymous">
 
   <link
     rel="stylesheet"
-    href="assets/css/font-awesome.css"
+    href="/assets/css/font-awesome-v95.css"
   >
+
+  <!-- Google Consent Mode v2: default before Google tags -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      window.dataLayer.push(arguments);
+    }
+
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_personalization: 'denied',
+      ad_user_data: 'denied',
+      analytics_storage: 'denied',
+      wait_for_update: 500
+    });
+  </script>
 
   <!-- Google AdSense -->
   <script
@@ -104,12 +133,6 @@
   </script>
 
   <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-
     gtag('js', new Date());
 
     gtag('config', 'G-831QTRM97E');
@@ -125,6 +148,17 @@
     content="#1976d2"
   >
 
+
+
+  <!-- Desktop: conserva la scala del sito senza ridimensionare il documento
+       o intervenire sui contenitori pubblicitari automatici di Google. -->
+  <style>
+    @media screen and (min-width: 1001px) and (max-width: 4999px) and (orientation: landscape) {
+      html:root { zoom: 1 !important; }
+      body > app-root { display: block; zoom: .7 !important; }
+      body > .cdk-overlay-container { zoom: .7 !important; }
+    }
+  </style>
 </head>
 
 <body class="mat-typography google-anno-skip">
@@ -132,104 +166,14 @@
 <app-root></app-root>
 
 <noscript>
-  Please enable JavaScript to continue using this application.
+  Abilita JavaScript per consultare i dati meteorologici di Meteo Campoli.
 </noscript>
 
 
-<script>
-  (function () {
-
-    function fixGoogleAnchorAd() {
-
-      const ads = document.querySelectorAll(
-        'ins.adsbygoogle[data-anchor-status="displayed"]'
-      );
-
-      ads.forEach(function (ad) {
-
-        ad.style.setProperty('position', 'fixed', 'important');
-        ad.style.setProperty('bottom', '0', 'important');
-        ad.style.setProperty('top', 'auto', 'important');
-
-        ad.style.setProperty('left', '0', 'important');
-        ad.style.setProperty('right', '0', 'important');
-
-        ad.style.setProperty('width', '100%', 'important');
-        ad.style.setProperty('max-width', 'none', 'important');
-
-        ad.style.setProperty('margin', '0', 'important');
-        ad.style.setProperty('padding', '0', 'important');
-
-        ad.style.setProperty('transform', 'none', 'important');
-        ad.style.setProperty('display', 'block', 'important');
-
-        ad.style.setProperty('background', '#fff', 'important');
-        ad.style.setProperty('border-radius', '0', 'important');
-        ad.style.setProperty('box-sizing', 'border-box', 'important');
 
 
-        const host = ad.querySelector('[id$="_host"]');
-
-        if (host) {
-
-          host.style.setProperty('position', 'absolute', 'important');
-
-          host.style.setProperty('left', '50%', 'important');
-          host.style.setProperty('right', 'auto', 'important');
-
-          host.style.setProperty(
-            'transform',
-            'translateX(-50%)',
-            'important'
-          );
-
-          host.style.setProperty('margin', '0', 'important');
-        }
 
 
-        const grip = ad.querySelector('.grippy-host');
-
-        if (grip) {
-
-          grip.style.setProperty('position', 'absolute', 'important');
-
-          grip.style.setProperty('left', '50%', 'important');
-          grip.style.setProperty('right', 'auto', 'important');
-
-          grip.style.setProperty(
-            'transform',
-            'translateX(-50%)',
-            'important'
-          );
-        }
-
-      });
-
-    }
-
-
-    window.addEventListener('load', function () {
-
-      fixGoogleAnchorAd();
-
-      setTimeout(fixGoogleAnchorAd, 1000);
-      setTimeout(fixGoogleAnchorAd, 3000);
-
-    });
-
-
-    const observer = new MutationObserver(function () {
-      fixGoogleAnchorAd();
-    });
-
-    observer.observe(document.documentElement, {
-      childList: true,
-      subtree: true,
-      attributes: true
-    });
-
-  })();
-</script>
 
 </body>
 

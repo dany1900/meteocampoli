@@ -1,6 +1,11 @@
+import {InfoRouteThemeComponent} from '../shared/meteo-ui/route-themes/info-route-theme.component';
+import {ArticleRouteThemeComponent} from '../shared/meteo-ui/route-themes/article-route-theme.component';
+import {MatSortModule} from '@angular/material/sort';
+import {MatTableModule} from '@angular/material/table';
+import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
+import {MatTabsModule} from '@angular/material/tabs';
 import {NgModule} from '@angular/core';
 import {InfoRoutingModule} from './info.routing.module';
-import {SharedModule} from '../shared/shared.module';
 import {TabInfoComponent} from './tab-info/tab-info.component';
 import {CuriositaComponent} from './curiosita/curiosita.component';
 import {ArticoliComponent} from './articoli/articoli.component';
@@ -27,25 +32,24 @@ import {HttpClientModule} from '@angular/common/http';
 import {ReactiveFormsModule} from '@angular/forms';
 import {MatDatepickerModule} from '@angular/material/datepicker';
 import {MatFormFieldModule} from '@angular/material/form-field';
-import {MatSelectModule} from '@angular/material/select';
 import {MatInputModule} from '@angular/material/input';
 import {MatNativeDateModule} from '@angular/material/core';
-import {MatGridListModule} from '@angular/material/grid-list';
 import {MatCardModule} from '@angular/material/card';
 
 
 @NgModule({
-  imports: [
+  imports: [InfoRouteThemeComponent, ArticleRouteThemeComponent, 
     InfoRoutingModule,
-    SharedModule,
+    MatTabsModule,
+    MatProgressSpinnerModule,
+    MatTableModule,
+    MatSortModule,
     CommonModule,
     AdsenseModule,
     MatDatepickerModule,
     MatFormFieldModule,
-    MatSelectModule,
     MatInputModule,
     MatNativeDateModule,
-    MatGridListModule,
     ReactiveFormsModule,
     MatCardModule,
     HttpClientModule

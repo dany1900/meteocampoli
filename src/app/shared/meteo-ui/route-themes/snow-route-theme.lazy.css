@@ -1,0 +1,84 @@
+
+html body .mc-navigation-panel.mc-snow-dashboard {
+  --nm-text:#e4f3fc; --nm-panel:#203d54; --nm-line:#648da7; --nm-accent:#9ce4ff;
+  display:block !important; width:98% !important; max-width:1440px !important;
+  min-width:0; box-sizing:border-box; margin:18px auto 36px !important; padding:8px !important;
+  color:var(--nm-text); background:linear-gradient(165deg,#203d54,#14283d 40%,#102337) !important;
+  border:1px solid var(--nm-line) !important; border-top:2px solid #83d9ff !important;
+  border-radius:12px !important; box-shadow:0 5px 15px #00142840 !important;
+}
+
+html body .mc-snow-dashboard > .header-macro-section {
+  width:100% !important; max-width:none !important; margin:0 !important;
+  box-sizing:border-box; padding:14px 8px !important; box-shadow:none !important;
+}
+
+html body .mc-snow-dashboard > .nm-page {width:100% !important; max-width:none !important; margin:0 !important; min-width:0; box-sizing:border-box;}
+
+@media (max-width:1025px) and (orientation:portrait) {
+html body .mc-navigation-panel.mc-snow-dashboard {padding:5px !important;}
+}
+
+@media (max-width:600px) {
+html body .mc-navigation-panel.mc-snow-dashboard {padding:4px !important;margin:12px auto 24px !important;}
+}
+
+html body .mc-navigation-panel.mc-snow-dashboard .nm-stat:first-child strong {
+  color:var(--mc-focus-gold)!important;font-weight:700!important;
+}
+
+html body .mc-snow-dashboard.mc-snow-dashboard .nm-title {
+  color:#f6fbff !important;font-weight:700 !important;text-shadow:none !important;
+}
+
+html body .mc-snow-dashboard.mc-snow-dashboard .nm-stat strong {color:#f6fbff !important;font-weight:700 !important;}
+
+html body .mc-snow-dashboard.mc-snow-dashboard .nm-stat:first-child strong {color:#ffe1a0 !important;}
+
+html body .mc-snow-dashboard.mc-snow-dashboard .nm-stat:nth-child(2) strong {color:#c8fff0 !important;}
+
+html body .mc-snow-dashboard.mc-snow-dashboard .nm-stat:nth-child(3) strong {color:#d8c6ff !important;}
+
+@media (max-width: 1025px) and (orientation: portrait) {
+
+  html body .mc-snow-dashboard .nm-page :is(.nm-intro p,.nm-info,.nm-warning) {font-size:var(--mc-mobile-body)!important;}
+
+  html body .mc-snow-dashboard .nm-page .nm-title {font-size:var(--mc-mobile-section)!important;}
+
+  html body .mc-snow-dashboard .nm-page :is(.nm-controls-main label,.nm-check) {font-size:var(--mc-mobile-label)!important;}
+
+  html body .mc-snow-dashboard .nm-page .nm-controls-main :is(input,select) {font-size:var(--mc-mobile-input)!important;min-height:var(--mc-mobile-touch);}
+
+  html body .mc-snow-dashboard .nm-page .nm-stat strong:not(.nm-stat-date) {font-size:var(--mc-mobile-value)!important;}
+
+}
+
+html body .mc-snow-dashboard .nm-page .nm-panel {
+  background:var(--mc-steel-panel) !important;
+  border-color:var(--mc-steel-line) !important;
+  box-shadow:var(--mc-steel-glow) !important;
+}
+
+html body .mc-snow-dashboard .nm-page .nm-stat {
+  background:var(--mc-steel-summary) !important;
+  border-color:var(--mc-steel-line) !important;
+  box-shadow:var(--mc-steel-glow) !important;
+}
+
+html body .mc-snow-dashboard.mc-snow-dashboard .nm-page .nm-tabs .nm-tab.nm-tab-active {
+  background:linear-gradient(145deg,#17617b,#103c55)!important;
+  border-color:#63eaff!important;color:#f0fdff!important;
+  box-shadow:inset 0 -3px 0 #63eaff,0 0 6px #63eaff55!important;
+}
+
+@media (max-width:1025px) and (orientation:portrait) {
+
+  html body .mc-snow-dashboard .nm-page .nm-tabs .nm-tab {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;}
+
+  html body .mc-snow-dashboard .nm-page .nm-tab-count {font-size:clamp(21px,4vw,36px)!important;color:#c9f3ff!important;}
+
+  html body .mc-snow-dashboard .nm-page .nm-stat .nm-stat-date {font-size:clamp(16px,2.8vw,28px)!important;white-space:nowrap;}
+
+  
+
+}

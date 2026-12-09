@@ -8,7 +8,7 @@ describe('SudItaliaComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [WebcamCampaniaComponent]
+      imports: [WebcamCampaniaComponent]
     })
       .compileComponents();
   }));

@@ -9,22 +9,19 @@ img[mcImageZoom]:focus-visible { outline: 2px solid #80dfff; outline-offset: 3px
 .mc-sat-hero h2 { font-size: 34px; font-weight: 700; margin: 0 0 10px; }
 .mc-sat-hero p { margin: 8px 0; line-height: 1.5; }
 .mc-sat-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 20px; margin-top: 20px; }
-.mc-sat-toolbar button,.mc-sat-nav button { font: inherit; font-weight: 700; border: 1px solid #aacadd; background: #f2f9fd; color: #175277; border-radius: 8px; padding: 12px 18px; cursor: pointer; }
+.mc-sat-toolbar button { font: inherit; font-weight: 700; border: 1px solid #aacadd; background: #f2f9fd; color: #175277; border-radius: 8px; padding: 12px 18px; cursor: pointer; }
 .mc-sat-toolbar label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
 .mc-sat-toolbar input { width: 20px; height: 20px; }
 .mc-sat-small { font-size: 16px; line-height: 1.5; }
-.mc-sat-nav { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; margin: 20px 0; }
-.mc-sat-nav button { min-height: 58px; font-size: 17px; white-space: normal; }
-.mc-sat-nav button:hover,.mc-sat-toolbar button:hover { background: #dceffa; }
-.mc-sat-nav button:focus-visible,.mc-sat-toolbar button:focus-visible,.mc-sat-source-link:focus-visible { outline: 3px solid #e8a447; outline-offset: 3px; }
+.mc-sat-toolbar button:hover { background: #dceffa; }
+.mc-sat-toolbar button:focus-visible,
+.mc-sat-source-link:focus-visible { outline: 3px solid #e8a447; outline-offset: 3px; }
 .mc-sat-note { display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center; margin: 18px 0; }
 .mc-sat-note svg { width: 24px; height: 24px; flex-shrink: 0; }
 .mc-sat-section { border: 1px solid #b9d1e0; border-radius: 12px; padding: 20px; margin: 24px 0; background: #f6fafd; scroll-margin-top: 100px; }
-.mc-sat-section-title { color: #185c7e; font-size: 28px; font-weight: 700; margin: 0 0 10px; text-align: center; }
 .mc-sat-intro { margin: 0 0 18px; text-align: center; line-height: 1.5; }
 .mc-sat-card { background: white; border: 1px solid #c8dce8; border-radius: 9px; padding: 12px; margin: 16px auto; text-align: center; min-width: 0; }
 .mc-sat-card satellite { display: block; width: 100%; }
-.mc-sat-card-title { margin: 5px 0 12px; font-size: 23px; font-weight: 700; color: #234b65; }
 .mc-sat-interactive { display: block; width: 100%; height: 560px; border: 0; box-sizing: border-box; }
 .mc-sat-footer { font-size: 16px; color: #496376; padding: 12px 4px 2px; overflow-wrap: anywhere; }
 .mc-sat-source-link { display: block; text-align: center; padding: 14px; margin: 12px 0; color: #195e8a; background: #e7f3fa; border: 1px solid #b7d6e8; border-radius: 8px; font-weight: 700; text-decoration: none; }
@@ -34,21 +31,15 @@ img[mcImageZoom]:focus-visible { outline: 2px solid #80dfff; outline-offset: 3px
   .mc-sat-v2 { width: 96%; font-size: 22px; }
   .mc-sat-hero { padding: 20px 12px; }
   .mc-sat-hero h2 { font-size: 32px; }
-  .mc-sat-nav { grid-template-columns: repeat(4,minmax(0,1fr)); }
-  .mc-sat-nav button { font-size: 19px; min-height: 64px; padding: 10px 6px; }
   .mc-sat-section { padding: 12px; }
-  .mc-sat-section-title { font-size: 28px; }
   .mc-sat-card { padding: 6px; }
-  .mc-sat-card-title { font-size: 24px; }
   .mc-sat-interactive { height: 520px; }
   .mc-sat-footer,.mc-sat-small { font-size: 18px; }
   .mc-sat-sources { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 600px) {
   .mc-sat-v2 { font-size: 17px; }
-  .mc-sat-hero h2,.mc-sat-section-title { font-size: 23px; }
-  .mc-sat-card-title { font-size: 19px; }
-  .mc-sat-nav button { font-size: 15px; }
+  .mc-sat-hero h2 { font-size: 23px; }
   .mc-sat-interactive { height: 400px; }
   .mc-sat-footer,.mc-sat-small { font-size: 15px; }
 }
@@ -62,12 +53,6 @@ img[mcImageZoom]:focus-visible { outline: 2px solid #80dfff; outline-offset: 3px
   background: transparent;
   box-shadow: none;
 }
-.mc-sat-v2 .mc-sat-nav {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  margin: 0;
-}
 .mc-sat-v2 .mc-sat-shortcut-satellite { --accent: #70dcff; }
 .mc-sat-v2 .mc-sat-shortcut-fulmini { --accent: #ffd36b; }
 .mc-sat-v2 .mc-sat-shortcut-cumulate { --accent: #74a9ff; }
@@ -75,108 +60,11 @@ img[mcImageZoom]:focus-visible { outline: 2px solid #80dfff; outline-offset: 3px
 .mc-sat-v2 .mc-sat-shortcut-temperature { --accent: #ffad85; }
 .mc-sat-v2 .mc-sat-shortcut-vento { --accent: #a1e8e8; }
 .mc-sat-v2 .mc-sat-shortcut-sinottica { --accent: #c4b5ff; }
-.mc-sat-v2 .mc-sat-nav button.mc-sat-shortcut {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  box-sizing: border-box;
-  min-width: 0;
-  min-height: 132px !important;
-  padding: 14px 6px 12px;
-  border: 1px solid var(--accent);
-  border-bottom: 4px solid var(--accent);
-  border-radius: 16px;
-  background: linear-gradient(155deg, #102735, #091b29);
-  color: #f3fbff;
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1.18;
-  text-align: center;
-  text-transform: uppercase;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  box-shadow: 0 5px 13px #06152166, inset 0 1px 0 #ffffff12;
-  cursor: pointer;
-  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
-}
-.mc-sat-v2 .mc-sat-nav button:nth-child(7):last-child { grid-column: span 2; }
-.mc-sat-v2 .mc-sat-nav button:nth-child(5):nth-last-child(2),
-.mc-sat-v2 .mc-sat-nav button:nth-child(6):last-child { grid-column: span 2; }
-.mc-sat-v2 .mc-sat-shortcut-icon {
-  display: block;
-  width: 42px;
-  height: 42px;
-  padding: 7px;
-  box-sizing: content-box;
-  border-radius: 50%;
-  background: #ffffff0b;
-  color: var(--accent);
-  filter: drop-shadow(0 0 5px #ffffff18);
-  flex-shrink: 0;
-}
-.mc-sat-v2 .mc-sat-shortcut-label { display: block; min-width: 0; max-width: 100%; }
-.mc-sat-v2 .mc-sat-nav button.mc-sat-shortcut:hover,
-.mc-sat-v2 .mc-sat-nav button.mc-sat-shortcut:focus-visible {
-  background: #203d4b;
-  color: var(--accent);
-  box-shadow: 0 0 14px var(--accent);
-  transform: translateY(-2px);
-}
-.mc-sat-v2 .mc-sat-nav button.mc-sat-shortcut:active { transform: translateY(1px); }
 .mc-sat-v2 .mc-sat-note { margin: 10px 0 16px; }
-@media (max-width: 1025px) and (orientation: portrait) {
-  .mc-sat-v2 .mc-sat-nav { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 9px; }
-  .mc-sat-v2 .mc-sat-nav button.mc-sat-shortcut { min-height: 132px !important; font-size: 18px; padding: 10px 4px; }
-}
-@media (max-width: 600px) {
-  .mc-sat-v2 .mc-sat-nav { gap: 5px; }
-  .mc-sat-v2 .mc-sat-nav button.mc-sat-shortcut {
-    min-height: 98px !important;
-    font-size: clamp(10px, 2.7vw, 15px);
-    padding: 8px 2px;
-    gap: 5px;
-    border-radius: 11px;
-  }
-  .mc-sat-v2 .mc-sat-shortcut-icon { width: 27px; height: 27px; padding: 4px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .mc-sat-v2 .mc-sat-nav button.mc-sat-shortcut { transition: none; transform: none; }
-}
 
 
 /* V2.6 - Mobile Premium: solo portrait, nessuna modifica alle mappe. */
 @media (max-width: 1025px) and (orientation: portrait) {
-  .mc-sat-v2 .mc-sat-nav {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 9px;
-  }
-  .mc-sat-v2 .mc-sat-nav button.mc-sat-shortcut {
-    min-height: 158px !important;
-    padding: 12px 4px !important;
-    gap: 10px;
-    font-size: 24px !important;
-    font-weight: 700;
-    line-height: 1.16;
-  }
-  .mc-sat-v2 .mc-sat-shortcut-label {
-    font-size: inherit !important;
-    line-height: inherit;
-    white-space: normal !important;
-    overflow-wrap: anywhere;
-    text-wrap: balance;
-  }
-  .mc-sat-v2 .mc-sat-shortcut-icon {
-    width: 52px !important;
-    height: 52px !important;
-    padding: 8px;
-  }
-  .mc-sat-v2 .mc-sat-section-title {
-    font-size: 30px !important;
-    line-height: 1.25;
-  }
   .mc-sat-v2 .mc-sat-intro {
     font-size: 26px !important;
     line-height: 1.4;
@@ -201,19 +89,6 @@ img[mcImageZoom]:focus-visible { outline: 2px solid #80dfff; outline-offset: 3px
   }
 }
 @media (max-width: 600px) and (orientation: portrait) {
-  .mc-sat-v2 .mc-sat-nav { gap: 5px; }
-  .mc-sat-v2 .mc-sat-nav button.mc-sat-shortcut {
-    min-height: 120px !important;
-    font-size: clamp(13px, 3.5vw, 20px) !important;
-    padding: 8px 3px !important;
-    gap: 6px;
-  }
-  .mc-sat-v2 .mc-sat-shortcut-icon {
-    width: 35px !important;
-    height: 35px !important;
-    padding: 5px;
-  }
-  .mc-sat-v2 .mc-sat-section-title { font-size: 25px !important; }
   .mc-sat-v2 .mc-sat-intro,
   .mc-sat-v2 .mc-sat-source-link { font-size: 20px !important; }
   .mc-sat-v2 .mc-sat-note { font-size: 20px !important; }
@@ -224,60 +99,10 @@ img[mcImageZoom]:focus-visible { outline: 2px solid #80dfff; outline-offset: 3px
 
 /* V2.7 - Desktop Premium. Il portrait V2.6 resta invariato. */
 @media (min-width: 1026px), (orientation: landscape) {
-  .mc-sat-v2 .mc-sat-nav {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 12px;
-  }
-  .mc-sat-v2 .mc-sat-nav button.mc-sat-shortcut {
-    grid-column: span 3 !important;
-    min-height: 142px !important;
-    padding: 12px 6px !important;
-    font-size: 24px !important;
-    font-weight: 700;
-    line-height: 1.18;
-    gap: 10px;
-    white-space: normal !important;
-  }
   /* 1, 2, 3 pulsanti: una riga piena. */
-  .mc-sat-v2 .mc-sat-nav button.mc-sat-shortcut:only-child { grid-column: span 12 !important; }
-  .mc-sat-v2 .mc-sat-nav button.mc-sat-shortcut:first-child:nth-last-child(2),
-  .mc-sat-v2 .mc-sat-nav button.mc-sat-shortcut:first-child:nth-last-child(2) ~ button.mc-sat-shortcut {
-    grid-column: span 6 !important;
-  }
-  .mc-sat-v2 .mc-sat-nav button.mc-sat-shortcut:first-child:nth-last-child(3),
-  .mc-sat-v2 .mc-sat-nav button.mc-sat-shortcut:first-child:nth-last-child(3) ~ button.mc-sat-shortcut {
-    grid-column: span 4 !important;
-  }
   /* 5 pulsanti: 3 + 2. */
-  .mc-sat-v2 .mc-sat-nav button.mc-sat-shortcut:first-child:nth-last-child(5),
-  .mc-sat-v2 .mc-sat-nav button.mc-sat-shortcut:first-child:nth-last-child(5) ~ button.mc-sat-shortcut {
-    grid-column: span 4 !important;
-  }
-  .mc-sat-v2 .mc-sat-nav button.mc-sat-shortcut:nth-child(4):nth-last-child(2),
-  .mc-sat-v2 .mc-sat-nav button.mc-sat-shortcut:nth-child(5):last-child {
-    grid-column: span 6 !important;
-  }
   /* 6 pulsanti: 3 + 3. */
-  .mc-sat-v2 .mc-sat-nav button.mc-sat-shortcut:first-child:nth-last-child(6),
-  .mc-sat-v2 .mc-sat-nav button.mc-sat-shortcut:first-child:nth-last-child(6) ~ button.mc-sat-shortcut {
-    grid-column: span 4 !important;
-  }
   /* 7 pulsanti: 4 + 3. */
-  .mc-sat-v2 .mc-sat-nav button.mc-sat-shortcut:nth-child(5):nth-last-child(3),
-  .mc-sat-v2 .mc-sat-nav button.mc-sat-shortcut:nth-child(6):nth-last-child(2),
-  .mc-sat-v2 .mc-sat-nav button.mc-sat-shortcut:nth-child(7):last-child {
-    grid-column: span 4 !important;
-  }
-  .mc-sat-v2 .mc-sat-shortcut-label {
-    font-size: inherit !important;
-    line-height: inherit;
-    white-space: normal !important;
-    overflow-wrap: anywhere;
-    text-wrap: balance;
-  }
-  .mc-sat-v2 .mc-sat-shortcut-icon { width: 50px !important; height: 50px !important; }
-  .mc-sat-v2 .mc-sat-section-title { font-size: 32px !important; line-height: 1.25; }
-  .mc-sat-v2 .mc-sat-card-title { font-size: 26px !important; line-height: 1.25; }
   .mc-sat-v2 .mc-sat-note { font-size: 23px !important; line-height: 1.35; }
   .mc-sat-v2 .mc-sat-note svg { width: 28px; height: 28px; }
   .mc-sat-v2 .mc-sat-intro { font-size: 23px !important; }

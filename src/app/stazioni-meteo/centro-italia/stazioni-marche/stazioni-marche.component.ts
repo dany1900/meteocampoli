@@ -1,3 +1,5 @@
+import { CommonModule } from '@angular/common';
+import { SharedModule } from '../../../shared/shared.module';
 import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, OnInit, OnDestroy } from '@angular/core';
@@ -8,7 +10,7 @@ import { catchError, map } from 'rxjs/operators';
 import { SEOService } from '../../../service/seoservice.service';
 import { UtiliyService } from '../../../service/utiliy.service';
 import { StazioneMeteoSticker, StazioniMeteoRisposta } from '../../../shared/sticker-meteo/sticker-meteo.model';
-import { METEONETWORK_STAZIONI, nomeStazioneMeteoNetwork } from '../../../shared/sticker-meteo/meteonetwork-stazioni.mapping';
+import { conMappaturaMeteoNetwork, METEONETWORK_STAZIONI, nomeStazioneMeteoNetwork } from '../../../shared/sticker-meteo/meteonetwork-stazioni.loader';
 import { provinciaComuneMNW } from '../../italia-meteo/meteonetwork-province.mapping';
 import { codiceProvinciaItalia, provinceDellaRegione } from '../../italia-meteo/province-italia.mapping';
 
@@ -20,6 +22,8 @@ interface RispostaMarche extends StazioniMeteoRisposta { cacheObsoleta?: boolean
 interface Esito { stazioni: StazioneMarche[]; errore: string; messaggio: string; aggiornatoAlle: string | null; cacheObsoleta: boolean; }
 
 @Component({
+  standalone: true,
+  imports: [CommonModule, SharedModule],
   selector: 'stazioni-marche',
   templateUrl: './stazioni-marche.component.html',
   styleUrls: ['./stazioni-marche.component.css']
@@ -231,7 +235,7 @@ export class StazioniMarcheComponent implements OnInit, OnDestroy {
     if (!this.locale) {
       params = params.set('rete', rete === 'MeteoNetwork' ? 'mnw' : 'dpcn-marche').set('regione', 'Marche');
     }
-    return this.http.get<RispostaMarche>(url, { params }).pipe(
+    return conMappaturaMeteoNetwork(this.http.get<RispostaMarche>(url, { params }), rete === 'MeteoNetwork').pipe(
       map(risposta => {
         if (!risposta || !Array.isArray(risposta.stazioni)) throw new Error('Risposta non valida: ' + rete);
         const stazioni = risposta.stazioni.filter((s): s is StazioneMarche => !!s && s.tipo === 'meteo')

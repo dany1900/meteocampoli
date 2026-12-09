@@ -5,7 +5,7 @@
     controlla sempre l'orario dell'ultimo rilievo.
   </p>
 
-  <div class="mc-filtri">
+  <div class="mc-filtri mc-panel">
     <label>
       Cerca stazione
       <input type="search" [value]="ricerca" placeholder="Nome, località o codice"
@@ -28,7 +28,7 @@
     </label>
   </div>
 
-  <div class="mc-filtri mc-filtri-misure">
+  <div class="mc-filtri mc-filtri-misure mc-panel">
     <label>
       Ordina le stazioni
       <select [value]="ordine" (change)="ordine = $any($event.target).value; aggiornaFiltri()">
@@ -37,22 +37,22 @@
     </label>
   </div>
 
-  <div class="mc-summary-panel" *ngIf="rispostaRicevuta || tutte.length">
+  <div class="mc-summary-panel mc-panel" *ngIf="rispostaRicevuta || tutte.length">
     <div class="mc-summary-main">
-      <span class="mc-summary-eyebrow">STAZIONI DISPONIBILI</span>
+      <span class="mc-summary-eyebrow mc-panel-title">STAZIONI DISPONIBILI</span>
       <div class="mc-summary-number">{{ filtrate.length }}</div>
-      <div class="mc-summary-label">stazioni trovate</div>
+      <div class="mc-summary-label mc-panel-title">stazioni trovate</div>
       <div class="mc-summary-subtitle">{{ recenti }} recenti · rete Abruzzo</div>
     </div>
-    <div class="mc-summary-info">
+    <div class="mc-summary-info mc-filter-group">
       <div class="mc-summary-tags">
-        <span class="mc-summary-tag"><strong>Provincia:</strong> {{ provincia }}</span>
-        <span class="mc-summary-tag"><strong>Ordine:</strong> {{ ordineTesto }}</span>
+        <span class="mc-summary-tag mc-panel-secondary"><strong>Provincia:</strong> {{ provincia }}</span>
+        <span class="mc-summary-tag mc-panel-secondary"><strong>Ordine:</strong> {{ ordineTesto }}</span>
 <!--
-        <span class="mc-summary-tag" *ngIf="aggiornatoAlle"><strong>Controllo:</strong> {{ dataAggiornamento }}</span>
+        <span class="mc-summary-tag mc-panel-secondary" *ngIf="aggiornatoAlle"><strong>Controllo:</strong> {{ dataAggiornamento }}</span>
 -->
       </div>
-      <div class="mc-azioni">
+      <div class="mc-azioni mc-panel-secondary">
         <button class="mc-reset" type="button" (click)="resetFiltri()">Azzera filtri</button>
         <button type="button" (click)="caricaStazioni()" [disabled]="caricamento">
           {{ caricamento ? 'Aggiornamento...' : 'Aggiorna dati' }}
@@ -73,7 +73,7 @@
                        [stazione]="s" [sogliaMinuti]="sogliaMinuti">
     </app-sticker-meteo>
   </div>
-  <div class="mc-more" *ngIf="filtrate.length > limite">
+  <div class="mc-more mc-panel-secondary" *ngIf="filtrate.length > limite">
     <button type="button" (click)="mostraAltre()">Mostra altre 24 stazioni</button>
   </div>
   <p class="mc-fonte">

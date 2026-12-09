@@ -1,4 +1,6 @@
-import {SharedModule} from '../shared/shared.module';
+import {ModelsRouteThemeComponent} from '../shared/meteo-ui/route-themes/models-route-theme.component';
+import {MatTabsModule} from '@angular/material/tabs';
+import {BollettinoThemeComponent} from './bollettino-theme.component';
 import {PrevisioniComponent} from './previsioni.component';
 import {NgModule} from '@angular/core';
 import {PrevisioniRoutingModule} from './previsioni-routing.module';
@@ -13,15 +15,16 @@ import {MeteoUiModule} from '../shared/meteo-ui/meteo-ui.module';
 
 
 @NgModule({
-  imports: [
+  imports: [ModelsRouteThemeComponent, 
     PrevisioniRoutingModule,
-    SharedModule,
+    MatTabsModule,
     CommonModule,
     MainPipe,
     MeteoUiModule
   ],
 
   declarations: [
+    BollettinoThemeComponent,
     PrevisioniComponent,
     IndiciClimaticiComponent,
     ModelliConfrontoComponent,
