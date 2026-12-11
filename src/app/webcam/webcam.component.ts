@@ -1,7 +1,7 @@
-import { CommonModule } from '@angular/common';
+
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatDialogModule } from '@angular/material/dialog';
-import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import {
   Component,
@@ -25,21 +25,23 @@ import {
   SafeResourceUrl
 } from '@angular/platform-browser';
 
-import { DeviceDetectorService } from 'ngx-device-detector';
+import { MeteoDeviceService } from '../service/meteo-device.service';
 import { ModalComponent } from '../modal/modal.component';
 
+import { ChangeDetectorRef as McZonelessCdr } from '@angular/core';
 import type Hls from 'hls.js';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, MatProgressSpinnerModule, MatDialogModule, ModalComponent],
-  selector: 'webcam',
-  templateUrl: './webcam.component.html',
-  styleUrls: ['./webcam.component.css']
+    imports: [MatProgressSpinnerModule, MatDialogModule],
+    selector: 'webcam',
+    templateUrl: './webcam.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrls: ['./webcam.component.css']
 })
 export class WebcamComponent
   implements OnInit, OnChanges, OnDestroy {
 
+  private readonly mcZonelessCdr = mcInject(McZonelessCdr);
   private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
 
   @Input() luogo: string;
@@ -198,7 +200,7 @@ export class WebcamComponent
 
   constructor(
     private matDialog: MatDialog,
-    private deviceService: DeviceDetectorService,
+    private deviceService: MeteoDeviceService,
     private sanitizer: DomSanitizer
   ) {}
 
@@ -598,6 +600,7 @@ src="https://webcams.windy.com/webcams/public/embed/v2/script/player.js">
         this.tentaRiproduzione(video);
       } else {
         this.videoError = 'Caricamento del player non riuscito. Riprova.';
+        this.mcZonelessCdr.markForCheck();
       }
       return;
     }
@@ -628,6 +631,7 @@ src="https://webcams.windy.com/webcams/public/embed/v2/script/player.js">
         () => {
           if (this.hls === player) {
             this.videoError = '';
+            this.mcZonelessCdr.markForCheck();
             this.tentaRiproduzione(video);
           }
         }
@@ -673,6 +677,7 @@ src="https://webcams.windy.com/webcams/public/embed/v2/script/player.js">
 
           this.videoError =
             'Streaming momentaneamente non disponibile.';
+          this.mcZonelessCdr.markForCheck();
 
           this.distruggiHls();
         }
@@ -691,6 +696,7 @@ src="https://webcams.windy.com/webcams/public/embed/v2/script/player.js">
     }
 
     this.videoError = 'Il browser non supporta HLS.';
+    this.mcZonelessCdr.markForCheck();
   }
 
   private tentaRiproduzione(
@@ -917,15 +923,18 @@ src="https://webcams.windy.com/webcams/public/embed/v2/script/player.js">
       this.imageOffline = true;
       this.imageLoader = false;
       this.imageSrc = this.IMAGE_OFFLINE_URL;
+      this.mcZonelessCdr.markForCheck();
       return;
     }
     const tentativo = ++this.imageAttempt;
     const url = this.urlTentativoImmagine(this.imageInput, tentativo);
     // Un nuovo elemento img permette di riprovare anche con URL identico.
     this.imageSrc = '';
+    this.mcZonelessCdr.markForCheck();
     this.imageTimer = setTimeout(() => {
       if (this.distrutto || this.tipo !== 'immagine' || tentativo !== this.imageAttempt) return;
       this.imageSrc = url;
+      this.mcZonelessCdr.markForCheck();
       this.imageTimer = setTimeout(() => {
         if (tentativo === this.imageAttempt && this.imageLoader) {
           this.caricaTentativoImmagine();

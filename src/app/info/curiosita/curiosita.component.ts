@@ -1,13 +1,15 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {SEOService} from '../../service/seoservice.service';
 import {Router} from '@angular/router';
 import {UtiliyService} from '../../service/utiliy.service';
 import {environment} from '../../../environments/environment';
 
 @Component({
-  selector: 'curiosita',
-  templateUrl: './curiosita.component.html',
-  styleUrls: ['./curiosita.component.css']
+    selector: 'curiosita',
+    templateUrl: './curiosita.component.html',
+    styleUrls: ['./curiosita.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CuriositaComponent implements OnInit {
 

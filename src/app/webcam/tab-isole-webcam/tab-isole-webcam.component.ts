@@ -1,11 +1,13 @@
-import {Component, ElementRef, Input, OnInit} from '@angular/core';
+import {Component, ElementRef, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Router} from '@angular/router';
 import {UtiliyService} from '../../service/utiliy.service';
 
 @Component({
-  selector: 'tab-isole-webcam',
-  templateUrl: './tab-isole-webcam.component.html',
-  styleUrls: ['./tab-isole-webcam.component.css']
+    selector: 'tab-isole-webcam',
+    templateUrl: './tab-isole-webcam.component.html',
+    styleUrls: ['./tab-isole-webcam.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TabIsoleWebcamComponent implements OnInit {
 

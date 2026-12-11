@@ -1,8 +1,9 @@
+import { inject as mcZonelessInject, ChangeDetectorRef as McZonelessCdr } from '@angular/core';
 import {StationsLiveThemeComponent} from '../../shared/meteo-ui/route-themes/stations-live-theme.component';
 import {SnowRouteThemeComponent} from '../../shared/meteo-ui/route-themes/snow-route-theme.component';
 import { CommonModule } from '@angular/common';
-import { SharedModule } from '../../shared/shared.module';
-import { Component, OnInit, Renderer2 } from '@angular/core';
+import { StickerMeteoModule } from '../../shared/sticker-meteo/sticker-meteo.module';
+import { Component, OnInit, Renderer2, ChangeDetectionStrategy } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { SEOService } from '../../service/seoservice.service';
 import { Router } from '@angular/router';
@@ -50,13 +51,15 @@ interface StazioneMeteomont {
 }
 
 @Component({
-  standalone: true,
-  imports: [StationsLiveThemeComponent, SnowRouteThemeComponent, CommonModule, SharedModule],
-  selector: 'app-neve-montagna',
-  templateUrl: './neve-montagna.component.html',
-  styleUrls: ['./neve-montagna.component.css']
+    imports: [StationsLiveThemeComponent, SnowRouteThemeComponent, CommonModule, StickerMeteoModule],
+    selector: 'app-neve-montagna',
+    templateUrl: './neve-montagna.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrls: ['./neve-montagna.component.css']
 })
 export class NeveMontagnaComponent implements OnInit {
+  private readonly mcZonelessCdr = mcZonelessInject(McZonelessCdr);
+
   title = 'Neve e Temperature Monti - Meteo Campoli';
   description = 'Monitoraggio neve al suolo, neve fresca, temperature minime e massime delle stazioni manuali Meteomont dei Carabinieri.';
   keywords = 'neve in montagna, situazione neve oggi, altezza neve, neve al suolo, neve fresca ultime 24 ore, accumuli neve, monitoraggio neve, temperature montagna, temperature minime e massime, stazioni Meteomont, Meteomont Carabinieri, rilevazioni neve, neve Appennino centrale, neve Lazio, neve Abruzzo, neve Molise, neve Marche, neve Appennino, neve Alpi, Campo Imperatore, Campo Catino, Forca d’Acero, Prati di Mezzo, innevamento Italia, Meteo Campoli';
@@ -106,6 +109,7 @@ export class NeveMontagnaComponent implements OnInit {
     this.http.get<RispostaMeteomont | StazioneMeteomontRaw[]>('/assets/php/meteomont-stazioni.php')
       .subscribe({
         next: risposta => {
+        this.mcZonelessCdr.markForCheck();
           const dati = Array.isArray(risposta) ? risposta : risposta?.stazioni;
           if (!Array.isArray(dati) || !dati.length) {
             this.caricaDatiDiRiserva('La sorgente Meteomont non ha restituito stazioni.');
@@ -113,7 +117,7 @@ export class NeveMontagnaComponent implements OnInit {
           }
           this.applicaDati(dati, false);
         },
-        error: () => this.caricaDatiDiRiserva('Impossibile aggiornare le stazioni Meteomont in questo momento.')
+        error: () => { this.mcZonelessCdr.markForCheck(); return this.caricaDatiDiRiserva('Impossibile aggiornare le stazioni Meteomont in questo momento.'); }
       });
   }
   private caricaDatiDiRiserva(messaggio: string): void {
@@ -121,10 +125,11 @@ export class NeveMontagnaComponent implements OnInit {
     this.http.get<StazioneMeteomontRaw[]>('/assets/data/meteomont-stazioni-snapshot.json')
       .subscribe({
         next: dati => {
+        this.mcZonelessCdr.markForCheck();
           if (Array.isArray(dati) && dati.length) { this.applicaDati(dati, true); }
           else { this.fallimentoRiserva(); }
         },
-        error: () => this.fallimentoRiserva()
+        error: () => { this.mcZonelessCdr.markForCheck(); return this.fallimentoRiserva(); }
       });
   }
   private fallimentoRiserva(): void {

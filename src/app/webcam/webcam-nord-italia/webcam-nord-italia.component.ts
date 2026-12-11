@@ -1,12 +1,14 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {SEOService} from '../../service/seoservice.service';
 import {Router} from '@angular/router';
 import {UtiliyService} from '../../service/utiliy.service';
 
 @Component({
-  selector: 'webcam-nord-italia',
-  templateUrl: './webcam-nord-italia.component.html',
-  styleUrls: ['./webcam-nord-italia.component.css']
+    selector: 'webcam-nord-italia',
+    templateUrl: './webcam-nord-italia.component.html',
+    styleUrls: ['./webcam-nord-italia.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class WebcamNordItaliaComponent implements OnInit {
   title: string;
@@ -221,17 +223,17 @@ export class WebcamNordItaliaComponent implements OnInit {
     },
     {
       id: "nord-030",
-      luogo: "BREUIL CERVINIA (AO)",
-      quota: 2561,
-      fonte: "www.lovevda.it",
-      immagine: "https://www.lovevda.it/Media/Cache/Webcam/big_breuil.jpg"
+      luogo: "CERVINIA - PLAN MAISON (AO)",
+      quota: 2550, // quota indicativa della località
+      fonte: "www.cervinia.it",
+      immagine: "https://cervinia-api.devtherocks.it/api/webcam/CEWC_AREA_PLANMAISON.jpg"
     },
     {
       id: "nord-031",
-      luogo: "VALTOURNENCHE (AO)",
+      luogo: "VALTOURNENCHE - SALETTE (AO)",
       quota: 2245,
-      fonte: "www.lovevda.it",
-      immagine: "https://www.lovevda.it/Media/Cache/Webcam/big_valtour.jpg"
+      fonte: "www.cervinia.it",
+      immagine: "https://cervinia-api.devtherocks.it/api/webcam/CBWC_AREA_SALETTE.jpg"
     },
     {
       id: "nord-032",

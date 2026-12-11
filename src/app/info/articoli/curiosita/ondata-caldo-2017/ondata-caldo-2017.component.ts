@@ -1,12 +1,14 @@
-import {Component, OnChanges, OnInit} from '@angular/core';
+import {Component, OnChanges, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Router} from '@angular/router';
 import {SEOService} from '../../../../service/seoservice.service';
 import {UtiliyService} from '../../../../service/utiliy.service';
 
 @Component({
-  selector: 'ondata-caldo-2017',
-  templateUrl: './ondata-caldo-2017.component.html',
-  styleUrls: ['./ondata-caldo-2017.component.css']
+    selector: 'ondata-caldo-2017',
+    templateUrl: './ondata-caldo-2017.component.html',
+    styleUrls: ['./ondata-caldo-2017.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: true
 })
 export class OndataCaldo2017Component implements OnInit, OnChanges {
 

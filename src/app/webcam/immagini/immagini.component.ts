@@ -1,16 +1,16 @@
-import { CommonModule } from '@angular/common';
+
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MeteoUiModule } from '../../shared/meteo-ui/meteo-ui.module';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { SEOService } from '../../service/seoservice.service';
 import { UtiliyService } from '../../service/utiliy.service';
 
 @Component({
-  selector: 'immagini',
-  standalone: true,
-  imports: [CommonModule, MatProgressSpinnerModule, MeteoUiModule],
-  templateUrl: './immagini.component.html',
-  styleUrls: ['./immagini.component.css']
+    selector: 'immagini',
+    imports: [MatProgressSpinnerModule, MeteoUiModule],
+    templateUrl: './immagini.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrls: ['./immagini.component.css']
 })
 export class ImmaginiComponent implements OnInit {
   imageLoader = true;

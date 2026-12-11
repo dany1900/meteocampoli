@@ -12,16 +12,24 @@
   <div class="mc-run">
     <strong>Emissione UTC</strong>
     <div class="mc-run-buttons">
-      <button type="button" *ngFor="let run of runs" [class.mc-active]="modelsRun === run" [attr.aria-pressed]="modelsRun === run" (click)="cambiaRun(run)">{{ run }}Z</button>
+      @for (run of runs; track run) {
+        <button type="button" [class.mc-active]="modelsRun === run" [attr.aria-pressed]="modelsRun === run" (click)="cambiaRun(run)">{{ run }}Z</button>
+      }
     </div>
   </div>
-  <ng-container *ngIf="vista === 'animatore'; else griglia">
+  @if (vista === 'animatore') {
     <div class="mc-player">
       <div class="mc-player-heading"><strong>{{ modello }} · {{ nomeParametro }} · {{ modelsRun }}Z</strong><strong class="mc-hour">+{{ ora }} h</strong></div>
       <div class="mc-map-stage" [attr.aria-busy]="caricamento">
-        <img *ngIf="srcAttuale" class="modelli" [src]="srcAttuale" [alt]="'Mappa ' + modello + ' ' + nomeParametro + ' a +' + ora + ' ore'" referrerpolicy="no-referrer" (error)="erroreImmagine()" (click)="ferma(); zoom=true">
-        <div class="mc-map-message" *ngIf="caricamento" role="status">Caricamento carta…</div>
-        <div class="mc-map-error" *ngIf="errore" role="alert">Carta non disponibile per questa emissione e scadenza.<button type="button" (click)="vai(indice)">Riprova</button></div>
+        @if (srcAttuale) {
+          <img class="modelli" [src]="srcAttuale" [alt]="'Mappa ' + modello + ' ' + nomeParametro + ' a +' + ora + ' ore'" referrerpolicy="no-referrer" (error)="erroreImmagine()" (click)="ferma(); zoom=true">
+        }
+        @if (caricamento) {
+          <div class="mc-map-message" role="status">Caricamento carta…</div>
+        }
+        @if (errore) {
+          <div class="mc-map-error" role="alert">Carta non disponibile per questa emissione e scadenza.<button type="button" (click)="vai(indice)">Riprova</button></div>
+        }
       </div>
       <div class="mc-play-controls">
         <button type="button" aria-label="Prima scadenza" (click)="vai(0)" [disabled]="indice===0">|◀</button>
@@ -32,28 +40,37 @@
       </div>
       <label class="mc-slider-label" for="mc-scadenza">Scadenza previsionale <strong>+{{ ora }} h</strong></label>
       <input id="mc-scadenza" class="mc-slider" type="range" min="0" [max]="ultimoIndice" step="1" [value]="indice" (input)="vai(+$any($event.target).value)">
-      <div class="mc-ticks"><span *ngFor="let h of [0,48,96,144,192,240]">{{h}}h</span></div>
+      <div class="mc-ticks">@for (h of [0,48,96,144,192,240]; track h) {
+        <span>{{h}}h</span>
+      }</div>
       <div class="mc-settings">
         <label>Velocità <select [value]="velocita" (change)="cambiaVelocita($any($event.target).value)"><option value="250">Molto veloce</option><option value="500">Normale</option><option value="750">Moderata</option><option value="1000">Lenta</option><option value="1500">Molto lenta</option></select></label>
         <label class="mc-repeat"><input type="checkbox" [checked]="ripeti" (change)="ripeti=$any($event.target).checked"> Ripeti animazione</label>
       </div>
     </div>
     <p class="mc-models-note">Premi Play per avviare l’animazione. Tocca la carta per ingrandirla.</p>
-  </ng-container>
-  <ng-template #griglia>
-    <section class="mc-models-period" *ngFor="let coppia of coppie">
-      <h3 class="title-micro-section">+{{ coppia[0] }} h<span *ngIf="coppia.length > 1"> – +{{ coppia[1] }} h</span></h3>
-      <div class="mc-models-grid" [class.mc-models-single]="coppia.length === 1">
-        <figure class="mc-models-card" *ngFor="let h of coppia">
-          <figcaption>+{{ h }} h</figcaption>
-          <img class="modelli" (click)="toggleClass($event,'zoomed')" [src]="urlMappa(h)" [alt]="'Mappa ' + modello + ' a +' + h + ' ore'" loading="lazy" referrerpolicy="no-referrer">
-        </figure>
-      </div>
-    </section>
-  </ng-template>
+  } @else {
+    @for (coppia of coppie; track coppia) {
+      <section class="mc-models-period">
+        <h3 class="title-micro-section">+{{ coppia[0] }} h@if (coppia.length > 1) {
+          <span> – +{{ coppia[1] }} h</span>
+        }</h3>
+        <div class="mc-models-grid" [class.mc-models-single]="coppia.length === 1">
+          @for (h of coppia; track h) {
+            <figure class="mc-models-card">
+              <figcaption>+{{ h }} h</figcaption>
+              <img class="modelli" (click)="toggleClass($event,'zoomed')" [src]="urlMappa(h)" [alt]="'Mappa ' + modello + ' a +' + h + ' ore'" loading="lazy" referrerpolicy="no-referrer">
+            </figure>
+          }
+        </div>
+      </section>
+    }
+  }
   <p class="mc-models-note">Fonte mappe: <a href="https://www.wetterzentrale.de/" target="_blank" rel="noopener noreferrer">Wetterzentrale</a> · METEO CAMPOLI</p>
-  <div class="mc-zoom" *ngIf="zoom && srcAttuale" role="dialog" aria-label="Carta ingrandita" (click)="zoom=false" (keydown.escape)="zoom=false" tabindex="0">
-    <button type="button" class="mc-close" (click)="zoom=false; $event.stopPropagation()">✕ Chiudi</button>
-    <img [src]="srcAttuale" [alt]="'Carta ingrandita a +' + ora + ' ore'" referrerpolicy="no-referrer" (click)="$event.stopPropagation()">
-  </div>
+  @if (zoom && srcAttuale) {
+    <div class="mc-zoom" role="dialog" aria-label="Carta ingrandita" (click)="zoom=false" (keydown.escape)="zoom=false" tabindex="0">
+      <button type="button" class="mc-close" (click)="zoom=false; $event.stopPropagation()">✕ Chiudi</button>
+      <img [src]="srcAttuale" [alt]="'Carta ingrandita a +' + ora + ' ore'" referrerpolicy="no-referrer" (click)="$event.stopPropagation()">
+    </div>
+  }
 </section>

@@ -6,10 +6,11 @@ import {
 } from '@angular/core';
 
 @Component({
-  selector: 'app-meteo-loading',
-  templateUrl: './meteo-loading.component.html',
-  styleUrls: ['./meteo-loading.component.css'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+    selector: 'app-meteo-loading',
+    templateUrl: './meteo-loading.component.html',
+    styleUrls: ['./meteo-loading.component.css'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class MeteoLoadingComponent {
   @Input() loading = false;

@@ -1,10 +1,17 @@
-import {Component, OnInit, OnDestroy} from '@angular/core';
+import { inject as mcZonelessInject, ChangeDetectorRef as McZonelessCdr } from '@angular/core';
+import {Component, OnInit, OnDestroy, ChangeDetectionStrategy} from '@angular/core';
 import {ActivatedRoute, Router, NavigationEnd} from '@angular/router';
 import {Subject} from 'rxjs';
 import {filter, takeUntil} from 'rxjs/operators';
 import {UtiliyService} from '../../service/utiliy.service';
-@Component({selector: 'tab-dati', templateUrl: './tab-dati.component.html', styleUrls: ['./tab-dati.component.css']})
+@Component({
+    selector: 'tab-dati', templateUrl: './tab-dati.component.html', styleUrls: ['./tab-dati.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
+})
 export class TabDatiComponent implements OnInit, OnDestroy {
+  private readonly mcZonelessCdr = mcZonelessInject(McZonelessCdr);
+
   id = 0;
   readonly paths = ['/dati-attuali', '/dati-attuali/stazione-prato', '/dati-attuali/cicerone', '/dati-attuali/san-pancrazio'];
   readonly titles = ['Via Treo', 'Località Prato', 'Cicerone', 'San Pancrazio'];
@@ -15,7 +22,7 @@ export class TabDatiComponent implements OnInit, OnDestroy {
     this.impostaIndice(child ? '/dati-attuali/' + child : '/dati-attuali');
   }
   ngOnInit(): void {
-    this.router.events.pipe(filter(e => e instanceof NavigationEnd), takeUntil(this.destroy$)).subscribe(() => this.sincronizza());
+    this.router.events.pipe(filter(e => e instanceof NavigationEnd), takeUntil(this.destroy$)).subscribe(() => { this.mcZonelessCdr.markForCheck(); return this.sincronizza(); });
   }
   private sincronizza(): void {
     const path = this.router.url.split(/[?#]/)[0].replace(/\/$/, '');

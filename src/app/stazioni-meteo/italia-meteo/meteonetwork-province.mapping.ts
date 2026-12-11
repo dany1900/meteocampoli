@@ -1,6 +1,6 @@
 
 import {
-  COMUNI_ITALIA_PROVINCE
+  COMUNI_PER_REGIONE
 } from './comuni-italia.generated';
 
 /**
@@ -143,6 +143,24 @@ const ECCEZIONI_PER_REGIONE:
   }
 };
 
+// Costruisce l'indice solo per le regioni effettivamente consultate.
+const INDICI_REGIONE = new Map<string, ReadonlyMap<string, string>>();
+const INDICE_VUOTO: ReadonlyMap<string, string> = new Map();
+
+function indiceRegione(regione: string): ReadonlyMap<string, string> {
+  const esistente = INDICI_REGIONE.get(regione);
+  if (esistente) return esistente;
+  if (!Object.prototype.hasOwnProperty.call(COMUNI_PER_REGIONE, regione)) {
+    return INDICE_VUOTO;
+  }
+  const indice = new Map<string, string>();
+  for (const [provincia, comuni] of Object.entries(COMUNI_PER_REGIONE[regione])) {
+    for (const comune of comuni.split(',')) indice.set(comune, provincia);
+  }
+  INDICI_REGIONE.set(regione, indice);
+  return indice;
+}
+
 /**
  * Cerca il comune nel mapping nazionale, provando
  * tutte le denominazioni equivalenti della regione.
@@ -159,11 +177,7 @@ function cercaAnagraficaNazionale(
   ];
 
   for (const regione of new Set(regioniDaProvare)) {
-    const chiave =
-      regione + ':' + comuneNormalizzato;
-
-    const provincia =
-      COMUNI_ITALIA_PROVINCE[chiave];
+    const provincia = indiceRegione(regione).get(comuneNormalizzato);
 
     if (provincia) {
       return provincia;

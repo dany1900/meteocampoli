@@ -1,21 +1,23 @@
 <div class="advertising-container">
 
-  <ng2-adsense
-    *ngIf="adReady && !isMobile"
-    [adClient]="'ca-pub-6215193089819382'"
-    [adSlot]="7409641293"
-    [adFormat]="'horizontal'"
-    [display]="'block'"
-    [fullWidthResponsive]="true">
-  </ng2-adsense>
+  @if (adReady && !isMobile) {
+    <ng2-adsense
+      [adClient]="'ca-pub-6215193089819382'"
+      [adSlot]="7409641293"
+      [adFormat]="'horizontal'"
+      [display]="'block'"
+      [fullWidthResponsive]="true">
+    </ng2-adsense>
+  }
 
-  <ng2-adsense
-    *ngIf="adReady && isMobile"
-    [adClient]="'ca-pub-6215193089819382'"
-    [adSlot]="7040002445"
-    [adFormat]="'auto'"
-    [display]="'block'"
-    [fullWidthResponsive]="true">
-  </ng2-adsense>
+  @if (adReady && isMobile) {
+    <ng2-adsense
+      [adClient]="'ca-pub-6215193089819382'"
+      [adSlot]="7040002445"
+      [adFormat]="'auto'"
+      [display]="'block'"
+      [fullWidthResponsive]="true">
+    </ng2-adsense>
+  }
 
 </div>

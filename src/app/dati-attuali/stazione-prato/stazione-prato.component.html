@@ -9,23 +9,26 @@
     </div>
   </header>
   <div class="mc-station-frame" #ecowittFrame
-       style="position: relative;" [style.min-height]="ecowittVisible ? height + 'px' : '240px'">
-    <div *ngIf="!ecowittVisible || !ecowittLoaded" class="mc-ecowitt-wait"
-         [class.mc-ecowitt-wait--loading]="ecowittVisible">
-      <ng-container *ngIf="ecowittVisible; else attesaEcowitt">
-        <span class="mc-ecowitt-spinner" aria-hidden="true"></span>
-        <strong role="status">Apertura dashboard meteo…</strong>
-        <p>Connessione alla stazione Ecowitt in corso.</p>
-      </ng-container>
-      <ng-template #attesaEcowitt>
-        <strong>Dashboard meteo in tempo reale</strong>
-        <p>Scorri verso la stazione o apri direttamente la dashboard.</p>
-        <button type="button" class="mc-ecowitt-open" (click)="caricaEcowitt()">Carica dashboard meteo</button>
-      </ng-template>
-    </div>
-    <iframe *ngIf="ecowittVisible" (load)="ecowittLoaded = true" loading="eager" src="https://www.ecowitt.net/home/share?authorize=4BS4EY"
-            title="Monitoraggio meteo Località Prato"
-            width="100%" [height]="height" scrolling="no"></iframe>
+    style="position: relative;" [style.min-height]="ecowittVisible ? height + 'px' : '240px'">
+    @if (!ecowittVisible || !ecowittLoaded) {
+      <div class="mc-ecowitt-wait"
+        [class.mc-ecowitt-wait--loading]="ecowittVisible">
+        @if (ecowittVisible) {
+          <span class="mc-ecowitt-spinner" aria-hidden="true"></span>
+          <strong role="status">Apertura dashboard meteo…</strong>
+          <p>Connessione alla stazione Ecowitt in corso.</p>
+        } @else {
+          <strong>Dashboard meteo in tempo reale</strong>
+          <p>Scorri verso la stazione o apri direttamente la dashboard.</p>
+          <button type="button" class="mc-ecowitt-open" (click)="caricaEcowitt()">Carica dashboard meteo</button>
+        }
+      </div>
+    }
+    @if (ecowittVisible) {
+      <iframe (load)="ecowittLoaded = true" loading="eager" src="https://www.ecowitt.net/home/share?authorize=4BS4EY"
+        title="Monitoraggio meteo Località Prato"
+      width="100%" [height]="height" scrolling="no"></iframe>
+    }
   </div>
   <p class="mc-station-note">Fonte: Ecowitt · Consulta la dashboard per l'orario dell'ultimo aggiornamento.</p>
 </section>

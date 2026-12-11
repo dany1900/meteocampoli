@@ -7,7 +7,9 @@
     "types": [
       "jasmine",
       "node"
-    ]
+    ],
+    "strict": false,
+    "ignoreDeprecations": "6.0"
   },
   "files": [
     "test.ts"
@@ -15,5 +17,8 @@
   "include": [
     "**/*.spec.ts",
     "**/*.d.ts"
-  ]
+  ],
+  "angularCompilerOptions": {
+    "strictTemplates": false
+  }
 }

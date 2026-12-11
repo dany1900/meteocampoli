@@ -1,12 +1,14 @@
-import {Component, ElementRef, Input, OnInit} from '@angular/core';
+import {Component, ElementRef, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Router} from '@angular/router';
 import {UtiliyService} from '../../../service/utiliy.service';
 import {ModelliCostants} from '../../../shared/constants/stazioni-meteo.constants';
 
 @Component({
-  selector: 'tab-modelli-confronto',
-  templateUrl: './tab-modelli-confronto.component.html',
-  styleUrls: ['./tab-modelli-confronto.component.css']
+    selector: 'tab-modelli-confronto',
+    templateUrl: './tab-modelli-confronto.component.html',
+    styleUrls: ['./tab-modelli-confronto.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TabModelliConfrontoComponent implements OnInit {
 

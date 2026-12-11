@@ -13,10 +13,12 @@
         <svg class="mc-sat-shortcut-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 20 4"/><circle cx="12" cy="12" r="1"/><circle cx="8" cy="9" r="1"/></svg>
         <span class="mc-sat-shortcut-label mc-choice-label">Radar precipitazioni</span>
       </button>
-      <button *ngIf="!utilityService.isHttps()" type="button" class="mc-sat-shortcut mc-sat-shortcut-temperature mc-choice-button" (click)="vaiAllaSezione('temperature')">
-        <svg class="mc-sat-shortcut-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0zM12 8v9"/><circle cx="12" cy="18" r="2"/></svg>
-        <span class="mc-sat-shortcut-label mc-choice-label">Temperature e pressione</span>
-      </button>
+      @if (!utilityService.isHttps()) {
+        <button type="button" class="mc-sat-shortcut mc-sat-shortcut-temperature mc-choice-button" (click)="vaiAllaSezione('temperature')">
+          <svg class="mc-sat-shortcut-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0zM12 8v9"/><circle cx="12" cy="18" r="2"/></svg>
+          <span class="mc-sat-shortcut-label mc-choice-label">Temperature e pressione</span>
+        </button>
+      }
       <button type="button" class="mc-sat-shortcut mc-sat-shortcut-sinottica mc-choice-button" (click)="vaiAllaSezione('rete')">
         <svg class="mc-sat-shortcut-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="10" ry="8"/><ellipse cx="12" cy="12" rx="6" ry="4"/><path d="M12 10v4m-2-2h4"/></svg>
         <span class="mc-sat-shortcut-label mc-choice-label">Rete Sardegna</span>
@@ -56,15 +58,17 @@
       </satellite>
       <footer class="mc-sat-footer mc-panel-secondary">Fonte: retemeteo.lineameteo.it</footer>
     </article>
-    <article class="mc-sat-card mc-panel" *ngIf="!utilityService.isHttps()">
-      <satellite
-        [titleImgRadar]="'Totale Precipitazioni Sardegna - Giornaliere'"
+    @if (!utilityService.isHttps()) {
+      <article class="mc-sat-card mc-panel">
+        <satellite
+          [titleImgRadar]="'Totale Precipitazioni Sardegna - Giornaliere'"
         [srcImage]="'//www.centrometeo.com/stations/lmt/station_rain_sardegna.png?v=' + cache.cumulate"
         [infoAlt]="'Totale Precipitazioni Sardegna - Giornaliere'"
-        [class]="'radar-meteonetwork'">
-      </satellite>
-      <footer class="mc-sat-footer mc-panel-secondary">Fonte: CentroMeteo</footer>
-    </article>
+          [class]="'radar-meteonetwork'">
+        </satellite>
+        <footer class="mc-sat-footer mc-panel-secondary">Fonte: CentroMeteo</footer>
+      </article>
+    }
   </section>
 
   <section class="mc-sat-section mc-panel" id="mc-sat-radar">
@@ -72,8 +76,8 @@
     <article class="mc-sat-card mc-panel">
       <h3 class="mc-sat-card-title mc-content-title">Radar Precipitazioni Sardegna - Animazione</h3>
       <iframe loading="lazy" class="radar-sardegna-windy mc-sat-interactive"
-              src="https://embed.windy.com/embed2.html?lat=40.05&amp;lon=09.15&amp;zoom=7.5&amp;level=surface&amp;overlay=radar&amp;menu=&amp;message=true&amp;marker=&amp;calendar=&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=40.05&amp;detailLon=09.15&amp;metricWind=&amp;metricTemp=&amp;radarRange=-1"
-              title="Radar Precipitazioni Sardegna - Animazione" frameborder="0" scrolling="no" allowfullscreen>
+        src="https://embed.windy.com/embed2.html?lat=40.05&amp;lon=09.15&amp;zoom=7.5&amp;level=surface&amp;overlay=radar&amp;menu=&amp;message=true&amp;marker=&amp;calendar=&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=40.05&amp;detailLon=09.15&amp;metricWind=&amp;metricTemp=&amp;radarRange=-1"
+        title="Radar Precipitazioni Sardegna - Animazione" frameborder="0" scrolling="no" allowfullscreen>
       </iframe>
       <footer class="mc-sat-footer mc-panel-secondary">Fonte: Windy.com</footer>
     </article>
@@ -106,44 +110,46 @@
     </article>
   </section>
 
-  <section class="mc-sat-section mc-panel" id="mc-sat-temperature" *ngIf="!utilityService.isHttps()">
-    <h2 class="mc-sat-section-title mc-panel-title mc-section-title">04 · TEMPERATURE E PRESSIONE</h2>
-    <article class="mc-sat-card mc-panel">
-      <satellite
-        [titleImgRadar]="'Temperature in Tempo Reale'"
+  @if (!utilityService.isHttps()) {
+    <section class="mc-sat-section mc-panel" id="mc-sat-temperature">
+      <h2 class="mc-sat-section-title mc-panel-title mc-section-title">04 · TEMPERATURE E PRESSIONE</h2>
+      <article class="mc-sat-card mc-panel">
+        <satellite
+          [titleImgRadar]="'Temperature in Tempo Reale'"
         [srcImage]="'https://retemeteo.lineameteo.it/mappe/t2m_sud.png?v=' + cache.temperature"
         [infoAlt]="'Temperature in Tempo Reale'"
-        [class]="'radar-no-heigth'">
-      </satellite>
-      <footer class="mc-sat-footer mc-panel-secondary">Fonte: retemeteo.lineameteo.it</footer>
-    </article>
-    <article class="mc-sat-card mc-panel">
-      <satellite
-        [titleImgRadar]="'Temperature in Tempo Reale Sardegna'"
+          [class]="'radar-no-heigth'">
+        </satellite>
+        <footer class="mc-sat-footer mc-panel-secondary">Fonte: retemeteo.lineameteo.it</footer>
+      </article>
+      <article class="mc-sat-card mc-panel">
+        <satellite
+          [titleImgRadar]="'Temperature in Tempo Reale Sardegna'"
         [srcImage]="'//www.centrometeo.com/stations/lmt/station_temp_sardegna.png?v=' + cache.temperature"
         [infoAlt]="'Temperature in Tempo Reale Sardegna'"
-        [class]="'radar-meteonetwork'" [zoom]="1.2">
-      </satellite>
-      <footer class="mc-sat-footer mc-panel-secondary">Fonte: CentroMeteo</footer>
-    </article>
-    <article class="mc-sat-card mc-panel">
-      <satellite
-        [titleImgRadar]="'Pressione Sardegna - Live'"
+          [class]="'radar-meteonetwork'" [zoom]="1.2">
+        </satellite>
+        <footer class="mc-sat-footer mc-panel-secondary">Fonte: CentroMeteo</footer>
+      </article>
+      <article class="mc-sat-card mc-panel">
+        <satellite
+          [titleImgRadar]="'Pressione Sardegna - Live'"
         [srcImage]="'//www.centrometeo.com/stations/lmt/station_press_sardegna.png?v=' + cache.temperature"
         [infoAlt]="'Pressione Sardegna - Live'"
-        [class]="'radar-meteonetwork'" [zoom]="1.2">
-      </satellite>
-      <footer class="mc-sat-footer mc-panel-secondary">Fonte: CentroMeteo</footer>
-    </article>
-  </section>
+          [class]="'radar-meteonetwork'" [zoom]="1.2">
+        </satellite>
+        <footer class="mc-sat-footer mc-panel-secondary">Fonte: CentroMeteo</footer>
+      </article>
+    </section>
+  }
 
   <section class="mc-sat-section mc-panel" id="mc-sat-rete">
     <h2 class="mc-sat-section-title mc-panel-title mc-section-title">{{ utilityService.isHttps() ? "04" : "05" }} · RETE SARDEGNA</h2>
     <article class="mc-sat-card mc-panel">
       <h3 class="mc-sat-card-title mc-content-title">Rete Sardegna</h3>
       <iframe loading="lazy" class="radar mc-sat-interactive mc-sat-sardegna-rete" height="1000" style="height: 1000px;"
-              src="https://www.sardegna-clima.it/google_earth/mappe/webmaps.php"
-              title="Rete Sardegna" frameborder="0" scrolling="no" allowfullscreen>
+        src="https://www.sardegna-clima.it/google_earth/mappe/webmaps.php"
+        title="Rete Sardegna" frameborder="0" scrolling="no" allowfullscreen>
       </iframe>
       <footer class="mc-sat-footer mc-panel-secondary">Fonte: www.sardegna-clima.it</footer>
     </article>

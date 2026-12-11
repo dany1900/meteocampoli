@@ -1,3 +1,5 @@
+import { inject as mcPeriodicInject, NgZone as McPeriodicZone } from '@angular/core';
+import { mcPeriodicTimer } from '../../service/meteo-periodic';
 
 import {
   Component,
@@ -5,13 +7,15 @@ import {
   OnDestroy,
   OnInit,
   Inject,
-  PLATFORM_ID
+  PLATFORM_ID,
+  ChangeDetectionStrategy,
+  ChangeDetectorRef
 } from '@angular/core';
 
 import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
-import { Subject, timer, of } from 'rxjs';
+import { Subject, of } from 'rxjs';
 import { catchError, switchMap, takeUntil, timeout } from 'rxjs/operators';
 
 interface LivelloSintesi {
@@ -41,11 +45,16 @@ interface RispostaSintesi {
 }
 
 @Component({
-  selector: 'app-radiosondaggi-sintesi',
-  templateUrl: './radiosondaggi-sintesi.component.html',
-  styleUrls: ['./radiosondaggi-sintesi.component.css']
+    selector: 'app-radiosondaggi-sintesi',
+    templateUrl: './radiosondaggi-sintesi.component.html',
+    styleUrls: ['./radiosondaggi-sintesi.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class RadiosondaggiSintesiComponent implements OnInit, OnDestroy {
+  private readonly mcPeriodicZone = mcPeriodicInject(McPeriodicZone);
+  private readonly mcCdr = mcPeriodicInject(ChangeDetectorRef);
+
 
   @Input() regione = '';
 
@@ -90,7 +99,7 @@ export class RadiosondaggiSintesiComponent implements OnInit, OnDestroy {
     // Solo cache del sito, nessun accesso
     // alle fonti esterne dal browser.
 
-    timer(0, 60 * 1000).pipe(
+    mcPeriodicTimer(this.mcPeriodicZone, 0, 60 * 1000).pipe(
 
       switchMap(() =>
         this.http.get<RispostaSintesi>(
@@ -114,6 +123,8 @@ export class RadiosondaggiSintesiComponent implements OnInit, OnDestroy {
         res && Array.isArray(res.stazioni)
           ? res.stazioni
           : [];
+
+      this.mcCdr.markForCheck();
 
     });
 
@@ -457,18 +468,24 @@ export class RadiosondaggiSintesiComponent implements OnInit, OnDestroy {
 
     };
 
-    // Priorità al riferimento centralizzato
-    // fornito dal backend PHP.
-
-    if (s.riferimentoUtc !== undefined) {
-
+    // Per gli archivi osservativi l'orario principale e' il ciclo nominale.
+    const ufficiale = s.fonte === 'University of Wyoming' ||
+      s.fonte === 'NOAA IGRA 2.2';
+    if (ufficiale) {
       return {
-        data: parse(s.riferimentoUtc),
-        tipo: s.tipoRiferimento || '',
-        descrizione:
-          s.tipoRiferimento || 'Riferimento centralizzato'
+        data: parse(s.dataUtc),
+        tipo: 'Ciclo',
+        descrizione: `${s.fonte} · Ciclo nominale d'archivio (ora italiana)`
       };
+    }
 
+    const riferimento = parse(s.riferimentoUtc);
+    if (riferimento !== null) {
+      return {
+        data: riferimento,
+        tipo: s.tipoRiferimento || 'Media',
+        descrizione: `${s.fonte || 'Fonte N/D'} · ${s.tipoRiferimento || 'Media passaggi'}`
+      };
     }
 
     const a = parse(s.p850?.dataUtc);

@@ -1,22 +1,20 @@
+import { inject as mcPeriodicInject, NgZone as McPeriodicZone } from '@angular/core';
+import { mcPeriodicTimer } from '../../service/meteo-periodic';
 import {
   Component,
   OnInit,
   OnDestroy,
   Inject,
-  PLATFORM_ID
+  PLATFORM_ID,
+  ChangeDetectionStrategy,
+  ChangeDetectorRef
 } from '@angular/core';
 
 import { isPlatformBrowser } from '@angular/common';
 
-import {
-  HttpClient
-} from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 
-import {
-  Subject,
-  timer,
-  EMPTY
-} from 'rxjs';
+import { Subject, EMPTY } from 'rxjs';
 
 import {
   catchError,
@@ -154,16 +152,17 @@ interface RadiosondaggioSticker {
 }
 
 @Component({
-
-  selector: 'app-sticker-ecowitt',
-
-  templateUrl: './sticker-ecowitt.component.html',
-
-  styleUrls: ['./sticker-ecowitt.component.css']
-
+    selector: 'app-sticker-ecowitt',
+    templateUrl: './sticker-ecowitt.component.html',
+    styleUrls: ['./sticker-ecowitt.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class StickerEcowittComponent
   implements OnInit, OnDestroy {
+  private readonly mcPeriodicZone = mcPeriodicInject(McPeriodicZone);
+  private readonly mcCdr = mcPeriodicInject(ChangeDetectorRef);
+
 
   /* ===============================================
      CONFIGURAZIONE
@@ -226,7 +225,7 @@ export class StickerEcowittComponent
   private avviaRadiosondaggio(): void {
     this.demoRadiosondaggio = false; // Unica cache anche in sviluppo.
 
-    timer(0, 60 * 1000).pipe(
+    mcPeriodicTimer(this.mcPeriodicZone, 0, 60 * 1000).pipe(
       exhaustMap(() => this.http.get<{ stazioni: RadiosondaggioSticker[] }>(
         '/assets/php/radiosondaggi-sintesi.php'
       ).pipe(
@@ -234,6 +233,7 @@ export class StickerEcowittComponent
         catchError(() => {
           this.erroreRadiosondaggio = true;
           this.radiosondaggio = null;
+          this.mcCdr.markForCheck();
           return EMPTY;
         })
       )),
@@ -248,6 +248,7 @@ export class StickerEcowittComponent
         this.radiosondaggio = null;
         this.erroreRadiosondaggio = true;
       }
+      this.mcCdr.markForCheck();
     });
   }
 
@@ -283,12 +284,17 @@ export class StickerEcowittComponent
   }
 
   riferimentoRadiosondaggio(): string | null {
-    if (this.radiosondaggio?.riferimentoUtc !== undefined) return this.radiosondaggio.riferimentoUtc;
     const parse = (v?: string | null): number | null => {
       if (!v) return null;
       const ms = Date.parse(v);
       return Number.isFinite(ms) ? ms : null;
     };
+    const r = this.radiosondaggio;
+    if (!r) return null;
+    if (r.fonte === 'University of Wyoming' || r.fonte === 'NOAA IGRA 2.2') {
+      return parse(r.dataUtc) !== null ? r.dataUtc : null;
+    }
+    if (parse(r.riferimentoUtc) !== null) return r.riferimentoUtc!;
     const a = parse(this.radiosondaggio?.p850?.dataUtc);
     const b = parse(this.radiosondaggio?.p500?.dataUtc);
     const ciclo = parse(this.radiosondaggio?.dataUtc);
@@ -318,7 +324,11 @@ export class StickerEcowittComponent
     const r = this.radiosondaggio;
     if (!r || !r.dataUtc) return 'Radiosondaggio Pratica di Mare non disponibile';
     return 'Radiosondaggio Pratica di Mare · riferimento ' + this.orarioRadiosondaggio() + ' IT · ' +
-      (r.fonte || 'Fonte N/D') + ' · ' + (r.tipoRiferimento || 'Riferimento') + (r.pressioneStimata ? ' · livelli di pressione stimati' : '') +
+      (r.fonte || 'Fonte N/D') + ' · ' +
+      (r.fonte === 'University of Wyoming' || r.fonte === 'NOAA IGRA 2.2'
+        ? 'Ciclo nominale d\'archivio'
+        : (r.riferimentoUtc && Number.isFinite(Date.parse(r.riferimentoUtc))
+          ? (r.tipoRiferimento || 'Media passaggi') : 'Orario di riferimento')) + (r.pressioneStimata ? ' · livelli di pressione stimati' : '') +
       (r.zeroTermicoFonte ? ' · Zero termico: ' + r.zeroTermicoFonte : '') +
       (this.radiosondaggioPrecedente() ? ' · Dato precedente' : '') +
       (this.erroreRadiosondaggio ? ' · Ultimo aggiornamento non riuscito' : '');
@@ -326,7 +336,7 @@ export class StickerEcowittComponent
 
   private avviaAggiornamentoAutomatico(): void {
 
-    timer(0, this.refreshInterval)
+    mcPeriodicTimer(this.mcPeriodicZone, 0, this.refreshInterval)
 
       .pipe(
 
@@ -343,6 +353,7 @@ export class StickerEcowittComponent
               catchError(error => {
 
                 this.gestisciErrore(error);
+                this.mcCdr.markForCheck();
 
                 return EMPTY;
 
@@ -359,6 +370,7 @@ export class StickerEcowittComponent
       .subscribe(response => {
 
         this.gestisciRisposta(response);
+        this.mcCdr.markForCheck();
 
       });
 

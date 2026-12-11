@@ -1,5 +1,5 @@
 
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-stazioni-meteo-status',
@@ -8,6 +8,7 @@ import { Component, Input } from '@angular/core';
 
   templateUrl: './stazioni-meteo-status.component.html',
 
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./stazioni-meteo-status.component.css']
 })
 export class StazioniMeteoStatusComponent {

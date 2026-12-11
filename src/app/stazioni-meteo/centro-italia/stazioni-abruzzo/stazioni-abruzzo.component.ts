@@ -1,6 +1,7 @@
-import { CommonModule } from '@angular/common';
+import { inject as mcZonelessInject, ChangeDetectorRef as McZonelessCdr } from '@angular/core';
+
 import { SharedModule } from '../../../shared/shared.module';
-import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
@@ -62,13 +63,15 @@ interface EsitoFonteAbruzzo {
 }
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, SharedModule],
-  selector: 'stazioni-abruzzo',
-  templateUrl: './stazioni-abruzzo.component.html',
-  styleUrls: ['./stazioni-abruzzo.component.css']
+    imports: [SharedModule],
+    selector: 'stazioni-abruzzo',
+    templateUrl: './stazioni-abruzzo.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrls: ['./stazioni-abruzzo.component.css']
 })
 export class StazioniAbruzzoComponent implements OnInit, OnDestroy {
+  private readonly mcZonelessCdr = mcZonelessInject(McZonelessCdr);
+
 
   private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
 
@@ -338,6 +341,7 @@ export class StazioniAbruzzoComponent implements OnInit, OnDestroy {
         map(esito => ({ fonte: 'mnw', esito }))
       )
     ).subscribe(({ fonte, esito }) => {
+        this.mcZonelessCdr.markForCheck();
       risultati[fonte] = esito;
       risposteCompletate++;
       this.rispostaRicevuta = true;

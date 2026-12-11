@@ -1,6 +1,7 @@
-import { CommonModule } from '@angular/common';
+import { inject as mcZonelessInject, ChangeDetectorRef as McZonelessCdr } from '@angular/core';
+
 import { SharedModule } from '../../shared/shared.module';
-import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { geografiaDpcnLiguria } from '../italia-meteo/liguria-dpcn.mapping';
 import { provinciaDpcnPiemonte } from '../italia-meteo/piemonte-dpcn.mapping';
@@ -37,13 +38,15 @@ interface EsitoGenerali { stazioni: StazioneGenerali[]; errore: string; cacheObs
 interface RispostaMeteoNetwork extends StazioniMeteoRisposta { cacheObsoleta?: boolean; messaggio?: string | null; ultimoFile?: string | null; }
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, SharedModule],
-  selector: 'stazioni-generali',
-  templateUrl: './stazioni-generali.component.html',
-  styleUrls: ['./stazioni-generali.component.css']
+    imports: [SharedModule],
+    selector: 'stazioni-generali',
+    templateUrl: './stazioni-generali.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrls: ['./stazioni-generali.component.css']
 })
 export class StazioniGeneraliComponent implements OnInit, OnDestroy {
+  private readonly mcZonelessCdr = mcZonelessInject(McZonelessCdr);
+
   private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
 
   imageLoader = true;
@@ -997,6 +1000,7 @@ export class StazioniGeneraliComponent implements OnInit, OnDestroy {
           map(r => r as EsitoGenerali), catchError(() => of({ stazioni: [], errore: 'Ecowitt non disponibile', cacheObsoleta: false } as EsitoGenerali))) }];
     this.richiesta = from(fonti).pipe(mergeMap(f => f.richiesta.pipe(map(esito => ({ id: f.id, esito }))), 4))
       .subscribe({ next: ({ id, esito }) => {
+        this.mcZonelessCdr.markForCheck();
           risultati[id] = esito;
           this.fontiCompletate++;
           const esterne = Object.keys(risultati).filter(k => k !== 'ecowitt')
@@ -1011,9 +1015,11 @@ export class StazioniGeneraliComponent implements OnInit, OnDestroy {
           this.aggiornaStatisticheProvince();
           this.aggiornaFiltri();
         }, complete: () => {
+        this.mcZonelessCdr.markForCheck();
           this.caricamentoStazioni = false;
           this.erroreStazioni = this.tutteLeStazioni.length ? '' : 'Nessuna rete disponibile.';
         }, error: () => {
+        this.mcZonelessCdr.markForCheck();
           this.caricamentoStazioni = false;
           this.rispostaRicevuta = true;
           this.erroreStazioni = 'Impossibile completare il caricamento.';

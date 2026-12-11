@@ -1,10 +1,12 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {UtiliyService} from '../../../../service/utiliy.service';
 
 @Component({
-  selector: 'webcam-isernia',
-  templateUrl: './webcam-isernia.component.html',
-  styleUrls: ['./webcam-isernia.component.css']
+    selector: 'webcam-isernia',
+    templateUrl: './webcam-isernia.component.html',
+    styleUrls: ['./webcam-isernia.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class WebcamIserniaComponent implements OnInit {
 

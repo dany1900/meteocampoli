@@ -1,4 +1,5 @@
-import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { inject as mcZonelessInject, ChangeDetectorRef as McZonelessCdr } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Subscription } from 'rxjs';
 import { StazioneMeteoSticker } from '../../../shared/sticker-meteo/sticker-meteo.model';
@@ -25,11 +26,15 @@ interface RispostaMRA {
 }
 
 @Component({
-  selector: 'app-meteoregione-abruzzo-stazioni',
-  templateUrl: './meteoregione-abruzzo-stazioni.component.html',
-  styleUrls: ['./meteoregione-abruzzo-stazioni.component.css']
+    selector: 'app-meteoregione-abruzzo-stazioni',
+    templateUrl: './meteoregione-abruzzo-stazioni.component.html',
+    styleUrls: ['./meteoregione-abruzzo-stazioni.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class MeteoregioneAbruzzoStazioniComponent implements OnInit, OnDestroy {
+  private readonly mcZonelessCdr = mcZonelessInject(McZonelessCdr);
+
   @Input() titolo = 'Stazioni Meteo Abruzzo — Meteo Regione Abruzzo';
   @Input() sogliaMinuti = 60;
 
@@ -78,6 +83,7 @@ export class MeteoregioneAbruzzoStazioniComponent implements OnInit, OnDestroy {
     const params = new HttpParams().set('_', String(Date.now()));
     this.richiesta = this.http.get<RispostaMRA>(this.endpoint, { params }).subscribe({
       next: data => {
+        this.mcZonelessCdr.markForCheck();
         this.caricamento = false;
         this.rispostaRicevuta = true;
         if (!data || !Array.isArray(data.stazioni)) {
@@ -93,6 +99,7 @@ export class MeteoregioneAbruzzoStazioniComponent implements OnInit, OnDestroy {
         this.aggiornaFiltri();
       },
       error: e => {
+        this.mcZonelessCdr.markForCheck();
         this.caricamento = false;
         this.errore = e?.error?.errore ||
           'Meteo Regione Abruzzo non disponibile. Controlla il PHP e la cache.';

@@ -1,10 +1,12 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {UtiliyService} from '../../../../service/utiliy.service';
 
 @Component({
-  selector: 'webcam-perugia',
-  templateUrl: './webcam-perugia.component.html',
-  styleUrls: ['./webcam-perugia.component.css']
+    selector: 'webcam-perugia',
+    templateUrl: './webcam-perugia.component.html',
+    styleUrls: ['./webcam-perugia.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class WebcamPerugiaComponent implements OnInit {
 

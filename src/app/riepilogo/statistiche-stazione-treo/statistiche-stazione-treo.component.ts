@@ -1,22 +1,26 @@
-import { inject, PLATFORM_ID } from '@angular/core';
+import { inject as mcZonelessInject, ChangeDetectorRef as McZonelessCdr } from '@angular/core';
+import { inject, PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import {Component, EventEmitter, OnInit, Output, Renderer2} from '@angular/core';
-import {MatTableDataSource} from '@angular/material/table';
 import {FormBuilder, FormControl} from '@angular/forms';
 import {SEOService} from '../../service/seoservice.service';
 import {Router} from '@angular/router';
 import {UtiliyService} from '../../service/utiliy.service';
-import {HttpClient} from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import {AnnualRaw, DatoGiornalieroRaw, StatisticheStazioneTreoInterface} from './statistiche-stazione-treo.interface';
 import {timeout} from 'rxjs/operators';
 import {FileService} from '../../service/file.service';
 import {dataRoma, GiornoAnnuale, giornoApiAnnuale, riepilogoAnnuale} from '../statistiche-annuali.util';
 
 @Component({
-  selector: 'statistiche-stazione-treo',
-  templateUrl: './statistiche-stazione-treo.component.html'
+    selector: 'statistiche-stazione-treo',
+    templateUrl: './statistiche-stazione-treo.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class StatisticheStazioneTreoComponent implements OnInit {
+  private readonly mcZonelessCdr = mcZonelessInject(McZonelessCdr);
+
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   title: string;
@@ -30,8 +34,8 @@ export class StatisticheStazioneTreoComponent implements OnInit {
   arrResponseAnno: StatisticheStazioneTreoInterface[] = [];
   displayedColumns: string[] = ['giorno', 'tempMin', 'tempMax', 'tempMedia', 'vento', 'pressione', 'umidita', 'pioggia'];
   displayedColumnsAnno: string[] = ['anno', 'tempMin', 'tempMax', 'tempMedia', 'vento', 'pressione', 'pioggiaGiornalieraMax', 'pioggia'];
-  dataSource = new MatTableDataSource<StatisticheStazioneTreoInterface>(this.arrResponse);
-  dataSourceAnno = new MatTableDataSource<StatisticheStazioneTreoInterface>(this.arrResponseAnno);
+  dataSource = { data: this.arrResponse };
+  dataSourceAnno = { data: this.arrResponseAnno };
   isVisible = false;
   isVisibleAnno = false;
 
@@ -474,6 +478,7 @@ export class StatisticheStazioneTreoComponent implements OnInit {
         console.error('Errore storico Treo', e);
       }
     } finally {
+      this.mcZonelessCdr.markForCheck();
       if (richiesta === this.richiestaStorico) {
         this.imageLoader = false;
         this.imageLoaderAnno = false;

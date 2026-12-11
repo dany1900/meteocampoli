@@ -1,19 +1,26 @@
-import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { inject as mcPeriodicInject, NgZone as McPeriodicZone, ChangeDetectorRef } from '@angular/core';
+import { mcPeriodicTimer } from '../../service/meteo-periodic';
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
 import { SEOService } from '../../service/seoservice.service';
 import { UtiliyService } from '../../service/utiliy.service';
-import { interval, Subscription } from 'rxjs';
+import { Subscription } from 'rxjs';
 
 type GruppoSatellite = 'satellite' | 'fulmini' | 'radar' | 'sinottica';
 
 @Component({
-  selector: 'satellite-mondo',
-  templateUrl: './satellite-mondo.component.html',
-  styleUrls: ['../satellite.component.css']
+    selector: 'satellite-mondo',
+    templateUrl: './satellite-mondo.component.html',
+    styleUrls: ['../satellite.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class SatelliteMondoComponent implements OnInit, OnDestroy {
+  private readonly mcPeriodicZone = mcPeriodicInject(McPeriodicZone);
+  private readonly mcCdr = mcPeriodicInject(ChangeDetectorRef);
+
   private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
 
   imageLoader = true;
@@ -52,7 +59,7 @@ export class SatelliteMondoComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.utilityService.scrollToSpecifyPosition();
     if (this.mcIsBrowser) {
-      this.timer = interval(30000).subscribe(() => this.aggiornaSeNecessario());
+      this.timer = mcPeriodicTimer(this.mcPeriodicZone, 30000, 30000).subscribe(() => this.aggiornaSeNecessario());
     }
   }
 
@@ -83,6 +90,7 @@ export class SatelliteMondoComponent implements OnInit, OnDestroy {
     this.preventCache = now;
     this.urlSat = 'https://www.meteo60.fr/satellites/animation-satellite-ir-france.gif?v=' + now;
     this.ultimoAggiornamento = new Date(now);
+    this.mcCdr.markForCheck();
   }
 
   cambiaAggiornamento(event: Event): void {

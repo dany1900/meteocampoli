@@ -1,29 +1,43 @@
 <section class="mc-info-section mc-contact-section mc-panel">
   <h2 class="mc-info-heading mc-panel-title">Contatta Meteo Campoli</h2>
   <p class="mc-info-intro">Hai domande, suggerimenti o segnalazioni? Scrivici attraverso il modulo.</p>
-  <mat-card [hidden]="imageLoader" *ngIf="isVisible" class="cp-card">
-    <div class="cp-intro"><span aria-hidden="true">✉</span><div><strong>Scrivici direttamente</strong><p>Compila tutti i campi per inviarci il tuo messaggio.</p></div></div>
-    <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="cp-form">
-      <div class="cp-field"><label for="cp-name">Nome <span aria-hidden="true">*</span></label>
+  @if (isVisible) {
+    <mat-card appearance="outlined" [hidden]="imageLoader" class="cp-card">
+      <div class="cp-intro"><span aria-hidden="true">✉</span><div><strong>Scrivici direttamente</strong><p>Compila tutti i campi per inviarci il tuo messaggio.</p></div></div>
+      <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="cp-form">
+        <div class="cp-field"><label for="cp-name">Nome <span aria-hidden="true">*</span></label>
         <input id="cp-name" required formControlName="name" placeholder="Inserisci il tuo nome" autocomplete="name" />
-        <p class="cp-error" *ngIf="contactForm.get('name').touched && contactForm.get('name').hasError('required')" role="alert">Il nome è obbligatorio</p>
+        @if (contactForm.get('name').touched && contactForm.get('name').hasError('required')) {
+          <p class="cp-error" role="alert">Il nome è obbligatorio</p>
+        }
       </div>
       <div class="cp-field"><label for="cp-email">Email <span aria-hidden="true">*</span></label>
-        <input id="cp-email" required type="email" formControlName="email" placeholder="Inserisci la tua email" autocomplete="email" />
-        <p class="cp-error" *ngIf="contactForm.get('email').touched && contactForm.get('email').hasError('required')" role="alert">L'email è obbligatoria</p>
-        <p class="cp-error" *ngIf="contactForm.get('email').touched && contactForm.get('email').hasError('email')" role="alert">Inserisci un'email valida</p>
-      </div>
-      <div class="cp-field cp-message"><label for="cp-message">Messaggio <span aria-hidden="true">*</span></label>
-        <textarea id="cp-message" required formControlName="message" rows="5" placeholder="Scrivi il tuo messaggio"></textarea>
-        <p class="cp-error" *ngIf="contactForm.get('message').touched && contactForm.get('message').hasError('required')" role="alert">Il messaggio è obbligatorio</p>
-      </div>
-      <div class="cp-actions">
-        <button type="submit" [disabled]="contactForm.invalid || imageLoader" class="cp-send">Invia messaggio <span aria-hidden="true">↗</span></button>
-      </div>
-    </form>
-  </mat-card>
-  <div *ngIf="imageLoader" class="mc-contact-loading"><mat-spinner mode="indeterminate" [diameter]="45"></mat-spinner><p>Attendi il completamento dell’operazione…</p></div>
-  <ng-container [hidden]="imageLoader" *ngIf="messageAfterSend">
+      <input id="cp-email" required type="email" formControlName="email" placeholder="Inserisci la tua email" autocomplete="email" />
+      @if (contactForm.get('email').touched && contactForm.get('email').hasError('required')) {
+        <p class="cp-error" role="alert">L'email è obbligatoria</p>
+      }
+      @if (contactForm.get('email').touched && contactForm.get('email').hasError('email')) {
+        <p class="cp-error" role="alert">Inserisci un'email valida</p>
+      }
+    </div>
+    <div class="cp-field cp-message"><label for="cp-message">Messaggio <span aria-hidden="true">*</span></label>
+    <textarea id="cp-message" required formControlName="message" rows="5" placeholder="Scrivi il tuo messaggio"></textarea>
+    @if (contactForm.get('message').touched && contactForm.get('message').hasError('required')) {
+      <p class="cp-error" role="alert">Il messaggio è obbligatorio</p>
+    }
+  </div>
+  <div class="cp-actions">
+    <button type="submit" [disabled]="contactForm.invalid || imageLoader" class="cp-send">Invia messaggio <span aria-hidden="true">↗</span></button>
+  </div>
+</form>
+</mat-card>
+}
+@if (imageLoader) {
+  <div class="mc-contact-loading"><mat-spinner mode="indeterminate" [diameter]="45"></mat-spinner><p>Attendi il completamento dell’operazione…</p></div>
+}
+@if (messageAfterSend) {
+  <ng-container [hidden]="imageLoader">
     <p class="message-post-mail mc-contact-result" role="status">{{ messageAfterSend }}</p>
   </ng-container>
+}
 </section>

@@ -1,11 +1,13 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {SEOService} from '../../../service/seoservice.service';
 import {UtiliyService} from '../../../service/utiliy.service';
 
 @Component({
-  selector: 'giardinaggio',
-  templateUrl: './giardinaggio.component.html',
-  styleUrls: ['./giardinaggio.component.css']
+    selector: 'giardinaggio',
+    templateUrl: './giardinaggio.component.html',
+    styleUrls: ['./giardinaggio.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class GiardinaggioComponent implements OnInit {
 

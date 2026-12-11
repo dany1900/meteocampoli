@@ -1,71 +1,75 @@
 <section class="mc-effemeridi" aria-label="Effemeridi di Campoli Appennino">
   <h2 class="mc-info-heading mc-panel-title">Orari alba e tramonto locali</h2>
   <p class="mc-info-intro">Campoli Appennino · Durata della luce diurna e crepuscolo civile.</p>
-  <mat-spinner *ngIf="imageLoader" mode="indeterminate"></mat-spinner>
-  <div [hidden]="imageLoader" *ngIf="isVisible">
-    <section class="mc-eph-section mc-eph-section-calendar">
-      <h3>Calendario solare</h3>
-      <p class="mc-eph-note">Seleziona un’intestazione per ordinare i dati.</p>
-      <div class="mc-eph-scroll" tabindex="0" role="region" aria-label="Tabella orari solari">
-        <table mat-table [dataSource]="dataSource" matSort class="mc-eph-table">
-          <ng-container matColumnDef="giorno">
-            <th class="effemeridi-giorno-header" mat-header-cell *matHeaderCellDef mat-sort-header>Giorno</th>
-            <td class="effemeridi-giorno-body" mat-cell *matCellDef="let element">{{ element.giorno }}</td>
-          </ng-container>
-          <ng-container matColumnDef="durataGiorno">
-            <th class="effemeridi-durata-header" mat-header-cell *matHeaderCellDef mat-sort-header>Durata giorno</th>
-            <td class="effemeridi-durata-body" mat-cell *matCellDef="let element">{{ element.dayLength }}</td>
-          </ng-container>
-          <ng-container matColumnDef="alba">
-            <th class="effemeridi-alba-header" mat-header-cell *matHeaderCellDef mat-sort-header>☀ Alba</th>
-            <td class="effemeridi-alba-body" mat-cell *matCellDef="let element">{{ element.sunrise }}</td>
-          </ng-container>
-          <ng-container matColumnDef="tramonto">
-            <th class="effemeridi-tramonto-header" mat-header-cell *matHeaderCellDef mat-sort-header>Tramonto</th>
-            <td class="effemeridi-tramonto-body" mat-cell *matCellDef="let element">{{ element.sunset }}</td>
-          </ng-container>
-          <ng-container matColumnDef="inizioCrepuscolo">
-            <th class="effemeridi-inizio-crepuscolo-header" mat-header-cell *matHeaderCellDef mat-sort-header>Inizio crepuscolo</th>
-            <td class="effemeridi-inizio-crepuscolo-body" mat-cell *matCellDef="let element">{{ element.civilTwilightBegin }}</td>
-          </ng-container>
-          <ng-container matColumnDef="fineCrepuscolo">
-            <th class="effemeridi-fine-crepuscolo-header" mat-header-cell *matHeaderCellDef mat-sort-header>Fine crepuscolo</th>
-            <td class="effemeridi-fine-crepuscolo-body" mat-cell *matCellDef="let element">{{ element.civilTwilightEnd }}</td>
-          </ng-container>
-          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-        </table>
-      </div>
-    </section>
-    <section class="mc-eph-section mc-eph-section-facts">
-      <h3>Dati geografici di riferimento</h3>
-      <div class="mc-eph-facts">
-        <div><span>Latitudine</span><strong>41°44′12″ N</strong></div>
-        <div><span>Longitudine</span><strong>13°41′4″ E</strong></div>
-        <div><span>Altitudine paese</span><strong>650 m s.l.m.</strong></div>
-        <div><span>Altitudine stazione</span><strong>500 m s.l.m.</strong></div>
-      </div>
-      <p class="mc-eph-note">Ora italiana: UTC+1 (ora solare), UTC+2 (ora legale). Angolo zenitale di riferimento per alba e tramonto: 90°50′.</p>
-    </section>
-    <section class="mc-eph-section mc-eph-section-average">
-      <h3>Durata media del giorno</h3>
-      <div class="mc-eph-average"><span>MEDIA ANNUALE</span><strong>12 h 22 min</strong></div>
-      <p class="mc-eph-note">Valori medi mensili riportati nell’archivio di Campoli Appennino.</p>
-      <div class="mc-eph-months">
-        <div class="mc-eph-month"><span>Gennaio</span><strong>9 h 42 min</strong><div class="mc-eph-bar" aria-hidden="true"><i style="width:40.42%"></i></div></div>
-        <div class="mc-eph-month"><span>Febbraio</span><strong>10 h 45 min</strong><div class="mc-eph-bar" aria-hidden="true"><i style="width:44.79%"></i></div></div>
-        <div class="mc-eph-month"><span>Marzo</span><strong>12 h 05 min</strong><div class="mc-eph-bar" aria-hidden="true"><i style="width:50.35%"></i></div></div>
-        <div class="mc-eph-month"><span>Aprile</span><strong>13 h 29 min</strong><div class="mc-eph-bar" aria-hidden="true"><i style="width:56.18%"></i></div></div>
-        <div class="mc-eph-month"><span>Maggio</span><strong>14 h 42 min</strong><div class="mc-eph-bar" aria-hidden="true"><i style="width:61.25%"></i></div></div>
-        <div class="mc-eph-month"><span>Giugno</span><strong>15 h 20 min</strong><div class="mc-eph-bar" aria-hidden="true"><i style="width:63.89%"></i></div></div>
-        <div class="mc-eph-month"><span>Luglio</span><strong>15 h 02 min</strong><div class="mc-eph-bar" aria-hidden="true"><i style="width:62.64%"></i></div></div>
-        <div class="mc-eph-month"><span>Agosto</span><strong>13 h 59 min</strong><div class="mc-eph-bar" aria-hidden="true"><i style="width:58.26%"></i></div></div>
-        <div class="mc-eph-month"><span>Settembre</span><strong>12 h 38 min</strong><div class="mc-eph-bar" aria-hidden="true"><i style="width:52.64%"></i></div></div>
-        <div class="mc-eph-month"><span>Ottobre</span><strong>11 h 15 min</strong><div class="mc-eph-bar" aria-hidden="true"><i style="width:46.88%"></i></div></div>
-        <div class="mc-eph-month"><span>Novembre</span><strong>10 h 01 min</strong><div class="mc-eph-bar" aria-hidden="true"><i style="width:41.74%"></i></div></div>
-        <div class="mc-eph-month"><span>Dicembre</span><strong>9 h 23 min</strong><div class="mc-eph-bar" aria-hidden="true"><i style="width:39.10%"></i></div></div>
-      </div>
-      <p class="mc-eph-note">La barra rappresenta la quota di luce diurna rispetto alle 24 ore.</p>
-    </section>
-  </div>
+  @if (imageLoader) {
+    <mat-spinner mode="indeterminate"></mat-spinner>
+  }
+  @if (isVisible) {
+    <div [hidden]="imageLoader">
+      <section class="mc-eph-section mc-eph-section-calendar">
+        <h3>Calendario solare</h3>
+        <p class="mc-eph-note">Seleziona un’intestazione per ordinare i dati.</p>
+        <div class="mc-eph-scroll" tabindex="0" role="region" aria-label="Tabella orari solari">
+          <table mat-table [dataSource]="dataSource" matSort class="mc-eph-table">
+            <ng-container matColumnDef="giorno">
+              <th class="effemeridi-giorno-header" mat-header-cell *matHeaderCellDef mat-sort-header>Giorno</th>
+              <td class="effemeridi-giorno-body" mat-cell *matCellDef="let element">{{ element.giorno }}</td>
+            </ng-container>
+            <ng-container matColumnDef="durataGiorno">
+              <th class="effemeridi-durata-header" mat-header-cell *matHeaderCellDef mat-sort-header>Durata giorno</th>
+              <td class="effemeridi-durata-body" mat-cell *matCellDef="let element">{{ element.dayLength }}</td>
+            </ng-container>
+            <ng-container matColumnDef="alba">
+              <th class="effemeridi-alba-header" mat-header-cell *matHeaderCellDef mat-sort-header>☀ Alba</th>
+              <td class="effemeridi-alba-body" mat-cell *matCellDef="let element">{{ element.sunrise }}</td>
+            </ng-container>
+            <ng-container matColumnDef="tramonto">
+              <th class="effemeridi-tramonto-header" mat-header-cell *matHeaderCellDef mat-sort-header>Tramonto</th>
+              <td class="effemeridi-tramonto-body" mat-cell *matCellDef="let element">{{ element.sunset }}</td>
+            </ng-container>
+            <ng-container matColumnDef="inizioCrepuscolo">
+              <th class="effemeridi-inizio-crepuscolo-header" mat-header-cell *matHeaderCellDef mat-sort-header>Inizio crepuscolo</th>
+              <td class="effemeridi-inizio-crepuscolo-body" mat-cell *matCellDef="let element">{{ element.civilTwilightBegin }}</td>
+            </ng-container>
+            <ng-container matColumnDef="fineCrepuscolo">
+              <th class="effemeridi-fine-crepuscolo-header" mat-header-cell *matHeaderCellDef mat-sort-header>Fine crepuscolo</th>
+              <td class="effemeridi-fine-crepuscolo-body" mat-cell *matCellDef="let element">{{ element.civilTwilightEnd }}</td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+          </table>
+        </div>
+      </section>
+      <section class="mc-eph-section mc-eph-section-facts">
+        <h3>Dati geografici di riferimento</h3>
+        <div class="mc-eph-facts">
+          <div><span>Latitudine</span><strong>41°44′12″ N</strong></div>
+          <div><span>Longitudine</span><strong>13°41′4″ E</strong></div>
+          <div><span>Altitudine paese</span><strong>650 m s.l.m.</strong></div>
+          <div><span>Altitudine stazione</span><strong>500 m s.l.m.</strong></div>
+        </div>
+        <p class="mc-eph-note">Ora italiana: UTC+1 (ora solare), UTC+2 (ora legale). Angolo zenitale di riferimento per alba e tramonto: 90°50′.</p>
+      </section>
+      <section class="mc-eph-section mc-eph-section-average">
+        <h3>Durata media del giorno</h3>
+        <div class="mc-eph-average"><span>MEDIA ANNUALE</span><strong>12 h 22 min</strong></div>
+        <p class="mc-eph-note">Valori medi mensili riportati nell’archivio di Campoli Appennino.</p>
+        <div class="mc-eph-months">
+          <div class="mc-eph-month"><span>Gennaio</span><strong>9 h 42 min</strong><div class="mc-eph-bar" aria-hidden="true"><i style="width:40.42%"></i></div></div>
+          <div class="mc-eph-month"><span>Febbraio</span><strong>10 h 45 min</strong><div class="mc-eph-bar" aria-hidden="true"><i style="width:44.79%"></i></div></div>
+          <div class="mc-eph-month"><span>Marzo</span><strong>12 h 05 min</strong><div class="mc-eph-bar" aria-hidden="true"><i style="width:50.35%"></i></div></div>
+          <div class="mc-eph-month"><span>Aprile</span><strong>13 h 29 min</strong><div class="mc-eph-bar" aria-hidden="true"><i style="width:56.18%"></i></div></div>
+          <div class="mc-eph-month"><span>Maggio</span><strong>14 h 42 min</strong><div class="mc-eph-bar" aria-hidden="true"><i style="width:61.25%"></i></div></div>
+          <div class="mc-eph-month"><span>Giugno</span><strong>15 h 20 min</strong><div class="mc-eph-bar" aria-hidden="true"><i style="width:63.89%"></i></div></div>
+          <div class="mc-eph-month"><span>Luglio</span><strong>15 h 02 min</strong><div class="mc-eph-bar" aria-hidden="true"><i style="width:62.64%"></i></div></div>
+          <div class="mc-eph-month"><span>Agosto</span><strong>13 h 59 min</strong><div class="mc-eph-bar" aria-hidden="true"><i style="width:58.26%"></i></div></div>
+          <div class="mc-eph-month"><span>Settembre</span><strong>12 h 38 min</strong><div class="mc-eph-bar" aria-hidden="true"><i style="width:52.64%"></i></div></div>
+          <div class="mc-eph-month"><span>Ottobre</span><strong>11 h 15 min</strong><div class="mc-eph-bar" aria-hidden="true"><i style="width:46.88%"></i></div></div>
+          <div class="mc-eph-month"><span>Novembre</span><strong>10 h 01 min</strong><div class="mc-eph-bar" aria-hidden="true"><i style="width:41.74%"></i></div></div>
+          <div class="mc-eph-month"><span>Dicembre</span><strong>9 h 23 min</strong><div class="mc-eph-bar" aria-hidden="true"><i style="width:39.10%"></i></div></div>
+        </div>
+        <p class="mc-eph-note">La barra rappresenta la quota di luce diurna rispetto alle 24 ore.</p>
+      </section>
+    </div>
+  }
 </section>

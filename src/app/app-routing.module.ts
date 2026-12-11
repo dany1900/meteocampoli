@@ -34,6 +34,51 @@ export const routes: Routes = [
   },
   {path: 'webcam', loadChildren: () => import(`./webcam/webcam.module`).then(m => m.WebCamModule)},
   {path: 'terremoti', loadChildren: () => import(`./terremoti/terremoti.module`).then(m => m.TerremotiModule)},
+  // Fase 11E: articoli autonomi, senza caricare il modulo Info.
+  {path: 'info/curiosita/ondata-caldo-2017', pathMatch: 'full', loadComponent: () => import('./info/articoli/curiosita/ondata-caldo-2017/ondata-caldo-2017.component').then(m => m.OndataCaldo2017Component), data: {
+              title: 'Articoli - Ondata Caldo 2017 - Meteo Campoli',
+              breadcrumb: 'ondata-caldo'
+  }},
+  {path: 'info/articoli/meteo/inquinamento-rimedi', pathMatch: 'full', loadComponent: () => import('./info/articoli/meteo/inquinamento-rimedi/inquinamento-rimedi.component').then(m => m.InquinamentoRimediComponent), data: {
+              title: 'Articoli - Inquinamento Aria - Meteo Campoli',
+              breadcrumb: 'inquinamento-rimedi'
+  }},
+  {path: 'info/articoli/meteo/rosa-venti', pathMatch: 'full', loadComponent: () => import('./info/articoli/meteo/rosa-venti/rosa-venti.component').then(m => m.RosaVentiComponent), data: {
+              title: 'Articoli - Rosa dei Venti - Meteo Campoli',
+              breadcrumb: 'rosa-venti'
+  }},
+  {path: 'info/articoli/meteo/stratwarming', pathMatch: 'full', loadComponent: () => import('./info/articoli/meteo/stratwarming/stratwarming.component').then(m => m.StratwarmingComponent), data: {
+              title: 'Articoli - Stratwarming - Meteo Campoli',
+              breadcrumb: 'stratwarming'
+  }},
+  {path: 'info/articoli/meteo/atmosfera', pathMatch: 'full', loadComponent: () => import('./info/articoli/meteo/atmosfera/atmosfera.component').then(m => m.AtmosferaComponent), data: {
+              title: 'Articoli - Atmosfera - Meteo Campoli',
+              breadcrumb: 'atmosfera'
+  }},
+  {path: 'info/articoli/meteo/vortice-polare', pathMatch: 'full', loadComponent: () => import('./info/articoli/meteo/vortice-polare/vortice-polare.component').then(m => m.VorticePolareComponent), data: {
+              title: 'Articoli - Vortice Polare - Meteo Campoli',
+              breadcrumb: 'vortice-polare'
+  }},
+  {path: 'info/articoli/giardinaggio/ulivo', pathMatch: 'full', loadComponent: () => import('./info/articoli/giardinaggio/ulivo/ulivo.component').then(m => m.UlivoComponent), data: {
+              title: 'Articoli - Ulivo - Meteo Campoli',
+              breadcrumb: 'ulivo'
+  }},
+  {path: 'info/articoli/giardinaggio/vite', pathMatch: 'full', loadComponent: () => import('./info/articoli/giardinaggio/vite/vite.component').then(m => m.ViteComponent), data: {
+              title: 'Articoli - Vite - Meteo Campoli',
+              breadcrumb: 'vite'
+  }},
+  {path: 'info/articoli/giardinaggio/pesco', pathMatch: 'full', loadComponent: () => import('./info/articoli/giardinaggio/pesco/pesco.component').then(m => m.PescoComponent), data: {
+              title: 'Articoli - Pesco - Meteo Campoli',
+              breadcrumb: 'pesco'
+  }},
+  {path: 'info/articoli/giardinaggio/nocciolo', pathMatch: 'full', loadComponent: () => import('./info/articoli/giardinaggio/nocciolo/nocciolo.component').then(m => m.NoccioloComponent), data: {
+              title: 'Articoli - Nocciolo - Meteo Campoli',
+              breadcrumb: 'nocciolo'
+  }},
+  {path: 'info/articoli/giardinaggio/albicocco', pathMatch: 'full', loadComponent: () => import('./info/articoli/giardinaggio/albicocco/albicocco.component').then(m => m.AlbicoccoComponent), data: {
+              title: 'Articoli - Albicocco - Meteo Campoli',
+              breadcrumb: 'albicocco'
+  }},
   {path: 'info', loadChildren: () => import(`./info/info.module`).then(m => m.InfoModule)},
   {path: 'index.htm', redirectTo: '/dati-attuali', pathMatch: 'full'},
   {path: 'riepilogo.htm', redirectTo: '/riepilogo', pathMatch: 'full'},

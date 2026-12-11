@@ -1,7 +1,7 @@
-import { CommonModule } from '@angular/common';
+
 import { WebcamDashboardComponent } from '../../../shared/webcam-dashboard/webcam-dashboard.component';
 import { WebcamComponent } from '../../webcam.component';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { SEOService } from '../../../service/seoservice.service';
 import { Router } from '@angular/router';
 import { UtiliyService } from '../../../service/utiliy.service';
@@ -10,11 +10,11 @@ import { WebcamDashboardItem } from '../../../shared/webcam-dashboard/webcam-das
 type ProvinciaLazio = '' | 'FR' | 'RM' | 'RI' | 'LT' | 'VT';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, WebcamDashboardComponent, WebcamComponent],
-  selector: 'webcam-lazio',
-  templateUrl: './webcam-lazio.html',
-  styleUrls: ['./webcam-lazio.css']
+    imports: [WebcamDashboardComponent, WebcamComponent],
+    selector: 'webcam-lazio',
+    templateUrl: './webcam-lazio.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrls: ['./webcam-lazio.css']
 })
 export class WebcamLazioComponent implements OnInit {
   title = 'WebCam Lazio Montagna - Meteo Campoli';

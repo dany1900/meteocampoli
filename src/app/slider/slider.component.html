@@ -1,34 +1,38 @@
 <section class="mc-slider-shell" aria-label="Panorami di Campoli Appennino" aria-roledescription="Carosello"
-         (mouseenter)="setHover(true)" (mouseleave)="setHover(false)"
-         (focusin)="setFocus(true)" (focusout)="setFocus(false)">
+  (mouseenter)="setHover(true)" (mouseleave)="setHover(false)"
+  (focusin)="setFocus(true)" (focusout)="setFocus(false)">
   <div class="mc-slider-frame">
     <div class="mc-slider-topline" aria-hidden="true"></div>
     <div class="mc-future-carousel">
-      <ng-container *ngFor="let slide of slides; let i = index; trackBy: trackSlide">
-        <div *ngIf="i === activeIndex || i === previousIndex"
-             class="mc-slide" role="group" aria-roledescription="Diapositiva" [attr.aria-label]="(i + 1) + ' di ' + slides.length" [class.mc-slide--lacerno]="slide.lacerno"
-             [class.mc-slide-current]="i === activeIndex"
-             [class.mc-slide-previous]="i === previousIndex"
-             [class.mc-slide-fade]="i === activeIndex && previousIndex !== -1"
-             [attr.aria-hidden]="i === activeIndex ? null : 'true'">
-          <img [attr.sizes]="imageSizes" [attr.srcset]="slide.srcset || null" [src]="slide.src" class="img-slider" [alt]="slide.alt"
-
-
-               [attr.width]="slide.width" [attr.height]="slide.height"
-               [attr.fetchpriority]="i === 0 ? 'high' : null" [attr.decoding]="i === 0 ? null : 'async'">
-          <div class="mc-slide-shade" aria-hidden="true"></div>
-          <div class="mc-slide-caption">
-            <span class="mc-slide-kicker"><span class="mc-status-dot" aria-hidden="true"></span>{{ slide.kicker }}</span>
-            <span class="mc-slide-title">{{ slide.title }}</span>
+      @for (slide of slides; track $index; let i = $index) {
+        @if (i === activeIndex || i === previousIndex) {
+          <div
+            class="mc-slide" role="group" aria-roledescription="Diapositiva" [attr.aria-label]="(i + 1) + ' di ' + slides.length" [class.mc-slide--lacerno]="slide.lacerno"
+            [class.mc-slide-current]="i === activeIndex"
+            [class.mc-slide-previous]="i === previousIndex"
+            [class.mc-slide-fade]="i === activeIndex && previousIndex !== -1"
+            [attr.aria-hidden]="i === activeIndex ? null : 'true'">
+            <img [attr.sizes]="imageSizes" [attr.srcset]="slide.srcset || null" [src]="slide.src" class="img-slider" [alt]="slide.alt"
+              [attr.width]="slide.width" [attr.height]="slide.height"
+              [attr.fetchpriority]="i === 0 ? 'high' : null" [attr.decoding]="i === 0 ? null : 'async'">
+            <div class="mc-slide-shade" aria-hidden="true"></div>
+            <div class="mc-slide-caption">
+              <span class="mc-slide-kicker"><span class="mc-status-dot" aria-hidden="true"></span>{{ slide.kicker }}</span>
+              <span class="mc-slide-title">{{ slide.title }}</span>
+            </div>
           </div>
-        </div>
-      </ng-container>
+        }
+      }
       <div class="mc-slider-toolbar" role="group" aria-label="Controlli della rotazione">
         <span class="mc-slider-auto" [class.is-paused]="paused">{{ paused ? 'STOP' : 'AUTO' }}</span>
         <button type="button" class="mc-slider-pause" [attr.aria-label]="paused ? 'Riprendi rotazione' : 'Sospendi rotazione'" (click)="togglePause()">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path *ngIf="paused" d="M7 4L21 12L7 20Z" class="mc-play-symbol"/>
-            <path *ngIf="!paused" d="M8 5V19M16 5V19"/>
+            @if (paused) {
+              <path d="M7 4L21 12L7 20Z" class="mc-play-symbol"/>
+            }
+            @if (!paused) {
+              <path d="M8 5V19M16 5V19"/>
+            }
           </svg>
           <span>{{ paused ? 'PLAY' : 'PAUSA' }}</span>
         </button>
@@ -37,9 +41,11 @@
       <button type="button" class="mc-slider-control mc-slider-prev" aria-label="Immagine precedente" (click)="select(activeIndex - 1)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 3L7 12L16 21"/></svg></button>
       <button type="button" class="mc-slider-control mc-slider-next" aria-label="Immagine successiva" (click)="select(activeIndex + 1)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3L17 12L8 21"/></svg></button>
       <div class="mc-slider-indicators" role="group" aria-label="Seleziona fotografia">
-        <button type="button" *ngFor="let slide of slides; let i = index; trackBy: trackSlide"
-                [class.active]="i === activeIndex" [attr.aria-current]="i === activeIndex ? 'true' : null"
-                [attr.aria-label]="'Mostra immagine ' + (i + 1) + ': ' + slide.title" (click)="select(i)"></button>
+        @for (slide of slides; track $index; let i = $index) {
+          <button type="button"
+            [class.active]="i === activeIndex" [attr.aria-current]="i === activeIndex ? 'true' : null"
+          [attr.aria-label]="'Mostra immagine ' + (i + 1) + ': ' + slide.title" (click)="select(i)"></button>
+        }
       </div>
       <div class="mc-slider-progress" aria-hidden="true"><span class="mc-slider-progress-fill"></span></div>
     </div>

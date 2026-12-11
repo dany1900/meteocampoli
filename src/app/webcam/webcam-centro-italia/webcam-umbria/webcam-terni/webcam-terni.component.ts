@@ -1,9 +1,11 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 
 @Component({
-  selector: 'webcam-terni',
-  templateUrl: './webcam-terni.component.html',
-  styleUrls: ['./webcam-terni.component.css']
+    selector: 'webcam-terni',
+    templateUrl: './webcam-terni.component.html',
+    styleUrls: ['./webcam-terni.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class WebcamTerniComponent implements OnInit {
 

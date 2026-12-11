@@ -1,11 +1,13 @@
 
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {SEOService} from '../service/seoservice.service';
 
 @Component({
-  selector: 'app-page-error',
-  templateUrl: './page-error.component.html',
-  styleUrls: ['./page-error.component.css']
+    selector: 'app-page-error',
+    templateUrl: './page-error.component.html',
+    styleUrls: ['./page-error.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class PageErrorComponent implements OnInit {
 

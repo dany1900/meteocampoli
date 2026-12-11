@@ -1,147 +1,104 @@
 
-<section
-  class="msf-panel mc-panel"
-  *ngIf="fonti.length"
-  aria-label="Fonti dei dati meteorologici">
-
-  <!-- TITOLO -->
-
-  <div class="msf-heading mc-panel-title">
-
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.8"
-      aria-hidden="true">
-
-      <ellipse cx="12" cy="5"
-               rx="8" ry="3"></ellipse>
-
-      <path d="M4 5V12C4 16 20 16 20 12V5"></path>
-
-      <path d="M4 12V19C4 23 20 23 20 19V12"></path>
-
-    </svg>
-
-    <span>{{ titolo }}</span>
-
-  </div>
-
-  <!-- RETI METEOROLOGICHE -->
-
-  <div class="msf-grid">
-
-    <a
-      class="msf-source mc-panel-secondary"
-      *ngFor="let fonte of fonti; trackBy: trackFonte"
-      [href]="fonte.url"
-      target="_blank"
-      rel="noopener noreferrer">
-
+@if (fonti.length) {
+  <section
+    class="msf-panel mc-panel"
+    aria-label="Fonti dei dati meteorologici">
+    <!-- TITOLO -->
+    <div class="msf-heading mc-panel-title">
       <svg
-        class="msf-source-icon"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.7"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true">
-
-        <circle cx="12" cy="8" r="2"></circle>
-
-        <path d="M8 4A6 6 0 0 0 8 12"></path>
-
-        <path d="M16 4A6 6 0 0 1 16 12"></path>
-
-        <path d="M5 1A10 10 0 0 0 5 15"></path>
-
-        <path d="M19 1A10 10 0 0 1 19 15"></path>
-
-        <path d="M12 10L7 22M12 10L17 22M9 17H15"></path>
-
-      </svg>
-
-      <div class="msf-source-content">
-
-        <div class="msf-source-name">
-
-          {{ fonte.nome }}
-
-        </div>
-
-        <div
-          class="msf-source-description"
-          *ngIf="fonte.descrizione">
-
-          {{ fonte.descrizione }}
-
-        </div>
-
-      </div>
-
-      <svg
-        class="msf-external-icon"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
         stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
         aria-hidden="true">
-
-        <path d="M14 3H21V10"></path>
-
-        <path d="M21 3L10 14"></path>
-
-        <path d="M10 3H5A2 2 0 0 0 3 5V19A2 2 0 0 0 5 21H19A2 2 0 0 0 21 19V14"></path>
-
+        <ellipse cx="12" cy="5"
+        rx="8" ry="3"></ellipse>
+        <path d="M4 5V12C4 16 20 16 20 12V5"></path>
+        <path d="M4 12V19C4 23 20 23 20 19V12"></path>
       </svg>
-
-    </a>
-
-  </div>
-
-  <!-- INFORMAZIONI -->
-
-  <div
-    class="msf-info mc-panel-secondary"
-    *ngIf="descrizione">
-
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.8"
-      stroke-linecap="round"
-      aria-hidden="true">
-
-      <circle cx="12" cy="12" r="10"></circle>
-
-      <path d="M12 11V17"></path>
-
-      <circle cx="12" cy="7" r=".8"
-              fill="currentColor"></circle>
-
-    </svg>
-
-    <span>
-
-      {{ descrizione }}
-
-    </span>
-
-  </div>
-
-  <!-- FIRMA -->
-
-  <div
-    class="msf-footer"
-    *ngIf="mostraFirma">
-
-    <span>METEO CAMPOLI</span>
-
-  </div>
-
-</section>
+      <span>{{ titolo }}</span>
+    </div>
+    <!-- RETI METEOROLOGICHE -->
+    <div class="msf-grid">
+      @for (fonte of fonti; track trackFonte($index, fonte)) {
+        <a
+          class="msf-source mc-panel-secondary"
+          [href]="fonte.url"
+          target="_blank"
+          rel="noopener noreferrer">
+          <svg
+            class="msf-source-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+            <circle cx="12" cy="8" r="2"></circle>
+            <path d="M8 4A6 6 0 0 0 8 12"></path>
+            <path d="M16 4A6 6 0 0 1 16 12"></path>
+            <path d="M5 1A10 10 0 0 0 5 15"></path>
+            <path d="M19 1A10 10 0 0 1 19 15"></path>
+            <path d="M12 10L7 22M12 10L17 22M9 17H15"></path>
+          </svg>
+          <div class="msf-source-content">
+            <div class="msf-source-name">
+              {{ fonte.nome }}
+            </div>
+            @if (fonte.descrizione) {
+              <div
+                class="msf-source-description"
+                >
+                {{ fonte.descrizione }}
+              </div>
+            }
+          </div>
+          <svg
+            class="msf-external-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M14 3H21V10"></path>
+            <path d="M21 3L10 14"></path>
+            <path d="M10 3H5A2 2 0 0 0 3 5V19A2 2 0 0 0 5 21H19A2 2 0 0 0 21 19V14"></path>
+          </svg>
+        </a>
+      }
+    </div>
+    <!-- INFORMAZIONI -->
+    @if (descrizione) {
+      <div
+        class="msf-info mc-panel-secondary"
+        >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 11V17"></path>
+          <circle cx="12" cy="7" r=".8"
+          fill="currentColor"></circle>
+        </svg>
+        <span>
+          {{ descrizione }}
+        </span>
+      </div>
+    }
+    <!-- FIRMA -->
+    @if (mostraFirma) {
+      <div
+        class="msf-footer"
+        >
+        <span>METEO CAMPOLI</span>
+      </div>
+    }
+  </section>
+}

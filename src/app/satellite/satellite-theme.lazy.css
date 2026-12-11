@@ -226,7 +226,7 @@ html body .mc-sat-dashboard :is(.mc-sat-unavailable,.satellite-unavailable,.sate
     --sat-gap: 7px;
     --sat-padding: 3px;
   }}
-html body .mc-sat-dashboard .mc-sat-card satellite img:is(.radar-zoomed, .radar-zoomed-centro, .radar-zoomed-nord, .radar-meteonetwork):not(.zoomed) {
+html body .mc-sat-dashboard .mc-sat-card satellite img:is(.radar-zoomed,.radar-zoomed-centro,.radar-zoomed-nord,.radar-meteonetwork):not(.zoomed) {
   width: 100% !important;
   max-width: 100% !important;
   height: auto !important;
@@ -267,7 +267,7 @@ html body .mc-navigation-panel.mc-satellite-hud > .mc-navigation-tabs.mc-navigat
   min-width:0; box-sizing:border-box; margin:0 !important; padding:0 !important;
   background:transparent !important; border:0 !important; box-shadow:none !important;
 }
-html body .mc-navigation-panel.mc-satellite-hud > .mc-navigation-tabs.mc-navigation-tabs > :is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header) {
+html body .mc-navigation-panel.mc-satellite-hud > .mc-navigation-tabs.mc-navigation-tabs > .mat-mdc-tab-header.mat-mdc-tab-header.mat-mdc-tab-header {
   width:100% !important; max-width:none !important; box-sizing:border-box;
   margin:0 0 12px !important;
 }
@@ -298,7 +298,7 @@ html body .mc-navigation-panel.mc-satellite-hud > h1.header-macro-section.header
 html body .mc-navigation-panel.mc-satellite-hud > .mc-navigation-tabs.mc-navigation-tabs {
   margin:0 !important; padding:0 !important;
 }
-html body .mc-navigation-panel.mc-satellite-hud > .mc-navigation-tabs.mc-navigation-tabs > :is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header) {
+html body .mc-navigation-panel.mc-satellite-hud > .mc-navigation-tabs.mc-navigation-tabs > .mat-mdc-tab-header.mat-mdc-tab-header.mat-mdc-tab-header {
   margin:0 0 10px !important; border-radius:0 0 8px 8px !important;
 }
 html body .mc-satellite-hud .mc-sat-dashboard .mc-sat-note {

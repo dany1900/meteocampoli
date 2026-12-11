@@ -7,22 +7,22 @@
     <p>Misure radio SondeHub, modelli e previsioni Open-Meteo, archivi osservativi NOAA / Wyoming.</p>
     <nav class="rs-quick-nav mc-choice-group" aria-label="Accesso rapido alle sezioni dei radiosondaggi">
       <button type="button" class="rs-quick-button mc-choice-button" style="--mc-choice-accent: #70dcff"
-              (click)="vaiAllaSezione('riferimento')" aria-controls="mc-rs-riferimento">
+        (click)="vaiAllaSezione('riferimento')" aria-controls="mc-rs-riferimento">
         <svg class="rs-quick-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v12a4 4 0 1 0 6 0V3a3 3 0 0 0-6 0zM12 8v10"/><circle cx="12" cy="18" r="1"/></svg>
         <span class="mc-choice-label">Riferimento Meteo Campoli</span>
       </button>
       <button type="button" class="rs-quick-button mc-choice-button" style="--mc-choice-accent: #74efb7"
-              (click)="vaiAllaSezione('sondehub')" aria-controls="mc-rs-sondehub">
+        (click)="vaiAllaSezione('sondehub')" aria-controls="mc-rs-sondehub">
         <svg class="rs-quick-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a9 9 0 0 1 18 0c0 5-9 10-9 10S3 14 3 9zM12 19v3M9 22h6"/></svg>
         <span class="mc-choice-label">SondeHub · Telemetria</span>
       </button>
       <button type="button" class="rs-quick-button mc-choice-button" style="--mc-choice-accent: #74a9ff"
-              (click)="vaiAllaSezione('modelli')" aria-controls="mc-rs-modelli">
+        (click)="vaiAllaSezione('modelli')" aria-controls="mc-rs-modelli">
         <svg class="rs-quick-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M5 15l4-5 4 3 6-8M5 18l5-3 5 2 5-6"/></svg>
         <span class="mc-choice-label">Open-Meteo · Modelli</span>
       </button>
       <button type="button" class="rs-quick-button mc-choice-button" style="--mc-choice-accent: #c4b5ff"
-              (click)="vaiAllaSezione('archivi')" aria-controls="mc-rs-archivi">
+        (click)="vaiAllaSezione('archivi')" aria-controls="mc-rs-archivi">
         <svg class="rs-quick-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="5" rx="1"/><path d="M5 8v13h14V8M9 12h6"/></svg>
         <span class="mc-choice-label">NOAA / Wyoming</span>
       </button>
@@ -32,51 +32,113 @@
   </div>
 
   <section id="mc-rs-riferimento" class="rs-unified" aria-label="Radiosondaggio di riferimento Meteo Campoli" [attr.aria-busy]="caricamentoSintesi">
-    <h2 class="title-micro-section mc-content-title">RADIOSONDAGGIO DI RIFERIMENTO · METEO CAMPOLI</h2>
-    <p class="rs-unified-status">Stazione selezionata in SondeHub: {{ nomeStazioneSondeHub }}</p>
-    <div class="rs-loading-unified" *ngIf="caricamentoSintesi" role="status">Caricamento valori centralizzati...</div>
-    <ng-container *ngIf="!caricamentoSintesi">
-      <p *ngIf="erroreSintesi" class="rs-error" role="alert">Cache radiosondaggi non disponibile.</p>
-      <ng-container *ngIf="sintesiStazione as s; else nessunaSintesi">
-        <p class="rs-unified-status"><strong>{{ s.nome }}</strong> · {{ s.fonte || 'Fonte N/D' }}</p>
-        <div class="rs-v70-time" style="margin: 12px 0 16px; text-align: center;">
-          <span>{{ s.tipoRiferimento || 'Riferimento' }} · ora italiana</span>
-          <strong>{{ formattaDataItalia(s.riferimentoUtc) }}</strong>
-          <span *ngIf="s.obsoleto">Dato precedente</span>
+    <div class="rs-unified-head">
+      <h2 class="title-micro-section mc-content-title">RADIOSONDAGGIO DI RIFERIMENTO · METEO CAMPOLI</h2>
+
+      <button
+        type="button"
+        class="rs-button rs-button-refresh rs-unified-refresh"
+        (click)="caricaSintesiCentralizzata()"
+        [disabled]="caricamentoSintesi">
+        Aggiorna
+      </button>
+    </div>
+
+    @if (caricamentoSintesi) {
+      <div class="rs-loading-unified" role="status">Caricamento valori centralizzati...</div>
+    }
+
+    @if (!caricamentoSintesi) {
+      @if (erroreSintesi) {
+        <p class="rs-error" role="alert">Cache radiosondaggi non disponibile.</p>
+      }
+
+      @if (sintesiStazione; as s) {
+        @let ufficiale = s.fonte === 'University of Wyoming' || s.fonte === 'NOAA IGRA 2.2';
+
+        <div class="rs-unified-summary mc-panel-secondary">
+          <div class="rs-unified-summary-main">
+            <strong>{{ s.nome }}</strong>
+            <span>Profilo: {{ s.fonte || 'N/D' }}</span>
+          </div>
+
+          <div class="rs-unified-summary-time">
+            <span>{{ ufficiale ? 'Ciclo archivio' : 'Orario profilo' }}</span>
+            <strong>{{ formattaDataItalia(ufficiale ? s.dataUtc : (s.riferimentoUtc || s.dataUtc)) }}</strong>
+          </div>
         </div>
-        <p *ngIf="s.riferimentoPressione as ref" class="rs-unified-status">≈ Livelli ricostruiti · {{ $any(ref).tipoPressione === 'QNH' ? 'QNH' : 'MSL' }} {{ $any(ref).tipoPressione === 'QNH' ? $any(ref).pressioneQnh : ref.pressioneMsl }} hPa · {{ ref.fonte }} ({{ ref.osservata ? 'osservazione' : 'modello' }}) · {{ formattaDataItalia(ref.dataUtc) }}<br>Pressione alla prima quota GPS: {{ ref.pressioneIniziale }} hPa a {{ ref.quotaIniziale }} m</p>
+
+        <div class="rs-unified-meta-compact mc-panel-secondary">
+          @if (ufficiale && s.riferimentoUtc) {
+            <span>Passaggi SondeHub: {{ formattaDataItalia(s.riferimentoUtc) }}</span>
+          }
+
+          @if (!ufficiale && s.riferimentoUtc && s.dataUtc) {
+            <span>{{ s.tipoRiferimento || 'Riferimento' }}: {{ formattaDataItalia(s.riferimentoUtc) }}</span>
+          }
+
+          @if (s.orarioPassaggi850Utc || s.orarioPassaggi500Utc) {
+            <span>850 hPa: {{ formattaDataItalia(s.orarioPassaggi850Utc, true) }} · 500 hPa: {{ formattaDataItalia(s.orarioPassaggi500Utc, true) }}</span>
+          }
+
+          @if (s.riferimentoPressione; as ref) {
+            <span>
+            Quote attuali ricostruite da
+              {{ $any(ref).tipoPressione === 'QNH' ? 'QNH' : 'MSL' }}
+              {{ $any(ref).tipoPressione === 'QNH' ? $any(ref).pressioneQnh : ref.pressioneMsl }} hPa
+          </span>
+          }
+
+          @if (s.orarioPassaggiSeriale) {
+            <span>Sonda: {{ s.orarioPassaggiSeriale }}</span>
+          }
+
+          @if (s.obsoleto) {
+            <span>Dato precedente</span>
+          }
+        </div>
+
         <div class="rs-temperature-grid">
           <div class="rs-temperature-card mc-panel-secondary">
             <span class="rs-level">850 hPa</span>
             <strong class="rs-temperature-value"
                     [class.rs-warm]="s.p850?.temperatura != null && s.p850!.temperatura! >= 0"
                     [class.rs-cold]="s.p850?.temperatura != null && s.p850!.temperatura! < 0">
-              {{ temperaturaRiferimento(s.p850?.temperatura) }}
+              {{ temperaturaRiferimento($safeNavigationMigration(s.p850?.temperatura)) }}
             </strong>
-            <span class="rs-height">{{ formattaQuota(s.p850?.quota) }}</span>
-            <small>Indicativamente 1.500 m s.l.m.</small>
+            <span class="rs-height">{{ formattaQuota($safeNavigationMigration(s.p850?.quota)) }}</span>
+            <small>Quota attuale del livello</small>
           </div>
+
           <div class="rs-temperature-card mc-panel-secondary">
             <span class="rs-level">500 hPa</span>
             <strong class="rs-temperature-value"
                     [class.rs-warm]="s.p500?.temperatura != null && s.p500!.temperatura! >= 0"
                     [class.rs-cold]="s.p500?.temperatura != null && s.p500!.temperatura! < 0">
-              {{ temperaturaRiferimento(s.p500?.temperatura) }}
+              {{ temperaturaRiferimento($safeNavigationMigration(s.p500?.temperatura)) }}
             </strong>
-            <span class="rs-height">{{ formattaQuota(s.p500?.quota) }}</span>
-            <small>Indicativamente 5.500 m s.l.m.</small>
+            <span class="rs-height">{{ formattaQuota($safeNavigationMigration(s.p500?.quota)) }}</span>
+            <small>Quota attuale del livello</small>
           </div>
+
           <div class="rs-summary-card mc-panel-secondary">
             <span>Zero termico</span>
             <strong>{{ formattaQuota(s.zeroTermicoM) }}</strong>
-            <small>Dal profilo di riferimento</small>
+            <small>Quota dello zero °C</small>
           </div>
         </div>
-      </ng-container>
-      <ng-template #nessunaSintesi><p *ngIf="!erroreSintesi" class="rs-note">N/D · Nessun profilo di riferimento disponibile per questa stazione.</p></ng-template>
-      <button type="button" class="rs-button" (click)="caricaSintesiCentralizzata()">Aggiorna riferimento</button>
-    </ng-container>
+
+        <p class="rs-note rs-unified-note-compact">
+          Temperature dal profilo di riferimento; quote dei livelli aggiornate rispetto alla pressione ricostruita.
+        </p>
+      } @else {
+        @if (!erroreSintesi) {
+          <p class="rs-note">N/D · Nessun profilo di riferimento disponibile per questa stazione.</p>
+        }
+      }
+    }
   </section>
+
 
   <!-- SEZIONE 1: SONDEHUB PER STAZIONE DI LANCIO -->
   <section id="mc-rs-sondehub" class="rs-section rs-sources rs-recenti rs-v68-section rs-v68-telemetry mc-panel">
@@ -89,10 +151,12 @@
       <div class="rs-field">
         <label for="rs-stazione-sondehub">Stazione di lancio SondeHub</label>
         <select id="rs-stazione-sondehub" [value]="stazioneSondeHub"
-                (change)="cambiaStazioneSondeHub($any($event.target).value)">
-          <option *ngFor="let stazione of stazioniSondeHub" [value]="stazione.id">
-            {{ stazione.nome }} ({{ stazione.id }})
-          </option>
+          (change)="cambiaStazioneSondeHub($any($event.target).value)">
+          @for (stazione of stazioniSondeHub; track stazione) {
+            <option [value]="stazione.id">
+              {{ stazione.nome }} ({{ stazione.id }})
+            </option>
+          }
         </select>
       </div>
       <div class="rs-actions rs73-refresh mc-filter-group">
@@ -106,35 +170,39 @@
       </div>
     </div>
 
-    <p
-      *ngIf="sondeRecentiCaricamento"
-      class="rs-loading rs-loading-unified"
-      role="status">
-      Lettura delle radiosonde recenti...
-    </p>
+    @if (sondeRecentiCaricamento) {
+      <p
+        class="rs-loading rs-loading-unified"
+        role="status">
+        Lettura delle radiosonde recenti...
+      </p>
+    }
 
-    <div
-      *ngIf="sondeRecentiErrore"
-      class="rs-error"
-      role="status">
-      SondeHub temporaneamente non disponibile per questa stazione. Consulta anche gli archivi qui sotto.
-      <details><summary>Dettaglio tecnico</summary>{{ sondeRecentiErrore }}</details>
-    </div>
+    @if (sondeRecentiErrore) {
+      <div
+        class="rs-error"
+        role="status">
+        SondeHub temporaneamente non disponibile per questa stazione. Consulta anche gli archivi qui sotto.
+        <details><summary>Dettaglio tecnico</summary>{{ sondeRecentiErrore }}</details>
+      </div>
+    }
 
-    <p
-      *ngIf="!sondeRecentiCaricamento &&
-           !sondeRecentiErrore &&
-           !sondeRecenti.length"
-      class="rs-note"
-      role="status">
-      Nessun lancio SondeHub disponibile per questa stazione nelle ultime 48 ore.
-      Questo non significa necessariamente che non siano stati effettuati lanci.
-    </p>
+    @if (!sondeRecentiCaricamento &&
+      !sondeRecentiErrore &&
+      !sondeRecenti.length) {
+      <p
+        class="rs-note"
+        role="status">
+        Nessun lancio SondeHub disponibile per questa stazione nelle ultime 48 ore.
+        Questo non significa necessariamente che non siano stati effettuati lanci.
+      </p>
+    }
 
-    <ng-container *ngFor="let sonda of sondeRecenti; let primo = first">
-      <article *ngIf="serialeProfilo ? serialeProfilo === sonda.seriale : primo" class="rs73-current rs-recent-card mc-panel-secondary">
-        <div class="rs73-current-label">{{ nomeStazioneSondeHub }} · {{ sonda.seriale }}</div>
-        <details class="rs73-details rs77-last-telemetry"><summary>Ultima telemetria ricevuta</summary>
+    @for (sonda of sondeRecenti; track sonda; let primo = $first) {
+      @if (serialeProfilo ? serialeProfilo === sonda.seriale : primo) {
+        <article class="rs73-current rs-recent-card mc-panel-secondary">
+          <div class="rs73-current-label">{{ nomeStazioneSondeHub }} · {{ sonda.seriale }}</div>
+          <details class="rs73-details rs77-last-telemetry"><summary>Ultima telemetria ricevuta</summary>
           <div class="rs-v70-time"><span>Ultima trasmissione · ora italiana</span><strong>{{ formattaDataItalia(sonda.dataUtc) }}</strong></div>
           <div class="rs73-last-values">
             <span class="rs73-last-item"><small>Quota</small><strong>{{ formattaQuota(sonda.quota) }}</strong></span>
@@ -142,34 +210,45 @@
             <span class="rs73-last-item"><small>UR</small><strong>{{ formattaUmidita(sonda.umidita) }}</strong></span>
           </div>
         </details>
-        <button *ngIf="!serialeProfilo || (erroreProfilo && !caricamentoProfilo)" type="button" class="rs-button rs-profile-open" (click)="caricaProfiloSonda(sonda.seriale)">Carica temperature in quota</button>
+        @if (!serialeProfilo || (erroreProfilo && !caricamentoProfilo)) {
+          <button type="button" class="rs-button rs-profile-open" (click)="caricaProfiloSonda(sonda.seriale)">Carica temperature in quota</button>
+        }
       </article>
-    </ng-container>
-    <!-- Profilo verticale misurato SondeHub: separato da NOAA e dai modelli -->
-    <section *ngIf="serialeProfilo && sondeRecenti.length" class="rs-profile-panel rs73-profile mc-panel" aria-live="polite">
-      <div *ngIf="caricamentoProfilo || calibrazioneInCorso" class="rs-loading-unified" role="status"
-           [attr.aria-label]="calibrazioneInCorso ? 'Calibrazione barometrica in corso' : 'Caricamento profilo radiosonda'">
-        <span>Caricamento e calibrazione profilo radiosonda...</span>
-      </div>
-      <p *ngIf="erroreProfilo" class="rs-error" role="alert">{{ erroreProfilo }}</p>
-
-      <ng-container *ngIf="!caricamentoProfilo && !calibrazioneInCorso && !erroreProfilo">
-        <ng-container *ngIf="profiloSonda as profilo">
+    }
+  }
+  <!-- Profilo verticale misurato SondeHub: separato da NOAA e dai modelli -->
+  @if (serialeProfilo && sondeRecenti.length) {
+    <section class="rs-profile-panel rs73-profile mc-panel" aria-live="polite">
+      @if (caricamentoProfilo || calibrazioneInCorso) {
+        <div class="rs-loading-unified" role="status"
+          [attr.aria-label]="calibrazioneInCorso ? 'Calibrazione barometrica in corso' : 'Caricamento profilo radiosonda'">
+          <span>Caricamento e calibrazione profilo radiosonda...</span>
+        </div>
+      }
+      @if (erroreProfilo) {
+        <p class="rs-error" role="alert">{{ erroreProfilo }}</p>
+      }
+      @if (!caricamentoProfilo && !calibrazioneInCorso && !erroreProfilo) {
+        @if (profiloSonda; as profilo) {
           <div class="rs-v70-time rs81-profile-date"><span>Orario radiosonda · media passaggi 850 e 500 hPa · ora italiana</span><strong>{{ formattaDataItalia(orarioProfiloRiferimento) }}</strong></div>
-          <div *ngIf="profilo.riferimentoPressione as ref" class="rs-v70-time rs81-profile-date">
-            <span>Riferimento barometrico · {{ ref.tipoPressione === 'QNH' ? 'QNH' : 'MSL' }}</span>
-            <strong>{{ ref.tipoPressione === 'QNH' ? ref.pressioneQnh : ref.pressioneMsl }} hPa</strong>
-            <span>{{ ref.nomeStazioneRiferimento || nomeStazioneSondeHub }} · {{ ref.fonte }} · {{ ref.osservata ? 'osservativo' : 'modello' }}</span>
-            <span>{{ formattaDataItalia(ref.dataUtc) }}</span>
-          </div>
-          <p *ngIf="profilo.dettaglioCalibrazione" class="rs-note">{{ profilo.dettaglioCalibrazione }}</p>
+          @if (profilo.riferimentoPressione; as ref) {
+            <div class="rs-v70-time rs81-profile-date">
+              <span>Riferimento barometrico · {{ ref.tipoPressione === 'QNH' ? 'QNH' : 'MSL' }}</span>
+              <strong>{{ ref.tipoPressione === 'QNH' ? ref.pressioneQnh : ref.pressioneMsl }} hPa</strong>
+              <span>{{ ref.nomeStazioneRiferimento || nomeStazioneSondeHub }} · {{ ref.fonte }} · {{ ref.osservata ? 'osservativo' : 'modello' }}</span>
+              <span>{{ formattaDataItalia(ref.dataUtc) }}</span>
+            </div>
+          }
+          @if (profilo.dettaglioCalibrazione) {
+            <p class="rs-note">{{ profilo.dettaglioCalibrazione }}</p>
+          }
           <p class="rs-note">{{ originePressioneProfilo }} L'orario si riferisce al singolo lancio selezionato, non al ciclo nominale d'archivio.</p>
           <h4>Livelli atmosferici rilevati · {{ profiloTabella.length }}</h4>
           <div class="rs84-resolution" role="group" aria-label="Risoluzione della tabella">
             <button type="button" class="rs-button" [class.rs84-active]="risoluzioneTabella === 250"
-                    [attr.aria-pressed]="risoluzioneTabella === 250" (click)="cambiaRisoluzioneTabella(250)">Compatta · 250 m</button>
+            [attr.aria-pressed]="risoluzioneTabella === 250" (click)="cambiaRisoluzioneTabella(250)">Compatta · 250 m</button>
             <button type="button" class="rs-button" [class.rs84-active]="risoluzioneTabella === 50"
-                    [attr.aria-pressed]="risoluzioneTabella === 50" (click)="cambiaRisoluzioneTabella(50)">Dettagliata · 50 m</button>
+            [attr.aria-pressed]="risoluzioneTabella === 50" (click)="cambiaRisoluzioneTabella(50)">Dettagliata · 50 m</button>
           </div>
           <p class="rs83-table-note">Nella tabella: misure originali ogni circa {{ risoluzioneTabella }} m; evidenziate le righe più vicine a 850 hPa, 500 hPa e allo zero termico, quando disponibili.</p>
           <!--        <p class="rs-note rs-profile-table-caption">Prime {{ profiloTabella.length > (risoluzioneTabella === 50 ? 120 : 24) ? 24 : profiloTabella.length }} osservazioni campionate · quote di riferimento evidenziate.</p>-->
@@ -177,342 +256,375 @@
             <table class="rs-table rs-profile-table">
               <thead><tr><th>Quota</th><th>Pressione</th><th>Temperatura</th><th>Umidità</th><th>Ora (Italia)</th></tr></thead>
               <tbody>
-              <tr *ngFor="let punto of profiloTabella | slice:0:(risoluzioneTabella === 50 ? 120 : 24)"
-                  [class.rs-highlight]="evidenziaRigaProfilo(punto)">
-                <td>{{ formattaQuota(punto.quota) }}</td>
-                <td [class.rs-missing]="punto.pressioneStimata == null">{{ punto.pressioneOrigine === 'ricostruita' ? '≈ ' : '' }}{{ formattaPressioneStimata(punto.pressioneStimata) }}</td>
-                <td [class.rs-missing]="punto.temperatura == null" [class.rs-cold]="punto.temperatura != null && punto.temperatura < 0" [class.rs-warm]="punto.temperatura != null && punto.temperatura >= 0">
-                  <strong>{{ formattaTemperatura(punto.temperatura) }}</strong>
-                </td>
-                <td [class.rs-missing]="punto.umidita == null">{{ formattaUmiditaDecimale(punto.umidita) }}</td>
-                <td class="rs74-table-time" [attr.title]="formattaDataItalia(punto.dataUtc)">{{ formattaDataItalia(punto.dataUtc) }}</td>
-              </tr>
+                @for (punto of profiloTabella | slice:0:(risoluzioneTabella === 50 ? 120 : 24); track punto) {
+                  <tr
+                    [class.rs-highlight]="evidenziaRigaProfilo(punto)">
+                    <td>{{ formattaQuota(punto.quota) }}</td>
+                    <td [class.rs-missing]="punto.pressioneStimata == null">{{ punto.pressioneOrigine === 'ricostruita' ? '≈ ' : '' }}{{ formattaPressioneStimata(punto.pressioneStimata) }}</td>
+                    <td [class.rs-missing]="punto.temperatura == null" [class.rs-cold]="punto.temperatura != null && punto.temperatura < 0" [class.rs-warm]="punto.temperatura != null && punto.temperatura >= 0">
+                      <strong>{{ formattaTemperatura(punto.temperatura) }}</strong>
+                    </td>
+                    <td [class.rs-missing]="punto.umidita == null">{{ formattaUmiditaDecimale(punto.umidita) }}</td>
+                    <td class="rs74-table-time" [attr.title]="formattaDataItalia(punto.dataUtc)">{{ formattaDataItalia(punto.dataUtc) }}</td>
+                  </tr>
+                }
               </tbody>
             </table>
           </div>
-          <details class="rs-noaa-table-details rs-profile-more" *ngIf="profiloTabella.length > (risoluzioneTabella === 50 ? 120 : 24)">
-            <summary class="rs-noaa-table-summary mc-panel-secondary">
-            <span class="rs-noaa-table-summary-text">
-              <strong>Altri {{ profiloTabella.length - (risoluzioneTabella === 50 ? 120 : 24) }} livelli</strong>
-              <small>Osservazioni alle quote superiori</small>
-            </span>
-              <span class="rs-noaa-table-toggle" aria-hidden="true">
-              <span class="rs-noaa-table-closed">Mostra ▼</span>
-              <span class="rs-noaa-table-open">Nascondi ▲</span>
-            </span>
-            </summary>
-            <div class="rs-table-container rs-profile-table-container rs-profile-additional-table">
-              <table class="rs-table rs-profile-table">
-                <thead><tr><th>Quota</th><th>Pressione</th><th>Temperatura</th><th>Umidità</th><th>Ora (Italia)</th></tr></thead>
-                <tbody>
-                <tr *ngFor="let punto of profiloTabella | slice:(risoluzioneTabella === 50 ? 120 : 24)"
-                    [class.rs-highlight]="evidenziaRigaProfilo(punto)">
-                  <td>{{ formattaQuota(punto.quota) }}</td>
-                  <td [class.rs-missing]="punto.pressioneStimata == null">{{ punto.pressioneOrigine === 'ricostruita' ? '≈ ' : '' }}{{ formattaPressioneStimata(punto.pressioneStimata) }}</td>
-                  <td [class.rs-missing]="punto.temperatura == null" [class.rs-cold]="punto.temperatura != null && punto.temperatura < 0" [class.rs-warm]="punto.temperatura != null && punto.temperatura >= 0">
-                    <strong>{{ formattaTemperatura(punto.temperatura) }}</strong>
-                  </td>
-                  <td [class.rs-missing]="punto.umidita == null">{{ formattaUmiditaDecimale(punto.umidita) }}</td>
-                  <td class="rs74-table-time" [attr.title]="formattaDataItalia(punto.dataUtc)">{{ formattaDataItalia(punto.dataUtc) }}</td>
-                </tr>
-                </tbody>
-              </table>
-            </div>
-          </details>
+          @if (profiloTabella.length > (risoluzioneTabella === 50 ? 120 : 24)) {
+            <details class="rs-noaa-table-details rs-profile-more">
+              <summary class="rs-noaa-table-summary mc-panel-secondary">
+                <span class="rs-noaa-table-summary-text">
+                  <strong>Altri {{ profiloTabella.length - (risoluzioneTabella === 50 ? 120 : 24) }} livelli</strong>
+                  <small>Osservazioni alle quote superiori</small>
+                </span>
+                <span class="rs-noaa-table-toggle" aria-hidden="true">
+                  <span class="rs-noaa-table-closed">Mostra ▼</span>
+                  <span class="rs-noaa-table-open">Nascondi ▲</span>
+                </span>
+              </summary>
+              <div class="rs-table-container rs-profile-table-container rs-profile-additional-table">
+                <table class="rs-table rs-profile-table">
+                  <thead><tr><th>Quota</th><th>Pressione</th><th>Temperatura</th><th>Umidità</th><th>Ora (Italia)</th></tr></thead>
+                  <tbody>
+                    @for (punto of profiloTabella | slice:(risoluzioneTabella === 50 ? 120 : 24); track punto) {
+                      <tr
+                        [class.rs-highlight]="evidenziaRigaProfilo(punto)">
+                        <td>{{ formattaQuota(punto.quota) }}</td>
+                        <td [class.rs-missing]="punto.pressioneStimata == null">{{ punto.pressioneOrigine === 'ricostruita' ? '≈ ' : '' }}{{ formattaPressioneStimata(punto.pressioneStimata) }}</td>
+                        <td [class.rs-missing]="punto.temperatura == null" [class.rs-cold]="punto.temperatura != null && punto.temperatura < 0" [class.rs-warm]="punto.temperatura != null && punto.temperatura >= 0">
+                          <strong>{{ formattaTemperatura(punto.temperatura) }}</strong>
+                        </td>
+                        <td [class.rs-missing]="punto.umidita == null">{{ formattaUmiditaDecimale(punto.umidita) }}</td>
+                        <td class="rs74-table-time" [attr.title]="formattaDataItalia(punto.dataUtc)">{{ formattaDataItalia(punto.dataUtc) }}</td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          }
           <details class="rs73-details">
             <summary>Temperature alle quote di riferimento</summary>
             <p class="rs-note">Valore realmente osservato più vicino alla quota indicata (entro 125 metri); N/D se assente.</p>
             <div class="rs-profile-reference-grid rs-profile-fit-grid">
-              <div *ngFor="let quota of quoteRiferimentoProfilo" class="rs-profile-reference mc-panel-secondary">
-                <span>{{ formattaQuota(quota) }}</span>
-                <strong class="rs-profile-temp-badge" [class.rs-cold]="livelloProfiloVicino(quota)?.temperatura != null && livelloProfiloVicino(quota)!.temperatura! < 0" [class.rs-warm]="livelloProfiloVicino(quota)?.temperatura != null && livelloProfiloVicino(quota)!.temperatura! >= 0">
-                  {{ formattaTemperatura(livelloProfiloVicino(quota)?.temperatura) }}
-                </strong>
-                <small>UR {{ formattaUmiditaDecimale(livelloProfiloVicino(quota)?.umidita) }}</small>
-                <small class="rs77-measurement-time">{{ formattaDataItalia(livelloProfiloVicino(quota)?.dataUtc, true) }}</small>
-              </div>
+              @for (quota of quoteRiferimentoProfilo; track quota) {
+                <div class="rs-profile-reference mc-panel-secondary">
+                  <span>{{ formattaQuota(quota) }}</span>
+                  <strong class="rs-profile-temp-badge" [class.rs-cold]="livelloProfiloVicino(quota)?.temperatura != null && livelloProfiloVicino(quota)!.temperatura! < 0" [class.rs-warm]="livelloProfiloVicino(quota)?.temperatura != null && livelloProfiloVicino(quota)!.temperatura! >= 0">
+                    {{ formattaTemperatura($safeNavigationMigration(livelloProfiloVicino(quota)?.temperatura)) }}
+                  </strong>
+                  <small>UR {{ formattaUmiditaDecimale($safeNavigationMigration(livelloProfiloVicino(quota)?.umidita)) }}</small>
+                  <small class="rs77-measurement-time">{{ formattaDataItalia($safeNavigationMigration(livelloProfiloVicino(quota)?.dataUtc), true) }}</small>
+                </div>
+              }
             </div>
-
           </details>
           <details class="rs73-details" open>
             <summary>Grafico verticale temperatura / quota</summary>
             <div class="rs-chart-panel rs-profile-chart-panel">
               <div class="rs-chart-scroll">
                 <svg class="rs-chart rs-profile-chart" viewBox="0 0 800 390"
-                     role="img" aria-label="Profilo SondeHub della temperatura durante la salita">
-                  <ng-container *ngFor="let quota of asseQuoteProfilo">
-                    <line x1="58" x2="758" [attr.y1]="getYProfilo(quota)"
-                          [attr.y2]="getYProfilo(quota)" class="rs-grid-line"></line>
-                    <text x="48" [attr.y]="getYProfilo(quota) + 4" text-anchor="end"
-                          class="rs-axis-label">{{ quota / 1000 }}k</text>
-                  </ng-container>
-                  <ng-container *ngFor="let temperatura of asseTemperatureProfilo">
-                    <line [attr.x1]="getXProfilo(temperatura)" [attr.x2]="getXProfilo(temperatura)"
-                          y1="40" y2="350" class="rs-grid-line"></line>
-                    <text [attr.x]="getXProfilo(temperatura)" y="369" text-anchor="middle"
-                          class="rs-axis-label">{{ temperatura }}°</text>
-                  </ng-container>
+                  role="img" aria-label="Profilo SondeHub della temperatura durante la salita">
+                  @for (quota of asseQuoteProfilo; track quota) {
+                    <ng-container>
+                      <line x1="58" x2="758" [attr.y1]="getYProfilo(quota)"
+                      [attr.y2]="getYProfilo(quota)" class="rs-grid-line"></line>
+                      <text x="48" [attr.y]="getYProfilo(quota) + 4" text-anchor="end"
+                      class="rs-axis-label">{{ quota / 1000 }}k</text>
+                    </ng-container>
+                  }
+                  @for (temperatura of asseTemperatureProfilo; track temperatura) {
+                    <ng-container>
+                      <line [attr.x1]="getXProfilo(temperatura)" [attr.x2]="getXProfilo(temperatura)"
+                      y1="40" y2="350" class="rs-grid-line"></line>
+                      <text [attr.x]="getXProfilo(temperatura)" y="369" text-anchor="middle"
+                      class="rs-axis-label">{{ temperatura }}°</text>
+                    </ng-container>
+                  }
                   <line [attr.x1]="getXProfilo(0)" [attr.x2]="getXProfilo(0)"
-                        y1="40" y2="350" class="rs-zero-line"></line>
+                  y1="40" y2="350" class="rs-zero-line"></line>
                   <polyline [attr.points]="puntiGraficoProfilo" class="rs-temp-line"></polyline>
                   <text x="410" y="388" text-anchor="middle" class="rs-axis-title">Temperatura (°C)</text>
                   <text x="15" y="195" text-anchor="middle" transform="rotate(-90 15 195)"
-                        class="rs-axis-title">Quota (m)</text>
+                  class="rs-axis-title">Quota (m)</text>
                 </svg>
               </div>
             </div>
-
           </details>
           <details class="rs73-details">
             <summary>Statistiche e metodo di calcolo</summary>
-            <p *ngIf="profilo.diagnosticaPressione as diag" class="rs-note">Pressioni valide trasmesse: {{ formattaIntero(diag.conPressione) }} / {{ formattaIntero(diag.osservazioniSalita) }} osservazioni di salita · {{ diag.campioniConPressione }} campioni con pressione.</p>
-            <p *ngIf="profilo.modello" class="rs-note">Modello: {{ profilo.modello }} {{ profilo.sottotipo || '' }}</p>
+            @if (profilo.diagnosticaPressione; as diag) {
+              <p class="rs-note">Pressioni valide trasmesse: {{ formattaIntero(diag.conPressione) }} / {{ formattaIntero(diag.osservazioniSalita) }} osservazioni di salita · {{ diag.campioniConPressione }} campioni con pressione.</p>
+            }
+            @if (profilo.modello) {
+              <p class="rs-note">Modello: {{ profilo.modello }} {{ profilo.sottotipo || '' }}</p>
+            }
             <p class="rs73-first-observation">Prima osservazione profilo (Italia): <strong>{{ formattaDataItalia(profilo.inizioUtc) }}</strong></p>
             <div class="rs-profile-summary">
               <div><small>Osservazioni ricevute</small><strong>{{ formattaIntero(profilo.numeroOsservazioniOriginali) }}</strong></div>
               <div><small>Livelli disponibili</small><strong>{{ profilo.profilo.length }}</strong></div>
               <div><small>Quota massima ricevuta</small><strong>{{ formattaQuota(profilo.quotaMassima) }}</strong></div>
             </div>
-
-
             <p class="rs-note">
               Quote in metri s.l.m. {{ originePressioneProfilo }}. La pressione trasmessa non implica necessariamente una misura barometrica indipendente.
             </p>
             <p class="rs-note">Tabella campionata ogni circa 250 m; calcolo e grafico ogni circa 50 m quando disponibili. ≈ pressione ricostruita; N/D quando non trasmessa e non ricostruibile.</p>
           </details>
-        </ng-container>
-      </ng-container>
+        }
+      }
     </section>
-    <details *ngIf="sondeRecenti.length > 1" class="rs73-details">
+  }
+  @if (sondeRecenti.length > 1) {
+    <details class="rs73-details">
       <summary>Seleziona un altro lancio · {{ sondeRecenti.length - 1 }} disponibili</summary>
       <div class="rs73-launch-list">
-        <button *ngFor="let sonda of sondeRecenti" type="button" class="rs-button"
-                [disabled]="serialeProfilo === sonda.seriale && !erroreProfilo"
-                (click)="caricaProfiloSonda(sonda.seriale)">
-          {{ formattaDataItalia(sonda.dataUtc) }} · {{ sonda.seriale }}
-        </button>
+        @for (sonda of sondeRecenti; track sonda) {
+          <button type="button" class="rs-button"
+            [disabled]="serialeProfilo === sonda.seriale && !erroreProfilo"
+            (click)="caricaProfiloSonda(sonda.seriale)">
+            {{ formattaDataItalia(sonda.dataUtc) }} · {{ sonda.seriale }}
+          </button>
+        }
       </div>
     </details>
-    <details class="rs73-details" *ngIf="sondeRecenti.length || sondeRecentiControllo">
+  }
+  @if (sondeRecenti.length || sondeRecentiControllo) {
+    <details class="rs73-details">
       <summary>Tracciati e aggiornamento della fonte</summary>
-      <div *ngIf="sondeRecentiControllo" class="rs-v68-check">Ultimo controllo (Italia): <strong>{{ formattaDataItalia(sondeRecentiControllo) }}</strong></div>
-      <div class="rs-source-links mc-filter-group" *ngFor="let sonda of sondeRecenti; let primo = first">
-        <a *ngIf="serialeProfilo ? serialeProfilo === sonda.seriale : primo" [href]="sonda.url" target="_blank" rel="noopener noreferrer">Tracciato {{ sonda.seriale }} ↗</a>
-      </div>
+      @if (sondeRecentiControllo) {
+        <div class="rs-v68-check">Ultimo controllo (Italia): <strong>{{ formattaDataItalia(sondeRecentiControllo) }}</strong></div>
+      }
+      @for (sonda of sondeRecenti; track sonda; let primo = $first) {
+        <div class="rs-source-links mc-filter-group">
+          @if (serialeProfilo ? serialeProfilo === sonda.seriale : primo) {
+            <a [href]="sonda.url" target="_blank" rel="noopener noreferrer">Tracciato {{ sonda.seriale }} ↗</a>
+          }
+        </div>
+      }
     </details>
-    <details class="rs-recent-explanation mc-panel-secondary">
-      <summary>Come leggere questi dati?</summary>
+  }
+  <details class="rs-recent-explanation mc-panel-secondary">
+    <summary>Come leggere questi dati?</summary>
 
-      <p>
-        Ogni scheda rappresenta una radiosonda identificata dal proprio
-        numero di serie. Viene mostrata la sua
-        <strong>ultima osservazione disponibile</strong>.
-      </p>
+    <p>
+      Ogni scheda rappresenta una radiosonda identificata dal proprio
+      numero di serie. Viene mostrata la sua
+      <strong>ultima osservazione disponibile</strong>.
+    </p>
 
-      <ul>
-        <li>
-          <strong>Quota rilevata:</strong>
-          altitudine della radiosonda al momento dell'ultima posizione ricevuta.
-          Non è necessariamente la quota massima raggiunta durante il volo.
-        </li>
-        <li>
-          <strong>Temperatura:</strong>
-          temperatura dell'aria misurata dalla sonda nella posizione indicata.
-        </li>
-        <li>
-          <strong>Umidità:</strong>
-          umidità relativa dell'aria nella stessa osservazione, se disponibile.
-        </li>
-        <li>
-          <strong>Data e ora:</strong>
-          ora italiana della singola osservazione. L'ultima trasmissione può essere successiva alle misure in quota.
-        </li>
-      </ul>
+    <ul>
+      <li>
+        <strong>Quota rilevata:</strong>
+        altitudine della radiosonda al momento dell'ultima posizione ricevuta.
+        Non è necessariamente la quota massima raggiunta durante il volo.
+      </li>
+      <li>
+        <strong>Temperatura:</strong>
+        temperatura dell'aria misurata dalla sonda nella posizione indicata.
+      </li>
+      <li>
+        <strong>Umidità:</strong>
+        umidità relativa dell'aria nella stessa osservazione, se disponibile.
+      </li>
+      <li>
+        <strong>Data e ora:</strong>
+        ora italiana della singola osservazione. L'ultima trasmissione può essere successiva alle misure in quota.
+      </li>
+    </ul>
 
-      <p class="rs-recent-warning">
-        <strong>Importante:</strong>
-        le radiosonde qui mostrate sono associate dal database SondeHub alla stazione scelta.
-        L'ultima osservazione non equivale all'ora del lancio né alla quota massima.
-        La copertura radio può essere incompleta e i dati non sostituiscono NOAA IGRA.
-      </p>
-    </details>
+    <p class="rs-recent-warning">
+      <strong>Importante:</strong>
+      le radiosonde qui mostrate sono associate dal database SondeHub alla stazione scelta.
+      L'ultima osservazione non equivale all'ora del lancio né alla quota massima.
+      La copertura radio può essere incompleta e i dati non sostituiscono NOAA IGRA.
+    </p>
+  </details>
 
 
-    <div class="rs-source-links rs-recent-links mc-filter-group">
+  <div class="rs-source-links rs-recent-links mc-filter-group">
 
-      <a
-        [href]="urlSondeHub"
-        target="_blank"
-        rel="noopener noreferrer">
-        Mappa SondeHub in diretta
-      </a>
+    <a
+      [href]="urlSondeHub"
+      target="_blank"
+      rel="noopener noreferrer">
+      Mappa SondeHub in diretta
+    </a>
 
-      <a
-        [href]="urlWyoming"
-        target="_blank"
-        rel="noopener noreferrer">
-        Radiosondaggi Wyoming (WMO 16245)
-      </a>
+    <a
+      [href]="urlWyoming"
+      target="_blank"
+      rel="noopener noreferrer">
+      Radiosondaggi Wyoming (WMO 16245)
+    </a>
 
-    </div>
+  </div>
 
+</section>
+
+<!-- SEZIONE 2: TEMPERATURE CALCOLATE DAI MODELLI -->
+<section id="mc-rs-modelli" class="mc-rs-model-group rs-v68-section rs-v68-model rs-v70-openmeteo mc-panel">
+  <section class="rs-section mc-panel">
+    <h2 class="rs-v68-source-label mc-section-title">02 · MODELLI NUMERICI</h2>
+    <h2 class="title-micro-section mc-content-title">Temperature in quota · Open-Meteo</h2>
+    <p class="rs-description">
+      Previsioni e analisi orarie delle temperature ai livelli di 850, 700 e 500 hPa,
+      e delle altre quote atmosferiche. Sono dati elaborati da modelli numerici,
+      non misurazioni dirette dei palloni sonda.
+    </p>
   </section>
 
-  <!-- SEZIONE 2: TEMPERATURE CALCOLATE DAI MODELLI -->
-  <section id="mc-rs-modelli" class="mc-rs-model-group rs-v68-section rs-v68-model rs-v70-openmeteo mc-panel">
-    <section class="rs-section mc-panel">
-      <h2 class="rs-v68-source-label mc-section-title">02 · MODELLI NUMERICI</h2>
-      <h2 class="title-micro-section mc-content-title">Temperature in quota · Open-Meteo</h2>
-      <p class="rs-description">
-        Previsioni e analisi orarie delle temperature ai livelli di 850, 700 e 500 hPa,
-        e delle altre quote atmosferiche. Sono dati elaborati da modelli numerici,
-        non misurazioni dirette dei palloni sonda.
-      </p>
-    </section>
+  <!-- SELEZIONE LOCALITA E ORARIO -->
+  <section class="rs-panel mc-panel">
 
-    <!-- SELEZIONE LOCALITA E ORARIO -->
-    <section class="rs-panel mc-panel">
+    <h2 class="title-micro-section mc-content-title">
+      Seleziona Località e Orario
+    </h2>
 
-      <h2 class="title-micro-section mc-content-title">
-        Seleziona Località e Orario
-      </h2>
+    <div class="rs-controls mc-filter-group">
 
-      <div class="rs-controls mc-filter-group">
+      <div class="rs-field">
+        <label for="rs-localita">
+          Località
+        </label>
 
-        <div class="rs-field">
-          <label for="rs-localita">
-            Località
-          </label>
-
-          <select
-            id="rs-localita"
-            [value]="localitaSelezionata"
+        <select
+          id="rs-localita"
+          [value]="localitaSelezionata"
             (change)="cambiaLocalita(
             $any($event.target).value
           )">
 
+          @for (luogo of localita; track luogo; let i = $index) {
             <option
-              *ngFor="let luogo of localita; let i = index"
               [value]="i">
               {{ luogo.nome }}
             </option>
+          }
 
-          </select>
-        </div>
+        </select>
+      </div>
 
-        <div class="rs-field">
-          <label for="rs-orario">
-            Data e ora (Italia)
-          </label>
+      <div class="rs-field">
+        <label for="rs-orario">
+          Data e ora (Italia)
+        </label>
 
-          <select
-            id="rs-orario"
-            [value]="indiceOraSelezionata"
-            [disabled]="!oreDisponibili.length"
+        <select
+          id="rs-orario"
+          [value]="indiceOraSelezionata"
+          [disabled]="!oreDisponibili.length"
             (change)="cambiaOra(
             $any($event.target).value
           )">
 
+          @for (ora of oreDisponibili; track ora) {
             <option
-              *ngFor="let ora of oreDisponibili"
               [value]="ora.indice" [selected]="indiceOraSelezionata === ora.indice">
               {{ ora.etichetta }}
             </option>
+          }
 
-          </select>
-        </div>
-
+        </select>
       </div>
 
-      <div class="rs-actions mc-filter-group">
+    </div>
 
-        <button
-          type="button"
-          class="rs-button rs-button-secondary"
-          [disabled]="indiceOraSelezionata <= 0"
-          (click)="spostaOra(-1)">
-          ← Ora precedente
-        </button>
+    <div class="rs-actions mc-filter-group">
 
-        <button
-          type="button"
-          class="rs-button"
-          [disabled]="indiceOraCorrente < 0"
-          (click)="tornaOraCorrente()">
-          Ora attuale
-        </button>
+      <button
+        type="button"
+        class="rs-button rs-button-secondary"
+        [disabled]="indiceOraSelezionata <= 0"
+        (click)="spostaOra(-1)">
+        ← Ora precedente
+      </button>
 
-        <button
-          type="button"
-          class="rs-button rs-button-secondary"
+      <button
+        type="button"
+        class="rs-button"
+        [disabled]="indiceOraCorrente < 0"
+        (click)="tornaOraCorrente()">
+        Ora attuale
+      </button>
+
+      <button
+        type="button"
+        class="rs-button rs-button-secondary"
           [disabled]="
           indiceOraSelezionata >=
           oreDisponibili.length - 1
         "
-          (click)="spostaOra(1)">
-          Ora successiva →
-        </button>
+        (click)="spostaOra(1)">
+        Ora successiva →
+      </button>
 
-        <button
-          type="button"
-          class="rs-button rs-button-refresh"
-          [disabled]="caricamento"
-          (click)="caricaDati()">
-          Aggiorna dati
-        </button>
+      <button
+        type="button"
+        class="rs-button rs-button-refresh"
+        [disabled]="caricamento"
+        (click)="caricaDati()">
+        Aggiorna dati
+      </button>
 
-      </div>
-
-      <!--<p class="rs-note">
-        Disponibili 12 ore precedenti e 72 ore
-        successive. Gli orari sono espressi
-        nel fuso Europe/Rome.
-      </p>-->
-
-    </section>
-
-    <!-- MESSAGGI -->
-    <div
-      *ngIf="caricamento"
-      class="rs-loading rs-loading-unified">
-      Caricamento temperature in quota...
     </div>
 
-    <div
-      *ngIf="errore"
-      class="rs-error">
-      {{ errore }}
-    </div>
+    <!--<p class="rs-note">
+    Disponibili 12 ore precedenti e 72 ore
+    successive. Gli orari sono espressi
+    nel fuso Europe/Rome.
+  </p>-->
 
-    <!-- DATA E FONTE -->
-    <div class="rs-source-bar rs-v70-result mc-panel-secondary">
-      <div class="rs-v70-place">{{ luogoCorrente.nome }}</div>
-      <div *ngIf="oraSelezionata" class="rs-v70-time"><span>Validità del modello · ora italiana</span><strong>{{ oraSelezionata.etichetta }}</strong></div>
-      <div class="rs-v70-meta">
-        <span class="rs-v70-meta-item rs-v70-meta-left">Fonte: Open-Meteo</span>
-        <span *ngIf="ultimoAggiornamento" class="rs-v70-meta-item rs-v70-meta-right">Dati scaricati: {{ ultimoAggiornamento }}</span>
-      </div>
-    </div>
+</section>
 
-    <!-- TEMPERATURE IN EVIDENZA -->
-    <section class="rs-section mc-panel">
+<!-- MESSAGGI -->
+@if (caricamento) {
+  <div
+    class="rs-loading rs-loading-unified">
+    Caricamento temperature in quota...
+  </div>
+}
 
-      <h2 class="title-micro-section mc-content-title">
-        Temperature ai Principali Livelli
-      </h2>
+@if (errore) {
+  <div
+    class="rs-error">
+    {{ errore }}
+  </div>
+}
+
+<!-- DATA E FONTE -->
+<div class="rs-source-bar rs-v70-result mc-panel-secondary">
+  <div class="rs-v70-place">{{ luogoCorrente.nome }}</div>
+  @if (oraSelezionata) {
+    <div class="rs-v70-time"><span>Validità del modello · ora italiana</span><strong>{{ oraSelezionata.etichetta }}</strong></div>
+  }
+  <div class="rs-v70-meta">
+    <span class="rs-v70-meta-item rs-v70-meta-left">Fonte: Open-Meteo</span>
+    @if (ultimoAggiornamento) {
+      <span class="rs-v70-meta-item rs-v70-meta-right">Dati scaricati: {{ ultimoAggiornamento }}</span>
+    }
+  </div>
+</div>
+
+<!-- TEMPERATURE IN EVIDENZA -->
+<section class="rs-section mc-panel">
+
+  <h2 class="title-micro-section mc-content-title">
+    Temperature ai Principali Livelli
+  </h2>
 
 
 
-      <div class="rs-temperature-grid">
+  <div class="rs-temperature-grid">
 
-        <div class="rs-temperature-card mc-panel-secondary">
+    <div class="rs-temperature-card mc-panel-secondary">
 
-        <span class="rs-level">
-          850 hPa
-        </span>
+      <span class="rs-level">
+        850 hPa
+      </span>
 
-          <strong
-            class="rs-temperature-value"
+      <strong
+        class="rs-temperature-value"
             [class.rs-cold]="
             temperatura850?.temperatura != null &&
             temperatura850!.temperatura! < 0
@@ -520,31 +632,31 @@
             temperatura850?.temperatura != null &&
             temperatura850!.temperatura! >= 0
           ">
-            {{ formattaTemperatura(
-            temperatura850?.temperatura
-          ) }}
-          </strong>
+        {{ formattaTemperatura(
+        $safeNavigationMigration(temperatura850?.temperatura)
+        ) }}
+      </strong>
 
-          <span class="rs-height">
-          {{ formattaQuota(
-            temperatura850?.quota
-          ) }}
-        </span>
+      <span class="rs-height">
+        {{ formattaQuota(
+        $safeNavigationMigration(temperatura850?.quota)
+        ) }}
+      </span>
 
-          <small>
-            Indicativamente 1.500 m s.l.m.
-          </small>
+      <small>
+        Indicativamente 1.500 m s.l.m.
+      </small>
 
-        </div>
+    </div>
 
-        <div class="rs-temperature-card mc-panel-secondary">
+    <div class="rs-temperature-card mc-panel-secondary">
 
-        <span class="rs-level">
-          700 hPa
-        </span>
+      <span class="rs-level">
+        700 hPa
+      </span>
 
-          <strong
-            class="rs-temperature-value"
+      <strong
+        class="rs-temperature-value"
             [class.rs-cold]="
             temperatura700?.temperatura != null &&
             temperatura700!.temperatura! < 0
@@ -552,31 +664,31 @@
             temperatura700?.temperatura != null &&
             temperatura700!.temperatura! >= 0
           ">
-            {{ formattaTemperatura(
-            temperatura700?.temperatura
-          ) }}
-          </strong>
+        {{ formattaTemperatura(
+        $safeNavigationMigration(temperatura700?.temperatura)
+        ) }}
+      </strong>
 
-          <span class="rs-height">
-          {{ formattaQuota(
-            temperatura700?.quota
-          ) }}
-        </span>
+      <span class="rs-height">
+        {{ formattaQuota(
+        $safeNavigationMigration(temperatura700?.quota)
+        ) }}
+      </span>
 
-          <small>
-            Indicativamente 3.000 m s.l.m.
-          </small>
+      <small>
+        Indicativamente 3.000 m s.l.m.
+      </small>
 
-        </div>
+    </div>
 
-        <div class="rs-temperature-card mc-panel-secondary">
+    <div class="rs-temperature-card mc-panel-secondary">
 
-        <span class="rs-level">
-          500 hPa
-        </span>
+      <span class="rs-level">
+        500 hPa
+      </span>
 
-          <strong
-            class="rs-temperature-value"
+      <strong
+        class="rs-temperature-value"
             [class.rs-cold]="
             temperatura500?.temperatura != null &&
             temperatura500!.temperatura! < 0
@@ -584,126 +696,123 @@
             temperatura500?.temperatura != null &&
             temperatura500!.temperatura! >= 0
           ">
-            {{ formattaTemperatura(
-            temperatura500?.temperatura
-          ) }}
-          </strong>
+        {{ formattaTemperatura(
+        $safeNavigationMigration(temperatura500?.temperatura)
+        ) }}
+      </strong>
 
-          <span class="rs-height">
-          {{ formattaQuota(
-            temperatura500?.quota
-          ) }}
-        </span>
+      <span class="rs-height">
+        {{ formattaQuota(
+        $safeNavigationMigration(temperatura500?.quota)
+        ) }}
+      </span>
 
-          <small>
-            Indicativamente 5.500 m s.l.m.
-          </small>
+      <small>
+        Indicativamente 5.500 m s.l.m.
+      </small>
 
-        </div>
+    </div>
 
-      </div>
+  </div>
 
-      <p class="rs-description">
-        La temperatura è riferita al livello di pressione.
-        La quota corrispondente varia in funzione
-        delle condizioni atmosferiche.
-      </p>
+  <p class="rs-description">
+    La temperatura è riferita al livello di pressione.
+    La quota corrispondente varia in funzione
+    delle condizioni atmosferiche.
+  </p>
 
-      <!-- RIEPILOGO -->
-      <div class="rs-summary-grid">
+  <!-- RIEPILOGO -->
+  <div class="rs-summary-grid">
 
-        <div class="rs-summary-card mc-panel-secondary">
-        <span>
-          Zero termico stimato
-        </span>
+    <div class="rs-summary-card mc-panel-secondary">
+      <span>
+        Zero termico stimato
+      </span>
 
-          <strong>
-            {{ formattaQuota(zeroTermico) }}
-          </strong>
+      <strong>
+        {{ formattaQuota(zeroTermico) }}
+      </strong>
 
-          <small>
-            Primo attraversamento dello zero
-            nel profilo disponibile
-          </small>
-        </div>
+      <small>
+        Primo attraversamento dello zero
+        nel profilo disponibile
+      </small>
+    </div>
 
-        <div class="rs-summary-card mc-panel-secondary">
-        <span>
-          Temperatura minima nel profilo
-        </span>
+    <div class="rs-summary-card mc-panel-secondary">
+      <span>
+        Temperatura minima nel profilo
+      </span>
 
-          <strong [class.rs-cold]="temperaturaMinima != null && temperaturaMinima < 0" [class.rs-warm]="temperaturaMinima != null && temperaturaMinima >= 0">
-            {{ formattaTemperatura(
-            temperaturaMinima
-          ) }}
-          </strong>
-        </div>
+      <strong [class.rs-cold]="temperaturaMinima != null && temperaturaMinima < 0" [class.rs-warm]="temperaturaMinima != null && temperaturaMinima >= 0">
+        {{ formattaTemperatura(
+        temperaturaMinima
+        ) }}
+      </strong>
+    </div>
 
-        <div class="rs-summary-card mc-panel-secondary">
-        <span>
-          Temperatura massima nel profilo
-        </span>
+    <div class="rs-summary-card mc-panel-secondary">
+      <span>
+        Temperatura massima nel profilo
+      </span>
 
-          <strong [class.rs-cold]="temperaturaMassima != null && temperaturaMassima < 0" [class.rs-warm]="temperaturaMassima != null && temperaturaMassima >= 0">
-            {{ formattaTemperatura(
-            temperaturaMassima
-          ) }}
-          </strong>
-        </div>
+      <strong [class.rs-cold]="temperaturaMassima != null && temperaturaMassima < 0" [class.rs-warm]="temperaturaMassima != null && temperaturaMassima >= 0">
+        {{ formattaTemperatura(
+        temperaturaMassima
+        ) }}
+      </strong>
+    </div>
 
-      </div>
+  </div>
 
-    </section>
+</section>
 
-    <!-- TABELLA COMPLETA -->
-    <section class="rs-section mc-panel">
+<!-- TABELLA COMPLETA -->
+<section class="rs-section mc-panel">
 
-      <h2 class="title-micro-section mc-content-title">
-        Tutte le Temperature alle Varie Quote
-      </h2>
+  <h2 class="title-micro-section mc-content-title">
+    Tutte le Temperature alle Varie Quote
+  </h2>
 
-      <p class="rs-description">
-        Temperature, quote, punto di rugiada,
-        umidità relativa e vento
-        per ciascun livello di pressione.
-      </p>
+  <p class="rs-description">
+    Temperature, quote, punto di rugiada,
+    umidità relativa e vento
+    per ciascun livello di pressione.
+  </p>
 
-      <div class="rs-table-container">
+  <div class="rs-table-container">
 
-        <table class="rs-table">
+    <table class="rs-table">
 
-          <thead>
-          <tr>
-            <th>Pressione</th>
-            <th>Quota</th>
-            <th>Temperatura</th>
-            <th>Rugiada</th>
-            <th>Umidità</th>
-            <th>Vento</th>
-            <th>Direzione</th>
-          </tr>
-          </thead>
+      <thead>
+        <tr>
+          <th>Pressione</th>
+          <th>Quota</th>
+          <th>Temperatura</th>
+          <th>Rugiada</th>
+          <th>Umidità</th>
+          <th>Vento</th>
+          <th>Direzione</th>
+        </tr>
+      </thead>
 
-          <tbody>
+      <tbody>
 
+        @for (livello of livelli; track livello) {
           <tr
-            *ngFor="let livello of livelli"
             [class.rs-highlight]="
               livello.pressione === 850 ||
               livello.pressione === 700 ||
               livello.pressione === 500
             ">
-
             <td>
               <strong>
                 {{ livello.pressione }} hPa
               </strong>
             </td>
-
             <td>
               {{ formattaQuota(livello.quota) }}
             </td>
-
             <td>
               <strong
                 [class.rs-cold]="
@@ -715,101 +824,98 @@
                 ">
                 {{ formattaTemperatura(
                 livello.temperatura
-              ) }}
+                ) }}
               </strong>
             </td>
-
             <td>
               {{ formattaTemperatura(
               livello.rugiada
-            ) }}
+              ) }}
             </td>
-
             <td>
               {{ formattaUmidita(
               livello.umidita
-            ) }}
+              ) }}
             </td>
-
             <td>
               {{ formattaVento(
               livello.vento
-            ) }}
+              ) }}
             </td>
-
             <td>
               {{ formattaDirezione(
               livello.direzione
-            ) }}
+              ) }}
             </td>
-
           </tr>
+        }
 
-          <tr *ngIf="!livelli.length">
+        @if (!livelli.length) {
+          <tr>
             <td colspan="7" class="rs-empty">
               Nessun dato ancora disponibile.
             </td>
           </tr>
+        }
 
-          </tbody>
+      </tbody>
 
-        </table>
+    </table>
 
+  </div>
+
+  <p class="rs-note">
+    La quota geopotenziale è espressa in metri.
+    I livelli di pressione non corrispondono
+    sempre alle stesse altitudini.
+    N/D indica un valore non restituito dal modello.
+  </p>
+
+</section>
+
+<!-- GRAFICO -->
+<section class="rs-section mc-panel">
+
+  <h2 class="title-micro-section mc-content-title">
+    Profilo Verticale della Temperatura
+  </h2>
+
+  <p class="rs-description">
+    Andamento della temperatura e del punto di
+    rugiada in funzione della quota.
+  </p>
+
+  <div class="rs-chart-panel">
+
+    <div class="rs-chart-legend">
+      <span class="rs-legend-temp">
+        Temperatura
+      </span>
+
+      <span class="rs-legend-dew">
+        Punto di rugiada
+      </span>
+    </div>
+
+    @if (!puntiTemperatura) {
+      <div
+        class="rs-empty">
+        Grafico disponibile dopo
+        il caricamento dei dati.
       </div>
+    }
 
-      <p class="rs-note">
-        La quota geopotenziale è espressa in metri.
-        I livelli di pressione non corrispondono
-        sempre alle stesse altitudini.
-        N/D indica un valore non restituito dal modello.
-      </p>
-
-    </section>
-
-    <!-- GRAFICO -->
-    <section class="rs-section mc-panel">
-
-      <h2 class="title-micro-section mc-content-title">
-        Profilo Verticale della Temperatura
-      </h2>
-
-      <p class="rs-description">
-        Andamento della temperatura e del punto di
-        rugiada in funzione della quota.
-      </p>
-
-      <div class="rs-chart-panel">
-
-        <div class="rs-chart-legend">
-        <span class="rs-legend-temp">
-          Temperatura
-        </span>
-
-          <span class="rs-legend-dew">
-          Punto di rugiada
-        </span>
-        </div>
-
-        <div
-          *ngIf="!puntiTemperatura"
-          class="rs-empty">
-          Grafico disponibile dopo
-          il caricamento dei dati.
-        </div>
-
-        <div
-          *ngIf="puntiTemperatura"
-          class="rs-chart-scroll">
-
-          <svg
-            class="rs-chart"
-            viewBox="0 0 800 390"
-            role="img"
-            aria-label="Profilo verticale delle temperature">
-
-            <!-- GRIGLIA QUOTE -->
-            <ng-container *ngFor="let quota of asseQuote">
-
+    @if (puntiTemperatura) {
+      <div
+        class="rs-chart-scroll">
+        <svg
+          class="rs-chart"
+          viewBox="0 0 800 390"
+          role="img"
+          aria-label="Profilo verticale delle temperature">
+          <!-- GRIGLIA QUOTE -->
+          @for (quota of asseQuote; track quota) {
+            <ng-container>
               <line
                 x1="58"
                 x2="758"
@@ -817,7 +923,6 @@
                 [attr.y2]="getY(quota)"
                 class="rs-grid-line">
               </line>
-
               <text
                 x="48"
                 [attr.y]="getY(quota) + 4"
@@ -825,13 +930,12 @@
                 class="rs-axis-label">
                 {{ quota }}
               </text>
-
             </ng-container>
-
-            <!-- GRIGLIA TEMPERATURE -->
+          }
+          <!-- GRIGLIA TEMPERATURE -->
+          @for (temperatura of asseTemperature; track temperatura) {
             <ng-container
-              *ngFor="let temperatura of asseTemperature">
-
+              >
               <line
                 [attr.x1]="getX(temperatura)"
                 [attr.x2]="getX(temperatura)"
@@ -839,7 +943,6 @@
                 y2="350"
                 class="rs-grid-line">
               </line>
-
               <text
                 [attr.x]="getX(temperatura)"
                 y="369"
@@ -847,228 +950,232 @@
                 class="rs-axis-label">
                 {{ temperatura }}°
               </text>
-
             </ng-container>
-
-            <!-- ZERO GRADI -->
-            <line
-              [attr.x1]="getX(0)"
-              [attr.x2]="getX(0)"
-              y1="40"
-              y2="350"
-              class="rs-zero-line">
-            </line>
-
-            <!-- TEMPERATURA -->
-            <polyline
-              [attr.points]="puntiTemperatura"
-              class="rs-temp-line">
-            </polyline>
-
-            <!-- PUNTO DI RUGIADA -->
-            <polyline
-              [attr.points]="puntiRugiada"
-              class="rs-dew-line">
-            </polyline>
-
-            <text
-              x="410"
-              y="388"
-              text-anchor="middle"
-              class="rs-axis-title">
-              Temperatura (°C)
-            </text>
-
-            <text
-              x="15"
-              y="195"
-              text-anchor="middle"
-              transform="rotate(-90 15 195)"
-              class="rs-axis-title">
-              Quota (m)
-            </text>
-
-          </svg>
-
-        </div>
-
+          }
+          <!-- ZERO GRADI -->
+          <line
+            [attr.x1]="getX(0)"
+            [attr.x2]="getX(0)"
+            y1="40"
+            y2="350"
+            class="rs-zero-line">
+          </line>
+          <!-- TEMPERATURA -->
+          <polyline
+            [attr.points]="puntiTemperatura"
+            class="rs-temp-line">
+          </polyline>
+          <!-- PUNTO DI RUGIADA -->
+          <polyline
+            [attr.points]="puntiRugiada"
+            class="rs-dew-line">
+          </polyline>
+          <text
+            x="410"
+            y="388"
+            text-anchor="middle"
+            class="rs-axis-title">
+            Temperatura (°C)
+          </text>
+          <text
+            x="15"
+            y="195"
+            text-anchor="middle"
+            transform="rotate(-90 15 195)"
+            class="rs-axis-title">
+            Quota (m)
+          </text>
+        </svg>
       </div>
+    }
 
-    </section>
+  </div>
 
-  </section>
+</section>
 
-  <!-- SPIEGAZIONI -->
-  <section id="mc-rs-guida" class="rs-section rs-sources mc-panel">
+</section>
 
-    <h2 class="title-micro-section mc-content-title">
-      Come Interpretare le Temperature in Quota
-    </h2>
+<!-- SPIEGAZIONI -->
+<section id="mc-rs-guida" class="rs-section rs-sources mc-panel">
 
-    <p>
-      <strong>850 hPa:</strong>
-      livello intorno ai 1.500 metri, utile
-      per valutare la massa d'aria nei bassi
-      strati atmosferici, al di sopra di
-      molte influenze locali del suolo.
-    </p>
+  <h2 class="title-micro-section mc-content-title">
+    Come Interpretare le Temperature in Quota
+  </h2>
 
-    <p>
-      <strong>700 hPa:</strong>
-      livello intorno ai 3.000 metri,
-      utile per studiare temperature,
-      umidità e circolazione a media quota.
-    </p>
+  <p>
+    <strong>850 hPa:</strong>
+    livello intorno ai 1.500 metri, utile
+    per valutare la massa d'aria nei bassi
+    strati atmosferici, al di sopra di
+    molte influenze locali del suolo.
+  </p>
 
-    <p>
-      <strong>500 hPa:</strong>
-      livello intorno ai 5.500 metri,
-      importante per analizzare le
-      condizioni atmosferiche in quota.
-    </p>
+  <p>
+    <strong>700 hPa:</strong>
+    livello intorno ai 3.000 metri,
+    utile per studiare temperature,
+    umidità e circolazione a media quota.
+  </p>
 
-    <p>
-      <strong>Zero termico:</strong>
-      quota stimata alla quale il profilo
-      passa da temperature positive
-      a temperature nulle o negative.
-      Non coincide necessariamente
-      con la quota neve.
-    </p>
+  <p>
+    <strong>500 hPa:</strong>
+    livello intorno ai 5.500 metri,
+    importante per analizzare le
+    condizioni atmosferiche in quota.
+  </p>
 
-    <p>
-      <strong>Origine dei dati:</strong>
-      Open-Meteo fornisce dati numerici
-      elaborati da modelli meteorologici.
-      Non si tratta di misure dirette
-      del pallone sonda di Pratica di Mare.
-    </p>
+  <p>
+    <strong>Zero termico:</strong>
+    quota stimata alla quale il profilo
+    passa da temperature positive
+    a temperature nulle o negative.
+    Non coincide necessariamente
+    con la quota neve.
+  </p>
 
-    <p>
-      <strong>Nota sulle località:</strong>
-      il confronto tra Pratica di Mare,
-      Campoli Appennino e Sora rappresenta
-      le rispettive colonne atmosferiche
-      del modello, non tre radiosondaggi osservati.
-    </p>
+  <p>
+    <strong>Origine dei dati:</strong>
+    Open-Meteo fornisce dati numerici
+    elaborati da modelli meteorologici.
+    Non si tratta di misure dirette
+    del pallone sonda di Pratica di Mare.
+  </p>
 
-    <div class="rs-source-links mc-filter-group">
+  <p>
+    <strong>Nota sulle località:</strong>
+    il confronto tra Pratica di Mare,
+    Campoli Appennino e Sora rappresenta
+    le rispettive colonne atmosferiche
+    del modello, non tre radiosondaggi osservati.
+  </p>
 
-      <a
-        [href]="urlDocumentazione"
-        target="_blank"
-        rel="noopener noreferrer">
-        Documentazione Open-Meteo
-      </a>
+  <div class="rs-source-links mc-filter-group">
 
+    <a
+      [href]="urlDocumentazione"
+      target="_blank"
+      rel="noopener noreferrer">
+      Documentazione Open-Meteo
+    </a>
+
+    @if (urlRichiesta) {
       <a
         [href]="urlRichiesta"
         target="_blank"
         rel="noopener noreferrer"
-        *ngIf="urlRichiesta">
+        >
         Visualizza dati JSON
       </a>
+    }
 
-    </div>
+  </div>
 
-  </section>
+</section>
 
-  <!-- SEZIONE 3: RADIOSONDAGGI REALI OSSERVATI -->
-  <section id="mc-rs-archivi" class="rs-section rs-sources rs-v68-section rs-v68-archive mc-panel">
-    <h2 class="rs-v68-source-label mc-section-title">03 · ARCHIVI OSSERVATIVI</h2>
-    <h2 class="title-micro-section mc-content-title">Radiosondaggi · NOAA / Wyoming</h2>
-    <p class="rs-description">
-      Misure reali archiviate. NOAA IGRA applica controlli di qualità; Wyoming è un archivio universitario. I cicli nominali degli archivi (00 e 12 UTC) sono visualizzati in ora italiana; la pubblicazione può avvenire in ritardo.
-    </p>
+<!-- SEZIONE 3: RADIOSONDAGGI REALI OSSERVATI -->
+<section id="mc-rs-archivi" class="rs-section rs-sources rs-v68-section rs-v68-archive mc-panel">
+  <h2 class="rs-v68-source-label mc-section-title">03 · ARCHIVI OSSERVATIVI</h2>
+  <h2 class="title-micro-section mc-content-title">Radiosondaggi · NOAA / Wyoming</h2>
+  <p class="rs-description">
+    Misure reali archiviate. NOAA IGRA applica controlli di qualità; Wyoming è un archivio universitario. I cicli nominali degli archivi (00 e 12 UTC) sono visualizzati in ora italiana; la pubblicazione può avvenire in ritardo.
+  </p>
 
-    <div class="rs-field rs-source-chooser">
-      <label for="rs-fonte-osservata">Fonte dei radiosondaggi osservati</label>
-      <select id="rs-fonte-osservata" [value]="fonteOsservata"
-              (change)="cambiaFonteOsservata($any($event.target).value)">
-        <option value="auto">Automatica - lancio più recente</option>
-        <option value="noaa">Solo NOAA IGRA</option>
-        <option value="wyoming">Solo University of Wyoming</option>
-      </select>
-      <small>In automatico viene mostrato il ciclo più recente disponibile. I cicli duplicati fra archivi sono mostrati una sola volta.</small>
-    </div>
+  <div class="rs-field rs-source-chooser">
+    <label for="rs-fonte-osservata">Fonte dei radiosondaggi osservati</label>
+    <select id="rs-fonte-osservata" [value]="fonteOsservata"
+      (change)="cambiaFonteOsservata($any($event.target).value)">
+      <option value="auto">Automatica - lancio più recente</option>
+      <option value="noaa">Solo NOAA IGRA</option>
+      <option value="wyoming">Solo University of Wyoming</option>
+    </select>
+    <small>In automatico viene mostrato il ciclo più recente disponibile. I cicli duplicati fra archivi sono mostrati una sola volta.</small>
+  </div>
 
-    <div class="rs-controls mc-filter-group">
-      <div class="rs-field">
-        <label for="rs-stazione-osservata">Stazione di lancio</label>
-        <select id="rs-stazione-osservata"
-                [value]="stazioneOsservata"
-                (change)="cambiaStazioneOsservata($any($event.target).value)">
-          <option *ngFor="let stazione of stazioniOsservate"
-                  [value]="stazione.id">
+  <div class="rs-controls mc-filter-group">
+    <div class="rs-field">
+      <label for="rs-stazione-osservata">Stazione di lancio</label>
+      <select id="rs-stazione-osservata"
+        [value]="stazioneOsservata"
+        (change)="cambiaStazioneOsservata($any($event.target).value)">
+        @for (stazione of stazioniOsservate; track stazione) {
+          <option
+            [value]="stazione.id">
             {{ stazione.nome }} ({{ stazione.id }})
           </option>
-        </select>
-      </div>
-      <div class="rs-field">
-        <label for="rs-lancio-osservato">Ciclo osservato (Italia)</label>
-        <select id="rs-lancio-osservato"
-                [value]="lancioSelezionato"
-                [disabled]="!lanciOsservati.length"
-                (change)="cambiaLancioOsservato($any($event.target).value)">
-          <option *ngFor="let lancio of lanciOsservati"
-                  [value]="lancio.id">{{ formattaDataItalia(lancio.dataUtc) }}</option>
-        </select>
-      </div>
+        }
+      </select>
     </div>
-
-    <div class="rs-actions mc-filter-group">
-      <button type="button" class="rs-button"
-              [disabled]="caricamentoOsservazioni"
-              (click)="caricaRadiosondaggi()">
-        Aggiorna Radiosondaggi
-      </button>
+    <div class="rs-field">
+      <label for="rs-lancio-osservato">Ciclo osservato (Italia)</label>
+      <select id="rs-lancio-osservato"
+        [value]="lancioSelezionato"
+        [disabled]="!lanciOsservati.length"
+        (change)="cambiaLancioOsservato($any($event.target).value)">
+        @for (lancio of lanciOsservati; track lancio) {
+          <option
+          [value]="lancio.id">{{ formattaDataItalia(lancio.dataUtc) }}</option>
+        }
+      </select>
     </div>
+  </div>
 
-    <div *ngIf="caricamentoOsservazioni" class="rs-loading rs-loading-unified">
+  <div class="rs-actions mc-filter-group">
+    <button type="button" class="rs-button"
+      [disabled]="caricamentoOsservazioni"
+      (click)="caricaRadiosondaggi()">
+      Aggiorna Radiosondaggi
+    </button>
+  </div>
+
+  @if (caricamentoOsservazioni) {
+    <div class="rs-loading rs-loading-unified">
       Ricerca degli ultimi radiosondaggi NOAA e Wyoming...
     </div>
-    <div *ngIf="erroreOsservazioni" class="rs-error">
+  }
+  @if (erroreOsservazioni) {
+    <div class="rs-error">
       {{ erroreOsservazioni }}
     </div>
+  }
 
-    <ng-container *ngIf="lancioCorrente">
-      <div class="rs-source-bar rs-v70-result mc-panel-secondary">
-        <div class="rs-v70-time"><span>Ciclo nominale · ora italiana</span><strong>{{ formattaDataItalia(lancioCorrente?.dataUtc) }}</strong></div>
-        <span>Archivio: {{ nomeFonteOsservata }}</span>
-      </div>
-
-      <p class="rs-note">Archivio storico del ciclo selezionato: può riferirsi a un lancio diverso dal riferimento centralizzato. Per i valori correnti di Meteo Campoli consulta il riquadro in alto.</p>
-
-      <!-- Parte NOAA visibile: tutte le misure da pressione superficiale a 500 hPa inclusi -->
-      <div class="rs-noaa-table-intro mc-panel-secondary">
-        <strong>Livelli atmosferici osservati · fino a 500 hPa</strong>
-        <span>Pressione, quota, temperatura, rugiada, umidità e vento · ≈ dato ricostruito</span>
-      </div>
-      <div class="rs-table-container rs-noaa-visible-table">
-        <table class="rs-table">
-          <thead><tr>
-            <th>Pressione</th><th>Quota</th><th>Temperatura</th>
-            <th>Rugiada</th><th>Umidità</th><th>Vento</th><th>Direzione</th>
-          </tr></thead>
-          <tbody>
-          <ng-container *ngFor="let livello of livelliOsservati">
-            <tr *ngIf="livello.pressione >= 500"
+  @if (lancioCorrente) {
+    <div class="rs-source-bar rs-v70-result mc-panel-secondary">
+      <div class="rs-v70-time"><span>Ciclo nominale · ora italiana</span><strong>{{ formattaDataItalia($safeNavigationMigration(lancioCorrente?.dataUtc)) }}</strong></div>
+      <span>Archivio: {{ nomeFonteOsservata }}</span>
+    </div>
+    <p class="rs-note">Archivio storico del ciclo selezionato: può riferirsi a un lancio diverso dal riferimento centralizzato. Per i valori correnti di Meteo Campoli consulta il riquadro in alto.</p>
+    <!-- Parte NOAA visibile: tutte le misure da pressione superficiale a 500 hPa inclusi -->
+    <div class="rs-noaa-table-intro mc-panel-secondary">
+      <strong>Livelli atmosferici osservati · fino a 500 hPa</strong>
+      <span>Pressione, quota, temperatura, rugiada, umidità e vento · ≈ dato ricostruito</span>
+    </div>
+    <div class="rs-table-container rs-noaa-visible-table">
+      <table class="rs-table">
+        <thead><tr>
+          <th>Pressione</th><th>Quota</th><th>Temperatura</th>
+          <th>Rugiada</th><th>Umidità</th><th>Vento</th><th>Direzione</th>
+        </tr></thead>
+        <tbody>
+          @for (livello of livelliOsservati; track livello) {
+            @if (livello.pressione >= 500) {
+              <tr
                 [class.rs-highlight]="livello.pressione === 850 || livello.pressione === 700 || livello.pressione === 500">
-              <td>{{ livello.pressione }} hPa</td>
-              <td [class.rs-missing]="livello.quota == null"><span [class.rs82-derived]="livello.quotaStimata" [attr.title]="livello.quotaStimata ? 'Quota ricostruita tra livelli noti' : null">{{ livello.quotaStimata ? "≈ " : "" }}{{ formattaQuota(livello.quota) }}</span></td>
-              <td [class.rs-missing]="livello.temperatura == null" [class.rs-cold]="livello.temperatura != null && livello.temperatura < 0" [class.rs-warm]="livello.temperatura != null && livello.temperatura >= 0">{{ formattaTemperatura(livello.temperatura) }}</td>
-              <td [class.rs-missing]="livello.rugiada == null">{{ formattaTemperatura(livello.rugiada) }}</td>
-              <td [class.rs-missing]="livello.umidita == null"><span [class.rs82-derived]="livello.umiditaStimata" [attr.title]="livello.umiditaStimata ? 'Umidità derivata da temperatura e rugiada' : null">{{ livello.umiditaStimata ? "≈ " : "" }}{{ formattaUmidita(livello.umidita) }}</span></td>
-              <td [class.rs-missing]="livello.vento == null">{{ formattaVento(livello.vento) }}</td>
-              <td [class.rs-missing]="livello.direzione == null">{{ formattaDirezione(livello.direzione) }}</td>
-            </tr>
-          </ng-container>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- I livelli superiori dell'atmosfera sono richiudibili: nessuna modifica TS necessaria -->
-      <details class="rs-noaa-table-details" *ngIf="livelliOsservati.length && livelliOsservati[livelliOsservati.length - 1].pressione < 500">
+                <td>{{ livello.pressione }} hPa</td>
+                <td [class.rs-missing]="livello.quota == null"><span [class.rs82-derived]="livello.quotaStimata" [attr.title]="livello.quotaStimata ? 'Quota ricostruita tra livelli noti' : null">{{ livello.quotaStimata ? "≈ " : "" }}{{ formattaQuota(livello.quota) }}</span></td>
+                <td [class.rs-missing]="livello.temperatura == null" [class.rs-cold]="livello.temperatura != null && livello.temperatura < 0" [class.rs-warm]="livello.temperatura != null && livello.temperatura >= 0">{{ formattaTemperatura(livello.temperatura) }}</td>
+                <td [class.rs-missing]="livello.rugiada == null">{{ formattaTemperatura(livello.rugiada) }}</td>
+                <td [class.rs-missing]="livello.umidita == null"><span [class.rs82-derived]="livello.umiditaStimata" [attr.title]="livello.umiditaStimata ? 'Umidità derivata da temperatura e rugiada' : null">{{ livello.umiditaStimata ? "≈ " : "" }}{{ formattaUmidita(livello.umidita) }}</span></td>
+                <td [class.rs-missing]="livello.vento == null">{{ formattaVento(livello.vento) }}</td>
+                <td [class.rs-missing]="livello.direzione == null">{{ formattaDirezione(livello.direzione) }}</td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+    <!-- I livelli superiori dell'atmosfera sono richiudibili: nessuna modifica TS necessaria -->
+    @if (livelliOsservati.length && livelliOsservati[livelliOsservati.length - 1].pressione < 500) {
+      <details class="rs-noaa-table-details">
         <summary class="rs-noaa-table-summary mc-panel-secondary">
           <span class="rs-noaa-table-summary-text">
             <strong>Livelli superiori · sotto 500 hPa</strong>
@@ -1086,33 +1193,38 @@
               <th>Rugiada</th><th>Umidità</th><th>Vento</th><th>Direzione</th>
             </tr></thead>
             <tbody>
-            <ng-container *ngFor="let livello of livelliOsservati">
-              <tr *ngIf="livello.pressione < 500"
-                  [class.rs-highlight]="livello.pressione === 850 || livello.pressione === 700 || livello.pressione === 500">
-                <td>{{ livello.pressione }} hPa</td>
-                <td [class.rs-missing]="livello.quota == null"><span [class.rs82-derived]="livello.quotaStimata" [attr.title]="livello.quotaStimata ? 'Quota ricostruita tra livelli noti' : null">{{ livello.quotaStimata ? "≈ " : "" }}{{ formattaQuota(livello.quota) }}</span></td>
-                <td [class.rs-missing]="livello.temperatura == null" [class.rs-cold]="livello.temperatura != null && livello.temperatura < 0" [class.rs-warm]="livello.temperatura != null && livello.temperatura >= 0">{{ formattaTemperatura(livello.temperatura) }}</td>
-                <td [class.rs-missing]="livello.rugiada == null">{{ formattaTemperatura(livello.rugiada) }}</td>
-                <td [class.rs-missing]="livello.umidita == null"><span [class.rs82-derived]="livello.umiditaStimata" [attr.title]="livello.umiditaStimata ? 'Umidità derivata da temperatura e rugiada' : null">{{ livello.umiditaStimata ? "≈ " : "" }}{{ formattaUmidita(livello.umidita) }}</span></td>
-                <td [class.rs-missing]="livello.vento == null">{{ formattaVento(livello.vento) }}</td>
-                <td [class.rs-missing]="livello.direzione == null">{{ formattaDirezione(livello.direzione) }}</td>
-              </tr>
-            </ng-container>
+              @for (livello of livelliOsservati; track livello) {
+                @if (livello.pressione < 500) {
+                  <tr
+                    [class.rs-highlight]="livello.pressione === 850 || livello.pressione === 700 || livello.pressione === 500">
+                    <td>{{ livello.pressione }} hPa</td>
+                    <td [class.rs-missing]="livello.quota == null"><span [class.rs82-derived]="livello.quotaStimata" [attr.title]="livello.quotaStimata ? 'Quota ricostruita tra livelli noti' : null">{{ livello.quotaStimata ? "≈ " : "" }}{{ formattaQuota(livello.quota) }}</span></td>
+                    <td [class.rs-missing]="livello.temperatura == null" [class.rs-cold]="livello.temperatura != null && livello.temperatura < 0" [class.rs-warm]="livello.temperatura != null && livello.temperatura >= 0">{{ formattaTemperatura(livello.temperatura) }}</td>
+                    <td [class.rs-missing]="livello.rugiada == null">{{ formattaTemperatura(livello.rugiada) }}</td>
+                    <td [class.rs-missing]="livello.umidita == null"><span [class.rs82-derived]="livello.umiditaStimata" [attr.title]="livello.umiditaStimata ? 'Umidità derivata da temperatura e rugiada' : null">{{ livello.umiditaStimata ? "≈ " : "" }}{{ formattaUmidita(livello.umidita) }}</span></td>
+                    <td [class.rs-missing]="livello.vento == null">{{ formattaVento(livello.vento) }}</td>
+                    <td [class.rs-missing]="livello.direzione == null">{{ formattaDirezione(livello.direzione) }}</td>
+                  </tr>
+                }
+              }
             </tbody>
           </table>
         </div>
       </details>
-      <p class="rs-note">≈ indica quota geopotenziale interpolata in log-pressione fra quote riportate, oppure umidità calcolata da temperatura e rugiada (rispetto all’acqua). N/D: dato non disponibile o non ricostruibile. Temperature, pressioni e vento originali invariati. Il riepilogo di riferimento è calcolato nel backend, non dall’archivio selezionato qui.</p>
-    </ng-container>
+    }
+    <p class="rs-note">≈ indica quota geopotenziale interpolata in log-pressione fra quote riportate, oppure umidità calcolata da temperatura e rugiada (rispetto all’acqua). N/D: dato non disponibile o non ricostruibile. Temperature, pressioni e vento originali invariati. Il riepilogo di riferimento è calcolato nel backend, non dall’archivio selezionato qui.</p>
+  }
 
-    <div class="rs-source-links mc-filter-group">
+  <div class="rs-source-links mc-filter-group">
+    @if (urlArchivioOsservazioni) {
       <a [href]="urlArchivioOsservazioni" target="_blank" rel="noopener noreferrer"
-         *ngIf="urlArchivioOsservazioni">Apri il file ufficiale NOAA ZIP</a>
-      <a [href]="urlRadiosondaggiReali" target="_blank" rel="noopener noreferrer">
-        Archivio alternativo Wyoming
-      </a>
-    </div>
-  </section>
+      >Apri il file ufficiale NOAA ZIP</a>
+    }
+    <a [href]="urlRadiosondaggiReali" target="_blank" rel="noopener noreferrer">
+      Archivio alternativo Wyoming
+    </a>
+  </div>
+</section>
 
 </div>
 <mc-rs-theme></mc-rs-theme>

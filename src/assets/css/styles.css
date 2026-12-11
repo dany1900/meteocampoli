@@ -24,7 +24,8 @@ img {
 }
 
 
-.mat-tab-label {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+.mat-mdc-tab {
   height: 48px;
   padding: 0 24px;
   cursor: pointer;
@@ -42,13 +43,15 @@ img {
   width: 150px!important;*/
 }
 
-.mat-tab-body-content {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+.mat-mdc-tab-body-content {
   height: 100%;
   margin-top: 15px;
   overflow: hidden !important;
 }
 
-.mat-tab-body.mat-tab-body-active {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+.mat-mdc-tab-body.mat-mdc-tab-body-active {
   overflow-x: hidden !important;
   overflow-y: hidden !important;
 }
@@ -70,7 +73,7 @@ td {
 }
 
 .bg_clouds {
-  background: url(~assets/img/bg_clouds.webp) no-repeat center center fixed;
+  background: url(../img/bg_clouds.webp) no-repeat center center fixed;
   -webkit-background-size: cover;
   -moz-background-size: cover;
   -o-background-size: cover;
@@ -297,7 +300,7 @@ h4 {
   padding-top: 1.5%;
   padding-bottom: 1.5% !important;
   min-height: 76vh;
-  background: url(~assets/img/content.png);
+  background: url(../img/content.png);
   color: #000000;
   text-align: center
 }
@@ -308,7 +311,7 @@ h4 {
   border-radius: 30px;
   border-style: solid;
   border-color: #ffffff;
-  background: url(~assets/img/campoli-verde-min.webp) 23px center no-repeat #FFFFFF;
+  background: url(../img/campoli-verde-min.webp) 23px center no-repeat #FFFFFF;
 }
 
 .grafico-stazione {
@@ -657,7 +660,7 @@ h4 {
 }
 
 
-.mat-tab-header {
+.mat-mdc-tab-header {
   /* display: flex; */
   overflow: hidden;
   /* position: relative; */
@@ -673,32 +676,36 @@ h4 {
   display: inline-block !important;
 }
 
-.mat-tab-body.mat-tab-body-active {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+.mat-mdc-tab-body.mat-mdc-tab-body-active {
   overflow: hidden;
 }
 
-.mat-tab-nav-bar, .mat-tab-header {
+.mat-mdc-tab-nav-bar, .mat-mdc-tab-header {
   border: 7px solid rgba(0, 0, 0, .12);
 }
 
-.mat-tab-label .mat-tab-label-content {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+.mat-mdc-tab .mdc-tab__text-label {
   color: #ffffff;
   font-size: 21px;
   margin-left: 10px;
   padding-top: 5px !important;
 }
 
-.mat-tab-label {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+.mat-mdc-tab {
   opacity: unset !important;
   display: inline-block !important;
 }
 
-.mat-tab-labels {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+.mat-mdc-tab-labels {
   display: inline-block !important;
   cursor: pointer !important;
 }
 
-.mat-tab-group.mat-primary .mat-ink-bar, .mat-tab-nav-bar.mat-primary .mat-ink-bar {
+.mat-mdc-tab-group.mat-primary .mdc-tab-indicator__content--underline, .mat-mdc-tab-nav-bar.mat-primary .mdc-tab-indicator__content--underline {
   background-color: #164db6;
   height: 7px;
   margin-left: 10px;
@@ -714,15 +721,17 @@ h4 {
 }
 
 
-.mat-tab-group {
+.mat-mdc-tab-group {
   display: inherit !important;
 }
 
-.mat-tab-body-wrapper {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+.mat-mdc-tab-body-wrapper {
   display: unset !important;
 }
 
-::ng-deep .mat-tab-body-content {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+::ng-deep .mat-mdc-tab-body-content {
   overflow: visible !important;
 }
 
@@ -734,14 +743,14 @@ h4 {
   font-size: 16px;
 }
 
-.mat-spinner {
+.mat-mdc-progress-spinner {
   position: relative;
   margin-left: 45%;
   margin-right: 50%;
 }
 
 
-.mat-dialog-container {
+.mat-mdc-dialog-container {
   padding-left: 5px !important;
   border-radius: 20px;
   border: 8px;
@@ -1011,17 +1020,17 @@ legend {
   zoom: 0.78;
 }
 
-.mat-header-cell {
+.mat-mdc-header-cell {
   font-size: 20px!important;
   color: black!important;
 }
 
-.mat-cell, .mat-footer-cell {
+.mat-mdc-cell, .mat-mdc-footer-cell {
   font-size: 21px!important;
   text-align: left!important;
 }
 
-th.mat-header-cell, td.mat-cell, td.mat-footer-cell {
+th.mat-mdc-header-cell, td.mat-mdc-cell, td.mat-mdc-footer-cell {
   text-align: center!important;
 }
 
@@ -1256,16 +1265,18 @@ th.mat-header-cell, td.mat-cell, td.mat-footer-cell {
   padding-left: 3%!important;
 }
 
-.mat-form-field-infix {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+.mat-mdc-form-field-infix {
   font-size: 20px!important;
   font-weight: bold!important;
 }
 
-.mat-paginator, .mat-paginator-page-size .mat-select-trigger {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+.mat-mdc-paginator, .mat-mdc-paginator-page-size .mat-mdc-select-trigger {
   font-size: 20px!important;
 }
 
-table.mat-table {
+table.mat-mdc-table {
   width: 100% !important;
 }
 
@@ -1332,7 +1343,7 @@ table.mat-table {
 /* INTRODUZIONI */
 
 html body
-:is(.rs-page, .qualita-aria-page, .bm-page)
+:is(.rs-page,.qualita-aria-page,.bm-page)
 :is(.rs-intro p, .qa-intro p, .bm-intro p, .mc-intro-text) {
   font-size: var(--mc-font-intro) !important;
   line-height: 1.6 !important;
@@ -1341,7 +1352,7 @@ html body
 /* TITOLI DELLE SEZIONI */
 
 html body
-:is(.rs-page, .qualita-aria-page, .bm-page)
+:is(.rs-page,.qualita-aria-page,.bm-page)
 .title-micro-section {
   font-size: var(--mc-font-title) !important;
   line-height: 1.35 !important;
@@ -1350,7 +1361,7 @@ html body
 /* DESCRIZIONI SOTTO I TITOLI */
 
 html body
-:is(.rs-page, .qualita-aria-page, .bm-page)
+:is(.rs-page,.qualita-aria-page,.bm-page)
 :is(
   .rs-description,
   .qa-section-description,
@@ -1364,7 +1375,7 @@ html body
 /* PARAGRAFI PRINCIPALI */
 
 html body
-:is(.rs-page, .qualita-aria-page, .bm-page)
+:is(.rs-page,.qualita-aria-page,.bm-page)
 :is(
   .rs-sources p,
   .qa-arpa-panel p,
@@ -1382,7 +1393,7 @@ html body
 /* TESTI SECONDARI */
 
 html body
-:is(.rs-page, .qualita-aria-page, .bm-page)
+:is(.rs-page,.qualita-aria-page,.bm-page)
 :is(
   .rs-source-bar,
   .qa-card-heading p,
@@ -1401,7 +1412,7 @@ html body
 /* NOTE E TESTI PICCOLI */
 
 html body
-:is(.rs-page, .qualita-aria-page, .bm-page)
+:is(.rs-page,.qualita-aria-page,.bm-page)
 :is(
   .rs-note,
   .rs-temperature-card small,
@@ -1424,7 +1435,7 @@ html body
 /* PULSANTI E COLLEGAMENTI */
 
 html body
-:is(.rs-page, .qualita-aria-page, .bm-page)
+:is(.rs-page,.qualita-aria-page,.bm-page)
 :is(
   .rs-button,
   .rs-source-links a,
@@ -1442,7 +1453,7 @@ html body
 /* ETICHETTE E SELETTORI */
 
 html body
-:is(.rs-page, .qualita-aria-page, .bm-page)
+:is(.rs-page,.qualita-aria-page,.bm-page)
 :is(
   .rs-field label,
   .rs-field select,
@@ -1460,7 +1471,7 @@ html body
 /* TEMPERATURE E VALORI AQI PRINCIPALI */
 
 html body
-:is(.rs-page, .qualita-aria-page, .bm-page)
+:is(.rs-page,.qualita-aria-page,.bm-page)
 :is(
   .rs-temperature-value,
   .qa-aqi-number
@@ -1471,7 +1482,7 @@ html body
 /* VALORI NUMERICI SECONDARI */
 
 html body
-:is(.rs-page, .qualita-aria-page, .bm-page)
+:is(.rs-page,.qualita-aria-page,.bm-page)
 :is(
   .rs-summary-card strong,
   .qa-extra-value,
@@ -1484,7 +1495,7 @@ html body
 /* TABELLE */
 
 html body
-:is(.rs-page, .qualita-aria-page, .bm-page)
+:is(.rs-page,.qualita-aria-page,.bm-page)
 :is(
   .rs-table,
   .rs-table th,
@@ -1499,7 +1510,7 @@ html body
 /* ETICHETTE SUPERIORI */
 
 html body
-:is(.rs-page, .qualita-aria-page, .bm-page)
+:is(.rs-page,.qualita-aria-page,.bm-page)
 :is(
   .qa-tag,
   .qa-eyebrow,
@@ -1666,7 +1677,7 @@ html body .mc-navigation-panel > h1.header-macro-section {
   text-shadow: 0 0 12px #9ce4ff25;
 }
 
-html body .mc-navigation-panel mat-tab-group > .mat-tab-header {
+html body .mc-navigation-panel mat-tab-group > .mat-mdc-tab-header {
   display: inline-flex !important;
   vertical-align: top;
   width: var(--mc-w-nav-width);
@@ -1682,16 +1693,18 @@ html body .mc-navigation-panel mat-tab-group > .mat-tab-header {
   box-shadow: none;
 }
 
-html body .mc-navigation-panel .mc-navigation-tabs > .mat-tab-header {
+html body .mc-navigation-panel .mc-navigation-tabs > .mat-mdc-tab-header {
   border-top: 0 !important;
 }
 
 /* Mantiene la paginazione nativa Material per i tab molto numerosi. */
-html body .mc-navigation-panel .mat-tab-header .mat-tab-labels {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body .mc-navigation-panel .mat-mdc-tab-header .mat-mdc-tab-labels {
   display: flex !important;
   gap: 5px;
 }
-html body .mc-navigation-panel .mat-tab-header .mat-tab-label {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body .mc-navigation-panel .mat-mdc-tab-header .mat-mdc-tab {
   display: inline-flex !important;
   flex: 1 0 auto;
   align-items: center;
@@ -1701,30 +1714,33 @@ html body .mc-navigation-panel .mat-tab-header .mat-tab-label {
   margin: 0 !important;
   padding: 0 14px;
 }
-html body .mc-navigation-panel .mat-tab-label .mat-tab-label-content {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body .mc-navigation-panel .mat-mdc-tab .mdc-tab__text-label {
   font-size: var(--mc-w-nav-label) !important;
   margin: 0 !important;
   padding: 0 !important;
   line-height: 1.15;
 }
-html body .mc-navigation-panel .mat-tab-header .mat-ink-bar {
+html body .mc-navigation-panel .mat-mdc-tab-header .mdc-tab-indicator__content--underline {
   height: 3px;
   margin-left: 0;
 }
 
 /* Unisce visivamente anche il secondo livello, quando presente.
    Non assegna sfondo al corpo dei tab o alla dashboard. */
-html body .mc-navigation-panel .mc-navigation-tabs:has(> .mat-tab-body-wrapper > .mat-tab-body-active mat-tab-group) > .mat-tab-header {
+html body .mc-navigation-panel .mc-navigation-tabs:has(> .mat-mdc-tab-body-wrapper > .mat-mdc-tab-body-active mat-tab-group) > .mat-mdc-tab-header {
   border-radius: 0 !important;
   border-bottom: 0 !important;
 }
-html body .mc-navigation-panel .mc-navigation-tabs > .mat-tab-body-wrapper > .mat-tab-body-active > .mat-tab-body-content {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body .mc-navigation-panel .mc-navigation-tabs > .mat-mdc-tab-body-wrapper > .mat-mdc-tab-body-active > .mat-mdc-tab-body-content {
   margin-top: 0;
 }
-.mc-navigation-panel .mc-navigation-tabs > .mat-tab-body-wrapper > .mat-tab-body-active > .mat-tab-body-content > :is(tab-centro-webcam, tab-nord-webcam, tab-sud-webcam, tab-isole-webcam, tab-centro-stazioni, tab-nord-stazioni, tab-sud-stazioni, tab-isole-stazioni, tab-satellite-sud, tab-satellite-estero) > br:first-child {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+.mc-navigation-panel .mc-navigation-tabs > .mat-mdc-tab-body-wrapper > .mat-mdc-tab-body-active > .mat-mdc-tab-body-content > :is(tab-centro-webcam, tab-nord-webcam, tab-sud-webcam, tab-isole-webcam, tab-centro-stazioni, tab-nord-stazioni, tab-sud-stazioni, tab-isole-stazioni, tab-satellite-sud, tab-satellite-estero) > br:first-child {
   display: none;
 }
-html body .mc-navigation-panel .mc-navigation-tabs mat-tab-group > .mat-tab-header {
+html body .mc-navigation-panel .mc-navigation-tabs mat-tab-group > .mat-mdc-tab-header {
   border-top: 1px solid #416780 !important;
   padding-top: 8px;
   background: linear-gradient(180deg, #14283d, #1c3851) !important;
@@ -1738,7 +1754,8 @@ html body .mc-navigation-panel .mc-navigation-tabs mat-tab-group > .mat-tab-head
     --mc-w-nav-height: 58px;
     --mc-w-nav-padding: 8px;
   }
-  html body .mc-navigation-panel .mat-tab-header .mat-tab-label {
+  /* MDC: selettore aggiornato; verifica visiva richiesta. */
+  html body .mc-navigation-panel .mat-mdc-tab-header .mat-mdc-tab {
     padding-inline: 8px;
   }
 }
@@ -1787,29 +1804,32 @@ html body .mc-navigation-panel > .mc-navigation-help {
   font-weight: 600;
   line-height: 1.35;
 }
-html body .mc-navigation-panel mat-tab-group > .mat-tab-header {
+html body .mc-navigation-panel mat-tab-group > .mat-mdc-tab-header {
   padding: 10px;
   background: linear-gradient(180deg, #14283d, #1c3851) !important;
   border-color: var(--mc-nav-hud-edge) !important;
 }
-html body .mc-navigation-panel .mat-tab-header .mat-tab-labels {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body .mc-navigation-panel .mat-mdc-tab-header .mat-mdc-tab-labels {
   gap: var(--mc-nav-hud-gap);
 }
-html body .mc-navigation-panel .mat-tab-header .mat-tab-label {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body .mc-navigation-panel .mat-mdc-tab-header .mat-mdc-tab {
   position: relative;
   border-radius: 5px;
   background: linear-gradient(180deg, #395b72, #233e54);
   box-shadow: inset 0 1px 0 #b5efff24;
 }
-html body .mc-navigation-panel .mat-tab-header .mat-tab-label.mat-tab-label-active {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body .mc-navigation-panel .mat-mdc-tab-header .mat-mdc-tab.mdc-tab--active {
   background: linear-gradient(180deg, #e1f7ff, #8ed9f3) !important;
   box-shadow: inset 0 -4px 0 #53b9e3, 0 0 12px #65d8ff40;
 }
-html body .mc-navigation-panel .mat-tab-header .mat-ink-bar {
+html body .mc-navigation-panel .mat-mdc-tab-header .mdc-tab-indicator__content--underline {
   opacity: 0;
 }
 /* Solo navigazione senza titolo: statistiche. */
-html body .mc-navigation-panel.mc-navigation-no-title .mc-navigation-tabs > .mat-tab-header {
+html body .mc-navigation-panel.mc-navigation-no-title .mc-navigation-tabs > .mat-mdc-tab-header {
   border-top: 1px solid var(--mc-nav-hud-edge) !important;
   border-radius: 12px !important;
   box-shadow: inset 0 3px 0 #83d9ff90;
@@ -1824,7 +1844,7 @@ html body .mc-navigation-panel.mc-navigation-no-title .mc-navigation-tabs > .mat
   html body .mc-navigation-panel > h1.header-macro-section {
     padding: 43px 10px 15px;
   }
-  html body .mc-navigation-panel mat-tab-group > .mat-tab-header { padding: 8px; }
+  html body .mc-navigation-panel mat-tab-group > .mat-mdc-tab-header { padding: 8px; }
 }
 
 /* =========================================================

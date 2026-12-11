@@ -1,3 +1,4 @@
+import { inject as mcZonelessInject, ChangeDetectorRef as McZonelessCdr } from '@angular/core';
 
 import {
   AfterViewInit,
@@ -6,11 +7,12 @@ import {
   OnInit,
   OnDestroy,
   Inject,
-  PLATFORM_ID
+  PLATFORM_ID,
+  DOCUMENT,
+  ChangeDetectionStrategy
 } from '@angular/core';
 
 import {
-  DOCUMENT,
   isPlatformBrowser
 } from '@angular/common';
 
@@ -23,16 +25,20 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
 @Component({
-  selector: 'fb-like-custom',
-  template: `
+    selector: 'fb-like-custom',
+    template: `
     <div [attr.data-href]="url"
          class="fb-share-button"
          data-type="button">
     </div>
-  `
+  `,
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class FbLikeComponent
   implements OnInit, AfterViewInit, OnDestroy {
+  private readonly mcZonelessCdr = mcZonelessInject(McZonelessCdr);
+
 
   @Input() url: string;
 
@@ -83,6 +89,7 @@ export class FbLikeComponent
     this.router.events
       .pipe(takeUntil(this.destroy$))
       .subscribe(event => {
+        this.mcZonelessCdr.markForCheck();
 
         if (event instanceof NavigationEnd) {
 

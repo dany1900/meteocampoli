@@ -1,12 +1,14 @@
-import {Component, ElementRef, OnChanges, OnInit} from '@angular/core';
+import {Component, ElementRef, OnChanges, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Router} from '@angular/router';
 import {ViewportScroller} from '@angular/common';
 import {UtiliyService} from '../../../../service/utiliy.service';
 
 @Component({
-  selector: 'fico',
-  templateUrl: './fico.component.html',
-  styleUrls: ['./fico.component.css']
+    selector: 'fico',
+    templateUrl: './fico.component.html',
+    styleUrls: ['./fico.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class FicoComponent implements OnInit, OnChanges {
 

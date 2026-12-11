@@ -21,17 +21,23 @@
     (ordinamentoChange)="ordinamento = $any($event); aggiornaFiltri()"
     (resetFiltri)="resetFiltri()" (aggiornaDati)="caricaStazioni()">
   </app-stazioni-meteo-panel>
-  <p class="mc-filtri-spiegazione" *ngIf="filtroNumericoImpostato">I limiti numerici si applicano a tutte le reti. Le stazioni senza il dato vengono escluse soltanto quando il limite è attivo.</p>
+  @if (filtroNumericoImpostato) {
+    <p class="mc-filtri-spiegazione">I limiti numerici si applicano a tutte le reti. Le stazioni senza il dato vengono escluse soltanto quando il limite è attivo.</p>
+  }
   <app-meteo-loading [loading]="caricamentoStazioni" rete="Nord Ovest · Reti meteorologiche" titolo="Caricamento stazioni in corso" descrizione="Recupero le osservazioni e preparo le stazioni ordinate e filtrabili."></app-meteo-loading>
-  <p class="mc-filtri-spiegazione" role="status" *ngIf="!caricamentoStazioni && avvisoStazioni">{{ avvisoStazioni }}</p>
+  @if (!caricamentoStazioni && avvisoStazioni) {
+    <p class="mc-filtri-spiegazione" role="status">{{ avvisoStazioni }}</p>
+  }
   <app-stazioni-meteo-status [errore]="erroreStazioni" [mostraCacheObsoleta]="usaCacheObsoleta" [locale]="locale"
-                             [caricamento]="caricamentoStazioni" [rispostaRicevuta]="!caricamentoStazioni" [numeroStazioni]="stazioniFiltrate.length"
-                             [soloRecenti]="soloRecenti" [sogliaMinuti]="sogliaMinuti" [mostraAvvisoFiltroTemporale]="true" [mostraAvvisoRilieviDatati]="true"
-                             messaggioLocale="Snapshot di test: dati non in tempo reale.">
+    [caricamento]="caricamentoStazioni" [rispostaRicevuta]="!caricamentoStazioni" [numeroStazioni]="stazioniFiltrate.length"
+    [soloRecenti]="soloRecenti" [sogliaMinuti]="sogliaMinuti" [mostraAvvisoFiltroTemporale]="true" [mostraAvvisoRilieviDatati]="true"
+    messaggioLocale="Snapshot di test: dati non in tempo reale.">
   </app-stazioni-meteo-status>
-  <app-sticker-meteo-list *ngIf="stazioniVisibili.length > 0" [stazioni]="stazioniVisibili" [sogliaMinuti]="sogliaMinuti"
-                          [totaleStazioni]="stazioniFiltrate.length" [limiteVisualizzazione]="limiteVisualizzazione" [dimensionePagina]="24"
-                          [mostraPaginazione]="true" [mostraConteggioPaginazione]="true" (mostraAltre)="mostraAltre()">
-  </app-sticker-meteo-list>
+  @if (stazioniVisibili.length > 0) {
+    <app-sticker-meteo-list [stazioni]="stazioniVisibili" [sogliaMinuti]="sogliaMinuti"
+      [totaleStazioni]="stazioniFiltrate.length" [limiteVisualizzazione]="limiteVisualizzazione" [dimensionePagina]="24"
+      [mostraPaginazione]="true" [mostraConteggioPaginazione]="true" (mostraAltre)="mostraAltre()">
+    </app-sticker-meteo-list>
+  }
   <app-stazioni-meteo-fonti [fonti]="fontiDisponibili" descrizione="Le reti mantengono il proprio orario di osservazione e la fonte originale." [mostraFirma]="true"></app-stazioni-meteo-fonti>
 </section>

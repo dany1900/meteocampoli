@@ -1,220 +1,169 @@
 
 <!-- =====================================================
-     METEO CAMPOLI
-     AVVISI STAZIONI METEO CENTRALIZZATI 1.5
+METEO CAMPOLI
+AVVISI STAZIONI METEO CENTRALIZZATI 1.5
 
-     - Errori
-     - Modalita locale
-     - Filtro temporale attivo
-     - Possibili rilevazioni non aggiornate
-     - Nessun risultato
-     ===================================================== -->
+- Errori
+- Modalita locale
+- Filtro temporale attivo
+- Possibili rilevazioni non aggiornate
+- Nessun risultato
+===================================================== -->
 
 <!-- ERRORI -->
 
-<p
-  class="mc-status-note mc-errore"
-  *ngIf="visualizzaErrore"
-  role="alert">
-
-  <svg
-    class="mc-note-icon"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    aria-hidden="true">
-
-    <circle cx="12" cy="12" r="9"></circle>
-
-    <path d="M12 7V12"></path>
-
-    <path d="M12 16H12.01"></path>
-
-  </svg>
-
-  <span>{{ errore }}</span>
-
-</p>
+@if (visualizzaErrore) {
+  <p
+    class="mc-status-note mc-errore"
+    role="alert">
+    <svg
+      class="mc-note-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M12 7V12"></path>
+      <path d="M12 16H12.01"></path>
+    </svg>
+    <span>{{ errore }}</span>
+  </p>
+}
 
 <!-- =====================================================
-     MODALITA LOCALE
-     ===================================================== -->
+MODALITA LOCALE
+===================================================== -->
 
-<div
-  class="mc-info-note mc-info-note-local"
-  *ngIf="visualizzaLocale"
-  role="status">
-
-  <div class="mc-info-note-row">
-
-    <span
-      *ngIf="titoloLocale"
-      class="mc-info-note-title">
-
-      <svg
-        class="mc-note-icon"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true">
-
-        <ellipse
-          cx="12"
-          cy="5"
-          rx="8"
-          ry="3">
-        </ellipse>
-
-        <path d="M4 5V12C4 16 20 16 20 12V5"></path>
-
-        <path d="M4 12V19C4 23 20 23 20 19V12"></path>
-
-      </svg>
-
-      {{ titoloLocale }}
-
-    </span>
-
-    <span class="mc-info-note-text">
-
-      {{ messaggioLocale }}
-
-    </span>
-
+@if (visualizzaLocale) {
+  <div
+    class="mc-info-note mc-info-note-local"
+    role="status">
+    <div class="mc-info-note-row">
+      @if (titoloLocale) {
+        <span
+          class="mc-info-note-title">
+          <svg
+            class="mc-note-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+            <ellipse
+              cx="12"
+              cy="5"
+              rx="8"
+              ry="3">
+            </ellipse>
+            <path d="M4 5V12C4 16 20 16 20 12V5"></path>
+            <path d="M4 12V19C4 23 20 23 20 19V12"></path>
+          </svg>
+          {{ titoloLocale }}
+        </span>
+      }
+      <span class="mc-info-note-text">
+        {{ messaggioLocale }}
+      </span>
+    </div>
   </div>
-
-</div>
+}
 
 <!-- =====================================================
-     FILTRO TEMPORALE ATTIVO
+FILTRO TEMPORALE ATTIVO
 
-     Visualizzato quando soloRecenti = true.
-     ===================================================== -->
+Visualizzato quando soloRecenti = true.
+===================================================== -->
 
-<div
-  class="mc-info-note mc-info-note-warning mc-info-note-temporale"
-  *ngIf="visualizzaFiltroTemporale"
-  role="status">
-
-  <div class="mc-info-note-row">
-
-    <span class="mc-info-note-title">
-
-      <svg
-        class="mc-temporal-icon"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true">
-
-        <circle cx="12" cy="12" r="9"></circle>
-
-        <path d="M12 7V12L15 14"></path>
-
-      </svg>
-
-      Filtro ultimi {{ sogliaMinuti }} minuti selezionato
-
-    </span>
-
-    <span class="mc-info-note-text">
-
-      {{ messaggioFiltroTemporale }}
-
-    </span>
-
+@if (visualizzaFiltroTemporale) {
+  <div
+    class="mc-info-note mc-info-note-warning mc-info-note-temporale"
+    role="status">
+    <div class="mc-info-note-row">
+      <span class="mc-info-note-title">
+        <svg
+          class="mc-temporal-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 7V12L15 14"></path>
+        </svg>
+        Filtro ultimi {{ sogliaMinuti }} minuti selezionato
+      </span>
+      <span class="mc-info-note-text">
+        {{ messaggioFiltroTemporale }}
+      </span>
+    </div>
   </div>
-
-</div>
+}
 
 <!-- =====================================================
-     POSSIBILI RILEVAZIONI NON AGGIORNATE
+POSSIBILI RILEVAZIONI NON AGGIORNATE
 
-     Visualizzato quando soloRecenti = false.
-     Sostituisce il precedente avviso della cache.
-     ===================================================== -->
+Visualizzato quando soloRecenti = false.
+Sostituisce il precedente avviso della cache.
+===================================================== -->
 
-<div
-  class="mc-info-note mc-info-note-warning mc-info-note-temporale"
-  *ngIf="visualizzaRilieviDatati"
-  role="status">
-
-  <div class="mc-info-note-row">
-
-    <span class="mc-info-note-title">
-
-      <svg
-        class="mc-note-icon"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true">
-
-        <path d="M10.3 3.9L2.5 17.5A2 2 0 0 0 4.2 20.5H19.8A2 2 0 0 0 21.5 17.5L13.7 3.9A2 2 0 0 0 10.3 3.9Z"></path>
-
-        <path d="M12 9V13"></path>
-
-        <path d="M12 17H12.01"></path>
-
-      </svg>
-
-      {{ titoloRilieviDatati }}
-
-    </span>
-
-    <span class="mc-info-note-text">
-
-      {{ messaggioRilieviDatati }}
-
-    </span>
-
+@if (visualizzaRilieviDatati) {
+  <div
+    class="mc-info-note mc-info-note-warning mc-info-note-temporale"
+    role="status">
+    <div class="mc-info-note-row">
+      <span class="mc-info-note-title">
+        <svg
+          class="mc-note-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true">
+          <path d="M10.3 3.9L2.5 17.5A2 2 0 0 0 4.2 20.5H19.8A2 2 0 0 0 21.5 17.5L13.7 3.9A2 2 0 0 0 10.3 3.9Z"></path>
+          <path d="M12 9V13"></path>
+          <path d="M12 17H12.01"></path>
+        </svg>
+        {{ titoloRilieviDatati }}
+      </span>
+      <span class="mc-info-note-text">
+        {{ messaggioRilieviDatati }}
+      </span>
+    </div>
   </div>
-
-</div>
+}
 
 <!-- =====================================================
-     NESSUN RISULTATO
-     ===================================================== -->
+NESSUN RISULTATO
+===================================================== -->
 
-<p
-  class="mc-status-note"
-  *ngIf="visualizzaNessunRisultato"
-  role="status">
-
-  <svg
-    class="mc-note-icon"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    aria-hidden="true">
-
-    <circle cx="10" cy="10" r="6"></circle>
-
-    <path d="M14.5 14.5L21 21"></path>
-
-    <path d="M8 8L12 12M12 8L8 12"></path>
-
-  </svg>
-
-  <span>
-
-    {{ messaggioNessunRisultato }}
-
-  </span>
-
-</p>
+@if (visualizzaNessunRisultato) {
+  <p
+    class="mc-status-note"
+    role="status">
+    <svg
+      class="mc-note-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true">
+      <circle cx="10" cy="10" r="6"></circle>
+      <path d="M14.5 14.5L21 21"></path>
+      <path d="M8 8L12 12M12 8L8 12"></path>
+    </svg>
+    <span>
+      {{ messaggioNessunRisultato }}
+    </span>
+  </p>
+}

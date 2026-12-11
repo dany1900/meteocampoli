@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, ElementRef, Inject, NgZone, OnDestroy, OnInit, PLATFORM_ID, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, ElementRef, Inject, NgZone, OnDestroy, OnInit, PLATFORM_ID, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import {isPlatformBrowser} from '@angular/common';
 import {Subscription} from 'rxjs';
 import {SEOService} from '../service/seoservice.service';
@@ -7,9 +7,9 @@ import {UtiliyService} from '../service/utiliy.service';
 
 
 @Component({
-  selector: 'dati-attuali',
-  templateUrl: './dati-attuali.component.html',
-  styles: [`
+    selector: 'dati-attuali',
+    templateUrl: './dati-attuali.component.html',
+    styles: [`
     .mc-ecowitt-wait {
       min-height: 240px; padding: 28px 20px; box-sizing: border-box;
       display: flex; flex-direction: column; align-items: center;
@@ -43,7 +43,9 @@ import {UtiliyService} from '../service/utiliy.service';
       .mc-ecowitt-wait p { font-size: 18px; }
     }
   `],
-  styleUrls: ['./dati-attuali.component.css']
+    styleUrls: ['./dati-attuali.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class DatiAttualiComponent implements OnInit, AfterViewInit, OnDestroy {
 

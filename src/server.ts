@@ -1,6 +1,6 @@
-import 'zone.js/dist/zone-node';
+import 'zone.js/node';
 
-import {ngExpressEngine} from '@nguniversal/express-engine';
+import {CommonEngine} from '@angular/ssr/node';
 import * as express from 'express';
 import {join} from 'path';
 
@@ -15,9 +15,7 @@ export function app() {
   const indexHtml = existsSync(join(distFolder, 'index.original.html')) ? 'index.original.html' : 'index';
 
   // Our Universal express-engine (found @ https://github.com/angular/universal/tree/master/modules/express-engine)
-  server.engine('html', ngExpressEngine({
-    bootstrap: AppServerModule,
-  }));
+  const engine = new CommonEngine();
 
   server.set('view engine', 'html');
   server.set('views', distFolder);
@@ -30,8 +28,14 @@ export function app() {
   }));
 
   // All regular routes use the Universal engine
-  server.get('*', (req, res) => {
-    res.render(indexHtml, {req, providers: [{provide: APP_BASE_HREF, useValue: req.baseUrl}]});
+  server.get('*', (req, res, next) => {
+    engine.render({
+      bootstrap: AppServerModule,
+      documentFilePath: join(distFolder, indexHtml === 'index' ? 'index.html' : indexHtml),
+      url: req.protocol + '://' + req.get('host') + req.originalUrl,
+      publicPath: distFolder,
+      providers: [{provide: APP_BASE_HREF, useValue: req.baseUrl || '/'}]
+    }).then(html => res.send(html)).catch(next);
   });
 
   return server;

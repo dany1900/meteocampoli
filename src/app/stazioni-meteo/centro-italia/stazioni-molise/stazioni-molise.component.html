@@ -2,7 +2,7 @@
 <div class="scroll-view"></div>
 
 <section class="mc-stazioni-live"
-         aria-label="Stazioni Meteo Molise - Protezione Civile e MeteoNetwork">
+  aria-label="Stazioni Meteo Molise - Protezione Civile e MeteoNetwork">
 
   <!-- FILTRI E RIEPILOGO CENTRALIZZATI -->
 
@@ -36,11 +36,11 @@
       }
     ]"
 
-    [mostraRiepilogo]="rispostaRicevuta || tutteLeStazioni.length > 0"
+  [mostraRiepilogo]="rispostaRicevuta || tutteLeStazioni.length > 0"
 
-    [totaleStazioni]="totaleStazioniRete"
-    [numeroStazioniFiltrate]="stazioniFiltrate.length"
-    [numeroRecenti]="ultimeRecenti"
+  [totaleStazioni]="totaleStazioniRete"
+  [numeroStazioniFiltrate]="stazioniFiltrate.length"
+  [numeroRecenti]="ultimeRecenti"
 
     [conteggiRete]="[
       {
@@ -53,77 +53,72 @@
       }
     ]"
 
-    [provinciaTesto]="provinciaTesto"
-    [ordinamentoTesto]="ordinamentoTesto"
-    [caricamento]="caricamentoStazioni"
+[provinciaTesto]="provinciaTesto"
+[ordinamentoTesto]="ordinamentoTesto"
+[caricamento]="caricamentoStazioni"
 
-    (ricercaChange)="ricercaStazione = $event; aggiornaFiltri()"
-    (provinciaChange)="cambiaProvincia($any($event))"
-    (reteChange)="cambiaRete($any($event))"
-    (soloRecentiChange)="soloRecenti = $event; aggiornaFiltri()"
-    (ordinamentoChange)="ordinamento = $any($event); aggiornaFiltri()"
-    (resetFiltri)="resetFiltri()"
-    (aggiornaDati)="caricaStazioni()">
+(ricercaChange)="ricercaStazione = $event; aggiornaFiltri()"
+(provinciaChange)="cambiaProvincia($any($event))"
+(reteChange)="cambiaRete($any($event))"
+(soloRecentiChange)="soloRecenti = $event; aggiornaFiltri()"
+(ordinamentoChange)="ordinamento = $any($event); aggiornaFiltri()"
+(resetFiltri)="resetFiltri()"
+(aggiornaDati)="caricaStazioni()">
 
-  </app-stazioni-meteo-panel>
+</app-stazioni-meteo-panel>
 
-  <!-- CARICAMENTO CENTRALIZZATO -->
+<!-- CARICAMENTO CENTRALIZZATO -->
 
-  <app-meteo-loading
+<app-meteo-loading
 
-    [loading]="caricamentoStazioni"
+  [loading]="caricamentoStazioni"
 
-    rete="Protezione Civile · MeteoNetwork Molise"
+  rete="Protezione Civile · MeteoNetwork Molise"
 
-    titolo="Caricamento stazioni in corso"
+  titolo="Caricamento stazioni in corso"
 
-    descrizione="Recupero le osservazioni della Protezione Civile e di MeteoNetwork e preparo le stazioni ordinate e filtrabili.">
+  descrizione="Recupero le osservazioni della Protezione Civile e di MeteoNetwork e preparo le stazioni ordinate e filtrabili.">
 
-  </app-meteo-loading>
+</app-meteo-loading>
 
-  <!-- AVVISI CENTRALIZZATI -->
+<!-- AVVISI CENTRALIZZATI -->
 
-  <app-stazioni-meteo-status
+<app-stazioni-meteo-status
 
-    [errore]="erroreStazioni"
-    [mostraCacheObsoleta]="false"
-    [locale]="locale"
+  [errore]="erroreStazioni"
+  [mostraCacheObsoleta]="false"
+  [locale]="locale"
 
-    [caricamento]="caricamentoStazioni"
-    [rispostaRicevuta]="rispostaRicevuta"
-    [numeroStazioni]="stazioniFiltrate.length"
+  [caricamento]="caricamentoStazioni"
+  [rispostaRicevuta]="rispostaRicevuta"
+  [numeroStazioni]="stazioniFiltrate.length"
 
-    [soloRecenti]="soloRecenti"
-    [sogliaMinuti]="sogliaMinuti"
-    [mostraAvvisoFiltroTemporale]="true"
+  [soloRecenti]="soloRecenti"
+  [sogliaMinuti]="sogliaMinuti"
+  [mostraAvvisoFiltroTemporale]="true"
 
-    messaggioLocale="Snapshot di test delle due reti: dati non in tempo reale.">
+  messaggioLocale="Snapshot di test delle due reti: dati non in tempo reale.">
 
-  </app-stazioni-meteo-status>
+</app-stazioni-meteo-status>
 
-  <!-- STICKER E PAGINAZIONE CENTRALIZZATI -->
+<!-- STICKER E PAGINAZIONE CENTRALIZZATI -->
 
+@if (stazioniVisibili.length > 0) {
   <app-sticker-meteo-list
-
-    *ngIf="stazioniVisibili.length > 0"
-
     [stazioni]="stazioniVisibili"
     [sogliaMinuti]="sogliaMinuti"
-
     [totaleStazioni]="stazioniFiltrate.length"
     [limiteVisualizzazione]="limiteVisualizzazione"
     [dimensionePagina]="24"
-
     [mostraPaginazione]="true"
     [mostraConteggioPaginazione]="true"
-
     (mostraAltre)="mostraAltre()">
-
   </app-sticker-meteo-list>
+}
 
-  <!-- FONTI CENTRALIZZATE -->
+<!-- FONTI CENTRALIZZATE -->
 
-  <app-stazioni-meteo-fonti
+<app-stazioni-meteo-fonti
 
     [fonti]="[
       {
@@ -138,10 +133,10 @@
       }
     ]"
 
-    descrizione="Ogni scheda conserva il proprio orario di osservazione e la fonte originale."
+descrizione="Ogni scheda conserva il proprio orario di osservazione e la fonte originale."
 
-    [mostraFirma]="true">
+[mostraFirma]="true">
 
-  </app-stazioni-meteo-fonti>
+</app-stazioni-meteo-fonti>
 
 </section>

@@ -1,6 +1,7 @@
 ﻿param(
     [string[]]$AssetStatici = @(),
-    [string]$Sitemap = ''
+    [string]$Sitemap = '',
+    [switch]$IncludiConfigurazioneServer
 )
 
 $ErrorActionPreference = 'Stop'
@@ -13,6 +14,10 @@ $stage = $null
 $upload = $null
 $tmp = $null
 $success = $false
+$transcribing = $false
+$env:Path = 'C:\nvm4w\nodejs;' + $env:Path
+$publicationFiles = @('llms.txt', '.well-known/ard.json', 'agent-skills/meteocampoli/SKILL.md')
+if ($IncludiConfigurazioneServer) { $publicationFiles += '.htaccess' }
 
 function Assert-SafePath([string]$relative) {
     if ($relative -notmatch '^[A-Za-z0-9_./ -]+$' -or
@@ -26,9 +31,9 @@ function Assert-SafePath([string]$relative) {
 function Assert-StaticAsset([string]$relative) {
     Assert-SafePath $relative
 
-    if ($relative -notmatch '^assets/' -or
+    if ($relative -notmatch '^(assets|media)/' -or
         $relative -match '(?i)(^|/)(cache[^/]*|logs?|archiv[^/]*|backup[^/]*|uploads?|data|dati|ecowitt)(/|$)' -or
-        $relative -notmatch '(?i)\.(css|js|woff2?|ttf|otf|eot|svg|png|jpe?g|gif|webp|ico|avif)$') {
+        $relative -notmatch '(?i)\.(css|m?js|wasm|woff2?|ttf|otf|eot|svg|png|jpe?g|gif|webp|ico|avif)$') {
 
         throw "Asset non autorizzato: $relative. Verificare manualmente prima di pubblicare."
     }
@@ -55,6 +60,9 @@ function Copy-ReleaseFile([string]$relative, [string]$destination) {
 try {
 
     Push-Location $root
+    $log = Join-Path $root ('rilascio-' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '.log')
+    Start-Transcript -Path $log | Out-Null
+    $transcribing = $true
 
     if (-not (Test-Path 'package.json' -PathType Leaf) -or
         -not (Test-Path 'angular.json' -PathType Leaf)) {
@@ -62,112 +70,10 @@ try {
         throw 'Cartella progetto non valida: package.json o angular.json mancante.'
     }
 
-    # Ripristina la lista canonica se manca.
+    # Conserva la lista canonica; non ricostruirla automaticamente.
     # Non sovrascrive una lista esistente.
 
-    if (-not (Test-Path 'prerender-routes.txt' -PathType Leaf)) {
-
-        $defaultRoutes = @'
-/dati-attuali
-/dati-attuali/stazione-prato
-/dati-attuali/cicerone
-/dati-attuali/san-pancrazio
-/dati-attuali/radio-sondaggi
-/dati-attuali/incendi
-/dati-attuali/qualita-aria
-/riepilogo
-/riepilogo/stazione-prato
-/riepilogo/stazione-cicerone
-/riepilogo/stazione-san-pancrazio
-/riepilogo/temperature-mare
-/riepilogo/anomalie
-/riepilogo/neve-montagna
-/stazioni-meteo/generale
-/stazioni-meteo/rete-meteo
-/stazioni-meteo/monitoraggio-mare
-/stazioni-meteo/lazio
-/stazioni-meteo/abruzzo
-/stazioni-meteo/molise
-/stazioni-meteo/umbria
-/stazioni-meteo/marche
-/stazioni-meteo/toscana
-/stazioni-meteo/nord-est
-/stazioni-meteo/nord-ovest
-/stazioni-meteo/emilia-romagna
-/stazioni-meteo/campania
-/stazioni-meteo/calabria
-/stazioni-meteo/puglia
-/stazioni-meteo/basilicata
-/stazioni-meteo/sardegna
-/stazioni-meteo/sicilia
-/webcam/immagini
-/webcam/limitrofe
-/webcam/montagna/lazio
-/webcam/montagna/abruzzo
-/webcam/montagna/molise
-/webcam/montagna/umbria
-/webcam/montagna/marche
-/webcam/montagna/toscana
-/webcam/montagna/nord-est
-/webcam/montagna/nord-ovest
-/webcam/montagna/emilia-romagna
-/webcam/montagna/campania
-/webcam/montagna/calabria
-/webcam/montagna/puglia
-/webcam/montagna/basilicata
-/webcam/montagna/sardegna
-/webcam/montagna/sicilia
-/satellite/generale
-/satellite/italia
-/satellite/nord-italia
-/satellite/centro-italia
-/satellite/sud-italia
-/satellite/sardegna
-/satellite/sicilia
-/satellite/europa
-/satellite/mondo
-/previsioni
-/previsioni/bollettino-meteo
-/previsioni/indici-climatici
-/previsioni/gfs/500Hpa
-/previsioni/gfs/850Hpa
-/previsioni/gfs/precipitazioni
-/previsioni/ecmwf/500Hpa
-/previsioni/ecmwf/850Hpa
-/previsioni/ecmwf/precipitazioni
-/previsioni/gem/500Hpa
-/previsioni/gem/850Hpa
-/previsioni/gem/precipitazioni
-/terremoti/italia
-/terremoti/mondo
-/terremoti/informazioni
-/info/curiosita
-/info/contatti
-/info/effemeridi
-/info/articoli/meteo
-/info/articoli/giardinaggio
-/info/curiosita/ondata-caldo-2017
-/info/articoli/meteo/inquinamento-rimedi
-/info/articoli/meteo/rosa-venti
-/info/articoli/meteo/stratwarming
-/info/articoli/meteo/atmosfera
-/info/articoli/meteo/vortice-polare
-/info/articoli/giardinaggio/ulivo
-/info/articoli/giardinaggio/vite
-/info/articoli/giardinaggio/pesco
-/info/articoli/giardinaggio/nocciolo
-/info/articoli/giardinaggio/albicocco
-'@
-
-        [IO.File]::WriteAllLines(
-            (Join-Path $root 'prerender-routes.txt'),
-            ($defaultRoutes -split '\r?\n'),
-            [Text.Encoding]::ASCII
-        )
-
-        Write-Host 'prerender-routes.txt ripristinato (89 route).' `
-            -ForegroundColor Green
-    }
+    if (-not (Test-Path 'prerender-routes.txt' -PathType Leaf)) { throw 'Lista route mancante.' }
 
     $routes = @(
         [IO.File]::ReadAllLines(
@@ -208,7 +114,7 @@ try {
 
     Write-Host "[PRECHECK] Verifica file pubblicazione" -ForegroundColor Cyan
 
-    foreach ($name in @('llms.txt', '.htaccess')) {
+    foreach ($name in $publicationFiles) {
 
         $source = Join-Path (Join-Path $root 'pubblicazione-v93') $name
 
@@ -240,7 +146,10 @@ try {
     New-Item -ItemType Directory -Path (Split-Path -Parent $fontTarget) -Force | Out-Null
     Copy-Item -LiteralPath $fontSource -Destination $fontTarget -Force
 
-    & npm.cmd run prerender
+    $angular = Get-Content 'angular.json' -Raw | ConvertFrom-Json
+    $build = $angular.projects.meteocampoli.architect.build
+    if ($build.builder -ne '@angular/build:application') { throw 'Builder non previsto.' }
+    & .\node_modules\.bin\ng.cmd build --configuration production --stats-json
 
     if ($LASTEXITCODE -ne 0) {
         throw 'Prerendering fallito.'
@@ -254,21 +163,23 @@ try {
     Write-Host '[2/5] App shell e manifest service worker' `
         -ForegroundColor Cyan
 
-    Copy-Item `
-        -LiteralPath (Join-Path $dist 'index.html') `
-        -Destination (Join-Path $dist 'app-shell.html') `
-        -Force
-
-    $angular = Get-Content 'angular.json' -Raw | ConvertFrom-Json
-
-    $build = $angular.projects.meteocampoli.architect.build
-
-    $configPath = $build.options.ngswConfigPath
-
-    if ($build.configurations.production.PSObject.Properties.Name -contains 'ngswConfigPath') {
-
-        $configPath = $build.configurations.production.ngswConfigPath
+    $csr = Join-Path $dist 'index.csr.html'
+    if (-not (Test-Path -LiteralPath $csr -PathType Leaf)) {
+        $csr = Join-Path $dist 'index.html'
     }
+    if (-not (Test-Path -LiteralPath $csr -PathType Leaf)) { throw 'HTML CSR mancante.' }
+    $shell = [IO.File]::ReadAllText($csr)
+    if ($shell -match '__nghData__|\bngh\s*=|http-equiv=["'']refresh' -or
+        $shell -notmatch '(?is)<app-root(?:\s[^>]*)?>\s*</app-root>' -or
+        $shell -notmatch '(?i)<script[^>]+src=["''][^"'']*main[-.]') {
+        throw 'Fallback CSR non valido. Non usare HTML prerenderizzato come app-shell.'
+    }
+    Copy-Item -LiteralPath $csr -Destination (Join-Path $dist 'app-shell.html') -Force
+    if (-not (Test-Path (Join-Path $dist 'index.html'))) {
+        Copy-Item -LiteralPath $csr -Destination (Join-Path $dist 'index.html')
+    }
+    $configPath = $build.configurations.production.serviceWorker
+    if ($configPath -isnot [string]) { throw 'Configurazione SW non valida.' }
 
     if (-not (Test-Path -LiteralPath $configPath -PathType Leaf)) {
         throw "Configurazione SW mancante: $configPath"
@@ -279,6 +190,7 @@ try {
         -Raw | ConvertFrom-Json
 
     $config.index = '/app-shell.html'
+    $config.assetGroups[2].resources.files = @($config.assetGroups[2].resources.files) + @('/assets/pdfjs/6.5.438/*.mjs')
 
     $config.assetGroups[0].resources.files = @(
         $config.assetGroups[0].resources.files |
@@ -362,6 +274,8 @@ try {
             '(?i)<h1(?:\s|>)'
         ).Count
 
+        if ($html -notmatch '(?i)name=["'']description["'']' -or $html -notmatch '\bngh\s*=' -or $html -notmatch '__nghData__') { throw "Description o Hydration mancante: $route" }
+
         if (-not $title -or
             $canonical -cne "$base$route" -or
             $h1 -ne 1) {
@@ -429,7 +343,7 @@ try {
     foreach ($file in Get-ChildItem -LiteralPath $dist -File) {
 
         if (
-            ($file.Extension -in @('.js','.css') -and
+            ($file.Extension -in @('.js','.mjs','.css') -and
              $file.Name -notin $workers) -or
 
             $file.Name -in @(
@@ -452,7 +366,7 @@ try {
 
         $relative = $entry.Name.TrimStart('/')
 
-        if ($relative.StartsWith('assets/')) {
+        if ($relative.StartsWith('assets/') -or $relative.StartsWith('media/')) {
 
             Assert-StaticAsset $relative
 
@@ -469,6 +383,45 @@ try {
                 throw "Risorsa manifest non inclusa: $relative"
             }
         }
+    }
+
+    # Worker e renderer PDF ESM obbligatori nel pacchetto.
+    foreach ($name in @('pdf.worker.min.mjs','pdf.renderer.min.mjs','pdf.worker.mjs','pdf.renderer.mjs')) {
+        Copy-ReleaseFile ('assets/pdfjs/6.5.438/' + $name) $upload
+    }
+
+    # Immagini statiche della sezione Info, anche fuori dal manifest SW.
+    $infoAssets = @(
+        'assets/img/albicocco.png',
+        'assets/img/allegazione.png',
+        'assets/img/anomalie.png',
+        'assets/img/articolo-atmosfera.png',
+        'assets/img/articolo-caldo-2017.png',
+        'assets/img/articolo-inquinamento.png',
+        'assets/img/articolo-qualita-aria.png',
+        'assets/img/articolo-stratwarming.png',
+        'assets/img/articolo-vortice-polare.png',
+        'assets/img/caco.png',
+        'assets/img/ciliegio.png',
+        'assets/img/fico.png',
+        'assets/img/fioritura.png',
+        'assets/img/invaiatura.png',
+        'assets/img/limone.png',
+        'assets/img/melo.png',
+        'assets/img/mignolatura.png',
+        'assets/img/new.gif',
+        'assets/img/nocciolo.png',
+        'assets/img/pero.png',
+        'assets/img/pesco.png',
+        'assets/img/rosa-venti-2.png',
+        'assets/img/rosa-venti-completa.png',
+        'assets/img/rosa-venti.png',
+        'assets/img/ulivo.png',
+        'assets/img/vite.png'
+    )
+    foreach ($relative in $infoAssets) {
+        Assert-StaticAsset $relative
+        Copy-ReleaseFile $relative $upload
     }
 
     # Eventuali asset aggiuntivi richiesti esplicitamente.
@@ -516,14 +469,17 @@ try {
     }
 
     Copy-ReleaseFile 'ngsw.json' $upload
+    if (Test-Path (Join-Path $dist 'index.csr.html')) { Copy-ReleaseFile 'index.csr.html' $upload }
 
     # File statici discovery e configurazione Apache v4.7 esplicitamente autorizzati.
-    foreach ($name in @('llms.txt', '.htaccess')) {
+    foreach ($name in $publicationFiles) {
         $source = Join-Path (Join-Path $root 'pubblicazione-v93') $name
         if (-not (Test-Path -LiteralPath $source -PathType Leaf)) {
             throw "File pubblicazione mancante: $source"
         }
-        Copy-Item -LiteralPath $source -Destination (Join-Path $upload $name) -Force
+        $target = Join-Path $upload $name
+        New-Item -ItemType Directory -Path (Split-Path -Parent $target) -Force | Out-Null
+        Copy-Item -LiteralPath $source -Destination $target -Force
     }
 
 
@@ -582,6 +538,13 @@ try {
         }
     }
 
+    $checksums = foreach ($f in Get-ChildItem -LiteralPath $upload -Recurse -File -Force) {
+        $rel = $f.FullName.Substring($upload.Length + 1).Replace('\','/')
+        if ($rel -match '(?i)\.(php[0-9]?|phtml|phar)$' -or $rel -match '(?i)(^|/)(cache[^/]*|logs?|archiv[^/]*|backup[^/]*|uploads?)(/|$)') { throw "File protetto nel rilascio: $rel" }
+        '{0}  {1}' -f (Get-FileHash -LiteralPath $f.FullName -Algorithm SHA256).Hash.ToLowerInvariant(), $rel
+    }
+    $checksums | Set-Content (Join-Path $stage 'CHECKSUM-SHA256.txt') -Encoding UTF8
+
     $report |
         ConvertTo-Json -Depth 4 |
         Set-Content `
@@ -593,10 +556,12 @@ try {
         'Caricare nella root FTP il CONTENUTO della cartella DA-COPIARE.',
         'Report e istruzioni rimangono fuori dalla cartella da pubblicare.',
         'FASE 1: caricare assets e bundle JS/CSS nuovi; verificare il completamento della coda FTP.',
-        'FASE 2: caricare .htaccess, pagine prerenderizzate, app-shell e altri file; escludere ngsw.json.',
+        'FASE 2: caricare pagine prerenderizzate, app-shell e altri file; escludere ngsw.json.',
         'FASE 3: solo dopo verifica risorse, caricare ngsw.json per ultimo e invalidare cache se necessario.',
         'Non usare sincronizzazione con cancellazione.',
-        'PHP, cache, archivi e robots.txt non inclusi. .htaccess v4.9 e llms.txt inclusi.',
+        'PHP, cache, archivi e robots.txt non inclusi. Discovery incluso automaticamente; .htaccess solo con -IncludiConfigurazioneServer.',
+        'Prima della pubblicazione verificare MIME JavaScript dei file .mjs su Altervista e fallback Apache /app-shell.html.',
+        'COLLAUDO OBBLIGATORIO: Hydration, Zoneless, PDF e radiosondaggi. Non cancellare i vecchi bundle.',
         'Sitemap inclusa solo con parametro -Sitemap.',
         'Asset statici fuori manifest inclusi solo con -AssetStatici.',
         'Usare modalita trasferimento binaria in FileZilla per preservare gli hash.'
@@ -649,6 +614,10 @@ try {
         Remove-Item -LiteralPath $tmp -Force
     }
 
+    if ($transcribing) {
+        Stop-Transcript | Out-Null
+        if ($stage -and (Test-Path -LiteralPath $stage)) { Copy-Item -LiteralPath $log -Destination (Join-Path $stage 'LOG-BUILD.txt') -Force }
+    }
     Pop-Location
 }
 

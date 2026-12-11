@@ -1,12 +1,16 @@
-import {Component, ElementRef, OnChanges, OnInit} from '@angular/core';
+import {ArticleRouteThemeComponent} from '../../../../shared/meteo-ui/route-themes/article-route-theme.component';
+import {Component, ElementRef, OnChanges, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Router} from '@angular/router';
 import {ViewportScroller} from '@angular/common';
 import {UtiliyService} from '../../../../service/utiliy.service';
 
 @Component({
-  selector: 'albicocco',
-  templateUrl: './albicocco.component.html',
-  styleUrls: ['./albicocco.component.css']
+    selector: 'albicocco',
+    templateUrl: './albicocco.component.html',
+    styleUrls: ['./albicocco.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: true,
+    imports: [ArticleRouteThemeComponent]
 })
 export class AlbicoccoComponent implements OnInit, OnChanges {
 

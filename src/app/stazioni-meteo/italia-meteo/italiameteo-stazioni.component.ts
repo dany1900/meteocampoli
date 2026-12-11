@@ -1,3 +1,4 @@
+import { inject as mcZonelessInject, ChangeDetectorRef as McZonelessCdr } from '@angular/core';
 import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges } from '@angular/core';
@@ -46,6 +47,8 @@ interface RispostaItaliaMeteo extends StazioniMeteoRisposta {
 })
 export class ItaliaMeteoStazioniComponent
   implements OnInit, OnChanges, OnDestroy {
+  private readonly mcZonelessCdr = mcZonelessInject(McZonelessCdr);
+
 
   private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
 
@@ -249,6 +252,7 @@ export class ItaliaMeteoStazioniComponent
       ), this.rete === 'mnw')
       .subscribe({
         next: data => {
+        this.mcZonelessCdr.markForCheck();
           this.caricamentoStazioni = false;
           this.rispostaRicevuta = true;
 
@@ -274,6 +278,7 @@ export class ItaliaMeteoStazioniComponent
           this.aggiornaFiltri();
         },
         error: error => {
+        this.mcZonelessCdr.markForCheck();
           this.caricamentoStazioni = false;
           this.usaCacheObsoleta =
             this.tutteLeStazioni.length > 0;

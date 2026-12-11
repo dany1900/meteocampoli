@@ -1,13 +1,25 @@
 <section class="mc-navigation-panel mc-stations-dashboard">
   <h1 class="header-macro-section">{{ id < 2 ? 'Stazioni Meteo Campoli Appennino' : 'Stazione Meteo Campoli Appennino - ' + titles[id] }}</h1>
   <nav class="mc-station-nav" aria-label="Stazioni meteorologiche locali">
-    <a *ngFor="let path of paths; let i = index" [routerLink]="path"
-       [class.is-active]="id === i" [attr.aria-current]="id === i ? 'page' : null">{{ labels[i] }}</a>
+    @for (path of paths; track path; let i = $index) {
+      <a [routerLink]="path"
+      [class.is-active]="id === i" [attr.aria-current]="id === i ? 'page' : null">{{ labels[i] }}</a>
+    }
   </nav>
-  <div class="mc-station-content" [ngSwitch]="id">
-    <dati-attuali *ngSwitchCase="0"></dati-attuali>
-    <stazione-prato *ngSwitchCase="1"></stazione-prato>
-    <mc-stazione-lazio *ngSwitchCase="2" stazione="cicerone"></mc-stazione-lazio>
-    <mc-stazione-lazio *ngSwitchCase="3" stazione="san-pancrazio"></mc-stazione-lazio>
+  <div class="mc-station-content">
+    @switch (id) {
+      @case (0) {
+        <dati-attuali></dati-attuali>
+      }
+      @case (1) {
+        <stazione-prato></stazione-prato>
+      }
+      @case (2) {
+        <mc-stazione-lazio stazione="cicerone"></mc-stazione-lazio>
+      }
+      @case (3) {
+        <mc-stazione-lazio stazione="san-pancrazio"></mc-stazione-lazio>
+      }
+    }
   </div>
 </section>

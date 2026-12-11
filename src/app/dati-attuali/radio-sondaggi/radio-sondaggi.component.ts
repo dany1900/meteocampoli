@@ -1,9 +1,11 @@
-import { Component, OnInit, OnDestroy, Inject, PLATFORM_ID } from '@angular/core';
+import { inject as mcZonelessInject, ChangeDetectorRef as McZonelessCdr } from '@angular/core';
+import { inject as mcPeriodicInject, NgZone as McPeriodicZone } from '@angular/core';
+import { mcPeriodicTimer } from '../../service/meteo-periodic';
+import { Component, OnInit, OnDestroy, Inject, PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import type { JSZipObject } from 'jszip';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { Subject, timer } from 'rxjs';
+import { Subject } from 'rxjs';
 import { takeUntil, timeout } from 'rxjs/operators';
 
 import { SEOService } from '../../service/seoservice.service';
@@ -128,10 +130,10 @@ interface LancioOsservato {
 }
 
 @Component({
-  selector: 'radio-sondaggi',
-  templateUrl: './radio-sondaggi.component.html',
-  styleUrls: ['./radio-sondaggi.component.css'],
-  styles: [`
+    selector: 'radio-sondaggi',
+    templateUrl: './radio-sondaggi.component.html',
+    styleUrls: ['./radio-sondaggi.component.css'],
+    styles: [`
     .rs-unified { margin: 12px 0 22px; padding: 14px; border: 1px solid #65cdeb; border-radius: 9px; background: #12394f; color: #e3faff; }
     .rs-unified h2 { margin: 0 0 12px; text-align: center; }
     .rs-unified-grid { display:grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap:8px; margin:12px 0; }
@@ -144,9 +146,15 @@ interface LancioOsservato {
     @keyframes rsUnifiedSpin { to { transform:rotate(360deg); } }
     @media (prefers-reduced-motion:reduce) { .rs-loading-unified::before { animation:none; } }
     @media (max-width:1025px) and (orientation:portrait) { .rs-unified { padding:8px; } .rs-unified-grid { gap:4px; } .rs-unified-cell { padding:8px 2px; font-size:12px; } }
-  `]
+  `],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class RadioSondaggiComponent implements OnInit, OnDestroy {
+  private readonly mcZonelessCdr = mcZonelessInject(McZonelessCdr);
+
+  private readonly mcPeriodicZone = mcPeriodicInject(McPeriodicZone);
+
 
   sintesiCentralizzata: Array<{
     id: string; nome: string; dataUtc: string | null; fonte: string | null;
@@ -154,6 +162,10 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
     p500: { temperatura: number | null; quota: number | null } | null;
     zeroTermicoM?: number | null; riferimentoUtc?: string | null;
     tipoRiferimento?: string; pressioneStimata?: boolean; obsoleto?: boolean;
+    orarioPassaggiFonte?: string | null;
+    orarioPassaggiSeriale?: string | null;
+    orarioPassaggi850Utc?: string | null;
+    orarioPassaggi500Utc?: string | null;
     riferimentoPressione?: { pressioneMsl: number; pressioneIniziale: number; quotaIniziale: number; fonte: string; osservata: boolean; dataUtc: string; scartoSecondi: number };
   }> = [];
   caricamentoSintesi = true;
@@ -176,12 +188,14 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
     this.http.get<{ stazioni: typeof this.sintesiCentralizzata }>('/assets/php/radiosondaggi-sintesi.php')
       .pipe(timeout(15000), takeUntil(this.distruzione$)).subscribe({
       next: res => {
+        this.mcZonelessCdr.markForCheck();
         if (richiesta !== this.richiestaSintesi) return;
         this.caricamentoSintesi = false;
         this.erroreSintesi = !res || !Array.isArray(res.stazioni);
         this.sintesiCentralizzata = !this.erroreSintesi ? res.stazioni : [];
       },
       error: () => {
+        this.mcZonelessCdr.markForCheck();
         if (richiesta !== this.richiestaSintesi) return;
         this.caricamentoSintesi = false;
         this.erroreSintesi = true;
@@ -403,6 +417,7 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
       params: { id: wmo }
     }).pipe(timeout(20000), takeUntil(this.distruzione$)).subscribe({
       next: res => {
+        this.mcZonelessCdr.markForCheck();
         if (richiesta !== this.richiestaOsservazioni) { return; }
         this.lanciWyoming = Array.isArray(res.lanci)
           ? res.lanci.filter(l => l && Array.isArray(l.livelli) && l.livelli.length > 0)
@@ -413,6 +428,7 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
         this.aggiornaLanciDisponibili();
       },
       error: err => {
+        this.mcZonelessCdr.markForCheck();
         if (richiesta !== this.richiestaOsservazioni) { return; }
         console.error('Wyoming:',err);
         this.erroreWyoming = 'Archivio non disponibile';
@@ -562,15 +578,17 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
     this.utilityService.scrollToSpecifyPosition();
 
     // Ricarica i dati ogni 30 minuti.
-    timer(0, 30 * 60 * 1000)
+    mcPeriodicTimer(this.mcPeriodicZone, 0, 30 * 60 * 1000)
       .pipe(takeUntil(this.distruzione$))
       .subscribe(() => {
+        this.mcZonelessCdr.markForCheck();
         this.caricaDati();
         this.caricaSondeRecenti();
       });
 
     // Refresh del solo JSON locale: nessuna nuova acquisizione esterna.
-    timer(0, 60 * 1000).pipe(takeUntil(this.distruzione$)).subscribe(() => {
+    mcPeriodicTimer(this.mcPeriodicZone, 0, 60 * 1000).pipe(takeUntil(this.distruzione$)).subscribe(() => {
+        this.mcZonelessCdr.markForCheck();
       this.caricaSintesiCentralizzata(this.sintesiCentralizzata.length === 0);
     });
     this.caricaRadiosondaggi();
@@ -711,6 +729,7 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
       { params: params }
     ).pipe(timeout(25000), takeUntil(this.distruzione$)).subscribe({
       next: risposta => {
+        this.mcZonelessCdr.markForCheck();
         if (idRichiesta !== this.numeroRichiesta) {
           return;
         }
@@ -766,6 +785,7 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
         this.aggiornaLivelli();
       },
       error: errore => {
+        this.mcZonelessCdr.markForCheck();
         if (idRichiesta !== this.numeroRichiesta) {
           return;
         }
@@ -1061,6 +1081,7 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
       params: { site: site, last: '172800', _: String(Date.now()) }
     }).pipe(timeout(20000), takeUntil(this.distruzione$)).subscribe({
       next: risposta => {
+        this.mcZonelessCdr.markForCheck();
         if (richiesta !== this.richiestaSondeRecenti) { return; }
         this.sondeRecentiCaricamento = false;
         if (!risposta || !Array.isArray(risposta.sonde)) {
@@ -1080,6 +1101,7 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
         }
       },
       error: errore => {
+        this.mcZonelessCdr.markForCheck();
         if (richiesta !== this.richiestaSondeRecenti) { return; }
         this.sondeRecentiCaricamento = false;
         console.error('Errore SondeHub:', errore);
@@ -1112,6 +1134,7 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
       params: centralizzato ? params.set('profilo','1').set('station',this.stazioneSondeHub) : params
     }).pipe(timeout(30000), takeUntil(this.distruzione$)).subscribe({
       next: dati => {
+        this.mcZonelessCdr.markForCheck();
         if (richiesta !== this.richiestaProfilo) { return; }
         this.caricamentoProfilo = false;
         if (!dati || !Array.isArray(dati.profilo) || dati.errore) {
@@ -1136,6 +1159,7 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
         }
       },
       error: err => {
+        this.mcZonelessCdr.markForCheck();
         if (richiesta !== this.richiestaProfilo) { return; }
         this.caricamentoProfilo = false;
         this.erroreProfilo = err?.error?.errore ||
@@ -1365,29 +1389,27 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
       }
 
       if (richiesta !== this.richiestaOsservazioni) { return; }
-      const zipModule = await import('jszip');
-      const JSZip = ((zipModule as any).default || zipModule) as typeof import('jszip');
+      const { unzip, strFromU8 } = await import('fflate');
       if (richiesta !== this.richiestaOsservazioni) { return; }
-      const zip = await JSZip.loadAsync(buffer);
 
-      const files: JSZipObject[] =
-        Object.keys(zip.files).map(
-          nome => zip.files[nome]
-        );
-
-      const file = files.find(
-        (item: JSZipObject) =>
-          !item.dir &&
-          item.name.toLowerCase().endsWith('.txt')
-      );
-
-      if (!file) {
-        throw new Error(
-          'File dati IGRA non presente nello ZIP'
-        );
+      // Estrae soltanto il primo file TXT, come nella versione JSZip.
+      let nomeDati: string | undefined;
+      const files = await new Promise<Record<string, Uint8Array>>((resolve, reject) => {
+        unzip(new Uint8Array(buffer), {
+          filter: entry => {
+            if (nomeDati !== undefined || !entry.name.toLowerCase().endsWith('.txt')) {
+              return false;
+            }
+            nomeDati = entry.name;
+            return true;
+          }
+        }, (error, result) => error ? reject(error) : resolve(result));
+      });
+      if (richiesta !== this.richiestaOsservazioni) { return; }
+      if (nomeDati === undefined || !files[nomeDati]) {
+        throw new Error('File dati IGRA non presente nello ZIP');
       }
-
-      const testo = await file.async('string');
+      const testo = strFromU8(files[nomeDati]);
 
       const lanci = this.leggiArchivioIgra(testo);
       if (richiesta !== this.richiestaOsservazioni) {
@@ -1408,6 +1430,7 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
       if (richiesta === this.richiestaOsservazioni) {
         this.caricamentoNoaa = false;
         this.aggiornaLanciDisponibili();
+        this.mcZonelessCdr.markForCheck();
       }
     }
   }

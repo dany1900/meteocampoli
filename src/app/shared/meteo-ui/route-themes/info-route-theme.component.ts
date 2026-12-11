@@ -1,4 +1,4 @@
-import {Component, ViewEncapsulation} from '@angular/core';
+import {Component, ViewEncapsulation, ChangeDetectionStrategy} from '@angular/core';
 
 // Stili specifici della rotta, presenti anche nel prerender SSR.
 @Component({
@@ -7,6 +7,7 @@ import {Component, ViewEncapsulation} from '@angular/core';
   template: '',
   styleUrls: ['./info-route-theme.lazy.css'],
   encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.Eager,
   host: {'style': 'display:none', 'aria-hidden': 'true'}
 })
 export class InfoRouteThemeComponent {}

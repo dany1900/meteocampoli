@@ -184,11 +184,23 @@ function norma(s) {
     );
   }
 
+  const groups = Object.create(null);
+  for (const [key, sigla] of Object.entries(map)) {
+    const [regione, comune] = key.split(':');
+    const province = groups[regione] ||= Object.create(null);
+    (province[sigla] ||= []).push(comune);
+  }
+  for (const province of Object.values(groups)) {
+    for (const sigla of Object.keys(province)) {
+      province[sigla] = province[sigla].join(',');
+    }
+  }
+
   const out = [
     '/** File generato automaticamente: NON modificare a mano. */',
     '/** Fonte: ' + URL_CSV + ' */',
-    'export const COMUNI_ITALIA_PROVINCE: Readonly<Record<string, string>> =',
-    JSON.stringify(map, null, 2) + ';',
+    'export const COMUNI_PER_REGIONE: Readonly<Record<string, Readonly<Record<string, string>>>> =',
+    JSON.stringify(groups, null, 2) + ';',
     ''
   ].join('\n');
 

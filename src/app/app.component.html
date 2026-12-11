@@ -8,94 +8,94 @@
     <div class="content" role="main" id="main-content">
       <br>
 
-      <!-- Televideo Rai Premium -->
-      <section class="mc-teletext" aria-label="Notizie Televideo Rai">
-        <div class="mc-teletext__grid">
+        <!-- Televideo Rai Premium -->
+        <section class="mc-teletext" aria-label="Notizie Televideo Rai">
+          <div class="mc-teletext__grid">
 
-          <a class="mc-teletext__card" target="_blank"
-             href="https://www.rainews.it/televideo/teletext/nazionale/101/1"
-             rel="noopener noreferrer"
-             aria-label="Apri Televideo Rai, pagina 101, Ultim'ora (nuova scheda)">
-            <div class="mc-teletext__card-header">
-              <span class="mc-teletext__card-name">
-                <i class="fa fa-bolt" aria-hidden="true"></i> Ultim'ora
-              </span>
-              <span class="mc-teletext__page">PAG. 101</span>
+            <a class="mc-teletext__card" target="_blank"
+              href="https://www.rainews.it/televideo/teletext/nazionale/101/1"
+              rel="noopener noreferrer"
+              aria-label="Apri Televideo Rai, pagina 101, Ultim'ora (nuova scheda)">
+              <div class="mc-teletext__card-header">
+                <span class="mc-teletext__card-name">
+                  <i class="fa fa-bolt" aria-hidden="true"></i> Ultim'ora
+                </span>
+                <span class="mc-teletext__page">PAG. 101</span>
+              </div>
+              <div class="mc-teletext__image-wrap">
+                <img class="mc-teletext__image televideo"
+                  src="https://www.rainews.it/tlvd/images/nazionale/16_9_page-101.png"
+                  alt="Televideo Rai: pagina 101, notizie Ultim'ora"
+                  title="Ultim'ora Televideo Rai, pagina 101"
+                  width="644" height="400" loading="eager" fetchpriority="auto" decoding="async">
+              </div>
+              <div class="mc-teletext__card-footer">
+                <span>Fonte: Rai Televideo</span>
+                <span class="mc-teletext__link-text">
+                  Apri pagina
+                  <i class="fa fa-external-link" aria-hidden="true"></i>
+                </span>
+              </div>
+            </a>
+
+            <a class="mc-teletext__card" target="_blank"
+              href="https://www.rainews.it/televideo/teletext/nazionale/103/1"
+              rel="noopener noreferrer"
+              aria-label="Apri Televideo Rai, pagina 103, Prima pagina (nuova scheda)">
+              <div class="mc-teletext__card-header">
+                <span class="mc-teletext__card-name">
+                  <i class="fa fa-file-text-o" aria-hidden="true"></i> Prima pagina
+                </span>
+                <span class="mc-teletext__page">PAG. 103</span>
+              </div>
+              <div class="mc-teletext__image-wrap">
+                <img class="mc-teletext__image televideo"
+                  src="https://www.rainews.it/tlvd/images/nazionale/16_9_page-103.png"
+                  alt="Televideo Rai: pagina 103, Prima pagina"
+                  title="Prima pagina Televideo Rai, pagina 103"
+                  width="644" height="400" loading="lazy" decoding="async">
+              </div>
+              <div class="mc-teletext__card-footer">
+                <span>Fonte: Rai Televideo</span>
+                <span class="mc-teletext__link-text">
+                  Apri pagina
+                  <i class="fa fa-external-link" aria-hidden="true"></i>
+                </span>
+              </div>
+            </a>
+
+          </div>
+        </section>
+
+        <app-sticker-ecowitt id="mc-sticker-start" ngSkipHydration></app-sticker-ecowitt>
+
+        @if (isMobile) {
+          <publicita [enabled]="adsPlacementReady"></publicita>
+        }
+
+        <br>
+
+          <div id="mc-route-start" aria-hidden="true"></div>
+          <router-outlet></router-outlet>
+
+          <br>
+
+            @if (!isMobile) {
+              <publicita [enabled]="adsPlacementReady"></publicita>
+            }
+
+            <br>
+              <br>
+
+              </div>
+
+              <shinystat></shinystat>
+
             </div>
-            <div class="mc-teletext__image-wrap">
-              <img class="mc-teletext__image televideo"
-                   src="https://www.rainews.it/tlvd/images/nazionale/16_9_page-101.png"
-                   alt="Televideo Rai: pagina 101, notizie Ultim'ora"
-                   title="Ultim'ora Televideo Rai, pagina 101"
-                   width="644" height="400" loading="eager" fetchpriority="auto" decoding="async">
-            </div>
-            <div class="mc-teletext__card-footer">
-              <span>Fonte: Rai Televideo</span>
-              <span class="mc-teletext__link-text">
-                Apri pagina
-                <i class="fa fa-external-link" aria-hidden="true"></i>
-              </span>
-            </div>
-          </a>
 
-          <a class="mc-teletext__card" target="_blank"
-             href="https://www.rainews.it/televideo/teletext/nazionale/103/1"
-             rel="noopener noreferrer"
-             aria-label="Apri Televideo Rai, pagina 103, Prima pagina (nuova scheda)">
-            <div class="mc-teletext__card-header">
-              <span class="mc-teletext__card-name">
-                <i class="fa fa-file-text-o" aria-hidden="true"></i> Prima pagina
-              </span>
-              <span class="mc-teletext__page">PAG. 103</span>
-            </div>
-            <div class="mc-teletext__image-wrap">
-              <img class="mc-teletext__image televideo"
-                   src="https://www.rainews.it/tlvd/images/nazionale/16_9_page-103.png"
-                   alt="Televideo Rai: pagina 103, Prima pagina"
-                   title="Prima pagina Televideo Rai, pagina 103"
-                   width="644" height="400" loading="lazy" decoding="async">
-            </div>
-            <div class="mc-teletext__card-footer">
-              <span>Fonte: Rai Televideo</span>
-              <span class="mc-teletext__link-text">
-                Apri pagina
-                <i class="fa fa-external-link" aria-hidden="true"></i>
-              </span>
-            </div>
-          </a>
+            <footer></footer>
 
-        </div>
-      </section>
+          </div>
 
-      <app-sticker-ecowitt id="mc-sticker-start"></app-sticker-ecowitt>
-
-      <ng-container *ngIf="isMobile">
-        <publicita></publicita>
-      </ng-container>
-
-      <br>
-
-      <div id="mc-route-start" aria-hidden="true"></div>
-      <router-outlet></router-outlet>
-
-      <br>
-
-      <ng-container *ngIf="!isMobile">
-        <publicita></publicita>
-      </ng-container>
-
-      <br>
-      <br>
-
-    </div>
-
-    <shinystat></shinystat>
-
-  </div>
-
-  <footer></footer>
-
-</div>
-
-<!-- Pulsante universale Torna su - Meteo Campoli -->
-<mc-back-to-top></mc-back-to-top>
+          <!-- Pulsante universale Torna su - Meteo Campoli -->
+          <mc-back-to-top></mc-back-to-top>

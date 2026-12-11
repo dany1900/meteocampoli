@@ -1,8 +1,7 @@
-<mat-spinner *ngIf="imageLoader" mode="indeterminate" [diameter]="40"></mat-spinner>
-<article class="mc-article-card" [hidden]="imageLoader">
+<article class="mc-article-card">
   <h3 class="mc-article-title">{{ titleArticle }}</h3>
   <a [routerLink]="routerArticle" class="mc-article-image-link" [attr.aria-label]="titleArticle">
-    <img [src]="srcImage" [ngClass]="class" (load)="imageLoader = false" [alt]="titleArticle" width="274" height="200">
+    <img [src]="srcImage" [ngClass]="class" [alt]="titleArticle" width="274" height="200">
   </a>
   <div class="mc-article-content">
     <p>{{ descArticle }}</p>

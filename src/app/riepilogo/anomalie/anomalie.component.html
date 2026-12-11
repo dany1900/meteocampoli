@@ -12,9 +12,9 @@
       </div>
       <div class="am-map-container">
         <img class="am-legacy-image" src="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/regional_monitoring/wctan1.png" alt="Anomalie termiche scorsa settimana - Europa" loading="lazy" decoding="async"
-             (click)="toggleClass($event, 'zoomed')"
-             (error)="staticMap1.hidden = true; staticError1.hidden = false" #staticMap1
-             (load)="staticMap1.hidden = false; staticError1.hidden = true">
+          (click)="toggleClass($event, 'zoomed')"
+          (error)="staticMap1.hidden = true; staticError1.hidden = false" #staticMap1
+          (load)="staticMap1.hidden = false; staticError1.hidden = true">
         <div class="am-error" #staticError1 hidden>La mappa non è al momento raggiungibile dalla fonte.</div>
       </div>
       <div class="am-footer">
@@ -29,9 +29,9 @@
       </div>
       <div class="am-map-container">
         <img class="am-legacy-image" src="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/regional_monitoring/wcpcp1.png" alt="Anomalie precipitazioni scorsa settimana - Europa" loading="lazy" decoding="async"
-             (click)="toggleClass($event, 'zoomed')"
-             (error)="staticMap2.hidden = true; staticError2.hidden = false" #staticMap2
-             (load)="staticMap2.hidden = false; staticError2.hidden = true">
+          (click)="toggleClass($event, 'zoomed')"
+          (error)="staticMap2.hidden = true; staticError2.hidden = false" #staticMap2
+          (load)="staticMap2.hidden = false; staticError2.hidden = true">
         <div class="am-error" #staticError2 hidden>La mappa non è al momento raggiungibile dalla fonte.</div>
       </div>
       <div class="am-footer">
@@ -49,9 +49,9 @@
       </div>
       <div class="am-map-container">
         <img class="am-legacy-image" src="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/regional_monitoring/1cavg1.png" alt="Temperature ultimo mese - Europa" loading="lazy" decoding="async"
-             (click)="toggleClass($event, 'zoomed')"
-             (error)="staticMap3.hidden = true; staticError3.hidden = false" #staticMap3
-             (load)="staticMap3.hidden = false; staticError3.hidden = true">
+          (click)="toggleClass($event, 'zoomed')"
+          (error)="staticMap3.hidden = true; staticError3.hidden = false" #staticMap3
+          (load)="staticMap3.hidden = false; staticError3.hidden = true">
         <div class="am-error" #staticError3 hidden>La mappa non è al momento raggiungibile dalla fonte.</div>
       </div>
       <div class="am-footer">
@@ -66,9 +66,9 @@
       </div>
       <div class="am-map-container">
         <img class="am-legacy-image" src="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/regional_monitoring/1ctan1.png" alt="Anomalie media temperature ultimo mese - Europa" loading="lazy" decoding="async"
-             (click)="toggleClass($event, 'zoomed')"
-             (error)="staticMap4.hidden = true; staticError4.hidden = false" #staticMap4
-             (load)="staticMap4.hidden = false; staticError4.hidden = true">
+          (click)="toggleClass($event, 'zoomed')"
+          (error)="staticMap4.hidden = true; staticError4.hidden = false" #staticMap4
+          (load)="staticMap4.hidden = false; staticError4.hidden = true">
         <div class="am-error" #staticError4 hidden>La mappa non è al momento raggiungibile dalla fonte.</div>
       </div>
       <div class="am-footer">
@@ -83,9 +83,9 @@
       </div>
       <div class="am-map-container">
         <img class="am-legacy-image" src="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/regional_monitoring/1cpnp1.png" alt="Precipitazioni rispetto alla norma - Europa" loading="lazy" decoding="async"
-             (click)="toggleClass($event, 'zoomed')"
-             (error)="staticMap5.hidden = true; staticError5.hidden = false" #staticMap5
-             (load)="staticMap5.hidden = false; staticError5.hidden = true">
+          (click)="toggleClass($event, 'zoomed')"
+          (error)="staticMap5.hidden = true; staticError5.hidden = false" #staticMap5
+          (load)="staticMap5.hidden = false; staticError5.hidden = true">
         <div class="am-error" #staticError5 hidden>La mappa non è al momento raggiungibile dalla fonte.</div>
       </div>
       <div class="am-footer">
@@ -100,9 +100,9 @@
       </div>
       <div class="am-map-container">
         <img class="am-legacy-image" src="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/regional_monitoring/1cpcp1.png" alt="Precipitazioni ultimo mese - Europa" loading="lazy" decoding="async"
-             (click)="toggleClass($event, 'zoomed')"
-             (error)="staticMap6.hidden = true; staticError6.hidden = false" #staticMap6
-             (load)="staticMap6.hidden = false; staticError6.hidden = true">
+          (click)="toggleClass($event, 'zoomed')"
+          (error)="staticMap6.hidden = true; staticError6.hidden = false" #staticMap6
+          (load)="staticMap6.hidden = false; staticError6.hidden = true">
         <div class="am-error" #staticError6 hidden>La mappa non è al momento raggiungibile dalla fonte.</div>
       </div>
       <div class="am-footer">
@@ -120,9 +120,9 @@
       </div>
       <div class="am-map-container">
         <img class="am-legacy-image" src="https://data.giss.nasa.gov/gistemp/graphs/graph_data/Global_Mean_Estimates_based_on_Land_and_Ocean_Data/graph.png" alt="Trend temperature globali dal 1880" loading="lazy" decoding="async"
-             (click)="toggleClass($event, 'zoomed')"
-             (error)="staticMap7.hidden = true; staticError7.hidden = false" #staticMap7
-             (load)="staticMap7.hidden = false; staticError7.hidden = true">
+          (click)="toggleClass($event, 'zoomed')"
+          (error)="staticMap7.hidden = true; staticError7.hidden = false" #staticMap7
+          (load)="staticMap7.hidden = false; staticError7.hidden = true">
         <div class="am-error" #staticError7 hidden>La mappa non è al momento raggiungibile dalla fonte.</div>
       </div>
       <div class="am-footer">
@@ -131,44 +131,56 @@
       </div>
     </article>
   </section>
-  <section *ngFor="let gruppo of gruppi" [id]="gruppo.id" class="am-section">
-    <h2 class="title-micro-section">{{ gruppo.titolo }}</h2>
-    <p class="mc-section-description am-description">{{ gruppo.sottotitolo }}</p>
-    <article *ngFor="let mappa of gruppo.mappe" class="am-map-card">
-      <div class="am-header">
-        <span class="am-source mc-eyebrow-text">{{ mappa.fonte }}</span>
-        <h3 class="mc-card-title">{{ mappa.titolo }}</h3>
-        <p class="mc-secondary-text">{{ mappa.descrizione }}</p>
-        <span class="am-period mc-note-text">Periodo: {{ mappa.periodo }}</span>
-      </div>
-      <div class="am-map-container">
-        <p *ngIf="!immaginiCaricate[mappa.id] && !immaginiErrore[mappa.id]" class="am-loading mc-note-text">Caricamento mappa...</p>
-        <button *ngIf="!immaginiErrore[mappa.id]" class="am-image-button" type="button"
+  @for (gruppo of gruppi; track gruppo) {
+    <section [id]="gruppo.id" class="am-section">
+      <h2 class="title-micro-section">{{ gruppo.titolo }}</h2>
+      <p class="mc-section-description am-description">{{ gruppo.sottotitolo }}</p>
+      @for (mappa of gruppo.mappe; track mappa) {
+        <article class="am-map-card">
+          <div class="am-header">
+            <span class="am-source mc-eyebrow-text">{{ mappa.fonte }}</span>
+            <h3 class="mc-card-title">{{ mappa.titolo }}</h3>
+            <p class="mc-secondary-text">{{ mappa.descrizione }}</p>
+            <span class="am-period mc-note-text">Periodo: {{ mappa.periodo }}</span>
+          </div>
+          <div class="am-map-container">
+            @if (!immaginiCaricate[mappa.id] && !immaginiErrore[mappa.id]) {
+              <p class="am-loading mc-note-text">Caricamento mappa...</p>
+            }
+            @if (!immaginiErrore[mappa.id]) {
+              <button class="am-image-button" type="button"
                 (click)="apriImmagine(mappa)" [disabled]="!immaginiCaricate[mappa.id]"
                 [attr.aria-label]="'Ingrandisci ' + mappa.titolo">
-          <img [src]="mappa.immagine" [alt]="mappa.titolo" loading="lazy" decoding="async"
-               (load)="immagineCaricata(mappa.id)" (error)="immagineFallita(mappa.id)"
-               [style.visibility]="immaginiCaricate[mappa.id] ? null : 'hidden'" />
-        </button>
-        <div *ngIf="immaginiErrore[mappa.id]" class="am-error mc-body-text">La mappa non è al momento raggiungibile dalla fonte.</div>
-      </div>
-      <div class="am-footer">
-        <span class="mc-note-text">Clicca sulla mappa per ingrandirla</span>
-        <a class="am-source-link mc-action-text" [href]="mappa.immagine" target="_blank" rel="noopener noreferrer">Apri immagine originale ↗</a>
-      </div>
-    </article>
-  </section>
+                <img [src]="mappa.immagine" [alt]="mappa.titolo" loading="lazy" decoding="async"
+                  (load)="immagineCaricata(mappa.id)" (error)="immagineFallita(mappa.id)"
+                  [style.visibility]="immaginiCaricate[mappa.id] ? null : 'hidden'" />
+              </button>
+            }
+            @if (immaginiErrore[mappa.id]) {
+              <div class="am-error mc-body-text">La mappa non è al momento raggiungibile dalla fonte.</div>
+            }
+          </div>
+          <div class="am-footer">
+            <span class="mc-note-text">Clicca sulla mappa per ingrandirla</span>
+            <a class="am-source-link mc-action-text" [href]="mappa.immagine" target="_blank" rel="noopener noreferrer">Apri immagine originale ↗</a>
+          </div>
+        </article>
+      }
+    </section>
+  }
   <p class="am-notice mc-note-text">
     Le mappe Copernicus mostrate sono relative a ottobre 2026 e non cambiano automaticamente mese.
     I prodotti con un URL fisso aggiornato dal fornitore possono cambiare nel tempo.
     Controlla sempre la data riportata nell'immagine e la climatologia di riferimento.
   </p>
   <!-- Fonti precedentemente disattivate: CNR latest_month_TMM.jpg,
-       Climate Reanalyzer world-wt_world_mask.png e gfs_world-wt_mslp-anomsd_d1.png. -->
-  <div *ngIf="immagineIngrandita as aperta" class="am-lightbox" role="dialog"
-       aria-modal="true" aria-label="Mappa ingrandita" (click)="chiudiImmagine()">
-    <button type="button" class="am-close mc-action-text" (click)="chiudiImmagine(); $event.stopPropagation()">✕ Chiudi</button>
-    <img [src]="aperta.immagine" [alt]="aperta.titolo" (click)="$event.stopPropagation()" />
-  </div>
+  Climate Reanalyzer world-wt_world_mask.png e gfs_world-wt_mslp-anomsd_d1.png. -->
+  @if (immagineIngrandita; as aperta) {
+    <div class="am-lightbox" role="dialog"
+      aria-modal="true" aria-label="Mappa ingrandita" (click)="chiudiImmagine()">
+      <button type="button" class="am-close mc-action-text" (click)="chiudiImmagine(); $event.stopPropagation()">✕ Chiudi</button>
+      <img [src]="aperta.immagine" [alt]="aperta.titolo" (click)="$event.stopPropagation()" />
+    </div>
+  }
 </section>
 <mc-anomalies-route-theme></mc-anomalies-route-theme>

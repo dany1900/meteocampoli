@@ -2,14 +2,18 @@
   "extends": "./tsconfig.app.json",
   "compilerOptions": {
     "outDir": "../out-tsc/app-server",
-    "module": "commonjs",
-    "moduleResolution": "node",
+    "module": "preserve",
+    "moduleResolution": "bundler",
     "types": [
       "node"
-    ]
+    ],
+    "esModuleInterop": true,
+    "strict": false,
+    "ignoreDeprecations": "6.0"
   },
   "angularCompilerOptions": {
-    "enableIvy": true
+    "enableIvy": true,
+    "strictTemplates": false
   },
   "files": [
     "main.server.ts",

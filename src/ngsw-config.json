@@ -17,7 +17,10 @@
           "/runtime.*.js",
           "/vendor.*.js",
           "/polyfills.*.js",
-          "/scripts.*.js"
+          "/scripts.*.js",
+          "/main-*.js",
+          "/polyfills-*.js",
+          "/styles-*.js"
         ]
       }
     },
@@ -67,7 +70,8 @@
           "/assets/img/tartufi-min-slider-v93-v936-1080.webp",
           "/assets/img/campoli-notturna-2-slider-v93-v936-760.webp",
           "/assets/img/big-bench-panoramica-slider-v93-v936-1080.webp",
-          "/assets/img/lacerno-cascata-reale-slider-v93-v936-760.webp"
+          "/assets/img/lacerno-cascata-reale-slider-v93-v936-760.webp",
+          "/media/**"
         ]
       }
     }

@@ -28,24 +28,27 @@ html body .mc-network-dashboard > .mc-network-tabs {
   background:transparent !important; border:0 !important; box-shadow:none !important;
 }
 
-html body .mc-network-dashboard > .mc-network-tabs > :is(.mat-tab-header,.mat-mdc-tab-header) {
+html body .mc-network-dashboard > .mc-network-tabs > .mat-mdc-tab-header {
   width:100% !important; max-width:none !important; box-sizing:border-box;
   margin:0 0 12px !important; padding:5px !important;
   background:#10283e !important; border:1px solid #648da7 !important;
   border-radius:7px !important; box-shadow:none !important;
 }
 
-html body .mc-network-dashboard > .mc-network-tabs > :is(.mat-tab-header,.mat-mdc-tab-header) :is(.mat-tab-label,.mat-mdc-tab) {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body .mc-network-dashboard > .mc-network-tabs > .mat-mdc-tab-header .mat-mdc-tab {
   flex:1 1 0 !important; width:auto !important; min-width:0 !important;
   min-height:48px; height:auto !important; padding:8px 4px !important;
 }
 
-html body .mc-network-dashboard > .mc-network-tabs > :is(.mat-tab-header,.mat-mdc-tab-header) :is(.mat-tab-label-content,.mdc-tab__text-label) {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body .mc-network-dashboard > .mc-network-tabs > .mat-mdc-tab-header .mdc-tab__text-label {
   white-space:normal !important; text-align:center; line-height:1.25;
   font-size:clamp(13px,1.8vw,22px) !important;
 }
 
-html body .mc-network-dashboard > .mc-network-tabs > :is(.mat-tab-body-wrapper,.mat-mdc-tab-body-wrapper) {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body .mc-network-dashboard > .mc-network-tabs > .mat-mdc-tab-body-wrapper {
   width:100% !important; min-width:0; background:transparent !important;
 }
 
@@ -72,9 +75,11 @@ html body .mc-navigation-panel.mc-network-dashboard {padding:5px !important;}
 @media (max-width:600px) {
 html body .mc-navigation-panel.mc-network-dashboard {padding:4px !important; margin:12px auto 24px !important;}
 html body .mc-network-dashboard > .mc-navigation-help {font-size:15px !important; padding:8px 3px !important;}
-html body .mc-network-dashboard > .mc-network-tabs > :is(.mat-tab-header,.mat-mdc-tab-header) {padding:3px !important; margin-bottom:7px !important;}
-html body .mc-network-dashboard > .mc-network-tabs > :is(.mat-tab-header,.mat-mdc-tab-header) :is(.mat-tab-label,.mat-mdc-tab) {min-height:44px; padding:6px 2px !important;}
-html body .mc-network-dashboard > .mc-network-tabs > :is(.mat-tab-header,.mat-mdc-tab-header) :is(.mat-tab-label-content,.mdc-tab__text-label) {font-size:clamp(10px,2.6vw,15px) !important;}
+html body .mc-network-dashboard > .mc-network-tabs > .mat-mdc-tab-header {padding:3px !important; margin-bottom:7px !important;}
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body .mc-network-dashboard > .mc-network-tabs > .mat-mdc-tab-header .mat-mdc-tab {min-height:44px; padding:6px 2px !important;}
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body .mc-network-dashboard > .mc-network-tabs > .mat-mdc-tab-header .mdc-tab__text-label {font-size:clamp(10px,2.6vw,15px) !important;}
 }
 
 html body app-stazioni-meteo-panel :is(.mc-summary-eyebrow,.mc-summary-label) {color:#f6fbff !important;font-weight:700 !important;}

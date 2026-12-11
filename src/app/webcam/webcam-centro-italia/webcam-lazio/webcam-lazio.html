@@ -9,14 +9,16 @@
   </app-webcam-dashboard>
 
   <!-- HLS: il dashboard condiviso gestisce immagini e Windy, non playlist m3u8. -->
-  <section class="lazio-live" *ngIf="!provincia || provincia === 'VT'">
-    <h2>Streaming live · Provincia di Viterbo</h2>
-    <webcam
-      [luogo]="'CIVITA DI BAGNOREGIO (VT)'"
-      [altitudine]="'443'"
-      [urlSite]="'vedetta.org'"
-      [urlWebcam]="'https://5e0add8153fcd.streamlock.net:1936/vedetta/civita-bagnoregio.stream/playlist.m3u8'"
-      [tipo]="'hls'">
-    </webcam>
-  </section>
+  @if (!provincia || provincia === 'VT') {
+    <section class="lazio-live">
+      <h2>Streaming live · Provincia di Viterbo</h2>
+      <webcam
+        [luogo]="'CIVITA DI BAGNOREGIO (VT)'"
+        [altitudine]="'443'"
+        [urlSite]="'vedetta.org'"
+        [urlWebcam]="'https://5e0add8153fcd.streamlock.net:1936/vedetta/civita-bagnoregio.stream/playlist.m3u8'"
+        [tipo]="'hls'">
+      </webcam>
+    </section>
+  }
 </div>

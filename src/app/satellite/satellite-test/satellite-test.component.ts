@@ -1,13 +1,15 @@
-import {Component, ElementRef, OnInit} from '@angular/core';
+import {Component, ElementRef, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Router} from '@angular/router';
 import {ViewportScroller} from '@angular/common';
 import {SEOService} from '../../service/seoservice.service';
 import {UtiliyService} from '../../service/utiliy.service';
 
 @Component({
-  selector: 'satellite-test',
-  templateUrl: './satellite-test.component.html',
-  styleUrls: ['./satellite-test.component.css']
+    selector: 'satellite-test',
+    templateUrl: './satellite-test.component.html',
+    styleUrls: ['./satellite-test.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class SatelliteTestComponent implements OnInit {
 

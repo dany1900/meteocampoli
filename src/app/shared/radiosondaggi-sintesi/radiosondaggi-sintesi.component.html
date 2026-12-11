@@ -1,7 +1,7 @@
 <details class="rsq-shell rsq-expandable" aria-label="Temperature osservate in quota">
   <summary class="rsq-header">
     <div class="rsq-heading">
-<!--      <span class="rsq-extra">APPROFONDIMENTO METEO</span>-->
+      <!--      <span class="rsq-extra">APPROFONDIMENTO METEO</span>-->
       <h2>ATMOSFERA IN QUOTA</h2>
       <p>Radiosondaggi · 850 e 500 hPa · Zero termico</p>
     </div>
@@ -32,86 +32,111 @@
     </span>
   </summary>
 
-  <p *ngIf="modalitaDemo" class="rsq-demo" role="status">
-    TEST LOCALE · Valori simulati, non osservazioni reali.
-  </p>
+  @if (modalitaDemo) {
+    <p class="rsq-demo" role="status">
+      TEST LOCALE · Valori simulati, non osservazioni reali.
+    </p>
+  }
 
-  <div *ngIf="caricamento" class="rsq-loading" role="status" aria-label="Caricamento radiosondaggi">
-    <span class="rsq-spinner"></span>
-  </div>
+  @if (caricamento) {
+    <div class="rsq-loading" role="status" aria-label="Caricamento radiosondaggi">
+      <span class="rsq-spinner"></span>
+    </div>
+  }
 
-  <p *ngIf="errore" class="rsq-note" role="status">
-    Aggiornamento non disponibile. Dati non mostrati fino al prossimo tentativo.
-  </p>
+  @if (errore) {
+    <p class="rsq-note" role="status">
+      Aggiornamento non disponibile. Dati non mostrati fino al prossimo tentativo.
+    </p>
+  }
 
-  <div *ngIf="!caricamento && ordinate.length" class="rsq-grid" [class.rsq-grid-single]="ordinate.length === 1"
-       [class.rsq-grid-pair]="ordinate.length === 2">
-    <article *ngFor="let s of ordinate; trackBy: trackId" class="rsq-card" [class.rsq-stale]="s.obsoleto">
-      <div class="rsq-card-head">
-        <div class="rsq-name-space">
-          <h3 [title]="s.nome" [style.--nome-em]="larghezzaNome(s.nome)">
-            {{ s.nome }}
-          </h3>
-        </div>
-        <span class="rsq-region" *ngIf="regioneStazione(s)">{{ regioneStazione(s) }}</span>
-      </div>
-
-      <div class="rsq-reference" *ngIf="riferimento(s) as rif" [title]="rif.descrizione">
-        <strong *ngIf="rif.data !== null; else senzaOra">{{ orarioItaliano(rif.data) }}</strong>
-        <ng-template #senzaOra><strong>Orario N/D</strong></ng-template>
-      </div>
-
-      <div class="rsq-measurements">
-        <div class="rsq-levels">
-          <div class="rsq-level rsq-850">
-            <span class="rsq-pressure">850 hPa</span>
-            <strong
-              [class.rsq-temp-positive]="isPositiveTemp(s.p850)"
-              [class.rsq-temp-negative]="!isPositiveTemp(s.p850)">
-              {{ temperatura(s.p850) }}<small *ngIf="s.p850">°C</small>
-            </strong>
-            <span class="rsq-height">{{ s.p850?.quota != null ? (s.p850?.quota) + ' m' : 'Quota N/D' }}</span>
+  @if (!caricamento && ordinate.length) {
+    <div class="rsq-grid" [class.rsq-grid-single]="ordinate.length === 1"
+      [class.rsq-grid-pair]="ordinate.length === 2">
+      @for (s of ordinate; track trackId($index, s)) {
+        <article class="rsq-card" [class.rsq-stale]="s.obsoleto">
+          <div class="rsq-card-head">
+            <div class="rsq-name-space">
+              <h3 [title]="s.nome" [style.--nome-em]="larghezzaNome(s.nome)">
+                {{ s.nome }}
+              </h3>
+            </div>
+            @if (regioneStazione(s)) {
+              <span class="rsq-region">{{ regioneStazione(s) }}</span>
+            }
           </div>
-
-          <div class="rsq-level rsq-500">
-            <span class="rsq-pressure">500 hPa</span>
-            <strong
-              [class.rsq-temp-positive]="isPositiveTemp(s.p500)"
-              [class.rsq-temp-negative]="!isPositiveTemp(s.p500)">
-              {{ temperatura(s.p500) }}<small *ngIf="s.p500">°C</small>
+          @if (riferimento(s); as rif) {
+            <div class="rsq-reference" [title]="rif.descrizione">
+              @if (rif.data !== null) {
+                <strong>{{ orarioItaliano(rif.data) }}</strong>
+              } @else {
+                <strong>Orario N/D</strong>
+              }
+            </div>
+          }
+          <div class="rsq-measurements">
+            <div class="rsq-levels">
+              <div class="rsq-level rsq-850">
+                <span class="rsq-pressure">850 hPa</span>
+                <strong
+                  [class.rsq-temp-positive]="isPositiveTemp(s.p850)"
+                  [class.rsq-temp-negative]="!isPositiveTemp(s.p850)">
+                  {{ temperatura(s.p850) }}@if (s.p850) {
+                  <small>°C</small>
+                }
+              </strong>
+              <span class="rsq-height">{{ s.p850?.quota != null ? (s.p850?.quota) + ' m' : 'Quota N/D' }}</span>
+            </div>
+            <div class="rsq-level rsq-500">
+              <span class="rsq-pressure">500 hPa</span>
+              <strong
+                [class.rsq-temp-positive]="isPositiveTemp(s.p500)"
+                [class.rsq-temp-negative]="!isPositiveTemp(s.p500)">
+                {{ temperatura(s.p500) }}@if (s.p500) {
+                <small>°C</small>
+              }
             </strong>
             <span class="rsq-height">{{ s.p500?.quota != null ? (s.p500?.quota) + ' m' : 'Quota N/D' }}</span>
           </div>
         </div>
-
         <div class="rsq-zero">
           <span class="rsq-zero-label">Zero termico</span>
           <strong class="rsq-zero-value">{{ zeroTermico(s) }}</strong>
         </div>
-
       </div>
-
-      <div class="rsq-meta" *ngIf="!modalitaDemo && s.dataUtc; else assente">
-<!--        <span>{{ s.pressioneStimata ? "≈ " : "" }}{{ s.fonte }} · {{ s.tipoRiferimento }}</span>-->
-        <!-- <span *ngIf="s.zeroTermicoFonte">Zero termico: {{ s.zeroTermicoFonte }}</span> -->
-        <span class="rsq-age" *ngIf="s.obsoleto">Dato precedente (&gt;18h)</span>
-      </div>
-
-      <ng-template #assente>
-        <div class="rsq-meta" *ngIf="!modalitaDemo">Lancio non disponibile</div>
-      </ng-template>
+      @if (!modalitaDemo && s.dataUtc) {
+        <div class="rsq-meta">
+          <!--        <span>{{ s.pressioneStimata ? "≈ " : "" }}{{ s.fonte }} · {{ s.tipoRiferimento }}</span>-->
+          <!-- <span *ngIf="s.zeroTermicoFonte">Zero termico: {{ s.zeroTermicoFonte }}</span> -->
+          @if (s.obsoleto) {
+            <span class="rsq-age">Dato precedente (&gt;18h)</span>
+          }
+        </div>
+      } @else {
+        @if (!modalitaDemo) {
+          <div class="rsq-meta">Lancio non disponibile</div>
+        }
+      }
     </article>
-  </div>
+  }
+</div>
+}
 
-  <p class="rsq-note" *ngIf="!caricamento && !ordinate.length && !errore">
+@if (!caricamento && !ordinate.length && !errore) {
+  <p class="rsq-note">
     In attesa della prima acquisizione.
   </p>
+}
 
-  <p class="rsq-note" *ngIf="!caricamento && ordinate.length && usaRiferimentiEsterni">
+@if (!caricamento && ordinate.length && usaRiferimentiEsterni) {
+  <p class="rsq-note">
     Radiosondaggi di riferimento delle aree vicine; non sono lanci effettuati nella regione selezionata.
   </p>
+}
 
-  <footer class="rsq-footer" *ngIf="!modalitaDemo">
-    Profili osservativi o pressione trasmessa; nessuna ricostruzione da modelli · indipendenti dal filtro temporale delle stazioni al suolo.
+@if (!modalitaDemo) {
+  <footer class="rsq-footer">
+    Archivi osservativi: ciclo nominale. SondeHub: media passaggi se disponibile; pressione trasmessa o ricostruita su riferimento documentato. Dati indipendenti dal filtro temporale al suolo.
   </footer>
+}
 </details>

@@ -1,11 +1,13 @@
-import {Component, ElementRef, OnInit} from '@angular/core';
+import {Component, ElementRef, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Router} from '@angular/router';
 import {UtiliyService} from '../../service/utiliy.service';
 
 @Component({
-  selector: 'tab-info',
-  templateUrl: './tab-info.component.html',
-  styleUrls: ['./tab-info.component.css']
+    selector: 'tab-info',
+    templateUrl: './tab-info.component.html',
+    styleUrls: ['./tab-info.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TabInfoComponent implements OnInit {
 

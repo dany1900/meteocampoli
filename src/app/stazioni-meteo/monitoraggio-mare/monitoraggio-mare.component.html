@@ -11,49 +11,80 @@
     </nav>
     <div class="mm-toolbar"><button type="button" (click)="aggiorna()" [disabled]="caricamento">{{ caricamento ? 'Aggiornamento…' : '⟳ Aggiorna dati' }}</button></div>
   </div>
-  <div class="mm-loading" *ngIf="caricamento" role="status"><span></span> Lettura delle osservazioni marine…</div>
-  <div class="mm-warning" *ngIf="errore" role="alert">{{ errore }}</div>
-  <div class="mm-warning" *ngIf="!caricamento && mancanti.length">Cache non ancora disponibile: {{ mancanti.join(', ') }}.</div>
-  <section class="mm-section" *ngFor="let sezione of sezioni" [id]="'mm-'+sezione.id">
-    <h2 class="mc-section-title">{{ sezione.titolo }}</h2><p class="mm-description">{{ sezione.descrizione }}</p>
-    <p class="mm-empty" *ngIf="!perTipo(sezione.id).length && !caricamento">Nessuna osservazione disponibile.</p>
-    <div class="mm-stations" [class.mm-single]="perTipo(sezione.id).length === 1">
-      <article class="mm-station" *ngFor="let s of perTipo(sezione.id); trackBy: trackStazione">
-        <header><h3 class="mc-content-title">{{ s.nome }}</h3><span class="mm-state" [class.mm-old]="!recente(ultimaSezione(s,sezione.id))">{{ recente(ultimaSezione(s,sezione.id)) ? 'Recente' : 'Dato precedente' }}</span></header>
-        <div class="mm-time"><span>Ultima osservazione disponibile · Italia</span><strong>{{ data(ultimaSezione(s,sezione.id)) }}</strong></div>
-        <div class="mm-metrics">
-          <div class="mm-metric" *ngFor="let p of misure(s,sezione.id)" [ngClass]="'mm-'+p.colore" [class.mm-anomalia]="!!s.valori[p.key].avviso" [class.mm-old-measure]="!recente(s.valori[p.key].dataUtc)">
-            <span>{{ p.nome }}</span><strong [class.mm-negative]="p.key === 'aria' && s.valori[p.key].valore < 0">{{ valore(s.valori[p.key].valore,p) }}</strong><small>{{ data(s.valori[p.key].dataUtc) }}</small>
-            <small class="mm-quality" *ngIf="s.valori[p.key].avviso">{{ s.valori[p.key].avviso }}</small>
-            <small *ngIf="p.key === 'acqua' && s.profonditaAcquaM != null">Profondità: {{ s.profonditaAcquaM }} m</small>
-          </div>
-        </div>
-        <footer><span>Fonte: MeteoHub · {{ s.rete | uppercase }}</span><a [href]="'https://www.openstreetmap.org/?mlat='+s.lat+'&mlon='+s.lon+'#map=12/'+s.lat+'/'+s.lon" target="_blank" rel="noopener noreferrer">Posizione ↗</a></footer>
-        <button type="button" class="mm-history-button" (click)="mostraGrafico(s.id)" >Seleziona per il grafico</button>
-      </article>
-    </div>
-  </section>
+  @if (caricamento) {
+    <div class="mm-loading" role="status"><span></span> Lettura delle osservazioni marine…</div>
+  }
+  @if (errore) {
+    <div class="mm-warning" role="alert">{{ errore }}</div>
+  }
+  @if (!caricamento && mancanti.length) {
+    <div class="mm-warning">Cache non ancora disponibile: {{ mancanti.join(', ') }}.</div>
+  }
+  @for (sezione of sezioni; track sezione) {
+    <section class="mm-section" [id]="'mm-'+sezione.id">
+      <h2 class="mc-section-title">{{ sezione.titolo }}</h2><p class="mm-description">{{ sezione.descrizione }}</p>
+      @if (!perTipo(sezione.id).length && !caricamento) {
+        <p class="mm-empty">Nessuna osservazione disponibile.</p>
+      }
+      <div class="mm-stations" [class.mm-single]="perTipo(sezione.id).length === 1">
+        @for (s of perTipo(sezione.id); track trackStazione($index, s)) {
+          <article class="mm-station">
+            <header><h3 class="mc-content-title">{{ s.nome }}</h3><span class="mm-state" [class.mm-old]="!recente(ultimaSezione(s,sezione.id))">{{ recente(ultimaSezione(s,sezione.id)) ? 'Recente' : 'Dato precedente' }}</span></header>
+            <div class="mm-time"><span>Ultima osservazione disponibile · Italia</span><strong>{{ data(ultimaSezione(s,sezione.id)) }}</strong></div>
+            <div class="mm-metrics">
+              @for (p of misure(s,sezione.id); track p) {
+                <div class="mm-metric" [ngClass]="'mm-'+p.colore" [class.mm-anomalia]="!!s.valori[p.key].avviso" [class.mm-old-measure]="!recente(s.valori[p.key].dataUtc)">
+                  <span>{{ p.nome }}</span><strong [class.mm-negative]="p.key === 'aria' && s.valori[p.key].valore < 0">{{ valore(s.valori[p.key].valore,p) }}</strong><small>{{ data(s.valori[p.key].dataUtc) }}</small>
+                  @if (s.valori[p.key].avviso) {
+                    <small class="mm-quality">{{ s.valori[p.key].avviso }}</small>
+                  }
+                  @if (p.key === 'acqua' && s.profonditaAcquaM != null) {
+                    <small>Profondità: {{ s.profonditaAcquaM }} m</small>
+                  }
+                </div>
+              }
+            </div>
+            <footer><span>Fonte: MeteoHub · {{ s.rete | uppercase }}</span><a [href]="'https://www.openstreetmap.org/?mlat='+s.lat+'&mlon='+s.lon+'#map=12/'+s.lat+'/'+s.lon" target="_blank" rel="noopener noreferrer">Posizione ↗</a></footer>
+            <button type="button" class="mm-history-button" (click)="mostraGrafico(s.id)" >Seleziona per il grafico</button>
+          </article>
+        }
+      </div>
+    </section>
+  }
   <section class="mm-section" id="mm-storico">
     <h2>05 · GRAFICI STORICI</h2><p class="mm-description">Misure disponibili nelle ultime 24 o 48 ore. Nessun dato inventato nei periodi mancanti.</p>
     <div class="mm-controls">
-      <label>Postazione<select [value]="stazioneId" (change)="cambiaStazione($any($event.target).value)"><option *ngFor="let s of stazioni" [value]="s.id">{{ s.nome }}</option></select></label>
-      <label>Parametro<select [value]="parametro" (change)="parametro=$any($event.target).value"><option *ngFor="let p of opzioniParametri" [value]="p.key">{{ p.nome }}</option></select></label>
+      <label>Postazione<select [value]="stazioneId" (change)="cambiaStazione($any($event.target).value)">@for (s of stazioni; track s) {
+        <option [value]="s.id">{{ s.nome }}</option>
+      }</select></label>
+      <label>Parametro<select [value]="parametro" (change)="parametro=$any($event.target).value">@for (p of opzioniParametri; track p) {
+        <option [value]="p.key">{{ p.nome }}</option>
+      }</select></label>
       <label>Periodo<select [value]="ore" (change)="ore=+$any($event.target).value"><option [value]="24">Ultime 24 ore</option><option [value]="48">Ultime 48 ore</option></select></label>
     </div>
-    <div class="mm-chart" *ngIf="punti.length; else nessunGrafico">
-      <h3>{{ selezionata?.nome }} · {{ parametroAttivo?.nome }}</h3>
-      <div class="mm-chart-scroll">
-        <svg viewBox="0 0 800 295" role="img" [attr.aria-label]="'Grafico ' + (parametroAttivo?.nome || '')">
-          <g *ngFor="let a of tacche"><line x1="62" x2="768" [attr.y1]="a.y" [attr.y2]="a.y" class="mm-gridline"/><text x="52" [attr.y]="a.y+4" text-anchor="end">{{ a.label }}</text></g>
-          <path [attr.d]="tracciato" class="mm-line"/>
-          <circle *ngFor="let p of grafico" [attr.cx]="p.x" [attr.cy]="p.y" r="2" class="mm-point"><title>{{ dataTimestamp(p.t) }} · {{ p.v }}</title></circle>
-          <text *ngFor="let t of tempi; let i=index" [attr.x]="t.x" y="263" [attr.text-anchor]="i===0?'start':i===4?'end':'middle'">{{ t.label }}</text>
-          <text x="415" y="285" text-anchor="middle">Ora italiana · {{ parametroAttivo?.unita }}</text>
-        </svg>
+    @if (punti.length) {
+      <div class="mm-chart">
+        <h3>{{ selezionata?.nome }} · {{ parametroAttivo?.nome }}</h3>
+        <div class="mm-chart-scroll">
+          <svg viewBox="0 0 800 295" role="img" [attr.aria-label]="'Grafico ' + (parametroAttivo?.nome || '')">
+            @for (a of tacche; track a) {
+              <g><line x1="62" x2="768" [attr.y1]="a.y" [attr.y2]="a.y" class="mm-gridline"/><text x="52" [attr.y]="a.y+4" text-anchor="end">{{ a.label }}</text></g>
+            }
+            <path [attr.d]="tracciato" class="mm-line"/>
+            @for (p of grafico; track p) {
+              <circle [attr.cx]="p.x" [attr.cy]="p.y" r="2" class="mm-point"><title>{{ dataTimestamp(p.t) }} · {{ p.v }}</title></circle>
+            }
+            @for (t of tempi; track t; let i = $index) {
+              <text [attr.x]="t.x" y="263" [attr.text-anchor]="i===0?'start':i===4?'end':'middle'">{{ t.label }}</text>
+            }
+            <text x="415" y="285" text-anchor="middle">Ora italiana · {{ parametroAttivo?.unita }}</text>
+          </svg>
+        </div>
+        <p>{{ punti.length }} misure disponibili</p>
       </div>
-      <p>{{ punti.length }} misure disponibili</p>
-    </div>
-    <ng-template #nessunGrafico><p class="mm-empty">Nessuna misura nel periodo selezionato.</p></ng-template>
+    } @else {
+      <p class="mm-empty">Nessuna misura nel periodo selezionato.</p>
+    }
   </section>
   <section class="mm-section mm-sources"><h2>06 · FONTI DEI DATI</h2><a href="https://meteohub.agenziaitaliameteo.it/app/maps/observations" target="_blank" rel="noopener noreferrer">MeteoHub · ItaliaMeteo ↗</a><p>Dataset MAREFE e BOA. Valori osservati, non previsioni. Pioggia e raffica costiera riferite a 15 minuti; temperatura dell’acqua alla quota di misura disponibile. Dati non destinati alla sicurezza della navigazione.</p><strong>METEO CAMPOLI</strong></section>
 </div>

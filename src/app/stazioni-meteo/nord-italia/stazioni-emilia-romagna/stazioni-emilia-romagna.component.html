@@ -32,34 +32,45 @@
   </app-stazioni-meteo-panel>
 
   <app-meteo-loading [loading]="caricamentoStazioni"
-                     rete="Emilia-Romagna · MeteoNetwork e Rete locali"
-                     descrizione="Recupero le osservazioni e preparo le stazioni ordinate e filtrabili.">
+    rete="Emilia-Romagna · MeteoNetwork e Rete locali"
+    descrizione="Recupero le osservazioni e preparo le stazioni ordinate e filtrabili.">
   </app-meteo-loading>
-  <p *ngIf="erroreStazioni" class="mc-status-note mc-errore" role="alert">{{ erroreStazioni }}</p>
-  <p *ngIf="avvisoStazioni" class="mc-status-note" role="status">{{ avvisoStazioni }}</p>
-  <div *ngIf="locale" class="mc-info-note mc-info-note-local" role="status">
-    <span class="mc-info-note-title">Modalità locale</span>
-    In locale vengono richiesti gli snapshot delle reti. I dati potrebbero essere storici.
-  </div>
-  <div *ngIf="!soloRecenti && !locale" class="mc-info-note mc-info-note-warning">
-    <span class="mc-info-note-title">Rilievi storici inclusi</span>
-    Il filtro temporale è disattivato: alcune schede possono mostrare dati datati.
-  </div>
-  <p class="mc-status-note" *ngIf="rispostaRicevuta && !caricamentoStazioni && !stazioniFiltrate.length">
-    Nessuna stazione corrisponde ai filtri selezionati.
-  </p>
+  @if (erroreStazioni) {
+    <p class="mc-status-note mc-errore" role="alert">{{ erroreStazioni }}</p>
+  }
+  @if (avvisoStazioni) {
+    <p class="mc-status-note" role="status">{{ avvisoStazioni }}</p>
+  }
+  @if (locale) {
+    <div class="mc-info-note mc-info-note-local" role="status">
+      <span class="mc-info-note-title">Modalità locale</span>
+      In locale vengono richiesti gli snapshot delle reti. I dati potrebbero essere storici.
+    </div>
+  }
+  @if (!soloRecenti && !locale) {
+    <div class="mc-info-note mc-info-note-warning">
+      <span class="mc-info-note-title">Rilievi storici inclusi</span>
+      Il filtro temporale è disattivato: alcune schede possono mostrare dati datati.
+    </div>
+  }
+  @if (rispostaRicevuta && !caricamentoStazioni && !stazioniFiltrate.length) {
+    <p class="mc-status-note">
+      Nessuna stazione corrisponde ai filtri selezionati.
+    </p>
+  }
   <!-- STICKER, SELETTORE MODALITÀ E PAGINAZIONE CENTRALIZZATI -->
-  <app-sticker-meteo-list
-    *ngIf="stazioniVisibili.length > 0"
-    [stazioni]="stazioniVisibili"
-    [sogliaMinuti]="sogliaMinuti"
-    [totaleStazioni]="stazioniFiltrate.length"
-    [limiteVisualizzazione]="limiteVisualizzazione"
-    [dimensionePagina]="24"
-    [mostraPaginazione]="true"
-    [mostraConteggioPaginazione]="true"
-    (mostraAltre)="mostraAltre()">
-  </app-sticker-meteo-list>
+  @if (stazioniVisibili.length > 0) {
+    <app-sticker-meteo-list
+      [stazioni]="stazioniVisibili"
+      [sogliaMinuti]="sogliaMinuti"
+      [totaleStazioni]="stazioniFiltrate.length"
+      [limiteVisualizzazione]="limiteVisualizzazione"
+      [dimensionePagina]="24"
+      [mostraPaginazione]="true"
+      [mostraConteggioPaginazione]="true"
+      (mostraAltre)="mostraAltre()">
+    </app-sticker-meteo-list>
+  }
   <p class="mc-fonte">
     Fonti: <a href="https://my.meteonetwork.it/" target="_blank" rel="noopener noreferrer">MeteoNetwork</a>
     e reti regionali (locali, SIMNPR, SIMNBO, AGRMET, SPDSRA, URBANE) tramite ItaliaMeteo. Ogni scheda riporta l'orario della rilevazione e la fonte.
@@ -72,16 +83,20 @@
     <h2 class="title-micro-section">Altre stazioni meteo Emilia-Romagna — MeteoNetwork</h2>
     <p>Consulta gli sticker originali MeteoNetwork, suddivisi per località.</p>
   </div>
-  <table border="0" *ngFor="let coppia of stickerStoriciRighe">
-    <tr>
-      <td *ngFor="let codice of coppia">
-        <a [href]="'https://my.meteonetwork.it/station/' + codice"
-           target="_blank" rel="noopener noreferrer">
-          <img class="meteonetwork-sticker" loading="lazy" decoding="async"
+  @for (coppia of stickerStoriciRighe; track coppia) {
+    <table border="0">
+      <tr>
+        @for (codice of coppia; track codice) {
+          <td>
+            <a [href]="'https://my.meteonetwork.it/station/' + codice"
+              target="_blank" rel="noopener noreferrer">
+              <img class="meteonetwork-sticker" loading="lazy" decoding="async"
                [src]="'https://my.meteonetwork.it/station/' + codice + '/sticker-oriz1?v=' + preventCache"
                width="524" height="155" [alt]="'Stazione MeteoNetwork ' + codice">
-        </a>
-      </td>
-    </tr>
-  </table>
-</section>
+              </a>
+            </td>
+          }
+        </tr>
+      </table>
+    }
+  </section>

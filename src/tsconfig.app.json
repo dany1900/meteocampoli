@@ -4,10 +4,14 @@
     "outDir": "../out-tsc/app",
     "skipLibCheck": true,
     "baseUrl": "./",
-    "target": "es2015",
     "module": "esnext",
-    "moduleResolution": "node",
-    "types": []
+    "moduleResolution": "bundler",
+    "types": [
+      "node"
+    ],
+    "strict": false,
+    "ignoreDeprecations": "6.0",
+    "esModuleInterop": true
   },
   "exclude": [
     "test.ts",
@@ -15,9 +19,13 @@
   ],
   "files": [
     "main.ts",
-    "polyfills.ts"
+    "polyfills.ts",
+    "main.server.ts"
   ],
   "include": [
     "**/*.d.ts"
-  ]
+  ],
+  "angularCompilerOptions": {
+    "strictTemplates": false
+  }
 }

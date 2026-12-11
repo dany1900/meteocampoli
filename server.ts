@@ -1,9 +1,9 @@
 
-import 'zone.js/dist/zone-node';
+import 'zone.js/node';
 
-import {ngExpressEngine} from '@nguniversal/express-engine';
+import {CommonEngine} from '@angular/ssr/node';
 
-import * as express from 'express';
+import express from 'express';
 
 import {join} from 'path';
 
@@ -36,12 +36,7 @@ export function app(): express.Express {
   // ANGULAR EXPRESS ENGINE
   // ===================================================
 
-  server.engine(
-    'html',
-    ngExpressEngine({
-      bootstrap: AppServerModule
-    })
-  );
+  const engine = new CommonEngine();
 
   server.set('view engine', 'html');
 
@@ -65,18 +60,14 @@ export function app(): express.Express {
   // ANGULAR UNIVERSAL
   // ===================================================
 
-  server.get('*', (req, res) => {
-
-    res.render(indexHtml, {
-      req,
-      providers: [
-        {
-          provide: APP_BASE_HREF,
-          useValue: req.baseUrl || '/'
-        }
-      ]
-    });
-
+  server.get('*', (req, res, next) => {
+    engine.render({
+      bootstrap: AppServerModule,
+      documentFilePath: join(distFolder, indexHtml),
+      url: req.protocol + '://' + req.get('host') + req.originalUrl,
+      publicPath: distFolder,
+      providers: [{provide: APP_BASE_HREF, useValue: req.baseUrl || '/'}]
+    }).then(html => res.send(html)).catch(next);
   });
 
   return server;

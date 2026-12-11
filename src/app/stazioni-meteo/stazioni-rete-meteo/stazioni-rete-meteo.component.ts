@@ -1,12 +1,14 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {SEOService} from '../../service/seoservice.service';
 import {Router} from '@angular/router';
 import {UtiliyService} from '../../service/utiliy.service';
 
 @Component({
-  selector: 'stazioni-rete-meteo',
-  templateUrl: './stazioni-rete-meteo.component.html',
-  styleUrls: ['./stazioni-rete-meteo.component.css']
+    selector: 'stazioni-rete-meteo',
+    templateUrl: './stazioni-rete-meteo.component.html',
+    styleUrls: ['./stazioni-rete-meteo.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class StazioniReteMeteoComponent implements OnInit {
 

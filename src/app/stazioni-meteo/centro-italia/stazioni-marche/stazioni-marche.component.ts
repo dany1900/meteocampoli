@@ -1,6 +1,7 @@
-import { CommonModule } from '@angular/common';
+import { inject as mcZonelessInject, ChangeDetectorRef as McZonelessCdr } from '@angular/core';
+
 import { SharedModule } from '../../../shared/shared.module';
-import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
@@ -22,13 +23,15 @@ interface RispostaMarche extends StazioniMeteoRisposta { cacheObsoleta?: boolean
 interface Esito { stazioni: StazioneMarche[]; errore: string; messaggio: string; aggiornatoAlle: string | null; cacheObsoleta: boolean; }
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, SharedModule],
-  selector: 'stazioni-marche',
-  templateUrl: './stazioni-marche.component.html',
-  styleUrls: ['./stazioni-marche.component.css']
+    imports: [SharedModule],
+    selector: 'stazioni-marche',
+    templateUrl: './stazioni-marche.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrls: ['./stazioni-marche.component.css']
 })
 export class StazioniMarcheComponent implements OnInit, OnDestroy {
+  private readonly mcZonelessCdr = mcZonelessInject(McZonelessCdr);
+
   private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
 
   imageLoader = true;
@@ -302,6 +305,7 @@ export class StazioniMarcheComponent implements OnInit, OnDestroy {
       mnw: this.caricaFonte(this.urlMeteoNetwork, 'MeteoNetwork')
     }).subscribe({
       next: ({ dpcn, mnw }) => {
+        this.mcZonelessCdr.markForCheck();
         const originali: StazioneMarche[] = [
           ...dpcn.stazioni,
           ...mnw.stazioni
@@ -330,6 +334,7 @@ export class StazioniMarcheComponent implements OnInit, OnDestroy {
         this.caricamentoStazioni = false;
       },
       error: error => {
+        this.mcZonelessCdr.markForCheck();
         console.error('[Stazioni Marche] Errore caricamento', error);
         this.erroreStazioni = 'Impossibile completare il caricamento delle reti.';
         this.rispostaRicevuta = true;

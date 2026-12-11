@@ -1,11 +1,13 @@
-import {Component, ElementRef, OnChanges, OnInit} from '@angular/core';
+import {Component, ElementRef, OnChanges, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Router} from '@angular/router';
 import {UtiliyService} from '../../service/utiliy.service';
 
 @Component({
-  selector: 'tab-articoli',
-  templateUrl: './tab-articoli.component.html',
-  styleUrls: ['./tab-articoli.component.css']
+    selector: 'tab-articoli',
+    templateUrl: './tab-articoli.component.html',
+    styleUrls: ['./tab-articoli.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TabArticoliComponent implements OnInit, OnChanges {
 

@@ -4,18 +4,21 @@ import {
   HostListener,
   OnInit,
   Inject,
-  PLATFORM_ID
+  PLATFORM_ID,
+  DOCUMENT,
+  ChangeDetectionStrategy
 } from '@angular/core';
 
 import {
-  DOCUMENT,
   isPlatformBrowser
 } from '@angular/common';
 
 @Component({
-  selector: 'mc-back-to-top',
-  templateUrl: './back-to-top.component.html',
-  styleUrls: ['./back-to-top.component.css']
+    selector: 'mc-back-to-top',
+    templateUrl: './back-to-top.component.html',
+    styleUrls: ['./back-to-top.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class BackToTopComponent implements OnInit {
 

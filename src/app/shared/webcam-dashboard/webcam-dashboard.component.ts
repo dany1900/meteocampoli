@@ -1,7 +1,8 @@
-import { CommonModule } from '@angular/common';
-import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, Input, Output, EventEmitter, OnInit, TemplateRef, HostListener, AfterViewInit, OnDestroy, ElementRef, NgZone } from '@angular/core';
+import { ChangeDetectorRef as McZonelessCdr } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 export interface WebcamDashboardItem {
@@ -20,13 +21,14 @@ type Contenuto = 'immagini' | 'timelapse';
 type Ordine = 'originale' | 'quota' | 'nome';
 
 @Component({
-  selector: 'app-webcam-dashboard',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './webcam-dashboard.component.html',
-  styleUrls: ['./webcam-dashboard.component.css']
+    selector: 'app-webcam-dashboard',
+    imports: [],
+    templateUrl: './webcam-dashboard.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrls: ['./webcam-dashboard.component.css']
 })
 export class WebcamDashboardComponent implements OnInit, AfterViewInit, OnDestroy {
+  private readonly mcZonelessCdr = mcInject(McZonelessCdr);
   private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
 
   // Compatibilità con le regioni che gestiscono già il filtro nel padre.
@@ -658,6 +660,7 @@ export class WebcamDashboardComponent implements OnInit, AfterViewInit, OnDestro
     this.annullaRetry();
     this.versione = Date.now();
     this.errori = new Set<string>();
+    this.mcZonelessCdr.markForCheck();
   }
 
   errore(webcam: WebcamDashboardItem): void {
@@ -667,15 +670,18 @@ export class WebcamDashboardComponent implements OnInit, AfterViewInit, OnDestro
     const tentativo = this.tentativi.get(id) || 0;
     if (tentativo >= this.ritardiRetry.length || webcam.storica) {
       this.errori.add(id);
+      this.mcZonelessCdr.markForCheck();
       return;
     }
     this.inAttesaRetry.add(id);
+    this.mcZonelessCdr.markForCheck();
     const timer = setTimeout(() => {
       this.timerRetry.delete(id);
       if (this.destroyed) return;
       this.inAttesaRetry.delete(id);
       this.tentativi.set(id, tentativo + 1);
       this.nonceRetry.set(id, `${this.versione}-${tentativo + 1}-${Date.now()}`);
+      this.mcZonelessCdr.markForCheck();
     }, this.ritardiRetry[tentativo]);
     this.timerRetry.set(id, timer);
   }
@@ -686,6 +692,7 @@ export class WebcamDashboardComponent implements OnInit, AfterViewInit, OnDestro
     this.timerRetry.delete(webcam.id);
     this.inAttesaRetry.delete(webcam.id);
     this.errori.delete(webcam.id);
+    this.mcZonelessCdr.markForCheck();
     // Mantiene l'URL riuscito: azzerare il tentativo qui causerebbe un nuovo download.
   }
 

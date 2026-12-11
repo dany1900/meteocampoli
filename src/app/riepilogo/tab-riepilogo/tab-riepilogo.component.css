@@ -1,4 +1,6 @@
-.mat-tab-label{
+
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+:host ::ng-deep .mat-mdc-tab{
   min-width: 150px!important;
   width: 150px!important;
 }

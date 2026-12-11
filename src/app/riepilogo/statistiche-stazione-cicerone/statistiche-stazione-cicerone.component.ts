@@ -1,11 +1,11 @@
+import { inject as mcZonelessInject, ChangeDetectorRef as McZonelessCdr } from '@angular/core';
 import {timeout} from 'rxjs/operators';
-import {Component, OnInit, Renderer2} from '@angular/core';
-import {MatTableDataSource} from '@angular/material/table';
+import {Component, OnInit, Renderer2, ChangeDetectionStrategy} from '@angular/core';
 import {FormBuilder, FormControl} from '@angular/forms';
 import {SEOService} from '../../service/seoservice.service';
 import {Router} from '@angular/router';
 import {UtiliyService} from '../../service/utiliy.service';
-import {HttpClient} from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import {StatisticheStazioneInterface} from './statistiche-stazione.interface';
 import {FileService} from '../../service/file.service';
 import {forkJoin} from 'rxjs';
@@ -13,11 +13,15 @@ import {map} from 'rxjs/operators';
 import {caricaAnnualiMisti} from '../statistiche-annuali.util';
 
 @Component({
-  selector: 'statistiche-stazione-cicerone',
-  templateUrl: './statistiche-stazione-cicerone.component.html',
-  styleUrls: ['./statistiche-stazione-cicerone.component.css']
+    selector: 'statistiche-stazione-cicerone',
+    templateUrl: './statistiche-stazione-cicerone.component.html',
+    styleUrls: ['./statistiche-stazione-cicerone.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class StatisticheStazioneCiceroneComponent implements OnInit {
+  private readonly mcZonelessCdr = mcZonelessInject(McZonelessCdr);
+
 
   // Archivio automatico ItaliaMeteo: mese iniziale nel formato AAAAMM.
   private readonly italiameteoAttivo = true;
@@ -34,8 +38,8 @@ export class StatisticheStazioneCiceroneComponent implements OnInit {
   arrResponseAnno: StatisticheStazioneInterface[] = [];
   displayedColumns: string[] = ['giorno', 'tempMin', 'tempMax', 'tempMedia', 'umidita', 'pioggia'];
   displayedColumnsAnno: string[] = ['anno', 'tempMin', 'tempMax', 'tempMedia', 'pioggia'];
-  dataSource = new MatTableDataSource<StatisticheStazioneInterface>(this.arrResponse);
-  dataSourceAnno = new MatTableDataSource<StatisticheStazioneInterface>(this.arrResponseAnno);
+  dataSource = { data: this.arrResponse };
+  dataSourceAnno = { data: this.arrResponseAnno };
   isVisible = false;
   isVisibleAnno = false;
 
@@ -158,6 +162,7 @@ export class StatisticheStazioneCiceroneComponent implements OnInit {
     } catch {
       this.notaAnnuale = 'Aggiornamento annuale non disponibile. Anni storici conservati.';
     } finally {
+      this.mcZonelessCdr.markForCheck();
       this.imageLoaderAnno = false;
       this.isVisibleAnno = true;
     }
@@ -185,6 +190,7 @@ export class StatisticheStazioneCiceroneComponent implements OnInit {
     const url = `assets/php/italiameteo-statistiche.php?stazione=cicerone&anno=${this.year}&mese=${this.month}&ngsw-bypass=1`;
     this.http.get<any>(url).subscribe({
       next: response => {
+        this.mcZonelessCdr.markForCheck();
         if (richiesta !== this.richiestaMese) { return; }
         const api: any[] = response?.success && Array.isArray(response.giornalieri) ? response.giornalieri : [];
         if (!api.length) { termina(csv); return; }
@@ -214,7 +220,7 @@ export class StatisticheStazioneCiceroneComponent implements OnInit {
         rows.push({giorno:'Mensile', tempMin:agg('tempMin','min'),tempMax:agg('tempMax','max'),tempMedia:agg('tempMedia','avg'),umiditaMin:agg('umiditaMin','min',0),umiditaMax:agg('umiditaMax','max',0),pioggia:rain,pioggiaMese:rain});
         termina(rows);
       },
-      error: () => termina(csv)
+      error: () => { this.mcZonelessCdr.markForCheck(); return termina(csv); }
     });
   }
 
@@ -259,6 +265,7 @@ export class StatisticheStazioneCiceroneComponent implements OnInit {
 
     this.fileService.getCSV(this.csvUrlMese).subscribe({
       next: (csvText) => {
+        this.mcZonelessCdr.markForCheck();
         if (richiesta !== this.richiestaMese) { return; }
         // parse col separatore corretto
         this.csvDataMese = this.fileService.parseCSV(csvText, ';');
@@ -388,6 +395,7 @@ export class StatisticheStazioneCiceroneComponent implements OnInit {
         this.integraArchivioLazio(result, richiesta);
       },
       error: () => {
+        this.mcZonelessCdr.markForCheck();
         this.integraArchivioLazio([], richiesta);
       }
     });

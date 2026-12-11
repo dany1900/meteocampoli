@@ -1,5 +1,5 @@
 
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 export interface MeteoFonte {
 
@@ -18,6 +18,7 @@ export interface MeteoFonte {
 
   templateUrl: './stazioni-meteo-fonti.component.html',
 
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./stazioni-meteo-fonti.component.css']
 })
 export class StazioniMeteoFontiComponent {

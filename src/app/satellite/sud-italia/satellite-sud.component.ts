@@ -1,18 +1,25 @@
-import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { inject as mcPeriodicInject, NgZone as McPeriodicZone, ChangeDetectorRef } from '@angular/core';
+import { mcPeriodicTimer } from '../../service/meteo-periodic';
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { SEOService } from '../../service/seoservice.service';
 import { UtiliyService } from '../../service/utiliy.service';
-import { interval, Subscription } from 'rxjs';
+import { Subscription } from 'rxjs';
 
 type GruppoSatellite = 'satellite' | 'cumulate' | 'radar' | 'temperature';
 
 @Component({
-  selector: 'satellite-sud',
-  templateUrl: './satellite-sud.component.html',
-  styleUrls: ['../satellite.component.css']
+    selector: 'satellite-sud',
+    templateUrl: './satellite-sud.component.html',
+    styleUrls: ['../satellite.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class SatelliteSudComponent implements OnInit, OnDestroy {
+  private readonly mcPeriodicZone = mcPeriodicInject(McPeriodicZone);
+  private readonly mcCdr = mcPeriodicInject(ChangeDetectorRef);
+
   private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
 
   imageLoader = true;
@@ -50,7 +57,7 @@ export class SatelliteSudComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.utilityService.scrollToSpecifyPosition();
     if (this.mcIsBrowser) {
-      this.timer = interval(30000).subscribe(() => this.aggiornaSeNecessario());
+      this.timer = mcPeriodicTimer(this.mcPeriodicZone, 30000, 30000).subscribe(() => this.aggiornaSeNecessario());
     }
   }
 
@@ -80,6 +87,7 @@ export class SatelliteSudComponent implements OnInit, OnDestroy {
   private aggiornaRiferimenti(now: number): void {
     this.preventCache = now;
     this.ultimoAggiornamento = new Date(now);
+    this.mcCdr.markForCheck();
   }
 
   cambiaAggiornamento(event: Event): void {

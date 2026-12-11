@@ -1,13 +1,13 @@
-import { CommonModule } from '@angular/common';
+
 import { WebcamDashboardComponent } from '../../../shared/webcam-dashboard/webcam-dashboard.component';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, WebcamDashboardComponent],
-  selector: 'webcam-nord-est',
-  templateUrl: './webcam-nord-est.component.html',
-  styleUrls: ['./webcam-nord-est.component.css']
+    imports: [WebcamDashboardComponent],
+    selector: 'webcam-nord-est',
+    templateUrl: './webcam-nord-est.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrls: ['./webcam-nord-est.component.css']
 })
 export class WebcamNordEstComponent {
   readonly webcam = [

@@ -3,7 +3,8 @@ import {
   Component,
   Input,
   Output,
-  EventEmitter
+  EventEmitter,
+  ChangeDetectionStrategy
 } from '@angular/core';
 
 export interface MeteoPanelProvincia {
@@ -35,6 +36,7 @@ export interface MeteoPanelConteggio {
 
   templateUrl: './stazioni-meteo-panel.component.html',
 
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: [
     './stazioni-meteo-panel.component.css'
   ]

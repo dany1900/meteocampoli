@@ -37,3 +37,56 @@ testem.log
 # System Files
 .DS_Store
 Thumbs.db
+
+# Meteo Campoli - Angular 22
+/node_modules/
+/dist/
+/.angular/
+/.cache/
+/rilasci/
+/coverage/
+/tmp/
+/out-tsc/
+/backup-*/
+/*.zip
+*.log
+*.backup-*
+*.v96-backup-*
+*.tmp
+*.bak
+
+# Credenziali e cache private
+**/_private/
+**/*-secret.txt
+**/*.pem
+**/*.key
+.env
+.env.*
+!.env.example
+
+# IDE e sistema operativo
+/.idea/
+.DS_Store
+Thumbs.db
+
+# Backup e residui migrazione Angular
+/.idea-backup-*/
+/.mc-angular*-migrations-started
+/package-lock.angular*.backup.json
+/rilascia-meteocampoli-backup-*.ps1
+/htaccess-prerender-v4.5.txt
+/htaccess-prerender-v4.6.txt
+/htaccess-prerender-v4.7.txt
+*.backup.*
+*.backup-*
+
+# Backup e residui migrazione Angular
+/.idea-backup-*/
+/.mc-angular*-migrations-started
+/package-lock.angular*.backup.json
+/rilascia-meteocampoli-backup-*.ps1
+/htaccess-prerender-v4.5.txt
+/htaccess-prerender-v4.6.txt
+/htaccess-prerender-v4.7.txt
+*.backup.*
+*.backup-*

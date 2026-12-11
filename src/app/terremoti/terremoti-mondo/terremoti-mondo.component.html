@@ -27,15 +27,14 @@
 
         <div class="eq-period-selector">
 
-          <button
-            *ngFor="let giorni of periodiRapidi"
-            type="button"
-            [class.active]="periodoSelezionato === giorni"
-            (click)="impostaPeriodo(giorni)">
-
-            {{ giorni === 1 ? '24 ore' : giorni + ' giorni' }}
-
-          </button>
+          @for (giorni of periodiRapidi; track giorni) {
+            <button
+              type="button"
+              [class.active]="periodoSelezionato === giorni"
+              (click)="impostaPeriodo(giorni)">
+              {{ giorni === 1 ? '24 ore' : giorni + ' giorni' }}
+            </button>
+          }
 
         </div>
 
@@ -163,14 +162,13 @@
 
         </div>
 
-        <div
-          *ngIf="errore"
-          class="eq-search-error"
-          role="alert">
-
-          {{ errore }}
-
-        </div>
+        @if (errore) {
+          <div
+            class="eq-search-error"
+            role="alert">
+            {{ errore }}
+          </div>
+        }
 
       </div>
 
@@ -196,15 +194,14 @@
 
       </div>
 
-      <div
-        class="eq-results-count"
-        *ngIf="filtroTestuale">
-
-        <span>Eventi filtrati</span>
-
-        <strong>{{ totaleFiltrato }}</strong>
-
-      </div>
+      @if (filtroTestuale) {
+        <div
+          class="eq-results-count"
+          >
+          <span>Eventi filtrati</span>
+          <strong>{{ totaleFiltrato }}</strong>
+        </div>
+      }
 
       <div class="eq-results-source">
 
@@ -216,16 +213,15 @@
 
     </div>
 
-    <div *ngIf="caricamento" class="eq-loading-panel">
-
-      <mat-spinner
-        mode="indeterminate"
-        [diameter]="45">
-      </mat-spinner>
-
-      <span>Caricamento eventi sismici...</span>
-
-    </div>
+    @if (caricamento) {
+      <div class="eq-loading-panel">
+        <mat-spinner
+          mode="indeterminate"
+          [diameter]="45">
+        </mat-spinner>
+        <span>Caricamento eventi sismici...</span>
+      </div>
+    }
 
     <div class="eq-table-panel" [hidden]="caricamento">
 
@@ -248,16 +244,15 @@
             aria-label="Filtra terremoti"
             #input>
 
-          <button
-            *ngIf="input.value"
-            class="filter-clear"
-            type="button"
-            aria-label="Cancella filtro"
-            (click)="clearFilter(input)">
-
-            ×
-
-          </button>
+          @if (input.value) {
+            <button
+              class="filter-clear"
+              type="button"
+              aria-label="Cancella filtro"
+              (click)="clearFilter(input)">
+              ×
+            </button>
+          }
 
         </div>
 
@@ -412,13 +407,12 @@
 
         </table>
 
-        <div
-          *ngIf="ricercaEffettuata && totaleFiltrato === 0"
-          class="eq-empty-results">
-
-          Nessun terremoto corrisponde ai filtri selezionati.
-
-        </div>
+        @if (ricercaEffettuata && totaleFiltrato === 0) {
+          <div
+            class="eq-empty-results">
+            Nessun terremoto corrisponde ai filtri selezionati.
+          </div>
+        }
 
       </div>
 
@@ -434,7 +428,9 @@
           <label class="eq-native-size">
             <span>Eventi per pagina</span>
             <select [value]="pageSize" (change)="cambiaDimensionePagina($any($event.target).value)" aria-label="Eventi per pagina">
-              <option *ngFor="let dimensione of [10, 20, 40, 100]" [value]="dimensione">{{ dimensione }}</option>
+              @for (dimensione of [10, 20, 40, 100]; track dimensione) {
+                <option [value]="dimensione">{{ dimensione }}</option>
+              }
             </select>
           </label>
           <div class="eq-native-navigation">
@@ -449,8 +445,8 @@
         </div>
         <!-- Paginatore interno: conserva la pipeline Material di filtro e ordinamento. -->
         <mat-paginator hidden class="eq-internal-paginator"
-                       [pageSize]="pageSize" [pageIndex]="currentPage"
-                       [hidePageSize]="true" (page)="handlePage($event)">
+          [pageSize]="pageSize" [pageIndex]="currentPage"
+          [hidePageSize]="true" (page)="handlePage($event)">
         </mat-paginator>
 
       </div>

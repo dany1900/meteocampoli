@@ -1,11 +1,13 @@
-import {Component, ElementRef, Input, OnInit} from '@angular/core';
+import {Component, ElementRef, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Router} from '@angular/router';
 import {UtiliyService} from '../../service/utiliy.service';
 
 @Component({
-  selector: 'tab-sud-stazioni',
-  templateUrl: './tab-sud-stazioni.component.html',
-  styleUrls: ['./tab-sud-stazioni.component.css']
+    selector: 'tab-sud-stazioni',
+    templateUrl: './tab-sud-stazioni.component.html',
+    styleUrls: ['./tab-sud-stazioni.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TabSudStazioniComponent implements OnInit {
 

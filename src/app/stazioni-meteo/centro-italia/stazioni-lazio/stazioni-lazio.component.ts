@@ -1,6 +1,7 @@
-import { CommonModule } from '@angular/common';
+import { inject as mcZonelessInject, ChangeDetectorRef as McZonelessCdr } from '@angular/core';
+
 import { SharedModule } from '../../../shared/shared.module';
-import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
@@ -72,13 +73,15 @@ interface EsitoFonteLazio {
 }
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, SharedModule],
-  selector: 'stazioni-lazio',
-  templateUrl: './stazioni-lazio.component.html',
-  styleUrls: ['./stazioni-lazio.component.css']
+    imports: [SharedModule],
+    selector: 'stazioni-lazio',
+    templateUrl: './stazioni-lazio.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrls: ['./stazioni-lazio.component.css']
 })
 export class StazioniLazioComponent implements OnInit, OnDestroy {
+  private readonly mcZonelessCdr = mcZonelessInject(McZonelessCdr);
+
 
   private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
 
@@ -757,6 +760,7 @@ export class StazioniLazioComponent implements OnInit, OnDestroy {
       ecowitt: caricaStazioniEcowitt(this.http)
     }).subscribe({
       next: ({ meteoLazio, meteonetwork, dpcnLazio, ecowitt }) => {
+        this.mcZonelessCdr.markForCheck();
         const originali: StazioneLazio[] = [
           ...meteoLazio.stazioni,
           ...meteonetwork.stazioni,
@@ -786,6 +790,7 @@ export class StazioniLazioComponent implements OnInit, OnDestroy {
         this.caricamentoStazioni = false;
       },
       error: error => {
+        this.mcZonelessCdr.markForCheck();
         console.error('[Stazioni Lazio] Errore caricamento', error);
         this.erroreStazioni = 'Impossibile completare il caricamento delle reti.';
         this.rispostaRicevuta = true;

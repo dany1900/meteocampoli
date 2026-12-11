@@ -1,9 +1,11 @@
-import {Component, Input} from '@angular/core';
+import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
 
 @Component({
-  selector: 'articoli',
-  templateUrl: './articoli.component.html',
-  styleUrls: ['./articoli.component.css']
+    selector: 'articoli',
+    templateUrl: './articoli.component.html',
+    styleUrls: ['./articoli.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ArticoliComponent {
 

@@ -1,12 +1,14 @@
-import {Component, ElementRef, OnInit} from '@angular/core';
+import {Component, ElementRef, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {SEOService} from '../../../service/seoservice.service';
 import {Router} from '@angular/router';
 import {ViewportScroller} from '@angular/common';
 
 @Component({
-  selector: 'webcam-montagna',
-  templateUrl: './webcam-montagna.component.html',
-  styleUrls: ['./webcam-montagna.component.css']
+    selector: 'webcam-montagna',
+    templateUrl: './webcam-montagna.component.html',
+    styleUrls: ['./webcam-montagna.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class WebcamMontagnaComponent implements OnInit {
 

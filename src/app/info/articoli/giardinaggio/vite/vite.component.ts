@@ -1,12 +1,16 @@
-import {Component, ElementRef, OnChanges, OnInit} from '@angular/core';
+import {ArticleRouteThemeComponent} from '../../../../shared/meteo-ui/route-themes/article-route-theme.component';
+import {Component, ElementRef, OnChanges, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Router} from '@angular/router';
 import {ViewportScroller} from '@angular/common';
 import {UtiliyService} from '../../../../service/utiliy.service';
 
 @Component({
-  selector: 'vite',
-  templateUrl: './vite.component.html',
-  styleUrls: ['./vite.component.css']
+    selector: 'vite',
+    templateUrl: './vite.component.html',
+    styleUrls: ['./vite.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: true,
+    imports: [ArticleRouteThemeComponent]
 })
 export class ViteComponent implements OnInit, OnChanges {
 

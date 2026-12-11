@@ -1,9 +1,12 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 
 @Component({
-  selector: 'shinystat',
-  templateUrl: './shinystat.component.html',
-  styleUrls: ['./shinystat.component.css']
+    host: { ngSkipHydration: 'true' },
+    selector: 'shinystat',
+    templateUrl: './shinystat.component.html',
+    styleUrls: ['./shinystat.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ShinystatComponent implements OnInit {
 

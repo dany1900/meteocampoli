@@ -1,8 +1,11 @@
-import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { inject as mcZonelessInject, ChangeDetectorRef as McZonelessCdr } from '@angular/core';
+import { inject as mcPeriodicInject, NgZone as McPeriodicZone } from '@angular/core';
+import { mcPeriodicTimer } from '../../service/meteo-periodic';
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Subject, forkJoin, of, timer } from 'rxjs';
+import { Subject, forkJoin, of } from 'rxjs';
 import { catchError, takeUntil } from 'rxjs/operators';
 
 import { SEOService } from '../../service/seoservice.service';
@@ -84,11 +87,17 @@ interface Polline {
 }
 
 @Component({
-  selector: 'app-qualita-aria',
-  templateUrl: './qualita-aria.component.html',
-  styleUrls: ['./qualita-aria.component.css']
+    selector: 'app-qualita-aria',
+    templateUrl: './qualita-aria.component.html',
+    styleUrls: ['./qualita-aria.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class QualitaAriaComponent implements OnInit, OnDestroy {
+  private readonly mcZonelessCdr = mcZonelessInject(McZonelessCdr);
+
+  private readonly mcPeriodicZone = mcPeriodicInject(McPeriodicZone);
+
 
   private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
 
@@ -302,9 +311,9 @@ export class QualitaAriaComponent implements OnInit, OnDestroy {
     this.utilityService.scrollToSpecifyPosition();
 
     // Prima lettura immediata e aggiornamento ogni 15 minuti.
-    timer(0, this.intervalloAggiornamento)
+    mcPeriodicTimer(this.mcPeriodicZone, 0, this.intervalloAggiornamento)
       .pipe(takeUntil(this.destroy$))
-      .subscribe(() => this.caricaDati());
+      .subscribe(() => { this.mcZonelessCdr.markForCheck(); this.caricaDati(); });
   }
 
   ngOnDestroy(): void {
@@ -383,6 +392,7 @@ export class QualitaAriaComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: risposte => {
+        this.mcZonelessCdr.markForCheck();
           let riuscite = 0;
 
           risposte.forEach((risposta, indice) => {
@@ -436,6 +446,7 @@ export class QualitaAriaComponent implements OnInit, OnDestroy {
         },
 
         error: error => {
+        this.mcZonelessCdr.markForCheck();
           console.error('Errore aggiornamento aria:', error);
 
           this.caricamento = false;

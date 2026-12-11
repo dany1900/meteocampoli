@@ -60,7 +60,7 @@
       </satellite>
       <footer class="mc-sat-footer mc-panel-secondary">Fonte: Meteociel</footer>
     </article>
-    <ng-container *ngIf="!isHttps">
+    @if (!isHttps) {
       <article class="mc-sat-card mc-panel">
         <satellite
           [titleImgRadar]="'Radar Fulminazioni Centro Italia'"
@@ -70,7 +70,7 @@
         </satellite>
         <footer class="mc-sat-footer mc-panel-secondary">Fonte: CETEMPS</footer>
       </article>
-    </ng-container>
+    }
   </section>
 
   <section class="mc-sat-section mc-panel" id="mc-sat-cumulate">
@@ -93,18 +93,16 @@
       </satellite>
       <footer class="mc-sat-footer mc-panel-secondary">Fonte: MeteoNetwork</footer>
     </article>
-    <ng-container *ngIf="!isHttps">
+    @if (!isHttps) {
       <article class="mc-sat-card mc-panel">
         <h3 class="mc-sat-card-title mc-content-title">Radar Precipitazioni Ultime 3 Ore - Zoom</h3>
         <iframe loading="lazy" class="radar mc-sat-interactive"
-                src="../../../assets/php/radar_zoom_3.html" title="Radar Precipitazioni Ultime 3 Ore - Zoom" frameborder="0" allowfullscreen></iframe>
-
+        src="../../../assets/php/radar_zoom_3.html" title="Radar Precipitazioni Ultime 3 Ore - Zoom" frameborder="0" allowfullscreen></iframe>
       </article>
       <article class="mc-sat-card mc-panel">
         <h3 class="mc-sat-card-title mc-content-title">Radar Precipitazioni Ultime 6 Ore - Zoom</h3>
         <iframe loading="lazy" class="radar mc-sat-interactive"
-                src="../../../assets/php/radar_zoom_6.html" title="Radar Precipitazioni Ultime 6 Ore - Zoom" frameborder="0" allowfullscreen></iframe>
-
+        src="../../../assets/php/radar_zoom_6.html" title="Radar Precipitazioni Ultime 6 Ore - Zoom" frameborder="0" allowfullscreen></iframe>
       </article>
       <article class="mc-sat-card mc-panel">
         <satellite
@@ -115,7 +113,7 @@
         </satellite>
         <footer class="mc-sat-footer mc-panel-secondary">Fonte: CETEMPS</footer>
       </article>
-    </ng-container>
+    }
   </section>
 
   <section class="mc-sat-section mc-panel" id="mc-sat-radar">
@@ -123,7 +121,7 @@
     <article class="mc-sat-card mc-panel">
       <h3 class="mc-sat-card-title mc-content-title">Radar Precipitazioni Centro Italia</h3>
       <iframe loading="lazy" class="radar-centro-precipitazioni-windy mc-sat-interactive" name="iframe1" id="iframe1"
-              src="https://embed.windy.com/embed2.html?lat=42.75&amp;lon=12.40&amp;zoom=7.5&amp;level=surface&amp;overlay=radar&amp;menu=&amp;message=true&amp;marker=&amp;calendar=&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=42.75&amp;detailLon=12.40&amp;metricWind=&amp;metricTemp=&amp;radarRange=-1" title="Radar Precipitazioni Centro Italia" frameborder="0" allowfullscreen></iframe>
+      src="https://embed.windy.com/embed2.html?lat=42.75&amp;lon=12.40&amp;zoom=7.5&amp;level=surface&amp;overlay=radar&amp;menu=&amp;message=true&amp;marker=&amp;calendar=&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=42.75&amp;detailLon=12.40&amp;metricWind=&amp;metricTemp=&amp;radarRange=-1" title="Radar Precipitazioni Centro Italia" frameborder="0" allowfullscreen></iframe>
       <footer class="mc-sat-footer mc-panel-secondary">Fonte: Windy.com</footer>
     </article>
     <article class="mc-sat-card mc-panel">

@@ -1,6 +1,7 @@
-import { CommonModule } from '@angular/common';
+import { inject as mcZonelessInject, ChangeDetectorRef as McZonelessCdr } from '@angular/core';
+
 import { SharedModule } from '../../../shared/shared.module';
-import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
@@ -74,13 +75,15 @@ interface EsitoFonteMolise {
 }
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, SharedModule],
-  selector: 'stazioni-molise',
-  templateUrl: './stazioni-molise.component.html',
-  styleUrls: ['./stazioni-molise.component.css']
+    imports: [SharedModule],
+    selector: 'stazioni-molise',
+    templateUrl: './stazioni-molise.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrls: ['./stazioni-molise.component.css']
 })
 export class StazioniMoliseComponent implements OnInit, OnDestroy {
+  private readonly mcZonelessCdr = mcZonelessInject(McZonelessCdr);
+
 
   private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
 
@@ -682,6 +685,7 @@ export class StazioniMoliseComponent implements OnInit, OnDestroy {
     // merge emette alla prima risposta, a differenza di forkJoin.
     this.richiesta = merge(richiestaDpcn, richiestaMnw)
       .subscribe(({ rete, esito }) => {
+        this.mcZonelessCdr.markForCheck();
         if (rete === 'dpcn') {
           dpcn = esito;
         } else {

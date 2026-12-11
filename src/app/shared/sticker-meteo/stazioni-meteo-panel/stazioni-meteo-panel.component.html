@@ -5,8 +5,8 @@
 <div class="msp-network-update" role="status">
   <div class="msp-network-update-header">
     <svg class="msp-network-update-icon" viewBox="0 0 24 24" fill="none"
-         stroke="currentColor" stroke-width="2" stroke-linecap="round"
-         stroke-linejoin="round" aria-hidden="true">
+      stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true">
       <path d="M20 7A9 9 0 0 0 4 9"></path>
       <path d="M20 2V7H15"></path>
       <path d="M4 17A9 9 0 0 0 20 15"></path>
@@ -26,49 +26,63 @@
   <label>
     Cerca stazione
     <input type="search" [placeholder]="placeholderRicerca"
-           [value]="ricercaStazione"
-           (input)="ricercaChange.emit($any($event.target).value)">
+      [value]="ricercaStazione"
+      (input)="ricercaChange.emit($any($event.target).value)">
   </label>
-  <label *ngIf="mostraFiltroRegione">
-    Regione
-    <select [value]="regioneSelezionata"
-            (change)="regioneChange.emit($any($event.target).value)">
-      <option value="Tutte" [selected]="regioneSelezionata === 'Tutte'">
-        Tutte le regioni
-        <ng-container *ngIf="totaleRegioni !== null">({{ totaleRegioni }})</ng-container>
-      </option>
-      <option *ngFor="let r of regioniDisponibili; trackBy: trackRegione"
-              [value]="valoreRegione(r)" [selected]="regioneSelezionata === valoreRegione(r)">
-        {{ etichettaRegione(r) }}
-      </option>
-    </select>
-  </label>
-  <label *ngIf="mostraFiltroProvincia">
-    Provincia
-    <select [value]="provinciaSelezionata"
-            (change)="provinciaChange.emit($any($event.target).value)">
-      <option value="Tutte" [selected]="provinciaSelezionata === 'Tutte'">
-        Tutte le province ({{ totaleStazioni }})
-      </option>
-      <option *ngFor="let p of provinceDisponibili; trackBy: trackProvincia"
-              [value]="valoreProvincia(p)" [selected]="provinciaSelezionata === valoreProvincia(p)">
-        {{ p.nome }} ({{ p.numero }})
-      </option>
-    </select>
-  </label>
-  <label *ngIf="mostraFiltroRete">
-    Rete
-    <select [value]="reteSelezionata" (change)="reteChange.emit($any($event.target).value)">
-      <option value="Tutte" [selected]="reteSelezionata === 'Tutte'">Tutte le reti</option>
-      <ng-container *ngFor="let r of retiDisponibili; trackBy: trackOpzione">
-        <option *ngIf="r.valore !== 'Tutte'" [value]="r.valore"
-                [selected]="reteSelezionata === r.valore">{{ r.etichetta }}</option>
-      </ng-container>
-    </select>
-  </label>
+  @if (mostraFiltroRegione) {
+    <label>
+      Regione
+      <select [value]="regioneSelezionata"
+        (change)="regioneChange.emit($any($event.target).value)">
+        <option value="Tutte" [selected]="regioneSelezionata === 'Tutte'">
+          Tutte le regioni
+          @if (totaleRegioni !== null) {
+            ({{ totaleRegioni }})
+          }
+        </option>
+        @for (r of regioniDisponibili; track trackRegione($index, r)) {
+          <option
+            [value]="valoreRegione(r)" [selected]="regioneSelezionata === valoreRegione(r)">
+            {{ etichettaRegione(r) }}
+          </option>
+        }
+      </select>
+    </label>
+  }
+  @if (mostraFiltroProvincia) {
+    <label>
+      Provincia
+      <select [value]="provinciaSelezionata"
+        (change)="provinciaChange.emit($any($event.target).value)">
+        <option value="Tutte" [selected]="provinciaSelezionata === 'Tutte'">
+          Tutte le province ({{ totaleStazioni }})
+        </option>
+        @for (p of provinceDisponibili; track trackProvincia($index, p)) {
+          <option
+            [value]="valoreProvincia(p)" [selected]="provinciaSelezionata === valoreProvincia(p)">
+            {{ p.nome }} ({{ p.numero }})
+          </option>
+        }
+      </select>
+    </label>
+  }
+  @if (mostraFiltroRete) {
+    <label>
+      Rete
+      <select [value]="reteSelezionata" (change)="reteChange.emit($any($event.target).value)">
+        <option value="Tutte" [selected]="reteSelezionata === 'Tutte'">Tutte le reti</option>
+        @for (r of retiDisponibili; track trackOpzione($index, r)) {
+          @if (r.valore !== 'Tutte') {
+            <option [value]="r.valore"
+            [selected]="reteSelezionata === r.valore">{{ r.etichetta }}</option>
+          }
+        }
+      </select>
+    </label>
+  }
   <label class="mc-check">
     <input type="checkbox" [checked]="soloRecenti"
-           (change)="soloRecentiChange.emit($any($event.target).checked)">
+      (change)="soloRecentiChange.emit($any($event.target).checked)">
     Solo rilievi entro {{ sogliaMinuti }} minuti
   </label>
 </div>
@@ -78,39 +92,47 @@
   <label>
     Ordina le stazioni
     <select [value]="ordinamento" (change)="ordinamentoChange.emit($any($event.target).value)">
-      <option *ngFor="let o of ordinamenti; trackBy: trackOpzione"
-              [value]="o.valore" [selected]="ordinamento === o.valore">{{ o.etichetta }}</option>
+      @for (o of ordinamenti; track trackOpzione($index, o)) {
+        <option
+        [value]="o.valore" [selected]="ordinamento === o.valore">{{ o.etichetta }}</option>
+      }
     </select>
   </label>
 </div>
 
 <!-- RIEPILOGO STAZIONI -->
-<div class="mc-summary-panel msp-summary-v63 mc-panel" *ngIf="mostraRiepilogo">
-  <div class="msp-summary-toolbar">
-    <button class="msp-summary-action msp-reset-action" type="button" (click)="resetFiltri.emit()">
-      <span class="msp-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2 6"/><path d="M4 4v7h7"/></svg></span> Azzera filtri
-    </button>
-    <button class="msp-summary-action msp-refresh-action" type="button" [disabled]="caricamento" [class.msp-refresh-busy]="caricamento" (click)="aggiornaDati.emit()">
-      <span class="msp-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7A9 9 0 0 0 4 9"/><path d="M20 2v5h-5"/><path d="M4 17a9 9 0 0 0 16-2"/><path d="M4 22v-5h5"/></svg></span> {{ caricamento ? 'Aggiornamento...' : 'Aggiorna' }}
-    </button>
-  </div>
-  <div class="mc-summary-main">
-    <div class="msp-count-block">
-      <span class="mc-summary-eyebrow mc-panel-title">STAZIONI DISPONIBILI</span>
-      <div class="mc-summary-number">{{ numeroStazioniFiltrate }}</div>
-      <div class="mc-summary-label mc-panel-title">stazioni trovate</div>
-      <div class="mc-summary-subtitle" *ngIf="testoRiepilogo">{{ testoRiepilogo }}</div>
-      <div class="mc-summary-subtitle" *ngIf="!testoRiepilogo">{{ numeroRecenti }} recenti</div>
+@if (mostraRiepilogo) {
+  <div class="mc-summary-panel msp-summary-v63 mc-panel">
+    <div class="msp-summary-toolbar">
+      <button class="msp-summary-action msp-reset-action" type="button" (click)="resetFiltri.emit()">
+        <span class="msp-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2 6"/><path d="M4 4v7h7"/></svg></span> Azzera filtri
+      </button>
+      <button class="msp-summary-action msp-refresh-action" type="button" [disabled]="caricamento" [class.msp-refresh-busy]="caricamento" (click)="aggiornaDati.emit()">
+        <span class="msp-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7A9 9 0 0 0 4 9"/><path d="M20 2v5h-5"/><path d="M4 17a9 9 0 0 0 16-2"/><path d="M4 22v-5h5"/></svg></span> {{ caricamento ? 'Aggiornamento...' : 'Aggiorna' }}
+      </button>
     </div>
-
-    <!-- Mini-chip: usa i valori effettivi della select, mai le abbreviazioni. -->
-    <div class="msp-network-chips" *ngIf="conteggiRete.length" role="group"
-         aria-label="Conteggi e filtri per rete meteorologica">
-      <ng-container *ngIf="mostraFiltroRete; else conteggiStatici">
-        <ng-container *ngFor="let op of retiDisponibili; trackBy: trackOpzione">
-          <ng-container *ngIf="op.valore !== 'Tutte'">
-            <ng-container *ngFor="let r of conteggiRete; trackBy: trackConteggio">
-              <button *ngIf="r.nome === op.valore || r.nome === op.etichetta"
+    <div class="mc-summary-main">
+      <div class="msp-count-block">
+        <span class="mc-summary-eyebrow mc-panel-title">STAZIONI DISPONIBILI</span>
+        <div class="mc-summary-number">{{ numeroStazioniFiltrate }}</div>
+        <div class="mc-summary-label mc-panel-title">stazioni trovate</div>
+        @if (testoRiepilogo) {
+          <div class="mc-summary-subtitle">{{ testoRiepilogo }}</div>
+        }
+        @if (!testoRiepilogo) {
+          <div class="mc-summary-subtitle">{{ numeroRecenti }} recenti</div>
+        }
+      </div>
+      <!-- Mini-chip: usa i valori effettivi della select, mai le abbreviazioni. -->
+      @if (conteggiRete.length) {
+        <div class="msp-network-chips" role="group"
+          aria-label="Conteggi e filtri per rete meteorologica">
+          @if (mostraFiltroRete) {
+            @for (op of retiDisponibili; track trackOpzione($index, op)) {
+              @if (op.valore !== 'Tutte') {
+                @for (r of conteggiRete; track trackConteggio($index, r)) {
+                  @if (r.nome === op.valore || r.nome === op.etichetta) {
+                    <button
                       type="button" class="msp-network-chip"
                       [class.msp-chip-positive]="r.numero > 0 && (reteSelezionata === 'Tutte' || reteSelezionata === op.valore)"
                       [class.msp-chip-selected]="reteSelezionata === op.valore"
@@ -118,48 +140,74 @@
                       [attr.aria-label]="op.etichetta + ': ' + r.numero + ' stazioni. ' + (reteSelezionata === op.valore ? 'Rimuovi filtro' : 'Filtra rete')"
                       [title]="op.etichetta + ': ' + r.numero + ' stazioni'"
                       (click)="reteChange.emit(reteSelezionata === op.valore ? 'Tutte' : op.valore)">
+                      <ng-container *ngTemplateOutlet="chipContenuto; context: {$implicit: r}"></ng-container>
+                    </button>
+                  }
+                }
+              }
+            }
+          } @else {
+            @for (r of conteggiRete; track trackConteggio($index, r)) {
+              <span
+                class="msp-network-chip msp-chip-static"
+                [class.msp-chip-positive]="r.numero > 0" [title]="r.nome + ': ' + r.numero + ' stazioni'">
                 <ng-container *ngTemplateOutlet="chipContenuto; context: {$implicit: r}"></ng-container>
-              </button>
-            </ng-container>
-          </ng-container>
-        </ng-container>
-      </ng-container>
-      <ng-template #conteggiStatici>
-        <span *ngFor="let r of conteggiRete; trackBy: trackConteggio"
-              class="msp-network-chip msp-chip-static"
-              [class.msp-chip-positive]="r.numero > 0" [title]="r.nome + ': ' + r.numero + ' stazioni'">
-          <ng-container *ngTemplateOutlet="chipContenuto; context: {$implicit: r}"></ng-container>
-        </span>
-      </ng-template>
-      <ng-template #chipContenuto let-r>
-        <span class="msp-chip-name" [ngSwitch]="r.nome">
-          <ng-container *ngSwitchCase="'MeteoNetwork'">MeteoNetwork</ng-container>
-          <ng-container *ngSwitchCase="'Protezione Civile'">Prot. Civile</ng-container>
-          <ng-container *ngSwitchCase="'SIR Toscana'">SIR Toscana</ng-container>
-          <ng-container *ngSwitchCase="'Rete regionale Emilia-Romagna'">Emilia-Romagna</ng-container>
-          <ng-container *ngSwitchCase="'TorinoMeteo'">TorinoMeteo</ng-container>
-          <ng-container *ngSwitchCase="'Meteo Abruzzo'">Meteo Abruzzo</ng-container>
-          <ng-container *ngSwitchCase="'Meteo Lazio'">Meteo Lazio</ng-container>
-          <ng-container *ngSwitchDefault>{{ r.nome }}</ng-container>
-        </span>
-        <strong class="msp-chip-count">{{ r.numero }}</strong>
-      </ng-template>
+              </span>
+            }
+          }
+          <ng-template #chipContenuto let-r>
+            <span class="msp-chip-name">
+              @switch (r.nome) {
+                @case ('MeteoNetwork') {
+                  MeteoNetwork
+                }
+                @case ('Protezione Civile') {
+                  Prot. Civile
+                }
+                @case ('SIR Toscana') {
+                  SIR Toscana
+                }
+                @case ('Rete regionale Emilia-Romagna') {
+                  Emilia-Romagna
+                }
+                @case ('TorinoMeteo') {
+                  TorinoMeteo
+                }
+                @case ('Meteo Abruzzo') {
+                  Meteo Abruzzo
+                }
+                @case ('Meteo Lazio') {
+                  Meteo Lazio
+                }
+                @default {
+                  {{ r.nome }}
+                }
+              }
+            </span>
+            <strong class="msp-chip-count">{{ r.numero }}</strong>
+          </ng-template>
+        </div>
+      }
     </div>
-
-
-  </div>
-
-  <div class="mc-summary-info mc-filter-group">
-    <div class="mc-summary-tags">
-      <span class="mc-summary-tag mc-panel-secondary" *ngIf="mostraFiltroRegione"><strong>Regione:</strong> {{ regioneVisualizzata }}</span>
-      <span class="mc-summary-tag mc-panel-secondary" *ngIf="mostraFiltroProvincia"><strong>Provincia:</strong> {{ provinciaVisualizzata }}</span>
-      <span class="mc-summary-tag mc-panel-secondary" *ngIf="mostraFiltroRete || reteFissa"><strong>Rete:</strong> {{ reteTesto }}</span>
-      <span class="mc-summary-tag mc-panel-secondary" *ngIf="soloRecenti"><strong>Rilievi:</strong> ultimi {{ sogliaMinuti }} minuti</span>
-      <span class="mc-summary-tag mc-panel-secondary"><strong>Ordine:</strong> {{ ordinamentoTesto }}</span>
-      <!-- <span class="mc-summary-tag mc-panel-secondary" *ngIf="aggiornamentoTesto"><strong>Ultimo controllo:</strong> {{ aggiornamentoTesto }}</span> -->
+    <div class="mc-summary-info mc-filter-group">
+      <div class="mc-summary-tags">
+        @if (mostraFiltroRegione) {
+          <span class="mc-summary-tag mc-panel-secondary"><strong>Regione:</strong> {{ regioneVisualizzata }}</span>
+        }
+        @if (mostraFiltroProvincia) {
+          <span class="mc-summary-tag mc-panel-secondary"><strong>Provincia:</strong> {{ provinciaVisualizzata }}</span>
+        }
+        @if (mostraFiltroRete || reteFissa) {
+          <span class="mc-summary-tag mc-panel-secondary"><strong>Rete:</strong> {{ reteTesto }}</span>
+        }
+        @if (soloRecenti) {
+          <span class="mc-summary-tag mc-panel-secondary"><strong>Rilievi:</strong> ultimi {{ sogliaMinuti }} minuti</span>
+        }
+        <span class="mc-summary-tag mc-panel-secondary"><strong>Ordine:</strong> {{ ordinamentoTesto }}</span>
+        <!-- <span class="mc-summary-tag mc-panel-secondary" *ngIf="aggiornamentoTesto"><strong>Ultimo controllo:</strong> {{ aggiornamentoTesto }}</span> -->
+      </div>
     </div>
-
   </div>
-</div>
+}
 
 <!-- Sintesi aerologica condivisa: prima degli avvisi delle stazioni. -->

@@ -1,19 +1,24 @@
-import {AfterViewInit, Component, OnInit, ViewChild} from '@angular/core';
+import { inject as mcZonelessInject, ChangeDetectorRef as McZonelessCdr } from '@angular/core';
+import {AfterViewInit, Component, OnInit, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import {SEOService} from '../../service/seoservice.service';
 import {Router} from '@angular/router';
 import {UtiliyService} from '../../service/utiliy.service';
 import {MatTableDataSource} from '@angular/material/table';
 import {MatSort} from '@angular/material/sort';
 import {formatDate} from '@angular/common';
-import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import {EffemeridiResponse} from './effemeridi.interface';
 
 @Component({
-  selector: 'effemeridi',
-  templateUrl: './effemeridi.component.html',
-  styleUrls: ['./effemeridi.component.css']
+    selector: 'effemeridi',
+    templateUrl: './effemeridi.component.html',
+    styleUrls: ['./effemeridi.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class EffemeridiComponent implements OnInit, AfterViewInit {
+  private readonly mcZonelessCdr = mcZonelessInject(McZonelessCdr);
+
 
   title: string;
   description: string;
@@ -68,6 +73,7 @@ export class EffemeridiComponent implements OnInit, AfterViewInit {
       queryParams = queryParams.append('date', date);
 
       this.http.get(url, {headers: headers, params: queryParams}).subscribe((data: any) => {
+        this.mcZonelessCdr.markForCheck();
         const effemeridi: EffemeridiResponse = {
           giorno: formatDate(d, 'dd-MM-yyyy', 'en-US'),
           giornoDate: d,
@@ -87,6 +93,7 @@ export class EffemeridiComponent implements OnInit, AfterViewInit {
             this.imageLoader = false;
         }
       }, () => {
+        this.mcZonelessCdr.markForCheck();
         this.isVisible = true;
         this.imageLoader = false;
       }).add(() => {

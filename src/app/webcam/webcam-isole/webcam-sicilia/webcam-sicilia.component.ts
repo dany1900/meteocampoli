@@ -1,16 +1,16 @@
-import { CommonModule } from '@angular/common';
+
 import { WebcamDashboardComponent } from '../../../shared/webcam-dashboard/webcam-dashboard.component';
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {SEOService} from '../../../service/seoservice.service';
 import {Router} from '@angular/router';
 import {UtiliyService} from '../../../service/utiliy.service';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, WebcamDashboardComponent],
-  selector: 'webcam-sicilia',
-  templateUrl: './webcam-sicilia.component.html',
-  styleUrls: ['./webcam-sicilia.component.css']
+    imports: [WebcamDashboardComponent],
+    selector: 'webcam-sicilia',
+    templateUrl: './webcam-sicilia.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrls: ['./webcam-sicilia.component.css']
 })
 export class WebcamSiciliaComponent implements OnInit {
   title: string;

@@ -64,15 +64,16 @@
     [sogliaMinuti]="sogliaMinuti"
     messaggioLocale="Snapshot di test delle reti esterne; Ecowitt richiesto al server.">
   </app-stazioni-meteo-status>
-  <app-sticker-meteo-list
-    *ngIf="stazioniVisibili.length"
-    [stazioni]="stazioniVisibili"
-    [sogliaMinuti]="sogliaMinuti"
-    [totaleStazioni]="stazioniFiltrate.length"
-    [limiteVisualizzazione]="limiteVisualizzazione"
-    [dimensionePagina]="24"
-    (mostraAltre)="mostraAltre()">
-  </app-sticker-meteo-list>
+  @if (stazioniVisibili.length) {
+    <app-sticker-meteo-list
+      [stazioni]="stazioniVisibili"
+      [sogliaMinuti]="sogliaMinuti"
+      [totaleStazioni]="stazioniFiltrate.length"
+      [limiteVisualizzazione]="limiteVisualizzazione"
+      [dimensionePagina]="24"
+      (mostraAltre)="mostraAltre()">
+    </app-sticker-meteo-list>
+  }
   <app-stazioni-meteo-fonti
     [fonti]="[
       { nome: 'Meteo Regione Lazio', url: 'https://www.meteoregionelazio.it/stazioni/tabella_stazioni.php', descrizione: 'Rete meteorologica regionale' },
@@ -86,19 +87,19 @@
 </section>
 
 <!-- =========================================================
-     2. STICKER METEONETWORK ORIGINALI (INVARIATI)
-     ========================================================= -->
+2. STICKER METEONETWORK ORIGINALI (INVARIATI)
+========================================================= -->
 <!--<section class="lazio-meteonetwork" aria-label="Stazioni MeteoNetwork Lazio">
-  <div class="lazio-section-heading">
-    <h2 class="title-micro-section">Altre stazioni meteo Lazio — MeteoNetwork</h2>
-    <p>Consulta gli sticker originali delle stazioni MeteoNetwork,
-      suddivisi per località.</p>
-  </div>
-  <mat-spinner *ngIf="imageLoader" mode="indeterminate"></mat-spinner>
-  <table border="0">
-    <tr>
-      <td> <span><a href="https://my.meteonetwork.it/station/laz039" target="_blank" rel="noopener"><img
-        alt="stazione meteo sora"
+<div class="lazio-section-heading">
+  <h2 class="title-micro-section">Altre stazioni meteo Lazio — MeteoNetwork</h2>
+  <p>Consulta gli sticker originali delle stazioni MeteoNetwork,
+  suddivisi per località.</p>
+</div>
+<mat-spinner *ngIf="imageLoader" mode="indeterminate"></mat-spinner>
+<table border="0">
+  <tr>
+    <td> <span><a href="https://my.meteonetwork.it/station/laz039" target="_blank" rel="noopener"><img
+      alt="stazione meteo sora"
         style="border:none;" [src]="'https://my.meteonetwork.it/station/laz039/sticker-oriz1?v=' + preventCache"
         [hidden]="imageLoader"
         (load)="imageLoader = false;"
@@ -339,13 +340,13 @@
         alt="stazione-meteo"
         style="border:none;" [src]="'https://my.meteonetwork.it/station/laz475/sticker-oriz1?v=' + preventCache"
         class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Sant'Apollinare  "/></a>
-  </span> </td>
-    </tr>
-  </table>
-  <table border="0">
-    <tr>
-      <td> <span> <a href="https://my.meteonetwork.it/station/laz479" target="_blank" rel="noopener"><img
-        alt="stazione-meteo"
+</span> </td>
+</tr>
+</table>
+<table border="0">
+  <tr>
+    <td> <span> <a href="https://my.meteonetwork.it/station/laz479" target="_blank" rel="noopener"><img
+      alt="stazione-meteo"
         style="border:none;" [src]="'https://my.meteonetwork.it/station/laz479/sticker-oriz1?v=' + preventCache"
         class="meteonetwork-sticker" width="524" height="155" alt="Stazione meteo di Cassino"/></a>
     </span></td>

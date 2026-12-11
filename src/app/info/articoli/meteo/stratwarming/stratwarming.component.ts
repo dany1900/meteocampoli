@@ -1,12 +1,16 @@
-import {Component, OnChanges, OnInit} from '@angular/core';
+import {ArticleRouteThemeComponent} from '../../../../shared/meteo-ui/route-themes/article-route-theme.component';
+import {Component, OnChanges, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Router} from '@angular/router';
 import {SEOService} from '../../../../service/seoservice.service';
 import {UtiliyService} from '../../../../service/utiliy.service';
 
 @Component({
-  selector: 'stratwarming',
-  templateUrl: './stratwarming.component.html',
-  styleUrls: ['./stratwarming.component.css']
+    selector: 'stratwarming',
+    templateUrl: './stratwarming.component.html',
+    styleUrls: ['./stratwarming.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: true,
+    imports: [ArticleRouteThemeComponent]
 })
 export class StratwarmingComponent implements OnInit, OnChanges {
 

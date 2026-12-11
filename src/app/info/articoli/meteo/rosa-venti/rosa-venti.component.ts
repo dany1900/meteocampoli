@@ -1,12 +1,16 @@
-import {Component, OnChanges, OnInit} from '@angular/core';
+import {ArticleRouteThemeComponent} from '../../../../shared/meteo-ui/route-themes/article-route-theme.component';
+import {Component, OnChanges, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Router} from '@angular/router';
 import {SEOService} from '../../../../service/seoservice.service';
 import {UtiliyService} from '../../../../service/utiliy.service';
 
 @Component({
-  selector: 'rosa-venti',
-  templateUrl: './rosa-venti.component.html',
-  styleUrls: ['./rosa-venti.component.css']
+    selector: 'rosa-venti',
+    templateUrl: './rosa-venti.component.html',
+    styleUrls: ['./rosa-venti.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: true,
+    imports: [ArticleRouteThemeComponent]
 })
 export class RosaVentiComponent implements OnInit, OnChanges {
 

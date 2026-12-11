@@ -71,14 +71,18 @@ html body .mc-eq-hud .eq-magnitude-badge { display: inline-flex; align-items: ce
 html body .mc-eq-hud .eq-pagination { margin: 24px 0 0; padding: 18px 8px; background: #203b51; border: 1px solid #729bb8; border-radius: 12px; }
 html body .mc-eq-hud .eq-pagination-title { text-align: center; font-size: var(--eq-page) !important; font-weight: 700; color: #b5ebff; margin: 0 0 16px; }
 html body .mc-eq-hud mat-paginator { background: transparent !important; color: #e4f3fc !important; }
-html body .mc-eq-hud :is(.mat-paginator-container,.mat-mdc-paginator-container) { display: flex; flex-wrap: wrap; justify-content: center !important; gap: 18px; padding: 0 !important; }
-html body .mc-eq-hud :is(.mat-paginator-page-size,.mat-mdc-paginator-page-size) { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 0 !important; }
-html body .mc-eq-hud :is(.mat-paginator-page-size-label,.mat-mdc-paginator-page-size-label,.mat-paginator-range-label,.mat-mdc-paginator-range-label,.mat-select-value,.mat-mdc-select-value,.mat-select-trigger) { font-size: var(--eq-page) !important; color: #e4f3fc !important; font-weight: 700 !important; }
-html body .mc-eq-hud :is(.mat-paginator-page-size-select,.mat-mdc-paginator-page-size-select) { width: 100px !important; margin: 0 !important; }
-html body .mc-eq-hud .mat-paginator-page-size-select .mat-form-field-infix { padding: 12px 8px !important; background: #10283e; border: 1px solid #83d9ff; border-radius: 8px; }
-html body .mc-eq-hud :is(.mat-select-arrow,.mat-mdc-select-arrow) { color: #b5ebff !important; }
-html body .mc-eq-hud :is(.mat-paginator-range-actions,.mat-mdc-paginator-range-actions) { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
-html body .mc-eq-hud :is(.mat-paginator-range-label,.mat-mdc-paginator-range-label) { flex-basis: 100%; text-align: center; margin: 6px 0 !important; }
+html body .mc-eq-hud .mat-mdc-paginator-container { display: flex; flex-wrap: wrap; justify-content: center !important; gap: 18px; padding: 0 !important; }
+html body .mc-eq-hud .mat-mdc-paginator-page-size { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 0 !important; }
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body .mc-eq-hud :is(.mat-mdc-paginator-page-size-label,.mat-mdc-paginator-range-label,.mat-mdc-select-value,.mat-mdc-select-trigger) { font-size: var(--eq-page) !important; color: #e4f3fc !important; font-weight: 700 !important; }
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body .mc-eq-hud .mat-mdc-paginator-page-size-select { width: 100px !important; margin: 0 !important; }
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body .mc-eq-hud .mat-mdc-paginator-page-size-select .mat-mdc-form-field-infix { padding: 12px 8px !important; background: #10283e; border: 1px solid #83d9ff; border-radius: 8px; }
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body .mc-eq-hud .mat-mdc-select-arrow { color: #b5ebff !important; }
+html body .mc-eq-hud .mat-mdc-paginator-range-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
+html body .mc-eq-hud .mat-mdc-paginator-range-label { flex-basis: 100%; text-align: center; margin: 6px 0 !important; }
 html body .mc-eq-hud .eq-pagination button { width: 62px !important; height: 62px !important; min-width: 0 !important; padding: 0 !important; border: 2px solid #83d9ff !important; border-radius: 10px !important; background: linear-gradient(#386b89,#24455c) !important; color: #fff !important; }
 html body .mc-eq-hud .eq-pagination button svg { width: 32px !important; height: 32px !important; fill: currentColor !important; vertical-align: middle; }
 html body .mc-eq-hud .eq-pagination button:disabled { opacity: .35; }
@@ -86,7 +90,7 @@ html body .mc-eq-hud .eq-pagination button:not(:disabled):hover { background: #4
 html body .mc-eq-hud .eq-map-card { padding: 0; min-width: 0; }
 html body .mc-eq-hud .eq-map-card img.mappa-terremoti:not(.zoomed) { display: block; width: 100% !important; max-width: 100% !important; height: auto !important; margin: 0 auto; border: 1px solid #729bb8; border-radius: 8px; cursor: zoom-in; }
 html body .mc-eq-hud .eq-map-caption { margin: 18px 0 0; padding: 14px 8px; text-align: center; font-size: var(--eq-body) !important; color: #b5ebff; }
-@media (max-width: 600px) {html body .terremoti-page.mc-eq-hud { --eq-title: 25px; --eq-section: 22px; --eq-body: 17px; --eq-date: 12px; --eq-time: 18px; --eq-zone: 17px; --eq-mag: 25px; --eq-page: 18px; gap: 22px; padding: 5px !important; }html body .mc-eq-hud .eq-summary-grid { gap: 9px; }html body .mc-eq-hud .eq-table :is(th,td) { padding: 12px 2px !important; }html body .mc-eq-hud .eq-table th { font-size: 12px !important; }html body .mc-eq-hud .eq-magnitude-badge { min-height: 48px; width: 95%; }html body .mc-eq-hud .eq-pagination button { width: 50px !important; height: 50px !important; }html body .mc-eq-hud .eq-pagination button svg { width: 27px !important; height: 27px !important; }html body .mc-eq-hud .eq-pagination :is(.mat-paginator-range-actions,.mat-mdc-paginator-range-actions) { gap: 8px; }}
+@media (max-width: 600px) {html body .terremoti-page.mc-eq-hud { --eq-title: 25px; --eq-section: 22px; --eq-body: 17px; --eq-date: 12px; --eq-time: 18px; --eq-zone: 17px; --eq-mag: 25px; --eq-page: 18px; gap: 22px; padding: 5px !important; }html body .mc-eq-hud .eq-summary-grid { gap: 9px; }html body .mc-eq-hud .eq-table :is(th,td) { padding: 12px 2px !important; }html body .mc-eq-hud .eq-table th { font-size: 12px !important; }html body .mc-eq-hud .eq-magnitude-badge { min-height: 48px; width: 95%; }html body .mc-eq-hud .eq-pagination button { width: 50px !important; height: 50px !important; }html body .mc-eq-hud .eq-pagination button svg { width: 27px !important; height: 27px !important; }html body .mc-eq-hud .eq-pagination .mat-mdc-paginator-range-actions { gap: 8px; }}
 html body .terremoti-page.mc-eq-hud {
   --eq-table-head: 23px;
   --eq-table-date: 22px;
@@ -181,7 +185,7 @@ html body .mc-earthquake-dashboard > .mc-navigation-tabs {
   border: 0 !important;
   box-shadow: none !important;
 }
-html body .mc-earthquake-dashboard > .mc-navigation-tabs > :is(.mat-tab-header,.mat-mdc-tab-header) {
+html body .mc-earthquake-dashboard > .mc-navigation-tabs > .mat-mdc-tab-header {
   width: 100% !important;
   max-width: none !important;
   margin: 0 0 14px !important;
@@ -192,7 +196,8 @@ html body .mc-earthquake-dashboard > .mc-navigation-tabs > :is(.mat-tab-header,.
   border-radius: 7px !important;
   box-shadow: none !important;
 }
-html body .mc-earthquake-dashboard :is(.mat-tab-body-wrapper,.mat-mdc-tab-body-wrapper,.mat-tab-body-content,.mat-mdc-tab-body-content) {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body .mc-earthquake-dashboard :is(.mat-mdc-tab-body-wrapper,.mat-mdc-tab-body-content) {
   min-width: 0;
   background: transparent !important;
 }

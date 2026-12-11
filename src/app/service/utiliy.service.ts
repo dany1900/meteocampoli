@@ -2,16 +2,16 @@
 import {
   Inject,
   Injectable,
-  PLATFORM_ID
+  PLATFORM_ID,
+  DOCUMENT
 } from '@angular/core';
 
 import {
-  DOCUMENT,
   isPlatformBrowser,
   ViewportScroller
 } from '@angular/common';
 
-import {HttpClient} from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import {Router} from '@angular/router';
 import {BehaviorSubject} from 'rxjs';
 import {MESSAGE} from '../utils/message';

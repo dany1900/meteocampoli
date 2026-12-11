@@ -19,12 +19,16 @@
       "schematics": {},
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-angular:browser",
+          "builder": "@angular/build:application",
           "options": {
-            "outputPath": "dist/meteocampoli/browser",
+            "outputPath": {
+              "base": "dist/meteocampoli",
+              "browser": "browser"
+            },
             "index": "src/index.html",
-            "main": "src/main.ts",
-            "polyfills": "src/polyfills.ts",
+            "polyfills": [
+              "@angular/localize/init"
+            ],
             "tsConfig": "src/tsconfig.app.json",
             "assets": [
               "src/assets",
@@ -34,23 +38,25 @@
             "styles": [
               "src/assets/css/bootstrap.css",
               "src/assets/css/styles.css",
-              "./node_modules/@angular/material/prebuilt-themes/indigo-pink.css",
+              "src/assets/css/material-meteocampoli.scss",
               "src/assets/css/slider-carousel.css",
               "src/assets/css/media-query.css",
               "src/assets/css/meteo-theme.css"
             ],
             "scripts": [],
-            "serviceWorker": true,
-            "ngswConfigPath": "src/ngsw-config.json"
+            "serviceWorker": false,
+            "browser": "src/main.ts",
+            "externalDependencies": [
+              "canvas"
+            ]
           },
           "configurations": {
             "development": {
-              "buildOptimizer": true,
               "optimization": false,
-              "vendorChunk": true,
               "extractLicenses": false,
               "sourceMap": true,
-              "namedChunks": true
+              "namedChunks": true,
+              "serviceWorker": false
             },
             "production": {
               "fileReplacements": [
@@ -65,9 +71,7 @@
               "namedChunks": false,
               "aot": true,
               "extractLicenses": true,
-              "vendorChunk": true,
-              "buildOptimizer": true,
-              "serviceWorker": true,
+              "serviceWorker": "src/ngsw-config.json",
               "deleteOutputPath": true,
               "budgets": [
                 {
@@ -76,29 +80,35 @@
                   "maximumError": "5mb"
                 }
               ],
-              "ngswConfigPath": "src/ngsw-config.json"
+              "server": "src/main.server.ts",
+              "prerender": {
+                "routesFile": "prerender-routes.txt",
+                "discoverRoutes": false
+              },
+              "ssr": false
             }
-          }
+          },
+          "defaultConfiguration": "production"
         },
         "serve": {
-          "builder": "@angular-devkit/build-angular:dev-server",
+          "builder": "@angular/build:dev-server",
           "options": {
-            "browserTarget": "meteocampoli:build"
+            "buildTarget": "meteocampoli:build"
           },
           "configurations": {
             "production": {
-              "browserTarget": "meteocampoli:build:production"
+              "buildTarget": "meteocampoli:build:production"
             },
             "development": {
-              "browserTarget": "meteocampoli:build:development"
+              "buildTarget": "meteocampoli:build:development"
             }
           },
           "defaultConfiguration": "development"
         },
         "extract-i18n": {
-          "builder": "@angular-devkit/build-angular:extract-i18n",
+          "builder": "@angular/build:extract-i18n",
           "options": {
-            "browserTarget": "meteocampoli:build"
+            "buildTarget": "meteocampoli:build"
           }
         },
         "test": {
@@ -118,79 +128,6 @@
               "src/manifest.webmanifest"
             ]
           }
-        },
-        "lint": {
-          "builder": "@angular-devkit/build-angular:tslint",
-          "options": {
-            "tsConfig": [
-              "src/tsconfig.app.json",
-              "src/tsconfig.spec.json"
-            ],
-            "exclude": [
-              "**/node_modules/**"
-            ]
-          }
-        },
-        "server": {
-          "builder": "@angular-devkit/build-angular:server",
-          "options": {
-            "outputPath": "dist/server",
-            "main": "server.ts",
-            "tsConfig": "src/tsconfig.server.json",
-            "externalDependencies": [
-              "canvas"
-            ]
-          },
-          "configurations": {
-            "production": {
-              "optimization": true,
-              "sourceMap": false,
-              "fileReplacements": [
-                {
-                  "replace": "src/environments/environment.ts",
-                  "with": "src/environments/environment.prod.ts"
-                }
-              ]
-            },
-            "development": {
-              "optimization": false,
-              "sourceMap": true
-            }
-          },
-          "defaultConfiguration": "production"
-        },
-        "serve-ssr": {
-          "builder": "@nguniversal/builders:ssr-dev-server",
-          "configurations": {
-            "development": {
-              "browserTarget": "meteocampoli:build:development",
-              "serverTarget": "meteocampoli:server:development"
-            },
-            "production": {
-              "browserTarget": "meteocampoli:build:production",
-              "serverTarget": "meteocampoli:server:production"
-            }
-          },
-          "defaultConfiguration": "development"
-        },
-        "prerender": {
-          "builder": "@nguniversal/builders:prerender",
-          "options": {
-            "routesFile": "prerender-routes.txt",
-            "guessRoutes": false,
-            "numProcesses": 1
-          },
-          "configurations": {
-            "production": {
-              "browserTarget": "meteocampoli:build:production",
-              "serverTarget": "meteocampoli:server:production"
-            },
-            "development": {
-              "browserTarget": "meteocampoli:build:development",
-              "serverTarget": "meteocampoli:server:development"
-            }
-          },
-          "defaultConfiguration": "production"
         }
       }
     },
@@ -209,70 +146,34 @@
               "devServerTarget": "meteocampoli:serve:production"
             }
           }
-        },
-        "server": {
-          "builder": "@angular-devkit/build-angular:server",
-          "options": {
-            "outputPath": "dist/meteocampoli/server",
-            "main": "server.ts",
-            "tsConfig": "tsconfig.server.json"
-          },
-          "configurations": {
-            "production": {
-              "outputHashing": "media",
-              "fileReplacements": [
-                {
-                  "replace": "src/environments/environment.ts",
-                  "with": "src/environments/environment.prod.ts"
-                }
-              ],
-              "sourceMap": false,
-              "optimization": true
-            },
-            "development": {
-              "sourceMap": true,
-              "optimization": false
-            }
-          },
-          "defaultConfiguration": "production"
-        },
-        "serve-ssr": {
-          "builder": "@nguniversal/builders:ssr-dev-server",
-          "options": {
-            "browserTarget": "meteocampoli:build",
-            "serverTarget": "meteocampoli:server"
-          },
-          "configurations": {
-            "production": {
-              "browserTarget": "meteocampoli:build:production",
-              "serverTarget": "meteocampoli:server:production"
-            }
-          }
-        },
-        "prerender": {
-          "builder": "@nguniversal/builders:prerender",
-          "options": {
-            "browserTarget": "meteocampoli:build:production",
-            "serverTarget": "meteocampoli:server:production",
-            "routes": [
-              "/"
-            ]
-          },
-          "configurations": {
-            "production": {}
-          }
-        },
-        "lint": {
-          "builder": "@angular-devkit/build-angular:tslint",
-          "options": {
-            "tsConfig": "e2e/tsconfig.e2e.json",
-            "exclude": [
-              "**/node_modules/**"
-            ]
-          }
         }
       }
     }
   },
-  "defaultProject": "meteocampoli"
+  "schematics": {
+    "@schematics/angular:component": {
+      "type": "component"
+    },
+    "@schematics/angular:directive": {
+      "type": "directive"
+    },
+    "@schematics/angular:service": {
+      "type": "service"
+    },
+    "@schematics/angular:guard": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:interceptor": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:module": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:pipe": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:resolver": {
+      "typeSeparator": "."
+    }
+  }
 }

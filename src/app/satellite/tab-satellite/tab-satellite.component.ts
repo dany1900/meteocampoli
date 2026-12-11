@@ -1,12 +1,14 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Router} from '@angular/router';
 import {UtiliyService} from '../../service/utiliy.service';
 
 
 @Component({
-  selector: 'tab-satellite',
-  templateUrl: './tab-satellite.component.html',
-  styleUrls: ['./tab-satellite.component.css']
+    selector: 'tab-satellite',
+    templateUrl: './tab-satellite.component.html',
+    styleUrls: ['./tab-satellite.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TabSatelliteComponent implements OnInit {
 

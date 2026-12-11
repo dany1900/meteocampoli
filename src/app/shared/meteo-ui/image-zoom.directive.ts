@@ -1,6 +1,9 @@
 import { Directive, ElementRef, HostListener, OnDestroy, Input } from '@angular/core';
 
-@Directive({ selector: 'img[mcImageZoom]' })
+@Directive({
+    selector: 'img[mcImageZoom]',
+    standalone: false
+})
 export class ImageZoomDirective implements OnDestroy {
   @Input() mcImageZoom = '';
   private dialog: HTMLDialogElement | null = null;

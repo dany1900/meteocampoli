@@ -1,12 +1,14 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {SEOService} from '../../service/seoservice.service';
 import {Router} from '@angular/router';
 import {UtiliyService} from '../../service/utiliy.service';
 
 @Component({
-  selector: 'webcam-sud-italia',
-  templateUrl: './webcam-sud-italia.component.html',
-  styleUrls: ['./webcam-sud-italia.component.css']
+    selector: 'webcam-sud-italia',
+    templateUrl: './webcam-sud-italia.component.html',
+    styleUrls: ['./webcam-sud-italia.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class WebcamSudItaliaComponent implements OnInit {
 

@@ -1,17 +1,24 @@
-import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { inject as mcPeriodicInject, NgZone as McPeriodicZone, ChangeDetectorRef } from '@angular/core';
+import { mcPeriodicInterval } from '../service/meteo-periodic';
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import {Component, OnDestroy, OnInit, Renderer2} from '@angular/core';
 import {SEOService} from '../service/seoservice.service';
 import {Router} from '@angular/router';
 import {UtiliyService} from '../service/utiliy.service';
-import {DeviceDetectorService} from 'ngx-device-detector';
+import {MeteoDeviceService} from '../service/meteo-device.service';
 
 @Component({
-  selector: 'previsioni',
-  templateUrl: './previsioni.component.html',
-  styleUrls: ['./previsioni.component.css']
+    selector: 'previsioni',
+    templateUrl: './previsioni.component.html',
+    styleUrls: ['./previsioni.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class PrevisioniComponent implements OnInit, OnDestroy {
+  private readonly mcPeriodicZone = mcPeriodicInject(McPeriodicZone);
+  private readonly mcCdr = mcPeriodicInject(ChangeDetectorRef);
+
 
   private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
 
@@ -78,7 +85,7 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
   lammaMolochIfs850AnimationSpeed = 1200;
 
 
-  constructor(private seo: SEOService, protected router: Router, public renderer: Renderer2, public utilityService: UtiliyService, public deviceService: DeviceDetectorService) {
+  constructor(private seo: SEOService, protected router: Router, public renderer: Renderer2, public utilityService: UtiliyService, public deviceService: MeteoDeviceService) {
     this.title = 'Previsioni Meteo - Meteogrammi';
     this.description = 'Previsioni meteo dettagliate locali e nazionali. Analisi radio sondaggi e meteogrammi con tendenza a lungo termine.';
     this.keywords = 'previsioni meteo campoli, previsioni italia, meteogrammi, meteogramma gfs, meteogramma ecmwf, previsiono campoli 3bmeteo, previsioni campoli appennino, Tendenza meteo, previsioni meteo campoli appennino';
@@ -362,9 +369,10 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
 
     this.stopCapeAnimation();
 
-    this.capeInterval = setInterval(() => {
+    this.capeInterval = mcPeriodicInterval(this.mcPeriodicZone, () => {
       this.currentCapeIndex = (this.currentCapeIndex + 1) % this.capeImages.length;
       this.currentCapeImage = this.capeImages[this.currentCapeIndex];
+      this.mcCdr.markForCheck();
     }, this.animationSpeed);
   }
 
@@ -376,12 +384,13 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
 
     this.stopDustAnimation();
 
-    this.dustInterval = setInterval(() => {
+    this.dustInterval = mcPeriodicInterval(this.mcPeriodicZone, () => {
       this.currentDustIndex =
         (this.currentDustIndex + 1) % this.dustImages.length;
 
       this.currentDustImage =
         this.dustImages[this.currentDustIndex];
+      this.mcCdr.markForCheck();
     }, this.dustAnimationSpeed);
   }
 
@@ -393,12 +402,13 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
 
     this.stopLammaMolochGfsAnimation();
 
-    this.lammaMolochGfsInterval = setInterval(() => {
+    this.lammaMolochGfsInterval = mcPeriodicInterval(this.mcPeriodicZone, () => {
       this.currentLammaMolochGfsIndex =
         (this.currentLammaMolochGfsIndex + 1) % this.lammaMolochGfsImages.length;
 
       this.currentLammaMolochGfsImage =
         this.lammaMolochGfsImages[this.currentLammaMolochGfsIndex];
+      this.mcCdr.markForCheck();
     }, this.lammaMolochGfsAnimationSpeed);
   }
 
@@ -410,12 +420,13 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
 
     this.stopLammaMolochIfsAnimation();
 
-    this.lammaMolochIfsInterval = setInterval(() => {
+    this.lammaMolochIfsInterval = mcPeriodicInterval(this.mcPeriodicZone, () => {
       this.currentLammaMolochIfsIndex =
         (this.currentLammaMolochIfsIndex + 1) % this.lammaMolochIfsImages.length;
 
       this.currentLammaMolochIfsImage =
         this.lammaMolochIfsImages[this.currentLammaMolochIfsIndex];
+      this.mcCdr.markForCheck();
     }, this.lammaMolochIfsAnimationSpeed);
   }
 
@@ -427,12 +438,13 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
 
     this.stopLammaWrfIfsAnimation();
 
-    this.lammaWrfIfsInterval = setInterval(() => {
+    this.lammaWrfIfsInterval = mcPeriodicInterval(this.mcPeriodicZone, () => {
       this.currentLammaWrfIfsIndex =
         (this.currentLammaWrfIfsIndex + 1) % this.lammaWrfIfsImages.length;
 
       this.currentLammaWrfIfsImage =
         this.lammaWrfIfsImages[this.currentLammaWrfIfsIndex];
+      this.mcCdr.markForCheck();
     }, this.lammaWrfIfsAnimationSpeed);
   }
 
@@ -444,12 +456,13 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
 
     this.stopLammaMolochIfs850Animation();
 
-    this.lammaMolochIfs850Interval = setInterval(() => {
+    this.lammaMolochIfs850Interval = mcPeriodicInterval(this.mcPeriodicZone, () => {
       this.currentLammaMolochIfs850Index =
         (this.currentLammaMolochIfs850Index + 1) % this.lammaMolochIfs850Images.length;
 
       this.currentLammaMolochIfs850Image =
         this.lammaMolochIfs850Images[this.currentLammaMolochIfs850Index];
+      this.mcCdr.markForCheck();
     }, this.lammaMolochIfs850AnimationSpeed);
   }
 

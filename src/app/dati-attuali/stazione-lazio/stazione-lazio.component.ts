@@ -1,6 +1,6 @@
-import {Component, Input, OnInit, OnDestroy, Inject, PLATFORM_ID, NgZone} from '@angular/core';
+import {Component, Input, OnInit, OnDestroy, Inject, PLATFORM_ID, NgZone, ChangeDetectionStrategy, ChangeDetectorRef, inject} from '@angular/core';
 import {isPlatformBrowser} from '@angular/common';
-import {HttpClient} from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import {Subject, timer, EMPTY} from 'rxjs';
 import {takeUntil, exhaustMap, catchError, finalize, timeout, map} from 'rxjs/operators';
 import {SEOService} from '../../service/seoservice.service';
@@ -9,8 +9,13 @@ interface Serie { tempo: number; valore: number; }
 interface Grafico { nome:string; unita:string; linee:string[]; ticks:{y:number;label:string}[]; punti:{x:number;y:number}[]; min:number; max:number; }
 interface Barra { x:number; y:number; width:number; height:number; label:string; zero:boolean; }
 interface Dati { rilevazione: string | null; quota: number | null; misure: {[key:string]:Misura}; oggi: {[key:string]:number|null}; giorno:string; serie:{temp:Serie[];ur:Serie[]}; pioggiaIntervalli:{inizio:number;fine:number;mm:number}[]; inizio:number; fine:number; coperturaMinuti:number; ciclo:string|null; archivioDisponibile:boolean; }
-@Component({selector:'mc-stazione-lazio',templateUrl:'./stazione-lazio.component.html',styleUrls:['./stazione-lazio.component.css']})
+@Component({
+    selector: 'mc-stazione-lazio', templateUrl: './stazione-lazio.component.html', styleUrls: ['./stazione-lazio.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
+})
 export class StazioneLazioComponent implements OnInit, OnDestroy {
+  private readonly mcCdr = inject(ChangeDetectorRef);
   @Input() stazione = 'cicerone';
   dati: Dati | null = null;
   sensori: Array<{key:string;nome:string;unita:string}> = [];
@@ -32,14 +37,14 @@ export class StazioneLazioComponent implements OnInit, OnDestroy {
     this.seo.cleanCanonicalUrl(); this.seo.setCanonicalURL();
     if (!isPlatformBrowser(this.platform)) { this.caricamento = false; return; }
     this.refresh$.pipe(exhaustMap(()=>{
-      this.caricamento=true; this.errore='';
+      this.caricamento=true; this.errore=''; this.mcCdr.markForCheck();
       return this.http.get<Dati>('/assets/php/stazioni-lazio-attuali.php?stazione='+encodeURIComponent(this.stazione)+'&ngsw-bypass=1').pipe(timeout(15000),map(d => {
         if (!d || !d.misure || !d.oggi || !d.serie || !Array.isArray(d.serie.temp) || !Array.isArray(d.serie.ur) || !Array.isArray(d.pioggiaIntervalli)) {
           throw new Error('Risposta stazione non valida');
         }
         return d;
-      }),catchError(()=>{this.errore='Dati non disponibili. Riprova.'; return EMPTY;}),finalize(()=>this.caricamento=false));
-    }),takeUntil(this.stop$)).subscribe(d=>{this.dati=d; this.preparaGrafici(d);});
+      }),catchError(()=>{this.errore='Dati non disponibili. Riprova.'; return EMPTY;}),finalize(()=>{this.caricamento=false; this.mcCdr.markForCheck();}));
+    }),takeUntil(this.stop$)).subscribe(d=>{this.dati=d; this.preparaGrafici(d); this.mcCdr.markForCheck();});
     this.zone.runOutsideAngular(() => {
       timer(0,60000).pipe(takeUntil(this.stop$)).subscribe(() => this.zone.run(() => this.aggiorna()));
     });

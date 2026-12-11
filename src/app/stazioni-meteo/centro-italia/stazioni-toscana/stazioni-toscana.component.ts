@@ -1,6 +1,7 @@
-import { CommonModule } from '@angular/common';
+import { inject as mcZonelessInject, ChangeDetectorRef as McZonelessCdr } from '@angular/core';
+
 import { SharedModule } from '../../../shared/shared.module';
-import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
@@ -24,13 +25,15 @@ interface Risposta extends StazioniMeteoRisposta { errore?: string; messaggio?: 
 interface Esito { stazioni: Stazione[]; errore: string; messaggio: string; }
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, SharedModule],
-  selector: 'stazioni-toscana',
-  templateUrl: './stazioni-toscana.component.html',
-  styleUrls: ['./stazioni-toscana.component.css']
+    imports: [SharedModule],
+    selector: 'stazioni-toscana',
+    templateUrl: './stazioni-toscana.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrls: ['./stazioni-toscana.component.css']
 })
 export class StazioniToscanaComponent implements OnInit, OnDestroy {
+  private readonly mcZonelessCdr = mcZonelessInject(McZonelessCdr);
+
   private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
 
   imageLoader = false;
@@ -587,6 +590,7 @@ export class StazioniToscanaComponent implements OnInit, OnDestroy {
       this.caricaFonte('mnw').pipe(map(esito => ({ rete: 'mnw' as const, esito }))),
       this.caricaFonte('dpcn').pipe(map(esito => ({ rete: 'dpcn' as const, esito })))
     ).subscribe(({ rete, esito }) => {
+        this.mcZonelessCdr.markForCheck();
       risultati[rete] = esito;
       completate++;
       this.rispostaRicevuta = true;

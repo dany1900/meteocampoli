@@ -56,7 +56,7 @@ html body .title-micro-section {
 
 /* I due livelli di tab usano la stessa palette.
    Manteniamo il layout e la paginazione Angular Material esistenti. */
-html body .mat-tab-group > .mat-tab-header {
+html body .mat-mdc-tab-group > .mat-mdc-tab-header {
   box-sizing: border-box;
   max-width: 98%;
   background: linear-gradient(155deg, #294960, #14283d) !important;
@@ -66,7 +66,8 @@ html body .mat-tab-group > .mat-tab-header {
 }
 
 
-html body .mat-tab-group > .mat-tab-header .mat-tab-label {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body .mat-mdc-tab-group > .mat-mdc-tab-header .mat-mdc-tab {
   background: linear-gradient(180deg, #39566d, #233e54);
   border: 1px solid #668ca5;
   border-radius: 5px;
@@ -76,7 +77,8 @@ html body .mat-tab-group > .mat-tab-header .mat-tab-label {
 }
 
 
-html body .mat-tab-group > .mat-tab-header .mat-tab-label .mat-tab-label-content {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body .mat-mdc-tab-group > .mat-mdc-tab-header .mat-mdc-tab .mdc-tab__text-label {
   color: var(--mc-nav-text) !important;
   font-size: var(--mc-nav-tab-size) !important;
   font-weight: 700;
@@ -84,45 +86,50 @@ html body .mat-tab-group > .mat-tab-header .mat-tab-label .mat-tab-label-content
 }
 
 
-html body .mat-tab-group > .mat-tab-header .mat-tab-label.mat-tab-label-active {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body .mat-mdc-tab-group > .mat-mdc-tab-header .mat-mdc-tab.mdc-tab--active {
   background: linear-gradient(180deg, #e1f7ff, #8ed9f3) !important;
   border-color: #c5f5ff;
   box-shadow: inset 0 0 8px #43eaff30, 0 0 8px #43eaff35;
 }
 
 
-html body .mat-tab-group > .mat-tab-header .mat-tab-label.mat-tab-label-active .mat-tab-label-content {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body .mat-mdc-tab-group > .mat-mdc-tab-header .mat-mdc-tab.mdc-tab--active .mdc-tab__text-label {
   color: #10334b !important;
 }
 
 
-html body .mat-tab-group > .mat-tab-header .mat-ink-bar {
+html body .mat-mdc-tab-group > .mat-mdc-tab-header .mdc-tab-indicator__content--underline {
   background: linear-gradient(90deg, transparent, #9ce4ff, transparent) !important;
   height: 4px;
   margin-left: 0;
 }
 
 
-html body .mat-tab-group > .mat-tab-header .mat-tab-header-pagination-chevron {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body .mat-mdc-tab-group > .mat-mdc-tab-header .mat-mdc-tab-header-pagination-chevron {
   border-color: var(--mc-nav-accent);
 }
 
 
 @media (hover: hover) {
-
-  html body .mat-tab-group > .mat-tab-header .mat-tab-label:not(.mat-tab-disabled):not(.mat-tab-label-active):hover {
+  /* MDC: selettore aggiornato; verifica visiva richiesta. */
+  html body .mat-mdc-tab-group > .mat-mdc-tab-header .mat-mdc-tab:not(.mat-mdc-tab-disabled):not(.mdc-tab--active):hover {
     background: #355a73;
     border-color: #9ce4ff;
   }
 
 }
 
-html body .mat-tab-group > .mat-tab-header .mat-tab-label:focus-visible {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body .mat-mdc-tab-group > .mat-mdc-tab-header .mat-mdc-tab:focus-visible {
   outline: 2px solid #9ce4ff;
   outline-offset: -3px;
 }
 
-html body .mat-tab-group > .mat-tab-header .mat-tab-label.mat-tab-disabled {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body .mat-mdc-tab-group > .mat-mdc-tab-header .mat-mdc-tab.mat-mdc-tab-disabled {
   opacity: .5 !important;
 }
 
@@ -149,8 +156,8 @@ html body .mat-tab-group > .mat-tab-header .mat-tab-label.mat-tab-disabled {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
-  html body .mat-tab-group > .mat-tab-header .mat-tab-label { transition: none; }
+  /* MDC: selettore aggiornato; verifica visiva richiesta. */
+  html body .mat-mdc-tab-group > .mat-mdc-tab-header .mat-mdc-tab { transition: none; }
 
 }
 
@@ -208,8 +215,9 @@ html body .mat-tab-group > .mat-tab-header .mat-tab-label.mat-tab-disabled {
 
 
 /* Solo tab attivo con dashboard V2: niente scroll interno. */
-html body .mat-tab-body-active:has(.mc-sat-dashboard),
-html body .mat-tab-body-active > .mat-tab-body-content:has(.mc-sat-dashboard) {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body .mat-mdc-tab-body-active:has(.mc-sat-dashboard),
+html body .mat-mdc-tab-body-active > .mat-mdc-tab-body-content:has(.mc-sat-dashboard) {
   overflow: visible !important;
   min-width: 0;
 }
@@ -1486,11 +1494,12 @@ html body .mc-models-dashboard > .header-macro-section {width:100% !important; m
 
 html body .mc-models-dashboard .mc-models-tabs {width:100% !important; max-width:none !important; min-width:0; margin:0 !important; padding:0 !important; background:transparent !important; border:0 !important; box-shadow:none !important;}
 
-html body :is(.mc-models-dashboard,.mc-models-types) .mc-models-tabs > :is(.mat-tab-header,.mat-mdc-tab-header) {width:100% !important; max-width:none !important; margin:0 0 12px !important; padding:5px !important; background:#10283e !important; border:1px solid #648da7 !important; border-radius:7px !important; box-shadow:none !important;}
+html body :is(.mc-models-dashboard,.mc-models-types) .mc-models-tabs > .mat-mdc-tab-header {width:100% !important; max-width:none !important; margin:0 0 12px !important; padding:5px !important; background:#10283e !important; border:1px solid #648da7 !important; border-radius:7px !important; box-shadow:none !important;}
 
 html body .mc-models-dashboard :is(tab-modelli-tipologia,modelli-confronto) {display:block; width:100%; min-width:0;}
 
-html body :is(.mc-models-dashboard,.mc-models-types) :is(.mat-tab-body-wrapper,.mat-mdc-tab-body-wrapper,.mat-tab-body-content,.mat-mdc-tab-body-content) {min-width:0; background:transparent !important;}
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body :is(.mc-models-dashboard,.mc-models-types) :is(.mat-mdc-tab-body-wrapper,.mat-mdc-tab-body-content) {min-width:0; background:transparent !important;}
 
 @media (max-width:1025px) and (orientation:portrait) {
  html body .mc-models-dashboard {padding:5px !important;}
@@ -1517,15 +1526,18 @@ html body .mc-stations-dashboard > .header-macro-section {width:100% !important;
 
 html body .mc-stations-dashboard .mc-stations-tabs {width:100% !important; max-width:none !important; min-width:0; margin:0 !important; padding:0 !important; background:transparent !important; border:0 !important; box-shadow:none !important;}
 
-html body .mc-stations-dashboard .mc-stations-tabs > :is(.mat-tab-header,.mat-mdc-tab-header) {width:100% !important; max-width:none !important; margin:0 0 12px !important; padding:5px !important; background:#10283e !important; border:1px solid #648da7 !important; border-radius:7px !important; box-shadow:none !important;}
+html body .mc-stations-dashboard .mc-stations-tabs > .mat-mdc-tab-header {width:100% !important; max-width:none !important; margin:0 0 12px !important; padding:5px !important; background:#10283e !important; border:1px solid #648da7 !important; border-radius:7px !important; box-shadow:none !important;}
 
-html body .mc-stations-dashboard .mc-stations-tabs :is(.mat-tab-label,.mat-mdc-tab) {flex:1 1 0 !important; width:auto !important; min-width:0 !important; height:auto !important; min-height:48px; padding:8px 5px !important;}
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body .mc-stations-dashboard .mc-stations-tabs .mat-mdc-tab {flex:1 1 0 !important; width:auto !important; min-width:0 !important; height:auto !important; min-height:48px; padding:8px 5px !important;}
 
-html body .mc-stations-dashboard .mc-stations-tabs :is(.mat-tab-label-content,.mdc-tab__text-label) {white-space:normal !important; text-align:center; font-size:clamp(14px,1.8vw,22px) !important; line-height:1.3;}
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body .mc-stations-dashboard .mc-stations-tabs .mdc-tab__text-label {white-space:normal !important; text-align:center; font-size:clamp(14px,1.8vw,22px) !important; line-height:1.3;}
 
 html body .mc-stations-dashboard :is(dati-attuali,stazione-prato) {display:block; width:100%; min-width:0;}
 
-html body .mc-stations-dashboard :is(.mat-tab-body-wrapper,.mat-mdc-tab-body-wrapper,.mat-tab-body-content,.mat-mdc-tab-body-content) {min-width:0; background:transparent !important;}
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body .mc-stations-dashboard :is(.mat-mdc-tab-body-wrapper,.mat-mdc-tab-body-content) {min-width:0; background:transparent !important;}
 
 html body .mc-station-live {--station-title:30px; --station-text:21px; --station-note:17px; width:100%; min-width:0; box-sizing:border-box; margin:0 !important; padding:7px; background:#10283e; color:#e4f3fc; border:1px solid #507b95; border-radius:8px;}
 
@@ -1589,8 +1601,9 @@ html body .mc-station-live .mc-station-alt-readout strong {font-size:34px !impor
 
 html body .mc-station-live .mc-station-alt-readout b {font-size:15px !important;color:#b5ebff !important;font-weight:600;}
 
-html body .mc-stations-dashboard :is(.mat-tab-body-active,.mat-mdc-tab-body-active),
-html body .mc-stations-dashboard :is(.mat-tab-body-active,.mat-mdc-tab-body-active) > :is(.mat-tab-body-content,.mat-mdc-tab-body-content) {overflow:visible !important;}
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body .mc-stations-dashboard .mat-mdc-tab-body-active,
+html body .mc-stations-dashboard .mat-mdc-tab-body-active > .mat-mdc-tab-body-content {overflow:visible !important;}
 
 html body .mc-stations-dashboard .mc-station-frame {overflow:visible !important;height:auto !important;max-height:none !important;}
 
@@ -1641,7 +1654,7 @@ html body .mc-archive-dashboard > .mc-archive-tabs {
   box-sizing:border-box;
 }
 
-html body .mc-archive-dashboard > .mc-archive-tabs > :is(.mat-tab-header,.mat-mdc-tab-header) {
+html body .mc-archive-dashboard > .mc-archive-tabs > .mat-mdc-tab-header {
   width:100% !important;
   max-width:none !important;
   margin:0 0 8px !important;
@@ -1653,7 +1666,8 @@ html body .mc-archive-dashboard > .mc-archive-tabs > :is(.mat-tab-header,.mat-md
   box-shadow:none !important;
 }
 
-html body .mc-archive-dashboard .mc-archive-tabs :is(.mat-tab-label,.mat-mdc-tab) {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body .mc-archive-dashboard .mc-archive-tabs .mat-mdc-tab {
   flex:1 1 0 !important;
   width:auto !important;
   min-width:0 !important;
@@ -1662,14 +1676,16 @@ html body .mc-archive-dashboard .mc-archive-tabs :is(.mat-tab-label,.mat-mdc-tab
   padding:8px 4px !important;
 }
 
-html body .mc-archive-dashboard .mc-archive-tabs :is(.mat-tab-label-content,.mdc-tab__text-label) {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body .mc-archive-dashboard .mc-archive-tabs .mdc-tab__text-label {
   white-space:normal !important;
   text-align:center;
   line-height:1.25;
   font-size:clamp(13px,1.8vw,22px) !important;
 }
 
-html body .mc-archive-dashboard :is(.mat-tab-body-wrapper,.mat-mdc-tab-body-wrapper,.mat-tab-body-content,.mat-mdc-tab-body-content) {
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
+html body .mc-archive-dashboard :is(.mat-mdc-tab-body-wrapper,.mat-mdc-tab-body-content) {
   min-width:0;
   background:transparent !important;
 }
@@ -1710,11 +1726,11 @@ html body .mc-archive-dashboard :is(riepilogo,statistiche-stazione-prato,statist
 
   html body .mc-navigation-panel.mc-archive-dashboard {padding:4px !important; margin:12px auto 24px !important;}
 
-  html body .mc-archive-dashboard > .mc-archive-tabs > :is(.mat-tab-header,.mat-mdc-tab-header) {padding:3px !important; margin-bottom:5px !important;}
-
-  html body .mc-archive-dashboard .mc-archive-tabs :is(.mat-tab-label,.mat-mdc-tab) {padding:6px 2px !important; min-height:44px;}
-
-  html body .mc-archive-dashboard .mc-archive-tabs :is(.mat-tab-label-content,.mdc-tab__text-label) {font-size:clamp(10px,2.7vw,15px) !important;}
+  html body .mc-archive-dashboard > .mc-archive-tabs > .mat-mdc-tab-header {padding:3px !important; margin-bottom:5px !important;}
+  /* MDC: selettore aggiornato; verifica visiva richiesta. */
+  html body .mc-archive-dashboard .mc-archive-tabs .mat-mdc-tab {padding:6px 2px !important; min-height:44px;}
+  /* MDC: selettore aggiornato; verifica visiva richiesta. */
+  html body .mc-archive-dashboard .mc-archive-tabs .mdc-tab__text-label {font-size:clamp(10px,2.7vw,15px) !important;}
 
   html body .mc-archive-dashboard .mc-archive-tabs .img-new {max-width:18px; height:auto;}
 
@@ -1885,15 +1901,15 @@ html body :is(.mc-sat-dashboard,.mc-rs-hud,.mc-am-hud,.mc-qa-hud,.mc-bm-hud,.mc-
 /* Nessuna modifica alle card sticker o ai colori delle celle di misura. */
 
 /* V4.4 — DIGITAL HUD NAVIGATION / SINGLE LINE. Solo intestazioni Angular Material. */
-html body :is(.mat-tab-group,.mat-mdc-tab-group):is(.mat-tab-group,.mat-mdc-tab-group) > :is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header) {
+html body .mat-mdc-tab-group.mat-mdc-tab-group > .mat-mdc-tab-header.mat-mdc-tab-header.mat-mdc-tab-header {
   box-sizing:border-box; background:linear-gradient(155deg,#102f47,#071a2c) !important;
   border:1px solid #4388a5 !important; border-radius:11px !important;
   padding:18px 7px !important; align-items:center; box-shadow:inset 0 1px 0 #83d9ff30,0 3px 9px #00172940 !important;
 }
 
-html body :is(.mat-tab-group,.mat-mdc-tab-group):is(.mat-tab-group,.mat-mdc-tab-group) > :is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header) :is(.mat-tab-labels,.mat-mdc-tab-labels) {gap:6px;}
+html body .mat-mdc-tab-group.mat-mdc-tab-group > .mat-mdc-tab-header.mat-mdc-tab-header.mat-mdc-tab-header .mat-mdc-tab-labels {gap:6px;}
 
-html body :is(.mat-tab-group,.mat-mdc-tab-group):is(.mat-tab-group,.mat-mdc-tab-group) > :is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header) :is(.mat-tab-label,.mat-mdc-tab) {
+html body .mat-mdc-tab-group.mat-mdc-tab-group > .mat-mdc-tab-header.mat-mdc-tab-header.mat-mdc-tab-header .mat-mdc-tab {
   position:relative; isolation:isolate; box-sizing:border-box;
   min-height:76px !important; height:auto !important; padding:9px 8px !important; flex:1 0 auto !important; min-width:max-content !important; width:auto !important;
   border:1px solid #315c75 !important; border-radius:7px !important;
@@ -1904,7 +1920,7 @@ html body :is(.mat-tab-group,.mat-mdc-tab-group):is(.mat-tab-group,.mat-mdc-tab-
   transition:background .18s ease,border-color .18s ease,box-shadow .18s ease;
 }
 
-html body :is(.mat-tab-group,.mat-mdc-tab-group):is(.mat-tab-group,.mat-mdc-tab-group) > :is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header) :is(.mat-tab-label,.mat-mdc-tab) :is(.mat-tab-label-content,.mdc-tab__text-label) {
+html body .mat-mdc-tab-group.mat-mdc-tab-group > .mat-mdc-tab-header.mat-mdc-tab-header.mat-mdc-tab-header .mat-mdc-tab .mdc-tab__text-label {
   display:inline-flex !important; align-items:center; justify-content:center;
   flex-wrap:nowrap; gap:3px; min-width:0; max-width:100%;
   color:#e4eff7 !important; font-weight:700 !important;
@@ -1913,45 +1929,45 @@ html body :is(.mat-tab-group,.mat-mdc-tab-group):is(.mat-tab-group,.mat-mdc-tab-
   letter-spacing:.005em; margin:0 !important;
 }
 
-html body :is(.mat-tab-group,.mat-mdc-tab-group):is(.mat-tab-group,.mat-mdc-tab-group) > :is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header) :is(.mat-tab-label,.mat-mdc-tab):is(.mat-tab-label-active,.mdc-tab--active) {
+html body .mat-mdc-tab-group.mat-mdc-tab-group > .mat-mdc-tab-header.mat-mdc-tab-header.mat-mdc-tab-header .mat-mdc-tab.mdc-tab--active {
   background:linear-gradient(155deg,#125875,#0c344b 65%,#08283c) !important;
   box-shadow:inset 0 0 0 2px #0b2d42,inset 0 0 14px #28c6ef24,0 0 7px #37dfff38 !important;
 }
 
-html body :is(.mat-tab-group,.mat-mdc-tab-group):is(.mat-tab-group,.mat-mdc-tab-group) > :is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header) :is(.mat-tab-label,.mat-mdc-tab):is(.mat-tab-label-active,.mdc-tab--active) :is(.mat-tab-label-content,.mdc-tab__text-label) {color:#e8fdff !important; text-shadow:0 0 8px #46ddff55;}
+html body .mat-mdc-tab-group.mat-mdc-tab-group > .mat-mdc-tab-header.mat-mdc-tab-header.mat-mdc-tab-header .mat-mdc-tab.mdc-tab--active .mdc-tab__text-label {color:#e8fdff !important; text-shadow:0 0 8px #46ddff55;}
 
-html body :is(.mat-tab-group,.mat-mdc-tab-group):is(.mat-tab-group,.mat-mdc-tab-group) > :is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header) :is(.mat-tab-label,.mat-mdc-tab):is(.mat-tab-label-active,.mdc-tab--active)::after {content:"";position:absolute;bottom:3px;left:18%;right:18%;height:3px;border-radius:4px;background:#54e5ff;box-shadow:0 0 7px #37dfff;pointer-events:none;}
+html body .mat-mdc-tab-group.mat-mdc-tab-group > .mat-mdc-tab-header.mat-mdc-tab-header.mat-mdc-tab-header .mat-mdc-tab.mdc-tab--active::after {content:"";position:absolute;bottom:3px;left:18%;right:18%;height:3px;border-radius:4px;background:#54e5ff;box-shadow:0 0 7px #37dfff;pointer-events:none;}
 
-html body :is(.mat-tab-group,.mat-mdc-tab-group):is(.mat-tab-group,.mat-mdc-tab-group) > :is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header) :is(.mat-ink-bar,.mdc-tab-indicator__content--underline) {opacity:0 !important;}
+html body .mat-mdc-tab-group.mat-mdc-tab-group > .mat-mdc-tab-header.mat-mdc-tab-header.mat-mdc-tab-header .mdc-tab-indicator__content--underline {opacity:0 !important;}
 
-html body :is(.mat-tab-group,.mat-mdc-tab-group):is(.mat-tab-group,.mat-mdc-tab-group) > :is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header) .img-new {display:inline-block;flex:none;vertical-align:middle;align-self:center;max-width:20px;object-fit:contain;}
+html body .mat-mdc-tab-group.mat-mdc-tab-group > .mat-mdc-tab-header.mat-mdc-tab-header.mat-mdc-tab-header .img-new {display:inline-block;flex:none;vertical-align:middle;align-self:center;max-width:20px;object-fit:contain;}
 
-html body :is(.mat-tab-group,.mat-mdc-tab-group):is(.mat-tab-group,.mat-mdc-tab-group) > :is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header) :is(.mat-tab-header-pagination-chevron,.mat-mdc-tab-header-pagination-chevron) {border-color:#9ce4ff !important;}
+html body .mat-mdc-tab-group.mat-mdc-tab-group > .mat-mdc-tab-header.mat-mdc-tab-header.mat-mdc-tab-header .mat-mdc-tab-header-pagination-chevron {border-color:#9ce4ff !important;}
 
 @media (hover:hover) {
 
-  html body :is(.mat-tab-group,.mat-mdc-tab-group):is(.mat-tab-group,.mat-mdc-tab-group) > :is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header) :is(.mat-tab-label,.mat-mdc-tab):not(:is(.mat-tab-label-active,.mdc-tab--active,.mat-tab-disabled,.mat-mdc-tab-disabled,.mdc-tab--disabled,[aria-disabled="true"])):hover {background:linear-gradient(145deg,#28546c,#17384e) !important;border-color:#76bed8 !important;}
+  html body .mat-mdc-tab-group.mat-mdc-tab-group > .mat-mdc-tab-header.mat-mdc-tab-header.mat-mdc-tab-header .mat-mdc-tab:not(:is(.mdc-tab--active,.mdc-tab--active,.mat-mdc-tab-disabled,.mat-mdc-tab-disabled,.mdc-tab--disabled,[aria-disabled="true"])):hover {background:linear-gradient(145deg,#28546c,#17384e) !important;border-color:#76bed8 !important;}
 
 }
 
-html body :is(.mat-tab-group,.mat-mdc-tab-group):is(.mat-tab-group,.mat-mdc-tab-group) > :is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header) :is(.mat-tab-label,.mat-mdc-tab):focus-visible {outline:2px solid #e1fbff !important;outline-offset:-4px;}
+html body .mat-mdc-tab-group.mat-mdc-tab-group > .mat-mdc-tab-header.mat-mdc-tab-header.mat-mdc-tab-header .mat-mdc-tab:focus-visible {outline:2px solid #e1fbff !important;outline-offset:-4px;}
 
-html body :is(.mat-tab-group,.mat-mdc-tab-group):is(.mat-tab-group,.mat-mdc-tab-group) > :is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header) :is(.mat-tab-label,.mat-mdc-tab):is(.mat-tab-disabled,.mat-mdc-tab-disabled,.mdc-tab--disabled,[aria-disabled="true"]) {opacity:.45 !important;cursor:default;}
+html body .mat-mdc-tab-group.mat-mdc-tab-group > .mat-mdc-tab-header.mat-mdc-tab-header.mat-mdc-tab-header .mat-mdc-tab:is(.mat-mdc-tab-disabled,.mat-mdc-tab-disabled,.mdc-tab--disabled,[aria-disabled="true"]) {opacity:.45 !important;cursor:default;}
 
 @media (max-width:600px) {
 
-  html body :is(.mat-tab-group,.mat-mdc-tab-group):is(.mat-tab-group,.mat-mdc-tab-group) > :is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header) {padding:14px 4px !important;border-radius:8px !important;}
+  html body .mat-mdc-tab-group.mat-mdc-tab-group > .mat-mdc-tab-header.mat-mdc-tab-header.mat-mdc-tab-header {padding:14px 4px !important;border-radius:8px !important;}
 
-  html body :is(.mat-tab-group,.mat-mdc-tab-group):is(.mat-tab-group,.mat-mdc-tab-group) > :is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header) :is(.mat-tab-labels,.mat-mdc-tab-labels) {gap:3px;}
+  html body .mat-mdc-tab-group.mat-mdc-tab-group > .mat-mdc-tab-header.mat-mdc-tab-header.mat-mdc-tab-header .mat-mdc-tab-labels {gap:3px;}
 
-  html body :is(.mat-tab-group,.mat-mdc-tab-group):is(.mat-tab-group,.mat-mdc-tab-group) > :is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header) :is(.mat-tab-label,.mat-mdc-tab) {min-height:50px !important;padding:8px 6px !important;border-radius:5px !important;}
+  html body .mat-mdc-tab-group.mat-mdc-tab-group > .mat-mdc-tab-header.mat-mdc-tab-header.mat-mdc-tab-header .mat-mdc-tab {min-height:50px !important;padding:8px 6px !important;border-radius:5px !important;}
 
-  html body :is(.mat-tab-group,.mat-mdc-tab-group):is(.mat-tab-group,.mat-mdc-tab-group) > :is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header) :is(.mat-tab-label,.mat-mdc-tab) :is(.mat-tab-label-content,.mdc-tab__text-label) {gap:2px;letter-spacing:0;font-size:clamp(13px,2.5vw,17px) !important;}
+  html body .mat-mdc-tab-group.mat-mdc-tab-group > .mat-mdc-tab-header.mat-mdc-tab-header.mat-mdc-tab-header .mat-mdc-tab .mdc-tab__text-label {gap:2px;letter-spacing:0;font-size:clamp(13px,2.5vw,17px) !important;}
 
 }
 
 @media (prefers-reduced-motion:reduce) {
- html body :is(.mat-tab-group,.mat-mdc-tab-group):is(.mat-tab-group,.mat-mdc-tab-group) > :is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header) :is(.mat-tab-label,.mat-mdc-tab) {transition:none !important;}
+ html body .mat-mdc-tab-group.mat-mdc-tab-group > .mat-mdc-tab-header.mat-mdc-tab-header.mat-mdc-tab-header .mat-mdc-tab {transition:none !important;}
  }
 
 
@@ -1981,11 +1997,11 @@ html body :is(.mat-tab-group,.mat-mdc-tab-group):is(.mat-tab-group,.mat-mdc-tab-
 
 
 
-  html body :is(.mat-tab-group,.mat-mdc-tab-group):is(.mat-tab-group,.mat-mdc-tab-group) > :is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header) {padding:14px 5px !important;}
+  html body .mat-mdc-tab-group.mat-mdc-tab-group > .mat-mdc-tab-header.mat-mdc-tab-header.mat-mdc-tab-header {padding:14px 5px !important;}
 
-  html body :is(.mat-tab-group,.mat-mdc-tab-group):is(.mat-tab-group,.mat-mdc-tab-group) > :is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header) :is(.mat-tab-label,.mat-mdc-tab) {min-height:clamp(56px,7.5vw,76px) !important;flex:1 0 auto!important;min-width:max-content!important;}
+  html body .mat-mdc-tab-group.mat-mdc-tab-group > .mat-mdc-tab-header.mat-mdc-tab-header.mat-mdc-tab-header .mat-mdc-tab {min-height:clamp(56px,7.5vw,76px) !important;flex:1 0 auto!important;min-width:max-content!important;}
 
-  html body :is(.mat-tab-group,.mat-mdc-tab-group):is(.mat-tab-group,.mat-mdc-tab-group) > :is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header) :is(.mat-tab-label,.mat-mdc-tab) :is(.mat-tab-label-content,.mdc-tab__text-label) {font-size:var(--mc-mobile-tab)!important;white-space:nowrap!important;}
+  html body .mat-mdc-tab-group.mat-mdc-tab-group > .mat-mdc-tab-header.mat-mdc-tab-header.mat-mdc-tab-header .mat-mdc-tab .mdc-tab__text-label {font-size:var(--mc-mobile-tab)!important;white-space:nowrap!important;}
 
 }
 
@@ -2044,29 +2060,29 @@ html body .mc-navigation-panel > .header-macro-section.header-macro-section.head
 /* V4.9 — Tab desktop 76px; portrait proporzionato; telefoni stretti 52px. */
 @media (max-width:480px) and (orientation:portrait) {
 
-  html body :is(.mat-tab-group,.mat-mdc-tab-group):is(.mat-tab-group,.mat-mdc-tab-group) > :is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header) :is(.mat-tab-label,.mat-mdc-tab) {min-height:52px !important;}
+  html body .mat-mdc-tab-group.mat-mdc-tab-group > .mat-mdc-tab-header.mat-mdc-tab-header.mat-mdc-tab-header .mat-mdc-tab {min-height:52px !important;}
 
 }
 
 
 /* V5.0 — Titolo e navigazione contigui, senza spazio verticale.
    Solo intestazioni seguite direttamente dai tab: nessuna modifica alle altre. */
-html body .mc-navigation-panel.mc-navigation-panel > .header-macro-section.header-macro-section.header-macro-section:has(+ :is(.mat-tab-group,.mat-mdc-tab-group)) {
+html body .mc-navigation-panel.mc-navigation-panel > .header-macro-section.header-macro-section.header-macro-section:has(+ .mat-mdc-tab-group) {
   margin-bottom:0 !important;
 }
 
-html body .mc-navigation-panel.mc-navigation-panel > .header-macro-section + :is(.mat-tab-group,.mat-mdc-tab-group) {
+html body .mc-navigation-panel.mc-navigation-panel > .header-macro-section + .mat-mdc-tab-group {
   margin-top:0 !important;
   padding-top:0 !important;
 }
 
-html body .mc-navigation-panel.mc-navigation-panel > .header-macro-section + :is(.mat-tab-group,.mat-mdc-tab-group) > :is(.mat-tab-header,.mat-mdc-tab-header) {
+html body .mc-navigation-panel.mc-navigation-panel > .header-macro-section + .mat-mdc-tab-group > .mat-mdc-tab-header {
   margin-top:0 !important;
 }
 
 @media (max-width:1025px) and (orientation:portrait) {
 
-  html body .mc-navigation-panel.mc-navigation-panel > .header-macro-section.header-macro-section.header-macro-section:has(+ :is(.mat-tab-group,.mat-mdc-tab-group)) {margin-bottom:0 !important;}
+  html body .mc-navigation-panel.mc-navigation-panel > .header-macro-section.header-macro-section.header-macro-section:has(+ .mat-mdc-tab-group) {margin-bottom:0 !important;}
 
 }
 
@@ -2169,6 +2185,7 @@ html body :is(
 
 
 /* Pannelli secondari / inner cards */
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
 html body :is(
   .mc-panel-secondary,
   .rs-sonde-station-caption,
@@ -2178,7 +2195,7 @@ html body :is(
   .webcam-kpi,
   .webcam-subpanel,
   .webcam-card,
-  .contact-card .mat-form-field-wrapper,
+  .contact-card .mat-mdc-text-field-wrapper,
   .table-meteocampoli,
   .mat-elevation-z8.table-meteocampoli
 ) {
@@ -2203,14 +2220,13 @@ html body :is(
 
 
 /* Input, select, textarea: più digitali ma leggibili */
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
 html body :is(
   input:not([type="checkbox"]):not([type="radio"]),
   select,
   textarea,
-  .mat-input-element,
-  .mat-select-trigger,
-  .mat-select-value,
-  .mat-select-value-text
+  .mat-mdc-input-element,
+  .mat-mdc-select-trigger
 ) {
   background: var(--mc-future-control-bg) !important;
   color: #17354b !important;
@@ -2233,9 +2249,9 @@ html body :is(
   input:not([type="checkbox"]):not([type="radio"]):focus,
   select:focus,
   textarea:focus,
-  .mat-focused .mat-input-element,
-  .mat-form-field.mat-focused .mat-form-field-outline,
-  .mat-form-field.mat-focused .mat-select-trigger
+  .mat-focused .mat-mdc-input-element,
+  .mat-mdc-form-field.mat-focused .mdc-notched-outline,
+  .mat-mdc-form-field.mat-focused .mat-mdc-select-trigger
 ) {
   outline: none !important;
   border-color: #74dbff !important;
@@ -2244,19 +2260,21 @@ html body :is(
 
 
 /* Mat form field shell */
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
 html body :is(
-  .mat-form-field-appearance-outline .mat-form-field-outline,
-  .mat-form-field-appearance-outline .mat-form-field-outline-start,
-  .mat-form-field-appearance-outline .mat-form-field-outline-gap,
-  .mat-form-field-appearance-outline .mat-form-field-outline-end
+  .mat-mdc-form-field .mdc-notched-outline,
+  .mat-mdc-form-field .mdc-notched-outline__leading,
+  .mat-mdc-form-field .mdc-notched-outline__notch,
+  .mat-mdc-form-field .mdc-notched-outline__trailing
 ) {
   color: rgba(138, 213, 245, .65) !important;
 }
 
 
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
 html body :is(
-  .mat-form-field-label,
-  .mat-select-arrow,
+  .mdc-floating-label,
+  .mat-mdc-select-arrow,
   .mat-datepicker-toggle-default-icon
 ) {
   color: #b7ddf2 !important;
@@ -2264,18 +2282,19 @@ html body :is(
 
 
 /* Pulsanti */
+/* MDC: selettore aggiornato; verifica visiva richiesta. */
 html body :is(
   button,
   .mc-reset,
   .nm-refresh,
   .rs-button,
   .custom-button,
-  .mat-raised-button,
-  .mat-stroked-button,
-  .mat-flat-button,
+  .mat-mdc-raised-button,
+  .mat-mdc-outlined-button,
+  .mat-mdc-unelevated-button,
   .webcam-refresh,
   .mc-contact-actions button
-):not(.mat-tab-label):not(.msl-buttons button):not(.mc-choice-button) {
+):not(.mat-mdc-tab):not(.msl-buttons button):not(.mc-choice-button) {
   background: linear-gradient(180deg, #2d6b96 0%, #194a6b 100%) !important;
   color: #eef9ff !important;
   border: 1px solid #8bd9fb !important;
@@ -2285,19 +2304,19 @@ html body :is(
 
 
 @media (hover: hover) {
-
+  /* MDC: selettore aggiornato; verifica visiva richiesta. */
   html body :is(
     button,
     .mc-reset,
     .nm-refresh,
     .rs-button,
     .custom-button,
-    .mat-raised-button,
-    .mat-stroked-button,
-    .mat-flat-button,
+    .mat-mdc-raised-button,
+    .mat-mdc-outlined-button,
+    .mat-mdc-unelevated-button,
     .webcam-refresh,
     .mc-contact-actions button
-  ):not(.mat-tab-label):not(.msl-buttons button):not(.mc-choice-button):not(:disabled):hover {
+  ):not(.mat-mdc-tab):not(.msl-buttons button):not(.mc-choice-button):not(:disabled):hover {
     background: linear-gradient(180deg, #367cab 0%, #21577c 100%) !important;
     border-color: #b2ecff !important;
     box-shadow: inset 0 1px 0 rgba(255,255,255,.20), 0 0 0 1px rgba(120,225,255,.18), 0 8px 16px rgba(3, 28, 48, .24) !important;
@@ -2321,7 +2340,7 @@ html body :is(
 /* Tabelle / box dati */
 html body :is(
   table,
-  .mat-table,
+  .mat-mdc-table,
   .effemeridi-table,
   .rs-noaa-table,
   .rs-recent-table
@@ -2333,8 +2352,8 @@ html body :is(
 
 html body :is(
   th,
-  .mat-header-cell,
-  .mat-header-row
+  .mat-mdc-header-cell,
+  .mat-mdc-header-row
 ) {
   background: rgba(38, 90, 124, .72) !important;
   color: #eaf8ff !important;
@@ -2383,20 +2402,20 @@ html body .mc-navigation-panel.mc-navigation-panel > .header-macro-section.heade
   color:#f0fbff !important;
 }
 
-html body :is(.mat-tab-group,.mat-mdc-tab-group):is(.mat-tab-group,.mat-mdc-tab-group) > :is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header),
-html body .mc-navigation-panel.mc-satellite-hud > .mc-navigation-tabs.mc-navigation-tabs > :is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header) {
+html body .mat-mdc-tab-group.mat-mdc-tab-group > .mat-mdc-tab-header.mat-mdc-tab-header.mat-mdc-tab-header,
+html body .mc-navigation-panel.mc-satellite-hud > .mc-navigation-tabs.mc-navigation-tabs > .mat-mdc-tab-header.mat-mdc-tab-header.mat-mdc-tab-header {
   background:var(--mc-steel-nav-bar) !important;
   border-color:#75afce !important;
   box-shadow:inset 0 1px 0 #a9eaff33,inset 0 -1px 0 #102c4555,0 3px 9px #00172940 !important;
 }
 
-html body :is(.mat-tab-group,.mat-mdc-tab-group):is(.mat-tab-group,.mat-mdc-tab-group) > :is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header) :is(.mat-tab-label,.mat-mdc-tab) {
+html body .mat-mdc-tab-group.mat-mdc-tab-group > .mat-mdc-tab-header.mat-mdc-tab-header.mat-mdc-tab-header .mat-mdc-tab {
   background:var(--mc-steel-nav-idle) !important;
   border-color:#729fba !important;
   box-shadow:inset 0 1px 0 #b5ebff25,inset 0 -1px 0 #0b2d4240 !important;
 }
 
-html body :is(.mat-tab-group,.mat-mdc-tab-group):is(.mat-tab-group,.mat-mdc-tab-group) > :is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header) :is(.mat-tab-label,.mat-mdc-tab):is(.mat-tab-label-active,.mdc-tab--active) {
+html body .mat-mdc-tab-group.mat-mdc-tab-group > .mat-mdc-tab-header.mat-mdc-tab-header.mat-mdc-tab-header .mat-mdc-tab.mdc-tab--active {
   background:var(--mc-steel-nav-active) !important;
   border-color:#54e5ff !important;
   box-shadow:inset 0 0 0 2px #123c55,inset 0 0 14px #28c6ef24,0 0 7px #37dfff38 !important;
@@ -2404,7 +2423,7 @@ html body :is(.mat-tab-group,.mat-mdc-tab-group):is(.mat-tab-group,.mat-mdc-tab-
 
 @media (hover:hover) {
 
-  html body :is(.mat-tab-group,.mat-mdc-tab-group):is(.mat-tab-group,.mat-mdc-tab-group) > :is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header):is(.mat-tab-header,.mat-mdc-tab-header) :is(.mat-tab-label,.mat-mdc-tab):not(:is(.mat-tab-label-active,.mdc-tab--active,.mat-tab-disabled,.mat-mdc-tab-disabled,.mdc-tab--disabled,[aria-disabled="true"])):hover {
+  html body .mat-mdc-tab-group.mat-mdc-tab-group > .mat-mdc-tab-header.mat-mdc-tab-header.mat-mdc-tab-header .mat-mdc-tab:not(:is(.mdc-tab--active,.mdc-tab--active,.mat-mdc-tab-disabled,.mat-mdc-tab-disabled,.mdc-tab--disabled,[aria-disabled="true"])):hover {
     background:linear-gradient(145deg,#397d9f,#245773) !important;
     border-color:#a1e7ff !important;
   }
@@ -2600,3 +2619,21 @@ html body .mc-content-title.mc-content-title.mc-content-title {
   html body .mc-choice-group > .mc-choice-button:last-child:nth-child(odd) {grid-column:span 12}
 }
 @media (prefers-reduced-motion:reduce) {html body .mc-choice-group > .mc-choice-button {transition:none}}
+
+/* Angular Material MDC 16: keep the outline color on its actual border segments. */
+html body .mat-mdc-form-field {
+  --mat-form-field-outlined-outline-color: rgba(138,213,245,.65);
+  --mat-form-field-outlined-hover-outline-color: #9ce4ff;
+  --mat-form-field-outlined-focus-outline-color: #74dbff;
+}
+html body .mc-info-dashboard .mc-contact-form .mat-mdc-form-field {
+  --mat-form-field-outlined-outline-color: #648da7;
+}
+html body .mat-mdc-tab-group > .mat-mdc-tab-header .mat-mdc-tab .mdc-tab__text-label {
+  font-weight: 700 !important; white-space: nowrap !important;
+}
+@media (min-width:1026px), (orientation:landscape) {
+  html body .mat-mdc-tab-group > .mat-mdc-tab-header .mat-mdc-tab {
+    min-height: 76px !important;
+  }
+}

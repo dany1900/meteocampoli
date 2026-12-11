@@ -1,15 +1,15 @@
-import {AfterViewInit, Component, ElementRef, Inject, NgZone, OnDestroy, OnInit, PLATFORM_ID, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, ElementRef, Inject, NgZone, OnDestroy, OnInit, PLATFORM_ID, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import {isPlatformBrowser} from '@angular/common';
 import {Subscription} from 'rxjs';
 import {SEOService} from '../../service/seoservice.service';
 import {Router} from '@angular/router';
 import {UtiliyService} from '../../service/utiliy.service';
-import {HttpClient} from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
-  selector: 'stazione-prato',
-  templateUrl: './stazione-prato.component.html',
-  styles: [`
+    selector: 'stazione-prato',
+    templateUrl: './stazione-prato.component.html',
+    styles: [`
     .mc-ecowitt-wait {
       min-height: 240px; padding: 28px 20px; box-sizing: border-box;
       display: flex; flex-direction: column; align-items: center;
@@ -43,7 +43,9 @@ import {HttpClient} from '@angular/common/http';
       .mc-ecowitt-wait p { font-size: 18px; }
     }
   `],
-  styleUrls: ['./stazione-prato.component.css']
+    styleUrls: ['./stazione-prato.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class StazionePratoComponent implements OnInit, AfterViewInit, OnDestroy {
 

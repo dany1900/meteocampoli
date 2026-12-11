@@ -1,6 +1,6 @@
 import {AnomaliesRouteThemeComponent} from '../../shared/meteo-ui/route-themes/anomalies-route-theme.component';
-import { CommonModule } from '@angular/common';
-import { Component, OnInit, Renderer2 } from '@angular/core';
+
+import { Component, OnInit, Renderer2, ChangeDetectionStrategy } from '@angular/core';
 import { SEOService } from '../../service/seoservice.service';
 import { Router } from '@angular/router';
 import { UtiliyService } from '../../service/utiliy.service';
@@ -22,11 +22,11 @@ interface GruppoAnomalie {
 }
 
 @Component({
-  standalone: true,
-  imports: [AnomaliesRouteThemeComponent, CommonModule],
-  selector: 'app-anomalie',
-  templateUrl: './anomalie.component.html',
-  styleUrls: ['./anomalie.component.css']
+    imports: [AnomaliesRouteThemeComponent],
+    selector: 'app-anomalie',
+    templateUrl: './anomalie.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrls: ['./anomalie.component.css']
 })
 export class AnomalieComponent implements OnInit {
   title: string;

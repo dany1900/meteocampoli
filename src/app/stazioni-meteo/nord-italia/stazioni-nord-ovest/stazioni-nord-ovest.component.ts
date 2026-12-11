@@ -1,6 +1,7 @@
-import { CommonModule } from '@angular/common';
+import { inject as mcZonelessInject, ChangeDetectorRef as McZonelessCdr } from '@angular/core';
+
 import { SharedModule } from '../../../shared/shared.module';
-import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { geografiaDpcnLiguria } from '../../../stazioni-meteo/italia-meteo/liguria-dpcn.mapping';
 import { provinciaDpcnPiemonte } from '../../../stazioni-meteo/italia-meteo/piemonte-dpcn.mapping';
@@ -63,13 +64,15 @@ interface EsitoFonte {
 }
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, SharedModule],
-  selector: 'stazioni-nord-ovest',
-  templateUrl: './stazioni-nord-ovest.component.html',
-  styleUrls: ['./stazioni-nord-ovest.component.css']
+    imports: [SharedModule],
+    selector: 'stazioni-nord-ovest',
+    templateUrl: './stazioni-nord-ovest.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrls: ['./stazioni-nord-ovest.component.css']
 })
 export class StazioniNordOvestComponent implements OnInit, OnDestroy {
+  private readonly mcZonelessCdr = mcZonelessInject(McZonelessCdr);
+
   private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
 
   title: string;
@@ -547,6 +550,7 @@ export class StazioniNordOvestComponent implements OnInit, OnDestroy {
       this.fonte(this.urlMeteoNetwork, 'MeteoNetwork'),
       ...this.retiDpcn.map(r => this.fonteRegionale(r))
     ]).subscribe(esiti => {
+        this.mcZonelessCdr.markForCheck();
       this.caricamentoStazioni = false;
       this.tutteLeStazioni = esiti.flatMap(e => e.stazioni);
       this.usaCacheObsoleta = esiti.some(e => e.cacheObsoleta);

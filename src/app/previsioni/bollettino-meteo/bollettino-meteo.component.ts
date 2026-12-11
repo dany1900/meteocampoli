@@ -1,10 +1,11 @@
-import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { inject as mcZonelessInject, ChangeDetectorRef as McZonelessCdr } from '@angular/core';
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { HttpClient } from '@angular/common/http';
 import { finalize } from 'rxjs/operators';
-type PdfJsModule = typeof import('pdfjs-dist/legacy/build/pdf');
+type PdfJsModule = typeof import('pdfjs-dist');
 import { SEOService } from '../../service/seoservice.service';
 import { Router } from '@angular/router';
 import { UtiliyService } from '../../service/utiliy.service';
@@ -45,11 +46,15 @@ interface RispostaAllerteZonaG {
 }
 
 @Component({
-  selector: 'app-bollettino-meteo',
-  templateUrl: './bollettino-meteo.component.html',
-  styleUrls: ['./bollettino-meteo.component.css']
+    selector: 'app-bollettino-meteo',
+    templateUrl: './bollettino-meteo.component.html',
+    styleUrls: ['./bollettino-meteo.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class BollettinoMeteoComponent implements OnInit {
+  private readonly mcZonelessCdr = mcZonelessInject(McZonelessCdr);
+
   private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
 
   title: string;
@@ -274,7 +279,7 @@ export class BollettinoMeteoComponent implements OnInit {
     let worker: Worker | null = null;
 
     try {
-      pdfjsLib = await import('pdfjs-dist/legacy/build/pdf');
+      pdfjsLib = await import('pdfjs-dist');
       if (richiesta !== this.richiestaPdf) { return; }
       console.log('[Zona G] Inizio lettura PDF:', dataDocumento);
       console.log('[Zona G] Versione PDF.js:', pdfjsLib.version);
@@ -290,9 +295,9 @@ export class BollettinoMeteoComponent implements OnInit {
         throw new Error('Il proxy non ha restituito un PDF valido (%PDF- assente).');
       }
 
-      // Worker esplicito: usare il file 3.11.174 pubblicato negli assets.
+      // Worker ESM della stessa versione della libreria PDF.js.
       // Non creare un worker a ogni refresh senza poi terminarlo.
-      worker = new Worker('/assets/pdfjs/pdf.worker.min.js');
+      worker = new Worker('/assets/pdfjs/6.5.438/pdf.worker.min.mjs', { type: 'module' });
       worker.onerror = (evento: ErrorEvent) => {
         console.error('[Zona G] Errore JavaScript nel worker:', evento.message, evento);
       };
@@ -335,7 +340,7 @@ export class BollettinoMeteoComponent implements OnInit {
           if (!contesto) {
             throw new Error('Canvas 2D non supportato dal browser.');
           }
-          await pagina.render({ canvasContext: contesto, viewport }).promise;
+          await pagina.render({ canvas, canvasContext: contesto, viewport }).promise;
           if (richiesta === this.richiestaPdf) {
             this.mappaPrimaPaginaUrl = canvas.toDataURL('image/jpeg', 0.88);
             this.mappaAnteprimaErrore = '';
@@ -350,7 +355,7 @@ export class BollettinoMeteoComponent implements OnInit {
           }
         }
       } finally {
-        await documento.destroy();
+        await documento.loadingTask.destroy();
       }
       if (richiesta !== this.richiestaPdf) { return; }
 
@@ -387,7 +392,7 @@ export class BollettinoMeteoComponent implements OnInit {
         }
         worker.terminate();
       }
-      if (richiesta === this.richiestaPdf) { this.allerteCaricamento = false; }
+      if (richiesta === this.richiestaPdf) { this.allerteCaricamento = false; this.mcZonelessCdr.markForCheck(); }
     }
   }
 
@@ -407,9 +412,10 @@ export class BollettinoMeteoComponent implements OnInit {
     this.http.get<BollettinoLazioResponse>(this.urlApiBollettino, {
       params: { _: Date.now().toString() }
     }).pipe(
-      finalize(() => { this.bollettinoCaricamento = false; })
+      finalize(() => { this.bollettinoCaricamento = false; this.mcZonelessCdr.markForCheck(); })
     ).subscribe({
       next: dati => {
+        this.mcZonelessCdr.markForCheck();
         if (!dati || typeof dati.disponibile !== 'boolean' ||
           dati.zona !== this.zonaAllerta) {
           this.bollettinoErrore = 'Risposta del servizio bollettini non valida.';
@@ -443,6 +449,7 @@ export class BollettinoMeteoComponent implements OnInit {
         }
       },
       error: errore => {
+        this.mcZonelessCdr.markForCheck();
         console.error('Errore recupero bollettino Regione Lazio:', errore);
         this.bollettinoErrore =
           'Impossibile recuperare automaticamente il bollettino regionale. ' +

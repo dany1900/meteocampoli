@@ -1,4 +1,5 @@
-import { Component, OnInit, OnDestroy, Renderer2, ViewChild } from '@angular/core';
+import { inject as mcZonelessInject, ChangeDetectorRef as McZonelessCdr } from '@angular/core';
+import { Component, OnInit, OnDestroy, Renderer2, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { SEOService } from '../../service/seoservice.service';
 import { Router } from '@angular/router';
 import { UtiliyService } from '../../service/utiliy.service';
@@ -11,11 +12,15 @@ import { formatDate } from '@angular/common';
 import { Subscription } from 'rxjs';
 
 @Component({
-  selector: 'terremoti-italia',
-  templateUrl: './terremoti-italia.component.html',
-  styleUrls: ['./terremoti-italia.component.css']
+    selector: 'terremoti-italia',
+    templateUrl: './terremoti-italia.component.html',
+    styleUrls: ['./terremoti-italia.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TerremotiItaliaComponent implements OnInit, OnDestroy {
+  private readonly mcZonelessCdr = mcZonelessInject(McZonelessCdr);
+
   title = 'Terremoti Elenco Italia - Meteo Campoli';
   description = 'Monitoraggio degli eventi sismici in Italia e ricerca terremoti INGV per data, magnitudo e profondità.';
   keywords = 'terremoti meteo campoli, lista terremoti, ultimi terremoti campoli, terremoti campoli appennino, ultimo terremoto campoli, lista terremoti campoli appennino, elenco terremoti in italia, lista ultimi terremoti, lista terremoti ingv aggiornata, elenco sismico italiano, iside terremoti, iside lista terremoti, elenco scosse terremoto, terremoti elenco, ingv lista terremoti iside, meteo terremoti altervista, istituto nazionale geofisica e vulcanologia lista terremoti, lista terremoti italia, elenco terremoti italia, elenco terremoti, lista terremoti qualsiasi magnitudo, bollettino terremoti, terremoti mondo';
@@ -245,11 +250,13 @@ export class TerremotiItaliaComponent implements OnInit, OnDestroy {
     console.log('[TERREMOTI ITALIA] REQUEST URL:', url + '?' + queryParams.toString());
     this.richiesta = this.http.get(url, { params: queryParams, responseType: 'text' }).subscribe(
       data => {
+        this.mcZonelessCdr.markForCheck();
         this.aggiornaRisultati(this.leggiRisposta(data || ''));
         console.log('[TERREMOTI ITALIA] Eventi trovati:', this.totalSize);
         this.terminaCaricamento();
       },
       error => {
+        this.mcZonelessCdr.markForCheck();
         console.error('[TERREMOTI ITALIA] Errore HTTP:', error);
         this.aggiornaRisultati([]);
         this.ricercaEffettuata = false;

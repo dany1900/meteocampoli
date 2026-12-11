@@ -5,7 +5,12 @@ import {
   OnInit,
   OnDestroy,
   NgZone,
-  PLATFORM_ID
+  PLATFORM_ID,
+  ChangeDetectionStrategy,
+  ApplicationRef,
+  ChangeDetectorRef,
+  inject,
+  isDevMode
 } from '@angular/core';
 
 import {
@@ -14,20 +19,27 @@ import {
 } from '@angular/common';
 
 import {Router, NavigationStart, NavigationEnd, NavigationCancel, NavigationError, RouteConfigLoadStart, RouteConfigLoadEnd, Route} from '@angular/router';
-import {Subscription} from 'rxjs';
+import {Subscription, filter, take} from 'rxjs';
 import {SEOService} from './service/seoservice.service';
 import {UtiliyService} from './service/utiliy.service';
-import {DeviceDetectorService} from 'ngx-device-detector';
+import {MeteoDeviceService} from './service/meteo-device.service';
 import {NavigationWarmupService} from './service/navigation-warmup.service';
 
 @Component({
-  selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css']
+    selector: 'app-root',
+    templateUrl: './app.component.html',
+    styleUrls: ['./app.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AppComponent implements OnInit, OnDestroy {
 
   private navSub?: Subscription;
+  private stabilitySub?: Subscription;
+  private adPlacementSub?: Subscription;
+  private adPlacementTimer?: number;
+  private readonly mcAppRef = inject(ApplicationRef);
+  private readonly mcCdr = inject(ChangeDetectorRef);
   private frame = 0;
   private lastId = 0;
   private restoreId: number | null = null;
@@ -102,6 +114,7 @@ export class AppComponent implements OnInit, OnDestroy {
   data: any;
 
   isMobile = false;
+  adsPlacementReady = false;
 
   constructor(
     private seo: SEOService,
@@ -109,7 +122,7 @@ export class AppComponent implements OnInit, OnDestroy {
     private zone: NgZone,
     private scroll: ViewportScroller,
     public utilityService: UtiliyService,
-    private deviceService: DeviceDetectorService,
+    private deviceService: MeteoDeviceService,
     private warmup: NavigationWarmupService,
     @Inject(PLATFORM_ID) private platformId: object
   ) {
@@ -118,6 +131,12 @@ export class AppComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.seo.initialize();
     if (!isPlatformBrowser(this.platformId)) { return; }
+    // Development-only check before enabling hydration in the next phase.
+    if (isDevMode()) {
+      this.stabilitySub = this.mcAppRef.isStable.pipe(
+        filter(stable => stable), take(1)
+      ).subscribe(() => console.info('[Meteo Campoli] ApplicationRef.isStable = true'));
+    }
 
     try { this.debugNavigation = sessionStorage.getItem('mc-nav-debug') === '1'; } catch { /* optional diagnostics */ }
     this.oldRestoration = window.history.scrollRestoration;
@@ -125,7 +144,22 @@ export class AppComponent implements OnInit, OnDestroy {
     this.lastPath = this.normalizePath(this.router.url);
     this.initialNavigationCompleted = this.router.navigated && !this.router.getCurrentNavigation();
     this.lastId = this.initialNavigationCompleted ? (window.history.state?.navigationId || 0) : 0;
-    this.isMobile = this.deviceService.isMobile();
+    // Keep the prerendered desktop placeholder during the initial render.
+    // Enable exactly one advertising slot after the first stable browser render.
+    this.adPlacementSub = this.mcAppRef.isStable.pipe(
+      filter(stable => stable), take(1)
+    ).subscribe(() => {
+      this.zone.runOutsideAngular(() => {
+        this.adPlacementTimer = window.setTimeout(() => {
+          if (this.destroyed) { return; }
+          this.zone.run(() => {
+            this.isMobile = this.deviceService.isMobile();
+            this.adsPlacementReady = true;
+            this.mcCdr.markForCheck();
+          });
+        }, 0);
+      });
+    });
 
     this.navSub = this.router.events.subscribe(event => {
       if (event instanceof RouteConfigLoadStart) {
@@ -330,7 +364,10 @@ export class AppComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.destroyed = true;
     this.navSub?.unsubscribe();
+    this.stabilitySub?.unsubscribe();
+    this.adPlacementSub?.unsubscribe();
     if (isPlatformBrowser(this.platformId)) {
+      if (this.adPlacementTimer !== undefined) { window.clearTimeout(this.adPlacementTimer); }
       document.removeEventListener('click', this.onNavigationClick, true);
       document.removeEventListener('keydown', this.onTabKeydown, true);
       document.removeEventListener('pointerover', this.onMenuHint, true);

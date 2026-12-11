@@ -499,7 +499,7 @@ html body .rs-page.mc-rs-hud.mc-rs-hud .rs-temperature-grid,
 html body .rs-page.mc-rs-hud.mc-rs-hud .rs-summary-grid {
   gap: 12px !important;
 }
-html body .rs-page.mc-rs-hud.mc-rs-hud :is(.rs-temperature-card, .rs-summary-card) {
+html body .rs-page.mc-rs-hud.mc-rs-hud :is(.rs-temperature-card,.rs-summary-card) {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -514,7 +514,7 @@ html body .rs-page.mc-rs-hud.mc-rs-hud :is(.rs-temperature-card, .rs-summary-car
   box-shadow: var(--rs-hud-card-shadow) !important;
   text-align: center;
 }
-html body .rs-page.mc-rs-hud.mc-rs-hud :is(.rs-temperature-card, .rs-summary-card)::before {
+html body .rs-page.mc-rs-hud.mc-rs-hud :is(.rs-temperature-card,.rs-summary-card)::before {
   content: "";
   position: absolute;
   top: 0;
@@ -636,7 +636,7 @@ html body .rs-page.mc-rs-hud.mc-rs-hud .rs-table tr.rs-highlight td :is(strong,.
   font-weight: 700 !important;
 }
 @media only screen and (max-width: 1025px) and (orientation: portrait) {
-html body .rs-page.mc-rs-hud.mc-rs-hud :is(.rs-temperature-card, .rs-summary-card) {
+html body .rs-page.mc-rs-hud.mc-rs-hud :is(.rs-temperature-card,.rs-summary-card) {
     padding: 12px 10px 11px !important;
     gap: 7px;
   }
@@ -649,7 +649,7 @@ html body .rs-page.mc-rs-hud.mc-rs-hud .rs-summary-card > span:first-child {
 html body .rs-page.mc-rs-hud.mc-rs-hud .rs-table-container {
     padding: 6px !important;
   }
-html body .rs-page.mc-rs-hud.mc-rs-hud :is(.rs-temperature-card, .rs-summary-card) {
+html body .rs-page.mc-rs-hud.mc-rs-hud :is(.rs-temperature-card,.rs-summary-card) {
     padding: 10px 8px !important;
   }
 html body .rs-page.mc-rs-hud.mc-rs-hud .rs-temperature-card .rs-height,

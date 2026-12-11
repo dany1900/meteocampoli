@@ -9,16 +9,18 @@
     <section class="nm-panel mc-panel" aria-label="Selezione area geografica">
       <h2 class="nm-title mc-panel-title">Seleziona la zona</h2>
       <div class="nm-tabs" role="group" aria-label="Zone italiane">
-        <button type="button" *ngFor="let zona of zone" class="nm-tab"
-                [class.nm-tab-active]="zonaSelezionata === zona.id"
-                [attr.aria-pressed]="zonaSelezionata === zona.id" (click)="selezionaZona(zona.id)">
-          {{ zona.nome }} <span class="nm-tab-count">{{ contaZona(zona.id) }}</span>
-        </button>
+        @for (zona of zone; track zona) {
+          <button type="button" class="nm-tab"
+            [class.nm-tab-active]="zonaSelezionata === zona.id"
+            [attr.aria-pressed]="zonaSelezionata === zona.id" (click)="selezionaZona(zona.id)">
+            {{ zona.nome }} <span class="nm-tab-count">{{ contaZona(zona.id) }}</span>
+          </button>
+        }
       </div>
       <div class="nm-controls nm-controls-main mc-panel-secondary mc-filter-group">
         <label class="nm-search-label" for="nm-cerca">Cerca località, comune o provincia
           <input id="nm-cerca" type="search" placeholder="Es. Campo Catino, AQ, Gran Sasso..."
-                 [value]="ricerca" (input)="ricerca = $any($event.target).value; aggiornaFiltri()">
+            [value]="ricerca" (input)="ricerca = $any($event.target).value; aggiornaFiltri()">
         </label>
         <label class="nm-sort-label" for="nm-ordina">Ordina le stazioni
           <select id="nm-ordina" [value]="ordinamento" (change)="ordinamento = $any($event.target).value; aggiornaFiltri()">
@@ -40,12 +42,18 @@
       </div>
       <p class="nm-filter-note">Rilievi recenti: finestra di 48 ore con 24 ore di margine, poiché Meteomont fornisce solo la data.</p>
     </section>
-    <div *ngIf="caricamento" class="nm-info mc-panel" role="status">Caricamento delle stazioni Meteomont...</div>
-    <div *ngIf="!caricamento && datiDiRiserva" class="nm-warning mc-panel-secondary" role="status">
-      <strong>Dati di riserva (non aggiornati).</strong> Il collegamento alla fonte non è riuscito: sono visualizzate le osservazioni del JSON salvato il 9 novembre 2026, che possono risalire a mesi o anni precedenti. Controlla sempre la data su ogni scheda.
-    </div>
-    <div *ngIf="!caricamento && errore && !datiDiRiserva" class="nm-warning mc-panel-secondary" role="alert">{{ errore }}</div>
-    <ng-container *ngIf="!caricamento">
+    @if (caricamento) {
+      <div class="nm-info mc-panel" role="status">Caricamento delle stazioni Meteomont...</div>
+    }
+    @if (!caricamento && datiDiRiserva) {
+      <div class="nm-warning mc-panel-secondary" role="status">
+        <strong>Dati di riserva (non aggiornati).</strong> Il collegamento alla fonte non è riuscito: sono visualizzate le osservazioni del JSON salvato il 9 novembre 2026, che possono risalire a mesi o anni precedenti. Controlla sempre la data su ogni scheda.
+      </div>
+    }
+    @if (!caricamento && errore && !datiDiRiserva) {
+      <div class="nm-warning mc-panel-secondary" role="alert">{{ errore }}</div>
+    }
+    @if (!caricamento) {
       <div class="nm-stats mc-panel-secondary" aria-label="Riepilogo delle stazioni filtrate">
         <div class="nm-stat mc-panel"><span>Stazioni trovate</span><strong>{{ visualizzate.length }}</strong></div>
         <div class="nm-stat nm-stat-snow mc-panel"><span>Con neve al suolo</span><strong>{{ contaConNeve }}</strong></div>
@@ -58,19 +66,25 @@
           <button type="button" class="nm-refresh" (click)="caricaStazioni()">Aggiorna dati</button>
         </div>
       </div>
-      <div *ngIf="!visualizzate.length" class="nm-info mc-panel" role="status">
-        <p>Nessuna stazione corrisponde ai filtri selezionati.</p>
-        <button *ngIf="soloRecenti && contaZona(zonaSelezionata) > 0" type="button" class="nm-refresh" (click)="mostraAncheStoriche()">Mostra anche rilievi precedenti</button>
-      </div>
+      @if (!visualizzate.length) {
+        <div class="nm-info mc-panel" role="status">
+          <p>Nessuna stazione corrisponde ai filtri selezionati.</p>
+          @if (soloRecenti && contaZona(zonaSelezionata) > 0) {
+            <button type="button" class="nm-refresh" (click)="mostraAncheStoriche()">Mostra anche rilievi precedenti</button>
+          }
+        </div>
+      }
       <!-- La lista centralizzata gestisce Classica, Compatta, Confronto e paginazione. -->
-      <app-sticker-meteo-list *ngIf="stazioniVisibili.length"
-                              [stazioni]="stazioniVisibili" [sogliaMinuti]="sogliaMinuti"
-                              [trackByStazione]="trackSticker" [mostraSelettore]="true"
-                              [totaleStazioni]="visualizzate.length" [limiteVisualizzazione]="limiteVisualizzazione"
-                              [dimensionePagina]="passoVisualizzazione" [mostraPaginazione]="true"
-                              [mostraConteggioPaginazione]="true" (mostraAltre)="mostraAltre()">
-      </app-sticker-meteo-list>
-    </ng-container>
+      @if (stazioniVisibili.length) {
+        <app-sticker-meteo-list
+          [stazioni]="stazioniVisibili" [sogliaMinuti]="sogliaMinuti"
+          [trackByStazione]="trackSticker" [mostraSelettore]="true"
+          [totaleStazioni]="visualizzate.length" [limiteVisualizzazione]="limiteVisualizzazione"
+          [dimensionePagina]="passoVisualizzazione" [mostraPaginazione]="true"
+          [mostraConteggioPaginazione]="true" (mostraAltre)="mostraAltre()">
+        </app-sticker-meteo-list>
+      }
+    }
     <p class="nm-source mc-panel-secondary">Fonte: <a href="https://meteomont.carabinieri.it/" target="_blank" rel="noopener noreferrer">METEOMONT CARABINIERI</a> — rete delle stazioni manuali. L'innevamento e le temperature si riferiscono esclusivamente alla data dell'ultimo rilievo della singola stazione. I dati non costituiscono un bollettino valanghe né un'indicazione delle condizioni attuali per escursioni.</p>
   </div>
 </section>

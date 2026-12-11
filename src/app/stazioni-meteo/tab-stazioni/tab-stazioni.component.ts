@@ -1,15 +1,20 @@
-import { Component, ElementRef, OnChanges, OnInit, OnDestroy } from '@angular/core';
+import { inject as mcZonelessInject, ChangeDetectorRef as McZonelessCdr } from '@angular/core';
+import { Component, ElementRef, OnChanges, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
 import { UtiliyService } from '../../service/utiliy.service';
 
 @Component({
-  selector: 'tab-stazioni',
-  templateUrl: './tab-stazioni.component.html',
-  styleUrls: ['./tab-stazioni.component.css']
+    selector: 'tab-stazioni',
+    templateUrl: './tab-stazioni.component.html',
+    styleUrls: ['./tab-stazioni.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TabStazioniComponent implements OnInit, OnChanges, OnDestroy {
+  private readonly mcZonelessCdr = mcZonelessInject(McZonelessCdr);
+
   id = 0;
   paramTab = '';
   pathGlobale = '';
@@ -84,6 +89,7 @@ export class TabStazioniComponent implements OnInit, OnChanges, OnDestroy {
     this.routerSubscription = this.router.events.pipe(
       filter((event): event is NavigationEnd => event instanceof NavigationEnd)
     ).subscribe(event => {
+        this.mcZonelessCdr.markForCheck();
       this.sincronizzaTab(event.urlAfterRedirects);
     });
 

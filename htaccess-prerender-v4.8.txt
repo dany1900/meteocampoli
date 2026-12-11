@@ -1,0 +1,504 @@
+# =====================================================
+# METEO CAMPOLI - SEO VERSIONE 4.8 - COMPATIBILITA PRERENDER
+# REDIRECT PERMANENTI VERIFICATI
+# =====================================================
+
+SetEnv modHeadersAvailable true
+
+Options All -Indexes
+
+# PDF.js 6 - moduli JavaScript e WebAssembly
+<IfModule mod_mime.c>
+  AddType text/javascript .mjs
+  AddType application/wasm .wasm
+</IfModule>
+
+# =====================================================
+# CACHE BROWSER
+# =====================================================
+
+<IfModule mod_expires.c>
+
+ExpiresActive On
+
+ExpiresByType image/jpg "access 1 year"
+ExpiresByType image/webp "access 1 year"
+ExpiresByType image/jpeg "access 1 year"
+ExpiresByType image/gif "access 1 year"
+ExpiresByType image/png "access 1 year"
+ExpiresByType text/css "access 1 month"
+ExpiresByType text/html "access 1 month"
+ExpiresByType application/pdf "access 1 month"
+ExpiresByType text/x-javascript "access 1 month"
+ExpiresByType application/x-shockwave-flash "access 1 month"
+ExpiresByType image/x-icon "access 1 year"
+
+# Cache manifest
+
+ExpiresByType text/cache-manifest "access plus 0 seconds"
+
+# HTML
+
+ExpiresByType text/html "access plus 0 seconds"
+
+# Data
+
+ExpiresByType application/xml "access plus 0 seconds"
+ExpiresByType application/json "access plus 0 seconds"
+
+# RSS feed
+
+ExpiresByType application/rss+xml "access plus 1 hour"
+
+# Favicon
+
+ExpiresByType image/x-icon "access plus 1 week"
+
+# Media
+
+ExpiresByType image/gif "access plus 1 year"
+ExpiresByType image/png "access plus 1 year"
+ExpiresByType image/jpg "access plus 1 year"
+ExpiresByType image/jpeg "access plus 1 year"
+ExpiresByType video/ogg "access plus 1 year"
+ExpiresByType audio/ogg "access plus 1 year"
+ExpiresByType video/mp4 "access plus 1 year"
+ExpiresByType video/webm "access plus 1 year"
+
+# HTC files
+
+ExpiresByType text/x-component "access plus 1 month"
+
+# Webfonts
+
+ExpiresByType font/truetype "access plus 1 month"
+ExpiresByType font/opentype "access plus 1 month"
+ExpiresByType application/x-font-woff "access plus 1 month"
+ExpiresByType image/svg+xml "access plus 1 month"
+ExpiresByType application/vnd.ms-fontobject "access plus 1 month"
+
+# CSS and JavaScript
+
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType text/javascript "access plus 1 year"
+
+ExpiresDefault "access 3 month"
+
+</IfModule>
+
+# =====================================================
+# CACHE HEADERS
+# =====================================================
+
+<IfModule mod_headers.c>
+
+Header set Access-Control-Allow-Origin "*"
+Header set Content-Security-Policy "upgrade-insecure-requests;"
+Header set Access-Control-Allow-Methods "GET,POST,OPTIONS,DELETE,PUT"
+Header set X-Content-Type-Options "nosniff"
+Header append X-Frame-Options "SAMEORIGIN"
+Header set X-XSS-Protection "1; mode=block"
+Header unset X-Powered-By
+Header edit Set-Cookie ^(.*)$ "$1; httpOnly; secure"
+
+
+  <FilesMatch "\.(ico|flv|jpg|jpeg|png|gif|css|swf)$">
+    Header set Cache-Control "max-age=31536000, public"
+  </FilesMatch>
+
+  <FilesMatch "\.(html|htm)$">
+    Header unset Cache-Control
+    Header always unset Cache-Control
+    Header always set Cache-Control "no-cache, must-revalidate, max-age=0"
+  </FilesMatch>
+
+  <FilesMatch "\.(pdf)$">
+    Header set Cache-Control "max-age=86400, public"
+  </FilesMatch>
+
+  <FilesMatch "\.(js)$">
+    Header set Cache-Control "max-age=31536000, private"
+  </FilesMatch>
+
+  <FilesMatch "\.(csv)$">
+    Header set Cache-Control "max-age=86400, public"
+  </FilesMatch>
+
+</IfModule>
+
+# =====================================================
+# REWRITE - SEO E ANGULAR
+# =====================================================
+
+<IfModule mod_dir.c>
+  DirectorySlash Off
+</IfModule>
+
+<IfModule mod_rewrite.c>
+
+  Options -Indexes +FollowSymLinks
+
+  RewriteEngine On
+  RewriteOptions AllowNoSlash
+
+  RewriteBase /
+
+  # ===================================================
+  # HOMEPAGE STORICA - REDIRECT 301 VERIFICATO
+  # THE_REQUEST evita loop con il fallback Angular
+  # ===================================================
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteCond %{THE_REQUEST} \s/+index\.html?(\?|\s) [NC]
+  RewriteRule ^index\.html?$ https://meteocampoli.altervista.org/dati-attuali [R=301,L]
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^riepilogo\.htm$ https://meteocampoli.altervista.org/riepilogo [R=302,L]
+
+  # ===================================================
+  # STAZIONI METEOROLOGICHE
+  # ===================================================
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^temperature-meteonetwork\.html$ https://meteocampoli.altervista.org/stazioni-meteo/generale [R=301,L]
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^temperature\.htm$ https://meteocampoli.altervista.org/stazioni-meteo/generale [R=302,L]
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^lazio\.html$ https://meteocampoli.altervista.org/stazioni-meteo/lazio [R=301,L]
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^abruzzo\.html$ https://meteocampoli.altervista.org/stazioni-meteo/abruzzo [R=302,L]
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^molise\.html$ https://meteocampoli.altervista.org/stazioni-meteo/molise [R=302,L]
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^retemeteo\.html$ https://meteocampoli.altervista.org/stazioni-meteo/rete-meteo [R=302,L]
+
+  # ===================================================
+  # PREVISIONI
+  # ===================================================
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^thisyear\.htm$ https://meteocampoli.altervista.org/previsioni [R=302,L]
+
+  # ===================================================
+  # WEBCAM
+  # ===================================================
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^images\.htm$ https://meteocampoli.altervista.org/webcam/immagini [R=302,L]
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^(webcam\.htm|webcam-lazio\.html)$ https://meteocampoli.altervista.org/webcam/montagna/lazio [R=302,L]
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^webcam1\.htm$ https://meteocampoli.altervista.org/webcam/limitrofe [R=302,L]
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^webcam-abruzzo\.html$ https://meteocampoli.altervista.org/webcam/montagna/abruzzo [R=302,L]
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^webcam-umbro-marchigiane\.html$ https://meteocampoli.altervista.org/webcam/montagna/umbria [R=302,L]
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^webcam-molise\.html$ https://meteocampoli.altervista.org/webcam/montagna/molise [R=301,L]
+
+  # ===================================================
+  # SATELLITE
+  # ===================================================
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^satellite\.htm$ https://meteocampoli.altervista.org/satellite/generale [R=301,L]
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^satellite-protezione-civile\.html$ https://meteocampoli.altervista.org/satellite/italia [R=302,L]
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^satellite-centro\.html$ https://meteocampoli.altervista.org/satellite/centro-italia [R=301,L]
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^satelliteCentro\.html$ https://meteocampoli.altervista.org/satellite/centro-italia [R=302,L]
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^satellite-nord\.html$ https://meteocampoli.altervista.org/satellite/nord-italia [R=302,L]
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^satellite-sud\.html$ https://meteocampoli.altervista.org/satellite/sud-italia [R=302,L]
+
+  # ===================================================
+  # TERREMOTI
+  # ===================================================
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^(terremoti\.html|terremoti-italia\.html)$ https://meteocampoli.altervista.org/terremoti/italia [R=302,L]
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^terremoti-mondo\.html$ https://meteocampoli.altervista.org/terremoti/mondo [R=302,L]
+
+  # ===================================================
+  # INFORMAZIONI
+  # ===================================================
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^infos\.htm$ https://meteocampoli.altervista.org/info/curiosita [R=302,L]
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^(effemeridi\.htm|sole-monitoraggio\.html)$ https://meteocampoli.altervista.org/info/effemeridi [R=302,L]
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^ondata-caldo-2017\.html$ https://meteocampoli.altervista.org/info/curiosita/ondata-caldo-2017 [R=302,L]
+
+  # ===================================================
+  # SEO 4.3 - ALIAS STORICI DA GOOGLE SEARCH CONSOLE
+  # ===================================================
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^qualita-aria/?$ https://meteocampoli.altervista.org/dati-attuali/qualita-aria [R=301,L]
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^info/articoli/giardinaggio/pesche/?$ https://meteocampoli.altervista.org/info/articoli/giardinaggio/pesco [R=301,L]
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^info/articoli/giardinaggio/ulivi/?$ https://meteocampoli.altervista.org/info/articoli/giardinaggio/ulivo [R=301,L]
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^info/articoli/meteo/nocciolo/?$ https://meteocampoli.altervista.org/info/articoli/giardinaggio/nocciolo [R=301,L]
+
+  # SEO 4.8 - vecchio indice degli articoli
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^articoli/index\.htm$ https://meteocampoli.altervista.org/info/articoli/meteo [R=301,L]
+
+  # SEO 4.4 - redirect gia previsto dal routing Angular
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^stazioni-meteo/sud-italia/?$ https://meteocampoli.altervista.org/stazioni-meteo/campania [R=301,L]
+
+  # ===================================================
+  # HTTP VERSO HTTPS - PERMANENTE 301
+  # Configurazione Altervista / Cloudflare verificata
+  # ===================================================
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteCond %{HTTP:X-Forwarded-Proto} ^http$ [NC]
+  RewriteRule ^ https://meteocampoli.altervista.org%{REQUEST_URI} [R=301,L]
+
+  # ===================================================
+  # WWW VERSO DOMINIO CANONICO - PERMANENTE 301
+  # ===================================================
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteCond %{HTTP_HOST} ^www\.meteocampoli\.altervista\.org$ [NC]
+  RewriteRule ^ https://meteocampoli.altervista.org%{REQUEST_URI} [R=301,L]
+
+  # ===================================================
+  # ANGULAR SPA FALLBACK
+  # ===================================================
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^$ https://meteocampoli.altervista.org/dati-attuali [R=301,L]
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^satellite/estero/?$ https://meteocampoli.altervista.org/satellite/europa [R=302,L]
+
+  # SEO 4.5 - regole puntuali per la pagina articoli meteo.
+  # Solo richieste esterne con slash o index.html: canonical senza slash.
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteCond %{THE_REQUEST} "\s/+info/articoli/meteo/(?:index\.html)?(?:[?\s])"
+  RewriteRule ^info/articoli/meteo/(?:index\.html)?$ https://meteocampoli.altervista.org/info/articoli/meteo [R=301,L]
+
+  # Serve direttamente il file noto, senza il test REQUEST_FILENAME/-f.
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^info/articoli/meteo$ /info/articoli/meteo/index.html [END]
+
+  # PRERENDER: solo le 89 route note, senza redirect HTTP.
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteCond %{THE_REQUEST} "\s/+[^?\s]+/(?:index\.html)?(?:[?\s])"
+  RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
+  RewriteRule ^(dati-attuali|dati-attuali/stazione-prato|dati-attuali/cicerone|dati-attuali/san-pancrazio|dati-attuali/radio-sondaggi|dati-attuali/incendi|dati-attuali/qualita-aria|riepilogo|riepilogo/stazione-prato|riepilogo/stazione-cicerone|riepilogo/stazione-san-pancrazio|riepilogo/temperature-mare|riepilogo/anomalie|riepilogo/neve-montagna|stazioni-meteo/generale|stazioni-meteo/rete-meteo|stazioni-meteo/monitoraggio-mare|stazioni-meteo/lazio|stazioni-meteo/abruzzo|stazioni-meteo/molise|stazioni-meteo/umbria|stazioni-meteo/marche|stazioni-meteo/toscana|stazioni-meteo/nord-est|stazioni-meteo/nord-ovest|stazioni-meteo/emilia-romagna|stazioni-meteo/campania|stazioni-meteo/calabria|stazioni-meteo/puglia|stazioni-meteo/basilicata|stazioni-meteo/sardegna|stazioni-meteo/sicilia|webcam/immagini|webcam/limitrofe|webcam/montagna/lazio|webcam/montagna/abruzzo|webcam/montagna/molise|webcam/montagna/umbria|webcam/montagna/marche|webcam/montagna/toscana|webcam/montagna/nord-est|webcam/montagna/nord-ovest|webcam/montagna/emilia-romagna|webcam/montagna/campania|webcam/montagna/calabria|webcam/montagna/puglia|webcam/montagna/basilicata|webcam/montagna/sardegna|webcam/montagna/sicilia|satellite/generale|satellite/italia|satellite/nord-italia|satellite/centro-italia|satellite/sud-italia|satellite/sardegna|satellite/sicilia|satellite/europa|satellite/mondo|previsioni|previsioni/bollettino-meteo|previsioni/indici-climatici|previsioni/gfs/500Hpa|previsioni/gfs/850Hpa|previsioni/gfs/precipitazioni|previsioni/ecmwf/500Hpa|previsioni/ecmwf/850Hpa|previsioni/ecmwf/precipitazioni|previsioni/gem/500Hpa|previsioni/gem/850Hpa|previsioni/gem/precipitazioni|terremoti/italia|terremoti/mondo|terremoti/informazioni|info/curiosita|info/contatti|info/effemeridi|info/articoli/meteo|info/articoli/giardinaggio|info/curiosita/ondata-caldo-2017|info/articoli/meteo/inquinamento-rimedi|info/articoli/meteo/rosa-venti|info/articoli/meteo/stratwarming|info/articoli/meteo/atmosfera|info/articoli/meteo/vortice-polare|info/articoli/giardinaggio/ulivo|info/articoli/giardinaggio/vite|info/articoli/giardinaggio/pesco|info/articoli/giardinaggio/nocciolo|info/articoli/giardinaggio/albicocco)/(?:index\.html)?$ https://meteocampoli.altervista.org/$1 [R=301,L]
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(dati-attuali|dati-attuali/stazione-prato|dati-attuali/cicerone|dati-attuali/san-pancrazio|dati-attuali/radio-sondaggi|dati-attuali/incendi|dati-attuali/qualita-aria|riepilogo|riepilogo/stazione-prato|riepilogo/stazione-cicerone|riepilogo/stazione-san-pancrazio|riepilogo/temperature-mare|riepilogo/anomalie|riepilogo/neve-montagna|stazioni-meteo/generale|stazioni-meteo/rete-meteo|stazioni-meteo/monitoraggio-mare|stazioni-meteo/lazio|stazioni-meteo/abruzzo|stazioni-meteo/molise|stazioni-meteo/umbria|stazioni-meteo/marche|stazioni-meteo/toscana|stazioni-meteo/nord-est|stazioni-meteo/nord-ovest|stazioni-meteo/emilia-romagna|stazioni-meteo/campania|stazioni-meteo/calabria|stazioni-meteo/puglia|stazioni-meteo/basilicata|stazioni-meteo/sardegna|stazioni-meteo/sicilia|webcam/immagini|webcam/limitrofe|webcam/montagna/lazio|webcam/montagna/abruzzo|webcam/montagna/molise|webcam/montagna/umbria|webcam/montagna/marche|webcam/montagna/toscana|webcam/montagna/nord-est|webcam/montagna/nord-ovest|webcam/montagna/emilia-romagna|webcam/montagna/campania|webcam/montagna/calabria|webcam/montagna/puglia|webcam/montagna/basilicata|webcam/montagna/sardegna|webcam/montagna/sicilia|satellite/generale|satellite/italia|satellite/nord-italia|satellite/centro-italia|satellite/sud-italia|satellite/sardegna|satellite/sicilia|satellite/europa|satellite/mondo|previsioni|previsioni/bollettino-meteo|previsioni/indici-climatici|previsioni/gfs/500Hpa|previsioni/gfs/850Hpa|previsioni/gfs/precipitazioni|previsioni/ecmwf/500Hpa|previsioni/ecmwf/850Hpa|previsioni/ecmwf/precipitazioni|previsioni/gem/500Hpa|previsioni/gem/850Hpa|previsioni/gem/precipitazioni|terremoti/italia|terremoti/mondo|terremoti/informazioni|info/curiosita|info/contatti|info/effemeridi|info/articoli/meteo|info/articoli/giardinaggio|info/curiosita/ondata-caldo-2017|info/articoli/meteo/inquinamento-rimedi|info/articoli/meteo/rosa-venti|info/articoli/meteo/stratwarming|info/articoli/meteo/atmosfera|info/articoli/meteo/vortice-polare|info/articoli/giardinaggio/ulivo|info/articoli/giardinaggio/vite|info/articoli/giardinaggio/pesco|info/articoli/giardinaggio/nocciolo|info/articoli/giardinaggio/albicocco)$ $1/index.html [L]
+
+  # Mantiene le directory storiche con slash, sempre in HTTPS.
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(.+[^/])$ https://meteocampoli.altervista.org/$1/ [R=302,L]
+
+  RewriteRule ^index\.html$ - [L]
+
+  # Discovery: un file assente deve restituire 404, non HTML Angular.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^(?:llms\.txt|\.well-known/(?:ard|ai-catalog)\.json|agent-skills/meteocampoli/SKILL\.md)$ - [R=404,L]
+
+  # Non restituire HTML per bundle o moduli mancanti.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule \.(?:js|mjs|css|wasm)$ - [R=404,L,NC]
+
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . app-shell.html [L]
+
+  # ===================================================
+  # METODI HTTP
+  # ===================================================
+
+  RewriteCond %{REQUEST_METHOD} !^(GET|POST|HEAD)
+  RewriteRule .* - [R=405,L]
+
+  RewriteCond %{REQUEST_METHOD} ^(TRACE|TRACK)
+  RewriteRule .* - [F]
+
+</IfModule>
+
+# =====================================================
+# COMPRESSIONE
+# =====================================================
+
+<IfModule mod_deflate.c>
+
+  AddOutputFilterByType DEFLATE application/javascript
+  AddOutputFilterByType DEFLATE application/rss+xml
+  AddOutputFilterByType DEFLATE application/vnd.ms-fontobject
+  AddOutputFilterByType DEFLATE application/x-font
+  AddOutputFilterByType DEFLATE application/x-font-opentype
+  AddOutputFilterByType DEFLATE application/x-font-otf
+  AddOutputFilterByType DEFLATE application/x-font-truetype
+  AddOutputFilterByType DEFLATE application/x-font-ttf
+  AddOutputFilterByType DEFLATE application/x-javascript
+  AddOutputFilterByType DEFLATE application/xhtml+xml
+  AddOutputFilterByType DEFLATE application/xml
+  AddOutputFilterByType DEFLATE font/opentype
+  AddOutputFilterByType DEFLATE font/otf
+  AddOutputFilterByType DEFLATE font/ttf
+  AddOutputFilterByType DEFLATE image/svg+xml
+  AddOutputFilterByType DEFLATE image/x-icon
+  AddOutputFilterByType DEFLATE text/css
+  AddOutputFilterByType DEFLATE text/html
+  AddOutputFilterByType DEFLATE text/javascript
+  AddOutputFilterByType DEFLATE text/plain
+  AddOutputFilterByType DEFLATE text/xml
+  AddOutputFilterByType DEFLATE text/csv
+
+  BrowserMatch ^Mozilla/4 gzip-only-text/html
+  BrowserMatch ^Mozilla/4\.0[678] no-gzip
+  BrowserMatch \bMSIE !no-gzip !gzip-only-text/html
+
+  Header append Vary User-Agent
+
+</IfModule>
+
+# =====================================================
+# PROTEZIONE HTACCESS
+# =====================================================
+
+<Files .htaccess>
+
+  Order Allow,Deny
+  Deny from all
+
+</Files>
+
+# =====================================================
+# COMPRESSIONE OUTPUT
+# =====================================================
+
+SetOutputFilter DEFLATE
+
+# =====================================================
+# METEO CAMPOLI - API PHP SENZA CACHE BROWSER
+# =====================================================
+
+<IfModule mod_headers.c>
+
+  <FilesMatch "\.php$">
+
+    Header always unset Cache-Control
+    Header always set Cache-Control "no-store, private, max-age=0"
+    Header always set Pragma "no-cache"
+    Header always set Expires "0"
+
+  </FilesMatch>
+
+</IfModule>
+
+# =====================================================
+# SEO - ROBOTS.TXT E SITEMAP XML
+# =====================================================
+
+<FilesMatch "^(robots\.txt|sitemap\.xml|sitemaps\.xml)$">
+
+  <IfModule mod_expires.c>
+
+    ExpiresActive Off
+
+  </IfModule>
+
+  <IfModule mod_headers.c>
+
+    Header unset Cache-Control
+    Header always unset Cache-Control
+    Header always set Cache-Control "no-cache, must-revalidate, max-age=0"
+
+    Header unset Expires
+    Header always unset Expires
+    Header always set Expires "0"
+
+  </IfModule>
+
+</FilesMatch>
+
+<FilesMatch "^(ngsw\.json|ngsw-worker\.js|safety-worker\.js|worker-basic\.min\.js|manifest\.webmanifest)$">
+  <IfModule mod_expires.c>
+    ExpiresActive Off
+  </IfModule>
+  <IfModule mod_headers.c>
+    Header unset Cache-Control
+    Header always unset Cache-Control
+    Header always set Cache-Control "no-cache, must-revalidate, max-age=0"
+    Header unset Expires
+    Header always unset Expires
+  </IfModule>
+</FilesMatch>
+
+# Moduli ESM: rivalidazione per asset senza hash nel nome.
+<FilesMatch "\.mjs$">
+  <IfModule mod_expires.c>
+    ExpiresActive Off
+  </IfModule>
+  <IfModule mod_headers.c>
+    Header unset Cache-Control
+    Header always unset Cache-Control
+    Header always set Cache-Control "no-cache, must-revalidate, max-age=0"
+    Header unset Expires
+    Header always unset Expires
+  </IfModule>
+</FilesMatch>
+
+# Cache lunga esclusivamente per bundle con hash e risorse versionate note.
+<IfModule mod_headers.c>
+  <FilesMatch "^(?:(?:main|chunk|polyfills|styles)-[A-Za-z0-9_-]{8,}\.(?:js|css)|fontawesome-webfont-v470\.woff2|campoli-(?:verde|neve)-min-slider-v95(?:-v[0-9]+-[0-9]+)?\.webp)$">
+    Header unset Cache-Control
+    Header always unset Cache-Control
+    Header always set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+# File di discovery: aggiornabili senza cache lunga.
+<FilesMatch "^(llms\.txt|ard\.json|SKILL\.md)$">
+  <IfModule mod_expires.c>
+    ExpiresActive Off
+  </IfModule>
+  <IfModule mod_headers.c>
+    Header unset Cache-Control
+    Header always unset Cache-Control
+    Header always set Cache-Control "no-cache, must-revalidate, max-age=0"
+  </IfModule>
+</FilesMatch>
+<IfModule mod_mime.c>
+  AddType text/markdown .md
+</IfModule>

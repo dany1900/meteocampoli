@@ -1,12 +1,14 @@
-import {Component, ElementRef, Input, OnInit} from '@angular/core';
+import {Component, ElementRef, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Router} from '@angular/router';
 import {SEOService} from '../../service/seoservice.service';
 import {UtiliyService} from '../../service/utiliy.service';
 
 @Component({
-  selector: 'tab-terremoti',
-  templateUrl: './tab-terremoti.component.html',
-  styleUrls: ['./tab-terremoti.component.css']
+    selector: 'tab-terremoti',
+    templateUrl: './tab-terremoti.component.html',
+    styleUrls: ['./tab-terremoti.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TabTerremotiComponent implements OnInit {
   @Input() selectedIndex: number | null;

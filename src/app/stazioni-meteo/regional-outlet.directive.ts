@@ -1,4 +1,4 @@
-import { Directive, Input, OnInit, OnDestroy, ViewContainerRef, Type, ChangeDetectorRef, EnvironmentInjector, Inject, PLATFORM_ID, NgZone, ComponentRef } from '@angular/core';
+import { Directive, Input, OnInit, OnDestroy, ViewContainerRef, Type, ChangeDetectorRef, EnvironmentInjector, Inject, PLATFORM_ID, NgZone, ComponentRef, PendingTasks, inject } from '@angular/core';
 import {isPlatformBrowser} from '@angular/common';
 import {RegionalLoadingComponent} from '../shared/meteo-ui/regional-loading.component';
 
@@ -21,9 +21,13 @@ const loaders: Record<string, () => Promise<Type<unknown>>> = {
   'stazioni-generali': () => import('./stazioni-generali/stazioni-generali.component').then(m => m.StazioniGeneraliComponent),
 };
 
-@Directive({ selector: '[mcStazioniRegional]' })
+@Directive({
+    selector: '[mcStazioniRegional]',
+    standalone: false
+})
 export class StazioniRegionalOutletDirective implements OnInit, OnDestroy {
   @Input('mcStazioniRegional') region = '';
+  private readonly pendingTasks = inject(PendingTasks);
   private destroyed = false;
   private loading = false;
   private timer = 0;
@@ -48,6 +52,7 @@ export class StazioniRegionalOutletDirective implements OnInit, OnDestroy {
     }
     this.placeholder.instance.failed = failed;
     this.placeholder.changeDetectorRef.detectChanges();
+    this.cdr.markForCheck();
   }
 
   private loadRegion(): void {
@@ -65,6 +70,7 @@ export class StazioniRegionalOutletDirective implements OnInit, OnDestroy {
       });
     }
     const start = this.browser ? performance.now() : 0;
+    const done = this.pendingTasks.add();
     load().then(component => {
       if (this.destroyed) { return; }
       this.clearTimer();
@@ -89,7 +95,7 @@ export class StazioniRegionalOutletDirective implements OnInit, OnDestroy {
       this.view.clear();
       this.placeholder = undefined;
       this.showPlaceholder(true);
-    });
+    }).finally(done);
   }
   ngOnDestroy(): void { this.destroyed = true; this.clearTimer(); }
 }

@@ -47,155 +47,154 @@
 
       </div>
 
-      <div *ngIf="allerteCaricamento"
-           class="bm-notice mc-body-text">
-        Verifica dei livelli di allerta in corso...
-      </div>
+      @if (allerteCaricamento) {
+        <div
+          class="bm-notice mc-body-text">
+          Verifica dei livelli di allerta in corso...
+        </div>
+      }
 
-      <div *ngIf="!allerteCaricamento && allerteErrore"
-           class="bm-notice mc-body-text">
-        <strong>Attenzione:</strong> {{ allerteErrore }}
-      </div>
+      @if (!allerteCaricamento && allerteErrore) {
+        <div
+          class="bm-notice mc-body-text">
+          <strong>Attenzione:</strong> {{ allerteErrore }}
+        </div>
+      }
 
       <!-- SCHEDE OGGI E DOMANI -->
 
       <div class="bm-alert-days">
 
-        <div class="bm-alert-day"
-             *ngFor="let giorno of allerteGiorni">
-
-          <h3 class="mc-card-title">
-            {{ giorno.titolo }}
-          </h3>
-
-          <p *ngIf="giorno.dati"
-             class="bm-alert-date mc-secondary-text">
-
-            {{ giorno.dati.data | date:'dd/MM/yyyy' }}
-
-            · Validità
-            {{ giorno.dati.inizioValidita | date:'HH:mm' }}–
-            {{ giorno.dati.fineValidita | date:'HH:mm' }}
-
-          </p>
-
-          <p *ngIf="!giorno.dati"
-             class="bm-alert-date mc-note-text">
-            Dati non verificabili per questo giorno.
-          </p>
-
-          <div class="bm-alert-risk-grid">
-
-            <div *ngFor="let rischio of rischiAllerta"
-                 class="bm-alert-risk"
-                 [ngClass]="classeColore(leggiColore(giorno.dati, rischio.chiave))">
-
-              <span class="bm-alert-risk-name mc-secondary-text">
-                {{ rischio.nome }}
-              </span>
-
-              <strong class="bm-alert-risk-level mc-card-title">
-                {{ nomeColore(leggiColore(giorno.dati, rischio.chiave)) }}
-              </strong>
-
+        @for (giorno of allerteGiorni; track giorno) {
+          <div class="bm-alert-day"
+            >
+            <h3 class="mc-card-title">
+              {{ giorno.titolo }}
+            </h3>
+            @if (giorno.dati) {
+              <p
+                class="bm-alert-date mc-secondary-text">
+                {{ giorno.dati.data | date:'dd/MM/yyyy' }}
+                · Validità
+                {{ giorno.dati.inizioValidita | date:'HH:mm' }}–
+                {{ giorno.dati.fineValidita | date:'HH:mm' }}
+              </p>
+            }
+            @if (!giorno.dati) {
+              <p
+                class="bm-alert-date mc-note-text">
+                Dati non verificabili per questo giorno.
+              </p>
+            }
+            <div class="bm-alert-risk-grid">
+              @for (rischio of rischiAllerta; track rischio) {
+                <div
+                  class="bm-alert-risk"
+                  [ngClass]="classeColore(leggiColore(giorno.dati, rischio.chiave))">
+                  <span class="bm-alert-risk-name mc-secondary-text">
+                    {{ rischio.nome }}
+                  </span>
+                  <strong class="bm-alert-risk-level mc-card-title">
+                    {{ nomeColore(leggiColore(giorno.dati, rischio.chiave)) }}
+                  </strong>
+                </div>
+              }
             </div>
-
           </div>
-
-        </div>
+        }
 
       </div>
 
       <!-- ULTIMO CONTROLLO -->
 
-      <p class="bm-alert-update mc-note-text"
-         *ngIf="allerteZonaG">
-
-        Ultimo controllo:
-        {{ allerteZonaG.ultimoControllo | date:'dd/MM/yyyy HH:mm' }}
-
-      </p>
+      @if (allerteZonaG) {
+        <p class="bm-alert-update mc-note-text"
+          >
+          Ultimo controllo:
+          {{ allerteZonaG.ultimoControllo | date:'dd/MM/yyyy HH:mm' }}
+        </p>
+      }
 
       <!-- PULSANTONI PRINCIPALI -->
 
       <div class="bm-actions-row">
 
         <button type="button"
-                class="bm-refresh-button mc-action-text"
-                [disabled]="allerteCaricamento || bollettinoCaricamento"
-                (click)="caricaBollettino()">
+          class="bm-refresh-button mc-action-text"
+          [disabled]="allerteCaricamento || bollettinoCaricamento"
+          (click)="caricaBollettino()">
 
           ↻ Aggiorna dati e documento
 
         </button>
 
-        <a *ngIf="documentoOdierno"
-           class="bm-primary-link mc-action-text"
-           [href]="bollettino?.urlPdf"
-           target="_blank"
-           rel="noopener noreferrer">
+        @if (documentoOdierno) {
+          <a
+            class="bm-primary-link mc-action-text"
+            [href]="$safeNavigationMigration(bollettino?.urlPdf)"
+            target="_blank"
+            rel="noopener noreferrer">
+            Apri il bollettino odierno (PDF) ↗
+          </a>
+        }
 
-          Apri il bollettino odierno (PDF) ↗
-
-        </a>
-
-        <a *ngIf="documentoPrecedente"
-           class="bm-primary-link mc-action-text"
-           [href]="bollettino?.urlPdf"
-           target="_blank"
-           rel="noopener noreferrer">
-
-          Apri l'ultimo bollettino disponibile
-          ({{ dataDocumentoFormattata }}) ↗
-
-        </a>
+        @if (documentoPrecedente) {
+          <a
+            class="bm-primary-link mc-action-text"
+            [href]="$safeNavigationMigration(bollettino?.urlPdf)"
+            target="_blank"
+            rel="noopener noreferrer">
+            Apri l'ultimo bollettino disponibile
+            ({{ dataDocumentoFormattata }}) ↗
+          </a>
+        }
 
       </div>
 
       <!-- BOLLETTINO ODIERNO NON DISPONIBILE -->
 
-      <div *ngIf="!bollettinoCaricamento && !documentoOdierno"
-           class="bm-notice mc-body-text"
-           role="status"
-           aria-live="polite">
+      @if (!bollettinoCaricamento && !documentoOdierno) {
+        <div
+          class="bm-notice mc-body-text"
+          role="status"
+          aria-live="polite">
+          <strong>
+            Bollettino del {{ dataOdiernaItalia }}
+            non ancora disponibile.
+          </strong>
+          <p>
+            Il documento ufficiale per la data odierna
+            non risulta ancora pubblicato oppure non è stato
+            possibile verificarlo. La Regione Lazio potrebbe
+            pubblicarlo o aggiornarlo nelle prossime ore.
+          </p>
+          @if (documentoPrecedente) {
+            <p>
+              È disponibile il bollettino precedente del
+              <strong>{{ dataDocumentoFormattata }}</strong>:
+              consulta le date di validità prima di utilizzarne
+              le informazioni.
+            </p>
+          }
+          @if (bollettinoErrore && !documentoPrecedente) {
+            <p>
+              Dettaglio del controllo: {{ bollettinoErrore }}
+            </p>
+          }
+          <p>
+            Puoi utilizzare il pulsante
+            «Aggiorna dati e documento» per ricontrollare.
+          </p>
+        </div>
+      }
 
-        <strong>
-          Bollettino del {{ dataOdiernaItalia }}
-          non ancora disponibile.
-        </strong>
-
-        <p>
-          Il documento ufficiale per la data odierna
-          non risulta ancora pubblicato oppure non è stato
-          possibile verificarlo. La Regione Lazio potrebbe
-          pubblicarlo o aggiornarlo nelle prossime ore.
+      @if (documentoOdierno) {
+        <p
+          class="bm-document-caption mc-secondary-text">
+          Documento ufficiale pubblicato il
+          <strong>{{ dataDocumentoFormattata }}</strong>.
         </p>
-
-        <p *ngIf="documentoPrecedente">
-          È disponibile il bollettino precedente del
-          <strong>{{ dataDocumentoFormattata }}</strong>:
-          consulta le date di validità prima di utilizzarne
-          le informazioni.
-        </p>
-
-        <p *ngIf="bollettinoErrore && !documentoPrecedente">
-          Dettaglio del controllo: {{ bollettinoErrore }}
-        </p>
-
-        <p>
-          Puoi utilizzare il pulsante
-          «Aggiorna dati e documento» per ricontrollare.
-        </p>
-
-      </div>
-
-      <p *ngIf="documentoOdierno"
-         class="bm-document-caption mc-secondary-text">
-
-        Documento ufficiale pubblicato il
-        <strong>{{ dataDocumentoFormattata }}</strong>.
-
-      </p>
+      }
 
       <p class="bm-legend-note mc-note-text">
         Un dato non disponibile non equivale ad assenza
@@ -226,112 +225,83 @@
 
     <div class="bm-main-card">
 
-      <ng-container
-        *ngIf="documentoDisponibile && pdfAnteprimaUrl; else nessunaMappa">
-
-        <p *ngIf="documentoPrecedente"
-           class="bm-notice mc-body-text">
-
-          Mappa del bollettino precedente
-          del {{ dataDocumentoFormattata }}.
-
-          Il documento di oggi
-          ({{ dataOdiernaItalia }})
-          non è ancora disponibile.
-
-        </p>
-
+      @if (documentoDisponibile && pdfAnteprimaUrl) {
+        @if (documentoPrecedente) {
+          <p
+            class="bm-notice mc-body-text">
+            Mappa del bollettino precedente
+            del {{ dataDocumentoFormattata }}.
+            Il documento di oggi
+            ({{ dataOdiernaItalia }})
+            non è ancora disponibile.
+          </p>
+        }
         <!-- DESKTOP: ANTEPRIMA PDF -->
-
         <div class="bm-pdf-viewer bm-pdf-desktop">
-
           <iframe
             class="bm-pdf-frame"
             [src]="pdfAnteprimaUrl"
             title="Prima pagina del bollettino Regione Lazio con mappe delle allerte di oggi e domani"
             loading="lazy">
           </iframe>
-
         </div>
-
         <!-- MOBILE: IMMAGINE GENERATA CON PDF.JS -->
-
         <div class="bm-pdf-mobile"
-             aria-label="Prima pagina del bollettino ufficiale">
-
-          <div *ngIf="allerteCaricamento && !mappaPrimaPaginaUrl"
-               class="bm-pdf-status mc-body-text"
-               role="status">
-
-            Generazione dell'anteprima del bollettino
-            in corso...
-
-          </div>
-
-          <img *ngIf="mappaPrimaPaginaUrl"
-               class="bm-pdf-mobile-image"
-               [src]="mappaPrimaPaginaUrl"
-               alt="Prima pagina del bollettino ufficiale Regione Lazio: mappe allerte oggi e domani, tabelle delle zone A-G e legenda" />
-
-          <p *ngIf="!allerteCaricamento && !mappaPrimaPaginaUrl"
-             class="bm-pdf-status mc-body-text">
-
-            {{ mappaAnteprimaErrore || 'Anteprima non disponibile. Apri il PDF ufficiale.' }}
-
-          </p>
-
+          aria-label="Prima pagina del bollettino ufficiale">
+          @if (allerteCaricamento && !mappaPrimaPaginaUrl) {
+            <div
+              class="bm-pdf-status mc-body-text"
+              role="status">
+              Generazione dell'anteprima del bollettino
+              in corso...
+            </div>
+          }
+          @if (mappaPrimaPaginaUrl) {
+            <img
+              class="bm-pdf-mobile-image"
+              [src]="mappaPrimaPaginaUrl"
+              alt="Prima pagina del bollettino ufficiale Regione Lazio: mappe allerte oggi e domani, tabelle delle zone A-G e legenda" />
+          }
+          @if (!allerteCaricamento && !mappaPrimaPaginaUrl) {
+            <p
+              class="bm-pdf-status mc-body-text">
+              {{ mappaAnteprimaErrore || 'Anteprima non disponibile. Apri il PDF ufficiale.' }}
+            </p>
+          }
         </div>
-
         <p class="bm-legend-note mc-note-text">
           Prima pagina del documento ufficiale,
           adattata allo schermo.
           Per leggere i dettagli utilizza anche
           il PDF originale.
         </p>
-
         <div class="bm-source">
-
           <a class="mc-action-text"
-             [href]="bollettino?.urlPdf"
-             target="_blank"
-             rel="noopener noreferrer">
-
+            [href]="$safeNavigationMigration(bollettino?.urlPdf)"
+            target="_blank"
+            rel="noopener noreferrer">
             Visualizza mappe e tabelle nel PDF ↗
-
           </a>
-
         </div>
-
-      </ng-container>
-
-      <ng-template #nessunaMappa>
-
+      } @else {
         <p class="mc-body-text" role="status">
-
           La mappa del {{ dataOdiernaItalia }}
           non è ancora disponibile:
           il PDF ufficiale non risulta pubblicato
           o verificabile.
-
           Riprova con «Aggiorna dati e documento».
-
         </p>
-
         <div class="bm-source">
-
           <a class="mc-action-text"
-             [href]="urlBollettini"
-             target="_blank"
-             rel="noopener noreferrer">
-
+            [href]="urlBollettini"
+            target="_blank"
+            rel="noopener noreferrer">
             Consulta gli aggiornamenti
             sul portale regionale ↗
-
           </a>
-
         </div>
+      }
 
-      </ng-template>
 
     </div>
 
@@ -347,25 +317,20 @@
 
     <div class="bm-level-grid">
 
-      <div class="bm-level-card"
-           *ngFor="let livello of livelliAllerta"
-           [ngClass]="'bm-level-' + livello.classe">
-
-        <div class="bm-level-dot"></div>
-
-        <div class="bm-level-info">
-
-          <strong class="mc-card-title">
-            {{ livello.nome }}
-          </strong>
-
-          <span class="mc-secondary-text">
-            {{ livello.descrizione }}
-          </span>
-
+      @for (livello of livelliAllerta; track livello) {
+        <div class="bm-level-card"
+          [ngClass]="'bm-level-' + livello.classe">
+          <div class="bm-level-dot"></div>
+          <div class="bm-level-info">
+            <strong class="mc-card-title">
+              {{ livello.nome }}
+            </strong>
+            <span class="mc-secondary-text">
+              {{ livello.descrizione }}
+            </span>
+          </div>
         </div>
-
-      </div>
+      }
 
     </div>
 
@@ -401,9 +366,9 @@
         <!-- ALLERTAMENTI UFFICIALI -->
 
         <a class="bm-link-card"
-           [href]="urlAllertamenti"
-           target="_blank"
-           rel="noopener noreferrer">
+          [href]="urlAllertamenti"
+          target="_blank"
+          rel="noopener noreferrer">
 
           <div class="bm-link-symbol">⚠</div>
 
@@ -428,9 +393,9 @@
         <!-- CENTRO FUNZIONALE REGIONALE -->
 
         <a class="bm-link-card"
-           [href]="urlCentroFunzionale"
-           target="_blank"
-           rel="noopener noreferrer">
+          [href]="urlCentroFunzionale"
+          target="_blank"
+          rel="noopener noreferrer">
 
           <div class="bm-link-symbol">☁</div>
 

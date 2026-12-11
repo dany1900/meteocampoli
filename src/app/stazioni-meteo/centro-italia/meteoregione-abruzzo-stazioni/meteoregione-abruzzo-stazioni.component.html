@@ -9,21 +9,23 @@
     <label>
       Cerca stazione
       <input type="search" [value]="ricerca" placeholder="Nome, località o codice"
-             (input)="ricerca = $any($event.target).value; aggiornaFiltri()">
+        (input)="ricerca = $any($event.target).value; aggiornaFiltri()">
     </label>
     <label>
       Provincia
       <select [value]="provincia"
-              (change)="provincia = $any($event.target).value; aggiornaFiltri()">
+        (change)="provincia = $any($event.target).value; aggiornaFiltri()">
         <option value="Tutte">Tutte le province ({{ tutte.length }})</option>
-        <option *ngFor="let p of province" [value]="p.valore">
-          {{ p.nome }} ({{ contaProvincia(p.valore) }})
-        </option>
+        @for (p of province; track p) {
+          <option [value]="p.valore">
+            {{ p.nome }} ({{ contaProvincia(p.valore) }})
+          </option>
+        }
       </select>
     </label>
     <label class="mc-check">
       <input type="checkbox" [checked]="soloRecenti"
-             (change)="soloRecenti = $any($event.target).checked; aggiornaFiltri()">
+        (change)="soloRecenti = $any($event.target).checked; aggiornaFiltri()">
       Solo rilievi entro {{ sogliaMinuti }} minuti
     </label>
   </div>
@@ -32,52 +34,70 @@
     <label>
       Ordina le stazioni
       <select [value]="ordine" (change)="ordine = $any($event.target).value; aggiornaFiltri()">
-        <option *ngFor="let o of ordinamenti" [value]="o.valore">{{ o.nome }}</option>
+        @for (o of ordinamenti; track o) {
+          <option [value]="o.valore">{{ o.nome }}</option>
+        }
       </select>
     </label>
   </div>
 
-  <div class="mc-summary-panel mc-panel" *ngIf="rispostaRicevuta || tutte.length">
-    <div class="mc-summary-main">
-      <span class="mc-summary-eyebrow mc-panel-title">STAZIONI DISPONIBILI</span>
-      <div class="mc-summary-number">{{ filtrate.length }}</div>
-      <div class="mc-summary-label mc-panel-title">stazioni trovate</div>
-      <div class="mc-summary-subtitle">{{ recenti }} recenti · rete Abruzzo</div>
-    </div>
-    <div class="mc-summary-info mc-filter-group">
-      <div class="mc-summary-tags">
-        <span class="mc-summary-tag mc-panel-secondary"><strong>Provincia:</strong> {{ provincia }}</span>
-        <span class="mc-summary-tag mc-panel-secondary"><strong>Ordine:</strong> {{ ordineTesto }}</span>
-<!--
-        <span class="mc-summary-tag mc-panel-secondary" *ngIf="aggiornatoAlle"><strong>Controllo:</strong> {{ dataAggiornamento }}</span>
--->
+  @if (rispostaRicevuta || tutte.length) {
+    <div class="mc-summary-panel mc-panel">
+      <div class="mc-summary-main">
+        <span class="mc-summary-eyebrow mc-panel-title">STAZIONI DISPONIBILI</span>
+        <div class="mc-summary-number">{{ filtrate.length }}</div>
+        <div class="mc-summary-label mc-panel-title">stazioni trovate</div>
+        <div class="mc-summary-subtitle">{{ recenti }} recenti · rete Abruzzo</div>
       </div>
-      <div class="mc-azioni mc-panel-secondary">
-        <button class="mc-reset" type="button" (click)="resetFiltri()">Azzera filtri</button>
-        <button type="button" (click)="caricaStazioni()" [disabled]="caricamento">
-          {{ caricamento ? 'Aggiornamento...' : 'Aggiorna dati' }}
-        </button>
+      <div class="mc-summary-info mc-filter-group">
+        <div class="mc-summary-tags">
+          <span class="mc-summary-tag mc-panel-secondary"><strong>Provincia:</strong> {{ provincia }}</span>
+          <span class="mc-summary-tag mc-panel-secondary"><strong>Ordine:</strong> {{ ordineTesto }}</span>
+          <!--
+          <span class="mc-summary-tag mc-panel-secondary" *ngIf="aggiornatoAlle"><strong>Controllo:</strong> {{ dataAggiornamento }}</span>
+          -->
+        </div>
+        <div class="mc-azioni mc-panel-secondary">
+          <button class="mc-reset" type="button" (click)="resetFiltri()">Azzera filtri</button>
+          <button type="button" (click)="caricaStazioni()" [disabled]="caricamento">
+            {{ caricamento ? 'Aggiornamento...' : 'Aggiorna dati' }}
+          </button>
+        </div>
       </div>
     </div>
-  </div>
+  }
 
-  <p class="mc-status-note" *ngIf="caricamento" role="status">Caricamento stazioni Abruzzo...</p>
-  <p class="mc-status-note mc-errore" *ngIf="errore" role="alert">{{ errore }}</p>
-  <p class="mc-status-note" *ngIf="messaggio">{{ messaggio }}</p>
-  <p class="mc-status-note" *ngIf="rispostaRicevuta && !filtrate.length">
-    Nessuna stazione per i filtri selezionati.
-  </p>
+  @if (caricamento) {
+    <p class="mc-status-note" role="status">Caricamento stazioni Abruzzo...</p>
+  }
+  @if (errore) {
+    <p class="mc-status-note mc-errore" role="alert">{{ errore }}</p>
+  }
+  @if (messaggio) {
+    <p class="mc-status-note">{{ messaggio }}</p>
+  }
+  @if (rispostaRicevuta && !filtrate.length) {
+    <p class="mc-status-note">
+      Nessuna stazione per i filtri selezionati.
+    </p>
+  }
 
-  <div class="mc-sticker-grid" *ngIf="visibili.length">
-    <app-sticker-meteo *ngFor="let s of visibili; trackBy: trackStazione"
-                       [stazione]="s" [sogliaMinuti]="sogliaMinuti">
-    </app-sticker-meteo>
-  </div>
-  <div class="mc-more mc-panel-secondary" *ngIf="filtrate.length > limite">
-    <button type="button" (click)="mostraAltre()">Mostra altre 24 stazioni</button>
-  </div>
+  @if (visibili.length) {
+    <div class="mc-sticker-grid">
+      @for (s of visibili; track trackStazione($index, s)) {
+        <app-sticker-meteo
+          [stazione]="s" [sogliaMinuti]="sogliaMinuti">
+        </app-sticker-meteo>
+      }
+    </div>
+  }
+  @if (filtrate.length > limite) {
+    <div class="mc-more mc-panel-secondary">
+      <button type="button" (click)="mostraAltre()">Mostra altre 24 stazioni</button>
+    </div>
+  }
   <p class="mc-fonte">
     Fonte: <a href="https://www.meteoregioneabruzzo.it/rete-meteo/"
-              target="_blank" rel="noopener noreferrer">Meteo Regione Abruzzo</a>.
-  </p>
+  target="_blank" rel="noopener noreferrer">Meteo Regione Abruzzo</a>.
+</p>
 </section>

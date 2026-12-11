@@ -1,9 +1,11 @@
-import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { inject as mcPeriodicInject, NgZone as McPeriodicZone, ChangeDetectorRef } from '@angular/core';
+import { mcPeriodicTimer } from '../../service/meteo-periodic';
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import { Subscription, interval } from 'rxjs';
+import { Subscription } from 'rxjs';
 import { UtiliyService } from '../../service/utiliy.service';
 import { SEOService } from '../../service/seoservice.service';
 import { Router } from '@angular/router';
@@ -20,13 +22,16 @@ interface Parametro { key: string; nome: string; unita: string; colore: string; 
 interface Punto { t: number; v: number; }
 
 @Component({
-  selector: 'app-monitoraggio-mare',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './monitoraggio-mare.component.html',
-  styleUrls: ['./monitoraggio-mare.component.css']
+    selector: 'app-monitoraggio-mare',
+    imports: [CommonModule],
+    templateUrl: './monitoraggio-mare.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrls: ['./monitoraggio-mare.component.css']
 })
 export class MonitoraggioMareComponent implements OnInit, OnDestroy {
+  private readonly mcPeriodicZone = mcPeriodicInject(McPeriodicZone);
+  private readonly mcCdr = mcPeriodicInject(ChangeDetectorRef);
+
   private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
 
   readonly title = 'Monitoraggio Mare, Boe e Maree | Meteo Campoli';
@@ -106,7 +111,7 @@ export class MonitoraggioMareComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     if (!this.mcIsBrowser) { return; }
     this.aggiorna();
-    this.timer = interval(300000).subscribe(() => this.aggiorna());
+    this.timer = mcPeriodicTimer(this.mcPeriodicZone, 300000, 300000).subscribe(() => this.aggiorna());
     try {
       this.utilityService.scrollToSpecifyPosition();
     } catch (error) {
@@ -118,13 +123,15 @@ export class MonitoraggioMareComponent implements OnInit, OnDestroy {
     if (!this.mcIsBrowser) { return; }
     if (this.caricamento) return;
     this.caricamento = true; this.errore = '';
+    this.mcCdr.markForCheck();
     this.request = this.http.get<Risposta>(this.url).subscribe({next: r => {
         const datasets = r.datasets || {};
         this.mancanti = ['marefe','boa'].filter(k => !datasets[k]?.stazioni?.length);
         this.stazioni = ['marefe','boa'].reduce((a: Postazione[],k) => a.concat(datasets[k]?.stazioni || []), []);
         if (!this.stazioni.some(s => s.id === this.stazioneId)) this.stazioneId = this.stazioni[0]?.id || '';
         this.verificaParametro(); this.caricamento = false;
-      },error: () => { this.errore = 'Cache non raggiungibile. Eventuali dati precedenti restano visibili.'; this.caricamento = false; }});
+        this.mcCdr.markForCheck();
+      },error: () => { this.errore = 'Cache non raggiungibile. Eventuali dati precedenti restano visibili.'; this.caricamento = false; this.mcCdr.markForCheck(); }});
   }
   perTipo(tipo: string): Postazione[] { return this.stazioni.filter(s => this.misure(s, tipo).length > 0); }
   misure(s: Postazione, tipo?: string): Parametro[] {

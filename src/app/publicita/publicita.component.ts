@@ -2,32 +2,43 @@
 import {
   Component,
   OnInit,
+  Input,
+  OnChanges,
   AfterViewInit,
   OnDestroy,
   ElementRef,
   NgZone,
   Inject,
-  PLATFORM_ID
+  PLATFORM_ID,
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  inject
 } from '@angular/core';
 
 import { isPlatformBrowser } from '@angular/common';
 
-import { DeviceDetectorService } from 'ngx-device-detector';
+import { MeteoDeviceService } from '../service/meteo-device.service';
 
 @Component({
-  selector: 'publicita',
-  templateUrl: './publicita.component.html',
-  styleUrls: ['./publicita.component.css']
+    selector: 'publicita',
+    templateUrl: './publicita.component.html',
+    styleUrls: ['./publicita.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
-export class PublicitaComponent implements OnInit, AfterViewInit, OnDestroy {
+export class PublicitaComponent implements OnInit, OnChanges, AfterViewInit, OnDestroy {
 
+  private readonly mcCdr = inject(ChangeDetectorRef);
+  @Input() enabled = false;
+  private viewReady = false;
+  private observing = false;
   isMobile = false;
   adReady = false;
   private observer?: IntersectionObserver;
   private destroyed = false;
 
   constructor(
-    private deviceService: DeviceDetectorService,
+    private deviceService: MeteoDeviceService,
     private host: ElementRef<HTMLElement>,
     private zone: NgZone,
     @Inject(PLATFORM_ID) private platformId: object
@@ -44,15 +55,29 @@ export class PublicitaComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
-    if (!isPlatformBrowser(this.platformId)) {
+    this.viewReady = true;
+    this.startObservation();
+  }
+
+  ngOnChanges(): void {
+    this.startObservation();
+  }
+
+  private startObservation(): void {
+    if (!isPlatformBrowser(this.platformId) || !this.enabled ||
+        !this.viewReady || this.observing || this.destroyed) {
       return;
     }
+    this.observing = true;
 
     this.zone.runOutsideAngular(() => {
       const activate = () => {
-        if (this.adReady || this.destroyed) { return; }
+        if (this.adReady || this.destroyed || !this.enabled) { return; }
         this.observer?.disconnect();
-        this.zone.run(() => { this.adReady = true; });
+        this.zone.run(() => {
+          this.adReady = true;
+          this.mcCdr.markForCheck();
+        });
       };
 
       if (typeof IntersectionObserver === 'undefined') {

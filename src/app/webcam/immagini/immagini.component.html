@@ -23,49 +23,51 @@
     <div><strong>ZOOM INTERATTIVO</strong><span>Seleziona una fotografia per ingrandirla</span></div>
   </div>
   <a class="mc-gallery-webcam" href="/webcam/limitrofe">Webcam in diretta · Valle di Comino e località limitrofe <span aria-hidden="true">›</span></a>
-  <mat-spinner *ngIf="imageLoader" mode="indeterminate" aria-label="Caricamento fotografie"></mat-spinner>
+  @if (imageLoader) {
+    <mat-spinner mode="indeterminate" aria-label="Caricamento fotografie"></mat-spinner>
+  }
   <section class="mc-gallery-section" id="mc-gallery-panorami">
     <h2 class="mc-gallery-section-title mc-section-title">Panorami di Campoli</h2>
     <div class="mc-gallery-grid">
       <figure class="mc-gallery-card">
         <img decoding="async" src="/assets/img/campoli-vallata.png" alt="Campoli e la vallata" mcImageZoom="Campoli e la vallata" tabindex="0"
-             (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
+          (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
         <span class="mc-gallery-fallback">Fotografia non disponibile</span>
         <figcaption>Campoli e la vallata</figcaption>
       </figure>
       <figure class="mc-gallery-card">
         <img decoding="async" loading="lazy" src="/assets/img/campoli-appennino-verde.png" alt="Campoli Appennino nel verde" mcImageZoom="Campoli Appennino nel verde" tabindex="0"
-             (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
+          (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
         <span class="mc-gallery-fallback">Fotografia non disponibile</span>
         <figcaption>Campoli Appennino nel verde</figcaption>
       </figure>
       <figure class="mc-gallery-card">
         <img decoding="async" loading="lazy" src="/assets/img/campoli-appennini.png" alt="Vista sugli Appennini" mcImageZoom="Vista sugli Appennini" tabindex="0"
-             (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
+          (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
         <span class="mc-gallery-fallback">Fotografia non disponibile</span>
         <figcaption>Vista sugli Appennini</figcaption>
       </figure>
       <figure class="mc-gallery-card">
         <img decoding="async" loading="lazy" src="/assets/img/campoli-aerea-borgo.jpg" alt="Campoli e la dolina del Tomolo dall’alto" mcImageZoom="Campoli e la dolina del Tomolo dall’alto" tabindex="0"
-             (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
+          (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
         <span class="mc-gallery-fallback">Fotografia non disponibile</span>
         <figcaption>Campoli e la dolina del Tomolo dall’alto · Foto: Marco Cirelli</figcaption>
       </figure>
       <figure class="mc-gallery-card">
         <img decoding="async" loading="lazy" src="/assets/img/campoli-notturna.jpg" alt="Campoli di notte, la torre e la luna" mcImageZoom="Campoli di notte, la torre e la luna" tabindex="0"
-             (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
+          (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
         <span class="mc-gallery-fallback">Fotografia non disponibile</span>
         <figcaption>Campoli di notte, la torre e la luna</figcaption>
       </figure>
       <figure class="mc-gallery-card">
         <img decoding="async" loading="lazy" src="/assets/img/campoli-panorama-estivo.jpg" alt="Panorama di Campoli tra le montagne" mcImageZoom="Panorama di Campoli tra le montagne" tabindex="0"
-             (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
+          (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
         <span class="mc-gallery-fallback">Fotografia non disponibile</span>
         <figcaption>Panorama di Campoli tra le montagne</figcaption>
       </figure>
       <figure class="mc-gallery-card">
         <img decoding="async" loading="lazy" src="/assets/img/campoli-big-bench.jpg" alt="Panchina gigante e panorama sulla vallata" mcImageZoom="Panchina gigante e panorama sulla vallata" tabindex="0"
-             (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
+          (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
         <span class="mc-gallery-fallback">Fotografia non disponibile</span>
         <figcaption>Panchina gigante e panorama sulla vallata</figcaption>
       </figure>
@@ -76,25 +78,25 @@
     <div class="mc-gallery-grid">
       <figure class="mc-gallery-card">
         <img decoding="async" loading="lazy" src="/assets/img/dolina-neve-min.jpg" alt="La dolina innevata" mcImageZoom="La dolina innevata" tabindex="0"
-             (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
+          (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
         <span class="mc-gallery-fallback">Fotografia non disponibile</span>
         <figcaption>La dolina innevata</figcaption>
       </figure>
       <figure class="mc-gallery-card">
         <img decoding="async" loading="lazy" src="/assets/img/albero-neve-2012.png" alt="Neve del 2012" mcImageZoom="Neve del 2012" tabindex="0"
-             (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
+          (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
         <span class="mc-gallery-fallback">Fotografia non disponibile</span>
         <figcaption>Neve del 2012</figcaption>
       </figure>
       <figure class="mc-gallery-card">
         <img decoding="async" loading="lazy" src="/assets/img/campoli-innevata.png" alt="Campoli innevata" mcImageZoom="Campoli innevata" tabindex="0"
-             (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
+          (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
         <span class="mc-gallery-fallback">Fotografia non disponibile</span>
         <figcaption>Campoli innevata</figcaption>
       </figure>
       <figure class="mc-gallery-card">
         <img decoding="async" loading="lazy" src="/assets/img/rifugio-innevato.webp" alt="Rifugio innevato" mcImageZoom="Rifugio innevato" tabindex="0"
-             (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
+          (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
         <span class="mc-gallery-fallback">Fotografia non disponibile</span>
         <figcaption>Rifugio innevato</figcaption>
       </figure>
@@ -105,13 +107,13 @@
     <div class="mc-gallery-grid">
       <figure class="mc-gallery-card">
         <img decoding="async" loading="lazy" src="/assets/img/lacerno.png" alt="Canyon del Lacerno" mcImageZoom="Canyon del Lacerno" tabindex="0"
-             (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
+          (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
         <span class="mc-gallery-fallback">Fotografia non disponibile</span>
         <figcaption>Canyon del Lacerno</figcaption>
       </figure>
       <figure class="mc-gallery-card">
         <img decoding="async" loading="lazy" src="/assets/img/cascata-lacerno.png" alt="Cascata del Lacerno" mcImageZoom="Cascata del Lacerno" tabindex="0"
-             (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
+          (load)="imageLoader = false" (error)="imageLoader = false; $any($event.target).classList.add('mc-gallery-failed')">
         <span class="mc-gallery-fallback">Fotografia non disponibile</span>
         <figcaption>Cascata del Lacerno</figcaption>
       </figure>

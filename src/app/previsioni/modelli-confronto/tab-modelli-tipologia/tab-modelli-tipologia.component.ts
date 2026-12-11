@@ -1,12 +1,14 @@
-import {Component, ElementRef, Input, OnInit} from '@angular/core';
+import {Component, ElementRef, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Router} from '@angular/router';
 import {UtiliyService} from '../../../service/utiliy.service';
 import {ModelliCostants} from '../../../shared/constants/stazioni-meteo.constants';
 
 @Component({
-  selector: 'tab-modelli-tipologia',
-  templateUrl: './tab-modelli-tipologia.component.html',
-  styleUrls: ['./tab-modelli-tipologia.component.css']
+    selector: 'tab-modelli-tipologia',
+    templateUrl: './tab-modelli-tipologia.component.html',
+    styleUrls: ['./tab-modelli-tipologia.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TabModelliTipologiaComponent implements OnInit {
 

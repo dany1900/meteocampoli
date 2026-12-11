@@ -1,4 +1,5 @@
-import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { inject as mcZonelessInject, ChangeDetectorRef as McZonelessCdr } from '@angular/core';
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, Input, OnInit, OnDestroy, Renderer2 } from '@angular/core';
 import { SEOService } from '../../service/seoservice.service';
@@ -8,11 +9,15 @@ import { ModelliCostants, ModelliTypeCostants } from '../../shared/constants/sta
 import { Subscription } from 'rxjs';
 
 @Component({
-  selector: 'modelli-confronto',
-  templateUrl: './modelli-confronto.component.html',
-  styleUrls: ['./modelli-confronto.component.css']
+    selector: 'modelli-confronto',
+    templateUrl: './modelli-confronto.component.html',
+    styleUrls: ['./modelli-confronto.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ModelliConfrontoComponent implements OnInit, OnDestroy {
+  private readonly mcZonelessCdr = mcZonelessInject(McZonelessCdr);
+
   private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
 
   @Input() modello: any;
@@ -48,6 +53,7 @@ export class ModelliConfrontoComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.routeSub = this.activeRouted.data.subscribe(data => {
+        this.mcZonelessCdr.markForCheck();
       this.ferma();
       this.modello = data.modello || this.modello;
       this.tipoModello = data.tipo;
@@ -160,6 +166,7 @@ export class ModelliConfrontoComponent implements OnInit, OnDestroy {
     this.srcAttuale = ok ? url : '';
     this.caricamento = false;
     this.errore = !ok;
+    this.mcZonelessCdr.markForCheck();
     if (!ok) { this.ferma(); return; }
     // Solo due carte successive: evita decine di richieste simultanee.
     for (let i = prossimo + 1; i <= Math.min(prossimo + 2, this.ultimoIndice); i++) {
@@ -182,7 +189,7 @@ export class ModelliConfrontoComponent implements OnInit, OnDestroy {
   private annullaTimer(): void {
     if (this.timer !== undefined) { clearTimeout(this.timer); this.timer = undefined; }
   }
-  ferma(): void { this.inRiproduzione = false; this.annullaTimer(); }
+  ferma(): void { this.inRiproduzione = false; this.annullaTimer(); this.mcZonelessCdr.markForCheck(); }
   playPausa(): void {
     if (this.inRiproduzione) { this.ferma(); return; }
     if (this.caricamento) { return; }

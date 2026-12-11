@@ -1,11 +1,13 @@
-import {Component, ElementRef, OnChanges, OnInit} from '@angular/core';
+import {Component, ElementRef, OnChanges, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Router} from '@angular/router';
 import {UtiliyService} from '../../service/utiliy.service';
 
 @Component({
-  selector: 'tab-webcam',
-  templateUrl: './tab-webcam.component.html',
-  styleUrls: ['./tab-webcam.component.css']
+    selector: 'tab-webcam',
+    templateUrl: './tab-webcam.component.html',
+    styleUrls: ['./tab-webcam.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TabWebcamComponent implements OnInit, OnChanges {
 

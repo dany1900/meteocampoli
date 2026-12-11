@@ -1,9 +1,11 @@
-import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-  selector: 'satellite',
-  templateUrl: './satellite.component.html',
-  styleUrls: ['./satellite.component.css']
+    selector: 'satellite',
+    templateUrl: './satellite.component.html',
+    styleUrls: ['./satellite.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class SatelliteComponent implements OnChanges {
   @Input() titleImgRadar: string;

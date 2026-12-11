@@ -8,7 +8,8 @@ import {
   ElementRef,
   NgZone,
   Inject,
-  PLATFORM_ID
+  PLATFORM_ID,
+  ChangeDetectionStrategy
 } from '@angular/core';
 
 import { isPlatformBrowser } from '@angular/common';
@@ -35,14 +36,14 @@ import {
 
 
 @Component({
-  selector: 'app-sticker-meteo',
-
-  templateUrl: './sticker-meteo.component.html',
-
-  styleUrls: [
-    './sticker-meteo.component.css',
-    './sticker-meteo-compact.css'
-  ]
+    selector: 'app-sticker-meteo',
+    templateUrl: './sticker-meteo.component.html',
+    styleUrls: [
+        './sticker-meteo.component.css',
+        './sticker-meteo-compact.css'
+    ],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 
 export class StickerMeteoComponent implements OnChanges, AfterViewChecked, OnDestroy {
@@ -401,7 +402,29 @@ export class StickerMeteoComponent implements OnChanges, AfterViewChecked, OnDes
      NOME METEO ORIGINALE
      ===================================================== */
 
+  private nomeDescrittivoTrentino(s: StazioneMeteoSticker): string {
+    if (s.tipo !== 'meteo' || !/^meteo\s*trentino$/i.test(this.fonteMeteo(s))) {
+      return '';
+    }
+
+    const parti = this.nomeSenzaQuota(s).split(/\s+[-–—]\s+/);
+    if (!/^T\d{4}$/i.test(parti[0].trim())) {
+      return '';
+    }
+
+    const descrizione = parti.slice(1).join(' – ').trim();
+    const comune = (s.comune || '').trim();
+    return [descrizione, comune].find(valore =>
+      valore && !/^T\d{4}$/i.test(valore)
+    ) || '';
+  }
+
   nomeMeteo(s: StazioneMeteoSticker): string {
+    const nomeTrentino = this.nomeDescrittivoTrentino(s);
+    if (nomeTrentino) {
+      return nomeTrentino;
+    }
+
 
     const mnw = this.infoMeteoNetwork(s);
 
@@ -458,6 +481,9 @@ export class StickerMeteoComponent implements OnChanges, AfterViewChecked, OnDes
   }
 
   localitaMeteo(s: StazioneMeteoSticker): string {
+    if (this.nomeDescrittivoTrentino(s)) {
+      return '';
+    }
 
     // Sottotitolo della postazione Valle del Rio (FR).
     if (

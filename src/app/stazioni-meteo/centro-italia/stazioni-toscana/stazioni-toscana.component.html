@@ -37,11 +37,11 @@
       }
     ]"
 
-    [mostraRiepilogo]="rispostaRicevuta || tutteLeStazioni.length > 0"
+  [mostraRiepilogo]="rispostaRicevuta || tutteLeStazioni.length > 0"
 
-    [totaleStazioni]="tutteLeStazioni.length"
-    [numeroStazioniFiltrate]="stazioniFiltrate.length"
-    [numeroRecenti]="numeroRecenti"
+  [totaleStazioni]="tutteLeStazioni.length"
+  [numeroStazioniFiltrate]="stazioniFiltrate.length"
+  [numeroRecenti]="numeroRecenti"
 
     [conteggiRete]="[
       {
@@ -54,75 +54,70 @@
       }
     ]"
 
-    [provinciaTesto]="nomeProvinciaSelezionata"
-    [ordinamentoTesto]="etichettaOrdinamento"
-    [caricamento]="caricamentoStazioni"
+[provinciaTesto]="nomeProvinciaSelezionata"
+[ordinamentoTesto]="etichettaOrdinamento"
+[caricamento]="caricamentoStazioni"
 
-    (ricercaChange)="ricercaStazione = $event; aggiornaFiltri()"
-    (provinciaChange)="cambiaProvincia($any($event))"
-    (reteChange)="cambiaRete($any($event))"
-    (soloRecentiChange)="soloRecenti = $event; aggiornaFiltri()"
-    (ordinamentoChange)="ordinamento = $any($event); aggiornaFiltri()"
-    (resetFiltri)="resetFiltri()"
-    (aggiornaDati)="caricaStazioni()">
+(ricercaChange)="ricercaStazione = $event; aggiornaFiltri()"
+(provinciaChange)="cambiaProvincia($any($event))"
+(reteChange)="cambiaRete($any($event))"
+(soloRecentiChange)="soloRecenti = $event; aggiornaFiltri()"
+(ordinamentoChange)="ordinamento = $any($event); aggiornaFiltri()"
+(resetFiltri)="resetFiltri()"
+(aggiornaDati)="caricaStazioni()">
 
-  </app-stazioni-meteo-panel>
+</app-stazioni-meteo-panel>
 
-  <!-- CARICAMENTO CENTRALIZZATO -->
+<!-- CARICAMENTO CENTRALIZZATO -->
 
-  <app-meteo-loading
+<app-meteo-loading
 
-    [loading]="caricamentoStazioni"
+  [loading]="caricamentoStazioni"
 
-    rete="Toscana · MeteoNetwork e SIR Toscana"
+  rete="Toscana · MeteoNetwork e SIR Toscana"
 
-    descrizione="Recupero le osservazioni e preparo le stazioni ordinate e filtrabili.">
+  descrizione="Recupero le osservazioni e preparo le stazioni ordinate e filtrabili.">
 
-  </app-meteo-loading>
+</app-meteo-loading>
 
-  <!-- AVVISI CENTRALIZZATI -->
+<!-- AVVISI CENTRALIZZATI -->
 
-  <app-stazioni-meteo-status
+<app-stazioni-meteo-status
 
-    [errore]="erroreStazioni"
-    [mostraCacheObsoleta]="false"
-    [locale]="locale"
+  [errore]="erroreStazioni"
+  [mostraCacheObsoleta]="false"
+  [locale]="locale"
 
-    [caricamento]="caricamentoStazioni"
-    [rispostaRicevuta]="rispostaRicevuta"
-    [numeroStazioni]="stazioniFiltrate.length"
+  [caricamento]="caricamentoStazioni"
+  [rispostaRicevuta]="rispostaRicevuta"
+  [numeroStazioni]="stazioniFiltrate.length"
 
-    [soloRecenti]="soloRecenti"
-    [sogliaMinuti]="sogliaMinuti"
-    [mostraAvvisoFiltroTemporale]="true"
+  [soloRecenti]="soloRecenti"
+  [sogliaMinuti]="sogliaMinuti"
+  [mostraAvvisoFiltroTemporale]="true"
 
-    messaggioLocale="Snapshot di test: le rilevazioni potrebbero essere datate.">
+  messaggioLocale="Snapshot di test: le rilevazioni potrebbero essere datate.">
 
-  </app-stazioni-meteo-status>
+</app-stazioni-meteo-status>
 
-  <!-- STICKER E PAGINAZIONE CENTRALIZZATI -->
+<!-- STICKER E PAGINAZIONE CENTRALIZZATI -->
 
+@if (stazioniVisibili.length) {
   <app-sticker-meteo-list
-
-    *ngIf="stazioniVisibili.length"
-
     [stazioni]="stazioniVisibili"
     [sogliaMinuti]="sogliaMinuti"
-
     [totaleStazioni]="stazioniFiltrate.length"
     [limiteVisualizzazione]="limiteVisualizzazione"
     [dimensionePagina]="24"
-
     [mostraPaginazione]="true"
     [mostraConteggioPaginazione]="true"
-
     (mostraAltre)="mostraAltre()">
-
   </app-sticker-meteo-list>
+}
 
-  <!-- FONTI METEOROLOGICHE CENTRALIZZATE -->
+<!-- FONTI METEOROLOGICHE CENTRALIZZATE -->
 
-  <app-stazioni-meteo-fonti
+<app-stazioni-meteo-fonti
 
     [fonti]="[
       {
@@ -137,17 +132,17 @@
       }
     ]"
 
-    descrizione="Ogni scheda riporta l'orario della rilevazione e la fonte."
+descrizione="Ogni scheda riporta l'orario della rilevazione e la fonte."
 
-    [mostraFirma]="true">
+[mostraFirma]="true">
 
-  </app-stazioni-meteo-fonti>
+</app-stazioni-meteo-fonti>
 
 </section>
 
 <!-- =====================================================
-     STICKER METEONETWORK ORIGINALI
-     ===================================================== -->
+STICKER METEONETWORK ORIGINALI
+===================================================== -->
 
 <section
   class="lazio-meteonetwork"
@@ -166,34 +161,30 @@
 
   </div>
 
-  <table
-    border="0"
-    *ngFor="let coppia of stickerStoriciRighe">
-
-    <tr>
-
-      <td *ngFor="let codice of coppia">
-
-        <a
-          [href]="'https://my.meteonetwork.it/station/' + codice"
-          target="_blank"
-          rel="noopener noreferrer">
-
-          <img
-            class="meteonetwork-sticker"
-            loading="lazy"
-            decoding="async"
+  @for (coppia of stickerStoriciRighe; track coppia) {
+    <table
+      border="0"
+      >
+      <tr>
+        @for (codice of coppia; track codice) {
+          <td>
+            <a
+              [href]="'https://my.meteonetwork.it/station/' + codice"
+              target="_blank"
+              rel="noopener noreferrer">
+              <img
+                class="meteonetwork-sticker"
+                loading="lazy"
+                decoding="async"
             [src]="'https://my.meteonetwork.it/station/' + codice + '/sticker-oriz1?v=' + preventCache"
             width="524"
             height="155"
             [alt]="'Stazione MeteoNetwork ' + codice">
+              </a>
+            </td>
+          }
+        </tr>
+      </table>
+    }
 
-        </a>
-
-      </td>
-
-    </tr>
-
-  </table>
-
-</section>
+  </section>

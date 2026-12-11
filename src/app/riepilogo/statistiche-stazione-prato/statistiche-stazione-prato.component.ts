@@ -1,15 +1,13 @@
-import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { inject as mcZonelessInject, ChangeDetectorRef as McZonelessCdr } from '@angular/core';
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import {timeout} from 'rxjs/operators';
-import {AfterViewInit, Component, OnInit, OnDestroy, Renderer2, ViewChild} from '@angular/core';
-import {MatTableDataSource} from '@angular/material/table';
-import {MatPaginator, PageEvent} from '@angular/material/paginator';
-import {MatSort} from '@angular/material/sort';
+import {Component, OnInit, OnDestroy, Renderer2} from '@angular/core';
 import {FormBuilder, FormControl} from '@angular/forms';
 import {SEOService} from '../../service/seoservice.service';
 import {Router} from '@angular/router';
 import {UtiliyService} from '../../service/utiliy.service';
-import {HttpClient} from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import {StatisticheStazioneInterface} from './statistiche-stazione.interface';
 import {FileService} from '../../service/file.service';
 import {forkJoin, Subscription} from 'rxjs';
@@ -17,10 +15,14 @@ import {map} from 'rxjs/operators';
 import {caricaAnnualiMisti} from '../statistiche-annuali.util';
 
 @Component({
-  selector: 'statistiche-stazione-prato',
-  templateUrl: './statistiche-stazione-prato.component.html'
+    selector: 'statistiche-stazione-prato',
+    templateUrl: './statistiche-stazione-prato.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
-export class StatisticheStazionePratoComponent implements OnInit, AfterViewInit, OnDestroy {
+export class StatisticheStazionePratoComponent implements OnInit, OnDestroy {
+  private readonly mcZonelessCdr = mcZonelessInject(McZonelessCdr);
+
 
   private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
 
@@ -35,26 +37,17 @@ export class StatisticheStazionePratoComponent implements OnInit, AfterViewInit,
   arrResponseAnno: StatisticheStazioneInterface[] = [];
   displayedColumns: string[] = ['giorno', 'tempMin', 'tempMax', 'tempMedia', 'vento', 'pressione', 'umidita', 'pioggia'];
   displayedColumnsAnno: string[] = ['anno', 'tempMin', 'tempMax', 'tempMedia', 'vento', 'pressione', 'pioggiaGiornalieraMax', 'pioggia'];
-  dataSource = new MatTableDataSource<StatisticheStazioneInterface>(this.arrResponse);
-  dataSourceAnno = new MatTableDataSource<StatisticheStazioneInterface>(this.arrResponseAnno);
+  dataSource = { data: this.arrResponse };
+  dataSourceAnno = { data: this.arrResponseAnno };
   isVisible = false;
   isVisibleAnno = false;
 
-  @ViewChild('paginatorMese') paginator!: MatPaginator;
-  @ViewChild('paginatorAnno') paginatorAnno!: MatPaginator;
-
-  @ViewChild('sortMese') set sortMese(value: MatSort) {
-    if (value) { this.dataSource.sort = value; }
-  }
-  @ViewChild('sortAnno') sortAnno!: MatSort;
 
   public pageSize;
   public currentPage;
   public pageSizeAnno;
   public currentPageAnno = 1;
   public totalSize;
-  pageEvent: PageEvent;
-  pageEventAnno: PageEvent;
 
   // Array dei nomi dei mesi
   months: string[] = [
@@ -133,6 +126,7 @@ export class StatisticheStazionePratoComponent implements OnInit, AfterViewInit,
     const url = `${this.endpointPrato}?anno=${anno}&mese=${mese}&ngsw-bypass=1`;
     this.richiestaMese = this.http.get<any>(url).subscribe({
       next: (res) => {
+        this.mcZonelessCdr.markForCheck();
         if (!res || res.success !== true || Number(res.anno) !== anno ||
           Number(res.mese) !== mese || !Array.isArray(res.giornalieri)) {
           this.fallbackEcowitt('Risposta Ecowitt non valida.');
@@ -176,7 +170,7 @@ export class StatisticheStazionePratoComponent implements OnInit, AfterViewInit,
         this.imageLoader = false;
         this.isVisible = true;
       },
-      error: () => this.fallbackEcowitt('Archivio Ecowitt non raggiungibile.')
+      error: () => { this.mcZonelessCdr.markForCheck(); return this.fallbackEcowitt('Archivio Ecowitt non raggiungibile.'); }
     });
   }
 
@@ -226,12 +220,6 @@ export class StatisticheStazionePratoComponent implements OnInit, AfterViewInit,
     this.filterData(data);
   }
 
-  ngAfterViewInit() {
-    this.dataSource.paginator = null;
-
-    this.dataSourceAnno.paginator = this.paginatorAnno;
-    this.dataSourceAnno.sort = this.sortAnno;
-  }
 
   // ==============================
 //  ANNO (riepilogo annuale)
@@ -291,6 +279,7 @@ export class StatisticheStazionePratoComponent implements OnInit, AfterViewInit,
     } catch {
       this.notaAnnuale = 'Aggiornamento annuale non disponibile. Anni storici conservati.';
     } finally {
+      this.mcZonelessCdr.markForCheck();
       this.imageLoaderAnno = false;
       this.isVisibleAnno = true;
     }
@@ -305,7 +294,6 @@ export class StatisticheStazionePratoComponent implements OnInit, AfterViewInit,
     this.avvisoMese = '';
     this.dettagliEcowitt = '';
     this.yearMonth = this.year;
-    this.dataSource.paginator = null;
     if (this.usaEcowitt()) {
       this.loadEcowittMeseData();
     } else {
@@ -353,6 +341,7 @@ export class StatisticheStazionePratoComponent implements OnInit, AfterViewInit,
 
     this.richiestaMese = this.fileService.getCSV(this.csvUrlMese).subscribe({
       next: (csvText) => {
+        this.mcZonelessCdr.markForCheck();
         this.csvDataMese = this.fileService.parseCSV(csvText, ',');
 
         for (const row of this.csvDataMese) {
@@ -513,23 +502,17 @@ export class StatisticheStazionePratoComponent implements OnInit, AfterViewInit,
         this.currentPage = Number(this.month) - 1;
 
         // Se vuoi: abilita frecce solo quando esiste file mese:
-        if (this.paginator) {
-          // lunghezza 12 pagine (mesi)
-          this.paginator.length = 3;
-        }
 
         this.imageLoader = false;
         this.isVisible = true;
         this.utilityService.scrollToSpecifyPosition();
       },
       error: () => {
+        this.mcZonelessCdr.markForCheck();
         // File mese inesistente
         this.arrResponse = [];
         this.dataSource.data = [];
 
-        if (this.paginator) {
-          this.paginator.length = 3; // mantieni comunque 12 mesi
-        }
 
         this.imageLoader = false;
         this.isVisible = true;
@@ -720,49 +703,6 @@ export class StatisticheStazionePratoComponent implements OnInit, AfterViewInit,
     this.precYear = this.year;
   }
 
-  public handlePageAnno(e: any) {
-    this.currentPageAnno = e.pageIndex;
-    this.paginatorAnno.length = 400;
-    this.dataSourceAnno.paginator = this.paginatorAnno;
-    const selectedDate = new Date(e.pageIndex < e.previousPageIndex ? this.year - 1 : this.year + 1, this.dateControl.value.getMonth()); // Anno, mese (da 0)
-    // this.dateControl.setValue(selectedDate);
-    this.filterData(selectedDate, true);
-  }
 
-  handleMonthPager(e: PageEvent) {
-    // direzione: se vai a 0 -> indietro, se vai a 2 -> avanti
-    const goPrev = e.pageIndex < e.previousPageIndex;
-    const delta = goPrev ? -1 : +1;
 
-    // calcola nuova data mese
-    const cur = this.dateControl?.value ?? new Date();
-    const next = new Date(cur.getFullYear(), cur.getMonth() + delta, 1);
-
-    // aggiorna form control + year/month coerenti
-    this.dateControl.setValue(next);
-    this.year = next.getFullYear();
-    this.month = (next.getMonth() + 1).toString().padStart(2, '0');
-    this.yearMonth = this.year;
-
-    // ricarica mese
-    this.loadCSVMeseData();
-
-    // se cambia anno, ricarica annuale
-    /*if (this.precYear !== this.year) {
-      this.precYear = this.year;
-      this.loadCSVAnnoData();
-    }*/
-
-    // IMPORTANTISSIMO: rimetti il paginator al centro (così frecce sempre attive)
-    // setTimeout per evitare ExpressionChangedAfterItHasBeenChecked
-    setTimeout(() => {
-      if (this.paginator) { this.paginator.pageIndex = 1; }
-    });
-  }
-
-  handleYearPage(e: PageEvent) {
-    const year = this.startYear + e.pageIndex;
-    const selectedDate = new Date(year, this.dateControl.value.getMonth(), 1);
-    this.filterData(selectedDate, true);
-  }
 }

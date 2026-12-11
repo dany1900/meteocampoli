@@ -1,6 +1,7 @@
-import { CommonModule } from '@angular/common';
+import { inject as mcZonelessInject, ChangeDetectorRef as McZonelessCdr } from '@angular/core';
+
 import { SharedModule } from '../../../shared/shared.module';
-import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID } from '@angular/core';
+import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
@@ -55,13 +56,15 @@ interface Esito {
 }
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, SharedModule],
-  selector: 'stazioni-emilia-romagna',
-  templateUrl: './stazioni-emilia-romagna.component.html',
-  styleUrls: ['./stazioni-emilia-romagna.component.css']
+    imports: [SharedModule],
+    selector: 'stazioni-emilia-romagna',
+    templateUrl: './stazioni-emilia-romagna.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrls: ['./stazioni-emilia-romagna.component.css']
 })
 export class StazioniEmiliaRomagnaComponent implements OnInit, OnDestroy {
+  private readonly mcZonelessCdr = mcZonelessInject(McZonelessCdr);
+
 
   private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
 
@@ -409,6 +412,7 @@ export class StazioniEmiliaRomagnaComponent implements OnInit, OnDestroy {
         map(esito => ({ rete, esito }))
       ))
     ).subscribe(({ rete, esito }) => {
+        this.mcZonelessCdr.markForCheck();
       risultati[rete] = esito;
       completate++;
 

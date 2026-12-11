@@ -1,12 +1,14 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {SEOService} from '../../service/seoservice.service';
 import {Router} from '@angular/router';
 import {UtiliyService} from '../../service/utiliy.service';
 
 @Component({
-  selector: 'incendi',
-  templateUrl: './incendi.html',
-  styleUrls: ['./incendi.css']
+    selector: 'incendi',
+    templateUrl: './incendi.html',
+    styleUrls: ['./incendi.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class IncendiComponent implements OnInit {
 

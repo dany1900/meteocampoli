@@ -1,11 +1,13 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {SEOService} from '../../../service/seoservice.service';
 import {UtiliyService} from '../../../service/utiliy.service';
 
 @Component({
-  selector: 'articoli-meteo',
-  templateUrl: './articoli-meteo.component.html',
-  styleUrls: ['./articoli-meteo.component.css']
+    selector: 'articoli-meteo',
+    templateUrl: './articoli-meteo.component.html',
+    styleUrls: ['./articoli-meteo.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ArticoliMeteoComponent implements OnInit {
 

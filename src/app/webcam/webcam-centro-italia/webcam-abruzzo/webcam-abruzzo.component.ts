@@ -1,6 +1,6 @@
-import { CommonModule } from '@angular/common';
+
 import { WebcamDashboardComponent } from '../../../shared/webcam-dashboard/webcam-dashboard.component';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { SEOService } from '../../../service/seoservice.service';
 import { Router } from '@angular/router';
 import { UtiliyService } from '../../../service/utiliy.service';
@@ -9,11 +9,11 @@ import { WebcamDashboardItem } from '../../../shared/webcam-dashboard/webcam-das
 type ProvinciaAbruzzo = '' | 'AQ' | 'TE' | 'CH' | 'PE';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, WebcamDashboardComponent],
-  selector: 'webcam-abruzzo',
-  templateUrl: './webcam-abruzzo.component.html',
-  styleUrls: ['./webcam-abruzzo.component.css']
+    imports: [WebcamDashboardComponent],
+    selector: 'webcam-abruzzo',
+    templateUrl: './webcam-abruzzo.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrls: ['./webcam-abruzzo.component.css']
 })
 export class WebcamAbruzzoComponent implements OnInit {
   title = 'WebCam Abruzzo Montagna - Meteo Campoli';

@@ -1,4 +1,5 @@
-import {Component, OnInit} from '@angular/core';
+import { inject as mcZonelessInject, ChangeDetectorRef as McZonelessCdr } from '@angular/core';
+import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import emailjs, {EmailJSResponseStatus} from 'emailjs-com';
 import {SEOService} from '../../service/seoservice.service';
@@ -6,11 +7,15 @@ import {Router} from '@angular/router';
 import {UtiliyService} from '../../service/utiliy.service';
 
 @Component({
-  selector: 'contatti',
-  templateUrl: './contatti.component.html',
-  styleUrls: ['./contatti.component.css']
+    selector: 'contatti',
+    templateUrl: './contatti.component.html',
+    styleUrls: ['./contatti.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ContattiComponent implements OnInit {
+  private readonly mcZonelessCdr = mcZonelessInject(McZonelessCdr);
+
   title = 'Contattaci - Meteo Campoli';
   description = 'Riempi il form per metterti in contatto con noi.';
   keywords = 'contatti, contatti meteo campoli, meteo campoli contatti, email meteo campoli, contattaci, contattaci meteocampoli';
@@ -71,6 +76,7 @@ export class ContattiComponent implements OnInit {
         (status ? ' (codice ' + status + ')' : '') +
         '. Ti preghiamo di riprovare.';
     } finally {
+      this.mcZonelessCdr.markForCheck();
       this.imageLoader = false;
     }
     this.utilityService.scrollToDown();

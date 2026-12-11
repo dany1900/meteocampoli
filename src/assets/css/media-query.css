@@ -8,7 +8,7 @@
   .content {
     background-color: #2d65c4 !important;
     min-height: 1277px !important;
-    background: url(~assets/img/content.png) !important;
+    background: url(../img/content.png) !important;
   }
 
   .bg_clouds {
@@ -133,7 +133,7 @@
     height: 4500px !important;
   }
 
-  .mat-dialog-container {
+  .mat-mdc-dialog-container {
     margin-left: 0px !important;
   }
 
@@ -145,8 +145,8 @@
     color: #1469b1 !important;
     font-size: 42px !important;
   }
-
-  .mat-tab-label .mat-tab-label-content {
+  /* MDC: selettore aggiornato; verifica visiva richiesta. */
+  .mat-mdc-tab .mdc-tab__text-label {
     color: #ffffff !important;
     font-size: 28px !important;
     margin-left: 10px !important;

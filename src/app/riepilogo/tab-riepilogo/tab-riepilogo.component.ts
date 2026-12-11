@@ -1,15 +1,20 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { inject as mcZonelessInject, ChangeDetectorRef as McZonelessCdr } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
 import { UtiliyService } from '../../service/utiliy.service';
 
 @Component({
-  selector: 'tab-riepilogo',
-  templateUrl: './tab-riepilogo.component.html',
-  styleUrls: ['./tab-riepilogo.component.css']
+    selector: 'tab-riepilogo',
+    templateUrl: './tab-riepilogo.component.html',
+    styleUrls: ['./tab-riepilogo.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TabRiepilogoComponent implements OnInit, OnDestroy {
+  private readonly mcZonelessCdr = mcZonelessInject(McZonelessCdr);
+
   id = 0;
   pathStazioneTreo = '/riepilogo';
   pathStazionePrato = '/riepilogo/stazione-prato';
@@ -34,6 +39,7 @@ export class TabRiepilogoComponent implements OnInit, OnDestroy {
     this.routerSubscription = this.router.events.pipe(
       filter((event): event is NavigationEnd => event instanceof NavigationEnd)
     ).subscribe(event => {
+        this.mcZonelessCdr.markForCheck();
       const percorso = event.urlAfterRedirects.split('?')[0].split('#')[0];
       if (this.configurazioneTab.some(tab => tab.path === percorso)) {
         this.sincronizzaTab(percorso);

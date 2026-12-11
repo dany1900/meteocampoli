@@ -1,12 +1,14 @@
-import {Component, OnInit, Renderer2} from '@angular/core';
+import {Component, OnInit, Renderer2, ChangeDetectionStrategy} from '@angular/core';
 import {SEOService} from '../../service/seoservice.service';
 import {Router} from '@angular/router';
 import {UtiliyService} from '../../service/utiliy.service';
 
 @Component({
-  selector: 'indici-climatici',
-  templateUrl: './indici-climatici.component.html',
-  styleUrls: ['./indici-climatici.component.css']
+    selector: 'indici-climatici',
+    templateUrl: './indici-climatici.component.html',
+    styleUrls: ['./indici-climatici.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class IndiciClimaticiComponent implements OnInit {
 
