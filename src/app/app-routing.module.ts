@@ -1,8 +1,19 @@
 import {NgModule, OnInit} from '@angular/core';
 import {RouterModule, Routes} from '@angular/router';
-import {PageErrorComponent} from './page-error/page-error.component';
 
 export const routes: Routes = [
+  {path: 'mappa-meteo/interpolate', pathMatch: 'full', loadComponent: () => import('./geoexplorer/geoexplorer.component').then(m => m.GeoExplorerComponent), data: {geoMode: 'meteo', geoInterpolateV74: true, title: 'Mappe Meteo Interpolate Italia Live – Temperature, Pioggia e Vento', description: 'Mappe meteorologiche interpolate in Italia: temperature, minime, massime, pioggia, vento, raffiche, umidità e pressione da osservazioni recenti. Stime IDW, non previsioni.'}},
+  {path: 'mappa-meteo/temperature', pathMatch: 'full', loadComponent: () => import('./geoexplorer/geoexplorer.component').then(m => m.GeoExplorerComponent), data: {geoMode: 'meteo', geoMetricV64: "temperaturaC", title: "Mappa Temperature Italia Oggi – Dati in Tempo Reale", description: "Consulta le temperature osservate dalle stazioni meteo italiane, confronta le zone più fredde e calde e consulta gli ultimi dati disponibili."}},
+  {path: 'mappa-meteo/minime', pathMatch: 'full', loadComponent: () => import('./geoexplorer/geoexplorer.component').then(m => m.GeoExplorerComponent), data: {geoMode: 'meteo', geoMetricV64: "minimaC", title: "Temperature Minime Oggi in Italia – Mappa Live", description: "Scopri le temperature minime giornaliere in Italia, le località più fredde e le possibili gelate attraverso le osservazioni delle stazioni meteo."}},
+  {path: 'mappa-meteo/massime', pathMatch: 'full', loadComponent: () => import('./geoexplorer/geoexplorer.component').then(m => m.GeoExplorerComponent), data: {geoMode: 'meteo', geoMetricV64: "massimaC", title: "Temperature Massime Oggi in Italia – Mappa Live", description: "Consulta la mappa delle temperature massime giornaliere in Italia e confronta le località più calde con i dati delle stazioni meteorologiche."}},
+  {path: 'mappa-meteo/pioggia', pathMatch: 'full', loadComponent: () => import('./geoexplorer/geoexplorer.component').then(m => m.GeoExplorerComponent), data: {geoMode: 'meteo', geoMetricV64: "pioggiaOggiMm", title: "Mappa Pioggia Italia Oggi – Accumuli in Tempo Reale", description: "Mappa degli accumuli di pioggia giornalieri in Italia: confronta le precipitazioni in millimetri e le stazioni con i maggiori quantitativi."}},
+  {path: 'mappa-meteo/vento', pathMatch: 'full', loadComponent: () => import('./geoexplorer/geoexplorer.component').then(m => m.GeoExplorerComponent), data: {geoMode: 'meteo', geoMetricV64: "ventoKmh", title: "Mappa Vento Italia – Velocità in Tempo Reale", description: "Consulta la velocità del vento osservata dalle stazioni meteo italiane e confronta le località più ventose sulla mappa interattiva."}},
+  {path: 'mappa-meteo/raffiche', pathMatch: 'full', loadComponent: () => import('./geoexplorer/geoexplorer.component').then(m => m.GeoExplorerComponent), data: {geoMode: 'meteo', geoMetricV64: "rafficaMassimaOggiKmh", title: "Raffiche di Vento Oggi in Italia – Mappa Live", description: "Mappa delle raffiche massime giornaliere in Italia: osserva i picchi di vento in km/h e confronta le stazioni con le raffiche più intense."}},
+  {path: 'mappa-meteo/umidita', pathMatch: 'full', loadComponent: () => import('./geoexplorer/geoexplorer.component').then(m => m.GeoExplorerComponent), data: {geoMode: 'meteo', geoMetricV64: "umiditaPct", title: "Mappa Umidità Italia in Tempo Reale", description: "Confronta l’umidità relativa dell’aria in Italia con le osservazioni delle stazioni meteo e individua le aree più secche e più umide."}},
+  {path: 'mappa-meteo/pressione', pathMatch: 'full', loadComponent: () => import('./geoexplorer/geoexplorer.component').then(m => m.GeoExplorerComponent), data: {geoMode: 'meteo', geoMetricV64: "pressioneHpa", title: "Mappa Pressione Atmosferica Italia in Tempo Reale", description: "Consulta la pressione atmosferica delle stazioni meteo italiane in hPa, con mappa interattiva e confronto degli ultimi valori disponibili."}},
+  {path: 'geoexplorer', pathMatch: 'full', loadComponent: () => import('./geoexplorer/geoexplorer.component').then(m => m.GeoExplorerComponent), data: {geoMode: 'tutti', title: "Rete Meteo Live 3D – Webcam e stazioni meteo | Meteo Campoli", description: "Esplora la rete meteorologica italiana con webcam e stazioni meteo sulla mappa interattiva 3D."}},
+  {path: 'webcam/mappa', pathMatch: 'full', loadComponent: () => import('./geoexplorer/geoexplorer.component').then(m => m.GeoExplorerComponent), data: {geoMode: 'webcam', title: "Mappa Webcam Italia Live 3D – Webcam in Diretta", description: "Esplora la mappa interattiva 3D delle webcam in diretta in Italia. Scopri le condizioni meteo live di montagne, città, località turistiche, coste e Appennini."}},
+  {path: 'stazioni-meteo/mappa', pathMatch: 'full', loadComponent: () => import('./geoexplorer/geoexplorer.component').then(m => m.GeoExplorerComponent), data: {geoMode: 'meteo', title: "Mappa Meteo Italia Live 3D – Stazioni in Tempo Reale", description: "Esplora la mappa meteo interattiva 3D dell’Italia. Migliaia di stazioni meteorologiche con temperature, precipitazioni, vento, umidità e pressione in tempo reale."}},
   {path: '', redirectTo: '/dati-attuali', pathMatch: 'full'},
   // V9.42: rotte autonome prima dei moduli contenitori. URL invariati.
   {path: 'stazioni-meteo/monitoraggio-mare', pathMatch: 'full', loadComponent: () => import('./stazioni-meteo/monitoraggio-mare/monitoraggio-mare.component').then(m => m.MonitoraggioMareComponent)},
@@ -98,9 +109,9 @@ export const routes: Routes = [
   {path: 'webcam-abruzzo.html', redirectTo: '/webcam/montagna/abruzzo', pathMatch: 'full'},
   {path: 'webcam-umbro-marchigiane.html', redirectTo: '/webcam/montagna/umbria', pathMatch: 'full'},
   {path: 'webcam-molise.html', redirectTo: '/webcam/montagna/molise', pathMatch: 'full'},
-  {path: 'webcam/montagna/isole', redirectTo: '/webcam/montagna/sardegna', pathMatch: 'full'},
-  {path: 'webcam/nord-italia', redirectTo: '/webcam/montagna/nord-est', pathMatch: 'full'},
-  {path: 'webcam/sud-italia', redirectTo: '/webcam/montagna/sud-italia', pathMatch: 'full'},
+  {path: 'webcam/montagna/isole', redirectTo: '/webcam/montagna/tutte-isole', pathMatch: 'full'},
+  {path: 'webcam/nord-italia', redirectTo: '/webcam/montagna/tutte-nord', pathMatch: 'full'},
+  {path: 'webcam/sud-italia', redirectTo: '/webcam/montagna/tutte-sud', pathMatch: 'full'},
   {path: 'satellite.htm', redirectTo: '/satellite/generale', pathMatch: 'full'},
   {path: 'satellite-protezione-civile.html', redirectTo: '/satellite/italia', pathMatch: 'full'},
   {path: 'satellite-centro.html', redirectTo: '/satellite/centro-italia', pathMatch: 'full'},
@@ -115,7 +126,7 @@ export const routes: Routes = [
   {path: 'effemeridi.htm', redirectTo: '/info/effemeridi', pathMatch: 'full'},
   {path: 'sole-monitoraggio.html', redirectTo: '/info/effemeridi', pathMatch: 'full'},
   {path: 'ondata-caldo-2017.html', redirectTo: 'info/curiosita/ondata-caldo-2017', pathMatch: 'full'},
-  {path: '**', component: PageErrorComponent}
+  {path: '**', loadComponent: () => import('./page-error/page-error.component').then(m => m.PageErrorComponent) /* MC_LAZY_404_V34_1 */}
 
 ];
 

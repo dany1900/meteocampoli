@@ -1,3 +1,4 @@
+import { WEBCAM_V11_BASILICATA } from '../../webcam-v11.data';
 
 import { WebcamDashboardComponent } from '../../../shared/webcam-dashboard/webcam-dashboard.component';
 import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
@@ -19,7 +20,28 @@ export class WebcamBasilicataComponent implements OnInit {
   ogUrl: string;
   ogImage: string;
 
-  readonly webcam = [
+  readonly webcam = archivioAggregabile();
+
+  constructor(private seo: SEOService, protected router: Router, public utilityService: UtiliyService) {
+    this.title = 'WebCam Basilicata Montagna - Meteo Campoli';
+    this.description = 'Webcam della Basilicata con filtri per provincia e altitudine.';
+    this.keywords = 'webcam basilicata, webcam montagna basilicata, webcam meteo campoli';
+    this.ogUrl = 'www.meteocampoli.altervista.org/webcam/montagna/basilicata';
+    this.ogImage = '';
+    this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
+    this.seo.cleanCanonicalUrl();
+    this.seo.setCanonicalURL();
+  }
+
+  ngOnInit(): void {
+    this.utilityService.scrollToSpecifyPosition();
+  }
+}
+
+// MC_ARCHIVIO_COMPLESSIVO_V33 - unica fonte dati, usata anche dalle viste aggregate.
+export function archivioAggregabile() {
+  return [
+    ...WEBCAM_V11_BASILICATA,
     {
       "id": "basilicata-001",
       "luogo": "MONTE SIRINO (PZ)",
@@ -154,14 +176,7 @@ export class WebcamBasilicataComponent implements OnInit {
       "immagine": "https://images-webcams.windy.com/79/1660131479/current/full/1660131479.jpg",
       "windyId": "1660131479"
     },
-    {
-      "id": "basilicata-018",
-      "luogo": "RIONERO IN VULTURE (PZ)",
-      "quota": 656,
-      "fonte": "www.windy.com",
-      "immagine": "https://images-webcams.windy.com/28/1614327828/current/full/1614327828.jpg",
-      "windyId": "1614327828"
-    },
+    {"id": "basilicata-018", "luogo": "RIONERO IN VULTURE (PZ)", "quota": 656, "fonte": "www.meteorionero.it", "immagine": "https://www.meteorionero.it/webcam/webcam.jpg", "windyId": "1614327828"},
     {
       "id": "basilicata-019",
       "luogo": "CALVERA (PZ)",
@@ -170,14 +185,7 @@ export class WebcamBasilicataComponent implements OnInit {
       "immagine": "https://images-webcams.windy.com/07/1647427907/current/full/1647427907.jpg",
       "windyId": "1647427907"
     },
-    {
-      "id": "basilicata-020",
-      "luogo": "TRAMUTOLA (PZ)",
-      "quota": 583,
-      "fonte": "pergolameteo.altervista.org",
-      "immagine": "https://images-webcams.windy.com/40/1642143540/current/full/1642143540.jpg",
-      "windyId": "1642143540"
-    },
+    {"id": "basilicata-020", "luogo": "TRAMUTOLA (PZ)", "quota": 583, "fonte": "www.pergolameteo.it", "immagine": "https://www.pergolameteo.it/joomla/tramutola/FI9805W_00626E61FEE4/snap/webcam.php", "windyId": "1642143540"},
     {
       "id": "basilicata-021",
       "luogo": "MELFI - VISTA SUD - MONTE VULTURE (PZ)",
@@ -186,14 +194,7 @@ export class WebcamBasilicataComponent implements OnInit {
       "immagine": "https://images-webcams.windy.com/05/1424281105/current/full/1424281105.jpg",
       "windyId": "1424281105"
     },
-    {
-      "id": "basilicata-022",
-      "luogo": "VENOSA (PZ)",
-      "quota": 415,
-      "fonte": "www.omlmeteo.it",
-      "immagine": "https://images-webcams.windy.com/37/1581882537/current/full/1581882537.jpg",
-      "windyId": "1581882537"
-    },
+    {"id": "basilicata-022", "luogo": "VENOSA (PZ)", "quota": 415, "fonte": "www.omlmeteo.it", "immagine": "https://www.omlmeteo.it/webcamvenosa/FoscamCamera_00626EEE3FC2/snap/webcam.php", "windyId": "1581882537"},
     {
       "id": "basilicata-023",
       "luogo": "STIGLIANO (MT)",
@@ -211,19 +212,4 @@ export class WebcamBasilicataComponent implements OnInit {
       "windyId": "1413459673"
     }
   ];
-
-  constructor(private seo: SEOService, protected router: Router, public utilityService: UtiliyService) {
-    this.title = 'WebCam Basilicata Montagna - Meteo Campoli';
-    this.description = 'Webcam della Basilicata con filtri per provincia e altitudine.';
-    this.keywords = 'webcam basilicata, webcam montagna basilicata, webcam meteo campoli';
-    this.ogUrl = 'www.meteocampoli.altervista.org/webcam/montagna/basilicata';
-    this.ogImage = '';
-    this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
-    this.seo.cleanCanonicalUrl();
-    this.seo.setCanonicalURL();
-  }
-
-  ngOnInit(): void {
-    this.utilityService.scrollToSpecifyPosition();
-  }
 }

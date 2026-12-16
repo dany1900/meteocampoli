@@ -110,12 +110,16 @@
     </article>
     <article class="mc-sat-card mc-panel">
       <h3 class="mc-sat-card-title mc-content-title">Fulminazioni in tempo reale · Lazio e Centro Italia</h3>
+      @defer (on interaction) {
       <iframe loading="lazy" class="radar mc-sat-interactive"
               src="https://map.blitzortung.org/index.php?interactive=1&amp;NavigationControl=1&amp;FullScreenControl=1&amp;ScaleControl=1&amp;MenuButtonDiv=1#8/41.735/13.684"
               title="Mappa interattiva Blitzortung centrata su Campoli Appennino" frameborder="0" allowfullscreen>
       </iframe>
+      } @placeholder {
+        <button type="button" class="mc-sat-interactive mc-sat-load-v43">Carica Mappa interattiva Blitzortung centrata su Campoli Appennino</button>
+      }
       <footer class="mc-sat-footer mc-panel-secondary">Fonte: Blitzortung.org e contributori · <a href="https://map.blitzortung.org/index.php?interactive=1#8/41.735/13.684" target="_blank" rel="noopener noreferrer">Apri mappa originale ↗</a></footer>
-    </article>s
+    </article>
   </section>
 
   <section class="mc-sat-section mc-panel" id="mc-sat-cumulate">
@@ -147,18 +151,26 @@
     <a class="mc-sat-source-link" href="https://mappe.protezionecivile.gov.it/it/mappe-e-dashboard-rischi/piattaforma-radar/" target="_blank" rel="noopener noreferrer">Radar nazionale Protezione Civile ↗</a>
     <article class="mc-sat-card mc-panel">
       <h3 class="mc-sat-card-title mc-content-title">Radar Precipitazioni</h3>
+      @defer (on interaction) {
       <iframe loading="lazy" class="radar mc-sat-interactive"
               src="https://embed.windy.com/embed2.html?lat=42.11&amp;lon=13.30&amp;zoom=8&amp;level=surface&amp;overlay=radar&amp;menu=&amp;message=true&amp;marker=&amp;calendar=&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=42.11&amp;detailLon=13.30&amp;metricWind=&amp;metricTemp=&amp;radarRange=-1"
               title="Radar Precipitazioni" frameborder="0" scrolling="no" allowfullscreen>
       </iframe>
+      } @placeholder {
+        <button type="button" class="mc-sat-interactive mc-sat-load-v43">Carica Radar Precipitazioni</button>
+      }
       <footer class="mc-sat-footer mc-panel-secondary">Fonte: Windy.com</footer>
     </article>
     <article class="mc-sat-card mc-panel">
       <h3 class="mc-sat-card-title mc-content-title">Radar Precipitazioni RainViewer - Zoom Animazione Live</h3>
+      @defer (on interaction) {
       <iframe loading="lazy" class="radar mc-sat-interactive"
               src="https://www.rainviewer.com/map.html?loc=41.6778,13.5786,10&amp;oS=1&amp;c=1&amp;o=83&amp;v=1&amp;run=1"
               title="Radar Precipitazioni RainViewer - Zoom Animazione Live" frameborder="0" scrolling="no" allowfullscreen>
       </iframe>
+      } @placeholder {
+        <button type="button" class="mc-sat-interactive mc-sat-load-v43">Carica Radar Precipitazioni RainViewer - Zoom Animazione Live</button>
+      }
       <footer class="mc-sat-footer mc-panel-secondary">Fonte: www.rainviewer.com</footer>
     </article>
     <article class="mc-sat-card mc-panel">
@@ -211,10 +223,14 @@
     <p class="mc-sat-intro">Raffiche previste dal modello ECMWF: non sono misure osservate.</p>
     <article class="mc-sat-card mc-panel">
       <h3 class="mc-sat-card-title mc-content-title">Raffiche di vento - Mappa interattiva</h3>
+      @defer (on interaction) {
       <iframe loading="lazy" class="radar mc-sat-interactive" id="frame-mov"
               src="https://embed.windy.com/embed2.html?lat=41.874&amp;lon=12.651&amp;zoom=5&amp;level=surface&amp;overlay=gust&amp;product=ecmwf&amp;menu=&amp;message=true&amp;marker=&amp;calendar=now&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=41.890&amp;detailLon=12.512&amp;metricWind=km%2Fh&amp;metricTemp=%C2%B0C&amp;radarRange=-1"
               title="Raffiche di vento - Mappa interattiva" frameborder="0" scrolling="no" allowfullscreen>
       </iframe>
+      } @placeholder {
+        <button type="button" class="mc-sat-interactive mc-sat-load-v43">Carica Raffiche di vento - Mappa interattiva</button>
+      }
       <footer class="mc-sat-footer mc-panel-secondary">Fonte: Windy.com</footer>
     </article>
   </section>

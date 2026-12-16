@@ -39,7 +39,12 @@
     <br>
     <ng-template matTabContent>
       <br>
-      <ng-container mcWebcamRegional="webcam-toscana"></ng-container>
+      <app-webcam-aggregato ambito="toscana"></app-webcam-aggregato>
+    </ng-template>
+  </mat-tab>
+  <mat-tab label="TUTTO IL CENTRO">
+    <ng-template matTabContent>
+      <app-webcam-aggregato ambito="centro"></app-webcam-aggregato>
     </ng-template>
   </mat-tab>
 </mat-tab-group>

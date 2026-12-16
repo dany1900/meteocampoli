@@ -35,6 +35,29 @@ export class TabWebcamComponent implements OnInit, OnChanges {
 
   constructor(private myElement: ElementRef, protected router: Router, public utility: UtiliyService) {
     this.paramTab = this.utility.currentTabPath(this.router);
+    // MC_ARCHIVIO_COMPLESSIVO_V33
+    const aggregate: Record<string, { index: number; titolo: string }> = {
+      '/webcam/montagna/tutte-nord': { index: 2, titolo: 'Webcam Nord Italia' },
+      '/webcam/montagna/valle-daosta': { index: 2, titolo: 'Webcam Valle d’Aosta' },
+      '/webcam/montagna/piemonte': { index: 2, titolo: 'Webcam Piemonte' },
+      '/webcam/montagna/lombardia': { index: 2, titolo: 'Webcam Lombardia' },
+      '/webcam/montagna/trentino-alto-adige': { index: 2, titolo: 'Webcam Trentino-Alto Adige' },
+      '/webcam/montagna/veneto': { index: 2, titolo: 'Webcam Veneto' },
+      '/webcam/montagna/friuli-venezia-giulia': { index: 2, titolo: 'Webcam Friuli-Venezia Giulia' },
+      '/webcam/montagna/liguria': { index: 2, titolo: 'Webcam Liguria' },
+      '/webcam/montagna/emilia-romagna': { index: 2, titolo: 'Webcam Emilia-Romagna' },
+      '/webcam/montagna/tutte-centro': { index: 0, titolo: 'Webcam Centro Italia' },
+      '/webcam/montagna/tutte-sud': { index: 3, titolo: 'Webcam Sud Italia' },
+      '/webcam/montagna/tutte-isole': { index: 4, titolo: 'Webcam Isole' },
+      '/webcam/montagna/tutte': { index: 5, titolo: 'Webcam Tutta Italia' },
+    };
+    const selezione = aggregate[this.paramTab];
+    if (selezione) {
+      this.id = selezione.index;
+      this.pathGlobale = this.paramTab;
+      this.utility.titleMatTab = selezione.titolo;
+      return;
+    }
     if (this.paramTab === this.pathNordOvest || this.paramTab === this.pathNordEst || this.paramTab === this.pathEmiliaRomagna) {
       this.isNord = true;
       switch (this.paramTab) {
@@ -155,18 +178,23 @@ export class TabWebcamComponent implements OnInit, OnChanges {
   tabSelectionChanged(event) {
     if (event === this.id) { return; }
     this.id = event;
+    if (event === 5) {
+      this.utility.titleMatTab = 'Webcam Tutta Italia';
+      this.utility.navigateTab(this.router, '/webcam/montagna/tutte');
+      return;
+    }
     if (event === 0) {
       this.utility.navigateTab(this.router, this.pathMontagnaLazio);
     } else if (event === 1) {
       this.utility.navigateTab(this.router, this.pathLimitrofe);
     } else if (event === 2) {
-      this.utility.navigateTab(this.router, this.pathNordEst);
+      this.utility.navigateTab(this.router, '/webcam/montagna/tutte-nord');
       this.isNord = false;
     } else if (event === 3) {
-      this.utility.navigateTab(this.router, this.pathCampania);
+      this.utility.navigateTab(this.router, '/webcam/montagna/tutte-sud');
       this.isSud = false;
     } else if (event === 4) {
-      this.utility.navigateTab(this.router, this.pathSardegna);
+      this.utility.navigateTab(this.router, '/webcam/montagna/tutte-isole');
       this.isSud = false;
     }
   }

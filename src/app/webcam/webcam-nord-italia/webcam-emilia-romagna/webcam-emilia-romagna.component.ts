@@ -1,3 +1,6 @@
+import { WEBCAM_V11_EMILIA } from '../../webcam-v11.data';
+import { WEBCAM_V10_EMILIA } from '../../webcam-v10.data';
+import { WEBCAM_V7_EMILIA } from '../webcam-v7.data';
 
 import { WebcamDashboardComponent } from '../../../shared/webcam-dashboard/webcam-dashboard.component';
 import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
@@ -19,7 +22,30 @@ export class WebcamEmiliaRomagnaComponent implements OnInit {
   ogUrl: string;
   ogImage: string;
 
-  readonly webcam = [
+  readonly webcam = archivioAggregabile();
+
+  constructor(private seo: SEOService, protected router: Router, public utilityService: UtiliyService) {
+    this.title = 'WebCam Emilia Romagna Montagna - Meteo Campoli';
+    this.description = 'Webcam dell’Emilia-Romagna e dell’Appennino limitrofo, con filtri per provincia e altitudine.';
+    this.keywords = 'webcam emilia romagna, webcam appennino, webcam cimone, webcam meteo campoli';
+    this.ogUrl = 'www.meteocampoli.altervista.org/webcam/montagna/emilia-romagna';
+    this.ogImage = '';
+    this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
+    this.seo.cleanCanonicalUrl();
+    this.seo.setCanonicalURL();
+  }
+
+  ngOnInit(): void {
+    this.utilityService.scrollToSpecifyPosition();
+  }
+}
+
+// MC_ARCHIVIO_COMPLESSIVO_V33 - unica fonte dati, usata anche dalle viste aggregate.
+export function archivioAggregabile() {
+  return [
+    ...WEBCAM_V11_EMILIA,
+    ...WEBCAM_V10_EMILIA,
+    ...WEBCAM_V7_EMILIA,
     {
       id: "emilia-056",
       luogo: "MONTE CIMONE - OSSERVATORIO CNR (MO)",
@@ -252,19 +278,4 @@ export class WebcamEmiliaRomagnaComponent implements OnInit {
       immagine: "https://www.meteoproject.it/ftp/webcam/casteldelrio/casteldelrio.jpg"
     }
   ];
-
-  constructor(private seo: SEOService, protected router: Router, public utilityService: UtiliyService) {
-    this.title = 'WebCam Emilia Romagna Montagna - Meteo Campoli';
-    this.description = 'Webcam dell’Emilia-Romagna e dell’Appennino limitrofo, con filtri per provincia e altitudine.';
-    this.keywords = 'webcam emilia romagna, webcam appennino, webcam cimone, webcam meteo campoli';
-    this.ogUrl = 'www.meteocampoli.altervista.org/webcam/montagna/emilia-romagna';
-    this.ogImage = '';
-    this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
-    this.seo.cleanCanonicalUrl();
-    this.seo.setCanonicalURL();
-  }
-
-  ngOnInit(): void {
-    this.utilityService.scrollToSpecifyPosition();
-  }
 }

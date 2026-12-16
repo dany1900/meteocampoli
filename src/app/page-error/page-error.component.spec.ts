@@ -8,7 +8,7 @@ describe('PageErrorComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [PageErrorComponent]
+      imports: [PageErrorComponent]
     })
       .compileComponents();
   }));

@@ -187,3 +187,9 @@ img[mcImageZoom]:focus-visible { outline: 2px solid #80dfff; outline-offset: 3px
     padding: 7px;
   }
 }
+
+.mc-sat-load-v43 {
+  background: #102b40; color: #fff; border: 1px solid #6c9db8;
+  border-radius: 8px; font: inherit; font-weight: 700; cursor: pointer;
+}
+.mc-sat-load-v43:focus-visible { outline: 3px solid #ffce00; outline-offset: -3px; }

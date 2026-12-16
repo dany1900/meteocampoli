@@ -162,7 +162,9 @@ export class SEOService {
       ? config.title
       : this.normalizeText(title) || SEO_DEFAULT_TITLE;
 
-    this.titleService.setTitle(pageTitle);
+    if (this.titleService.getTitle() !== pageTitle) {
+      this.titleService.setTitle(pageTitle);
+    }
 
     this.setMetaProperty('og:title', pageTitle);
 
@@ -182,12 +184,14 @@ export class SEOService {
     index: boolean
   ): void {
 
-    const canonical = SEO_SITE_URL + path;
+    const canonical = this.publicPageURL(path);
 
     const imageUrl =
       this.normalizeImageURL(image) || SEO_DEFAULT_IMAGE;
 
-    this.titleService.setTitle(title);
+    if (this.titleService.getTitle() !== title) {
+      this.titleService.setTitle(title);
+    }
 
     this.setMetaName('description', description);
 
@@ -208,8 +212,6 @@ export class SEOService {
     this.setMetaProperty('og:description', description);
 
     this.setMetaProperty('og:site_name', SEO_SITE_NAME);
-
-    this.setMetaProperty('og:url', canonical);
 
     this.setMetaProperty('og:image', imageUrl);
 
@@ -238,7 +240,7 @@ export class SEOService {
 
     const path = this.getCurrentPath();
 
-    this.writeCanonical(SEO_SITE_URL + path);
+    this.writeCanonical(this.publicPageURL(path));
 
   }
 
@@ -274,7 +276,9 @@ export class SEOService {
 
     }
 
-    canonical.setAttribute('href', url);
+    if (canonical.getAttribute('href') !== url) {
+      canonical.setAttribute('href', url);
+    }
 
     this.setMetaProperty('og:url', url);
 
@@ -357,7 +361,9 @@ export class SEOService {
       'La pagina richiesta non è disponibile. ' +
       'Torna alle sezioni di Meteo Campoli.';
 
-    this.titleService.setTitle(title);
+    if (this.titleService.getTitle() !== title) {
+      this.titleService.setTitle(title);
+    }
 
     this.setMetaName('description', description);
 
@@ -399,7 +405,7 @@ export class SEOService {
       return;
     }
 
-    const canonical = SEO_SITE_URL + path;
+    const canonical = this.publicPageURL(path);
 
     if (path === '/dati-attuali') {
 
@@ -545,8 +551,7 @@ export class SEOService {
 
         name: item.name,
 
-        item: SEO_SITE_URL +
-          this.normalizePath(item.url)
+        item: this.publicPageURL(this.normalizePath(item.url))
 
       }))
 
@@ -562,40 +567,37 @@ export class SEOService {
     name: string,
     content: string
   ): void {
-
-    this.meta.updateTag(
-      {name, content},
-      'name="' + name + '"'
-    );
-
-    const tags = this.meta.getTags(
-      'name="' + name + '"'
-    );
-
-    tags.slice(1).forEach(tag => {
-      this.meta.removeTagElement(tag);
-    });
-
+    this.setMetaValue('name', name, content);
   }
 
   private setMetaProperty(
     property: string,
     content: string
   ): void {
+    this.setMetaValue('property', property, content);
+  }
 
-    this.meta.updateTag(
-      {property, content},
-      'property="' + property + '"'
-    );
+  // MC_V54: read each meta selector once and avoid unchanged DOM writes.
+  private setMetaValue(
+    attribute: 'name' | 'property',
+    key: string,
+    content: string
+  ): void {
+    const tags = this.meta.getTags(attribute + '="' + key + '"');
+    const first = tags[0];
 
-    const tags = this.meta.getTags(
-      'property="' + property + '"'
-    );
+    if (!first) {
+      this.meta.addTag({[attribute]: key, content}, true);
+      return;
+    }
 
-    tags.slice(1).forEach(tag => {
-      this.meta.removeTagElement(tag);
-    });
+    if (first.getAttribute('content') !== content) {
+      first.setAttribute('content', content);
+    }
 
+    for (let i = 1; i < tags.length; i++) {
+      this.meta.removeTagElement(tags[i]);
+    }
   }
 
   private removeMetaName(name: string): void {
@@ -631,6 +633,11 @@ export class SEOService {
       this.router.url || '/dati-attuali'
     );
 
+  }
+
+  // MC_MAP_CANONICAL_V34_4
+  private publicPageURL(path: string): string {
+    return SEO_SITE_URL + path + (path === '/webcam/mappa' || path === '/stazioni-meteo/mappa' ? '/' : '');
   }
 
   private normalizePath(url?: string): string {

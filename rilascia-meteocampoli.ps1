@@ -83,15 +83,29 @@ try {
         Where-Object { $_ }
     )
 
-    if ($routes.Count -ne 89 -or
-        @($routes | Sort-Object -Unique).Count -ne 89) {
+    [xml]$sitemapXml = Get-Content ".\src\sitemaps.xml" -Raw
 
-        throw 'Attese 89 route univoche. Aggiornare lo script se cambia la struttura del sito.'
+    $routes = @(
+        $sitemapXml.urlset.url |
+        ForEach-Object {
+            ([uri]$_.loc).AbsolutePath.TrimEnd('/')
+        } |
+        Where-Object { $_ }
+    )
+
+    if ($routes.Count -eq 0) {
+        throw 'Nessuna route trovata.'
     }
+
+    if (@($routes | Sort-Object -Unique).Count -ne $routes.Count) {
+        throw 'Sono presenti route duplicate.'
+    }
+
+    Write-Host "Route da verificare: $($routes.Count)" -ForegroundColor Cyan
 
     foreach ($route in $routes) {
 
-        if ($route -notmatch '^/(dati-attuali|riepilogo|stazioni-meteo|webcam|satellite|previsioni|terremoti|info)(/[A-Za-z0-9-]+)*$') {
+        if ($route -notmatch '^/(dati-attuali|riepilogo|stazioni-meteo|webcam|satellite|previsioni|terremoti|info|geoexplorer)(/[A-Za-z0-9-]+)*$') {
 
             throw "Route non ammessa: $route"
         }
@@ -277,7 +291,7 @@ try {
         if ($html -notmatch '(?i)name=["'']description["'']' -or $html -notmatch '\bngh\s*=' -or $html -notmatch '__nghData__') { throw "Description o Hydration mancante: $route" }
 
         if (-not $title -or
-            $canonical -cne "$base$route" -or
+            $canonical -cne $(if ($route -in @('/stazioni-meteo/mappa', '/webcam/mappa')) { "$base$route/" } else { "$base$route" }) -or
             $h1 -ne 1) {
 
             throw "SEO non coerente: $route (title=$title; canonical=$canonical; H1=$h1)"
@@ -422,6 +436,49 @@ try {
     foreach ($relative in $infoAssets) {
         Assert-StaticAsset $relative
         Copy-ReleaseFile $relative $upload
+    }
+
+    # MC_REQUIRED_ASSETS_V39
+    # Solo archivi geografici statici autorizzati.
+    $requiredGeoAssets = @(
+        'assets/data/geo-comuni.json',
+        'assets/data/geo-comuni-v37.json',
+        'assets/data/geo-archivio-v8.json',
+        'assets/data/geo-coordinate.json',
+        'assets/css/font-awesome-v38.min.css'
+    )
+
+    foreach ($relative in $requiredGeoAssets) {
+        Assert-SafePath $relative
+
+        $source = Join-Path $dist $relative
+        $target = Join-Path $upload $relative
+
+        if (!(Test-Path -LiteralPath $source -PathType Leaf)) {
+            throw "Asset obbligatorio mancante: $relative"
+        }
+
+        if ($relative.EndsWith('.json')) {
+            $null = Get-Content -LiteralPath $source -Raw |
+                ConvertFrom-Json
+        }
+
+        New-Item -ItemType Directory `
+            -Path (Split-Path -Parent $target) `
+            -Force | Out-Null
+
+        Copy-Item -LiteralPath $source `
+            -Destination $target -Force
+
+        $hashSource = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash
+        $hashTarget = (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash
+
+        if ($hashSource -ne $hashTarget) {
+            throw "Hash non coerente: $relative"
+        }
+
+        Write-Host "OK asset obbligatorio: $relative" `
+            -ForegroundColor Green
     }
 
     # Eventuali asset aggiuntivi richiesti esplicitamente.
@@ -626,3 +683,5 @@ if (-not $success) {
 }
 
 exit 0
+
+

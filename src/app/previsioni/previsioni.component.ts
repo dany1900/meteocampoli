@@ -2,7 +2,7 @@ import { inject as mcPeriodicInject, NgZone as McPeriodicZone, ChangeDetectorRef
 import { mcPeriodicInterval } from '../service/meteo-periodic';
 import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
-import {Component, OnDestroy, OnInit, Renderer2} from '@angular/core';
+import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, Renderer2} from '@angular/core';
 import {SEOService} from '../service/seoservice.service';
 import {Router} from '@angular/router';
 import {UtiliyService} from '../service/utiliy.service';
@@ -15,7 +15,7 @@ import {MeteoDeviceService} from '../service/meteo-device.service';
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
-export class PrevisioniComponent implements OnInit, OnDestroy {
+export class PrevisioniComponent implements OnInit, AfterViewInit, OnDestroy {
   private readonly mcPeriodicZone = mcPeriodicInject(McPeriodicZone);
   private readonly mcCdr = mcPeriodicInject(ChangeDetectorRef);
 
@@ -46,6 +46,122 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
     lammaMolochIfs850: 'caricamento'
   };
   private componenteDistrutto = false;
+  private readonly mcHostV42 = mcInject(ElementRef<HTMLElement>);
+  private mcObserverV42?: IntersectionObserver;
+  private readonly mcVisibleV42 = new Set<string>();
+  private readonly mcJobsV42 = new Map<string, () => Promise<void>>();
+  private readonly mcStartedV42 = new Set<string>();
+  private mcActiveJobsV42 = 0;
+
+  private mcPumpV42(): void {
+    if (this.componenteDistrutto || document.hidden || this.mcActiveJobsV42 >= 1) return;
+    for (const [name, job] of this.mcJobsV42) {
+      if (!this.mcVisibleV42.has(name) || this.mcStartedV42.has(name)) continue;
+      this.mcStartedV42.add(name);
+      this.mcActiveJobsV42++;
+      void job().finally(() => {
+        this.mcActiveJobsV42--;
+        this.mcPumpV42();
+      });
+      break;
+    }
+  }
+
+  private readonly mcResumeV42 = () => this.mcPumpV42();
+
+  ngAfterViewInit(): void {
+    if (!this.mcIsBrowser) return;
+    this.mcPeriodicZone.runOutsideAngular(() => {
+      const nodes = (this.mcHostV42.nativeElement as HTMLElement).querySelectorAll<HTMLElement>('[data-mc-animation-v42]');
+      document.addEventListener('visibilitychange', this.mcResumeV42);
+      if (typeof IntersectionObserver === 'undefined') {
+        nodes.forEach(node => this.mcVisibleV42.add(node.dataset['mcAnimationV42']!));
+        this.mcPumpV42();
+        return;
+      }
+      this.mcObserverV42 = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          const name = (entry.target as HTMLElement).dataset['mcAnimationV42']!;
+          if (entry.isIntersecting) this.mcVisibleV42.add(name);
+          else this.mcVisibleV42.delete(name);
+        }
+        this.mcPumpV42();
+      }, {threshold: 0, rootMargin: '0px'});
+      nodes.forEach(node => this.mcObserverV42!.observe(node));
+    });
+  }
+
+  // Fix 25: the visible element is never assigned a new src while it is visible.
+  readonly mcFrameBuffers: Record<string, {
+    urls: [string | null, string | null]; active: number; pending: number;
+    generation: number; timeout: ReturnType<typeof setTimeout> | null;
+  }> = Object.fromEntries(Object.keys(this.statoAnimazioni).map(name => [name, {
+    urls: [null, null] as [string | null, string | null], active: -1, pending: -1, generation: 0, timeout: null
+  }]));
+
+  private mcRequestFrame(name: string, url: string): void {
+    const b = this.mcFrameBuffers[name];
+    if (!this.mcIsBrowser || this.componenteDistrutto || !url || b.pending >= 0) { return; }
+    if (b.active >= 0 && b.urls[b.active] === url) { return; }
+    const slot = b.active === 0 ? 1 : 0;
+    b.pending = slot;
+    const generation = ++b.generation;
+    b.urls[slot] = url;
+    if (b.active < 0) { this.statoAnimazioni[name] = 'caricamento'; }
+    this.mcPeriodicZone.runOutsideAngular(() => {
+      b.timeout = setTimeout(() => this.mcFrameFailed(name, slot, generation), 10000);
+    });
+    this.mcCdr.markForCheck();
+  }
+
+  async mcFrameLoaded(name: string, slot: number, event: Event): Promise<void> {
+    const b = this.mcFrameBuffers[name];
+    const img = event.target as HTMLImageElement;
+    if (this.componenteDistrutto || b.pending !== slot ||
+        img.getAttribute('src') !== b.urls[slot] || !img.naturalWidth) { return; }
+    const generation = b.generation;
+    try { if (typeof img.decode === 'function') { await img.decode(); } }
+    catch { this.mcFrameFailed(name, slot, generation); return; }
+    if (this.componenteDistrutto || b.pending !== slot || b.generation !== generation ||
+        img.getAttribute('src') !== b.urls[slot] || !img.complete || !img.naturalWidth) { return; }
+    if (b.timeout !== null) { clearTimeout(b.timeout); b.timeout = null; }
+    b.active = slot;
+    b.urls[slot === 0 ? 1 : 0] = null;
+    b.pending = -1;
+    this.statoAnimazioni[name] = 'pronta';
+    this.mcCdr.markForCheck();
+  }
+
+  mcFrameError(name: string, slot: number, event: Event): void {
+    const b = this.mcFrameBuffers[name];
+    const img = event.target as HTMLImageElement;
+    if (b.pending === slot && img.getAttribute('src') === b.urls[slot]) {
+      this.mcFrameFailed(name, slot, b.generation);
+    }
+  }
+
+  private mcFrameFailed(name: string, slot: number, generation: number): void {
+    const b = this.mcFrameBuffers[name];
+    if (this.componenteDistrutto || b.pending !== slot || b.generation !== generation) { return; }
+    if (b.timeout !== null) { clearTimeout(b.timeout); b.timeout = null; }
+    b.pending = -1;
+    b.generation++;
+    b.urls[slot] = null;
+    if (b.active < 0) { this.statoAnimazioni[name] = 'non-disponibile'; }
+    this.mcCdr.markForCheck();
+  }
+
+  private mcCancelFrame(name: string): void {
+    const b = this.mcFrameBuffers[name];
+    // Let the first image finish on initial automatic start; cancel subsequent pending swaps on Stop.
+    if (b.active < 0 && !this.componenteDistrutto) { return; }
+    if (b.timeout !== null) { clearTimeout(b.timeout); b.timeout = null; }
+    if (b.pending >= 0) { b.urls[b.pending] = null; }
+    b.pending = -1;
+    b.generation++;
+    if (!this.componenteDistrutto) { this.mcCdr.markForCheck(); }
+  }
+
 
   // animazione mappe
   capeImages: string[] = [];
@@ -118,42 +234,48 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
     this.buildLammaMolochIfs850Images();
 
     // Ogni animazione viene avviata solo dopo la verifica dei suoi fotogrammi.
-    this.preparaAnimazione('cape', this.capeImages, validi => {
+    this.mcJobsV42.set('cape', () => this.preparaAnimazione('cape', this.capeImages, validi => {
       this.capeImages = validi;
       this.currentCapeIndex = 0;
       this.currentCapeImage = validi[0];
+      this.mcRequestFrame('cape', this.currentCapeImage);
       this.startCapeAnimation();
-    });
-    this.preparaAnimazione('dust', this.dustImages, validi => {
+    }));
+    this.mcJobsV42.set('dust', () => this.preparaAnimazione('dust', this.dustImages, validi => {
       this.dustImages = validi;
       this.currentDustIndex = 0;
       this.currentDustImage = validi[0];
+      this.mcRequestFrame('dust', this.currentDustImage);
       this.startDustAnimation();
-    });
-    this.preparaAnimazione('lammaWrfIfs', this.lammaWrfIfsImages, validi => {
+    }));
+    this.mcJobsV42.set('lammaWrfIfs', () => this.preparaAnimazione('lammaWrfIfs', this.lammaWrfIfsImages, validi => {
       this.lammaWrfIfsImages = validi;
       this.currentLammaWrfIfsIndex = 0;
       this.currentLammaWrfIfsImage = validi[0];
+      this.mcRequestFrame('lammaWrfIfs', this.currentLammaWrfIfsImage);
       this.startLammaWrfIfsAnimation();
-    });
-    this.preparaAnimazione('lammaMolochGfs', this.lammaMolochGfsImages, validi => {
+    }));
+    this.mcJobsV42.set('lammaMolochGfs', () => this.preparaAnimazione('lammaMolochGfs', this.lammaMolochGfsImages, validi => {
       this.lammaMolochGfsImages = validi;
       this.currentLammaMolochGfsIndex = 0;
       this.currentLammaMolochGfsImage = validi[0];
+      this.mcRequestFrame('lammaMolochGfs', this.currentLammaMolochGfsImage);
       this.startLammaMolochGfsAnimation();
-    });
-    this.preparaAnimazione('lammaMolochIfs', this.lammaMolochIfsImages, validi => {
+    }));
+    this.mcJobsV42.set('lammaMolochIfs', () => this.preparaAnimazione('lammaMolochIfs', this.lammaMolochIfsImages, validi => {
       this.lammaMolochIfsImages = validi;
       this.currentLammaMolochIfsIndex = 0;
       this.currentLammaMolochIfsImage = validi[0];
+      this.mcRequestFrame('lammaMolochIfs', this.currentLammaMolochIfsImage);
       this.startLammaMolochIfsAnimation();
-    });
-    this.preparaAnimazione('lammaMolochIfs850', this.lammaMolochIfs850Images, validi => {
+    }));
+    this.mcJobsV42.set('lammaMolochIfs850', () => this.preparaAnimazione('lammaMolochIfs850', this.lammaMolochIfs850Images, validi => {
       this.lammaMolochIfs850Images = validi;
       this.currentLammaMolochIfs850Index = 0;
       this.currentLammaMolochIfs850Image = validi[0];
+      this.mcRequestFrame('lammaMolochIfs850', this.currentLammaMolochIfs850Image);
       this.startLammaMolochIfs850Animation();
-    });
+    }));
   }
 
   private async preparaAnimazione(
@@ -165,13 +287,14 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
     if (this.componenteDistrutto) { return; }
     if (valide.length === 0) {
       this.statoAnimazioni[nome] = 'non-disponibile';
+      this.mcCdr.markForCheck();
       return;
     }
     this.statoAnimazioni[nome] = 'pronta';
     onReady(valide);
   }
 
-  // Controlla un massimo di 5 immagini in parallelo per ogni modello,
+  // Controlla un massimo di 2 immagini in parallelo, un modello visibile alla volta,
   // senza caricare alla cieca tutti i file che potrebbero non esistere.
   private async verificaFotogrammi(immagini: string[]): Promise<string[]> {
     const disponibili: boolean[] = new Array(immagini.length).fill(false);
@@ -182,7 +305,7 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
         disponibili[posizione] = await this.verificaImmagine(immagini[posizione]);
       }
     };
-    const quanti = Math.min(5, immagini.length);
+    const quanti = Math.min(2, immagini.length);
     await Promise.all(Array.from({ length: quanti }, () => lavoratore()));
     return immagini.filter((_, i) => disponibili[i]);
   }
@@ -200,7 +323,7 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
         prova.onerror = null;
         resolve(valida);
       };
-      const timeout = setTimeout(() => chiudi(false), 8000);
+      const timeout = setTimeout(() => { chiudi(false); prova.removeAttribute("src"); }, 8000);
       prova.onload = () => chiudi(prova.naturalWidth > 0);
       prova.onerror = () => chiudi(false);
       prova.src = src;
@@ -209,6 +332,9 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.componenteDistrutto = true;
+    this.mcObserverV42?.disconnect();
+    if (this.mcIsBrowser) document.removeEventListener('visibilitychange', this.mcResumeV42);
+    this.mcJobsV42.clear();
     this.stopCapeAnimation();
     this.stopDustAnimation();
     this.stopLammaMolochGfsAnimation();
@@ -370,8 +496,10 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
     this.stopCapeAnimation();
 
     this.capeInterval = mcPeriodicInterval(this.mcPeriodicZone, () => {
+      if (!this.mcVisibleV42.has('cape') || document.hidden || this.mcFrameBuffers['cape'].pending >= 0) { return; }
       this.currentCapeIndex = (this.currentCapeIndex + 1) % this.capeImages.length;
       this.currentCapeImage = this.capeImages[this.currentCapeIndex];
+      this.mcRequestFrame('cape', this.currentCapeImage);
       this.mcCdr.markForCheck();
     }, this.animationSpeed);
   }
@@ -385,11 +513,13 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
     this.stopDustAnimation();
 
     this.dustInterval = mcPeriodicInterval(this.mcPeriodicZone, () => {
+      if (!this.mcVisibleV42.has('dust') || document.hidden || this.mcFrameBuffers['dust'].pending >= 0) { return; }
       this.currentDustIndex =
         (this.currentDustIndex + 1) % this.dustImages.length;
 
       this.currentDustImage =
         this.dustImages[this.currentDustIndex];
+      this.mcRequestFrame('dust', this.currentDustImage);
       this.mcCdr.markForCheck();
     }, this.dustAnimationSpeed);
   }
@@ -403,11 +533,13 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
     this.stopLammaMolochGfsAnimation();
 
     this.lammaMolochGfsInterval = mcPeriodicInterval(this.mcPeriodicZone, () => {
+      if (!this.mcVisibleV42.has('lammaMolochGfs') || document.hidden || this.mcFrameBuffers['lammaMolochGfs'].pending >= 0) { return; }
       this.currentLammaMolochGfsIndex =
         (this.currentLammaMolochGfsIndex + 1) % this.lammaMolochGfsImages.length;
 
       this.currentLammaMolochGfsImage =
         this.lammaMolochGfsImages[this.currentLammaMolochGfsIndex];
+      this.mcRequestFrame('lammaMolochGfs', this.currentLammaMolochGfsImage);
       this.mcCdr.markForCheck();
     }, this.lammaMolochGfsAnimationSpeed);
   }
@@ -421,11 +553,13 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
     this.stopLammaMolochIfsAnimation();
 
     this.lammaMolochIfsInterval = mcPeriodicInterval(this.mcPeriodicZone, () => {
+      if (!this.mcVisibleV42.has('lammaMolochIfs') || document.hidden || this.mcFrameBuffers['lammaMolochIfs'].pending >= 0) { return; }
       this.currentLammaMolochIfsIndex =
         (this.currentLammaMolochIfsIndex + 1) % this.lammaMolochIfsImages.length;
 
       this.currentLammaMolochIfsImage =
         this.lammaMolochIfsImages[this.currentLammaMolochIfsIndex];
+      this.mcRequestFrame('lammaMolochIfs', this.currentLammaMolochIfsImage);
       this.mcCdr.markForCheck();
     }, this.lammaMolochIfsAnimationSpeed);
   }
@@ -439,11 +573,13 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
     this.stopLammaWrfIfsAnimation();
 
     this.lammaWrfIfsInterval = mcPeriodicInterval(this.mcPeriodicZone, () => {
+      if (!this.mcVisibleV42.has('lammaWrfIfs') || document.hidden || this.mcFrameBuffers['lammaWrfIfs'].pending >= 0) { return; }
       this.currentLammaWrfIfsIndex =
         (this.currentLammaWrfIfsIndex + 1) % this.lammaWrfIfsImages.length;
 
       this.currentLammaWrfIfsImage =
         this.lammaWrfIfsImages[this.currentLammaWrfIfsIndex];
+      this.mcRequestFrame('lammaWrfIfs', this.currentLammaWrfIfsImage);
       this.mcCdr.markForCheck();
     }, this.lammaWrfIfsAnimationSpeed);
   }
@@ -457,16 +593,19 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
     this.stopLammaMolochIfs850Animation();
 
     this.lammaMolochIfs850Interval = mcPeriodicInterval(this.mcPeriodicZone, () => {
+      if (!this.mcVisibleV42.has('lammaMolochIfs850') || document.hidden || this.mcFrameBuffers['lammaMolochIfs850'].pending >= 0) { return; }
       this.currentLammaMolochIfs850Index =
         (this.currentLammaMolochIfs850Index + 1) % this.lammaMolochIfs850Images.length;
 
       this.currentLammaMolochIfs850Image =
         this.lammaMolochIfs850Images[this.currentLammaMolochIfs850Index];
+      this.mcRequestFrame('lammaMolochIfs850', this.currentLammaMolochIfs850Image);
       this.mcCdr.markForCheck();
     }, this.lammaMolochIfs850AnimationSpeed);
   }
 
   stopCapeAnimation(): void {
+    this.mcCancelFrame('cape');
     if (this.capeInterval) {
       clearInterval(this.capeInterval);
       this.capeInterval = null;
@@ -474,6 +613,7 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
   }
 
   stopLammaMolochIfsAnimation(): void {
+    this.mcCancelFrame('lammaMolochIfs');
     if (this.lammaMolochIfsInterval) {
       clearInterval(this.lammaMolochIfsInterval);
       this.lammaMolochIfsInterval = null;
@@ -481,6 +621,7 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
   }
 
   stopLammaMolochGfsAnimation(): void {
+    this.mcCancelFrame('lammaMolochGfs');
     if (this.lammaMolochGfsInterval) {
       clearInterval(this.lammaMolochGfsInterval);
       this.lammaMolochGfsInterval = null;
@@ -488,6 +629,7 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
   }
 
   stopDustAnimation(): void {
+    this.mcCancelFrame('dust');
     if (this.dustInterval) {
       clearInterval(this.dustInterval);
       this.dustInterval = null;
@@ -495,6 +637,7 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
   }
 
   stopLammaWrfIfsAnimation(): void {
+    this.mcCancelFrame('lammaWrfIfs');
     if (this.lammaWrfIfsInterval) {
       clearInterval(this.lammaWrfIfsInterval);
       this.lammaWrfIfsInterval = null;
@@ -502,6 +645,7 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
   }
 
   stopLammaMolochIfs850Animation(): void {
+    this.mcCancelFrame('lammaMolochIfs850');
     if (this.lammaMolochIfs850Interval) {
       clearInterval(this.lammaMolochIfs850Interval);
       this.lammaMolochIfs850Interval = null;
@@ -509,15 +653,18 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
   }
 
   nextCapeImage(): void {
+    if (this.mcFrameBuffers['cape'].pending >= 0) { return; }
     if (!this.capeImages.length) {
       return;
     }
 
     this.currentCapeIndex = (this.currentCapeIndex + 1) % this.capeImages.length;
     this.currentCapeImage = this.capeImages[this.currentCapeIndex];
+      this.mcRequestFrame('cape', this.currentCapeImage);
   }
 
   nextDustImage(): void {
+    if (this.mcFrameBuffers['dust'].pending >= 0) { return; }
     if (!this.dustImages.length) {
       return;
     }
@@ -527,9 +674,11 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
 
     this.currentDustImage =
       this.dustImages[this.currentDustIndex];
+      this.mcRequestFrame('dust', this.currentDustImage);
   }
 
   nextLammaMolochGfsImage(): void {
+    if (this.mcFrameBuffers['lammaMolochGfs'].pending >= 0) { return; }
     if (!this.lammaMolochGfsImages.length) {
       return;
     }
@@ -539,9 +688,11 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
 
     this.currentLammaMolochGfsImage =
       this.lammaMolochGfsImages[this.currentLammaMolochGfsIndex];
+      this.mcRequestFrame('lammaMolochGfs', this.currentLammaMolochGfsImage);
   }
 
   nextLammaMolochIfsImage(): void {
+    if (this.mcFrameBuffers['lammaMolochIfs'].pending >= 0) { return; }
     if (!this.lammaMolochIfsImages.length) {
       return;
     }
@@ -551,9 +702,11 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
 
     this.currentLammaMolochIfsImage =
       this.lammaMolochIfsImages[this.currentLammaMolochIfsIndex];
+      this.mcRequestFrame('lammaMolochIfs', this.currentLammaMolochIfsImage);
   }
 
   nextLammaWrfIfsImage(): void {
+    if (this.mcFrameBuffers['lammaWrfIfs'].pending >= 0) { return; }
     if (!this.lammaWrfIfsImages.length) {
       return;
     }
@@ -563,9 +716,11 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
 
     this.currentLammaWrfIfsImage =
       this.lammaWrfIfsImages[this.currentLammaWrfIfsIndex];
+      this.mcRequestFrame('lammaWrfIfs', this.currentLammaWrfIfsImage);
   }
 
   nextLammaMolochIfs850Image(): void {
+    if (this.mcFrameBuffers['lammaMolochIfs850'].pending >= 0) { return; }
     if (!this.lammaMolochIfs850Images.length) {
       return;
     }
@@ -575,18 +730,22 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
 
     this.currentLammaMolochIfs850Image =
       this.lammaMolochIfs850Images[this.currentLammaMolochIfs850Index];
+      this.mcRequestFrame('lammaMolochIfs850', this.currentLammaMolochIfs850Image);
   }
 
   prevCapeImage(): void {
+    if (this.mcFrameBuffers['cape'].pending >= 0) { return; }
     if (!this.capeImages.length) {
       return;
     }
 
     this.currentCapeIndex = (this.currentCapeIndex - 1 + this.capeImages.length) % this.capeImages.length;
     this.currentCapeImage = this.capeImages[this.currentCapeIndex];
+      this.mcRequestFrame('cape', this.currentCapeImage);
   }
 
   prevDustImage(): void {
+    if (this.mcFrameBuffers['dust'].pending >= 0) { return; }
     if (!this.dustImages.length) {
       return;
     }
@@ -596,9 +755,11 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
 
     this.currentDustImage =
       this.dustImages[this.currentDustIndex];
+      this.mcRequestFrame('dust', this.currentDustImage);
   }
 
   prevLammaMolochGfsImage(): void {
+    if (this.mcFrameBuffers['lammaMolochGfs'].pending >= 0) { return; }
     if (!this.lammaMolochGfsImages.length) {
       return;
     }
@@ -608,9 +769,11 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
 
     this.currentLammaMolochGfsImage =
       this.lammaMolochGfsImages[this.currentLammaMolochGfsIndex];
+      this.mcRequestFrame('lammaMolochGfs', this.currentLammaMolochGfsImage);
   }
 
   prevLammaMolochIfsImage(): void {
+    if (this.mcFrameBuffers['lammaMolochIfs'].pending >= 0) { return; }
     if (!this.lammaMolochIfsImages.length) {
       return;
     }
@@ -620,9 +783,11 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
 
     this.currentLammaMolochIfsImage =
       this.lammaMolochIfsImages[this.currentLammaMolochIfsIndex];
+      this.mcRequestFrame('lammaMolochIfs', this.currentLammaMolochIfsImage);
   }
 
   prevLammaWrfIfsImage(): void {
+    if (this.mcFrameBuffers['lammaWrfIfs'].pending >= 0) { return; }
     if (!this.lammaWrfIfsImages.length) {
       return;
     }
@@ -632,9 +797,11 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
 
     this.currentLammaWrfIfsImage =
       this.lammaWrfIfsImages[this.currentLammaWrfIfsIndex];
+      this.mcRequestFrame('lammaWrfIfs', this.currentLammaWrfIfsImage);
   }
 
   prevLammaMolochIfs850Image(): void {
+    if (this.mcFrameBuffers['lammaMolochIfs850'].pending >= 0) { return; }
     if (!this.lammaMolochIfs850Images.length) {
       return;
     }
@@ -644,6 +811,7 @@ export class PrevisioniComponent implements OnInit, OnDestroy {
 
     this.currentLammaMolochIfs850Image =
       this.lammaMolochIfs850Images[this.currentLammaMolochIfs850Index];
+      this.mcRequestFrame('lammaMolochIfs850', this.currentLammaMolochIfs850Image);
   }
 
 

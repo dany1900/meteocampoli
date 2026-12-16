@@ -23,16 +23,19 @@ export class TabSudWebcamComponent implements OnInit {
     paramTab = this.utility.currentTabPath(this.router);
     switch (paramTab) {
       case this.pathCampania:
-        this.id = 0;
-        break;
-      case this.pathCalabria:
         this.id = 1;
         break;
-      case this.pathPuglia:
+      case this.pathCalabria:
         this.id = 2;
         break;
-      case this.pathBasilicata:
+      case this.pathPuglia:
         this.id = 3;
+        break;
+      case this.pathBasilicata:
+        this.id = 4;
+        break;
+      case '/webcam/montagna/tutte-sud':
+        this.id = 0;
         break;
       default:
         this.id = 0;
@@ -48,16 +51,23 @@ export class TabSudWebcamComponent implements OnInit {
   tabSelectionChanged(event) {
     if (event === this.id) { return; }
     this.id = event;
+    // MC_ARCHIVIO_COMPLESSIVO_V33
+    // MC_TAB_AGGREGATO_PRIMO_V33_1
     if (event === 0) {
+      this.utility.titleMatTab = 'Webcam Sud Italia';
+      this.utility.navigateTab(this.router, '/webcam/montagna/tutte-sud');
+      return;
+    }
+    if (event === 1) {
       this.utility.titleMatTab = 'WebCam Campania Montagna';
       this.utility.navigateTab(this.router, this.pathCampania);
-    } else if (event === 1) {
+    } else if (event === 2) {
       this.utility.titleMatTab = 'WebCam Calabria Montagna';
       this.utility.navigateTab(this.router, this.pathCalabria);
-    } else if (event === 2) {
+    } else if (event === 3) {
       this.utility.titleMatTab = 'WebCam Puglia Montagna';
       this.utility.navigateTab(this.router, this.pathPuglia);
-    } else if (event === 3) {
+    } else if (event === 4) {
       this.utility.titleMatTab = 'WebCam Basilicata Montagna';
       this.utility.navigateTab(this.router, this.pathBasilicata);
     }

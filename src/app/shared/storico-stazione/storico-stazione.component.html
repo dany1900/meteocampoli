@@ -1,4 +1,4 @@
-<section class="history-shell" data-storico-version="3.7.6-fit-text">
+<section class="history-shell" data-storico-version="3.8.3-heatmap">
   <header class="hero">
     <div>
       <div class="eyebrow font-sezione">
@@ -33,7 +33,7 @@
         </span>Caricamento rilevazioni…</div>
     <ng-container *ngIf="!loading">
       <div class="metrics" *ngIf="riepilogo">
-        <div class="metric" *ngFor="let c of cards" [attr.data-tone]="colore(riepilogo,c)" [attr.data-col]="c">
+        <div class="metric" *ngFor="let c of cards" [style]="colore(riepilogo,c,'month')" [attr.data-col]="c">
           <span class="font-card-label">{{labels[c]}} {{c==='pioggia'?'totale':''}}</span>
           <strong class="font-card-valore">{{valore(riepilogo,c)}} <small class="font-card-unita">{{units[c]}}</small>
           </strong>
@@ -41,44 +41,51 @@
           </div>
         </div>
       </div>
+      <div class="heat-legends" *ngIf="righe.length">
+        <div class="heat-legend"><span>Temperatura °C</span><div class="heat-swatches"><span *ngFor="let stop of legende.temp" [style.--swatch]="stop.color">{{stop.label}}</span></div></div>
+        <div class="heat-legend" *ngIf="colonne.includes('vento')"><span>Raffica · km/h</span><div class="heat-swatches"><span *ngFor="let stop of legende.wind" [style.--swatch]="stop.color">{{stop.label}}</span></div></div>
+        <div class="heat-legend"><span>Pioggia giornaliera · mm</span><div class="heat-swatches"><span *ngFor="let stop of legende.day" [style.--swatch]="stop.color">{{stop.label}}</span></div></div>
+        <div class="heat-legend" *ngIf="riepilogo"><span>Totale mensile · mm</span><div class="heat-swatches"><span *ngFor="let stop of legende.month" [style.--swatch]="stop.color">{{stop.label}}</span></div></div>
+      </div>
       <div class="table-wrap" *ngIf="righe.length; else emptyMonth">
-        <table [attr.data-columns]="colonne.length">
+        <table aria-label="Rilevazioni meteorologiche giornaliere" [attr.data-columns]="colonne.length">
           <thead>
           <tr>
-            <th *ngFor="let c of colonne" [attr.data-col]="c" [attr.aria-sort]="sortKey===c?(asc?'ascending':'descending'):'none'">
+            <th scope="col" *ngFor="let c of colonne" [attr.data-col]="c" [attr.aria-sort]="sortKey===c?(asc?'ascending':'descending'):'none'">
               <button type="button" class="column-heading" [attr.title]="labels[c] || c" (click)="ordina(c)"
                       [attr.aria-label]="'Ordina per '+ (labels[c] || c)">
                 <span class="font-tabella-header">{{labelsTabella[c] || labels[c] || c}}</span>
                 <small class="font-tabella-unita" *ngIf="units[c]">{{units[c]}}</small>
+                <span class="sort-state" aria-hidden="true">{{sortKey===c?(asc?'↑':'↓'):''}}</span>
               </button>
             </th>
           </tr>
           </thead>
           <tbody>
           <tr *ngFor="let r of righe">
-            <td class="font-tabella-valore" *ngFor="let c of colonne" [attr.data-tone]="colore(r,c)" [attr.data-col]="c">
+            <td class="font-tabella-valore" *ngFor="let c of colonne" [style]="colore(r,c,'day')" [attr.data-col]="c">
               <ng-container *ngIf="c === 'pressione' || c === 'umidita'; else valoreSingolo">
-                <span [class.fit-text]="c === 'pressione'">
+                <span class="fit-text">
                 <span class="range-value">{{ format(r[c + 'Min'], c === 'pressione' ? 1 : 0) }}</span>
                 <span class="range-separator"> – </span>
                 <span class="range-value">{{ format(r[c + 'Max'], c === 'pressione' ? 1 : 0) }}</span>
                 </span>
               </ng-container>
-              <ng-template #valoreSingolo><span [class.fit-text]="c === 'giorno' || c === 'anno'">{{ valore(r,c) }}<span *ngIf="c === 'giorno' && r.provvisorio" title="Dati provvisori">*</span></span></ng-template>
+              <ng-template #valoreSingolo><span class="fit-text">{{ valore(r,c) }}<span *ngIf="c === 'giorno' && r.provvisorio" title="Dati provvisori">*</span></span></ng-template>
             </td>
           </tr>
           </tbody>
           <tfoot *ngIf="riepilogo">
           <tr>
-            <td class="font-tabella-riepilogo" *ngFor="let c of colonne" [attr.data-tone]="colore(riepilogo,c)" [attr.data-col]="c">
+            <td class="font-tabella-riepilogo" *ngFor="let c of colonne" [style]="colore(riepilogo,c,'month')" [attr.data-col]="c">
               <ng-container *ngIf="c === 'pressione' || c === 'umidita'; else valoreMensile">
-                <span [class.fit-text]="c === 'pressione'">
+                <span class="fit-text">
                 <span class="range-value">{{ format(riepilogo[c + 'Min'], c === 'pressione' ? 1 : 0) }}</span>
                 <span class="range-separator"> – </span>
                 <span class="range-value">{{ format(riepilogo[c + 'Max'], c === 'pressione' ? 1 : 0) }}</span>
                 </span>
               </ng-container>
-              <ng-template #valoreMensile><span [class.fit-text]="c === 'giorno' || c === 'anno'">{{ valore(riepilogo,c) }}</span></ng-template>
+              <ng-template #valoreMensile><span class="fit-text">{{ valore(riepilogo,c) }}</span></ng-template>
             </td>
           </tr>
           </tfoot>
@@ -102,30 +109,37 @@
     <span class="spinner">
     </span>Caricamento annuali…</div>
     <ng-container *ngIf="!loadingAnnuali">
+      <div class="heat-legends" *ngIf="righeAnnuali.length">
+        <div class="heat-legend"><span>Temperatura °C</span><div class="heat-swatches"><span *ngFor="let stop of legende.temp" [style.--swatch]="stop.color">{{stop.label}}</span></div></div>
+        <div class="heat-legend" *ngIf="colonneAnnuali.includes('vento')"><span>Raffica · km/h</span><div class="heat-swatches"><span *ngFor="let stop of legende.windYear" [style.--swatch]="stop.color">{{stop.label}}</span></div></div>
+        <div class="heat-legend"><span>Totale annuo · mm</span><div class="heat-swatches"><span *ngFor="let stop of legende.year" [style.--swatch]="stop.color">{{stop.label}}</span></div></div>
+        <div class="heat-legend" *ngIf="colonneAnnuali.includes('pioggiaGiornalieraMax')"><span>Massima in 24 h · mm</span><div class="heat-swatches"><span *ngFor="let stop of legende.day" [style.--swatch]="stop.color">{{stop.label}}</span></div></div>
+      </div>
       <div class="table-wrap" *ngIf="righeAnnuali.length; else emptyYear">
-        <table [attr.data-columns]="colonneAnnuali.length">
+        <table aria-label="Riepiloghi meteorologici annuali" [attr.data-columns]="colonneAnnuali.length">
           <thead>
           <tr>
-            <th *ngFor="let c of colonneAnnuali" [attr.data-col]="c" [attr.aria-sort]="annualSortKey===c?(annualAsc?'ascending':'descending'):'none'">
+            <th scope="col" *ngFor="let c of colonneAnnuali" [attr.data-col]="c" [attr.aria-sort]="annualSortKey===c?(annualAsc?'ascending':'descending'):'none'">
               <button type="button" class="column-heading" [attr.title]="labels[c] || c" (click)="ordina(c, true)"
                       [attr.aria-label]="'Ordina per '+ (labels[c] || c)">
                 <span class="font-tabella-header">{{labelsTabella[c] || labels[c] || c}}</span>
                 <small class="font-tabella-unita" *ngIf="units[c]">{{units[c]}}</small>
+                <span class="sort-state" aria-hidden="true">{{annualSortKey===c?(annualAsc?'↑':'↓'):''}}</span>
               </button>
             </th>
           </tr>
           </thead>
           <tbody>
           <tr *ngFor="let r of righeAnnuali">
-            <td class="font-tabella-valore" *ngFor="let c of colonneAnnuali" [attr.data-tone]="colore(r,c)" [attr.data-col]="c">
+            <td class="font-tabella-valore" *ngFor="let c of colonneAnnuali" [style]="colore(r,c,'year')" [attr.data-col]="c">
               <ng-container *ngIf="c === 'pressione' || c === 'umidita'; else valoreSingolo">
-                <span [class.fit-text]="c === 'pressione'">
+                <span class="fit-text">
                 <span class="range-value">{{ format(r[c + 'Min'], c === 'pressione' ? 1 : 0) }}</span>
                 <span class="range-separator"> – </span>
                 <span class="range-value">{{ format(r[c + 'Max'], c === 'pressione' ? 1 : 0) }}</span>
                 </span>
               </ng-container>
-              <ng-template #valoreSingolo><span [class.fit-text]="c === 'giorno' || c === 'anno'">{{ valore(r,c) }}</span></ng-template>
+              <ng-template #valoreSingolo><span class="fit-text">{{ valore(r,c) }}</span></ng-template>
             </td>
           </tr>
           </tbody>

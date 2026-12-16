@@ -1,3 +1,4 @@
+import { WEBCAM_V11_CALABRIA } from '../../webcam-v11.data';
 
 import { WebcamDashboardComponent } from '../../../shared/webcam-dashboard/webcam-dashboard.component';
 import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
@@ -19,7 +20,28 @@ export class WebcamCalabriaComponent implements OnInit {
   ogUrl: string;
   ogImage: string;
 
-  readonly webcam = [
+  readonly webcam = archivioAggregabile();
+
+  constructor(private seo: SEOService, protected router: Router, public utilityService: UtiliyService) {
+    this.title = 'WebCam Calabria Montagna - Meteo Campoli';
+    this.description = 'Webcam della Calabria con filtri per provincia e altitudine.';
+    this.keywords = 'webcam calabria, webcam montagna calabria, webcam meteo campoli';
+    this.ogUrl = 'www.meteocampoli.altervista.org/webcam/montagna/calabria';
+    this.ogImage = '';
+    this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
+    this.seo.cleanCanonicalUrl();
+    this.seo.setCanonicalURL();
+  }
+
+  ngOnInit(): void {
+    this.utilityService.scrollToSpecifyPosition();
+  }
+}
+
+// MC_ARCHIVIO_COMPLESSIVO_V33 - unica fonte dati, usata anche dalle viste aggregate.
+export function archivioAggregabile() {
+  return [
+    ...WEBCAM_V11_CALABRIA,
     {
       "id": "calabria-001",
       "luogo": "SAN GIOVANNI IN FIORE (CS)",
@@ -77,19 +99,4 @@ export class WebcamCalabriaComponent implements OnInit {
       "windyId": "1251386007"
     }
   ];
-
-  constructor(private seo: SEOService, protected router: Router, public utilityService: UtiliyService) {
-    this.title = 'WebCam Calabria Montagna - Meteo Campoli';
-    this.description = 'Webcam della Calabria con filtri per provincia e altitudine.';
-    this.keywords = 'webcam calabria, webcam montagna calabria, webcam meteo campoli';
-    this.ogUrl = 'www.meteocampoli.altervista.org/webcam/montagna/calabria';
-    this.ogImage = '';
-    this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
-    this.seo.cleanCanonicalUrl();
-    this.seo.setCanonicalURL();
-  }
-
-  ngOnInit(): void {
-    this.utilityService.scrollToSpecifyPosition();
-  }
 }

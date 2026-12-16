@@ -1,3 +1,4 @@
+import { WEBCAM_V11_UMBRIA } from '../../webcam-v11.data';
 
 import { WebcamDashboardComponent } from '../../../shared/webcam-dashboard/webcam-dashboard.component';
 import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
@@ -20,7 +21,50 @@ export class WebcamUmbriaComponent implements OnInit {
   ogUrl: string;
   ogImage: string;
 
-  readonly webcam = [
+  readonly webcam = archivioAggregabile();
+
+  constructor(
+    private seo: SEOService,
+    protected router: Router,
+    public utilityService: UtiliyService
+  ) {
+    this.title = 'WebCam Umbria Montagna - Meteo Campoli';
+
+    this.description =
+      'Tutte le Webcam umbre di montagna ordinate per localita. ' +
+      'Descrizione e altitudine facilmente visualizzabili. ' +
+      'Focus sull\'appennino con link alle migliori fonti.';
+
+    this.keywords =
+      'webcam umbria, webcam umbria meteo campoli, ' +
+      'webcam umbria montagna, webcam appennino meteo campoli, ' +
+      'web cam centro italia montagna, webcam perugia, webcam terni';
+
+    this.ogUrl =
+      'www.meteocampoli.altervista.org/webcam/montagna/umbria';
+
+    this.ogImage = '';
+
+    this.seo.updateMetaInfo(
+      this.title,
+      this.description,
+      this.keywords,
+      this.ogUrl,
+      this.ogImage
+    );
+
+    this.seo.cleanCanonicalUrl();
+    this.seo.setCanonicalURL();
+  }
+
+  ngOnInit(): void {
+  }
+}
+
+// MC_ARCHIVIO_COMPLESSIVO_V33 - unica fonte dati, usata anche dalle viste aggregate.
+export function archivioAggregabile() {
+  return [
+    ...WEBCAM_V11_UMBRIA,
 
     // ========================================
     // PROVINCIA DI PERUGIA
@@ -178,41 +222,4 @@ export class WebcamUmbriaComponent implements OnInit {
 
     // Cascia mantenuta esclusa come nell'HTML originale.
   ];
-
-  constructor(
-    private seo: SEOService,
-    protected router: Router,
-    public utilityService: UtiliyService
-  ) {
-    this.title = 'WebCam Umbria Montagna - Meteo Campoli';
-
-    this.description =
-      'Tutte le Webcam umbre di montagna ordinate per localita. ' +
-      'Descrizione e altitudine facilmente visualizzabili. ' +
-      'Focus sull\'appennino con link alle migliori fonti.';
-
-    this.keywords =
-      'webcam umbria, webcam umbria meteo campoli, ' +
-      'webcam umbria montagna, webcam appennino meteo campoli, ' +
-      'web cam centro italia montagna, webcam perugia, webcam terni';
-
-    this.ogUrl =
-      'www.meteocampoli.altervista.org/webcam/montagna/umbria';
-
-    this.ogImage = '';
-
-    this.seo.updateMetaInfo(
-      this.title,
-      this.description,
-      this.keywords,
-      this.ogUrl,
-      this.ogImage
-    );
-
-    this.seo.cleanCanonicalUrl();
-    this.seo.setCanonicalURL();
-  }
-
-  ngOnInit(): void {
-  }
 }

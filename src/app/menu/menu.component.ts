@@ -1,3 +1,4 @@
+import { MC_MENU_GROUPS } from './menu-data-v51';
 import { inject as mcZonelessInject, ChangeDetectorRef as McZonelessCdr } from '@angular/core';
 import {Component, ElementRef, HostListener, OnDestroy, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {NavigationStart, Router} from '@angular/router';
@@ -7,29 +8,46 @@ import {Subscription} from 'rxjs';
     selector: 'app-menu',
     templateUrl: './menu.component.html',
     styleUrls: ['./menu.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
 export class MenuComponent implements OnInit, OnDestroy {
   private readonly mcZonelessCdr = mcZonelessInject(McZonelessCdr);
 
+  readonly menuGroups = MC_MENU_GROUPS;
   openIndex = -1;
   private navigation?: Subscription;
+  private mcOutsideListeningV58 = false;
 
   constructor(private host: ElementRef<HTMLElement>, private router: Router) {}
 
   ngOnInit(): void {
     this.navigation = this.router.events.subscribe(event => {
-        this.mcZonelessCdr.markForCheck();
       if (event instanceof NavigationStart) { this.close(); }
     });
   }
 
   toggle(index: number): void {
-    this.openIndex = this.openIndex === index ? -1 : index;
+    if (this.openIndex === index) { this.close(); return; }
+    this.openIndex = index;
+    if (!this.mcOutsideListeningV58) {
+      this.host.nativeElement.ownerDocument.addEventListener('click', this.onDocumentClick, true);
+      this.mcOutsideListeningV58 = true;
+    }
   }
 
-  close(): void { this.openIndex = -1; }
+  private mcRemoveOutsideV58(): void {
+    if (!this.mcOutsideListeningV58) return;
+    this.host.nativeElement.ownerDocument.removeEventListener('click', this.onDocumentClick, true);
+    this.mcOutsideListeningV58 = false;
+  }
+
+  close(): void {
+    this.mcRemoveOutsideV58();
+    if (this.openIndex === -1) { return; }
+    this.openIndex = -1;
+    this.mcZonelessCdr.markForCheck();
+  }
 
   closeOnLink(event: MouseEvent): void {
     const target = event.target as Element | null;
@@ -41,12 +59,11 @@ export class MenuComponent implements OnInit, OnDestroy {
     if (next && !this.host.nativeElement.contains(next)) { this.close(); }
   }
 
-  @HostListener('document:click', ['$event'])
-  onDocumentClick(event: MouseEvent): void {
+  private readonly onDocumentClick = (event: MouseEvent): void => {
     if (this.openIndex === -1) { return; }
     const target = event.target as Node | null;
     if (target && !this.host.nativeElement.contains(target)) { this.close(); }
-  }
+  };
 
   @HostListener('keydown.escape', ['$event'])
   onEscape(event: KeyboardEvent): void {
@@ -58,5 +75,5 @@ export class MenuComponent implements OnInit, OnDestroy {
     event.stopPropagation();
   }
 
-  ngOnDestroy(): void { this.navigation?.unsubscribe(); }
+  ngOnDestroy(): void { this.mcRemoveOutsideV58(); this.navigation?.unsubscribe(); }
 }

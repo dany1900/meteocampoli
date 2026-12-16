@@ -1488,8 +1488,6 @@ html body .mc-navigation-panel.mc-models-dashboard {
   --models-title:30px; --models-text:21px; --models-hour:26px; --models-gap:14px;
 }
 
-html body .mc-models-dashboard * {box-sizing:border-box;}
-
 html body .mc-models-dashboard > .header-macro-section {width:100% !important; max-width:none !important; margin:0 0 12px !important;}
 
 html body .mc-models-dashboard .mc-models-tabs {width:100% !important; max-width:none !important; min-width:0; margin:0 !important; padding:0 !important; background:transparent !important; border:0 !important; box-shadow:none !important;}
@@ -1500,14 +1498,6 @@ html body .mc-models-dashboard :is(tab-modelli-tipologia,modelli-confronto) {dis
 
 /* MDC: selettore aggiornato; verifica visiva richiesta. */
 html body :is(.mc-models-dashboard,.mc-models-types) :is(.mat-mdc-tab-body-wrapper,.mat-mdc-tab-body-content) {min-width:0; background:transparent !important;}
-
-@media (max-width:1025px) and (orientation:portrait) {
- html body .mc-models-dashboard {padding:5px !important;}
-}
-
-@media (max-width:600px) {
- html body .mc-models-dashboard {padding:4px !important;}
-}
 
 
 /* METEO CAMPOLI – STAZIONI LIVE HUD V1.0 */
@@ -1561,8 +1551,6 @@ html body .mc-station-live .mc-station-status small {display:block; margin-top:4
 
 html body .mc-station-live .mc-station-open {display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 16px; border:1px solid #83d9ff; border-radius:7px; background:linear-gradient(#d0f4ff,#8ed9f3) !important; color:#10283e !important; font-size:var(--station-text) !important; font-weight:700; text-align:center; text-decoration:none !important;}
 
-html body .mc-station-live .mc-station-open:focus-visible {outline:2px solid #b5ebff; outline-offset:3px;}
-
 html body .mc-station-live .mc-station-frame {width:100%; min-width:0; padding:3px; background:#091d30; border:1px solid #648da7; border-radius:7px;}
 
 html body .mc-station-live .mc-station-frame iframe {display:block; width:100% !important; max-width:100% !important; min-width:0 !important; margin:0 !important; padding:0 !important; border:0 !important; border-radius:4px; background:#292c33;}
@@ -1602,16 +1590,8 @@ html body .mc-station-live .mc-station-alt-readout strong {font-size:34px !impor
 html body .mc-station-live .mc-station-alt-readout b {font-size:15px !important;color:#b5ebff !important;font-weight:600;}
 
 /* MDC: selettore aggiornato; verifica visiva richiesta. */
-html body .mc-stations-dashboard .mat-mdc-tab-body-active,
-html body .mc-stations-dashboard .mat-mdc-tab-body-active > .mat-mdc-tab-body-content {overflow:visible !important;}
-
-html body .mc-stations-dashboard .mc-station-frame {overflow:visible !important;height:auto !important;max-height:none !important;}
 
 @media (max-width:600px) {
-
-  html body .mc-station-live .mc-station-altitude {padding:7px 12px;gap:8px;}
-
-  html body .mc-station-live .mc-station-alt-icon {width:30px;height:30px;}
 
   html body .mc-station-live .mc-station-alt-readout strong {font-size:28px !important;}
 
@@ -1712,10 +1692,6 @@ html body .mc-archive-dashboard :is(riepilogo,statistiche-stazione-prato,statist
   box-shadow:none !important;
 }
 
-html body .mc-archive-dashboard :is(riepilogo,statistiche-stazione-prato,statistiche-stazione-cicerone,statistiche-stazione-san-pancrazio) > br {
-  display:none;
-}
-
 @media (max-width:1025px) and (orientation:portrait) {
 
   html body .mc-navigation-panel.mc-archive-dashboard {padding:5px !important;}
@@ -1738,40 +1714,10 @@ html body .mc-archive-dashboard :is(riepilogo,statistiche-stazione-prato,statist
 
 
 /* STAZIONI HUD V1.2 - titolo e altitudine sulla stessa riga */
-html body .mc-station-live .mc-station-heading {
-  display:grid !important;
-  grid-template-columns:minmax(0,1fr) auto;
-  align-items:start;
-  gap:12px;
-  padding:10px 8px 12px !important;
-}
-
-html body .mc-station-live .mc-station-title {
-  align-self:center;
-  margin:0 !important;
-  text-align:left !important;
-  min-width:0;
-  overflow-wrap:anywhere;
-}
-
-html body .mc-station-live .mc-station-meta {
-  justify-content:flex-end !important;
-  align-self:start;
-  flex-wrap:nowrap;
-  margin:0 !important;
-}
-
-html body .mc-station-live .mc-station-altitude {white-space:nowrap; margin:0 !important;}
 
 @media (max-width:600px) {
 
-  html body .mc-station-live .mc-station-heading {gap:6px; padding:7px 4px 9px !important;}
-
   html body .mc-station-live .mc-station-title {font-size:clamp(16px,4vw,22px) !important;}
-
-  html body .mc-station-live .mc-station-altitude {padding:5px 7px;gap:4px;}
-
-  html body .mc-station-live .mc-station-alt-icon {width:23px;height:23px;}
 
   html body .mc-station-live .mc-station-alt-readout small {font-size:9px !important;letter-spacing:.6px;}
 
@@ -1876,12 +1822,6 @@ html body .mc-archive-dashboard :is(h2,h3).title-micro-section,
 html body .mc-network-dashboard .title-micro-section,
 html body .mc-webcam-dashboard .title-micro-section {
   color:#f6fbff !important;font-weight:700 !important;text-shadow:none !important;
-}
-
-html body .mc-contact-section.mc-contact-section .mc-info-heading {
-  background:linear-gradient(90deg,#294960,#1e384d 55%,#173247) !important;
-  border:1px solid #648da7 !important;border-left:5px solid #8cf0cf !important;border-radius:8px !important;
-  padding:12px 10px !important;
 }
 
 /* Pannelli centralizzati delle reti: solo testi non meteorologici. */
@@ -1989,8 +1929,6 @@ html body .mat-mdc-tab-group.mat-mdc-tab-group > .mat-mdc-tab-header.mat-mdc-tab
     --mc-nav-section-size: var(--mc-mobile-section);
     --mc-nav-tab-size: var(--mc-mobile-tab);
   }
-
-  html body .mc-station-live {--station-title:var(--mc-mobile-title);--station-text:var(--mc-mobile-body);--station-note:var(--mc-mobile-note);}
 
 
 
@@ -2294,7 +2232,7 @@ html body :is(
   .mat-mdc-unelevated-button,
   .webcam-refresh,
   .mc-contact-actions button
-):not(.mat-mdc-tab):not(.msl-buttons button):not(.mc-choice-button) {
+):not(.mat-mdc-tab):not(.msl-buttons button):not(.mc-choice-button):not(:where(.fc-consent-root *, .fc-dialog *, #iubenda-cs-banner *, .iubenda-cs-container *)) {
   background: linear-gradient(180deg, #2d6b96 0%, #194a6b 100%) !important;
   color: #eef9ff !important;
   border: 1px solid #8bd9fb !important;
@@ -2316,7 +2254,7 @@ html body :is(
     .mat-mdc-unelevated-button,
     .webcam-refresh,
     .mc-contact-actions button
-  ):not(.mat-mdc-tab):not(.msl-buttons button):not(.mc-choice-button):not(:disabled):hover {
+  ):not(.mat-mdc-tab):not(.msl-buttons button):not(.mc-choice-button):not(:where(.fc-consent-root *, .fc-dialog *, #iubenda-cs-banner *, .iubenda-cs-container *)):not(:disabled):hover {
     background: linear-gradient(180deg, #367cab 0%, #21577c 100%) !important;
     border-color: #b2ecff !important;
     box-shadow: inset 0 1px 0 rgba(255,255,255,.20), 0 0 0 1px rgba(120,225,255,.18), 0 8px 16px rgba(3, 28, 48, .24) !important;
@@ -2451,24 +2389,6 @@ html body .mc-eq-hud.mc-eq-hud .eq-period-selector button.active {
 
   /* Per i titoli eccezionalmente lunghi: niente testo tagliato. */
   html body .header-macro-section.header-macro-section.header-macro-section {overflow-x:auto;}
-
-  
-
-  
-
-  
-
-  
-  
-  html body .mc-archive-dashboard table {table-layout:auto!important;}
-
-  html body .mc-archive-dashboard table :is(th,td) {white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;padding-inline:3px!important;}
-
-  html body .mc-archive-dashboard table th {letter-spacing:0!important;}
-
-  html body .mc-archive-dashboard :is(riepilogo,statistiche-stazione-prato,statistiche-stazione-cicerone,statistiche-stazione-san-pancrazio) {overflow-x:auto;}
-
-  html body .mc-archive-dashboard :is(riepilogo,statistiche-stazione-prato,statistiche-stazione-cicerone,statistiche-stazione-san-pancrazio) h2 {font-style:normal!important;}
 
   
 
@@ -2626,9 +2546,6 @@ html body .mat-mdc-form-field {
   --mat-form-field-outlined-hover-outline-color: #9ce4ff;
   --mat-form-field-outlined-focus-outline-color: #74dbff;
 }
-html body .mc-info-dashboard .mc-contact-form .mat-mdc-form-field {
-  --mat-form-field-outlined-outline-color: #648da7;
-}
 html body .mat-mdc-tab-group > .mat-mdc-tab-header .mat-mdc-tab .mdc-tab__text-label {
   font-weight: 700 !important; white-space: nowrap !important;
 }
@@ -2637,3 +2554,10 @@ html body .mat-mdc-tab-group > .mat-mdc-tab-header .mat-mdc-tab .mdc-tab__text-l
     min-height: 76px !important;
   }
 }
+
+/* MC_CONSENT_SCOPE_V40: leave consent-provider buttons to their native CSS. */
+
+/* v48: accessible MapLibre attribution controls */
+.mc-geo .maplibregl-ctrl-attrib-button { min-width: 32px; min-height: 32px; }
+.mc-geo .maplibregl-ctrl-attrib-inner a { display: inline-block; padding: 5px 3px; }
+.mc-geo .maplibregl-ctrl-attrib-button:focus-visible, .mc-geo .maplibregl-ctrl-attrib-inner a:focus-visible { outline: 2px solid #1976d2; outline-offset: 2px; }

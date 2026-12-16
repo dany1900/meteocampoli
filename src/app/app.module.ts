@@ -16,7 +16,6 @@ import {ShinystatComponent} from './shinystat/shinystat.component';
 import {PublicitaComponent} from './publicita/publicita.component';
 import {AppRoutingModule} from './app-routing.module';
 import {SEOService} from './service/seoservice.service';
-import {PageErrorComponent} from './page-error/page-error.component';
 import {UtiliyService} from './service/utiliy.service';
 import {FbLikeComponent} from './header/fb-like/fb-like.component';
 import {ServiceWorkerModule} from '@angular/service-worker';
@@ -24,18 +23,18 @@ import {environment} from '../environments/environment';
 import {CommonModule} from '@angular/common';
 import {AdsenseModule} from 'ng2-adsense';
 import {MainPipe} from './utils/pipe/main-pipe.module';
-import {StickerEcowittModule} from './shared/sticker-ecowitt/sticker-ecowitt.module';
+import {StickerEcowittLazyComponent} from './shared/sticker-ecowitt/sticker-ecowitt-lazy.component';
 import {MeteoUiModule} from './shared/meteo-ui/meteo-ui.module';
 
 @NgModule({ declarations: [
         AppComponent,
+        StickerEcowittLazyComponent,
         MenuComponent,
         SliderComponent,
         HeaderComponent,
         FooterComponent,
         ShinystatComponent,
         PublicitaComponent,
-        PageErrorComponent,
         FbLikeComponent
     ],
     exports: [PublicitaComponent],
@@ -51,7 +50,7 @@ import {MeteoUiModule} from './shared/meteo-ui/meteo-ui.module';
             enabled: environment.production,
             registrationStrategy: 'registerWhenStable:30000'
         }),
-        StickerEcowittModule,
+        
         MeteoUiModule], providers: [
         provideClientHydration(
             withNoIncrementalHydration(),

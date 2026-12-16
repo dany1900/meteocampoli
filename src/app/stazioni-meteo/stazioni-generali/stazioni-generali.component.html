@@ -128,6 +128,9 @@
         </a>
       }
     </div>
+    @if (rispostaRicevuta && !caricamentoStazioni) {
+      <button type="button" class="mc-choice-button" (click)="esportaAuditV68()">↓ Audit dati reti</button>
+    }
     <p style="margin:9px 0 0;padding:7px;background:#12374e;border-radius:5px;font-size:clamp(10px,2vw,14px);color:#d4edf9;">ⓘ Ogni scheda riporta il timestamp della rilevazione disponibile.</p>
     <div style="margin-top:10px;font-size:clamp(11px,2vw,15px);font-weight:700;letter-spacing:2px;color:#aad9ee;">METEO CAMPOLI</div>
   </section>

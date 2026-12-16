@@ -39,17 +39,17 @@ $theme: mat.m2-define-light-theme((
 @include mat.form-field-theme($theme);
 @include mat.input-theme($theme);
 @include mat.card-theme($theme);
-@include mat.expansion-theme($theme);
+// v51: no expansion component in the browser module graph.
 @include mat.progress-spinner-theme($theme);
 
 // Supporting components.
 @include mat.button-theme($theme);
-@include mat.icon-theme($theme);
+
 @include mat.select-theme($theme);
-@include mat.tooltip-theme($theme);
+
 @include mat.option-theme($theme);
-@include mat.optgroup-theme($theme);
-@include mat.menu-theme($theme);
+
+// v51: the site navigation is custom, not MatMenu.
 
 // Preserve original typography hierarchy.
 @include mat.typography-hierarchy($theme);

@@ -1,3 +1,4 @@
+import { WEBCAM_V11_SARDEGNA } from '../../webcam-v11.data';
 
 import { WebcamDashboardComponent } from '../../../shared/webcam-dashboard/webcam-dashboard.component';
 import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
@@ -19,7 +20,28 @@ export class WebcamSardegnaComponent implements OnInit {
   ogUrl: string;
   ogImage: string;
 
-  readonly webcam = [
+  readonly webcam = archivioAggregabile();
+
+  constructor(private seo: SEOService, protected router: Router, public utilityService: UtiliyService) {
+    this.title = 'WebCam Sardegna Montagna - Meteo Campoli';
+    this.description = 'Webcam della Sardegna con filtri per provincia e altitudine.';
+    this.keywords = 'webcam sardegna, webcam montagna sardegna, webcam meteo campoli';
+    this.ogUrl = 'www.meteocampoli.altervista.org/webcam/montagna/sardegna';
+    this.ogImage = '';
+    this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
+    this.seo.cleanCanonicalUrl();
+    this.seo.setCanonicalURL();
+  }
+
+  ngOnInit(): void {
+    this.utilityService.scrollToSpecifyPosition();
+  }
+}
+
+// MC_ARCHIVIO_COMPLESSIVO_V33 - unica fonte dati, usata anche dalle viste aggregate.
+export function archivioAggregabile() {
+  return [
+    ...WEBCAM_V11_SARDEGNA,
     {
       "id": "sardegna-001",
       "luogo": "BRUNCU SPINA - IMPIANTI DI RISALITA (NU)",
@@ -55,13 +77,7 @@ export class WebcamSardegnaComponent implements OnInit {
       "fonte": "www.meteosilana.it",
       "immagine": "https://www.meteosilana.it/FI9901EP_00626EA2EF15/snap/silana.php"
     },
-    {
-      "id": "sardegna-006",
-      "luogo": "FONNI (NU)",
-      "quota": 1000,
-      "fonte": "www.sardegna-clima.it",
-      "immagine": "https://www.sardegna-clima.it/Fonni/fonni.php"
-    },
+    {"id": "sardegna-006", "luogo": "FONNI - VISTA MONTE SPADA (NU)", "quota": 1000, "fonte": "prohu.altervista.org", "immagine": "https://prohu.altervista.org/fonni/fonni.php"},
     {
       "id": "sardegna-007",
       "luogo": "OLLOLAI (NU)",
@@ -76,13 +92,7 @@ export class WebcamSardegnaComponent implements OnInit {
       "fonte": "www.sardegna-clima.it",
       "immagine": "https://www.sardegna-clima.it/desulo/FI9900P_00626E85D87B/snap/desulo.php"
     },
-    {
-      "id": "sardegna-009",
-      "luogo": "TONARA (NU)",
-      "quota": 920,
-      "fonte": "www.tonarameteo.it",
-      "immagine": "https://www.tonarameteo.it/m1/2test.jpg"
-    },
+    {"id": "sardegna-009", "luogo": "TONARA (NU)", "quota": 910, "fonte": "www.tonarameteo.it", "immagine": "https://www.tonarameteo.it/m1/grande.jpg"},
     {
       "id": "sardegna-010",
       "luogo": "ARITZO (NU)",
@@ -111,13 +121,7 @@ export class WebcamSardegnaComponent implements OnInit {
       "fonte": "camstreamer.com",
       "streamUrl": "https://camstreamer.com/embed/cd6231727f9fb51/S-13899?rel=0"
     },
-    {
-      "id": "sardegna-014",
-      "luogo": "ILLORAI (SS)",
-      "quota": 860,
-      "fonte": "www.meteoillorai.it",
-      "immagine": "https://www.meteoillorai.it/FI9901EP_00626E93F69B/snap/illorain.php"
-    },
+    {"id": "sardegna-014", "luogo": "ILLORAI - VISTA SUD (SS)", "quota": 860, "fonte": "www.meteoillorai.it", "immagine": "https://www.meteoillorai.it/FI9901EP_00626E93F69C/snap/illorais.php"},
     {
       "id": "sardegna-015",
       "luogo": "NULE (SS)",
@@ -167,13 +171,7 @@ export class WebcamSardegnaComponent implements OnInit {
       "fonte": "www.gerreimeteo.it",
       "immagine": "https://www.gerreimeteo.it/FI9901EP_00626EA78DB6/snap/sanguni.php"
     },
-    {
-      "id": "sardegna-022",
-      "luogo": "SERRI (SU)",
-      "quota": 640,
-      "fonte": "www.meteoserri.it",
-      "immagine": "https://www.meteoserri.it/FI9901EP_00626E88B33F/snap/serri.php"
-    },
+    {"id": "sardegna-022", "luogo": "SERRI - VISTA SE (SU)", "quota": 640, "fonte": "www.meteoserri.it", "immagine": "https://www.meteoserri.it/FI9901EP_00626EA2EDC2/snap/serri.php"},
     {
       "id": "sardegna-023",
       "luogo": "SILIUS (CA)",
@@ -189,19 +187,4 @@ export class WebcamSardegnaComponent implements OnInit {
       "streamUrl": "https://camstreamer.com/embed/waj9nE8HLajmaBjtSLlW9dPdL7MyqE3xLtuy5luC?rel=0"
     }
   ];
-
-  constructor(private seo: SEOService, protected router: Router, public utilityService: UtiliyService) {
-    this.title = 'WebCam Sardegna Montagna - Meteo Campoli';
-    this.description = 'Webcam della Sardegna con filtri per provincia e altitudine.';
-    this.keywords = 'webcam sardegna, webcam montagna sardegna, webcam meteo campoli';
-    this.ogUrl = 'www.meteocampoli.altervista.org/webcam/montagna/sardegna';
-    this.ogImage = '';
-    this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
-    this.seo.cleanCanonicalUrl();
-    this.seo.setCanonicalURL();
-  }
-
-  ngOnInit(): void {
-    this.utilityService.scrollToSpecifyPosition();
-  }
 }

@@ -45,21 +45,21 @@
           <div class="se-metric se-gust" [title]="tooltipEstremo(s, 'raffica')"><span class="se-glyph se-gust-icon" aria-hidden="true">⚑</span><strong class="se-gust-value">{{ s.rafficaOggi }}<small class="se-gust-unit">km/h</small></strong></div>
         </div>
       </div>
-      <!-- RADIOSONDAGGIO - due righe compatte -->
       @if (mostraRadiosondaggio(s)) {
-        <div class="se-radiosondaggio"
-          [class.se-rs-old]="radiosondaggioPrecedente() || erroreRadiosondaggio"
-          [title]="tooltipRadiosondaggio()" [attr.aria-label]="tooltipRadiosondaggio()">
-          <div class="se-rs-head">
-            <span class="se-rs-label">Radiosondaggio · Pratica di Mare@if (radiosondaggioPrecedente() || erroreRadiosondaggio) {
-              <span>*</span>
-            }</span>
-            <time class="se-rs-date" [attr.datetime]="riferimentoRadiosondaggio()" title="Riferimento del radiosondaggio in ora italiana">◷ {{ orarioRadiosondaggio() }}</time>
-          </div>
+        <div class="se-radiosondaggio se-rs-compact" [class.se-rs-old]="radiosondaggioPrecedente() || erroreRadiosondaggio" [title]="tooltipRadiosondaggio()">
+          <div class="se-rs-head"><span class="se-rs-label">Radiosondaggio reale · Pratica di Mare</span><time class="se-rs-date" [attr.datetime]="riferimentoRadiosondaggio()">◷ {{ orarioRadiosondaggio() }}</time></div>
           <div class="se-rs-values">
-            <div class="se-rs-cell"><span class="se-rs-key se-rs-key-850">850 hPa</span><small class="se-rs-height" title="Quota geopotenziale a 850 hPa">({{ altezza850() }})</small><span class="se-rs-sep" aria-hidden="true">:</span><strong [class.se-rs-positive]="positivaQuota('p850')">{{ temperaturaQuota('p850') }}</strong></div>
-            <div class="se-rs-cell"><span class="se-rs-key">500 hPa</span><span class="se-rs-sep" aria-hidden="true">:</span><strong [class.se-rs-positive]="positivaQuota('p500')">{{ temperaturaQuota('p500') }}</strong></div>
-            <div class="se-rs-cell se-rs-zero"><span class="se-rs-key-zero-t" aria-label="Zero termico">Zero Ter</span><span class="se-rs-sep" aria-hidden="true">:</span><strong>{{ zeroQuota() }}</strong></div>
+            <div class="se-rs-cell"><span class="se-rs-key se-rs-key-850">850 hPa</span><span class="se-rs-height">({{ altezza850() }})</span><strong [class.se-rs-positive]="positivaQuota('p850')">{{ temperaturaQuota('p850') }}</strong></div>
+            <div class="se-rs-cell"><span class="se-rs-key">500 hPa:</span><strong [class.se-rs-positive]="positivaQuota('p500')">{{ temperaturaQuota('p500') }}</strong></div>
+            <div class="se-rs-cell se-rs-zero"><span class="se-rs-key se-rs-key-zero-t">Zero Ter:</span><strong>{{ zeroQuota() }}</strong></div>
+          </div>
+        </div>
+        <div class="se-radiosondaggio se-rs-compact" [class.se-rs-old]="!!statoProfiloCampoli" [title]="'Open-Meteo · modello automatico · ' + (statoProfiloCampoli || 'Validita oraria')">
+          <div class="se-rs-head"><span class="se-rs-label">Radiosondaggio modellistico · Campoli App.</span><time class="se-rs-date" [attr.datetime]="profiloCampoli?.dataLocale">◷ {{ orarioModello() }}</time></div>
+          <div class="se-rs-values">
+            <div class="se-rs-cell"><span class="se-rs-key se-rs-key-850">850 hPa</span>@if (profiloCampoli?.p850?.quota != null) { <span class="se-rs-height">({{ quotaProfilo('p850', true).replace(' ', '') }})</span> }<span class="se-rs-key">:</span><strong [class.se-rs-positive]="positivaModello('p850')">{{ temperaturaModello('p850') }}</strong></div>
+            <div class="se-rs-cell"><span class="se-rs-key">500 hPa:</span><strong [class.se-rs-positive]="positivaModello('p500')">{{ temperaturaModello('p500') }}</strong></div>
+            <div class="se-rs-cell se-rs-zero"><span class="se-rs-key se-rs-key-zero-t">Zero Ter:</span><strong>{{ zeroModello().replace(' ', '') }}</strong></div>
           </div>
         </div>
       }

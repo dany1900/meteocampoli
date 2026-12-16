@@ -1,0 +1,79 @@
+/* MC_V56_ROUTE_CSS archive */
+
+
+html body .mc-archive-dashboard :is(riepilogo,statistiche-stazione-prato,statistiche-stazione-cicerone,statistiche-stazione-san-pancrazio) > br {
+  display:none;
+}
+
+  
+
+  
+
+  
+
+  
+  
+@media (max-width:1025px) and (orientation:portrait) {
+
+  
+
+  
+
+  
+
+  
+  
+  html body .mc-archive-dashboard table {table-layout:auto!important;}
+}
+
+  
+
+  
+
+  
+
+  
+  
+@media (max-width:1025px) and (orientation:portrait) {
+
+  html body .mc-archive-dashboard table :is(th,td) {white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;padding-inline:3px!important;}
+}
+
+  
+
+  
+
+  
+
+  
+  
+@media (max-width:1025px) and (orientation:portrait) {
+
+  html body .mc-archive-dashboard table th {letter-spacing:0!important;}
+}
+
+  
+
+  
+
+  
+
+  
+  
+@media (max-width:1025px) and (orientation:portrait) {
+
+  html body .mc-archive-dashboard :is(riepilogo,statistiche-stazione-prato,statistiche-stazione-cicerone,statistiche-stazione-san-pancrazio) {overflow-x:auto;}
+}
+
+  
+
+  
+
+  
+
+  
+  
+@media (max-width:1025px) and (orientation:portrait) {
+
+  html body .mc-archive-dashboard :is(riepilogo,statistiche-stazione-prato,statistiche-stazione-cicerone,statistiche-stazione-san-pancrazio) h2 {font-style:normal!important;}
+}

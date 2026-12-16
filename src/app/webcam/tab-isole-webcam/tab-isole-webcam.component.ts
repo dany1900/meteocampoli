@@ -21,10 +21,13 @@ export class TabIsoleWebcamComponent implements OnInit {
     paramTab = this.utility.currentTabPath(this.router);
     switch (paramTab) {
       case this.pathWebSardegna:
-        this.id = 0;
+        this.id = 1;
         break;
       case this.pathWebSicilia:
-        this.id = 1;
+        this.id = 2;
+        break;
+      case '/webcam/montagna/tutte-isole':
+        this.id = 0;
         break;
       default:
         this.id = 0;
@@ -40,10 +43,17 @@ export class TabIsoleWebcamComponent implements OnInit {
   tabSelectionChanged(event) {
     if (event === this.id) { return; }
     this.id = event;
-     if (event === 0) {
+    // MC_ARCHIVIO_COMPLESSIVO_V33
+    // MC_TAB_AGGREGATO_PRIMO_V33_1
+    if (event === 0) {
+      this.utility.titleMatTab = 'Webcam Isole';
+      this.utility.navigateTab(this.router, '/webcam/montagna/tutte-isole');
+      return;
+    }
+     if (event === 1) {
       this.utility.titleMatTab = 'WebCam Sardegna Montagna';
       this.utility.navigateTab(this.router, this.pathWebSardegna);
-    } else if (event === 1) {
+    } else if (event === 2) {
       this.utility.titleMatTab = 'WebCam Sicilia Montagna';
       this.utility.navigateTab(this.router, this.pathWebSicilia);
     }

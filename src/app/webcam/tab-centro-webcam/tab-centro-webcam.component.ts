@@ -42,6 +42,9 @@ export class TabCentroWebcamComponent implements OnInit {
       case this.pathWebToscana:
         this.id = 5;
         break;
+      case '/webcam/montagna/tutte-centro':
+        this.id = 6;
+        break;
       default:
         this.id = 0;
         break;
@@ -56,6 +59,12 @@ export class TabCentroWebcamComponent implements OnInit {
   tabSelectionChanged(event) {
     if (event === this.id) { return; }
     this.id = event;
+    // MC_ARCHIVIO_COMPLESSIVO_V33
+    if (event === 6) {
+      this.utility.titleMatTab = 'Webcam Centro Italia';
+      this.utility.navigateTab(this.router, '/webcam/montagna/tutte-centro');
+      return;
+    }
     if (event === 0) {
       this.utility.titleMatTab = 'WebCam Lazio Montagna';
       this.utility.navigateTab(this.router, this.pathWebLazio);

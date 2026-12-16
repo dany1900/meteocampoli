@@ -1,24 +1,41 @@
-<br>
-<mat-tab-group animationDuration="0ms" [selectedIndex]="id" (selectedIndexChange)="tabSelectionChanged($event)">
-  <mat-tab label="NORD EST">
-    <br>
-    <ng-template matTabContent>
-      <br>
-      <ng-container mcWebcamRegional="webcam-nord-est"></ng-container>
-    </ng-template>
-  </mat-tab>
-  <mat-tab label="NORD OVEST">
-    <br>
-    <ng-template matTabContent>
-      <br>
-      <ng-container mcWebcamRegional="webcam-nord-ovest"></ng-container>
-    </ng-template>
-  </mat-tab>
-  <mat-tab label="EMILIA ROMAGNA">
-    <br>
-    <ng-template matTabContent>
-      <br>
-      <ng-container mcWebcamRegional="webcam-emilia-romagna"></ng-container>
-    </ng-template>
-  </mat-tab>
-</mat-tab-group>
+<!-- MC_NORD_NO_SCROLL_V34_1: navigation links, no Material pagination. -->
+<nav class="mc-nord-nav" aria-label="Regioni del Nord Italia">
+  <div class="mc-nord-grid">
+    @for (tab of tabs; track tab.path; let i = $index) {
+      <a class="mc-nord-link" [class.mc-nord-attivo]="id === i"
+         [attr.href]="tab.path" [attr.title]="tab.titolo"
+         [attr.aria-current]="id === i ? 'page' : null"
+         (click)="selezionaRegione($event, i)"><span>{{ etichette[i] }}</span></a>
+    }
+  </div>
+</nav>
+<!-- Only the selected archive is instantiated. Switching scope recreates the dashboard. -->
+@switch (id) {
+  @case (0) {
+    <app-webcam-aggregato ambito="nord"></app-webcam-aggregato>
+  }
+  @case (1) {
+    <app-webcam-aggregato ambito="valle-daosta"></app-webcam-aggregato>
+  }
+  @case (2) {
+    <app-webcam-aggregato ambito="piemonte"></app-webcam-aggregato>
+  }
+  @case (3) {
+    <app-webcam-aggregato ambito="lombardia"></app-webcam-aggregato>
+  }
+  @case (4) {
+    <app-webcam-aggregato ambito="trentino-alto-adige"></app-webcam-aggregato>
+  }
+  @case (5) {
+    <app-webcam-aggregato ambito="veneto"></app-webcam-aggregato>
+  }
+  @case (6) {
+    <app-webcam-aggregato ambito="friuli-venezia-giulia"></app-webcam-aggregato>
+  }
+  @case (7) {
+    <app-webcam-aggregato ambito="liguria"></app-webcam-aggregato>
+  }
+  @case (8) {
+    <app-webcam-aggregato ambito="emilia-romagna"></app-webcam-aggregato>
+  }
+}

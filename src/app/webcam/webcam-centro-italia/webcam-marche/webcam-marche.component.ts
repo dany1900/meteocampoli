@@ -1,3 +1,4 @@
+import { WEBCAM_V11_MARCHE } from '../../webcam-v11.data';
 
 import { WebcamDashboardComponent } from '../../../shared/webcam-dashboard/webcam-dashboard.component';
 import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
@@ -20,7 +21,54 @@ export class WebcamMarcheComponent implements OnInit {
   ogUrl: string;
   ogImage: string;
 
-  readonly webcam = [
+  readonly webcam = archivioAggregabile();
+
+  constructor(
+    private seo: SEOService,
+    protected router: Router,
+    public utilityService: UtiliyService
+  ) {
+
+    this.title = 'WebCam Marche Montagna - Meteo Campoli';
+
+    this.description =
+      'Tutte le Webcam delle Marche di montagna ordinate per località e altitudine. ' +
+      'Focus sull\'Appennino marchigiano e sui Monti Sibillini, ' +
+      'con immagini e timelapse delle migliori fonti meteorologiche.';
+
+    this.keywords =
+      'webcam marche, webcam marche meteo campoli, ' +
+      'webcam marche montagna, webcam appennino, ' +
+      'webcam monti sibillini, webcam macerata, ' +
+      'webcam ascoli piceno, webcam ancona, ' +
+      'webcam pesaro urbino, webcam fermo, ' +
+      'web cam centro italia montagna';
+
+    this.ogUrl =
+      'www.meteocampoli.altervista.org/webcam/montagna/marche';
+
+    this.ogImage = '';
+
+    this.seo.updateMetaInfo(
+      this.title,
+      this.description,
+      this.keywords,
+      this.ogUrl,
+      this.ogImage
+    );
+
+    this.seo.cleanCanonicalUrl();
+    this.seo.setCanonicalURL();
+  }
+
+  ngOnInit(): void {
+  }
+}
+
+// MC_ARCHIVIO_COMPLESSIVO_V33 - unica fonte dati, usata anche dalle viste aggregate.
+export function archivioAggregabile() {
+  return [
+    ...WEBCAM_V11_MARCHE,
 
     // ========================================
     // PROVINCIA DI MACERATA
@@ -190,45 +238,4 @@ export class WebcamMarcheComponent implements OnInit {
     */
 
   ];
-
-  constructor(
-    private seo: SEOService,
-    protected router: Router,
-    public utilityService: UtiliyService
-  ) {
-
-    this.title = 'WebCam Marche Montagna - Meteo Campoli';
-
-    this.description =
-      'Tutte le Webcam delle Marche di montagna ordinate per località e altitudine. ' +
-      'Focus sull\'Appennino marchigiano e sui Monti Sibillini, ' +
-      'con immagini e timelapse delle migliori fonti meteorologiche.';
-
-    this.keywords =
-      'webcam marche, webcam marche meteo campoli, ' +
-      'webcam marche montagna, webcam appennino, ' +
-      'webcam monti sibillini, webcam macerata, ' +
-      'webcam ascoli piceno, webcam ancona, ' +
-      'webcam pesaro urbino, webcam fermo, ' +
-      'web cam centro italia montagna';
-
-    this.ogUrl =
-      'www.meteocampoli.altervista.org/webcam/montagna/marche';
-
-    this.ogImage = '';
-
-    this.seo.updateMetaInfo(
-      this.title,
-      this.description,
-      this.keywords,
-      this.ogUrl,
-      this.ogImage
-    );
-
-    this.seo.cleanCanonicalUrl();
-    this.seo.setCanonicalURL();
-  }
-
-  ngOnInit(): void {
-  }
 }

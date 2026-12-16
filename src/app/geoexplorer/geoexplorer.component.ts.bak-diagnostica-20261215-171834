@@ -1,0 +1,364 @@
+import { historyPalette } from '../shared/storico-stazione/storico-palette';
+import { GeoLocator, geoKey, GeoHit } from './geo-locator';
+import { afterNextRender, ChangeDetectorRef, Component, ElementRef, OnDestroy, ViewChild, ViewEncapsulation, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { firstValueFrom, timeout } from 'rxjs';
+import type { Map as GLMap, GeoJSONSource } from 'maplibre-gl';
+import { webcamSources, stationSources } from './geo-sources';
+import { caricaStazioniEcowitt } from '../shared/sticker-meteo/ecowitt-stazioni.adapter';
+import { SEOService } from '../service/seoservice.service';
+
+type Mode = 'webcam'|'meteo'|'tutti';
+type Point = {id:string; kind:'webcam'|'meteo'; name:string; region:string; source:string; altitude:number|null; lng?:number; lat?:number; approx:boolean; geoMethod?:string; province?:string; comune?:string; network?:string; image?:string; link?:string; windy?:boolean; observed?:string; snapshot?:boolean; values:Record<string,number|null>};
+type Town = {nome:string; provincia:string; regione:string; lat:number; lng:number};
+const metrics = [ ['temperaturaC','Temperatura','°C'], ['minimaC','Minima','°C'], ['massimaC','Massima','°C'], ['pioggiaOggiMm','Pioggia','mm'], ['rainRateMmH','Rain rate','mm/h'], ['ventoKmh','Vento','km/h'], ['rafficaMassimaOggiKmh','Raffica','km/h'], ['umiditaPct','Umidità','%'], ['pressioneHpa','Pressione','hPa'] ];
+const norm = (v:unknown) => String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const regionKey = (v:unknown) => {const n=norm(v);return n.startsWith('trentinoaltoadige')||n==='sudtirol'?'trentinoaltoadige':n.startsWith('valledaosta')?'valledaosta':n.startsWith('friuliveneziagiulia')?'friuliveneziagiulia':n;};
+const num = (v:unknown):number|null => (typeof v==='number'||typeof v==='string' && v.trim()!=='') && Number.isFinite(Number(v)) ? Number(v):null;
+const valid = (lat:unknown,lng:unknown) => num(lat)!==null && num(lng)!==null && Number(lat)>=35 && Number(lat)<=48 && Number(lng)>=5 && Number(lng)<=20;
+const safeUrl = (v:unknown):string|undefined => typeof v==='string' && /^https:\/\//i.test(v)?v:undefined;
+@Component({selector:'mc-geoexplorer', standalone:true, imports:[RouterLink], templateUrl:'./geoexplorer.component.html', styleUrls:['./geoexplorer.component.css'], encapsulation:ViewEncapsulation.None})
+export class GeoExplorerComponent implements OnDestroy {
+  @ViewChild('mapHost') mapHost!:ElementRef<HTMLDivElement>;
+  @ViewChild('shell') shell!:ElementRef<HTMLElement>;
+  private readonly http=inject(HttpClient); private readonly cdr=inject(ChangeDetectorRef); private readonly route=inject(ActivatedRoute); private readonly seo=inject(SEOService);
+  private map?:GLMap; private disposed=false; private mapReady=false; private resize?:ResizeObserver;
+  private locator=new GeoLocator([]); private staticGeo:Record<string,GeoHit>={}; private knownRegions=new Set<string>(); private towns:Town[]=[]; private overrides:Record<string,{lat:number;lng:number}>={}; private townsByProvince=new Map<string,Town[]>(); private townsByName=new Map<string,Town[]>();
+  private camerasLoaded=false; private stationsLoaded=false; private loadingCameras=false; private loadingStations=false; private timer?:ReturnType<typeof setInterval>;
+  private cameras:Point[]=[]; private stations:Point[]=[]; private failed:string[]=[];
+  mode:Mode=this.route.snapshot.data['geoMode']||'tutti'; metrics=metrics; metric='temperaturaC'; search=''; region=''; minimum=0; exactOnly=false; selected?:Point; error=''; status='Inizializzazione cartografia…'; full=false; tilted=false; favorites=new Set<string>(); onlyFavorites=false; imageFailed=false; imageVersion=0; shown:Point[]=[]; located=0; regions:string[]=[]; limit=80; mapNotice='';
+  get loading(){return this.loadingCameras||this.loadingStations;}
+
+  get modeLabel(){return this.mode==='webcam'?'Webcam':this.mode==='meteo'?'Stazioni meteo':'Tutti i livelli';}
+  get metricLabel(){return this.metrics.find(m=>m[0]===this.metric)?.[1]||'Temperatura';}
+  get basemapLabel(){return this.basemap==='fiord'?'Blu notturno':this.basemap==='liberty'?'Geografica':'Scura';}
+  get coverage(){const groups=new Map<string,{name:string;total:number;located:number;recent:number}>();for(const p of this.shown){const name=p.network&&p.network!==p.source?p.source+' / '+p.network:p.source;const g=groups.get(name)||{name,total:0,located:0,recent:0};g.total++;if(p.lat!==undefined&&p.lng!==undefined){g.located++;if(p.kind==='meteo'&&this.fresh(p)&&p.values[this.metric]!=null)g.recent++;}groups.set(name,g);}return [...groups.values()].sort((a,b)=>b.total-a.total);}
+  coverageOpen=false;
+  // MC_DENSITY_V24_3
+  // MC_FIXED_DENSITY_V24_7
+  private readonly stationDensity: number = 89;
+  private readonly webcamDensity: number = 63;
+  // MC_AUTO_DENSITY_V24_2
+  // MC_DENSITY_V24_4
+  private applyDensity(){
+    const m=this.map;if(!m?.getLayer('meteo-labels'))return;
+    const t=(this.stationDensity-1)/99;
+    // MC_MARKERS_V24_6: marker size independent of thinning at high density.
+    const size=(n:number)=>Math.round(n*(1.55-0.30*t)*10)/10;
+    const webcamSize=(n:number)=>Math.round(n*(1.55-0.30*(this.webcamDensity-1)/99)*10)/10;
+    const pad=Math.round(12*(1-t));
+    m.setLayoutProperty('meteo-labels','text-size',['interpolate',['linear'],['zoom'],4,11,7,12,10,14,13,16]);
+    m.setLayoutProperty('meteo-labels','icon-text-fit-padding',[1,2,1,2]);
+    m.setLayoutProperty('meteo-labels','text-padding',pad);
+    m.setLayoutProperty('meteo-labels','icon-padding',pad);
+    m.setLayoutProperty('meteo-labels','text-allow-overlap',this.stationDensity>=85);
+    m.setLayoutProperty('meteo-labels','icon-allow-overlap',this.stationDensity>=85);
+    m.setPaintProperty('meteo-labels','icon-halo-width',1.5);
+    m.setLayoutProperty('meteo-labels','text-ignore-placement',this.stationDensity>=85);
+    m.setLayoutProperty('meteo-labels','icon-ignore-placement',this.stationDensity>=85);
+    if(m.getLayer('webcam-points'))m.setPaintProperty('webcam-points','circle-radius',['interpolate',['linear'],['zoom'],4,webcamSize(10),7,webcamSize(13),11,webcamSize(18)]);
+    if(m.getLayer('webcam-labels'))m.setLayoutProperty('webcam-labels','text-size',['interpolate',['linear'],['zoom'],4,webcamSize(13),7,webcamSize(15),11,webcamSize(22)]);
+    if(m.getLayer('webcam-clusters'))m.setPaintProperty('webcam-clusters','circle-radius',['step',['get','point_count'],webcamSize(12),25,webcamSize(16),100,webcamSize(20)]);
+    if(m.getLayer('webcam-halo'))m.setPaintProperty('webcam-halo','circle-radius',['step',['get','point_count'],webcamSize(17),25,webcamSize(21),100,webcamSize(26)]);
+    if(m.getLayer('webcam-count'))m.setLayoutProperty('webcam-count','text-size',webcamSize(13));
+    this.applyDenseStationFilter();
+  }
+  // MC_DENSITY_V24_5: screen-space thinning independent of MapLibre collision boxes.
+  private applyDenseStationFilter(){
+    const m=this.map;if(!m?.getLayer('meteo-labels'))return;
+    if(this.stationDensity<85||this.stationDensity===100){
+      m.setFilter('meteo-labels',['==',['get','live'],true]);return;
+    }
+    // MC_METRIC_DENSITY_V31
+    // MC_METRIC_ZONES_V31_1
+    const z=m.getZoom();
+    const canvas=m.getCanvas(),w=canvas.clientWidth,h=canvas.clientHeight;
+    if(!w||!h)return;
+    const stepX=z<7?34:z<10?36:43,stepY=z<7?19:z<10?21:25;
+    type Candidate={p:Point;x:number;y:number;v:number};
+    const candidates:Candidate[]=[];
+    for(const p of this.shown){
+      const v=p.values[this.metric];
+      if(p.kind!=='meteo'||p.lat===undefined||p.lng===undefined||!this.fresh(p)||typeof v!=='number'||!Number.isFinite(v))continue;
+      const pos=m.project([p.lng,p.lat]);
+      if(!Number.isFinite(pos.x)||!Number.isFinite(pos.y)||pos.x<0||pos.y<0||pos.x>w||pos.y>h)continue;
+      candidates.push({p,x:pos.x,y:pos.y,v});
+    }
+    const both=['temperaturaC','umiditaPct','pressioneHpa'].includes(this.metric);
+    const ascending=this.metric==='minimaC';
+    const tie=(a:Candidate,b:Candidate)=>Number(a.p.approx)-Number(b.p.approx)||a.p.id.localeCompare(b.p.id);
+    // MC_SORT_ONCE_V34_5
+    const sortedCandidates=[...candidates].sort((a,b)=>(ascending||both?a.v-b.v:b.v-a.v)||tie(a,b));
+    const ordered=(sorted:Candidate[])=>{
+      if(!both)return sorted;
+      const out:Candidate[]=[];let lo=0,hi=sorted.length-1;
+      while(lo<=hi){out.push(sorted[lo++]);if(lo<=hi)out.push(sorted[hi--]);}
+      return out;
+    };
+    const cells=new Map<string,Candidate[]>(),ids:string[]=[],used=new Set<string>();
+    const place=(c:Candidate)=>{
+      if(used.has(c.p.id))return false;
+      const ix=Math.floor(c.x/stepX),iy=Math.floor(c.y/stepY);
+      for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){
+        if((cells.get((ix+dx)+':'+(iy+dy))||[]).some(q=>Math.abs(q.x-c.x)<stepX&&Math.abs(q.y-c.y)<stepY))return false;
+      }
+      const key=ix+':'+iy,cell=cells.get(key)||[];cell.push(c);cells.set(key,cell);ids.push(c.p.id);used.add(c.p.id);return true;
+    };
+    const selected=candidates.find(c=>c.p.id===this.selected?.id&&this.selected?.kind==='meteo');if(selected)place(selected);
+    // Reserve a small global quota for the strongest values, not the entire map.
+    const global=ordered(sortedCandidates);for(const c of global.slice(0,both?8:5))place(c);
+    const zones=new Map<string,Candidate[]>();
+    const zoneX=stepX*4,zoneY=stepY*4;
+    const zoneKey=(c:Candidate)=>Math.floor(c.x/zoneX)+':'+Math.floor(c.y/zoneY);
+    for(const c of candidates){const key=zoneKey(c);if(!zones.has(key))zones.set(key,[]);}
+    for(const c of sortedCandidates){zones.get(zoneKey(c))!.push(c);}
+    const queues=[...zones.values()].map(ordered);
+    // First distribute local extremes; then fill free space round-robin across zones.
+    for(let round=0;round<2;round++)for(const q of queues){if(q[round])place(q[round]);}
+    const max=queues.reduce((n,q)=>Math.max(n,q.length),0);
+    for(let round=2;round<max;round++)for(const q of queues){if(q[round])place(q[round]);}
+    m.setFilter('meteo-labels',['all',['==',['get','live'],true],['in',['get','id'],['literal',ids]]]);
+  }
+  applyWebcamDensity(){
+    const source=this.map?.getSource('webcam') as (GeoJSONSource & {setClusterOptions?:(options:{cluster:boolean;clusterRadius:number;clusterMaxZoom:number})=>unknown})|undefined;
+    if(!source?.setClusterOptions)return;
+    this.clearGroup();
+    const radius=Math.max(1,Math.round(48-47*(this.webcamDensity-1)/99));
+    Promise.resolve(source.setClusterOptions({cluster:true,clusterRadius:radius,clusterMaxZoom:14})).catch(e=>console.warn('Densita webcam',e));
+  }
+
+  get missingCoords(){return this.shown.filter(p=>p.lat===undefined||p.lng===undefined).length;}
+  get locatedCount(){return this.shown.filter(p=>p.lat!==undefined&&p.lng!==undefined).length;}
+  get failures(){return this.failed.join(', ');}
+  get unit(){return metrics.find(m=>m[0]===this.metric)?.[2]||'';}
+  basemap:'liberty'|'fiord'|'dark'='fiord'; noticeOpen=false; showUnavailable=false; galleryOpen=false; private handlersInstalled=false;
+  failedPreviews=new Set<string>();
+  previewFailed(p:Point){this.failedPreviews.add(this.key(p));this.update();}
+  hasPreview(p:Point){return !!p.image&&!this.failedPreviews.has(this.key(p));}
+  isSelected(p:Point){return !!this.selected&&this.key(this.selected)===this.key(p);}
+  private syncSelection(){
+    const m=this.map;if(!m||!this.mapReady)return;
+    for(const kind of ['webcam','meteo']){
+      const ids=this.selected?(this.selected.kind===kind?[this.selected.id]:[]):this.groupKeys.filter(k=>k.startsWith(kind+':')).map(k=>k.slice(k.indexOf(':')+1));
+      const filter:any=['all',['!',['has','point_count']],['in',['get','id'],['literal',ids]],['==',['get','kind'],kind]];
+      if(m.getLayer(kind+'-selected')){m.setFilter(kind+'-selected',filter);m.setPaintProperty(kind+'-selected','circle-stroke-color',this.selected?'#ffe095':'#a2f6ff');}
+    }
+    if(m.getLayer('webcam-group-selected'))m.setFilter('webcam-group-selected',['all',['has','point_count'],['==',['get','cluster_id'],this.activeCluster??-1]]);
+  }
+  activeCluster?:number;
+  photoOpen=false; photoUrl=''; photoName='';
+  private photoPreviousFocus: HTMLElement | null = null;
+  openPhoto(point?:Point){const url=point?this.previewUrl(point):this.imageUrl;if(!url)return;this.photoPreviousFocus=document.activeElement instanceof HTMLElement?document.activeElement:null;this.photoUrl=url;this.photoName=point?.name||this.selected?.name||'Webcam';this.photoOpen=true;this.update();requestAnimationFrame(()=>{if(this.photoOpen)(this.shell.nativeElement.querySelector('.mc-geo-photo-close') as HTMLElement | null)?.focus();});}
+  // MC_PHOTO_CLOSE_V29_5
+  private photoClosedAt=0;
+  closePhoto(){
+    if(!this.photoOpen)return;
+    this.photoClosedAt=Date.now();
+    this.photoOpen=false;this.photoUrl='';this.photoName='';this.photoPreviousFocus=null;
+    this.clearGroup();
+    requestAnimationFrame(()=>{this.map?.resize();});
+  }
+  photoEscape(event:KeyboardEvent){event.preventDefault();event.stopPropagation();this.closePhoto();}
+  closeDetail(){this.selected=undefined;this.syncSelection();this.update();}
+  get gallery(){return this.displayed.filter(p=>p.kind==='webcam').slice(0,24);}
+  get failureCount(){return this.failed.length;}
+  get recentCount(){return this.shown.filter(p=>p.kind==='meteo'&&this.fresh(p)&&p.values[this.metric]!=null&&p.lat!==undefined&&p.lng!==undefined).length;}
+  private onMap(p:Point){return p.lat!==undefined&&p.lng!==undefined&&(p.kind==='webcam'||this.showUnavailable||this.fresh(p)&&p.values[this.metric]!=null);}
+  panelOpen=true; viewportOnly=true; groupKeys:string[]=[]; groupTitle=''; visibleKeys=new Set<string>(); visibleCount=0; private clickEpoch=0;
+  key(p:Point){return p.kind+':'+p.id;}
+  // MC_DISPLAY_CACHE_V37
+  private displayCache?: {shown:Point[]; visible:Set<string>; group:string; viewport:boolean; ready:boolean; result:Point[]};
+  get displayed(){const group=JSON.stringify(this.groupKeys);const c=this.displayCache;if(c&&c.shown===this.shown&&c.visible===this.visibleKeys&&c.group===group&&c.viewport===this.viewportOnly&&c.ready===this.mapReady)return c.result;const keys=this.groupKeys.length?new Set(this.groupKeys):null;const result=this.shown.filter(p=>keys?keys.has(this.key(p)):!this.viewportOnly||!this.mapReady||this.visibleKeys.has(this.key(p)));this.displayCache={shown:this.shown,visible:this.visibleKeys,group,viewport:this.viewportOnly,ready:this.mapReady,result};return result;}
+  get total(){return this.displayed.length;}
+  get list(){return this.displayed.slice(0,this.limit);}
+  clearGroup(){this.galleryOpen=false;this.activeCluster=undefined;this.selected=undefined;this.clickEpoch++;this.groupKeys=[];this.groupTitle='';this.limit=80;this.syncSelection();this.update();}
+  toggleViewport(){this.clearGroup();this.viewportOnly=!this.viewportOnly;this.update();}
+  togglePanel(){this.panelOpen=!this.panelOpen;this.update();}
+  private syncViewport(){this.applyDenseStationFilter();const b=this.map?.getBounds();if(!b)return;this.visibleKeys=new Set(this.shown.filter(p=>this.onMap(p)&&b.contains([p.lng!,p.lat!])).map(p=>this.key(p)));this.visibleCount=this.visibleKeys.size;this.update();}
+  private showGroup(points:Point[],title:string){this.groupKeys=[...new Set(points.map(p=>this.key(p)))];this.groupTitle=title;this.galleryOpen=points.length>1&&points.every(p=>p.kind==='webcam');this.limit=80;this.panelOpen=true;this.selected=undefined;this.syncSelection();this.update();}
+  private nearby(p:Point){if(p.lat===undefined||p.lng===undefined||!this.map)return [];const origin=this.map.project([p.lng,p.lat]);return this.shown.filter(q=>q.lat!==undefined&&q.lng!==undefined&&q.kind===p.kind).filter(q=>{const x=this.map!.project([q.lng!,q.lat!]);return Math.hypot(x.x-origin.x,x.y-origin.y)<=55;});}
+  formatValue(p:Point){const v=p.values[this.metric];return v==null||!this.fresh(p)?'—':v.toLocaleString('it-IT',{maximumFractionDigits:1})+(this.unit==='°C'?'°':'');}
+  setMetric(v:string){this.metric=v;this.applyDensity();this.refresh();}
+  get imageUrl(){const u=this.selected?.image;if(!u)return ''; if(!this.imageVersion)return u; try{const x=new URL(u);x.searchParams.set('_mc',String(this.imageVersion));return x.href;}catch{return u;}}
+  constructor(){afterNextRender(()=>{if(!this.disposed)void this.start();});}
+  private update(){if(!this.disposed)this.cdr.markForCheck();}
+  // MC_SEO_V25
+  get pageHeading(): string {
+    const page = this.route.snapshot.data['geoMode'];
+    return page === 'webcam' ? "Mappa Webcam Italia Live 3D – Webcam in Diretta" : page === 'meteo' ? "Mappa Meteo Italia Live 3D – Stazioni in Tempo Reale" : "Rete Meteo Live 3D – Webcam e stazioni meteo";
+  }
+  get pageDescription(): string {
+    const page = this.route.snapshot.data['geoMode'];
+    return page === 'webcam' ? "Esplora la mappa interattiva 3D delle webcam in diretta in Italia. Scopri le condizioni meteo live di montagne, città, località turistiche, coste e Appennini." : page === 'meteo' ? "Esplora la mappa meteo interattiva 3D dell’Italia. Migliaia di stazioni meteorologiche con temperature, precipitazioni, vento, umidità e pressione in tempo reale." : "Esplora la rete meteorologica italiana con webcam e stazioni meteo sulla mappa interattiva 3D.";
+  }
+  private async start(){
+    this.seo.updateMetaInfo(this.route.snapshot.data['geoMode'] === 'tutti' ? this.pageHeading + ' | Meteo Campoli' : this.pageHeading, this.pageDescription);
+    try{this.favorites=new Set(JSON.parse(localStorage.getItem('mc-geo-favorites')||'[]'));}catch{}
+    
+    
+    const [towns,overrides,staticGeo]=await Promise.all([this.get<[string,string,string,number,number][]>('/assets/data/geo-comuni-v37.json').then(rows=>{if(!Array.isArray(rows)||!rows.length||rows.some(r=>!Array.isArray(r)||r.length!==5||typeof r[0]!=='string'||typeof r[1]!=='string'||typeof r[2]!=='string'||!Number.isFinite(r[3])||!Number.isFinite(r[4])))throw Error('Archivio comuni compatto non valido');return rows.map(([nome,provincia,regione,lat,lng]):Town=>({nome,provincia,regione,lat,lng}));}).catch(()=>this.get<Town[]>('/assets/data/geo-comuni.json')) /* MC_TOWNS_V37 */.catch(()=>[]),this.get<Record<string,{lat:number;lng:number}>>('/assets/data/geo-coordinate.json').catch(()=>({})),this.get<Record<string,GeoHit>>('/assets/data/geo-archivio-v8.json').catch(()=>({}))]);
+    if(this.disposed)return; this.towns=Array.isArray(towns)?towns:[]; this.overrides=overrides||{}; this.staticGeo=staticGeo||{}; this.locator=new GeoLocator(this.towns);
+    for(const t of this.towns){const p=norm(t.provincia), n=norm(t.nome);this.knownRegions.add(regionKey(t.regione));let byProvince=this.townsByProvince.get(p);if(!byProvince){byProvince=[];this.townsByProvince.set(p,byProvince);}byProvince.push(t);let byName=this.townsByName.get(n);if(!byName){byName=[];this.townsByName.set(n,byName);}byName.push(t);}
+
+    if(!this.towns.length)this.mapNotice='Archivio comuni non disponibile: vengono mostrate solo coordinate originali.';
+    void this.loadMode();
+    try{
+      const gl=await import('maplibre-gl'); if(this.disposed)return;
+      this.map=new gl.Map({container:this.mapHost.nativeElement,style:'https://tiles.openfreemap.org/styles/'+this.basemap,center:[12.3,42.4],zoom:5.25,pitch:0,maxPitch:70,attributionControl:{compact:true}});
+      this.map.addControl(new gl.NavigationControl({visualizePitch:true}),'top-right');this.map.addControl(new gl.ScaleControl({unit:'metric'}),'bottom-left');
+      this.map.on('style.load',()=>{if(this.disposed)return;this.mapReady=true;this.installLayers();this.refresh();});
+      this.map.on('load',()=>{if(this.disposed)return;if(!this.mapReady){this.mapReady=true;this.installLayers();this.refresh();}this.map?.fitBounds([[6.5,35.6],[18.7,47.3]],{padding:35,duration:0});});
+      this.map.on('zoomstart',()=>{this.activeCluster=undefined;this.syncSelection();});
+      this.map.on('moveend',()=>{this.syncViewport();this.syncSelection();});
+      this.map.on('error',()=>{if(!this.mapReady){this.mapNotice='Cartografia non caricata: verifica connessione e WebGL.';this.update();}});
+      this.resize=new ResizeObserver(()=>{this.map?.resize();this.applyDenseStationFilter();});this.resize.observe(this.mapHost.nativeElement);
+    }catch{this.mapNotice='WebGL o cartografia non disponibili. Usa l’elenco delle postazioni.';this.update();}
+    if(this.disposed)return; document.addEventListener('fullscreenchange',this.onFull);
+    this.timer=setInterval(()=>{if(this.selected?.kind==='webcam'&&this.selected.image){this.imageVersion=Date.now();this.imageFailed=false;this.update();} if(this.mode!=='webcam')void this.loadStations(true);},300000);
+  }
+  changeBasemap(v:string){if(!this.mapReady||!this.map||!['liberty','fiord','dark'].includes(v)||v===this.basemap)return;this.basemap=v as typeof this.basemap;this.mapReady=false;this.tilted=false;this.map.setTerrain(null);this.map.easeTo({pitch:0,bearing:0,duration:300});this.map.setStyle('https://tiles.openfreemap.org/styles/'+v,{diff:false});this.update();}
+  private get<T>(url:string){return firstValueFrom(this.http.get<T>(url).pipe(timeout(25000)));}
+  private locate(p:Point,raw:any,province?:string,comune?:string){
+    p.province=province||raw?.provincia||raw?.nomeProvincia||'';p.comune=comune||raw?.comune||raw?.municipality||'';p.network=String(raw?.rete||p.source);
+    const o=this.overrides[p.id];
+    if(o&&valid(o.lat,o.lng)){p.lat=Number(o.lat);p.lng=Number(o.lng);p.approx=false;p.geoMethod='manuale';return;}
+    const direct=this.locator.direct(raw);
+    const cached=this.staticGeo[geoKey(p.kind,p.id,p.name,p.source,p.region,province||'',comune||'')];
+    const h=direct||(cached&&valid(cached.lat,cached.lng)?cached:this.locator.resolve(raw,p.name,p.region,province,comune));
+    if(h){p.lat=h.lat;p.lng=h.lng;p.approx=h.approx;p.geoMethod=h.method;if(h.region)p.region=h.region;}
+  }
+  exportGeoReport(){const rows=[...this.cameras,...this.stations].map(p=>({id:p.id,kind:p.kind,name:p.name,source:p.source,region:p.region,altitude:p.altitude,lat:p.lat??null,lng:p.lng??null,approx:p.approx,metodo:p.geoMethod||'non risolta',provincia:p.province,comune:p.comune,rete:p.network}));const u=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='geo-copertura-live.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+  async loadMode(){await Promise.all([this.mode!=='meteo'?this.loadCameras():Promise.resolve(),this.mode!=='webcam'?this.loadStations():Promise.resolve()]);this.refresh();}
+  setMode(v:Mode){this.mode=v;this.region='';this.selected=undefined;this.clearGroup();this.refresh();void this.loadMode();}
+  private async loadCameras(){if(this.camerasLoaded||this.loadingCameras)return;this.loadingCameras=true;this.update();try{const results=await Promise.allSettled(Object.entries(webcamSources).map(async ([region,fn])=>({region,items:await fn()})));const seen=new Set<string>();const ids=new Set<string>();const out:Point[]=[];let processed=0;for(const r of results){if(r.status!=='fulfilled')continue;for(const w of r.value.items){if(++processed%64===0){await new Promise<void>(resolve=>setTimeout(resolve,0));if(this.disposed)return;}const key=w.immagine||w.streamUrl||w.windyId||w.id;if(seen.has(key))continue;seen.add(key);if(ids.has(w.id))continue;ids.add(w.id);const p:Point={id:w.id,kind:'webcam',name:w.luogo,region:'',source:w.fonte,altitude:num(w.quota),approx:false,image:safeUrl(w.immagine)||(/^[0-9]+$/.test(w.windyId||'')?`https://images-webcams.windy.com/${w.windyId!.slice(-2)}/${w.windyId}/current/full/${w.windyId}.jpg`:undefined),link:safeUrl(w.streamUrl)||(/^[0-9]+$/.test(w.windyId||'')?'https://www.windy.com/webcams/'+encodeURIComponent(w.windyId!):undefined),windy:!!w.windyId,values:{}};if(this.knownRegions.has(regionKey(r.value.region)))p.region=r.value.region;this.locate(p,w,w.luogo.match(/\(([A-Z]{2})\)\s*$/i)?.[1]);if(!p.region)p.region=r.value.region;out.push(p);}}this.cameras=out;this.camerasLoaded=true;if(results.some(r=>r.status==='rejected'))this.error='Alcuni archivi webcam non sono stati caricati.';}finally{this.loadingCameras=false;this.refresh();}}
+  async loadStations(force=false){if(this.loadingStations||this.stationsLoaded&&!force)return;this.loadingStations=true;this.failed=[];this.update();const rows:Point[]=[];const failures:string[]=[];
+    const convert=(s:any,source:string,snapshot:boolean)=>{if(!s?.id||!s.nome||s.tipo==='neve')return;const p:Point={id:String(s.id),kind:'meteo',name:String(s.nome),region:String(s.regione||''),source:String(s.fonte||source),altitude:num(s.quotaM),approx:false,link:safeUrl(s.paginaFonte),observed:s.rilevazione,snapshot,values:Object.fromEntries(metrics.map(m=>[m[0],num(s[m[0]])]))};this.locate(p,s,s.provincia,s.comune);rows.push(p);};
+    try{let index=0;const worker=async()=>{while(index<stationSources.length&&!this.disposed){const f=stationSources[index++];const q=new URLSearchParams({'ngsw-bypass':'1','_':String(Date.now())});if(f.rete)q.set('rete',f.rete);if(f.regione&&f.rete)q.set('regione',f.regione);try{const r=await this.get<any>(f.url+'?'+q);if(!Array.isArray(r?.stazioni)||!r.stazioni.length)throw Error('Risposta senza stazioni');for(let i=0;i<r.stazioni.length;i++){if(i%64===0){await new Promise<void>(resolve=>setTimeout(resolve,0));if(this.disposed)return;}const s=r.stazioni[i];convert({...s,regione:s.regione||f.regione},f.nome,!!r.cacheObsoleta);}}catch{failures.push(f.id);if(f.snapshot){try{const r=await this.get<any>('/assets/data/'+f.snapshot);if(Array.isArray(r.stazioni))for(let i=0;i<r.stazioni.length;i++){if(i%64===0){await new Promise<void>(resolve=>setTimeout(resolve,0));if(this.disposed)return;}const s=r.stazioni[i];convert({...s,regione:s.regione||f.regione},f.nome,true);}}catch{}}}}};await Promise.all([worker(),worker(),worker(),(async()=>{try{const r=await firstValueFrom(caricaStazioniEcowitt(this.http));if(r.errore)failures.push('Ecowitt');r.stazioni.forEach(s=>convert(s,'Ecowitt',r.cacheObsoleta));}catch{failures.push('Ecowitt');}})()]);if(this.disposed)return;const unique=new Map<string,Point>();for(const p of rows){const old=unique.get(p.id);if(!old||(Date.parse(p.observed||'')||0)>(Date.parse(old.observed||'')||0))unique.set(p.id,p);}if(failures.length)for(const p of this.stations){if(!unique.has(p.id))unique.set(p.id,{...p,snapshot:true});}if(unique.size||!this.stationsLoaded)this.stations=[...unique.values()];this.failed=failures;this.stationsLoaded=true;if(this.selected?.kind==='meteo')this.selected=this.stations.find(p=>p.id===this.selected?.id);}finally{this.loadingStations=false;this.refresh();}}
+  refresh(){if(this.disposed)return;const base=this.mode==='webcam'?this.cameras:this.mode==='meteo'?this.stations:[...this.cameras,...this.stations];this.regions=[...new Set(base.map(p=>p.region).filter(Boolean))].sort();const q=norm(this.search);this.shown=base.filter(p=>(!q||norm(p.name+' '+p.source).includes(q))&&(!this.region||p.region===this.region)&&(!this.minimum||(p.altitude!==null&&p.altitude>=this.minimum))&&(!this.exactOnly||!p.approx&&p.lat!==undefined)&&(!this.onlyFavorites||this.favorites.has(p.id)));this.located=this.shown.filter(p=>this.onMap(p)).length;const missing=this.shown.filter(p=>p.lat===undefined||p.lng===undefined).length;this.status=this.loading?'Caricamento reti…':`${this.located} sulla mappa · ${missing} senza coordinate`;if(this.mapReady){for(const kind of ['webcam','meteo']){const features=this.shown.filter(p=>p.kind===kind&&this.onMap(p)).sort((a,b)=>Number(this.fresh(b)&&b.values[this.metric]!=null)-Number(this.fresh(a)&&a.values[this.metric]!=null)).map(p=>({type:'Feature' as const,geometry:{type:'Point' as const,coordinates:[p.lng!,p.lat!]},properties:{id:p.id,kind:p.kind,name:p.name,approx:p.approx,value:this.fresh(p)?p.values[this.metric]??null:null,label:kind==='webcam'?'▣':this.fresh(p)&&p.values[this.metric]!=null?this.formatValue(p)+(this.unit==='°C'?'':this.unit==='%'?'%':''):'',live:this.fresh(p)&&p.values[this.metric]!=null,priority:p.source==='Ecowitt'?0:1,color:this.color(p),fill:this.markerFill(p)}}));(this.map?.getSource(kind) as GeoJSONSource|undefined)?.setData({type:'FeatureCollection',features});}}this.syncViewport();this.update();}
+  fresh(p:Point){const t=Date.parse(p.observed||'');return p.kind==='webcam'||!p.snapshot&&Number.isFinite(t)&&Date.now()-t<=180*60000&&Date.now()-t>=-300000;}
+  private paletteCache=new Map<string,{fill:string;accent:string;tone:string}>();
+  private palette(metric:string,v:number|null|undefined){
+    const n=typeof v==='number'&&Number.isFinite(v)?v:null;
+    const key=metric+':'+n;const cached=this.paletteCache.get(key);if(cached)return cached;
+    const columns:Record<string,string>={temperaturaC:'temp',minimaC:'tempMin',massimaC:'tempMax',pioggiaOggiMm:'pioggia',ventoKmh:'vento',rafficaMassimaOggiKmh:'vento',umiditaPct:'umidita',pressioneHpa:'pressione'};
+    let result={fill:'#182c43',accent:'#49617b',tone:'#c5d5e5'};
+    if(metric==='rainRateMmH'&&n!==null&&n>=0){const c=n===0?'#34495e':n<0.5?'#17618b':n<2?'#167ca0':n<5?'#1966aa':n<10?'#344cbd':n<30?'#6537b5':n<60?'#a125b7':'#c12ac8';result={fill:c,accent:n===0?'#8092a2':'#9edcff',tone:'#ffffff'};}
+    else if(columns[metric]){const style=historyPalette(columns[metric],n,'day');const get=(name:string)=>style.match(new RegExp('--'+name+':(#[0-9a-f]{6})(?:;|$)','i'))?.[1];result={fill:get('wash-alt')||result.fill,accent:get('accent')||result.accent,tone:get('tone')||result.tone};}
+    if(this.paletteCache.size>=8192)this.paletteCache.clear();this.paletteCache.set(key,result);return result;
+  }
+  color(p:Point){return p.kind==='webcam'?'#32d9f3':!this.fresh(p)||p.values[this.metric]==null?'#8191a6':this.palette(this.metric,p.values[this.metric]).accent;}
+  markerFill(p:Point){return this.palette(this.metric,p.values[this.metric]).fill;}
+  readingStyle(p:Point,metric:string){const c=this.palette(metric,p.values[metric]);return '--reading-fill:'+c.fill+';--reading-accent:'+c.accent+';--reading-tone:'+c.tone;}
+  readingValue(p:Point,metric:string){const v=p.values[metric];return typeof v==='number'&&Number.isFinite(v)?v.toLocaleString('it-IT',{maximumFractionDigits:1}):'—';}
+  get paletteLegend(){const temp=['temperaturaC','minimaC','massimaC'].includes(this.metric);const values=temp?[-15,-5,-0.1,0,10,20,30,40,43]:this.metric==='pioggiaOggiMm'?[0,0.5,5,20,50,100]:this.metric==='rainRateMmH'?[0,0.5,2,5,10,30,60]:this.metric==='ventoKmh'||this.metric==='rafficaMassimaOggiKmh'?[0,20,40,75,130]:this.metric==='umiditaPct'?[0,25,50,75,100]:[970,990,1013,1025,1050];return values.map(v=>({label:v.toLocaleString('it-IT'),color:this.palette(this.metric,v).fill,accent:this.palette(this.metric,v).accent}));}
+
+  private installLayers(){
+    const m=this.map;if(!m||m.getSource('webcam'))return;
+    if(!m.hasImage('mc-weather-badge')){
+      const size=48, data=new Uint8Array(size*size*4);
+      for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+        const dx=Math.abs(x-23.5)-10,dy=Math.abs(y-23.5)-10;
+        const d=Math.hypot(Math.max(dx,0),Math.max(dy,0))+Math.min(Math.max(dx,dy),0)-10;
+        const i=(y*size+x)*4;data[i]=data[i+1]=data[i+2]=255;data[i+3]=Math.max(0,Math.min(255,192-d*16));
+      }
+      m.addImage('mc-weather-badge',{width:size,height:size,data},{sdf:true,pixelRatio:2,stretchX:[[16,32]],stretchY:[[16,32]],content:[8,8,40,40]});
+    }
+    for(const kind of ['webcam','meteo']){
+      m.addSource(kind,{type:'geojson',data:{type:'FeatureCollection',features:[]},cluster:kind==='webcam',clusterRadius:Math.max(1,Math.round(48-47*(this.webcamDensity-1)/99)),clusterMaxZoom:14});
+      if(kind==='webcam'){
+        m.addLayer({id:'webcam-halo',type:'circle',source:kind,filter:['has','point_count'],paint:{'circle-radius':['step',['get','point_count'],28,25,34,100,42],'circle-color':'#31d8fa','circle-opacity':.18,'circle-blur':.65}});
+        m.addLayer({id:'webcam-clusters',type:'circle',source:kind,filter:['has','point_count'],paint:{'circle-color':'#103d50','circle-opacity':.96,'circle-stroke-color':'#63e8ff','circle-stroke-width':2,'circle-radius':['step',['get','point_count'],19,25,24,100,30]}});
+        m.addLayer({id:'webcam-count',type:'symbol',source:kind,filter:['has','point_count'],layout:{'text-field':['get','point_count_abbreviated'],'text-size':16,'text-allow-overlap':true},paint:{'text-color':'#e5faff'}});
+      }
+      m.addLayer({id:kind+'-points',type:'circle',source:kind,filter:['!',['has','point_count']],paint:{'circle-radius':kind==='webcam'?14:['case',['get','live'],3,4],'circle-color':kind==='webcam'?'#0c2d40':['get','color'],'circle-stroke-color':['get','color'],'circle-stroke-width':['case',['get','approx'],1,2],'circle-opacity':kind==='webcam'?.95:['case',['get','live'],.55,.65], 'circle-stroke-opacity':kind==='webcam'?1:['case',['get','live'],0,.65]}});
+      m.addLayer({id:kind+'-selected',type:'circle',source:kind,filter:['==',['get','id'],''],paint:{'circle-radius':kind==='webcam'?23:27,'circle-color':'#67edff','circle-opacity':.14,'circle-stroke-color':'#fff4aa','circle-stroke-width':3}});
+      if(kind==='webcam')m.addLayer({id:'webcam-group-selected',type:'circle',source:kind,filter:['==',['get','cluster_id'],-1],paint:{'circle-radius':['step',['get','point_count'],24,25,29,100,35],'circle-color':'#67edff','circle-opacity':.12,'circle-stroke-color':'#d5ffff','circle-stroke-width':4}});
+      m.addLayer({id:kind+'-labels',type:'symbol',source:kind,filter:kind==='webcam'?['!',['has','point_count']]:['==',['get','live'],true],layout:{...(kind==='meteo'?{'icon-image':'mc-weather-badge','icon-text-fit':'both','icon-text-fit-padding':[4,8,4,8],'icon-allow-overlap':false,'icon-ignore-placement':false}:{}),'text-field':['get','label'],'text-size':kind==='webcam'?18:['interpolate',['linear'],['zoom'],5,20,11,26],'text-offset':[0,0],'text-allow-overlap':kind==='webcam','text-ignore-placement':kind==='webcam','symbol-sort-key':['coalesce',['get','priority'],1],'text-padding':7},paint:{...(kind==='meteo'?{'icon-color':['get','fill'],'icon-halo-color':['get','color'],'icon-halo-width':2.5}:{}),'text-color':kind==='meteo'?'#ffffff':['get','color'],'text-halo-color':'#07131f','text-halo-width':kind==='webcam'?2:1,'text-halo-blur':.15}});
+    }
+    this.applyDensity();
+    this.syncSelection();
+    if(this.handlersInstalled)return;this.handlersInstalled=true;
+    const layers=['webcam-clusters','webcam-count','webcam-points','webcam-labels','meteo-points','meteo-labels'];
+    m.on('mousemove',e=>{if(!this.mapReady)return;m.getCanvas().style.cursor=m.queryRenderedFeatures(e.point,{layers}).length?'pointer':'';});
+    m.on('click',async e=>{
+      if(!this.mapReady)return;const token=++this.clickEpoch;
+      const hits=m.queryRenderedFeatures([[e.point.x-12,e.point.y-12],[e.point.x+12,e.point.y+12]],{layers});
+      if(!hits.length){this.clearGroup();this.selected=undefined;this.syncSelection();this.update();return;}
+      const cluster=hits.find(f=>f.source==='webcam'&&f.properties?.['cluster_id']!==undefined);
+      if(cluster){
+        const source=m.getSource('webcam') as GeoJSONSource;const id=Number(cluster.properties['cluster_id']);this.activeCluster=id;
+        try{
+          const count=Number(cluster.properties['point_count']);
+          const leaves=await source.getClusterLeaves(id,count,0);
+          if(this.disposed||token!==this.clickEpoch)return;
+          const ids=new Set(leaves.map(f=>String(f.properties?.['id'])));
+          const points=this.shown.filter(p=>p.kind==='webcam'&&ids.has(p.id));
+          this.showGroup(points,`${points.length} webcam nel gruppo`);
+          const coords=points.filter(p=>p.lat!==undefined&&p.lng!==undefined);
+          if(points.length<=12||coords.every(p=>p.lat===coords[0]?.lat&&p.lng===coords[0]?.lng))return;
+          this.galleryOpen=true;this.update();
+          const zoom=await source.getClusterExpansionZoom(id);
+          if(this.disposed||token!==this.clickEpoch)return;
+          if(cluster.geometry.type==='Point')m.easeTo({center:[cluster.geometry.coordinates[0],cluster.geometry.coordinates[1]],zoom:Math.max(m.getZoom(),Math.min(11,m.getZoom()+2,zoom)),duration:650});
+        }catch{if(token===this.clickEpoch&&!this.disposed){this.mapNotice='Gruppo in aggiornamento: riprova dopo il caricamento.';this.update();}}
+        return;
+      }
+      const keys=new Set(hits.filter(f=>f.properties?.['id']!==undefined).map(f=>f.source+':'+String(f.properties['id'])));
+      const points=this.shown.filter(p=>keys.has(this.key(p)));
+      const labelHit=hits.find(f=>f.layer.id==='meteo-labels');const direct=labelHit&&points.find(p=>p.kind==='meteo'&&p.id===String(labelHit.properties?.['id']));
+      if(!points.length)return;
+      const close=[...new Map([...points,...points.flatMap(p=>this.nearby(p))].map(p=>[this.key(p),p])).values()];
+      this.activeCluster=undefined;this.showGroup(close,`${close.length} postazioni vicine`);
+      if(direct)this.select(direct,false);else if(points.some(p=>p.kind==='webcam')){this.galleryOpen=true;this.update();}else if(points.length===1)this.select(points[0],false);
+    });
+  }
+  select(p:Point,fly=true){this.galleryOpen=false;this.panelOpen=true;this.selected=p;this.imageFailed=false;this.imageVersion=0;this.syncSelection();if(fly&&p.lat!==undefined&&p.lng!==undefined)this.map?.easeTo({center:[p.lng,p.lat],zoom:Math.max(this.map?.getZoom()??8,8),duration:500});this.update();}
+  private previewRevision = 0;
+  previewUrl(p: Point): string {
+    const url = p.image || '';
+    if (!url || !this.previewRevision) return url;
+    try { const u = new URL(url); u.searchParams.set('_mc', String(this.previewRevision)); return u.href; } catch { return url; }
+  }
+  async refreshActiveMode(): Promise<void> {
+    if (this.loading) return;
+    if (this.mode !== 'meteo') {
+      this.failedPreviews.clear();
+      this.previewRevision = Date.now();
+      if (this.selected?.kind === 'webcam') this.reloadImage();
+      this.update();
+    }
+    if (this.mode !== 'webcam') await this.loadStations(true);
+  }
+
+  reloadImage(){if(this.selected)this.failedPreviews.delete(this.key(this.selected));this.imageVersion=Date.now();this.imageFailed=false;this.update();}
+  favorite(p:Point){if(this.favorites.has(p.id))this.favorites.delete(p.id);else this.favorites.add(p.id);try{localStorage.setItem('mc-geo-favorites',JSON.stringify([...this.favorites]));}catch{}this.refresh();}
+  reset(){this.clearGroup();if(this.mapReady)this.map?.setTerrain(null);this.map?.fitBounds([[6.5,35.6],[18.7,47.3]],{padding:35,pitch:0,bearing:0,duration:700});this.tilted=false;}
+  tilt(){const m=this.map;if(!m||!this.mapReady)return;this.tilted=!this.tilted;if(this.tilted){if(!m.getSource('mc-dem'))m.addSource('mc-dem',{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],tileSize:256,maxzoom:15,encoding:'terrarium',attribution:'<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen / Tilezen terrain</a>'});m.setTerrain({source:'mc-dem',exaggeration:1.2});}else m.setTerrain(null);m.easeTo({pitch:this.tilted?55:0,bearing:this.tilted?-15:0});}
+  // MC_ESCAPE_ROOT_V29_7
+  private rootImmersiveStyles: Array<{name:string;value:string;priority:string}> | null = null;
+  private syncImmersiveRoot(active:boolean){
+    if(typeof document==='undefined')return;
+    const style=document.documentElement.style;
+    if(active){
+      if(!this.rootImmersiveStyles)this.rootImmersiveStyles=['zoom','overflow'].map(name=>({name,value:style.getPropertyValue(name),priority:style.getPropertyPriority(name)}));
+      style.setProperty('zoom','1','important');
+      style.setProperty('overflow','hidden','important');
+    }else if(this.rootImmersiveStyles){
+      for(const saved of this.rootImmersiveStyles){if(saved.value)style.setProperty(saved.name,saved.value,saved.priority);else style.removeProperty(saved.name);}
+      this.rootImmersiveStyles=null;
+    }
+  }
+  private resizeImmersive(){this.syncImmersiveRoot(this.full);this.update();requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!this.disposed)this.map?.resize();}));}
+  private onFull=()=>{
+    const nativeFull=document.fullscreenElement===this.shell.nativeElement;
+    if(!nativeFull&&this.full&&(this.photoOpen||Date.now()-this.photoClosedAt<1500)){
+      // Native Escape cannot be cancelled reliably. Preserve immersive layout in the viewport.
+      if(this.photoOpen)this.closePhoto();
+      this.full=true;
+    }else{this.full=nativeFull;}
+    this.resizeImmersive();
+  };
+  async fullscreen(){this.photoClosedAt=0;if(this.photoOpen)this.closePhoto();this.photoClosedAt=0;try{if(document.fullscreenElement===this.shell.nativeElement)await document.exitFullscreen();else if(this.full){this.full=false;this.map?.resize();}else if(this.shell.nativeElement.requestFullscreen)await this.shell.nativeElement.requestFullscreen();else {this.full=!this.full;this.map?.resize();}}catch{this.full=!this.full;this.map?.resize();}this.resizeImmersive();}
+  ngOnDestroy(){this.syncImmersiveRoot(false);this.disposed=true;if(this.timer)clearInterval(this.timer);if(typeof document!=='undefined')document.removeEventListener('fullscreenchange',this.onFull);this.resize?.disconnect();this.map?.remove();}
+}

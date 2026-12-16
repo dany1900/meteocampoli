@@ -1,3 +1,4 @@
+import { WebcamAggregatoComponent } from './webcam-aggregato.component';
 import { WebcamRegionalOutletDirective } from './regional-outlet.directive';
 import {WebcamThemeComponent} from './webcam-theme.component';
 import {WebcamComponent} from './webcam.component';
@@ -50,6 +51,7 @@ import {MeteoUiModule} from '../shared/meteo-ui/meteo-ui.module';
 @NgModule({
   imports: [
     WebcamRoutingModule,
+    WebcamAggregatoComponent,
     WebcamComponent,
     MatTabsModule,
     MatProgressSpinnerModule,

@@ -1,3 +1,4 @@
+import { WEBCAM_V11_PUGLIA } from '../../webcam-v11.data';
 
 import { WebcamDashboardComponent } from '../../../shared/webcam-dashboard/webcam-dashboard.component';
 import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
@@ -19,15 +20,29 @@ export class WebcamPugliaComponent implements OnInit {
   ogUrl: string;
   ogImage: string;
 
-  readonly webcam = [
-    {
-      "id": "puglia-001",
-      "luogo": "ALTAMURA (BA)",
-      "quota": 467,
-      "fonte": "www.meteoproject.it",
-      "immagine": "https://images-webcams.windy.com/20/1619072420/current/full/1619072420.jpg",
-      "windyId": "1619072420"
-    },
+  readonly webcam = archivioAggregabile();
+
+  constructor(private seo: SEOService, protected router: Router, public utilityService: UtiliyService) {
+    this.title = 'WebCam Puglia Montagna - Meteo Campoli';
+    this.description = 'Webcam della Puglia con filtri per provincia e altitudine.';
+    this.keywords = 'webcam puglia, webcam montagna puglia, webcam meteo campoli';
+    this.ogUrl = 'www.meteocampoli.altervista.org/webcam/montagna/puglia';
+    this.ogImage = '';
+    this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
+    this.seo.cleanCanonicalUrl();
+    this.seo.setCanonicalURL();
+  }
+
+  ngOnInit(): void {
+    this.utilityService.scrollToSpecifyPosition();
+  }
+}
+
+// MC_ARCHIVIO_COMPLESSIVO_V33 - unica fonte dati, usata anche dalle viste aggregate.
+export function archivioAggregabile() {
+  return [
+    ...WEBCAM_V11_PUGLIA,
+    {"id": "puglia-001", "luogo": "ALTAMURA (BA)", "quota": 467, "fonte": "www.meteoproject.it", "immagine": "https://www.meteoproject.it/ftp/webcam/altamura/altamura.jpg", "windyId": "1619072420"},
     {
       "id": "puglia-002",
       "luogo": "NOCI (BA)",
@@ -76,14 +91,7 @@ export class WebcamPugliaComponent implements OnInit {
       "immagine": "https://images-webcams.windy.com/15/1579682315/current/full/1579682315.jpg",
       "windyId": "1579682315"
     },
-    {
-      "id": "puglia-008",
-      "luogo": "CRISPIANO (TA)",
-      "quota": 243,
-      "fonte": "www.meteorete24",
-      "immagine": "https://images-webcams.windy.com/59/1578713059/current/full/1578713059.jpg",
-      "windyId": "1578713059"
-    },
+    {"id": "puglia-008", "luogo": "CRISPIANO (TA)", "quota": 243, "fonte": "meteo.bauline.it", "immagine": "https://meteo.bauline.it/webcam/crispiano-image.jpg", "windyId": "1578713059"},
     {
       "id": "puglia-009",
       "luogo": "MARUGGIO (TA)",
@@ -100,14 +108,7 @@ export class WebcamPugliaComponent implements OnInit {
       "immagine": "https://images-webcams.windy.com/26/1579681626/current/full/1579681626.jpg",
       "windyId": "1579681626"
     },
-    {
-      "id": "puglia-011",
-      "luogo": "FASANO (BR)",
-      "quota": 111,
-      "fonte": "stazioni.meteovalleditria.it",
-      "immagine": "https://images-webcams.windy.com/66/1648822866/current/full/1648822866.jpg",
-      "windyId": "1648822866"
-    },
+    {"id": "puglia-011", "luogo": "FASANO (BR)", "quota": 111, "fonte": "stazioni.meteovalleditria.it", "immagine": "https://stazioni.meteovalleditria.it/fasanoind/webcam/2/watermark.php?img=webcam.jpg", "windyId": "1648822866"},
     {
       "id": "puglia-012",
       "luogo": "BRINDISI (BR)",
@@ -140,19 +141,4 @@ export class WebcamPugliaComponent implements OnInit {
       "windyId": "1610179450"
     }
   ];
-
-  constructor(private seo: SEOService, protected router: Router, public utilityService: UtiliyService) {
-    this.title = 'WebCam Puglia Montagna - Meteo Campoli';
-    this.description = 'Webcam della Puglia con filtri per provincia e altitudine.';
-    this.keywords = 'webcam puglia, webcam montagna puglia, webcam meteo campoli';
-    this.ogUrl = 'www.meteocampoli.altervista.org/webcam/montagna/puglia';
-    this.ogImage = '';
-    this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
-    this.seo.cleanCanonicalUrl();
-    this.seo.setCanonicalURL();
-  }
-
-  ngOnInit(): void {
-    this.utilityService.scrollToSpecifyPosition();
-  }
 }

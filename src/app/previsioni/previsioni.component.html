@@ -60,7 +60,7 @@
       <h2 class="mc-fc-group-title mc-section-title">Previsioni locali e modelli ensemble</h2>
       <article class="mc-fc-card">
         <h2 class="title-micro-section mc-content-title">Meteogramma Campoli Appennino</h2>
-        <img decoding="async" loading="eager" class="previsioni-frame" width="95%" height="650"
+        <img decoding="async" loading="lazy" fetchpriority="low" class="previsioni-frame" width="95%" height="650"
           src="https://my.meteoblue.com/visimage/meteogram_web_hd?look=KILOMETER_PER_HOUR%2CCELSIUS%2CMILLIMETER&apikey=5838a18e295d&temperature=C&windspeed=kmh&precipitationamount=mm&winddirection=3char&city=Campoli+Appennino&iso2=it&lat=41.7354&lon=13.6833&asl=650&tz=Europe%2FRome&lang=it&sig=1be2d034299438e91d58e3781c53787f"
           alt="meteogramma" rel="noreferrer"
           (load)="$any($event.target).classList.remove('mc-fc-image-failed')"
@@ -163,12 +163,12 @@
           </p>
         </details>
 
-        <div class="cape-wrapper">
+        <div class="cape-wrapper" data-mc-animation-v42="cape">
 
           @if (statoAnimazioni['cape'] === 'caricamento') {
             <div
               class="forecast-animation-status" role="status">
-              Verifica delle immagini disponibili in corso...
+              Le immagini vengono verificate quando questa sezione è visibile.
             </div>
           }
           @if (statoAnimazioni['cape'] === 'non-disponibile') {
@@ -178,14 +178,23 @@
             </div>
           }
           @if (currentCapeImage) {
-            <img decoding="async" loading="lazy" class="previsioni-no-heigth"
+            <div class="mc-frame-buffer">
+              @for (slot of [0, 1]; track slot) {
+                <img decoding="async" loading="eager" class="previsioni-no-heigth"
               width="95%"
               height="797"
-              [src]="currentCapeImage"
+              [src]="mcFrameBuffers['cape'].urls[slot]"
               alt="animazione instabilità GFS Italia"
               rel="noreferrer"
-              mcImageZoom tabindex="0"
-              (error)="onImageCapeError()"/>
+              mcImageZoom
+              [class.mc-frame-visible]="mcFrameBuffers['cape'].active === slot"
+              [class.mc-frame-first]="mcFrameBuffers['cape'].active < 0 && slot === 0"
+              [attr.tabindex]="mcFrameBuffers['cape'].active === slot ? 0 : -1"
+              [attr.aria-hidden]="mcFrameBuffers['cape'].active !== slot ? 'true' : null"
+              (load)="mcFrameLoaded('cape', slot, $event)"
+              (error)="mcFrameError('cape', slot, $event)"/>
+              }
+            </div>
           }
 
           <div class="cape-controls-wrapper">
@@ -217,11 +226,11 @@
           </p>
         </details>
 
-        <div class="cape-wrapper">
+        <div class="cape-wrapper" data-mc-animation-v42="lammaWrfIfs">
           @if (statoAnimazioni['lammaWrfIfs'] === 'caricamento') {
             <div
               class="forecast-animation-status" role="status">
-              Verifica delle immagini disponibili in corso...
+              Le immagini vengono verificate quando questa sezione è visibile.
             </div>
           }
           @if (statoAnimazioni['lammaWrfIfs'] === 'non-disponibile') {
@@ -231,14 +240,23 @@
             </div>
           }
           @if (currentLammaWrfIfsImage) {
-            <img decoding="async" loading="lazy" class="previsioni-no-heigth"
+            <div class="mc-frame-buffer">
+              @for (slot of [0, 1]; track slot) {
+                <img decoding="async" loading="eager" class="previsioni-no-heigth"
               width="95%"
               height="797"
-              [src]="currentLammaWrfIfsImage"
+              [src]="mcFrameBuffers['lammaWrfIfs'].urls[slot]"
               alt="animazione precipitazioni LAMMA WRF IFS"
               rel="noreferrer"
-              mcImageZoom tabindex="0"
-              (error)="onImageLammaWrfIfsError()">
+              mcImageZoom
+              [class.mc-frame-visible]="mcFrameBuffers['lammaWrfIfs'].active === slot"
+              [class.mc-frame-first]="mcFrameBuffers['lammaWrfIfs'].active < 0 && slot === 0"
+              [attr.tabindex]="mcFrameBuffers['lammaWrfIfs'].active === slot ? 0 : -1"
+              [attr.aria-hidden]="mcFrameBuffers['lammaWrfIfs'].active !== slot ? 'true' : null"
+              (load)="mcFrameLoaded('lammaWrfIfs', slot, $event)"
+              (error)="mcFrameError('lammaWrfIfs', slot, $event)">
+              }
+            </div>
           }
 
           <br>
@@ -270,11 +288,11 @@
               e le aree con precipitazioni più persistenti.
             </p>
           </details>
-          <div class="cape-wrapper">
+          <div class="cape-wrapper" data-mc-animation-v42="lammaMolochGfs">
             @if (statoAnimazioni['lammaMolochGfs'] === 'caricamento') {
               <div
                 class="forecast-animation-status" role="status">
-                Verifica delle immagini disponibili in corso...
+                Le immagini vengono verificate quando questa sezione è visibile.
               </div>
             }
             @if (statoAnimazioni['lammaMolochGfs'] === 'non-disponibile') {
@@ -284,15 +302,24 @@
               </div>
             }
             @if (currentLammaMolochGfsImage) {
-              <img decoding="async" loading="lazy" class="previsioni-no-heigth"
+            <div class="mc-frame-buffer">
+              @for (slot of [0, 1]; track slot) {
+                <img decoding="async" loading="eager" class="previsioni-no-heigth"
                 width="95%"
                 height="797"
-                [src]="currentLammaMolochGfsImage"
+                [src]="mcFrameBuffers['lammaMolochGfs'].urls[slot]"
                 alt="animazione precipitazioni LAMMA Moloch GFS"
                 rel="noreferrer"
-                mcImageZoom tabindex="0"
-                (error)="onImageLammaMolochGfsError()">
-            }
+                mcImageZoom
+              [class.mc-frame-visible]="mcFrameBuffers['lammaMolochGfs'].active === slot"
+              [class.mc-frame-first]="mcFrameBuffers['lammaMolochGfs'].active < 0 && slot === 0"
+              [attr.tabindex]="mcFrameBuffers['lammaMolochGfs'].active === slot ? 0 : -1"
+              [attr.aria-hidden]="mcFrameBuffers['lammaMolochGfs'].active !== slot ? 'true' : null"
+              (load)="mcFrameLoaded('lammaMolochGfs', slot, $event)"
+                (error)="mcFrameError('lammaMolochGfs', slot, $event)">
+              }
+            </div>
+          }
 
             <br>
 
@@ -325,11 +352,11 @@
               </p>
             </details>
 
-            <div class="cape-wrapper">
+            <div class="cape-wrapper" data-mc-animation-v42="lammaMolochIfs">
               @if (statoAnimazioni['lammaMolochIfs'] === 'caricamento') {
                 <div
                   class="forecast-animation-status" role="status">
-                  Verifica delle immagini disponibili in corso...
+                  Le immagini vengono verificate quando questa sezione è visibile.
                 </div>
               }
               @if (statoAnimazioni['lammaMolochIfs'] === 'non-disponibile') {
@@ -339,15 +366,24 @@
                 </div>
               }
               @if (currentLammaMolochIfsImage) {
-                <img decoding="async" loading="lazy" class="previsioni-no-heigth"
+            <div class="mc-frame-buffer">
+              @for (slot of [0, 1]; track slot) {
+                <img decoding="async" loading="eager" class="previsioni-no-heigth"
                   width="95%"
                   height="797"
-                  [src]="currentLammaMolochIfsImage"
+                  [src]="mcFrameBuffers['lammaMolochIfs'].urls[slot]"
                   alt="animazione precipitazioni LAMMA Moloch IFS"
                   rel="noreferrer"
-                  mcImageZoom tabindex="0"
-                  (error)="onImageLammaMolochIfsError()">
+                  mcImageZoom
+              [class.mc-frame-visible]="mcFrameBuffers['lammaMolochIfs'].active === slot"
+              [class.mc-frame-first]="mcFrameBuffers['lammaMolochIfs'].active < 0 && slot === 0"
+              [attr.tabindex]="mcFrameBuffers['lammaMolochIfs'].active === slot ? 0 : -1"
+              [attr.aria-hidden]="mcFrameBuffers['lammaMolochIfs'].active !== slot ? 'true' : null"
+              (load)="mcFrameLoaded('lammaMolochIfs', slot, $event)"
+                  (error)="mcFrameError('lammaMolochIfs', slot, $event)">
               }
+            </div>
+          }
 
               <br>
 
@@ -380,11 +416,11 @@
                 </p>
               </details>
 
-              <div class="cape-wrapper">
+              <div class="cape-wrapper" data-mc-animation-v42="lammaMolochIfs850">
                 @if (statoAnimazioni['lammaMolochIfs850'] === 'caricamento') {
                   <div
                     class="forecast-animation-status" role="status">
-                    Verifica delle immagini disponibili in corso...
+                    Le immagini vengono verificate quando questa sezione è visibile.
                   </div>
                 }
                 @if (statoAnimazioni['lammaMolochIfs850'] === 'non-disponibile') {
@@ -394,15 +430,24 @@
                   </div>
                 }
                 @if (currentLammaMolochIfs850Image) {
-                  <img decoding="async" loading="lazy" class="previsioni-no-heigth"
+            <div class="mc-frame-buffer">
+              @for (slot of [0, 1]; track slot) {
+                <img decoding="async" loading="eager" class="previsioni-no-heigth"
                     width="95%"
                     height="797"
-                    [src]="currentLammaMolochIfs850Image"
+                    [src]="mcFrameBuffers['lammaMolochIfs850'].urls[slot]"
                     alt="animazione temperatura 850 hPa LAMMA Moloch IFS"
                     rel="noreferrer"
-                    mcImageZoom tabindex="0"
-                    (error)="onImageLammaMolochIfs850Error()">
-                }
+                    mcImageZoom
+              [class.mc-frame-visible]="mcFrameBuffers['lammaMolochIfs850'].active === slot"
+              [class.mc-frame-first]="mcFrameBuffers['lammaMolochIfs850'].active < 0 && slot === 0"
+              [attr.tabindex]="mcFrameBuffers['lammaMolochIfs850'].active === slot ? 0 : -1"
+              [attr.aria-hidden]="mcFrameBuffers['lammaMolochIfs850'].active !== slot ? 'true' : null"
+              (load)="mcFrameLoaded('lammaMolochIfs850', slot, $event)"
+                    (error)="mcFrameError('lammaMolochIfs850', slot, $event)">
+              }
+            </div>
+          }
 
                 <br>
 
@@ -439,11 +484,11 @@
               <article class="mc-fc-card">
                 <h2 class="title-micro-section mc-content-title">Animazione Polveri Sahariane 48H - Europa</h2>
 
-                <div class="cape-wrapper">
+                <div class="cape-wrapper" data-mc-animation-v42="dust">
                   @if (statoAnimazioni['dust'] === 'caricamento') {
                     <div
                       class="forecast-animation-status" role="status">
-                      Verifica delle immagini disponibili in corso...
+                      Le immagini vengono verificate quando questa sezione è visibile.
                     </div>
                   }
                   @if (statoAnimazioni['dust'] === 'non-disponibile') {
@@ -453,15 +498,24 @@
                     </div>
                   }
                   @if (currentDustImage) {
-                    <img decoding="async" loading="lazy" class="previsioni-no-heigth"
+            <div class="mc-frame-buffer">
+              @for (slot of [0, 1]; track slot) {
+                <img decoding="async" loading="eager" class="previsioni-no-heigth"
                       width="95%"
                       height="797"
-                      [src]="currentDustImage"
+                      [src]="mcFrameBuffers['dust'].urls[slot]"
                       alt="animazione polveri sahariane"
                       rel="noreferrer"
-                      mcImageZoom tabindex="0"
-                      (error)="onImageDustError()"/>
-                  }
+                      mcImageZoom
+              [class.mc-frame-visible]="mcFrameBuffers['dust'].active === slot"
+              [class.mc-frame-first]="mcFrameBuffers['dust'].active < 0 && slot === 0"
+              [attr.tabindex]="mcFrameBuffers['dust'].active === slot ? 0 : -1"
+              [attr.aria-hidden]="mcFrameBuffers['dust'].active !== slot ? 'true' : null"
+              (load)="mcFrameLoaded('dust', slot, $event)"
+                      (error)="mcFrameError('dust', slot, $event)"/>
+              }
+            </div>
+          }
 
                   <br>
 
@@ -479,27 +533,39 @@
                 <article class="mc-fc-card">
                   <h2 class="title-micro-section mc-content-title">Previsioni 5 Giorni Campoli Appennino ilMeteo</h2>
                   <div class="mc-fc-embed mc-fc-embed-ilmeteo">
-                    <iframe width="750" height="940" scrolling="no" frameborder="no"
+                    @defer (on viewport; on interaction) {
+<iframe loading="lazy" width="750" height="940" scrolling="no" frameborder="no"
                       title="previsioni campoli appennino IlMeteo" rel="noreferrer" noresize="noresize"
                     src="https://www.ilmeteo.it/box/previsioni.php?citta=1194&type=tri1&width=750&ico=4&lang=ita&days=6&font=Arial&fontsize=17&bg=FFFFFF&fg=000000&bgtitle=0099FF&fgtitle=FFFFFF&bgtab=F0F0F0&fglink=1773C2"></iframe>
+} @placeholder {
+<button type="button" class="mc-fc-v60-scroll">Caricamento automatico delle previsioni</button>
+}
                   </div>
                   <div class="mc-fc-source"><a href="https://www.ilmeteo.it/meteo/Campoli+Appennino" target="_blank" rel="noopener noreferrer">Apri su ilMeteo ↗</a></div>
                 </article>
                 <article class="mc-fc-card">
                   <h2 class="title-micro-section mc-content-title">Previsioni 7 Giorni Campoli Appennino 3bMeteo</h2>
                   <div class="mc-fc-embed mc-fc-embed-3b">
-                    <iframe src="https://www.3bmeteo.com/moduli_esterni/localita_7_giorni_orario/1194/ffffff/286fe2/d02525/ffffff/it"
+                    @defer (on viewport; on interaction) {
+<iframe loading="lazy" src="https://www.3bmeteo.com/moduli_esterni/localita_7_giorni_orario/1194/ffffff/286fe2/d02525/ffffff/it"
                       width="1030" height="510" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"
                     title="previsioni campoli 3bMeteo" rel="preload"></iframe>
+} @placeholder {
+<button type="button" class="mc-fc-v60-scroll">Caricamento automatico delle previsioni</button>
+}
                   </div>
                   <div class="mc-fc-source"><a href="https://www.3bmeteo.com/meteo/campoli+appennino" target="_blank" rel="noopener noreferrer">Apri su 3bMeteo ↗</a></div>
                 </article>
                 <article class="mc-fc-card">
                   <h2 class="title-micro-section mc-content-title">Previsioni Campoli Appennino MeteoGiuliacci</h2>
                   <div class="mc-fc-embed mc-fc-embed-giuliacci">
-                    <iframe rel="noreferrer" src="https://www.meteogiuliacci.it/previsioni/widget_comunali.php?staz=Campoli Appennino"
+                    @defer (on viewport; on interaction) {
+<iframe loading="lazy" rel="noreferrer" src="https://www.meteogiuliacci.it/previsioni/widget_comunali.php?staz=Campoli Appennino"
                       title="previsioni campoli meteogiuliacci" width="1030" height="480" scrolling="no" border="0"
                     crossorigin></iframe>
+} @placeholder {
+<button type="button" class="mc-fc-v60-scroll">Caricamento automatico delle previsioni</button>
+}
                   </div>
                   <div class="mc-fc-source"><a href="https://www.meteogiuliacci.it/" target="_blank" rel="noopener noreferrer">Apri su MeteoGiuliacci ↗</a></div>
                 </article>
@@ -614,12 +680,12 @@
               </article>
               <article class="mc-fc-card">
                 <h2 class="title-micro-section mc-content-title">Previsioni Meteo Italia Oggi</h2>
-                <a title="Meteo in Italia" href="/"><img decoding="async" loading="lazy" src="https://www.meteo2.it/custom/widget/italia/meteo-italia-widget.php?giorno=0" width="95%" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
+                <a title="Meteo in Italia" href="/"><img alt="Previsioni meteo in Italia per oggi" decoding="async" loading="lazy" src="https://www.meteo2.it/custom/widget/italia/meteo-italia-widget.php?giorno=0" width="95%" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
                   <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span></a>
                 </article>
                 <article class="mc-fc-card">
                   <h2 class="title-micro-section mc-content-title">Previsioni Meteo Italia Domani</h2>
-                  <a title="Meteo in Italia" href="/"><img decoding="async" loading="lazy" src="https://www.meteo2.it/custom/widget/italia/meteo-italia-widget.php?giorno=1" width="95%" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
+                  <a title="Meteo in Italia" href="/"><img alt="Previsioni meteo in Italia per domani" decoding="async" loading="lazy" src="https://www.meteo2.it/custom/widget/italia/meteo-italia-widget.php?giorno=1" width="95%" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
                     <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span></a>
                   </article>
                 </section>

@@ -168,3 +168,103 @@
     font-size: 13px !important;
   }
 }
+
+
+/* MC-RS20 START: riepilogo radiosondaggi e telemetria */
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-reference { padding:clamp(10px,2vw,24px)!important; background:#102f45!important; border:1px solid #7bc8ed!important; }
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-head {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-head h2 {margin:0!important;text-align:left!important;font-size:clamp(19px,2.4vw,30px)!important;line-height:1.2;color:#f1f8ff!important;font-weight:700!important;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-refresh {flex:none;min-height:44px;padding:8px 14px!important;font-weight:700!important;white-space:nowrap;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-meta {display:grid;grid-template-columns:1fr auto;gap:14px;padding:12px 14px;background:#193e57;border:1px solid #547f98;border-radius:8px;margin-bottom:14px;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-meta>div {display:flex;flex-direction:column;gap:4px;min-width:0;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-meta>div:last-child {text-align:right;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-meta strong {font-size:clamp(18px,2.2vw,28px)!important;color:#fff!important;font-weight:700!important;line-height:1.25;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-meta span {font-size:clamp(13px,1.5vw,17px)!important;color:#c6e0f0!important;line-height:1.35;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-kpi {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-width:0;container-type:inline-size;padding:15px 6px;background:#1a3b52;border:1px solid #79b5d3;border-radius:9px;text-align:center;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-level {color:#ffebbc!important;font-size:clamp(15px,2vw,25px)!important;font-weight:700!important;line-height:1.15;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-height {color:#d5edff!important;font-size:clamp(16px,16cqi,29px)!important;font-weight:700!important;line-height:1.12;white-space:nowrap;font-variant-numeric:tabular-nums;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-temp,:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-zero-label {display:block;padding:5px 7px;width:auto;max-width:100%;box-sizing:border-box;border-radius:6px;background:#102a3e;color:#eef8ff!important;font-size:clamp(17px,23cqi,48px)!important;font-weight:700!important;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-warm {color:#ffc480!important;background:#493a2e;border:1px solid #a87b47;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-cold {color:#80ddff!important;background:#123b53;border:1px solid #3985a5;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-zero .mc-rs20-height {color:#ffe0a0!important;font-size:clamp(17px,23cqi,48px)!important;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-caption {margin:10px 0!important;text-align:center;color:#c5dfed!important;font-size:clamp(13px,1.4vw,16px)!important;line-height:1.4;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-warning {color:#ffe1a0!important;font-weight:700!important;margin:8px 0;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-details {margin:10px 0 0;padding:8px 10px;border:1px solid #547f98;border-radius:7px;background:#102b40;color:#d4e9f5!important;font-size:clamp(13px,1.5vw,17px)!important;line-height:1.45;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-details summary {cursor:pointer;font-weight:600!important;color:#c3eaff!important;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-details p {margin:7px 0!important;overflow-wrap:anywhere;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-brief {margin:9px 0 14px!important;color:#cee4f2!important;font-size:clamp(14px,1.6vw,19px)!important;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-telemetry {display:grid;grid-template-columns:1.4fr 1fr .75fr;gap:8px;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-telemetry>div {display:flex;flex-direction:column;gap:5px;padding:10px;min-width:0;background:#173c54;border:1px solid #709bb5;border-radius:7px;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-telemetry span {color:#cee5f3!important;font-size:clamp(13px,1.5vw,17px)!important;overflow-wrap:anywhere;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-telemetry strong {color:#fff!important;font-size:clamp(17px,2vw,24px)!important;font-weight:700!important;line-height:1.25;}
+@media (max-width:1025px) and (orientation:portrait) {
+ :host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-grid {gap:6px;}
+ :host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-kpi {padding:12px 4px;gap:8px;}
+ :host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-meta {padding:10px;gap:8px;}
+ :host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-refresh {min-height:48px;}
+}
+@media (max-width:480px) {
+ :host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-meta {grid-template-columns:1fr;}
+ :host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-meta>div:last-child {text-align:left;}
+ :host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-level {font-size:clamp(12px,15cqi,17px)!important;}
+ :host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-telemetry {grid-template-columns:1fr 1fr;}
+ :host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-telemetry>div:first-child {grid-column:1/-1;}
+}
+@media (max-width:360px) {
+ :host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+ :host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-zero {grid-column:1/-1;}
+}
+/* MC-RS20 END */
+/* MC-RS21: temperature in primo piano */
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-zero-label {font-size:clamp(15px,16cqi,29px)!important;background:transparent;padding:5px 0;}
+
+
+
+/* MC23: stile uniforme per tutti i livelli e le fonti della pagina */
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-kpi,
+:host .rs-page.mc-rs-hud.rs-v70 .rs-v68-section .rs-temperature-card,
+:host .rs-page.mc-rs-hud.rs-v70 .rs-recenti .rs-profile-fit-grid .rs-profile-reference,
+:host .rs-page.mc-rs-hud.rs-v70 .rs-v68-section .rs-summary-card {display:flex!important;flex-direction:column;justify-content:center;align-items:center;min-width:0!important;min-height:0!important;container-type:inline-size;gap:8px!important;padding:12px 6px!important;background:#20394c!important;border:1px solid #87c7e6!important;border-radius:6px!important;text-align:center;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-level,
+:host .rs-page.mc-rs-hud.rs-v70 .rs-v68-section .rs-temperature-card .rs-level,
+:host .rs-page.mc-rs-hud.rs-v70 .rs-recenti .rs-profile-fit-grid .rs-profile-reference > span,
+:host .rs-page.mc-rs-hud.rs-v70 .rs-v68-section .rs-summary-card > span {font-size:clamp(12px,12cqi,23px)!important;font-weight:700!important;color:#ffebbc!important;line-height:1.2!important;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-temp,
+:host .rs-page.mc-rs-hud.rs-v70 .rs-v68-section .rs-temperature-card .rs-temperature-value,
+:host .rs-page.mc-rs-hud.rs-v70 .rs-recenti .rs-profile-fit-grid .rs-profile-temp-badge,
+:host .rs-page.mc-rs-hud.rs-v70 .rs-v68-section .rs-summary-card > strong {display:inline-block!important;width:auto!important;max-width:100%;box-sizing:border-box;font-size:clamp(15px,20cqi,46px)!important;font-weight:700!important;line-height:1.12!important;padding:5px 8px!important;border-radius:5px!important;border:1px solid #6099b8!important;background:#102e43!important;color:#e4f4ff!important;font-variant-numeric:tabular-nums;white-space:nowrap!important;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-temp.mc-rs20-warm,
+:host .rs-page.mc-rs-hud.rs-v70 .rs-v68-section .rs-temperature-card .rs-temperature-value.rs-warm,
+:host .rs-page.mc-rs-hud.rs-v70 .rs-recenti .rs-profile-fit-grid .rs-profile-temp-badge.rs-warm,
+:host .rs-page.mc-rs-hud.rs-v70 .rs-v68-section .rs-summary-card > strong.rs-warm {color:#ffc480!important;background:#44392c!important;border-color:#a87b47!important;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-temp.mc-rs20-cold,
+:host .rs-page.mc-rs-hud.rs-v70 .rs-v68-section .rs-temperature-card .rs-temperature-value.rs-cold,
+:host .rs-page.mc-rs-hud.rs-v70 .rs-recenti .rs-profile-fit-grid .rs-profile-temp-badge.rs-cold,
+:host .rs-page.mc-rs-hud.rs-v70 .rs-v68-section .rs-summary-card > strong.rs-cold {color:#64d5fa!important;background:#123b53!important;border-color:#3985a5!important;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-height,
+:host .rs-page.mc-rs-hud.rs-v70 .rs-v68-section .rs-temperature-card .rs-height {font-size:clamp(13px,13cqi,27px)!important;color:#d5edff!important;font-weight:700!important;line-height:1.15!important;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-zero .mc-rs20-height {font-size:clamp(15px,20cqi,46px)!important;color:#ffe0a0!important;background:#102e43;border:1px solid #6099b8;border-radius:5px;padding:5px 8px;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs23-archive {margin:12px 0;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs23-missing {color:#d5edff;font-weight:700;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-kpi:has(.mc-rs20-temp) .mc-rs23-missing {display:none;}
+
+/* MC23B: stessa gerarchia per ogni fonte, proporzioni responsive. */
+:host .rs-page.mc-rs-hud.rs-v70 .rs-v68-section .rs-temperature-grid,
+:host .rs-page.mc-rs-hud.rs-v70 .rs-v68-section .rs-summary-grid,
+:host .rs-page.mc-rs-hud.rs-v70 .rs-recenti .rs-profile-fit-grid {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs23-archive {grid-template-columns:repeat(4,minmax(0,1fr));}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-temp,
+:host .rs-page.mc-rs-hud.rs-v70 .rs-v68-section .rs-temperature-card .rs-temperature-value,
+:host .rs-page.mc-rs-hud.rs-v70 .rs-recenti .rs-profile-fit-grid .rs-profile-temp-badge,
+:host .rs-page.mc-rs-hud.rs-v70 .rs-v68-section .rs-summary-card > strong,
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-zero .mc-rs20-height {font-size:clamp(12px,17cqi,46px)!important;padding:5px 4px!important;max-width:100%;line-height:1.15!important;}
+:host .rs-page.mc-rs-hud.rs-v70 .rs-recenti .rs-profile-fit-grid .rs-profile-reference > .mc-rs23-actual-height {font-size:clamp(12px,12cqi,25px)!important;color:#d5edff!important;font-weight:700!important;}
+:host .rs-page.mc-rs-hud.rs-v70 .mc-rs20-zero .mc-rs20-zero-label {font-size:clamp(12px,12cqi,25px)!important;color:#d5edff!important;background:transparent;}
+@media (max-width:1025px) and (orientation:portrait) {
+ :host .rs-page.mc-rs-hud.rs-v70 .mc-rs23-archive {grid-template-columns:repeat(2,minmax(0,1fr));}
+ :host .rs-page.mc-rs-hud.rs-v70 .mc-rs23-archive .mc-rs20-zero {grid-column:auto;}
+}
+@media (max-width:360px) {
+ :host .rs-page.mc-rs-hud.rs-v70 .rs-v68-section .rs-summary-grid {grid-template-columns:1fr!important;}
+}

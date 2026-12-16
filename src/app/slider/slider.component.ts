@@ -16,7 +16,7 @@ interface Slide {
     selector: 'slider',
     templateUrl: './slider.component.html',
     styleUrls: ['./slider.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: false
 })
 export class SliderComponent implements AfterViewInit, OnDestroy {
@@ -45,6 +45,7 @@ export class SliderComponent implements AfterViewInit, OnDestroy {
   private observer: IntersectionObserver | undefined;
   private motion: MediaQueryList | undefined;
   private pending: HTMLImageElement | undefined;
+  private mcAutomaticPendingV58 = false;
   private request = 0;
   private win: Window | null = null;
 
@@ -65,7 +66,7 @@ export class SliderComponent implements AfterViewInit, OnDestroy {
       if (typeof IntersectionObserver !== 'undefined') {
         this.observer = new IntersectionObserver(entries => {
           this.visible = entries.some(entry => entry.isIntersecting);
-          this.schedule();
+          this.onVisibility();
         }, { threshold: 0 });
         this.observer.observe(this.host.nativeElement);
       } else {
@@ -75,7 +76,23 @@ export class SliderComponent implements AfterViewInit, OnDestroy {
     });
   }
 
-  private onVisibility = (): void => { this.schedule(); };
+  private onVisibility = (): void => {
+    if ((!this.visible || this.doc.hidden || this.motion?.matches) && this.mcAutomaticPendingV58) {
+      this.cancelPendingV58();
+    }
+    this.schedule();
+  };
+
+  private cancelPendingV58(): void {
+    if (!this.pending) return;
+    ++this.request;
+    this.pending.onload = null;
+    this.pending.onerror = null;
+    this.pending.removeAttribute('srcset');
+    this.pending.removeAttribute('src');
+    this.pending = undefined;
+    this.mcAutomaticPendingV58 = false;
+  }
 
   private clearTimer(): void {
     if (this.timer !== undefined && this.win) { this.win.clearTimeout(this.timer); }
@@ -89,8 +106,13 @@ export class SliderComponent implements AfterViewInit, OnDestroy {
     if (!this.win || this.destroyed || !this.visible || this.doc.hidden || this.paused || this.hovered || this.focused || this.motion?.matches || this.pending) { return; }
     // Give mobile readers more time to read the caption and avoid competing
     // image downloads during initial rendering. Desktop cadence is unchanged.
-    const interval = this.win.matchMedia('(max-width: 1025px) and (orientation: portrait)').matches
-      ? 10000 : this.carouselInterval;
+    const mobile = this.win.matchMedia('(max-width: 1025px) and (orientation: portrait)').matches;
+    const connection = (this.win.navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string };
+    }).connection;
+    const constrained = connection?.saveData || /^(slow-)?2g$|^3g$/.test(connection?.effectiveType || '');
+    // Do not race initial page assets on a slow connection.
+    const interval = constrained ? 40000 : (mobile || this.doc.readyState !== 'complete') ? 20000 : this.carouselInterval;
     this.zone.runOutsideAngular(() => {
       const fill = this.host.nativeElement.querySelector<HTMLElement>('.mc-slider-progress-fill');
       if (fill && typeof fill.animate === 'function') {
@@ -101,24 +123,26 @@ export class SliderComponent implements AfterViewInit, OnDestroy {
       }
       this.timer = this.win!.setTimeout(() => {
         this.timer = undefined;
-        this.select(this.activeIndex + 1);
+        this.select(this.activeIndex + 1, true);
       }, interval);
     });
   }
 
-  select(index: number): void {
+  select(index: number, automaticV57 = false): void {
     if (!this.win || this.destroyed) { return; }
     const next = (index + this.slides.length) % this.slides.length;
     this.clearTimer();
+    this.cancelPendingV58();
     const token = ++this.request;
-    if (this.pending) { this.pending.onload = null; this.pending.onerror = null; this.pending = undefined; }
     if (next === this.activeIndex) { this.schedule(); return; }
     this.zone.runOutsideAngular(() => {
       const image = this.doc.createElement('img');
       this.pending = image;
+      this.mcAutomaticPendingV58 = automaticV57;
       image.onload = () => {
         if (this.destroyed || token !== this.request) { return; }
         this.pending = undefined;
+        this.mcAutomaticPendingV58 = false;
         this.previousIndex = this.activeIndex;
         this.activeIndex = next;
         this.cdr.detectChanges();
@@ -127,8 +151,11 @@ export class SliderComponent implements AfterViewInit, OnDestroy {
       image.onerror = () => {
         if (this.destroyed || token !== this.request) { return; }
         this.pending = undefined;
+        this.mcAutomaticPendingV58 = false;
         this.schedule();
       };
+      image.decoding = 'async';
+      image.fetchPriority = automaticV57 ? 'low' : 'auto';
       image.sizes = this.imageSizes;
       if (this.slides[next].srcset) { image.srcset = this.slides[next].srcset!; }
       image.src = this.slides[next].src;
@@ -150,6 +177,6 @@ export class SliderComponent implements AfterViewInit, OnDestroy {
     this.observer?.disconnect();
     this.motion?.removeEventListener('change', this.onVisibility);
     if (this.win) { this.doc.removeEventListener('visibilitychange', this.onVisibility); }
-    if (this.pending) { this.pending.onload = null; this.pending.onerror = null; this.pending = undefined; }
+    this.cancelPendingV58();
   }
 }

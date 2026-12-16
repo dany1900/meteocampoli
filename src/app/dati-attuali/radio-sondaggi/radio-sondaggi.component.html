@@ -31,110 +31,57 @@
     <p class="rs-v68-clock">Tutti gli orari sono espressi in ora italiana (Europe/Rome).</p>
   </div>
 
-  <section id="mc-rs-riferimento" class="rs-unified" aria-label="Radiosondaggio di riferimento Meteo Campoli" [attr.aria-busy]="caricamentoSintesi">
-    <div class="rs-unified-head">
-      <h2 class="title-micro-section mc-content-title">RADIOSONDAGGIO DI RIFERIMENTO · METEO CAMPOLI</h2>
-
-      <button
-        type="button"
-        class="rs-button rs-button-refresh rs-unified-refresh"
-        (click)="caricaSintesiCentralizzata()"
-        [disabled]="caricamentoSintesi">
-        Aggiorna
-      </button>
+  <section id="mc-rs-riferimento" class="rs-unified mc-rs20-reference" aria-label="Radiosondaggio di riferimento Meteo Campoli" [attr.aria-busy]="caricamentoSintesi">
+    <div class="mc-rs20-head">
+      <h2>Radiosondaggio di riferimento</h2>
+      <button type="button" class="rs-button rs-button-refresh mc-rs20-refresh" (click)="caricaSintesiCentralizzata()" [disabled]="caricamentoSintesi">Aggiorna</button>
     </div>
-
     @if (caricamentoSintesi) {
-      <div class="rs-loading-unified" role="status">Caricamento valori centralizzati...</div>
-    }
-
-    @if (!caricamentoSintesi) {
-      @if (erroreSintesi) {
-        <p class="rs-error" role="alert">Cache radiosondaggi non disponibile.</p>
-      }
-
+      <div class="rs-loading-unified" role="status">Caricamento profilo...</div>
+    } @else {
+      @if (erroreSintesi) { <p class="rs-error" role="alert">Riferimento non disponibile.</p> }
       @if (sintesiStazione; as s) {
         @let ufficiale = s.fonte === 'University of Wyoming' || s.fonte === 'NOAA IGRA 2.2';
-
-        <div class="rs-unified-summary mc-panel-secondary">
-          <div class="rs-unified-summary-main">
-            <strong>{{ s.nome }}</strong>
-            <span>Profilo: {{ s.fonte || 'N/D' }}</span>
+        <div class="mc-rs20-meta">
+          <div><strong>{{ s.nome }}</strong><span>{{ s.fonte || 'Fonte N/D' }}</span></div>
+          <div><span>{{ ufficiale ? 'Ciclo nominale' : (s.riferimentoUtc ? 'Orario di riferimento' : 'Data profilo') }} · Italia</span><strong>{{ formattaDataItalia(ufficiale ? s.dataUtc : (s.riferimentoUtc || s.dataUtc)) }}</strong></div>
+        </div>
+        @if (s.obsoleto) { <p class="mc-rs20-warning" role="status">Profilo precedente · dati non aggiornati</p> }
+        <div class="mc-rs20-grid">
+          <div class="mc-rs20-kpi">
+            <span class="mc-rs20-level">850 hPa</span>
+            <span class="mc-rs20-temp" [class.mc-rs20-warm]="s.p850?.temperatura != null && s.p850!.temperatura! >= 0" [class.mc-rs20-cold]="s.p850?.temperatura != null && s.p850!.temperatura! < 0">{{ temperaturaRiferimento($safeNavigationMigration(s.p850?.temperatura)) }}</span>
+            <strong class="mc-rs20-height">{{ formattaQuota($safeNavigationMigration(s.p850?.quota)) }}</strong>
           </div>
-
-          <div class="rs-unified-summary-time">
-            <span>{{ ufficiale ? 'Ciclo archivio' : 'Orario profilo' }}</span>
-            <strong>{{ formattaDataItalia(ufficiale ? s.dataUtc : (s.riferimentoUtc || s.dataUtc)) }}</strong>
+          <div class="mc-rs20-kpi">
+            <span class="mc-rs20-level">500 hPa</span>
+            <span class="mc-rs20-temp" [class.mc-rs20-warm]="s.p500?.temperatura != null && s.p500!.temperatura! >= 0" [class.mc-rs20-cold]="s.p500?.temperatura != null && s.p500!.temperatura! < 0">{{ temperaturaRiferimento($safeNavigationMigration(s.p500?.temperatura)) }}</span>
+            <strong class="mc-rs20-height">{{ formattaQuota($safeNavigationMigration(s.p500?.quota)) }}</strong>
+          </div>
+          <div class="mc-rs20-kpi mc-rs20-zero">
+            <span class="mc-rs20-level">Zero termico</span>
+            <strong class="mc-rs20-height">{{ formattaQuota(s.zeroTermicoM) }}</strong>
+            <span class="mc-rs20-zero-label">0 °C</span>
           </div>
         </div>
-
-        <div class="rs-unified-meta-compact mc-panel-secondary">
-          @if (ufficiale && s.riferimentoUtc) {
-            <span>Passaggi SondeHub: {{ formattaDataItalia(s.riferimentoUtc) }}</span>
-          }
-
-          @if (!ufficiale && s.riferimentoUtc && s.dataUtc) {
-            <span>{{ s.tipoRiferimento || 'Riferimento' }}: {{ formattaDataItalia(s.riferimentoUtc) }}</span>
-          }
-
-          @if (s.orarioPassaggi850Utc || s.orarioPassaggi500Utc) {
-            <span>850 hPa: {{ formattaDataItalia(s.orarioPassaggi850Utc, true) }} · 500 hPa: {{ formattaDataItalia(s.orarioPassaggi500Utc, true) }}</span>
-          }
-
-          @if (s.riferimentoPressione; as ref) {
-            <span>
-            Quote attuali ricostruite da
-              {{ $any(ref).tipoPressione === 'QNH' ? 'QNH' : 'MSL' }}
-              {{ $any(ref).tipoPressione === 'QNH' ? $any(ref).pressioneQnh : ref.pressioneMsl }} hPa
-          </span>
-          }
-
-          @if (s.orarioPassaggiSeriale) {
-            <span>Sonda: {{ s.orarioPassaggiSeriale }}</span>
-          }
-
-          @if (s.obsoleto) {
-            <span>Dato precedente</span>
-          }
-        </div>
-
-        <div class="rs-temperature-grid">
-          <div class="rs-temperature-card mc-panel-secondary">
-            <span class="rs-level">850 hPa</span>
-            <strong class="rs-temperature-value"
-                    [class.rs-warm]="s.p850?.temperatura != null && s.p850!.temperatura! >= 0"
-                    [class.rs-cold]="s.p850?.temperatura != null && s.p850!.temperatura! < 0">
-              {{ temperaturaRiferimento($safeNavigationMigration(s.p850?.temperatura)) }}
-            </strong>
-            <span class="rs-height">{{ formattaQuota($safeNavigationMigration(s.p850?.quota)) }}</span>
-            <small>Quota attuale del livello</small>
-          </div>
-
-          <div class="rs-temperature-card mc-panel-secondary">
-            <span class="rs-level">500 hPa</span>
-            <strong class="rs-temperature-value"
-                    [class.rs-warm]="s.p500?.temperatura != null && s.p500!.temperatura! >= 0"
-                    [class.rs-cold]="s.p500?.temperatura != null && s.p500!.temperatura! < 0">
-              {{ temperaturaRiferimento($safeNavigationMigration(s.p500?.temperatura)) }}
-            </strong>
-            <span class="rs-height">{{ formattaQuota($safeNavigationMigration(s.p500?.quota)) }}</span>
-            <small>Quota attuale del livello</small>
-          </div>
-
-          <div class="rs-summary-card mc-panel-secondary">
-            <span>Zero termico</span>
-            <strong>{{ formattaQuota(s.zeroTermicoM) }}</strong>
-            <small>Quota dello zero °C</small>
-          </div>
-        </div>
-
-        <p class="rs-note rs-unified-note-compact">
-          Temperature dal profilo di riferimento; quote dei livelli aggiornate rispetto alla pressione ricostruita.
-        </p>
-      } @else {
-        @if (!erroreSintesi) {
-          <p class="rs-note">N/D · Nessun profilo di riferimento disponibile per questa stazione.</p>
+        <p class="mc-rs20-caption">{{ ufficiale ? 'Quote e temperature del profilo osservativo' : (s.pressioneStimata || s.riferimentoPressione ? 'Quote dei livelli da pressione ricostruita' : 'Quote e temperature del profilo') }}</p>
+        @if ($any(s).zeroTermicoFonte && $any(s).zeroTermicoFonte !== s.fonte) {
+          <p class="mc-rs20-caption">Fonte zero termico: {{ $any(s).zeroTermicoFonte }}</p>
         }
+        <details class="mc-rs20-details">
+          <summary>Dettagli del profilo e della pressione</summary>
+          @if (s.riferimentoUtc) { <p>{{ s.tipoRiferimento || 'Media passaggi' }}: {{ formattaDataItalia(s.riferimentoUtc) }}</p> }
+          @if (!ufficiale && s.riferimentoUtc && s.dataUtc) { <p>Data profilo: {{ formattaDataItalia(s.dataUtc) }}</p> }
+          @if (s.orarioPassaggiFonte) { <p>Fonte orario: {{ s.orarioPassaggiFonte }}</p> }
+          @if (s.orarioPassaggi850Utc || s.orarioPassaggi500Utc) { <p>850 hPa: {{ formattaDataItalia(s.orarioPassaggi850Utc, true) }} · 500 hPa: {{ formattaDataItalia(s.orarioPassaggi500Utc, true) }}</p> }
+          @if (s.orarioPassaggiSeriale) { <p>Sonda: {{ s.orarioPassaggiSeriale }}</p> }
+          @if (s.riferimentoPressione; as ref) {
+            <p>{{ $any(ref).tipoPressione === 'QNH' ? 'QNH' : 'MSL' }} {{ $any(ref).tipoPressione === 'QNH' ? $any(ref).pressioneQnh : ref.pressioneMsl }} hPa · {{ ref.fonte }} ({{ ref.osservata ? 'osservazione' : 'modello' }}) · {{ formattaDataItalia(ref.dataUtc) }}</p>
+            <p>Pressione iniziale: {{ ref.pressioneIniziale }} hPa a {{ ref.quotaIniziale }} m</p>
+          }
+        </details>
+      } @else {
+        @if (!erroreSintesi) { <p class="rs-note">Nessun profilo disponibile per {{ nomeStazioneSondeHub }}.</p> }
       }
     }
   </section>
@@ -143,9 +90,8 @@
   <!-- SEZIONE 1: SONDEHUB PER STAZIONE DI LANCIO -->
   <section id="mc-rs-sondehub" class="rs-section rs-sources rs-recenti rs-v68-section rs-v68-telemetry mc-panel">
 
-    <h2 class="rs-v68-source-label mc-section-title">01 · TELEMETRIA RADIO RECENTE</h2>
-    <h2 class="title-micro-section mc-content-title">Radiosondaggi recenti · SondeHub</h2>
-    <p class="rs73-brief">Ultime 48 ore · telemetria reale non validata ufficialmente.</p>
+    <h2 class="rs-v68-source-label mc-section-title">01 · TELEMETRIA SONDEHUB</h2>
+    <p class="mc-rs20-brief">Ultime 48 ore · misure non validate ufficialmente</p>
 
     <div class="rs-controls rs-sonde-station-control mc-filter-group">
       <div class="rs-field">
@@ -230,27 +176,29 @@
       }
       @if (!caricamentoProfilo && !calibrazioneInCorso && !erroreProfilo) {
         @if (profiloSonda; as profilo) {
-          <div class="rs-v70-time rs81-profile-date"><span>Orario radiosonda · media passaggi 850 e 500 hPa · ora italiana</span><strong>{{ formattaDataItalia(orarioProfiloRiferimento) }}</strong></div>
-          @if (profilo.riferimentoPressione; as ref) {
-            <div class="rs-v70-time rs81-profile-date">
-              <span>Riferimento barometrico · {{ ref.tipoPressione === 'QNH' ? 'QNH' : 'MSL' }}</span>
-              <strong>{{ ref.tipoPressione === 'QNH' ? ref.pressioneQnh : ref.pressioneMsl }} hPa</strong>
-              <span>{{ ref.nomeStazioneRiferimento || nomeStazioneSondeHub }} · {{ ref.fonte }} · {{ ref.osservata ? 'osservativo' : 'modello' }}</span>
-              <span>{{ formattaDataItalia(ref.dataUtc) }}</span>
-            </div>
-          }
-          @if (profilo.dettaglioCalibrazione) {
-            <p class="rs-note">{{ profilo.dettaglioCalibrazione }}</p>
-          }
-          <p class="rs-note">{{ originePressioneProfilo }} L'orario si riferisce al singolo lancio selezionato, non al ciclo nominale d'archivio.</p>
-          <h4>Livelli atmosferici rilevati · {{ profiloTabella.length }}</h4>
+          <div class="mc-rs20-telemetry">
+            <div><span>Orario di riferimento · Italia</span><strong>{{ formattaDataItalia(orarioProfiloRiferimento) }}</strong></div>
+            @if (profilo.riferimentoPressione; as ref) {
+              <div><span>{{ ref.tipoPressione === 'QNH' ? 'QNH' : 'MSL' }} di riferimento</span><strong>{{ ref.tipoPressione === 'QNH' ? ref.pressioneQnh : ref.pressioneMsl }} hPa</strong><span>{{ ref.nomeStazioneRiferimento || nomeStazioneSondeHub }}</span></div>
+            }
+            <div><span>Livelli in tabella</span><strong>{{ profiloTabella.length }}</strong></div>
+          </div>
+          <p class="mc-rs20-caption">≈ pressione ricostruita · N/D se non disponibile</p>
+          <details class="mc-rs20-details">
+            <summary>Origine della pressione e degli orari</summary>
+            @if (profilo.riferimentoPressione; as ref) {
+              <p>{{ ref.fonte }} · {{ ref.osservata ? 'osservativo' : 'modello' }} · {{ formattaDataItalia(ref.dataUtc) }}</p>
+            }
+            @if (profilo.dettaglioCalibrazione) { <p>{{ profilo.dettaglioCalibrazione }}</p> }
+            <p>{{ originePressioneProfilo }} L'orario si riferisce al singolo lancio, non al ciclo nominale d'archivio.</p>
+          </details>
           <div class="rs84-resolution" role="group" aria-label="Risoluzione della tabella">
             <button type="button" class="rs-button" [class.rs84-active]="risoluzioneTabella === 250"
             [attr.aria-pressed]="risoluzioneTabella === 250" (click)="cambiaRisoluzioneTabella(250)">Compatta · 250 m</button>
             <button type="button" class="rs-button" [class.rs84-active]="risoluzioneTabella === 50"
             [attr.aria-pressed]="risoluzioneTabella === 50" (click)="cambiaRisoluzioneTabella(50)">Dettagliata · 50 m</button>
           </div>
-          <p class="rs83-table-note">Nella tabella: misure originali ogni circa {{ risoluzioneTabella }} m; evidenziate le righe più vicine a 850 hPa, 500 hPa e allo zero termico, quando disponibili.</p>
+          <p class="rs83-table-note">Misure ogni ~{{ risoluzioneTabella }} m · evidenziati i livelli vicini a 850 hPa, 500 hPa e zero termico.</p>
           <!--        <p class="rs-note rs-profile-table-caption">Prime {{ profiloTabella.length > (risoluzioneTabella === 50 ? 120 : 24) ? 24 : profiloTabella.length }} osservazioni campionate · quote di riferimento evidenziate.</p>-->
           <div class="rs-table-container rs-profile-table-container">
             <table class="rs-table rs-profile-table">
@@ -314,6 +262,7 @@
                   <strong class="rs-profile-temp-badge" [class.rs-cold]="livelloProfiloVicino(quota)?.temperatura != null && livelloProfiloVicino(quota)!.temperatura! < 0" [class.rs-warm]="livelloProfiloVicino(quota)?.temperatura != null && livelloProfiloVicino(quota)!.temperatura! >= 0">
                     {{ formattaTemperatura($safeNavigationMigration(livelloProfiloVicino(quota)?.temperatura)) }}
                   </strong>
+                  <span class="mc-rs23-actual-height">{{ formattaQuota($safeNavigationMigration(livelloProfiloVicino(quota)?.quota)) }}</span>
                   <small>UR {{ formattaUmiditaDecimale($safeNavigationMigration(livelloProfiloVicino(quota)?.umidita)) }}</small>
                   <small class="rs77-measurement-time">{{ formattaDataItalia($safeNavigationMigration(livelloProfiloVicino(quota)?.dataUtc), true) }}</small>
                 </div>
@@ -643,10 +592,6 @@
         ) }}
       </span>
 
-      <small>
-        Indicativamente 1.500 m s.l.m.
-      </small>
-
     </div>
 
     <div class="rs-temperature-card mc-panel-secondary">
@@ -675,10 +620,6 @@
         ) }}
       </span>
 
-      <small>
-        Indicativamente 3.000 m s.l.m.
-      </small>
-
     </div>
 
     <div class="rs-temperature-card mc-panel-secondary">
@@ -706,10 +647,6 @@
         $safeNavigationMigration(temperatura500?.quota)
         ) }}
       </span>
-
-      <small>
-        Indicativamente 5.500 m s.l.m.
-      </small>
 
     </div>
 
@@ -1144,6 +1081,28 @@
       <span>Archivio: {{ nomeFonteOsservata }}</span>
     </div>
     <p class="rs-note">Archivio storico del ciclo selezionato: può riferirsi a un lancio diverso dal riferimento centralizzato. Per i valori correnti di Meteo Campoli consulta il riquadro in alto.</p>
+    <div class="mc-rs20-grid mc-rs23-archive" aria-label="Livelli di pressione dell'archivio selezionato">
+      <div class="mc-rs20-kpi">
+        <span class="mc-rs20-level">850 hPa</span>
+        <strong class="mc-rs20-temp" [class.mc-rs20-warm]="osservato850?.temperatura != null && osservato850!.temperatura! >= 0" [class.mc-rs20-cold]="osservato850?.temperatura != null && osservato850!.temperatura! < 0">{{ formattaTemperatura(osservato850?.temperatura) }}</strong>
+        <span class="mc-rs20-height">{{ osservato850?.quotaStimata ? '≈ ' : '' }}{{ formattaQuota(osservato850?.quota) }}</span>
+      </div>
+      <div class="mc-rs20-kpi">
+        <span class="mc-rs20-level">700 hPa</span>
+        <strong class="mc-rs20-temp" [class.mc-rs20-warm]="osservato700?.temperatura != null && osservato700!.temperatura! >= 0" [class.mc-rs20-cold]="osservato700?.temperatura != null && osservato700!.temperatura! < 0">{{ formattaTemperatura(osservato700?.temperatura) }}</strong>
+        <span class="mc-rs20-height">{{ osservato700?.quotaStimata ? '≈ ' : '' }}{{ formattaQuota(osservato700?.quota) }}</span>
+      </div>
+      <div class="mc-rs20-kpi">
+        <span class="mc-rs20-level">500 hPa</span>
+        <strong class="mc-rs20-temp" [class.mc-rs20-warm]="osservato500?.temperatura != null && osservato500!.temperatura! >= 0" [class.mc-rs20-cold]="osservato500?.temperatura != null && osservato500!.temperatura! < 0">{{ formattaTemperatura(osservato500?.temperatura) }}</strong>
+        <span class="mc-rs20-height">{{ osservato500?.quotaStimata ? '≈ ' : '' }}{{ formattaQuota(osservato500?.quota) }}</span>
+      </div>
+      <div class="mc-rs20-kpi mc-rs20-zero">
+        <span class="mc-rs20-level">Zero termico stimato</span>
+        <strong class="mc-rs20-height">{{ formattaQuota(zeroTermicoArchivio) }}</strong>
+        <span class="mc-rs20-zero-label">0 °C</span>
+      </div>
+    </div>
     <!-- Parte NOAA visibile: tutte le misure da pressione superficiale a 500 hPa inclusi -->
     <div class="rs-noaa-table-intro mc-panel-secondary">
       <strong>Livelli atmosferici osservati · fino a 500 hPa</strong>

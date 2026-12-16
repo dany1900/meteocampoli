@@ -36,7 +36,7 @@ export class StatisticheStazioneCiceroneComponent implements OnInit {
   imageLoaderAnno = true;
   arrResponse: StatisticheStazioneInterface[] = [];
   arrResponseAnno: StatisticheStazioneInterface[] = [];
-  displayedColumns: string[] = ['giorno', 'tempMin', 'tempMax', 'tempMedia', 'umidita', 'pioggia'];
+  displayedColumns: string[] = ['giorno', 'tempMin', 'tempMax', 'tempMedia', 'pioggia'];
   displayedColumnsAnno: string[] = ['anno', 'tempMin', 'tempMax', 'tempMedia', 'pioggia'];
   dataSource = { data: this.arrResponse };
   dataSourceAnno = { data: this.arrResponseAnno };

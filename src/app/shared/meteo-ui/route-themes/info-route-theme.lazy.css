@@ -1,3 +1,14 @@
+/* MC_V56_ROUTE_CSS info */
+
+
+html body .mc-contact-section.mc-contact-section .mc-info-heading {
+  background:linear-gradient(90deg,#294960,#1e384d 55%,#173247) !important;
+  border:1px solid #648da7 !important;border-left:5px solid #8cf0cf !important;border-radius:8px !important;
+  padding:12px 10px !important;
+}
+html body .mc-info-dashboard .mc-contact-form .mat-mdc-form-field {
+  --mat-form-field-outlined-outline-color: #648da7;
+}
 
 html body .mc-navigation-panel.mc-info-dashboard {
   display:block !important; width:98% !important; max-width:1440px !important;

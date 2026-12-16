@@ -1,5 +1,5 @@
+import { webcamThumbV61 } from '../shared/webcam-dashboard/webcam-thumb-v61.generated';
 
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatDialogModule } from '@angular/material/dialog';
 import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
@@ -32,10 +32,10 @@ import { ChangeDetectorRef as McZonelessCdr } from '@angular/core';
 import type Hls from 'hls.js';
 
 @Component({
-    imports: [MatProgressSpinnerModule, MatDialogModule],
+    imports: [MatDialogModule],
     selector: 'webcam',
     templateUrl: './webcam.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     styleUrls: ['./webcam.component.css']
 })
 export class WebcamComponent
@@ -172,6 +172,147 @@ export class WebcamComponent
   private readonly MAX_TENTATIVI_MEDIA = 2;
 
   private distrutto = false;
+  private mcPreparedV58 = false;
+  mcEmbedReadyV58 = false;
+  private readonly mcHostV43 = mcInject(ElementRef<HTMLElement>);
+  private static readonly mcSharedObserversV57 = new Map<string, {
+    observer: IntersectionObserver;
+    targets: Map<Element, WebcamComponent>;
+    watch?: ReturnType<typeof setInterval>;
+  }>();
+  private mcObserverKeyV57?: string;
+  private mcStopObserverV57(): void {
+    const key = this.mcObserverKeyV57;
+    if (key === undefined) return;
+    this.mcObserverKeyV57 = undefined;
+    const pool = WebcamComponent.mcSharedObserversV57.get(key);
+    if (!pool) return;
+    const target = this.mcHostV43.nativeElement;
+    pool.observer.unobserve(target);
+    pool.targets.delete(target);
+    if (!pool.targets.size) {
+      pool.observer.disconnect();
+      if (pool.watch !== undefined) clearInterval(pool.watch);
+      WebcamComponent.mcSharedObserversV57.delete(key);
+    }
+  }
+  private mcImageVisibleV43 = false;
+
+  // V47: shared admission queue for photographic webcams.
+  private static mcActiveV47 = 0;
+  private static mcQueueV47 = new Set<WebcamComponent>();
+  private mcSlotV47 = false;
+  private mcRetryPendingV47 = false;
+
+  private static mcDrainV47(): void {
+    const limit = window.matchMedia('(pointer: coarse), (max-width: 1025px)').matches ? 3 : 5;
+    while (this.mcActiveV47 < limit && this.mcQueueV47.size) {
+      const cam = this.mcQueueV47.values().next().value;
+      if (!cam) break;
+      this.mcQueueV47.delete(cam);
+      if (cam.distrutto || cam.tipo !== 'immagine' || !cam.mcImageVisibleV43 || cam.mcSlotV47) continue;
+      cam.mcSlotV47 = true;
+      this.mcActiveV47++;
+      cam.mcRetryPendingV47 = false;
+      cam.mcStartAttemptV47();
+    }
+  }
+
+  private mcReleaseV47(): void {
+    WebcamComponent.mcQueueV47.delete(this);
+    if (!this.mcSlotV47) return;
+    this.mcSlotV47 = false;
+    WebcamComponent.mcActiveV47--;
+    if (this.mcIsBrowser) queueMicrotask(() => WebcamComponent.mcDrainV47());
+  }
+
+  private mcAttendiFotoV43(): void {
+    if (this.mcObserverKeyV57 !== undefined) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      if (this.tipo === 'youtube' || this.tipo === 'windy') {
+        this.mcActivateEmbedV58();
+      } else {
+        this.mcImageVisibleV43 = true;
+        this.riprovaImmagine();
+      }
+      return;
+    }
+    const key = this.tipo !== 'immagine' ? '0px' : '250px 0px';
+    let pool = WebcamComponent.mcSharedObserversV57.get(key);
+    if (!pool) {
+      const targets = new Map<Element, WebcamComponent>();
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          const cam = targets.get(entry.target);
+          if (!cam || cam.distrutto) continue;
+          if (cam.tipo === 'youtube' || cam.tipo === 'windy') {
+            if (entry.isIntersecting) cam.mcActivateEmbedV58();
+            continue;
+          }
+          if (cam.tipo !== 'immagine') continue;
+          cam.mcImageVisibleV43 = entry.isIntersecting;
+          if (!entry.isIntersecting) {
+            WebcamComponent.mcQueueV47.delete(cam);
+            continue;
+          }
+          if (cam.imageInput !== cam.resolveImageInput(cam.urlWebcam || '')) {
+            cam.riprovaImmagine();
+          } else if (cam.mcRetryPendingV47) {
+            cam.caricaTentativoImmagine();
+          }
+        }
+      }, { rootMargin: key });
+      // MC_V62: recover missed visibility/load events without scrolling.
+      const watch = key === '250px 0px' ? setInterval(() => {
+        if (document.hidden) return;
+        for (const cam of targets.values()) {
+          if (cam.distrutto || cam.tipo !== 'immagine' || !cam.imageLoader) continue;
+          const r = cam.mcHostV43.nativeElement.getBoundingClientRect();
+          const near = r.width > 0 && r.height > 0 && r.bottom >= -250 &&
+            r.top <= window.innerHeight + 250 && r.right >= 0 && r.left <= window.innerWidth;
+          if (!near) {
+            cam.mcImageVisibleV43 = false;
+            if (!cam.mcSlotV47) WebcamComponent.mcQueueV47.delete(cam);
+            continue;
+          }
+          cam.mcImageVisibleV43 = true;
+          if (cam.imageInput !== cam.resolveImageInput(cam.urlWebcam || '')) {
+            cam.riprovaImmagine();
+            continue;
+          }
+          if (cam.imageSrc) {
+            const img = Array.from((cam.mcHostV43.nativeElement as HTMLElement).querySelectorAll<HTMLImageElement>('img'))
+              .find(i => i.getAttribute('src') === cam.imageSrc);
+            if (img?.complete && img.naturalWidth > 0) {
+              cam.immagineCaricata();
+              cam.mcZonelessCdr.detectChanges();
+              continue;
+            }
+            if (!img) cam.mcZonelessCdr.detectChanges();
+          }
+          if (!cam.mcSlotV47 && cam.mcRetryPendingV47) {
+            WebcamComponent.mcQueueV47.add(cam);
+          }
+        }
+        WebcamComponent.mcDrainV47();
+      },1000) : undefined;
+      pool = { observer, targets, watch };
+      WebcamComponent.mcSharedObserversV57.set(key, pool);
+    }
+    const target = this.mcHostV43.nativeElement;
+    this.mcObserverKeyV57 = key;
+    pool.targets.set(target, this);
+    pool.observer.observe(target);
+  }
+
+  // V58: mount external players only once actually visible or requested.
+  mcActivateEmbedV58(): void {
+    if (!this.mcIsBrowser || this.distrutto || this.mcEmbedReadyV58 ||
+        (this.tipo !== 'youtube' && this.tipo !== 'windy')) return;
+    this.mcEmbedReadyV58 = true;
+    this.mcStopObserverV57();
+    this.mcZonelessCdr.markForCheck();
+  }
 
   // ==========================================
   // RIFERIMENTO AL VIDEO HLS
@@ -209,7 +350,7 @@ export class WebcamComponent
   // ==========================================
 
   ngOnInit(): void {
-    this.preparaComponente();
+    if (!this.mcPreparedV58) this.preparaComponente();
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -218,6 +359,24 @@ export class WebcamComponent
       changes['urlWebcam'] ||
       changes['windyId']
     ) {
+      // Reset only when media inputs change; do not retain the old player
+      // or pending image request when a card is reused for another webcam.
+      this.mcEmbedReadyV58 = false;
+      this.videoAvviato = false;
+      this.distruggiHls();
+      this.safeVideoUrl = null;
+      this.safeWindyHtml = null;
+      this.videoError = '';
+      this.windyError = '';
+      this.annullaTimerImmagine();
+      this.mcReleaseV47();
+      this.mcStopObserverV57();
+      this.mcImageVisibleV43 = false;
+      this.mcRetryPendingV47 = false;
+      this.imageInput = null;
+      this.imageSrc = '';
+      this.imageLoader = true;
+      this.imageOffline = false;
       this.preparaComponente();
     }
   }
@@ -226,24 +385,27 @@ export class WebcamComponent
     if (this.distrutto) {
       return;
     }
+    this.mcPreparedV58 = true;
 
     if (this.tipo === 'immagine') {
       if (!this.mcIsBrowser) {
-        this.imageInput = this.resolveImageInput(this.urlWebcam || '');
-        this.imageSrc = this.imageInput || this.IMAGE_OFFLINE_URL;
-        this.imageOffline = !this.imageInput;
-        this.imageLoader = false;
+        this.imageLoader = true;
         return;
       }
       // ngOnChanges precede ngOnInit: non avviare due volte la stessa foto.
       if (this.imageInput !== this.resolveImageInput(this.urlWebcam || '')) {
-        this.riprovaImmagine();
+        if (this.mcImageVisibleV43) this.riprovaImmagine();
+        else this.mcAttendiFotoV43();
       }
       return;
     }
 
     this.annullaTimerImmagine();
     this.imageInput = null;
+    this.mcRetryPendingV47 = false;
+    this.mcReleaseV47();
+    this.mcStopObserverV57();
+    this.mcImageVisibleV43 = false;
 
     if (
       this.tipo === 'youtube' ||
@@ -251,6 +413,9 @@ export class WebcamComponent
     ) {
       this.prepareVideoUrl();
       this.imageLoader = false;
+      if (this.mcIsBrowser && this.tipo === 'youtube' && this.safeVideoUrl) {
+        this.mcAttendiFotoV43();
+      }
     }
 
     if (this.tipo === 'hls') {
@@ -261,6 +426,9 @@ export class WebcamComponent
     if (this.tipo === 'windy') {
       this.prepareWindy();
       this.imageLoader = false;
+      if (this.mcIsBrowser && this.safeWindyHtml) {
+        this.mcAttendiFotoV43();
+      }
     }
   }
 
@@ -755,6 +923,8 @@ src="https://webcams.windy.com/webcams/public/embed/v2/script/player.js">
 
   ngOnDestroy(): void {
     this.distrutto = true;
+    this.mcReleaseV47();
+    this.mcStopObserverV57();
     this.annullaTimerImmagine();
     this.distruggiHls();
   }
@@ -763,7 +933,7 @@ src="https://webcams.windy.com/webcams/public/embed/v2/script/player.js">
   // APERTURA SITO ORIGINALE
   // ==========================================
 
-  redirect(): void {
+  get fonteHrefV43(): string | null {
     const indirizzo =
       this.tipo === 'windy'
         ? (
@@ -774,20 +944,13 @@ src="https://webcams.windy.com/webcams/public/embed/v2/script/player.js">
         )
         : this.urlSite;
 
-    if (!indirizzo) {
-      return;
-    }
+    if (!indirizzo) return null;
+    return /^https?:\/\//i.test(indirizzo) ? indirizzo : 'https://' + indirizzo;
+  }
 
-    const url =
-      /^https?:\/\//i.test(indirizzo)
-        ? indirizzo
-        : 'https://' + indirizzo;
-
-    window.open(
-      url,
-      '_blank',
-      'noopener,noreferrer'
-    );
+  redirect(): void {
+    const url = this.fonteHrefV43;
+    if (this.mcIsBrowser && url) window.open(url, '_blank', 'noopener,noreferrer');
   }
 
   // ==========================================
@@ -795,6 +958,7 @@ src="https://webcams.windy.com/webcams/public/embed/v2/script/player.js">
   // ==========================================
 
   openModal(url: string): void {
+    if (url && url.startsWith('/assets/php/webcam-thumb-v61.php?') && this.imageInput) url = this.imageInput;
     if (
       !url ||
       this.imageLoader ||
@@ -870,8 +1034,10 @@ src="https://webcams.windy.com/webcams/public/embed/v2/script/player.js">
     this.annullaTimerImmagine();
     this.imageInput = this.resolveImageInput(this.urlWebcam || '');
     this.imageAttempt = 0;
+    this.imageSrc = '';
     this.imageOffline = false;
     this.imageLoader = true;
+    this.mcZonelessCdr.markForCheck();
     this.caricaTentativoImmagine();
   }
 
@@ -916,6 +1082,16 @@ src="https://webcams.windy.com/webcams/public/embed/v2/script/player.js">
   }
 
   private caricaTentativoImmagine(): void {
+    if (!this.mcIsBrowser || this.distrutto || this.tipo !== 'immagine') return;
+    this.annullaTimerImmagine();
+    this.mcReleaseV47();
+    this.mcRetryPendingV47 = true;
+    if (!this.mcImageVisibleV43) return;
+    WebcamComponent.mcQueueV47.add(this);
+    WebcamComponent.mcDrainV47();
+  }
+
+  private mcStartAttemptV47(): void {
     if (!this.mcIsBrowser) { return; }
     this.annullaTimerImmagine();
     if (this.distrutto || this.tipo !== 'immagine') return;
@@ -923,11 +1099,14 @@ src="https://webcams.windy.com/webcams/public/embed/v2/script/player.js">
       this.imageOffline = true;
       this.imageLoader = false;
       this.imageSrc = this.IMAGE_OFFLINE_URL;
+      this.mcReleaseV47();
       this.mcZonelessCdr.markForCheck();
       return;
     }
     const tentativo = ++this.imageAttempt;
-    const url = this.urlTentativoImmagine(this.imageInput, tentativo);
+    // MC_THUMB_V61: first attempt only; existing retry queue preserves original fallback.
+    const original = this.urlTentativoImmagine(this.imageInput, tentativo);
+    const url = (tentativo === 1 ? webcamThumbV61(original) : null) || original;
     // Un nuovo elemento img permette di riprovare anche con URL identico.
     this.imageSrc = '';
     this.mcZonelessCdr.markForCheck();
@@ -939,7 +1118,7 @@ src="https://webcams.windy.com/webcams/public/embed/v2/script/player.js">
         if (tentativo === this.imageAttempt && this.imageLoader) {
           this.caricaTentativoImmagine();
         }
-      }, this.IMAGE_TIMEOUT_MS);
+      }, tentativo === 1 && url !== original ? 8000 : this.IMAGE_TIMEOUT_MS);
     }, tentativo === 1 ? 0 : 1000);
   }
 
@@ -947,13 +1126,16 @@ src="https://webcams.windy.com/webcams/public/embed/v2/script/player.js">
     if (event && (event.target as HTMLImageElement).getAttribute('src') !== this.imageSrc) return;
     if (this.tipo !== 'immagine' || !this.imageSrc || this.imageOffline) return;
     this.annullaTimerImmagine();
+    this.mcReleaseV47();
     this.imageLoader = false;
+    this.mcZonelessCdr.markForCheck();
   }
 
   errorHandler(_timeout: boolean, event?: Event): void {
     if (event && (event.target as HTMLImageElement).getAttribute('src') !== this.imageSrc) return;
     if (this.tipo !== 'immagine' || this.distrutto || this.imageOffline || !this.imageSrc) return;
     this.imageLoader = true;
+    this.mcZonelessCdr.markForCheck();
     this.caricaTentativoImmagine();
   }
 }

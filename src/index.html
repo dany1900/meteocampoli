@@ -67,10 +67,10 @@
 
   <link rel="preload" href="/assets/fonts/fontawesome-webfont-v470.woff2" as="font" type="font/woff2" crossorigin="anonymous">
 
-  <link data-beasties-skip
-    rel="stylesheet"
-    href="/assets/css/font-awesome-v95.css"
-  >
+  <link data-beasties-skip rel="preload" as="style"
+    href="/assets/css/font-awesome-v38.min.css"
+    onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link data-beasties-skip rel="stylesheet" href="/assets/css/font-awesome-v38.min.css"></noscript>
 
   <!-- Google Consent Mode v2: default before Google tags -->
   <script>

@@ -1,3 +1,4 @@
+import {McV56ArchiveTheme} from './v56-archive-theme.component';
 import {MatTabsModule} from '@angular/material/tabs';
 import {RiepilogoComponent} from './riepilogo.component';
 import {NgModule} from '@angular/core';
@@ -14,6 +15,7 @@ import {StoricoStazioneComponent} from '../shared/storico-stazione/storico-stazi
 
 @NgModule({
   imports: [
+    McV56ArchiveTheme,
     RiepilogoRoutingModule,
     MatTabsModule,
     StoricoStazioneComponent,

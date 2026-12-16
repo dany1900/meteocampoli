@@ -65,9 +65,11 @@ export class AppComponent implements OnInit, OnDestroy {
     const target = event.target as Element | null;
     const link = target?.closest?.('app-menu a[href], .mc-station-nav a[href]') as HTMLAnchorElement | null;
     if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) { return; }
-    const url = new URL(link.href, window.location.href);
-    if (url.origin === window.location.origin && !url.hash && this.normalizePath(url.pathname) !== this.lastPath) {
-      this.warmup.hint(url.pathname);
+    // pointerover bubbles from children; only hint when entering the link.
+    const from = (event as MouseEvent).relatedTarget;
+    if (event.type === 'pointerover' && from instanceof Node && link.contains(from)) return;
+    if (link.origin === window.location.origin && !link.hash && this.normalizePath(link.pathname) !== this.lastPath) {
+      this.warmup.hint(link.pathname);
     }
   };
 
@@ -95,9 +97,8 @@ export class AppComponent implements OnInit, OnDestroy {
     if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) { return; }
     const href = link.getAttribute('href');
     if (!href || href.startsWith('#')) { return; }
-    const url = new URL(link.href, window.location.href);
-    if (url.origin === window.location.origin && !url.hash &&
-        /^\/(dati-attuali|riepilogo|stazioni-meteo|previsioni|satellite|webcam|terremoti|info|cumulus-site)(\/|$)/.test(url.pathname)) {
+    if (link.origin === window.location.origin && !link.hash &&
+        /^\/(dati-attuali|riepilogo|stazioni-meteo|previsioni|satellite|webcam|terremoti|info|cumulus-site)(\/|$)/.test(link.pathname)) {
       this.requestUserNavigation('sticker');
     }
   };
@@ -157,7 +158,7 @@ export class AppComponent implements OnInit, OnDestroy {
             this.adsPlacementReady = true;
             this.mcCdr.markForCheck();
           });
-        }, 0);
+        }, 3000);
       });
     });
 
@@ -333,9 +334,13 @@ export class AppComponent implements OnInit, OnDestroy {
     const anchor = document.getElementById('mc-route-start');
     const content = document.getElementById('main-content');
     if (!anchor || !content) { return undefined; }
-    const headings = Array.from(content.querySelectorAll<HTMLElement>('.header-macro-section, h1, .mc-seo-h1'));
-    return headings.find(heading => (anchor.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0 &&
-      heading.getClientRects().length > 0 && !!heading.textContent?.trim());
+    const headings = content.querySelectorAll<HTMLElement>('.header-macro-section, h1, .mc-seo-h1');
+    for (let i = 0; i < headings.length; i++) {
+      const heading = headings[i];
+      if ((anchor.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0 &&
+          !!heading.textContent?.trim() && heading.getClientRects().length > 0) return heading;
+    }
+    return undefined;
   }
 
   private startProgress(): void {

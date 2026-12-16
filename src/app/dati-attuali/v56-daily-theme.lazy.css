@@ -1,0 +1,56 @@
+/* MC_V56_ROUTE_CSS daily */
+
+
+html body .mc-station-live .mc-station-open:focus-visible {outline:2px solid #b5ebff; outline-offset:3px;}
+html body .mc-stations-dashboard .mat-mdc-tab-body-active,
+html body .mc-stations-dashboard .mat-mdc-tab-body-active > .mat-mdc-tab-body-content {overflow:visible !important;}
+
+html body .mc-stations-dashboard .mc-station-frame {overflow:visible !important;height:auto !important;max-height:none !important;}
+
+@media (max-width:600px) {
+
+  html body .mc-station-live .mc-station-altitude {padding:7px 12px;gap:8px;}}
+
+@media (max-width:600px) {
+
+  html body .mc-station-live .mc-station-alt-icon {width:30px;height:30px;}}
+html body .mc-station-live .mc-station-heading {
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:start;
+  gap:12px;
+  padding:10px 8px 12px !important;
+}
+
+html body .mc-station-live .mc-station-title {
+  align-self:center;
+  margin:0 !important;
+  text-align:left !important;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+
+html body .mc-station-live .mc-station-meta {
+  justify-content:flex-end !important;
+  align-self:start;
+  flex-wrap:nowrap;
+  margin:0 !important;
+}
+
+html body .mc-station-live .mc-station-altitude {white-space:nowrap; margin:0 !important;}
+
+@media (max-width:600px) {
+
+  html body .mc-station-live .mc-station-heading {gap:6px; padding:7px 4px 9px !important;}}
+
+@media (max-width:600px) {
+
+  html body .mc-station-live .mc-station-altitude {padding:5px 7px;gap:4px;}}
+
+@media (max-width:600px) {
+
+  html body .mc-station-live .mc-station-alt-icon {width:23px;height:23px;}}
+
+@media (max-width: 1025px) and (orientation: portrait) {
+
+  html body .mc-station-live {--station-title:var(--mc-mobile-title);--station-text:var(--mc-mobile-body);--station-note:var(--mc-mobile-note);}}

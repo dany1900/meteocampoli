@@ -33,7 +33,10 @@
             "assets": [
               "src/assets",
               "src/manifest.webmanifest",
-              "src/web.config.xml"
+              "src/web.config.xml",
+              "src/sitemaps.xml",
+              "src/robots.txt",
+              "src/favicon.ico"
             ],
             "styles": [
               "src/assets/css/bootstrap.css",
@@ -86,6 +89,45 @@
                 "discoverRoutes": false
               },
               "ssr": false
+            },
+            "mc-v41-diagnostics": {
+              "sourceMap": { "scripts": true, "styles": false, "hidden": true, "vendor": false }
+            },
+            "mc-css-global": {
+              "styles": [
+                "src/assets/css/bootstrap-v34.2-trial.css",
+                "src/assets/css/styles.css",
+                "src/assets/css/material-meteocampoli.scss",
+                "src/assets/css/slider-carousel.css",
+                "src/assets/css/media-query.css",
+                "src/assets/css/meteo-theme.css"
+              ],
+              "outputPath": {
+                "base": "dist/meteocampoli-css-global",
+                "browser": "browser"
+              }
+            },
+            "mc-css-trial": {
+              "styles": [
+                "src/assets/css/bootstrap-v34.2-trial.css",
+                "src/assets/css/styles.css",
+                "src/assets/css/material-meteocampoli.scss",
+                "src/assets/css/slider-carousel.css",
+                "src/assets/css/media-query.css",
+                "src/assets/css/meteo-theme.css"
+              ],
+              "optimization": {
+                "scripts": true,
+                "styles": {
+                  "minify": true,
+                  "inlineCritical": false
+                },
+                "fonts": true
+              },
+              "outputPath": {
+                "base": "dist/meteocampoli-css-trial",
+                "browser": "browser"
+              }
             }
           },
           "defaultConfiguration": "production"

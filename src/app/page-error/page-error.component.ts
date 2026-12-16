@@ -1,3 +1,4 @@
+import { RouterLink } from '@angular/router';
 
 import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {SEOService} from '../service/seoservice.service';
@@ -7,7 +8,8 @@ import {SEOService} from '../service/seoservice.service';
     templateUrl: './page-error.component.html',
     styleUrls: ['./page-error.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    standalone: true,
+    imports: [RouterLink]
 })
 export class PageErrorComponent implements OnInit {
 

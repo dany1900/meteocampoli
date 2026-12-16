@@ -1,3 +1,4 @@
+import { WEBCAM_V11_MOLISE } from '../../webcam-v11.data';
 
 import { WebcamDashboardComponent } from '../../../shared/webcam-dashboard/webcam-dashboard.component';
 import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
@@ -20,7 +21,66 @@ export class WebcamMoliseComponent implements OnInit {
   ogUrl: string;
   ogImage: string;
 
-  readonly webcam = [
+  readonly webcam = archivioAggregabile();
+
+  constructor(
+    private seo: SEOService,
+    protected router: Router,
+    public utilityService: UtiliyService
+  ) {
+
+    this.title = 'WebCam Molise Montagna - Meteo Campoli';
+
+    this.description =
+      'Tutte le webcam del Molise ordinate per località e altitudine. ' +
+      'Focus sull\'Appennino molisano, Campitello Matese, Capracotta ' +
+      'e Alto Molise, con immagini e timelapse delle migliori fonti.';
+
+    this.keywords =
+      'webcam molise, webcam molise meteo campoli, ' +
+      'webcam molise montagna, webcam appennino, ' +
+      'webcam campitello matese, webcam capracotta, ' +
+      'webcam isernia, webcam campobasso, ' +
+      'webcam alto molise, web cam centro italia montagna';
+
+    this.ogUrl =
+      'www.meteocampoli.altervista.org/webcam/montagna/molise';
+
+    this.ogImage = '';
+
+    this.seo.updateMetaInfo(
+      this.title,
+      this.description,
+      this.keywords,
+      this.ogUrl,
+      this.ogImage
+    );
+
+    this.seo.cleanCanonicalUrl();
+    this.seo.setCanonicalURL();
+  }
+
+  ngOnInit(): void {
+
+    // Webcam disponibile esclusivamente tramite HTTP.
+    // Evita il blocco mixed content sulle pagine HTTPS.
+
+    if (!this.utilityService.isHttps()) {
+      this.webcam.push({
+        id: 'molise-pietrabbondante',
+        luogo: 'PIETRABBONDANTE (IS)',
+        quota: 1027,
+        fonte: 'www.meteoinmolise.com',
+        immagine: 'http://195.32.24.180:1024/mjpg/video.mjpg'
+      });
+    }
+  }
+}
+
+// MC_ARCHIVIO_COMPLESSIVO_V33 - unica fonte dati, usata anche dalle viste aggregate.
+export function archivioAggregabile() {
+  return [
+    ...WEBCAM_V11_MOLISE,
 
     // ========================================
     // PROVINCIA DI ISERNIA
@@ -357,57 +417,4 @@ export class WebcamMoliseComponent implements OnInit {
     */
 
   ];
-
-  constructor(
-    private seo: SEOService,
-    protected router: Router,
-    public utilityService: UtiliyService
-  ) {
-
-    this.title = 'WebCam Molise Montagna - Meteo Campoli';
-
-    this.description =
-      'Tutte le webcam del Molise ordinate per località e altitudine. ' +
-      'Focus sull\'Appennino molisano, Campitello Matese, Capracotta ' +
-      'e Alto Molise, con immagini e timelapse delle migliori fonti.';
-
-    this.keywords =
-      'webcam molise, webcam molise meteo campoli, ' +
-      'webcam molise montagna, webcam appennino, ' +
-      'webcam campitello matese, webcam capracotta, ' +
-      'webcam isernia, webcam campobasso, ' +
-      'webcam alto molise, web cam centro italia montagna';
-
-    this.ogUrl =
-      'www.meteocampoli.altervista.org/webcam/montagna/molise';
-
-    this.ogImage = '';
-
-    this.seo.updateMetaInfo(
-      this.title,
-      this.description,
-      this.keywords,
-      this.ogUrl,
-      this.ogImage
-    );
-
-    this.seo.cleanCanonicalUrl();
-    this.seo.setCanonicalURL();
-  }
-
-  ngOnInit(): void {
-
-    // Webcam disponibile esclusivamente tramite HTTP.
-    // Evita il blocco mixed content sulle pagine HTTPS.
-
-    if (!this.utilityService.isHttps()) {
-      this.webcam.push({
-        id: 'molise-pietrabbondante',
-        luogo: 'PIETRABBONDANTE (IS)',
-        quota: 1027,
-        fonte: 'www.meteoinmolise.com',
-        immagine: 'http://195.32.24.180:1024/mjpg/video.mjpg'
-      });
-    }
-  }
 }

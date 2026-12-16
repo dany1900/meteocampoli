@@ -988,3 +988,30 @@
     padding: 7px;
   }
 }
+
+
+/* Fix 25: double buffer, no transition and no blank frame during the swap. */
+:host .mc-forecast-hud .mc-frame-buffer {
+  position: relative; width: 100%; margin: 0 auto; overflow: hidden;
+}
+:host .mc-forecast-hud .mc-frame-buffer > img.previsioni-no-heigth {
+  position: absolute; inset: 0; visibility: hidden; pointer-events: none;
+  animation: none !important; transition: none !important;
+}
+:host .mc-forecast-hud .mc-frame-buffer > img.mc-frame-first {
+  position: relative; inset: auto; aspect-ratio: 4 / 3;
+}
+:host .mc-forecast-hud .mc-frame-buffer > img.mc-frame-visible {
+  position: relative; inset: auto; visibility: visible; pointer-events: auto;
+}
+
+/* MC V42: external forecasts remain available on demand. */
+.mc-fc-v42-load { display:block; min-height:44px; margin:16px auto; padding:12px 20px; font:inherit; font-weight:700; color:#e7f8ff; background:#123b57; border:1px solid #82c9ea; border-radius:12px; cursor:pointer; }
+.mc-fc-v42-load:focus-visible { outline:3px solid #8ce8ff; outline-offset:3px; }
+.mc-fc-embed:has(.mc-fc-v42-load) { height:auto !important; min-height:0 !important; overflow:visible !important; }
+
+/* MC_V60_WIDGET: reserve proportional iframe space while waiting for scroll. */
+.mc-fc-v60-scroll { width:100%; min-height:44px; border:1px solid #6bb5d0; color:#d5f3ff; background:#12384b; border-radius:6px; font:inherit; }
+.mc-fc-embed-ilmeteo:has(.mc-fc-v60-scroll) { aspect-ratio:750 / 590; }
+.mc-fc-embed-3b:has(.mc-fc-v60-scroll) { aspect-ratio:1030 / 561; }
+.mc-fc-embed-giuliacci:has(.mc-fc-v60-scroll) { aspect-ratio:1030 / 538; }

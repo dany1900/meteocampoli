@@ -27,7 +27,7 @@
                   src="https://www.rainews.it/tlvd/images/nazionale/16_9_page-101.png"
                   alt="Televideo Rai: pagina 101, notizie Ultim'ora"
                   title="Ultim'ora Televideo Rai, pagina 101"
-                  width="644" height="400" loading="eager" fetchpriority="auto" decoding="async">
+                  width="644" height="400" loading="eager" fetchpriority="high" decoding="async">
               </div>
               <div class="mc-teletext__card-footer">
                 <span>Fonte: Rai Televideo</span>
@@ -53,7 +53,7 @@
                   src="https://www.rainews.it/tlvd/images/nazionale/16_9_page-103.png"
                   alt="Televideo Rai: pagina 103, Prima pagina"
                   title="Prima pagina Televideo Rai, pagina 103"
-                  width="644" height="400" loading="lazy" decoding="async">
+                  width="644" height="400" loading="lazy" fetchpriority="low" decoding="async">
               </div>
               <div class="mc-teletext__card-footer">
                 <span>Fonte: Rai Televideo</span>
@@ -67,7 +67,7 @@
           </div>
         </section>
 
-        <app-sticker-ecowitt id="mc-sticker-start" ngSkipHydration></app-sticker-ecowitt>
+        <app-sticker-ecowitt-lazy id="mc-sticker-start" ngSkipHydration></app-sticker-ecowitt-lazy>
 
         @if (isMobile) {
           <publicita [enabled]="adsPlacementReady"></publicita>

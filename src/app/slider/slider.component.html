@@ -14,7 +14,7 @@
             [attr.aria-hidden]="i === activeIndex ? null : 'true'">
             <img [attr.sizes]="imageSizes" [attr.srcset]="slide.srcset || null" [src]="slide.src" class="img-slider" [alt]="slide.alt"
               [attr.width]="slide.width" [attr.height]="slide.height"
-              [attr.fetchpriority]="i === 0 ? 'high' : null" [attr.decoding]="i === 0 ? null : 'async'">
+              [attr.fetchpriority]="i === 0 && i === activeIndex ? 'high' : 'low'" loading="eager" [attr.decoding]="i === 0 ? 'auto' : 'async'">
             <div class="mc-slide-shade" aria-hidden="true"></div>
             <div class="mc-slide-caption">
               <span class="mc-slide-kicker"><span class="mc-status-dot" aria-hidden="true"></span>{{ slide.kicker }}</span>
@@ -25,7 +25,7 @@
       }
       <div class="mc-slider-toolbar" role="group" aria-label="Controlli della rotazione">
         <span class="mc-slider-auto" [class.is-paused]="paused">{{ paused ? 'STOP' : 'AUTO' }}</span>
-        <button type="button" class="mc-slider-pause" [attr.aria-label]="paused ? 'Riprendi rotazione' : 'Sospendi rotazione'" (click)="togglePause()">
+        <button type="button" class="mc-slider-pause" [attr.aria-label]="paused ? 'PLAY – Riprendi rotazione' : 'PAUSA – Sospendi rotazione'" (click)="togglePause()">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             @if (paused) {
               <path d="M7 4L21 12L7 20Z" class="mc-play-symbol"/>

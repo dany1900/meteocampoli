@@ -51,7 +51,7 @@ export class NavigationWarmupService {
 
   /** A single small shell, well after initial render; never preload all modules. */
   scheduleIdle(): void {
-    if (!this.browser || this.idleTimer) { return; }
+    if (!this.browser || this.idleTimer || window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(max-width: 1025px) and (orientation: portrait)").matches) { return; }
     this.zone.runOutsideAngular(() => {
       this.idleTimer = window.setTimeout(() => {
         this.idleTimer = 0;
@@ -60,7 +60,7 @@ export class NavigationWarmupService {
         } else {
           this.warm('/stazioni-meteo/generale', true);
         }
-      }, 9000);
+      }, 20000);
     });
   }
 

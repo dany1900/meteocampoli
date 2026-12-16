@@ -1,6 +1,7 @@
+import { historyPalette, HISTORY_LEGENDS, HistoryPeriod } from './storico-palette';
 import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule, isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
-import { Component, EventEmitter, Input, Output, OnChanges, SimpleChanges, AfterViewInit, AfterViewChecked, OnDestroy, ElementRef, NgZone } from '@angular/core';
+import { Component, EventEmitter, Input, Output, OnChanges, SimpleChanges, AfterViewInit, OnDestroy, ElementRef, NgZone } from '@angular/core';
 @Component({
     selector: 'app-storico-stazione',
     imports: [CommonModule],
@@ -8,7 +9,7 @@ import { Component, EventEmitter, Input, Output, OnChanges, SimpleChanges, After
     changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./storico-stazione.component.css']
 })
-export class StoricoStazioneComponent implements OnChanges, AfterViewInit, AfterViewChecked, OnDestroy {
+export class StoricoStazioneComponent implements OnChanges, AfterViewInit, OnDestroy {
   private readonly mcIsBrowser = mcIsPlatformBrowser(mcInject(MC_PLATFORM_ID));
 
   @Input()
@@ -76,7 +77,7 @@ export class StoricoStazioneComponent implements OnChanges, AfterViewInit, After
   righe: any[] = [];
   righeAnnuali: any[] = [];
   riepilogo: any = null;
-  ngOnChanges(changes: SimpleChanges): void { this.aggiornaRighe(); }
+  ngOnChanges(changes: SimpleChanges): void { this.aggiornaRighe(); this.scheduleFit(); }
   get anni(): number[] { const end = new Date().getFullYear(); return Array.from({ length: Math.max(0, end - this.annoInizio + 1) }, (_, i) => end - i); }
   get titoloMese(): string { return this.mesi[Number(this.mese) - 1] + ' ' + this.anno; }
   get oggi(): Date { return new Date(); }
@@ -105,10 +106,24 @@ export class StoricoStazioneComponent implements OnChanges, AfterViewInit, After
     const a = this.format(r[c + 'Min'], c === 'pressione' ? 1 : 0), b = this.format(r[c + 'Max'], c === 'pressione' ? 1 : 0);
     return a === '—' && b === '—' ? '—' : a + ' – ' + b;
   } return this.format(this.valoreRaw(r, c), 1); }
-  colore(r: any, c: string): string { const n = this.numero(this.valoreRaw(r, c)); if (n === null)
-    return 'muted'; if (c.indexOf('temp') === 0) {
-    return n < 0 ? 'ice' : n < 10 ? 'cool' : n < 20 ? 'mild' : n < 30 ? 'warm' : 'hot';
-  } return c === 'pioggia' || c === 'pioggiaGiornalieraMax' ? 'rain' : c === 'vento' ? 'wind' : c === 'pressione' ? 'pressure' : c === 'umidita' ? 'humidity' : 'plain'; }
+  readonly legende = HISTORY_LEGENDS;
+  private paletteCache = new Map<string, string>();
+
+  colore(r: any, c: string, periodo: HistoryPeriod = 'day'): string {
+    let n = this.numero(this.valoreRaw(r, c));
+    if (c === 'pressione' || c === 'umidita') {
+      const min = this.numero(r?.[c + 'Min']);
+      const max = this.numero(r?.[c + 'Max']);
+      n = min === null ? max : max === null ? min : (min + max) / 2;
+    }
+    const key = `${c}|${periodo}|${n}`;
+    const cached = this.paletteCache.get(key);
+    if (cached !== undefined) return cached;
+    const style = historyPalette(c, n, periodo);
+    if (this.paletteCache.size >= 4096) this.paletteCache.clear();
+    this.paletteCache.set(key, style);
+    return style;
+  }
   ordina(c: string, annual = false): void { if (annual) {
     this.annualAsc = this.annualSortKey === c ? !this.annualAsc : true;
     this.annualSortKey = c;
@@ -116,20 +131,25 @@ export class StoricoStazioneComponent implements OnChanges, AfterViewInit, After
   else {
     this.asc = this.sortKey === c ? !this.asc : true;
     this.sortKey = c;
-  } this.aggiornaRighe(); }
+  } this.aggiornaRighe(); this.scheduleFit(); }
   private sorted(rows: any[], c: string, asc: boolean): any[] { return rows.slice().sort((a, b) => { const x = this.numero(c === 'anno' ? String(a.anno).replace(/\*+$/, '') : this.valoreRaw(a, c)), y = this.numero(c === 'anno' ? String(b.anno).replace(/\*+$/, '') : this.valoreRaw(b, c)); if (x === null)
     return y === null ? 0 : 1; if (y === null)
     return -1; return (x - y) * (asc ? 1 : -1); }); }
   private aggiornaRighe(): void { const rows = this.giornalieri || []; this.riepilogo = rows.find(r => String(r.giorno).toLowerCase() === 'mensile') || null; this.righe = this.sorted(rows.filter(r => r !== this.riepilogo), this.sortKey, this.asc); this.righeAnnuali = this.sorted(this.annuali || [], this.annualSortKey, this.annualAsc); }
   get cards(): string[] { return ['tempMin', 'tempMax', 'tempMedia', 'pioggia', 'vento'].filter(c => this.colonne.includes(c)); }
 
-  // Adatta il testo alla cella reale dopo rendering, cambio mese e resize.
+  // Adatta una volta per colonna, non durante lo scroll o ogni change detection.
   private fitFrame: number | null = null;
   private fitObserver: ResizeObserver | null = null;
   private fitReady = false;
   private fitDestroyed = false;
-  private fitCache = new WeakMap<HTMLElement, string>();
-  private readonly onFitResize = () => this.scheduleFit();
+  private fitWidthKey = '';
+  private readonly onFitResize = () => {
+    const key = `${this.host.nativeElement.clientWidth}|${window.innerWidth}|${window.matchMedia('(max-width: 1100px)').matches}|${window.matchMedia('(orientation: portrait)').matches}`;
+    if (key === this.fitWidthKey) return;
+    this.fitWidthKey = key;
+    this.scheduleFit();
+  };
 
   constructor(private host: ElementRef<HTMLElement>, private zone: NgZone) {}
 
@@ -142,17 +162,9 @@ export class StoricoStazioneComponent implements OnChanges, AfterViewInit, After
         this.fitObserver = new ResizeObserver(this.onFitResize);
         this.fitObserver.observe(this.host.nativeElement);
       }
-      if (document.fonts) {
-        document.fonts.ready.then(() => {
-          this.fitCache = new WeakMap<HTMLElement, string>();
-          this.scheduleFit();
-        });
-      }
+      if (document.fonts) document.fonts.ready.then(() => this.scheduleFit());
+      this.onFitResize();
     });
-    this.scheduleFit();
-  }
-
-  ngAfterViewChecked(): void {
     this.scheduleFit();
   }
 
@@ -176,41 +188,39 @@ export class StoricoStazioneComponent implements OnChanges, AfterViewInit, After
   }
 
   private fitCells(): void {
-    const mobile = window.matchMedia('(max-width: 1100px)').matches;
-    const elements = this.host.nativeElement.querySelectorAll<HTMLElement>('td .fit-text');
-    elements.forEach(el => {
-      const cell = el.closest('td');
-      if (!cell || !cell.clientWidth) return;
-      const pressure = cell.getAttribute('data-col') === 'pressione';
-      if (pressure && !mobile) {
-        el.style.removeProperty('--fit-font');
-        this.fitCache.delete(el);
-        return;
+    const tables = this.host.nativeElement.querySelectorAll<HTMLTableElement>('.table-wrap table');
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    tables.forEach(table => {
+      // Footer separato: la scritta MENSILE non rimpicciolisce i giorni.
+      for (const section of ['tbody', 'tfoot']) {
+        const groups = new Map<string, { elements: HTMLElement[]; size: number }>();
+        table.querySelectorAll<HTMLElement>(`${section} td .fit-text`).forEach(el => {
+          const cell = el.closest('td');
+          const col = cell?.getAttribute('data-col');
+          if (!cell || !col || !cell.clientWidth) return;
+          const style = window.getComputedStyle(cell);
+          const available = cell.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 3;
+          if (available <= 0) return;
+          const max = parseFloat(style.fontSize);
+          if (!Number.isFinite(max) || max <= 0) return;
+          ctx.font = `${style.fontWeight} ${max}px ${style.fontFamily}`;
+          const text = el.textContent?.trim().replace(/\s+/g, ' ') || '—';
+          const measured = ctx.measureText(text).width;
+          const size = Math.floor(Math.min(max, measured > 0 ? max * available / measured : max) * 10) / 10;
+          const group = groups.get(col) || { elements: [], size: max };
+          group.elements.push(el);
+          group.size = Math.min(group.size, Math.max(1, size));
+          groups.set(col, group);
+        });
+        groups.forEach(group => {
+          const size = `${group.size}px`;
+          group.elements.forEach(el => {
+            if (el.style.getPropertyValue('--fit-font') !== size) el.style.setProperty('--fit-font', size);
+          });
+        });
       }
-      const style = window.getComputedStyle(cell);
-      const available = cell.clientWidth - parseFloat(style.paddingLeft)
-        - parseFloat(style.paddingRight) - 2;
-      if (available <= 0) return;
-      const max = pressure
-        ? (parseFloat(style.getPropertyValue('--font-pressione-max-mobile')) || 36)
-        : parseFloat(style.fontSize);
-      if (!Number.isFinite(max) || max <= 0) return;
-      const key = `${available}|${max}|${el.textContent}|${style.fontFamily}|${style.fontWeight}`;
-      if (this.fitCache.get(el) === key) return;
-      const setSize = (px: number) => el.style.setProperty('--fit-font', `${px}px`);
-      setSize(max);
-      if (el.getBoundingClientRect().width > available) {
-        let low = 0.5;
-        let high = max;
-        for (let i = 0; i < 10; i++) {
-          const mid = (low + high) / 2;
-          setSize(mid);
-          if (el.getBoundingClientRect().width <= available) low = mid;
-          else high = mid;
-        }
-        setSize(Math.floor(low * 10) / 10);
-      }
-      this.fitCache.set(el, key);
     });
   }
 }

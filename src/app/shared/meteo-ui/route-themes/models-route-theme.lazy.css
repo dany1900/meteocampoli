@@ -1,3 +1,11 @@
+/* MC_V56_ROUTE_CSS models */
+
+
+html body .mc-models-dashboard * {box-sizing:border-box;}
+@media (max-width:1025px) and (orientation:portrait) {
+ html body .mc-models-dashboard {padding:5px !important;}}
+@media (max-width:600px) {
+ html body .mc-models-dashboard {padding:4px !important;}}
 
 
 html body .mc-models-types *,

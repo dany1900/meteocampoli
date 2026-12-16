@@ -35,3 +35,14 @@
     min-height: 280px;
   }
 }
+
+/* MC_V60_AD_RESERVE: reserve space for responsive ads without clipping. */
+@media (max-width: 1025px), (orientation: portrait) {
+  .advertising-container { min-height: 280px; }
+}
+
+/* MC_V61_AD_STABILITY: reserve a stable minimum, without clipping responsive ads. */
+.advertising-container { min-height: 300px; }
+@media (max-width: 1025px), (orientation: portrait) {
+  .advertising-container { min-height: 336px; }
+}

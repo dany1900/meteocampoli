@@ -1,3 +1,4 @@
+import { ProfiloAtmosfericoService, RispostaOpenMeteo, LivelloQuota, PRESSIONI_PROFILO, URL_PROFILO, parametriProfilo, trovaOraCorrente, livelliProfilo, statisticheProfilo } from '../../service/profilo-atmosferico.service';
 import { inject as mcZonelessInject, ChangeDetectorRef as McZonelessCdr } from '@angular/core';
 import { inject as mcPeriodicInject, NgZone as McPeriodicZone } from '@angular/core';
 import { mcPeriodicTimer } from '../../service/meteo-periodic';
@@ -15,30 +16,6 @@ interface LocalitaQuota {
   nome: string;
   latitudine: number;
   longitudine: number;
-}
-
-interface DatiOrariQuota {
-  time: string[];
-  [campo: string]: any;
-}
-
-interface RispostaOpenMeteo {
-  latitude?: number;
-  longitude?: number;
-  elevation?: number;
-  hourly?: DatiOrariQuota;
-  error?: boolean;
-  reason?: string;
-}
-
-interface LivelloQuota {
-  pressione: number;
-  quota: number | null;
-  temperatura: number | null;
-  rugiada: number | null;
-  umidita: number | null;
-  vento: number | null;
-  direzione: number | null;
 }
 
 interface OraDisponibile {
@@ -134,6 +111,9 @@ interface LancioOsservato {
     templateUrl: './radio-sondaggi.component.html',
     styleUrls: ['./radio-sondaggi.component.css'],
     styles: [`
+    details > summary { min-height: 44px; padding-block: 10px; box-sizing: border-box; cursor: pointer; }
+    details > summary:focus-visible { outline: 2px solid #ffce00; outline-offset: 2px; }
+
     .rs-unified { margin: 12px 0 22px; padding: 14px; border: 1px solid #65cdeb; border-radius: 9px; background: #12394f; color: #e3faff; }
     .rs-unified h2 { margin: 0 0 12px; text-align: center; }
     .rs-unified-grid { display:grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap:8px; margin:12px 0; }
@@ -151,6 +131,7 @@ interface LancioOsservato {
     standalone: false
 })
 export class RadioSondaggiComponent implements OnInit, OnDestroy {
+  private readonly profiloAtmosferico = mcZonelessInject(ProfiloAtmosfericoService);
   private readonly mcZonelessCdr = mcZonelessInject(McZonelessCdr);
 
   private readonly mcPeriodicZone = mcPeriodicInject(McPeriodicZone);
@@ -210,8 +191,7 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
   ogUrl: string;
   ogImage = '';
 
-  readonly apiUrl =
-    'https://api.open-meteo.com/v1/forecast';
+  readonly apiUrl = URL_PROFILO;
 
   readonly urlDocumentazione =
     'https://open-meteo.com/en/docs';
@@ -242,11 +222,7 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
     { nome: 'Venezia (Veneto)', latitudine: 45.4408, longitudine: 12.3155 }
   ];
 
-  readonly pressioni = [
-    1000, 975, 950, 925, 900, 850,
-    800, 700, 600, 500, 400, 300,
-    250, 200, 150, 100
-  ];
+  readonly pressioni = PRESSIONI_PROFILO;
 
   localitaSelezionata = 0;
 
@@ -700,34 +676,10 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
     this.caricamento = true;
     this.errore = '';
 
-    const campi: string[] = [];
-
-    this.pressioni.forEach(pressione => {
-      campi.push('temperature_' + pressione + 'hPa');
-      campi.push('dew_point_' + pressione + 'hPa');
-      campi.push('relative_humidity_' + pressione + 'hPa');
-      campi.push('wind_speed_' + pressione + 'hPa');
-      campi.push('wind_direction_' + pressione + 'hPa');
-      campi.push('geopotential_height_' + pressione + 'hPa');
-    });
-
-    const params = new HttpParams()
-      .set('latitude', String(luogo.latitudine))
-      .set('longitude', String(luogo.longitudine))
-      .set('hourly', campi.join(','))
-      .set('timezone', 'Europe/Rome')
-      .set('temperature_unit', 'celsius')
-      .set('wind_speed_unit', 'kmh')
-      .set('past_hours', '12')
-      .set('forecast_hours', '72');
-
-    this.urlRichiesta =
-      this.apiUrl + '?' + params.toString();
-
-    this.http.get<RispostaOpenMeteo>(
-      this.apiUrl,
-      { params: params }
-    ).pipe(timeout(25000), takeUntil(this.distruzione$)).subscribe({
+    const params = parametriProfilo(luogo.latitudine, luogo.longitudine);
+    this.urlRichiesta = this.apiUrl + '?' + params.toString();
+    this.profiloAtmosferico.carica(luogo.latitudine, luogo.longitudine)
+      .pipe(takeUntil(this.distruzione$)).subscribe({
       next: risposta => {
         this.mcZonelessCdr.markForCheck();
         if (idRichiesta !== this.numeroRichiesta) {
@@ -753,7 +705,7 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
         // Se stavamo consultando un orario specifico,
         // lo manteniamo dopo l'aggiornamento.
         const vecchiaData =
-          this.oraSelezionata?.data || '';
+          this.indiceOraSelezionata === this.indiceOraCorrente ? '' : (this.oraSelezionata?.data || '');
 
         this.risposta = risposta;
 
@@ -765,7 +717,7 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
           }));
 
         this.indiceOraCorrente =
-          this.trovaOraCorrente(
+          trovaOraCorrente(
             risposta.hourly.time
           );
 
@@ -780,7 +732,7 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
             : this.indiceOraCorrente;
 
         this.ultimoAggiornamento =
-          new Date().toLocaleString('it-IT', { timeZone: 'Europe/Rome' });
+          new Date(this.profiloAtmosferico.acquisito(luogo.latitudine, luogo.longitudine) ?? Date.now()).toLocaleString('it-IT', { timeZone: 'Europe/Rome' });
 
         this.aggiornaLivelli();
       },
@@ -818,47 +770,6 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
     this.puntiRugiada = '';
   }
 
-  private trovaOraCorrente(
-    date: string[]
-  ): number {
-    const adesso = new Date();
-
-    const formato = new Intl.DateTimeFormat(
-      'sv-SE',
-      {
-        timeZone: 'Europe/Rome',
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit',
-        hour: '2-digit',
-        hourCycle: 'h23'
-      }
-    );
-
-    const parti = formato.formatToParts(adesso);
-
-    const leggi = (tipo: string): string =>
-      parti.find(p => p.type === tipo)?.value || '';
-
-    const adessoLocale =
-      leggi('year') + '-' +
-      leggi('month') + '-' +
-      leggi('day') + 'T' +
-      leggi('hour') + ':00';
-
-    let migliore = 0;
-
-    for (let i = 0; i < date.length; i++) {
-      if (date[i] <= adessoLocale) {
-        migliore = i;
-      } else {
-        break;
-      }
-    }
-
-    return migliore;
-  }
-
   private formattaDataOra(data: string): string {
     const parti = data.split('T');
     const dataParti = parti[0].split('-');
@@ -871,29 +782,6 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
     );
   }
 
-  private valore(
-    campo: string,
-    indice: number
-  ): number | null {
-    const valori =
-      this.risposta?.hourly?.[campo];
-
-    if (!Array.isArray(valori)) {
-      return null;
-    }
-
-    const valore = valori[indice];
-
-    if (
-      typeof valore !== 'number' ||
-      !Number.isFinite(valore)
-    ) {
-      return null;
-    }
-
-    return valore;
-  }
-
   private aggiornaLivelli(): void {
     if (
       !this.risposta?.hourly ||
@@ -904,98 +792,17 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
 
     const indice = this.indiceOraSelezionata;
 
-    this.livelli = this.pressioni.map(pressione => {
-      const suffisso = pressione + 'hPa';
-
-      return {
-        pressione: pressione,
-        quota: this.valore(
-          'geopotential_height_' + suffisso,
-          indice
-        ),
-        temperatura: this.valore(
-          'temperature_' + suffisso,
-          indice
-        ),
-        rugiada: this.valore(
-          'dew_point_' + suffisso,
-          indice
-        ),
-        umidita: this.valore(
-          'relative_humidity_' + suffisso,
-          indice
-        ),
-        vento: this.valore(
-          'wind_speed_' + suffisso,
-          indice
-        ),
-        direzione: this.valore(
-          'wind_direction_' + suffisso,
-          indice
-        )
-      };
-    });
+    this.livelli = livelliProfilo(this.risposta, indice);
 
     this.calcolaStatistiche();
     this.calcolaGrafico();
   }
 
   private calcolaStatistiche(): void {
-    const validi = this.livelli
-      .filter(
-        l =>
-          l.quota !== null &&
-          l.temperatura !== null
-      )
-      .sort(
-        (a, b) => (a.quota as number) -
-          (b.quota as number)
-      );
-
-    this.zeroTermico = null;
-    this.temperaturaMinima = null;
-    this.temperaturaMassima = null;
-
-    if (!validi.length) {
-      return;
-    }
-
-    const temperature = validi.map(
-      l => l.temperatura as number
-    );
-
-    this.temperaturaMinima =
-      Math.min(...temperature);
-
-    this.temperaturaMassima =
-      Math.max(...temperature);
-
-    // Primo passaggio da temperatura positiva
-    // a temperatura nulla o negativa.
-    // Non viene estrapolato sotto il livello
-    // di pressione più basso disponibile.
-    for (let i = 0; i < validi.length - 1; i++) {
-      const a = validi[i];
-      const b = validi[i + 1];
-
-      const ta = a.temperatura as number;
-      const tb = b.temperatura as number;
-      const za = a.quota as number;
-      const zb = b.quota as number;
-
-      if (ta === 0) {
-        this.zeroTermico = za;
-        break;
-      }
-
-      if (ta > 0 && tb <= 0) {
-        const frazione = ta / (ta - tb);
-
-        this.zeroTermico =
-          za + (zb - za) * frazione;
-        break;
-      }
-    }
+    const statistiche = statisticheProfilo(this.livelli);
+    this.zeroTermico = statistiche.zeroTermico;
+    this.temperaturaMinima = statistiche.temperaturaMinima;
+    this.temperaturaMassima = statistiche.temperaturaMassima;
   }
 
   private puntoX(temperatura: number): number {
@@ -1190,9 +997,19 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
     this.risoluzioneTabella = risoluzione;
   }
 
+  private mcV44RowsRef: RispostaProfiloSonda | null | undefined;
+  private mcV44RowsResolution = 0;
+  private mcV44Rows: PuntoProfiloSonda[] = [];
+
   get profiloTabella(): PuntoProfiloSonda[] {
-    const punti = this.profiloSonda?.profilo || [];
-    return this.risoluzioneTabella === 50 ? punti : punti.filter(p => p.visibile !== false);
+    if (this.mcV44RowsRef !== this.profiloSonda ||
+        this.mcV44RowsResolution !== this.risoluzioneTabella) {
+      this.mcV44RowsRef = this.profiloSonda;
+      this.mcV44RowsResolution = this.risoluzioneTabella;
+      const punti = this.profiloSonda?.profilo || [];
+      this.mcV44Rows = this.risoluzioneTabella === 50 ? punti : punti.filter(p => p.visibile !== false);
+    }
+    return this.mcV44Rows;
   }
 
   private righeRifProfilo: RispostaProfiloSonda | null = null;

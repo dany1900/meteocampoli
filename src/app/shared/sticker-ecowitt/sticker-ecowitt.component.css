@@ -18,7 +18,7 @@
    1. DIMENSIONI BASE DESKTOP / TABLET
    ===================================================== */
 
-.se-name { font-size: 4cqw; }
+.se-name { font-size: 3.89cqw; }
 .se-alt-value { font-size: 4cqw; }
 .se-alt-unit { font-size: 2.5cqw; }
 .se-alt-icon { width: 4cqw; height: 4cqw; }
@@ -1455,3 +1455,21 @@ a.se-card.se-card-link:focus-visible {
   .se-card .se-update { padding: .35cqw .45cqw !important; }
 }
 
+
+.se-card .se-rs-compact .se-rs-label {font-size:3.05cqw!important;letter-spacing:-.06cqw;}
+.se-card .se-rs-compact .se-rs-date {font-size:3.1cqw!important;}
+.se-card .se-rs-compact .se-rs-values {grid-template-columns:1.48fr 1fr .94fr;}
+.se-card .se-rs-compact .se-rs-cell {gap:.18cqw;}
+.se-card .se-rs-compact .se-rs-key,.se-card .se-rs-compact .se-rs-height {font-size:3.05cqw!important;}
+.se-card .se-rs-compact .se-rs-key-zero-t {font-size:2.8cqw!important;}
+.se-card .se-rs-compact .se-rs-cell strong {font-size:3.9cqw!important;}
+
+/* MC23B: stessi due blocchi orizzontali, senza nuove card. */
+.se-card .se-rs-compact .se-rs-values {grid-template-columns:minmax(0,1.48fr) minmax(0,1fr) minmax(0,.94fr);}
+.se-card .se-rs-compact .se-rs-cell {flex-direction:row;}
+.se-card .se-rs-compact .se-rs-label {font-size:3.1cqw!important;}
+.se-card .se-rs-compact .se-rs-date {font-size:3.0cqw!important;}
+@container (max-width:230px) {
+ .se-card .se-rs-compact .se-rs-label {font-size:2.8cqw!important;}
+ .se-card .se-rs-compact .se-rs-date {font-size:2.8cqw!important;}
+}

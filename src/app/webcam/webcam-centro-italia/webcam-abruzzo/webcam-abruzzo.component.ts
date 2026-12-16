@@ -1,3 +1,5 @@
+import { WEBCAM_V11_ABRUZZO } from '../../webcam-v11.data';
+import { WEBCAM_V10_ABRUZZO } from '../../webcam-v10.data';
 
 import { WebcamDashboardComponent } from '../../../shared/webcam-dashboard/webcam-dashboard.component';
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
@@ -31,14 +33,40 @@ export class WebcamAbruzzoComponent implements OnInit {
     { codice: 'PE', nome: 'Pescara' }
   ];
 
-  readonly archivio: WebcamDashboardItem[] = [
-    {
-      "id": "abruzzo-aq-01",
-      "luogo": "PESCASSEROLI (AQ)",
-      "quota": 1167,
-      "fonte": "windy.com",
-      "windyId": "1609880545"
-    },
+  readonly archivio: WebcamDashboardItem[] = archivioAggregabile();
+  webcam: WebcamDashboardItem[] = [];
+
+  constructor(private seo: SEOService, protected router: Router,
+              public utilityService: UtiliyService) {
+    this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
+    this.seo.cleanCanonicalUrl();
+    this.seo.setCanonicalURL();
+  }
+
+  ngOnInit(): void {
+    this.cambiaProvincia('');
+    this.utilityService.scrollToSpecifyPosition();
+  }
+
+  cambiaProvincia(codice: ProvinciaAbruzzo): void {
+    if (!this.province.some(p => p.codice === codice)) return;
+    this.provincia = codice;
+    this.webcam = this.archivio.filter(w =>
+      (!codice || w.luogo.endsWith('(' + codice + ')')) &&
+      !(this.utilityService.isHttps() && w.immagine?.startsWith('http://'))
+    );
+  }
+  indietro(): void {
+    this.router.navigate([this.router.url.slice(0, this.router.url.lastIndexOf('/'))]);
+  }
+}
+
+// MC_ARCHIVIO_COMPLESSIVO_V33 - unica fonte dati, usata anche dalle viste aggregate.
+export function archivioAggregabile() {
+  return [
+    ...WEBCAM_V11_ABRUZZO,
+    ...WEBCAM_V10_ABRUZZO,
+    {"id": "abruzzo-aq-01", "luogo": "PESCASSEROLI - VISTA SUL PAESE (AQ)", "quota": 1167, "fonte": "www.meteoregioneabruzzo.it", "windyId": "1609880545", "immagine": "https://www.meteoregioneabruzzo.it/webcam-pescasseroli/webcam.php"},
     {
       "id": "abruzzo-aq-02",
       "luogo": "OPI (AQ)",
@@ -67,13 +95,7 @@ export class WebcamAbruzzoComponent implements OnInit {
       "fonte": "https://webcam.witel.it",
       "immagine": "https://webcam.witel.it/img/villettabarrea/ipcam/01/hires/snapshot.jpg"
     },
-    {
-      "id": "abruzzo-aq-06",
-      "luogo": "SCANNO - PASSO GODI (AQ)",
-      "quota": 1562,
-      "fonte": "windy.com",
-      "windyId": "1503643628"
-    },
+    {"id": "abruzzo-aq-06", "luogo": "SCANNO - PASSO GODI (AQ)", "quota": 1562, "fonte": "www.webcam-abruzzo.it", "windyId": "1503643628", "immagine": "https://www.webcam-abruzzo.it/passogodi/webcam.php"},
     {
       "id": "abruzzo-aq-07",
       "luogo": "SCANNO - PINETA (AQ)",
@@ -201,13 +223,7 @@ export class WebcamAbruzzoComponent implements OnInit {
       "fonte": "windy.com",
       "windyId": "1793904110"
     },
-    {
-      "id": "abruzzo-aq-25",
-      "luogo": "PACENTRO - SAN LEONARDO (AQ)",
-      "quota": 1282,
-      "fonte": "www.windy.com",
-      "immagine": "https://imgproxy.windy.com/_/full/plain/current/1699007911/original.jpg"
-    },
+    {"id": "abruzzo-aq-25", "luogo": "PASSO SAN LEONARDO - MAIELLA (AQ)", "quota": 1282, "fonte": "www.prowebcam.it", "immagine": "https://www.prowebcam.it/webcam/image/passosanleonardo", "windyId": "1699007911"},
     {
       "id": "abruzzo-aq-26",
       "luogo": "ROCCA DI MEZZO (AQ)",
@@ -306,13 +322,7 @@ export class WebcamAbruzzoComponent implements OnInit {
       "fonte": "www.meteoregioneabruzzo.it",
       "immagine": "https://images-webcams.windy.com/11/1627720211/current/full/1627720211.jpg"
     },
-    {
-      "id": "abruzzo-aq-40",
-      "luogo": "TAGLIACOZZO (AQ)",
-      "quota": 814,
-      "fonte": "www.windy.com",
-      "immagine": "https://imgproxy.windy.com/_/full/plain/current/1644522439/original.jpg"
-    },
+    {"id": "abruzzo-aq-40", "luogo": "TAGLIACOZZO - POGGETELLO (AQ)", "quota": 814, "fonte": "www.meteoregioneabruzzo.it", "immagine": "https://www.meteoregioneabruzzo.it/webcams/poggetello/FI9900P_00626E85DF2C/snap/webcam.php", "windyId": "1644522439"},
     {
       "id": "abruzzo-aq-41",
       "luogo": "CANSANO (AQ)",
@@ -419,29 +429,4 @@ export class WebcamAbruzzoComponent implements OnInit {
       "immagine": "https://images-webcams.windy.com/20/1518822820/current/full/1518822820.jpg"
     }
   ];
-  webcam: WebcamDashboardItem[] = [];
-
-  constructor(private seo: SEOService, protected router: Router,
-              public utilityService: UtiliyService) {
-    this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
-    this.seo.cleanCanonicalUrl();
-    this.seo.setCanonicalURL();
-  }
-
-  ngOnInit(): void {
-    this.cambiaProvincia('');
-    this.utilityService.scrollToSpecifyPosition();
-  }
-
-  cambiaProvincia(codice: ProvinciaAbruzzo): void {
-    if (!this.province.some(p => p.codice === codice)) return;
-    this.provincia = codice;
-    this.webcam = this.archivio.filter(w =>
-      (!codice || w.luogo.endsWith('(' + codice + ')')) &&
-      !(this.utilityService.isHttps() && w.immagine?.startsWith('http://'))
-    );
-  }
-  indietro(): void {
-    this.router.navigate([this.router.url.slice(0, this.router.url.lastIndexOf('/'))]);
-  }
 }

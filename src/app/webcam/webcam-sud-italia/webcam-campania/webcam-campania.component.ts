@@ -1,3 +1,5 @@
+import { WEBCAM_V11_CAMPANIA } from '../../webcam-v11.data';
+import { WEBCAM_V10_CAMPANIA } from '../../webcam-v10.data';
 
 import { WebcamDashboardComponent } from '../../../shared/webcam-dashboard/webcam-dashboard.component';
 import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
@@ -19,7 +21,35 @@ export class WebcamCampaniaComponent implements OnInit {
   ogUrl: string;
   ogImage: string;
 
-  readonly webcam = [
+  readonly webcam = archivioAggregabile();
+
+  // Webcam disattivate nel sorgente originale (non incluse nel conteggio):
+  // AVELLINO (AV), 351 m, Windy 1550492988
+  // PAGO VEIANO (BN), 585 m, https://www.campanialive.it/webcam/pagoveiano/pagoveiano.jpg
+  // CERVINARA - VISTA MONTE TABURNO (1394) (BV nel sorgente), 320 m, https://www.campanialive.it/webcam/montetaburno/montetaburno.jpg
+
+
+  constructor(private seo: SEOService, protected router: Router, public utilityService: UtiliyService) {
+    this.title = 'WebCam Campania Montagna - Meteo Campoli';
+    this.description = 'Webcam della Campania con filtri per provincia e altitudine.';
+    this.keywords = 'webcam campania, webcam montagna campania, webcam meteo campoli';
+    this.ogUrl = 'www.meteocampoli.altervista.org/webcam/montagna/campania';
+    this.ogImage = '';
+    this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
+    this.seo.cleanCanonicalUrl();
+    this.seo.setCanonicalURL();
+  }
+
+  ngOnInit(): void {
+    this.utilityService.scrollToSpecifyPosition();
+  }
+}
+
+// MC_ARCHIVIO_COMPLESSIVO_V33 - unica fonte dati, usata anche dalle viste aggregate.
+export function archivioAggregabile() {
+  return [
+    ...WEBCAM_V11_CAMPANIA,
+    ...WEBCAM_V10_CAMPANIA,
     {
       "id": "campania-001",
       "luogo": "MONTE VALLATRONE (AV)",
@@ -56,14 +86,7 @@ export class WebcamCampaniaComponent implements OnInit {
       "fonte": "www.campanialive.it",
       "immagine": "https://www.campanialive.it/webcam/monteforte/pizzoneovest.jpg"
     },
-    {
-      "id": "campania-006",
-      "luogo": "BAGNOLI IRPINO - LACENO (AV)",
-      "quota": 1079,
-      "fonte": "www.campanialive.it",
-      "immagine": "https://images-webcams.windy.com/65/1651044265/current/full/1651044265.jpg",
-      "windyId": "1651044265"
-    },
+    {"id": "campania-006", "luogo": "BAGNOLI IRPINO - LACENO (AV)", "quota": 1079, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/laceno/lacenoraiamagra.jpg", "windyId": "1651044265"},
     {
       "id": "campania-007",
       "luogo": "OSPEDALETTO D'ALPINOLO - VISTA PARTENIO (AV)",
@@ -152,14 +175,7 @@ export class WebcamCampaniaComponent implements OnInit {
       "immagine": "https://images-webcams.windy.com/12/1623669812/current/full/1623669812.jpg",
       "windyId": "1623669812"
     },
-    {
-      "id": "campania-019",
-      "luogo": "SAN BARTOLOMEO IN GALDO (BN)",
-      "quota": 607,
-      "fonte": "sanbartolomeo.info",
-      "immagine": "https://images-webcams.windy.com/58/1544993958/current/full/1544993958.jpg",
-      "windyId": "1544993958"
-    },
+    {"id": "campania-019", "luogo": "SAN BARTOLOMEO IN GALDO (BN)", "quota": 607, "fonte": "meteo.sanbartolomeo.info", "immagine": "https://meteo.sanbartolomeo.info/webcam/cam.jpg", "windyId": "1544993958"},
     {
       "id": "campania-020",
       "luogo": "BENEVENTO (BN)",
@@ -168,14 +184,7 @@ export class WebcamCampaniaComponent implements OnInit {
       "immagine": "https://images-webcams.windy.com/80/1661341280/current/full/1661341280.jpg",
       "windyId": "1661341280"
     },
-    {
-      "id": "campania-021",
-      "luogo": "PADULA (SA)",
-      "quota": 690,
-      "fonte": "www.windy.com",
-      "immagine": "https://images-webcams.windy.com/33/1494437733/current/full/1494437733.jpg",
-      "windyId": "1494437733"
-    },
+    {"id": "campania-021", "luogo": "PADULA - PANORAMA DELLA VALLE DEL DIANO (SA)", "quota": 690, "fonte": "www.padulafoto.it", "immagine": "https://www.padulafoto.it/snap/webcam.php", "windyId": "1494437733"},
     {
       "id": "campania-022",
       "luogo": "ALBURNI (SA)",
@@ -184,14 +193,7 @@ export class WebcamCampaniaComponent implements OnInit {
       "immagine": "https://images-webcams.windy.com/90/1623531490/current/full/1623531490.jpg",
       "windyId": "1623531490"
     },
-    {
-      "id": "campania-023",
-      "luogo": "ALTAVILLA SALENTINA (SA)",
-      "quota": 309,
-      "fonte": "www.windy.com",
-      "immagine": "https://images-webcams.windy.com/82/1631623282/current/full/1631623282.jpg",
-      "windyId": "1631623282"
-    },
+    {"id": "campania-023", "luogo": "ALTAVILLA SILENTINA (SA)", "quota": 309, "fonte": "content.meteobridge.com", "immagine": "https://content.meteobridge.com/cam/d9daa0c47fca2f92598b9029e95c55dd/camplus.jpg", "windyId": "1631623282"},
     {
       "id": "campania-024",
       "luogo": "NAPOLI - VISTA VESUVIO (NA)",
@@ -215,25 +217,4 @@ export class WebcamCampaniaComponent implements OnInit {
       "immagine": "https://www.campanialive.it/webcam/mondragone/mondragonemare.jpg"
     }
   ];
-
-  // Webcam disattivate nel sorgente originale (non incluse nel conteggio):
-  // AVELLINO (AV), 351 m, Windy 1550492988
-  // PAGO VEIANO (BN), 585 m, https://www.campanialive.it/webcam/pagoveiano/pagoveiano.jpg
-  // CERVINARA - VISTA MONTE TABURNO (1394) (BV nel sorgente), 320 m, https://www.campanialive.it/webcam/montetaburno/montetaburno.jpg
-
-
-  constructor(private seo: SEOService, protected router: Router, public utilityService: UtiliyService) {
-    this.title = 'WebCam Campania Montagna - Meteo Campoli';
-    this.description = 'Webcam della Campania con filtri per provincia e altitudine.';
-    this.keywords = 'webcam campania, webcam montagna campania, webcam meteo campoli';
-    this.ogUrl = 'www.meteocampoli.altervista.org/webcam/montagna/campania';
-    this.ogImage = '';
-    this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
-    this.seo.cleanCanonicalUrl();
-    this.seo.setCanonicalURL();
-  }
-
-  ngOnInit(): void {
-    this.utilityService.scrollToSpecifyPosition();
-  }
 }

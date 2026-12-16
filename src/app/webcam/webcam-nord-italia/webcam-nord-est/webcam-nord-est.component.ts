@@ -1,3 +1,10 @@
+import { WEBCAM_V11_EST } from '../../webcam-v11.data';
+import { WEBCAM_V10_EST } from '../../webcam-v10.data';
+import { WEBCAM_V9_EST } from '../webcam-v9.data';
+import { WEBCAM_V8_EST } from '../webcam-v8.data';
+import { WEBCAM_V7_EST } from '../webcam-v7.data';
+import { WEBCAM_VENETO_V4 } from '../webcam-veneto-v4.data';
+import { WEBCAM_FRIULI } from '../webcam-friuli.data';
 
 import { WebcamDashboardComponent } from '../../../shared/webcam-dashboard/webcam-dashboard.component';
 import { Component, ChangeDetectionStrategy } from '@angular/core';
@@ -10,7 +17,20 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
     styleUrls: ['./webcam-nord-est.component.css']
 })
 export class WebcamNordEstComponent {
-  readonly webcam = [
+  readonly webcam = archivioAggregabile();
+}
+
+// MC_ARCHIVIO_COMPLESSIVO_V33 - unica fonte dati, usata anche dalle viste aggregate.
+export function archivioAggregabile() {
+  return [
+    ...WEBCAM_V11_EST,
+    ...WEBCAM_V10_EST,
+    ...WEBCAM_V7_EST,
+    ...WEBCAM_V8_EST,
+    ...WEBCAM_V9_EST,
+    ...WEBCAM_VENETO_V4,
+
+    ...WEBCAM_FRIULI,
     {
       id: "nord-001",
       luogo: "VAL MARTELLO - GHIACCIAI DEL CEVEDALE (BZ)",

@@ -641,3 +641,35 @@ mat-spinner {
   }
 }
 
+
+/* V43: reserve the photo area before loading, including retry states. */
+.mc-webcam-photo-v43 {
+  position: relative; width: 85%; margin: 0 auto; aspect-ratio: 16 / 9;
+  background: #061827; overflow: hidden;
+}
+.mc-webcam-zoom-v43 {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  border: 0; padding: 0; background: transparent; cursor: zoom-in;
+}
+.mc-webcam-zoom-v43 img.webcam {
+  display: block; width: 100% !important; height: 100% !important;
+  max-width: 100%; object-fit: contain; margin: 0;
+}
+.mc-webcam-status-v43 {
+  position: absolute; inset: 0; display: grid; place-content: center;
+  background: #061827; color: white;
+}
+.mc-webcam-zoom-v43:focus-visible { outline: 3px solid #ffce00; outline-offset: -3px; }
+
+/* V47: readable source attribution and live header. */
+.webcam-script-header {
+  background: #102b3e !important;
+  color: #f1f8ff !important;
+}
+.webcam-script-header .content-webcam-principal,
+.webcam-script-header a,
+.webcam-script-header .mouse-pointer {
+  color: #e0f6ff !important;
+}
+.webcam-script-header a { text-decoration: underline; }
+.webcam-script-header a:focus-visible { outline: 2px solid #ffce00; outline-offset: 2px; }

@@ -6,7 +6,7 @@ import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Subject, forkJoin, of } from 'rxjs';
-import { catchError, takeUntil } from 'rxjs/operators';
+import { catchError, takeUntil, tap } from 'rxjs/operators';
 
 import { SEOService } from '../../service/seoservice.service';
 import { Router } from '@angular/router';
@@ -384,6 +384,20 @@ export class QualitaAriaComponent implements OnInit, OnDestroy {
             error
           );
           return of(null);
+        }),
+        tap(risposta => {
+          if (!principale || !risposta || risposta.error || !risposta.current) { return; }
+          const dati = risposta.current;
+          localita.errore = false;
+          localita.aqi = this.numero(dati.european_aqi);
+          localita.pm25 = this.numero(dati.pm2_5);
+          localita.pm10 = this.numero(dati.pm10);
+          localita.aggiornamento = dati.time || '';
+          this.aggiornaPollini(dati);
+          this.aggiornaInquinanti(dati);
+          this.aggiornaPrevisioni(risposta.hourly);
+          this.imageLoader = false;
+          this.mcZonelessCdr.markForCheck();
         })
       );
     });
@@ -426,11 +440,7 @@ export class QualitaAriaComponent implements OnInit, OnDestroy {
             localita.pm10 = this.numero(dati.pm10);
             localita.aggiornamento = dati.time || '';
 
-            if (localita.principale) {
-              this.aggiornaPollini(dati);
-              this.aggiornaInquinanti(dati);
-              this.aggiornaPrevisioni(risposta.hourly);
-            }
+            // La località principale è già stata aggiornata al suo arrivo.
           });
 
           this.imageLoader = false;
@@ -517,11 +527,21 @@ export class QualitaAriaComponent implements OnInit, OnDestroy {
       this.previsione.some(p => p.aqi !== null);
   }
 
+  private mcV48History?: PuntoPrevisione[];
+  private mcV48Forecast?: PuntoPrevisione[];
+  private mcV48Max = 20;
+  private mcV48Choice?: string;
+  private mcV48ForecastSource?: PuntoPrevisione[];
+  private mcV48ForecastMax = 1;
+
   get massimoGrafico(): number {
+    if (this.mcV48History === this.storico && this.mcV48Forecast === this.previsione) return this.mcV48Max;
+    this.mcV48History = this.storico;
+    this.mcV48Forecast = this.previsione;
     const numeri = [...this.storico, ...this.previsione]
       .map(p => p.aqi)
       .filter((n): n is number => n !== null);
-    return Math.max(20, ...numeri);
+    return this.mcV48Max = Math.max(20, ...numeri);
   }
 
   // SVG indipendente da librerie di grafici.
@@ -581,10 +601,13 @@ export class QualitaAriaComponent implements OnInit, OnDestroy {
   }
 
   get previsioneMassimo(): number {
+    if (this.mcV48ForecastSource === this.previsione && this.mcV48Choice === this.previsioneScelta) return this.mcV48ForecastMax;
+    this.mcV48ForecastSource = this.previsione;
+    this.mcV48Choice = this.previsioneScelta;
     const valori = this.previsione
       .map(p => p[this.previsioneScelta])
       .filter((v): v is number => v !== null);
-    return Math.max(1, ...valori);
+    return this.mcV48ForecastMax = Math.max(1, ...valori);
   }
 
   larghezzaPrevisione(p: PuntoPrevisione): number {

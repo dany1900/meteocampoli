@@ -1,7 +1,10 @@
+import { ProfiloAtmosfericoService, CAMPOLI_PROFILO, trovaOraCorrente, livelliProfilo, statisticheProfilo } from '../../service/profilo-atmosferico.service';
+import { map } from 'rxjs/operators';
 import { inject as mcPeriodicInject, NgZone as McPeriodicZone } from '@angular/core';
 import { mcPeriodicTimer } from '../../service/meteo-periodic';
 import {
   Component,
+  Injectable,
   OnInit,
   OnDestroy,
   Inject,
@@ -10,17 +13,18 @@ import {
   ChangeDetectorRef
 } from '@angular/core';
 
-import { isPlatformBrowser } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 
 import { HttpClient } from '@angular/common/http';
 
-import { Subject, EMPTY } from 'rxjs';
+import { Subject, EMPTY, of } from 'rxjs';
 
 import {
   catchError,
   exhaustMap,
   takeUntil,
-  timeout
+  timeout,
+  shareReplay
 } from 'rxjs/operators';
 
 /* =====================================================
@@ -151,17 +155,52 @@ interface RadiosondaggioSticker {
   obsoleto?: boolean;
 }
 
+interface ProfiloCampoli {
+  dataLocale: string;
+  p850: { temperatura: number | null; quota: number | null };
+  p500: { temperatura: number | null; quota: number | null };
+  zeroTermicoM: number | null;
+}
+interface RispostaProfiloCampoli {
+  status: 'ok' | 'stale' | 'unavailable';
+  profilo: ProfiloCampoli | null;
+}
+
+// Una sola sottoscrizione condivisa da tutte le istanze dello sticker.
+// Cache in memoria condivisa nella stessa applicazione, non tra visitatori.
+@Injectable({ providedIn: 'root' })
+export class ProfiloCampoliStickerService {
+  private readonly profili = mcPeriodicInject(ProfiloAtmosfericoService);
+  private readonly zone = mcPeriodicInject(McPeriodicZone);
+  readonly dati$ = mcPeriodicTimer(this.zone, 0, 5 * 60000).pipe(
+    exhaustMap(() => this.profili.carica(CAMPOLI_PROFILO.latitudine, CAMPOLI_PROFILO.longitudine).pipe(
+      map(r => {
+        const ore = r.hourly!.time;
+        const indice = trovaOraCorrente(ore);
+        if (indice < 0) return null;
+        const livelli = livelliProfilo(r, indice);
+        const p850 = livelli.find(l => l.pressione === 850)!;
+        const p500 = livelli.find(l => l.pressione === 500)!;
+        const profilo: ProfiloCampoli = {dataLocale: ore[indice], p850, p500, zeroTermicoM: statisticheProfilo(livelli).zeroTermico};
+        return {status: 'ok', profilo} as RispostaProfiloCampoli;
+      }), catchError(() => of(null)))),
+    shareReplay({ bufferSize: 1, refCount: true })
+  );
+}
+
 @Component({
     selector: 'app-sticker-ecowitt',
     templateUrl: './sticker-ecowitt.component.html',
     styleUrls: ['./sticker-ecowitt.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: true,
+    imports: [CommonModule]
 })
 export class StickerEcowittComponent
   implements OnInit, OnDestroy {
   private readonly mcPeriodicZone = mcPeriodicInject(McPeriodicZone);
   private readonly mcCdr = mcPeriodicInject(ChangeDetectorRef);
+  private readonly profiloCampoliService = mcPeriodicInject(ProfiloCampoliStickerService);
 
 
   /* ===============================================
@@ -172,6 +211,9 @@ export class StickerEcowittComponent
     'https://meteocampoli.altervista.org/assets/php/ecowitt.php';
 
   private readonly refreshInterval = 60000;
+  private readonly mcDateFormatterV49 = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit'
+  });
 
   private readonly destroy$ = new Subject<void>();
 
@@ -183,6 +225,8 @@ export class StickerEcowittComponent
   radiosondaggio: RadiosondaggioSticker | null = null;
   erroreRadiosondaggio = false;
   demoRadiosondaggio = false;
+  profiloCampoli: ProfiloCampoli | null = null;
+  statoProfiloCampoli = 'Caricamento';
 
   loading = true;
 
@@ -215,6 +259,7 @@ export class StickerEcowittComponent
 
     this.avviaAggiornamentoAutomatico();
     this.avviaRadiosondaggio();
+    this.avviaProfiloCampoli();
 
   }
 
@@ -250,6 +295,42 @@ export class StickerEcowittComponent
       }
       this.mcCdr.markForCheck();
     });
+  }
+
+  private avviaProfiloCampoli(): void {
+    this.profiloCampoliService.dati$.pipe(takeUntil(this.destroy$)).subscribe(r => {
+      if (r?.profilo && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(r.profilo.dataLocale)) {
+        this.profiloCampoli = r.profilo;
+      }
+      this.statoProfiloCampoli = r?.status === 'ok' && r.profilo ? '' :
+        this.profiloCampoli ? 'Dato precedente' : 'Non disponibile';
+      this.mcCdr.markForCheck();
+    });
+  }
+
+  quotaProfilo(livello: 'p850' | 'p500', modello = false): string {
+    const p = modello ? this.profiloCampoli : this.radiosondaggio;
+    const v = this.valoreNumerico(p?.[livello]?.quota);
+    return v === null ? 'N/D' : Math.round(v) + ' m';
+  }
+
+  temperaturaModello(livello: 'p850' | 'p500'): string {
+    const v = this.valoreNumerico(this.profiloCampoli?.[livello]?.temperatura);
+    return v === null ? 'N/D' : this.formattaTemperatura(v) + '°';
+  }
+
+  positivaModello(livello: 'p850' | 'p500'): boolean {
+    return (this.profiloCampoli?.[livello]?.temperatura ?? 0) > 0;
+  }
+
+  zeroModello(): string {
+    const v = this.valoreNumerico(this.profiloCampoli?.zeroTermicoM);
+    return v === null ? 'N/D' : Math.round(v) + ' m';
+  }
+
+  orarioModello(): string {
+    const d = this.profiloCampoli?.dataLocale;
+    return d ? d.slice(8, 10) + '/' + d.slice(5, 7) + ' · ' + d.slice(11, 16) : 'N/D';
   }
 
   mostraRadiosondaggio(s: StazioneEcowitt): boolean {
@@ -541,15 +622,7 @@ export class StickerEcowittComponent
 
   private dataItaliana(): string {
 
-    const parts = new Intl.DateTimeFormat(
-      'en-GB',
-      {
-        timeZone: 'Europe/Rome',
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit'
-      }
-    ).formatToParts(new Date());
+    const parts = this.mcDateFormatterV49.formatToParts(new Date());
 
     const year = parts.find(
       p => p.type === 'year'

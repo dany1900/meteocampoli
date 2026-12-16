@@ -1,3 +1,11 @@
+import { WEBCAM_V11_OVEST } from '../../webcam-v11.data';
+import { WEBCAM_V10_OVEST } from '../../webcam-v10.data';
+import { WEBCAM_V9_OVEST } from '../webcam-v9.data';
+import { WEBCAM_V8_OVEST } from '../webcam-v8.data';
+import { WEBCAM_V7_OVEST } from '../webcam-v7.data';
+import { WEBCAM_LOMBARDIA_V4 } from '../webcam-lombardia-v4.data';
+import { WEBCAM_LIGURIA_LOMBARDIA } from '../webcam-liguria-lombardia.data';
+import { WEBCAM_PIEMONTE } from '../webcam-piemonte.data';
 
 import { WebcamDashboardComponent } from '../../../shared/webcam-dashboard/webcam-dashboard.component';
 import { Component, ChangeDetectionStrategy } from '@angular/core';
@@ -10,7 +18,21 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
     styleUrls: ['./webcam-nord-ovest.component.css']
 })
 export class WebcamNordOvestComponent {
-  readonly webcam = [
+  readonly webcam = archivioAggregabile();
+}
+
+// MC_ARCHIVIO_COMPLESSIVO_V33 - unica fonte dati, usata anche dalle viste aggregate.
+export function archivioAggregabile() {
+  return [
+    ...WEBCAM_V11_OVEST,
+    ...WEBCAM_V10_OVEST,
+    ...WEBCAM_V7_OVEST,
+    ...WEBCAM_V8_OVEST,
+    ...WEBCAM_V9_OVEST,
+    ...WEBCAM_LOMBARDIA_V4,
+
+    ...WEBCAM_PIEMONTE,
+    ...WEBCAM_LIGURIA_LOMBARDIA,
     {
       id: "nord-027",
       luogo: "PASSO DEL TONALE (BS)",

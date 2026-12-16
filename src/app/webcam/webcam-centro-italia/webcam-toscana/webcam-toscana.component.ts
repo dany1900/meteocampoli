@@ -1,3 +1,5 @@
+import { WEBCAM_V11_TOSCANA } from '../../webcam-v11.data';
+import { WEBCAM_V10_TOSCANA } from '../../webcam-v10.data';
 
 import { WebcamDashboardComponent } from '../../../shared/webcam-dashboard/webcam-dashboard.component';
 import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
@@ -20,7 +22,56 @@ export class WebcamToscanaComponent implements OnInit {
   ogUrl: string;
   ogImage: string;
 
-  readonly webcam = [
+  readonly webcam = archivioAggregabile();
+
+  constructor(
+    private seo: SEOService,
+    protected router: Router,
+    public utilityService: UtiliyService
+  ) {
+
+    this.title = 'WebCam Toscana Montagna - Meteo Campoli';
+
+    this.description =
+      'Tutte le Webcam toscane di montagna ordinate per località e altitudine. ' +
+      'Focus sull\'Appennino toscano, Abetone, Monte Amiata, Casentino ' +
+      'e Alpi Apuane, con immagini e timelapse delle migliori fonti.';
+
+    this.keywords =
+      'webcam toscana, webcam toscana meteo campoli, ' +
+      'webcam toscana montagna, webcam appennino, ' +
+      'webcam abetone, webcam monte amiata, webcam casentino, ' +
+      'webcam pistoia, webcam firenze, webcam arezzo, ' +
+      'webcam grosseto, webcam siena, webcam pisa, ' +
+      'webcam massa carrara, webcam alpi apuane, ' +
+      'web cam centro italia montagna';
+
+    this.ogUrl =
+      'www.meteocampoli.altervista.org/webcam/montagna/toscana';
+
+    this.ogImage = '';
+
+    this.seo.updateMetaInfo(
+      this.title,
+      this.description,
+      this.keywords,
+      this.ogUrl,
+      this.ogImage
+    );
+
+    this.seo.cleanCanonicalUrl();
+    this.seo.setCanonicalURL();
+  }
+
+  ngOnInit(): void {
+  }
+}
+
+// MC_ARCHIVIO_COMPLESSIVO_V33 - unica fonte dati, usata anche dalle viste aggregate.
+export function archivioAggregabile() {
+  return [
+    ...WEBCAM_V11_TOSCANA,
+    ...WEBCAM_V10_TOSCANA,
 
     // ========================================
     // PROVINCIA DI PISTOIA
@@ -292,46 +343,4 @@ export class WebcamToscanaComponent implements OnInit {
     */
 
   ];
-
-  constructor(
-    private seo: SEOService,
-    protected router: Router,
-    public utilityService: UtiliyService
-  ) {
-
-    this.title = 'WebCam Toscana Montagna - Meteo Campoli';
-
-    this.description =
-      'Tutte le Webcam toscane di montagna ordinate per località e altitudine. ' +
-      'Focus sull\'Appennino toscano, Abetone, Monte Amiata, Casentino ' +
-      'e Alpi Apuane, con immagini e timelapse delle migliori fonti.';
-
-    this.keywords =
-      'webcam toscana, webcam toscana meteo campoli, ' +
-      'webcam toscana montagna, webcam appennino, ' +
-      'webcam abetone, webcam monte amiata, webcam casentino, ' +
-      'webcam pistoia, webcam firenze, webcam arezzo, ' +
-      'webcam grosseto, webcam siena, webcam pisa, ' +
-      'webcam massa carrara, webcam alpi apuane, ' +
-      'web cam centro italia montagna';
-
-    this.ogUrl =
-      'www.meteocampoli.altervista.org/webcam/montagna/toscana';
-
-    this.ogImage = '';
-
-    this.seo.updateMetaInfo(
-      this.title,
-      this.description,
-      this.keywords,
-      this.ogUrl,
-      this.ogImage
-    );
-
-    this.seo.cleanCanonicalUrl();
-    this.seo.setCanonicalURL();
-  }
-
-  ngOnInit(): void {
-  }
 }

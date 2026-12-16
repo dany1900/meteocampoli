@@ -18,7 +18,7 @@
 <section class="wc-shell wc-with-province" [attr.aria-label]="titolo">
   <header class="wc-header">
     <div class="wc-top-row">
-      <div class="wc-kicker">◉ METEO CAMPOLI / WEBCAM NETWORK</div>
+      <div class="wc-kicker">◉ METEO CAMPOLI / OSSERVATORIO DIGITALE</div>
       <button class="wc-refresh wc-refresh-top" aria-label="Ricarica immagini"
         title="Ricarica immagini" type="button" (click)="aggiorna()">
         <span class="wc-refresh-icon" aria-hidden="true">
@@ -34,9 +34,9 @@
     <div class="wc-heading-row"><h2>{{ titolo }}</h2></div>
     <!-- <p>{{ sottotitolo }}</p> -->
     <div class="wc-stats">
-      <div><small>WEBCAM</small><strong>{{ webcam.length }}</strong></div>
+      <div><small>WEBCAM</small><strong>{{ numeroWebcam }}</strong></div>
       <div><small>CON TIMELAPSE</small><strong>{{ numeroTimelapse }}</strong></div>
-      <div><small>VISUALIZZATE</small><strong>{{ filtrate.length }}</strong></div>
+      <div><small>RISULTATI</small><strong>{{ filtrate.length }}</strong></div>
     </div>
   </header>
 
@@ -62,7 +62,7 @@
     <label class="wc-control" [style.grid-column]="filtroRegione ? '1 / -1' : null">
       <span>Cerca webcam</span>
       <input type="search" [value]="ricerca"
-        (input)="ricerca = $any($event.target).value; playerAttivo = null" placeholder="Località o altitudine">
+        (input)="cambiaRicerca($any($event.target).value)" placeholder="Località o altitudine">
       </label>
       @if (filtroRegione) {
         <label class="wc-control">
@@ -78,8 +78,8 @@
       <label class="wc-control wc-province">
         <span>Provincia</span>
         <select [value]="provincia" (change)="cambiaProvincia($any($event.target).value)">
-          @for (p of provinceDisponibili; track p) {
-            <option [value]="p.codice">{{ p.nome }}</option>
+          @for (p of provinceDisponibili; track p.codice) {
+            <option [value]="p.codice" [textContent]="p.nome" [label]="p.nome"></option>
           }
         </select>
       </label>
@@ -93,7 +93,7 @@
       </label>
       <label class="wc-check">
         <input type="checkbox" [checked]="soloTimelapse"
-          (change)="soloTimelapse = $any($event.target).checked; playerAttivo = null">
+          (change)="cambiaSoloTimelapse($any($event.target).checked)">
           <span>Solo webcam con timelapse</span>
         </label>
       </div>
@@ -128,8 +128,38 @@
       @if (!filtrate.length) {
         <p class="wc-empty" role="status">Nessuna webcam corrisponde ai filtri.</p>
       }
+      @if (filtrate.length) {
+        <nav class="wc-pagination wc-pagination-top mc-pagebar" aria-label="Paginazione webcam superiore">
+  <div class="mc-pagebar-track">
+    <div class="mc-pagebar-count" aria-live="polite" aria-atomic="true">
+      <span class="mc-pagebar-caption">RISULTATI</span>
+      <strong>{{ primoRisultato }}–{{ ultimoRisultato }}</strong>
+      <span class="mc-pagebar-total">/ {{ filtrate.length }}<span class="mc-pagebar-word"> webcam</span></span>
+    </div>
+      <div class="mc-pagebar-nav" role="group" aria-label="Navigazione pagine">
+        <button class="mc-pagebar-edge" type="button" (click)="vaiPagina(1)" [disabled]="pagina === 1" aria-label="Prima pagina">«</button>
+        <button type="button" (click)="vaiPagina(pagina - 1)" [disabled]="pagina === 1" aria-label="Pagina precedente">‹</button>
+        <div class="mc-pagebar-numbers">
+          @for (p of pagineVisibili; track p) {
+            <button type="button" (click)="vaiPagina(p)" [class.active]="pagina === p" [attr.aria-current]="pagina === p ? 'page' : null" [attr.aria-label]="'Pagina ' + p + ' di ' + totalePagine">{{ p }}</button>
+          }
+        </div>
+        <button type="button" (click)="vaiPagina(pagina + 1)" [disabled]="pagina === totalePagine" aria-label="Pagina successiva">›</button>
+        <button class="mc-pagebar-edge" type="button" (click)="vaiPagina(totalePagine)" [disabled]="pagina === totalePagine" aria-label="Ultima pagina">»</button>
+      </div>
+    <label class="mc-pagebar-density">
+      <span class="mc-pagebar-density-label">Webcam/pagina</span>
+      <svg class="mc-pagebar-density-icon" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>
+      <select aria-label="Webcam per pagina" [value]="sceltaPerPagina" (change)="cambiaPerPagina($any($event.target).value)">
+        <option value="auto">Auto</option>
+        @for (n of opzioniPagina; track n) { <option [value]="n">{{ n }}</option> }
+      </select>
+    </label>
+  </div>
+</nav>
+      }
       <div class="wc-grid" [class.compact]="layout === 'compatta'">
-        @for (w of filtrate; track track($index, w); let first = $first) {
+        @for (w of webcamPagina; track track($index, w); let first = $first) {
           <article class="wc-card">
             <header class="wc-card-head">
               <div class="wc-title-group">
@@ -153,7 +183,17 @@
               </span>
             </span>
           </header>
-          @if (w.streamUrl) {
+          @if (skylineInlinePlayer(w); as skylineUrl) {
+            <div class="wc-player wc-stream">
+              <iframe [src]="skylineUrl" [title]="'Video Skyline - ' + w.luogo"
+                allow="autoplay; fullscreen" allowfullscreen></iframe>
+            </div>
+          } @else if (feratelInlinePlayer(w); as feratelUrl) {
+            <div class="wc-player wc-stream">
+              <iframe [src]="feratelUrl" [title]="'Video Feratel - ' + w.luogo"
+                allow="autoplay; fullscreen" allowfullscreen></iframe>
+            </div>
+          } @else if (w.streamUrl) {
             <div class="wc-player wc-stream">
               @if (streamPlayer(w); as streamUrl) {
                 <iframe [src]="streamUrl"
@@ -162,10 +202,14 @@
             </div>
           } @else {
             @if (playerAttivo !== w.id) {
-              <div class="wc-media">
-                @if ((!errori.has(w.id) && immagine(w)); as imageUrl) {
-                  <img [src]="imageUrl" [alt]="w.luogo" [attr.loading]="first || tentativi.has(w.id) ? 'eager' : 'lazy'"
-                    [attr.fetchpriority]="first ? 'high' : 'auto'" decoding="async" (load)="caricata(w)" (error)="errore(w)" (click)="apriZoom(w)">
+              <div class="wc-media" [attr.data-mc-v62-slot]="w.id">
+                @if (mcActivatedV62.has(w.id)) {
+                @if ((!errori.has(w.id) && anteprimaV60(w)); as imageUrl) {
+                  <img data-mc-v62-photo="" [src]="imageUrl" [alt]="w.luogo" loading="eager"
+                    [attr.fetchpriority]="first ? 'high' : 'auto'" decoding="async" (load)="mcLoadedImageV62(w, $event)" (error)="erroreAnteprimaV60(w, $event)" (click)="apriZoom(w)">
+                  @if (mcPendingV62(w.id, imageUrl) && !inAttesaRetry.has(w.id)) {
+                    <div class="wc-unavailable mc-v62-loading" role="status">Caricamento fotografia…</div>
+                  }
                     @if (inAttesaRetry.has(w.id)) {
                       <div class="wc-unavailable" role="status" style="background: #061827; pointer-events: none;">
                         <span>Ricaricamento webcam…</span>
@@ -178,6 +222,9 @@
                       <a [href]="fonteUrl(w)" target="_blank" rel="noopener noreferrer">Apri fonte originale</a>
                     </div>
                   }
+                } @else {
+                  <div class="wc-unavailable mc-v62-waiting" aria-hidden="true">Anteprima webcam</div>
+                }
                   @if (contenuto === 'timelapse' && w.windyId) {
                     <button class="wc-play" type="button" (click)="togglePlayer(w)">▶ Avvia timelapse</button>
                   }
@@ -199,14 +246,35 @@
                 <span class="wc-archive">Archivio</span>
               }
               <a [href]="fonteUrl(w)" target="_blank" rel="noopener noreferrer">
-                {{ w.windyId && w.fonte.indexOf('windy.com') === -1 ? 'Windy · ' : '' }}{{ w.fonte }}
+                {{ isSkyline(w) ? 'SkylineWebcams' : ((w.windyId && w.fonte.indexOf('windy.com') === -1 ? 'Windy · ' : '') + w.fonte) }}
               </a>
               @if (contenuto === 'timelapse' && w.windyId) {
                 <button type="button" class="wc-timelapse-button" (click)="togglePlayer(w)">
                   {{ playerAttivo === w.id ? 'Chiudi player' : '▶ Timelapse' }}
                 </button>
               }
-              @if (w.streamUrl || (contenuto === 'timelapse' && w.windyId) || (!errori.has(w.id) && !inAttesaRetry.has(w.id) && immagine(w))) {
+                            <!-- MC_FERATEL_VIDEO_V112 MC_FERATEL_INLINE_V113 -->
+              @if (isSkyline(w)) {
+                @if (skylineAuthorizedEmbed(w)) {
+                  <button type="button" class="wc-timelapse-button" (click)="toggleSkylineInline(w)"
+                    [attr.aria-pressed]="skylineInlineAttivo(w)" title="Mostra video o fotografia">
+                    {{ skylineInlineAttivo(w) ? '▧ FOTO' : '▶ VIDEO' }}
+                  </button>
+                } @else {
+                  <button type="button" class="wc-timelapse-button" (click)="apriSkylineVideo(w)"
+                    [attr.aria-label]="skylineDirectUrl(w) ? 'Apri video Skyline in una nuova scheda' : 'Apri catalogo Skyline in una nuova scheda'"
+                    [title]="skylineDirectUrl(w) ? 'Video sul sito ufficiale (nuova scheda)' : 'Catalogo Skyline (nuova scheda)'">
+                    {{ skylineDirectUrl(w) ? '▶ VIDEO' : 'CATALOGO' }}
+                  </button>
+                }
+              }
+              @if (feratelVideoUrl(w); as videoUrl) {
+                <button type="button" class="wc-timelapse-button" (click)="toggleFeratelInline(w)"
+                  [attr.aria-pressed]="feratelInlineAttivo(w)" title="Mostra video o fotografia">
+                  {{ feratelInlineAttivo(w) ? '▧ FOTO' : '▶ VIDEO' }}
+                </button>
+              }
+              @if (!skylineInlineAttivo(w) && (w.streamUrl || (contenuto === 'timelapse' && w.windyId) || (!errori.has(w.id) && !inAttesaRetry.has(w.id) && immagine(w)))) {
                 <button
                   type="button" class="wc-fullscreen-button" (click)="apriZoom(w)" [attr.aria-label]="'Ingrandisci ' + w.luogo">
                   ⛶ <span class="wc-expand-label">Fullscreen</span>
@@ -216,6 +284,36 @@
           </article>
         }
       </div>
+      @if (filtrate.length) {
+        <nav class="wc-pagination wc-pagination-bottom mc-pagebar" aria-label="Paginazione webcam inferiore">
+  <div class="mc-pagebar-track">
+    <div class="mc-pagebar-count" aria-live="polite" aria-atomic="true">
+      <span class="mc-pagebar-caption">RISULTATI</span>
+      <strong>{{ primoRisultato }}–{{ ultimoRisultato }}</strong>
+      <span class="mc-pagebar-total">/ {{ filtrate.length }}<span class="mc-pagebar-word"> webcam</span></span>
+    </div>
+      <div class="mc-pagebar-nav" role="group" aria-label="Navigazione pagine">
+        <button class="mc-pagebar-edge" type="button" (click)="vaiPagina(1)" [disabled]="pagina === 1" aria-label="Prima pagina">«</button>
+        <button type="button" (click)="vaiPagina(pagina - 1)" [disabled]="pagina === 1" aria-label="Pagina precedente">‹</button>
+        <div class="mc-pagebar-numbers">
+          @for (p of pagineVisibili; track p) {
+            <button type="button" (click)="vaiPagina(p)" [class.active]="pagina === p" [attr.aria-current]="pagina === p ? 'page' : null" [attr.aria-label]="'Pagina ' + p + ' di ' + totalePagine">{{ p }}</button>
+          }
+        </div>
+        <button type="button" (click)="vaiPagina(pagina + 1)" [disabled]="pagina === totalePagine" aria-label="Pagina successiva">›</button>
+        <button class="mc-pagebar-edge" type="button" (click)="vaiPagina(totalePagine)" [disabled]="pagina === totalePagine" aria-label="Ultima pagina">»</button>
+      </div>
+    <label class="mc-pagebar-density">
+      <span class="mc-pagebar-density-label">Webcam/pagina</span>
+      <svg class="mc-pagebar-density-icon" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>
+      <select aria-label="Webcam per pagina" [value]="sceltaPerPagina" (change)="cambiaPerPagina($any($event.target).value)">
+        <option value="auto">Auto</option>
+        @for (n of opzioniPagina; track n) { <option [value]="n">{{ n }}</option> }
+      </select>
+    </label>
+  </div>
+</nav>
+      }
       <p class="wc-note">Le immagini sono fornite dalle rispettive reti. L'orario reale dipende dalla fonte; non tutte le webcam sono in diretta.</p>
       <div class="wc-overlay" [class.wc-overlay-open]="!!zoom" (click)="chiudiZoom()" tabindex="-1">
         @if (zoom) {

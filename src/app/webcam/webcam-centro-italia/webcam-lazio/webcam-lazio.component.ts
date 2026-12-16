@@ -1,3 +1,4 @@
+import { WEBCAM_V11_LAZIO } from '../../webcam-v11.data';
 
 import { WebcamDashboardComponent } from '../../../shared/webcam-dashboard/webcam-dashboard.component';
 import { WebcamComponent } from '../../webcam.component';
@@ -33,7 +34,36 @@ export class WebcamLazioComponent implements OnInit {
     { codice: 'VT', nome: 'Viterbo' }
   ];
 
-  readonly archivio: WebcamDashboardItem[] = [
+  readonly archivio: WebcamDashboardItem[] = archivioAggregabile();
+
+  webcam: WebcamDashboardItem[] = [];
+
+  constructor(private seo: SEOService, protected router: Router,
+              public utilityService: UtiliyService) {
+    this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
+    this.seo.cleanCanonicalUrl();
+    this.seo.setCanonicalURL();
+  }
+
+  ngOnInit(): void {
+    this.cambiaProvincia('');
+    this.utilityService.scrollToSpecifyPosition();
+  }
+
+  cambiaProvincia(codice: ProvinciaLazio): void {
+    if (!this.province.some(p => p.codice === codice)) return;
+    this.provincia = codice;
+    this.webcam = this.archivio.filter(w =>
+      (!codice || w.luogo.endsWith('(' + codice + ')')) &&
+      !(this.utilityService.isHttps() && w.immagine?.startsWith('http://'))
+    );
+  }
+}
+
+// MC_ARCHIVIO_COMPLESSIVO_V33 - unica fonte dati, usata anche dalle viste aggregate.
+export function archivioAggregabile() {
+  return [
+    ...WEBCAM_V11_LAZIO,
     {
       "id": "lazio-fr-01",
       "luogo": "VALICO DI FORCA D'ACERO (FR)",
@@ -41,13 +71,7 @@ export class WebcamLazioComponent implements OnInit {
       "fonte": "windy.com",
       "windyId": "1576777052"
     },
-    {
-      "id": "lazio-fr-02",
-      "luogo": "CAMPOCATINO (FR)",
-      "quota": 1800,
-      "fonte": "windy.com",
-      "windyId": "1258320410"
-    },
+    {"id":"lazio-fr-02","luogo":"CAMPOCATINO – IL PIAZZALE DEL PAESE (FR)","quota":1800,"fonte":"www.campocatinometeo.it","windyId":"1258320410","immagine":"https://www.campocatinometeo.it/capture1.jpg"},
     {
       "id": "lazio-fr-03",
       "luogo": "CAMPOSTAFFI - MONTE TARINO (FR)",
@@ -76,13 +100,7 @@ export class WebcamLazioComponent implements OnInit {
       "fonte": "www.meteofilettino.it",
       "immagine": "https://www.hellotel.it/webcam/filettino/webcamfilettino.jpg?a=790294714"
     },
-    {
-      "id": "lazio-fr-07",
-      "luogo": "SERRONE - MONTE SCALAMBRA SUD OVEST (FR)",
-      "quota": 916,
-      "fonte": "www.windy.com",
-      "immagine": "https://imgproxy.windy.com/_/full/plain/current/1716451720/original.jpg"
-    },
+    
     {
       "id": "lazio-fr-08",
       "luogo": "SAN DONATO VAL DI COMINO - STRADA REGIONALE 509 (FR)",
@@ -104,20 +122,8 @@ export class WebcamLazioComponent implements OnInit {
       "fonte": "www.meteoliri.it",
       "immagine": "https://www.meteoliri.it/davisFI/webcam.jpg?t=1793615969969"
     },
-    {
-      "id": "lazio-fr-11",
-      "luogo": "SAN DONATO VAL DI COMINO - PAESE (FR)",
-      "quota": 728,
-      "fonte": "windy.com",
-      "windyId": "1744033633"
-    },
-    {
-      "id": "lazio-fr-12",
-      "luogo": "SAN DONATO VAL DI COMINO - SUD OVEST (FR)",
-      "quota": 640,
-      "fonte": "windy.com",
-      "windyId": "1758543237"
-    },
+    {"id": "lazio-fr-11", "luogo": "SAN DONATO VAL DI COMINO - PAESE, VIALE MARCONI (FR)", "quota": 728, "fonte": "webcamsrc.visitsandonatovaldicomino.it", "windyId": "1744033633", "immagine": "https://webcamsrc.visitsandonatovaldicomino.it/gmarconi/webcam.php"},
+    {"id": "lazio-fr-12", "luogo": "SAN DONATO VAL DI COMINO - VALLE DI COMINO (FR)", "quota": 640, "fonte": "webcamsrc.visitsandonatovaldicomino.it", "windyId": "1758543237", "immagine": "https://webcamsrc.visitsandonatovaldicomino.it/valledicomino/webcam.php"},
     {
       "id": "lazio-fr-13",
       "luogo": "COLLEPARDO - MONTI ERNICI (FR)",
@@ -182,13 +188,7 @@ export class WebcamLazioComponent implements OnInit {
       "fonte": "windy.com",
       "windyId": "1541326530"
     },
-    {
-      "id": "lazio-rm-22",
-      "luogo": "CERVARA DI ROMA (RM)",
-      "quota": 1053,
-      "fonte": "windy.com",
-      "windyId": "1725198366"
-    },
+    {"id": "lazio-rm-22", "luogo": "CERVARA DI ROMA (RM)", "quota": 1053, "fonte": "meteocampaegli.altervista.org", "windyId": "1725198366", "immagine": "https://meteocampaegli.altervista.org/webcam/cervara/webcam.php"},
     {
       "id": "lazio-rm-23",
       "luogo": "VALLEPIETRA (RM)",
@@ -217,20 +217,8 @@ export class WebcamLazioComponent implements OnInit {
       "fonte": "www.capranicaprenestina.org",
       "immagine": "https://webcampalestrina2.altervista.org/foicam/maddalena/webcam.php"
     },
-    {
-      "id": "lazio-rm-27",
-      "luogo": "MACERE - MONTE ARTEMISIO (RM)",
-      "quota": 812,
-      "fonte": "windy.com",
-      "windyId": "1519388015"
-    },
-    {
-      "id": "lazio-rm-28",
-      "luogo": "SAN VITO ROMANO (RM)",
-      "quota": 650,
-      "fonte": "windy.com",
-      "windyId": "1793891296"
-    },
+    {"id": "lazio-rm-27", "luogo": "MACERE - MONTE ARTEMISIO (RM)", "quota": 812, "fonte": "windy.com", "windyId": "1519388015"},
+    {"id": "lazio-rm-28", "luogo": "SAN VITO ROMANO (RM)", "quota": 650, "fonte": "sanvitoromano.altervista.org", "windyId": "1793891296", "immagine": "https://sanvitoromano.altervista.org/san_vito/webcam.php"},
     {
       "id": "lazio-rm-29",
       "luogo": "PALESTRINA (RM)",
@@ -245,13 +233,7 @@ export class WebcamLazioComponent implements OnInit {
       "fonte": "www.meteopalestrina.it",
       "immagine": "https://images-webcams.windy.com/33/1415113833/current/full/1415113833.jpg"
     },
-    {
-      "id": "lazio-rm-31",
-      "luogo": "ARTENA - MACERE (RM)",
-      "quota": 420,
-      "fonte": "meteomacere.altervista.org",
-      "immagine": "https://imgproxy.windy.com/_/full/plain/current/1519388015/original.jpg"
-    },
+    
     {
       "id": "lazio-rm-32",
       "luogo": "ARICCIA (RM)",
@@ -273,13 +255,7 @@ export class WebcamLazioComponent implements OnInit {
       "fonte": "stazioneclimaticagorga.altervista.org",
       "immagine": "https://images-webcams.windy.com/92/1634073392/current/full/1634073392.jpg"
     },
-    {
-      "id": "lazio-rm-35",
-      "luogo": "MACERE - MONTE ARMISIO (RM)",
-      "quota": 343,
-      "fonte": "meteomacere.altervista.org",
-      "immagine": "https://images-webcams.windy.com/15/1519388015/current/full/1519388015.jpg"
-    },
+    
     {
       "id": "lazio-ri-36",
       "luogo": "MONTE TERMINILLO - RIFUGIO RINALDI (RI)",
@@ -287,13 +263,7 @@ export class WebcamLazioComponent implements OnInit {
       "fonte": "www.meteoproject.it",
       "immagine": "https://www.meteoproject.it/ftp/webcam/rifugiorinaldi/terminillo.jpg"
     },
-    {
-      "id": "lazio-ri-37",
-      "luogo": "MONTE TERMINILLO (RI)",
-      "quota": 1695,
-      "fonte": "windy.com",
-      "windyId": "1632557523"
-    },
+    {"id":"lazio-ri-37","luogo":"TERMINILLO – CAMPOFOROGNA (RIETI) E LE MONTAGNE (RI)","quota":1690,"fonte":"www.meteoterminillo.it","windyId":"1632557523","immagine":"https://www.meteoterminillo.it/webcam/webcam.php"},
     {
       "id": "lazio-ri-38",
       "luogo": "LEONESSA - LOCALITA FONTENOVA (RI)",
@@ -336,13 +306,7 @@ export class WebcamLazioComponent implements OnInit {
       "fonte": "www.meteoregionelazio.it",
       "immagine": "https://www.meteo-lazio.it/webcam_nesce2/webcam.php"
     },
-    {
-      "id": "lazio-ri-44",
-      "luogo": "POGGIO BUSTONE - PIANO DI RIETI (RI)",
-      "quota": 750,
-      "fonte": "www.meteo-lazio.it",
-      "immagine": "https://images-webcams.windy.com/21/1591003621/current/full/1591003621.jpg"
-    },
+    {"id": "lazio-ri-44", "luogo": "POGGIO BUSTONE - PIANO DI RIETI (RI)", "quota": 750, "fonte": "www.meteo-lazio.it", "immagine": "https://www.meteo-lazio.it/webcams/rieti_prodelta2/FI9900P_00626E931A88/snap/webcam.php", "windyId": "1591003621"},
     {
       "id": "lazio-ri-45",
       "luogo": "POGGIO NATIVO - VIA MIRTENSE 6 (RI)",
@@ -350,13 +314,7 @@ export class WebcamLazioComponent implements OnInit {
       "fonte": "www.terminillo.eu",
       "immagine": "https://wterm.netsons.org/foscam/FoscamCamera_E8ABFAA5158D/snap/webcamlogo.php"
     },
-    {
-      "id": "lazio-ri-46",
-      "luogo": "RIETI (RI)",
-      "quota": 407,
-      "fonte": "windy.com",
-      "windyId": "1719211698"
-    },
+    {"id": "lazio-ri-46", "luogo": "RIETI (RI)", "quota": 407, "fonte": "lucavolpone.netsons.org", "windyId": "1719211698", "immagine": "https://lucavolpone.netsons.org/webcam/webcam_rieti.jpg"},
     {
       "id": "lazio-lt-47",
       "luogo": "SEZZE (LT)",
@@ -372,27 +330,4 @@ export class WebcamLazioComponent implements OnInit {
       "immagine": "https://assets1.webcam.io/w/z2DKm9/latest_hd.jpg"
     }
   ];
-
-  webcam: WebcamDashboardItem[] = [];
-
-  constructor(private seo: SEOService, protected router: Router,
-              public utilityService: UtiliyService) {
-    this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
-    this.seo.cleanCanonicalUrl();
-    this.seo.setCanonicalURL();
-  }
-
-  ngOnInit(): void {
-    this.cambiaProvincia('');
-    this.utilityService.scrollToSpecifyPosition();
-  }
-
-  cambiaProvincia(codice: ProvinciaLazio): void {
-    if (!this.province.some(p => p.codice === codice)) return;
-    this.provincia = codice;
-    this.webcam = this.archivio.filter(w =>
-      (!codice || w.luogo.endsWith('(' + codice + ')')) &&
-      !(this.utilityService.isHttps() && w.immagine?.startsWith('http://'))
-    );
-  }
 }

@@ -20,7 +20,20 @@ export class WebCamLimitrofeComponent implements OnInit {
   ogUrl = 'https://meteocampoli.altervista.org/webcam/limitrofe';
   ogImage = '';
 
-  readonly webcam = [
+  readonly webcam = archivioAggregabile();
+
+  constructor(private seo: SEOService, protected router: Router, public utilityService: UtiliyService) {
+    this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
+    this.seo.cleanCanonicalUrl();
+    this.seo.setCanonicalURL();
+  }
+  ngOnInit(): void { this.utilityService.scrollToSpecifyPosition(); }
+  indietro(): void { this.router.navigate([this.router.url.slice(0, this.router.url.lastIndexOf('/'))]); }
+}
+
+// MC_ARCHIVIO_COMPLESSIVO_V33 - unica fonte dati, usata anche dalle viste aggregate.
+export function archivioAggregabile() {
+  return [
     {
       "id": "1",
       "luogo": "SAN DONATO VAL DI COMINO - STRADA REGIONALE 509 (FR)",
@@ -182,12 +195,4 @@ export class WebCamLimitrofeComponent implements OnInit {
       "windyId": "1609104243"
     }
   ];
-
-  constructor(private seo: SEOService, protected router: Router, public utilityService: UtiliyService) {
-    this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
-    this.seo.cleanCanonicalUrl();
-    this.seo.setCanonicalURL();
-  }
-  ngOnInit(): void { this.utilityService.scrollToSpecifyPosition(); }
-  indietro(): void { this.router.navigate([this.router.url.slice(0, this.router.url.lastIndexOf('/'))]); }
 }

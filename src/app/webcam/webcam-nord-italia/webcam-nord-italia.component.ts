@@ -1,3 +1,15 @@
+import { WEBCAM_V11_EMILIA } from '../webcam-v11.data';
+import { WEBCAM_V11_OVEST } from '../webcam-v11.data';
+import { WEBCAM_V11_EST } from '../webcam-v11.data';
+import { WEBCAM_V10_EST, WEBCAM_V10_OVEST } from '../webcam-v10.data';
+import { WEBCAM_V9_ALL } from './webcam-v9.data';
+import { WEBCAM_V8_ALL } from './webcam-v8.data';
+import { WEBCAM_V7_ALL } from './webcam-v7.data';
+import { WEBCAM_VENETO_V4 } from './webcam-veneto-v4.data';
+import { WEBCAM_LOMBARDIA_V4 } from './webcam-lombardia-v4.data';
+import { WEBCAM_LIGURIA_LOMBARDIA } from './webcam-liguria-lombardia.data';
+import { WEBCAM_PIEMONTE } from './webcam-piemonte.data';
+import { WEBCAM_FRIULI } from './webcam-friuli.data';
 import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {SEOService} from '../../service/seoservice.service';
 import {Router} from '@angular/router';
@@ -18,6 +30,19 @@ export class WebcamNordItaliaComponent implements OnInit {
   ogImage: string;
 
   readonly webcam = [
+    ...WEBCAM_V10_EST,
+    ...WEBCAM_V11_EST,
+    ...WEBCAM_V10_OVEST,
+    ...WEBCAM_V11_OVEST,
+    ...WEBCAM_V7_ALL,
+    ...WEBCAM_V8_ALL,
+    ...WEBCAM_V9_ALL,
+    ...WEBCAM_VENETO_V4,
+    ...WEBCAM_LOMBARDIA_V4,
+
+    ...WEBCAM_PIEMONTE,
+    ...WEBCAM_LIGURIA_LOMBARDIA,
+    ...WEBCAM_FRIULI,
     {
       id: "nord-001",
       luogo: "VAL MARTELLO - GHIACCIAI DEL CEVEDALE (BZ)",

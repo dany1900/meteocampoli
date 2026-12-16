@@ -1,5 +1,10 @@
 <br>
 <mat-tab-group animationDuration="0ms" [selectedIndex]="id" (selectedIndexChange)="tabSelectionChanged($event)">
+  <mat-tab label="TUTTE LE ISOLE">
+    <ng-template matTabContent>
+      <app-webcam-aggregato ambito="isole"></app-webcam-aggregato>
+    </ng-template>
+  </mat-tab>
   <mat-tab label="SARDEGNA">
     <br>
     <ng-template matTabContent>

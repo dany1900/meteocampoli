@@ -472,7 +472,7 @@
 }
 
 [data-col="tempMedia"] {
-  --head: #a7f1bc;
+  --head: #d3e4fa;
 }
 
 [data-col="vento"] {
@@ -493,66 +493,6 @@
 
 .history-shell .table-wrap th {
   color: var(--head,#fff) !important;
-}
-
-[data-tone="ice"] {
-  --tone: #b4f1ff;
-  --wash: #17466b;
-  --wash-alt: #20547b;
-}
-
-[data-tone="cool"] {
-  --tone: #9ed8ff;
-  --wash: #173b62;
-  --wash-alt: #204a73;
-}
-
-[data-tone="mild"] {
-  --tone: #a9f5be;
-  --wash: #17483d;
-  --wash-alt: #205747;
-}
-
-[data-tone="warm"] {
-  --tone: #ffdb91;
-  --wash: #60451e;
-  --wash-alt: #705226;
-}
-
-[data-tone="hot"] {
-  --tone: #ffc0b1;
-  --wash: #653134;
-  --wash-alt: #783c3e;
-}
-
-[data-tone="rain"] {
-  --tone: #9cdaff;
-  --wash: #163d68;
-  --wash-alt: #204d79;
-}
-
-[data-tone="wind"] {
-  --tone: #ffe099;
-  --wash: #514322;
-  --wash-alt: #62502a;
-}
-
-[data-tone="pressure"] {
-  --tone: #e0caff;
-  --wash: #40335e;
-  --wash-alt: #4e406f;
-}
-
-[data-tone="humidity"] {
-  --tone: #9bf9e3;
-  --wash: #174a4b;
-  --wash-alt: #20595a;
-}
-
-[data-tone="muted"] {
-  --tone: #c1cfdf;
-  --wash: #243649;
-  --wash-alt: #304359;
 }
 
 .history-shell .footnote {
@@ -1078,3 +1018,316 @@ button:focus-visible,select:focus-visible {
     --font-tabella-riepilogo-valori: clamp(9px, 2.65vw, 13px);
   }
 }
+
+/* =========================================================
+   3.8.0 — HEATMAP / shared visual system, no data mutations
+   ========================================================= */
+.history-shell {
+  box-sizing: border-box;
+  background: radial-gradient(ellipse at 92% 0%, #163b64 0%, transparent 42%), #081525;
+  border-color: #3a658a;
+}
+.history-shell .panel {
+  background: linear-gradient(155deg,#132b44,#0b2035 70%);
+  border-color: #36546e;
+}
+.history-shell .metric {
+  position: relative;
+  border: 1px solid var(--accent,#476783);
+  border-top: 3px solid var(--accent,#476783);
+  background: linear-gradient(145deg,var(--wash,#203b55),#0d2136 88%);
+  box-shadow: inset 0 1px 0 #ffffff17, 0 4px 12px #020b1633;
+  border-radius: 12px;
+}
+.history-shell .metric-line {
+  height: 3px;
+  background: var(--accent,#84b8e3);
+  opacity: .9;
+}
+.history-shell .metric[data-col="pioggia"] .metric-line {
+  background: linear-gradient(90deg,#20374e,#20374e);
+  position: relative;
+}
+.history-shell .metric[data-col="pioggia"] .metric-line::after {
+  content: '';
+  display: block;
+  height: 100%;
+  width: var(--rain-bar,0%);
+  min-width: calc(3px * var(--rain-visible,0));
+  border-radius: inherit;
+  background: var(--accent);
+}
+.history-shell .table-wrap {
+  border-color: #456884;
+  border-radius: 12px;
+}
+.history-shell .table-wrap th {
+  position: sticky;
+  top: var(--mc-history-sticky-top,0px);
+  z-index: 4;
+  background: #193852 !important;
+  box-shadow: inset 0 -3px 0 var(--head,#65839d);
+  border-bottom: 1px solid #456884 !important;
+}
+.history-shell .table-wrap th:first-child { position: sticky; z-index: 5; }
+.history-shell .table-wrap th[aria-sort="ascending"],
+.history-shell .table-wrap th[aria-sort="descending"] { background: #254c6d !important; }
+.history-shell .table-wrap th .column-heading { position: relative; padding-bottom: 15px !important; }
+.history-shell .sort-state { position: absolute; bottom: 1px; font-size: 13px; line-height: 1; color: #e0f6ff; }
+.history-shell .table-wrap tbody td {
+  color: #f5f9ff !important;
+  border-right-color: #ffffff19 !important;
+  border-bottom-color: #ffffff20 !important;
+  position: relative;
+}
+.history-shell .table-wrap tbody td:first-child { background: #172f49 !important; }
+.history-shell .table-wrap tbody tr:nth-child(even) td:first-child { background: #1d3852 !important; }
+.history-shell .table-wrap tbody td[data-col="pioggia"],
+.history-shell .table-wrap tbody td[data-col="pioggiaGiornalieraMax"],
+.history-shell .table-wrap tfoot td[data-col="pioggia"] {
+  color: #fff !important;
+  padding-bottom: 15px !important;
+  box-shadow: inset 1px 0 0 #91c5ff26, inset -1px 0 0 #91c5ff26 !important;
+}
+.history-shell .table-wrap td[data-col="pioggia"]::after,
+.history-shell .table-wrap td[data-col="pioggiaGiornalieraMax"]::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 4px;
+  bottom: 4px;
+  height: 3px;
+  width: calc(var(--rain-bar,0%) * 0.88);
+  max-width: calc(100% - 8px);
+  min-width: calc(3px * var(--rain-visible,0));
+  background: var(--accent);
+  border-radius: 3px;
+  pointer-events: none;
+}
+.history-shell .table-wrap tfoot td:not(:first-child) { color: #fff !important; }
+.history-shell .table-wrap tbody tr:hover td { filter: brightness(1.13); box-shadow: inset 0 1px #e4f3ff55, inset 0 -1px #e4f3ff55; }
+.history-shell .table-wrap tbody tr:hover td:first-child { background: #315779 !important; }
+.history-shell .heat-legends { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 12px; }
+.history-shell .heat-legend { flex: 1 1 190px; min-width: 0; max-width: 420px; color: #dbe8f6; }
+.history-shell .heat-legend > span { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.history-shell .heat-swatches { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 3px; }
+.history-shell .heat-swatches > span { display: block; text-align: center; border-top: 5px solid var(--swatch); padding: 3px 0 0; font-size: 12px; font-weight: 600; line-height: 1.15; white-space: nowrap; }
+@media (max-width: 1025px) and (orientation: portrait) {
+  .history-shell .heat-legends { gap: 9px; }
+  .history-shell .heat-legend { flex-basis: 210px; }
+  .history-shell .heat-swatches > span { font-size: clamp(11px,1.8vw,16px); }
+  .history-shell .heat-legend > span { font-size: clamp(12px,2vw,18px); }
+  .history-shell .table-wrap th { position: static; }
+  .history-shell .table-wrap th:first-child { position: static; }
+  .history-shell .table-wrap tbody td[data-col="pioggia"],
+  .history-shell .table-wrap tbody td[data-col="pioggiaGiornalieraMax"] { padding-bottom: 12px !important; }
+  .history-shell .table-wrap td[data-col="pioggia"]::after,
+  .history-shell .table-wrap td[data-col="pioggiaGiornalieraMax"]::after { height: 3px; bottom: 3px; }
+}
+@media (max-width: 480px) {
+  .history-shell .heat-legend { max-width: none; flex-basis: 100%; }
+  .history-shell .heat-legends { gap: 8px; }
+  .history-shell .metric { padding: 10px 8px; }
+  .history-shell .sort-state { font-size: 11px; }
+}
+
+/* 3.8.1: wind uses a distinct intensity bar, independent of temperature. */
+.history-shell .table-wrap td[data-col="vento"] { position: relative; padding-bottom: 15px !important; }
+.history-shell .table-wrap td[data-col="vento"]::after {
+  content: ''; position: absolute; inset-inline-start: 4px; bottom: 4px;
+  height: 3px; width: calc(var(--wind-bar,0%) * .88);
+  max-width: calc(100% - 8px); min-width: calc(3px * var(--wind-visible,0));
+  background: var(--accent); border-radius: 3px; pointer-events: none;
+}
+.history-shell .table-wrap th[data-col="vento"] { --head: #ff6579; }
+.history-shell .table-wrap th[data-col="vento"] .column-heading { color: #ffb6c0; }
+.history-shell .heat-legend { flex-basis: 210px; }
+@media (max-width: 1025px) and (orientation: portrait) {
+  .history-shell .table-wrap td[data-col="vento"] { padding-bottom: 12px !important; }
+  .history-shell .table-wrap td[data-col="vento"]::after { bottom: 3px; }
+}
+@media (max-width: 480px) { .history-shell .heat-legend { flex-basis: 100%; } }
+
+/* 3.8.2: stronger rain scale and readable legends. */
+.history-shell .heat-legend > span { font-size: 15px; }
+.history-shell .heat-swatches > span { font-size: 14px; }
+.history-shell .table-wrap td[data-col="pioggia"]::after,
+.history-shell .table-wrap td[data-col="pioggiaGiornalieraMax"]::after { height: 4px; opacity: var(--rain-visible,0); }
+@media (max-width: 1025px) and (orientation: portrait) {
+  .history-shell .heat-legend > span { font-size: clamp(14px,2.2vw,20px); }
+  .history-shell .heat-swatches > span { font-size: clamp(12px,2vw,18px); }
+}
+
+
+/* 3.8.3 — Misure stabili: niente adattamento automatico durante lo scroll. */
+.history-shell .table-wrap {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.history-shell .table-wrap table {
+  table-layout: fixed !important;
+  font-variant-numeric: tabular-nums;
+}
+.history-shell .table-wrap td .fit-text {
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  transition: none !important;
+}
+.history-shell .table-wrap td .fit-text .range-value,
+.history-shell .table-wrap td .fit-text .range-separator {
+  font-size: inherit !important;
+}
+.history-shell .table-wrap tbody td {
+  vertical-align: middle !important;
+}
+@media (max-width: 1100px) {
+  .history-shell .table-wrap td[data-col="pressione"] .fit-text {
+    font-size: var(--fit-font, var(--font-pressione)) !important;
+  }
+  .history-shell .table-wrap tbody td {
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+}
+
+/* 3.8.4: frost threshold and distinct silver wind indicator. */
+.history-shell .table-wrap td[data-col^="temp"] {
+  box-shadow: inset 0 0 0 1px var(--frost-line,transparent);
+}
+.history-shell .metric[data-col^="temp"] {
+  box-shadow: inset 0 0 0 1px var(--frost-line,transparent), 0 4px 12px #020b1633;
+}
+.history-shell .table-wrap td[data-col="vento"]::after {
+  background: #e2e8f0;
+  height: 3px;
+}
+
+/* 3.8.6 — visible dendritic frost from the first negative tenth.
+   Explicit parity selectors outrank the alternating-row background shorthand. */
+.history-shell .table-wrap tbody tr td[data-col^="temp"],
+.history-shell .table-wrap tbody tr:nth-child(even) td[data-col^="temp"],
+.history-shell .table-wrap tfoot tr td[data-col^="temp"],
+.history-shell .metric[data-col^="temp"] {
+  background-image:
+    radial-gradient(ellipse at center, rgb(5 18 42 / calc(var(--ice-strength,0) * .32)) 0%, transparent 68%),
+    var(--ice-texture,linear-gradient(transparent,transparent)),
+    var(--heat-texture,linear-gradient(transparent,transparent)),
+    var(--ice-base,linear-gradient(transparent,transparent)) !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  box-shadow: inset 0 0 0 1px var(--frost-line,transparent), inset 0 0 9px rgb(183 230 255 / calc(var(--ice-strength,0) * .55)), inset 0 0 10px rgb(255 179 53 / var(--heat-strength,0));
+}
+.history-shell .metric[data-col^="temp"] { --ice-base: linear-gradient(145deg,var(--wash,#203b55),#0d2136 88%); }
+.history-shell .table-wrap tfoot td[data-col^="temp"] { --ice-base: linear-gradient(180deg,#ffffff12,#07182c55); }
+
+/* 3.8.7 — frost intensity tiers and heat above 40 C. */
+:host {
+  --mc-frost-light: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2064%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%220.7%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23e8fbff%22%20stop-opacity%3D%22.50%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%239edfff%22%20stop-opacity%3D%22.08%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d9f9ff%22%20stop-opacity%3D%22.35%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url%28%23g%29%22%20d%3D%22M0%200H120L106%207%2096%204%2078%209%2061%203%2043%208%2025%204%2013%2013%200%2031ZM0%2064V41L11%2051%2024%2055%2038%2061%2057%2057%2073%2062%2091%2056%20107%2053%20120%2039V64Z%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e7faff%22%20stroke-width%3D%22.95%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22%3E%3Cpath%20d%3D%22M3%203%20L23.13%2016.07%20M7.63%206.01%20L17.34%202.08%20M12.48%204.05%20l3.07%202.00%20M7.63%206.01%20L7.99%2016.47%20M7.81%2011.24%20l3.07%202.00%20M11.66%208.62%20L19.23%205.56%20M15.44%207.09%20l2.40%201.56%20M11.66%208.62%20L11.94%2016.78%20M11.80%2012.70%20l2.40%201.56%20M15.68%2011.23%20L21.12%209.04%20M18.40%2010.14%20l1.72%201.12%20M15.68%2011.23%20L15.89%2017.09%20M15.78%2014.16%20l1.72%201.12%20M19.30%2013.59%20L22.82%2012.17%20M19.30%2013.59%20L19.44%2017.37%22%2F%3E%3Cpath%20d%3D%22M0%2021%20L17.39%2016.34%20M4.00%2019.93%20L6.82%2012.17%20M5.41%2016.05%20l2.79%20-0.75%20M4.00%2019.93%20L10.32%2025.23%20M7.16%2022.58%20l2.79%20-0.75%20M7.48%2019.00%20L9.71%2012.87%20M8.59%2015.93%20l2.21%20-0.59%20M7.48%2019.00%20L12.47%2023.19%20M9.98%2021.09%20l2.21%20-0.59%20M10.95%2018.06%20L12.59%2013.56%20M11.77%2015.81%20l1.62%20-0.43%20M10.95%2018.06%20L14.63%2021.15%20M12.79%2019.61%20l1.62%20-0.43%20M14.08%2017.23%20L15.19%2014.18%20M14.08%2017.23%20L16.57%2019.31%22%2F%3E%3Cpath%20d%3D%22M8%2060%20L24.97%2043.03%20M11.90%2056.10%20L10.09%2045.79%20M10.99%2050.94%20l2.59%20-2.59%20M11.90%2056.10%20L22.21%2057.91%20M17.06%2057.01%20l2.59%20-2.59%20M15.30%2052.70%20L13.88%2044.66%20M14.59%2048.68%20l2.02%20-2.02%20M15.30%2052.70%20L23.34%2054.12%20M19.32%2053.41%20l2.02%20-2.02%20M18.69%2049.31%20L17.67%2043.54%20M18.18%2046.42%20l1.45%20-1.45%20M18.69%2049.31%20L24.46%2050.33%20M21.58%2049.82%20l1.45%20-1.45%20M21.75%2046.25%20L21.09%2042.52%20M21.75%2046.25%20L25.48%2046.91%22%2F%3E%3Cpath%20d%3D%22M116%202%20L97.09%2016.78%20M111.65%205.40%20L112.20%2015.85%20M111.92%2010.63%20l-2.89%202.26%20M111.65%205.40%20L101.64%202.34%20M106.64%203.87%20l-2.89%202.26%20M107.87%208.35%20L108.30%2016.51%20M108.08%2012.43%20l-2.25%201.76%20M107.87%208.35%20L100.06%205.97%20M103.96%207.16%20l-2.25%201.76%20M104.09%2011.31%20L104.39%2017.16%20M104.24%2014.24%20l-1.62%201.26%20M104.09%2011.31%20L98.48%209.59%20M101.28%2010.45%20l-1.62%201.26%20M100.68%2013.97%20L100.88%2017.75%20M100.68%2013.97%20L97.06%2012.86%22%2F%3E%3Cpath%20d%3D%22M120%2035%20L102.00%2035.00%20M115.86%2035.00%20L111.13%2041.76%20M113.49%2038.38%20l-2.89%200.00%20M115.86%2035.00%20L111.13%2028.24%20M113.49%2031.62%20l-2.89%200.00%20M112.26%2035.00%20L108.52%2040.34%20M110.39%2037.67%20l-2.28%200.00%20M112.26%2035.00%20L108.52%2029.66%20M110.39%2032.33%20l-2.28%200.00%20M108.66%2035.00%20L105.91%2038.93%20M107.28%2036.96%20l-1.68%200.00%20M108.66%2035.00%20L105.91%2031.07%20M107.28%2033.04%20l-1.68%200.00%20M105.42%2035.00%20L103.56%2037.66%20M105.42%2035.00%20L103.56%2032.34%22%2F%3E%3Cpath%20d%3D%22M115%2060%20L98.03%2043.03%20M111.10%2056.10%20L100.79%2057.91%20M105.94%2057.01%20l-2.59%20-2.59%20M111.10%2056.10%20L112.91%2045.79%20M112.01%2050.94%20l-2.59%20-2.59%20M107.70%2052.70%20L99.66%2054.12%20M103.68%2053.41%20l-2.02%20-2.02%20M107.70%2052.70%20L109.12%2044.66%20M108.41%2048.68%20l-2.02%20-2.02%20M104.31%2049.31%20L98.54%2050.33%20M101.42%2049.82%20l-1.45%20-1.45%20M104.31%2049.31%20L105.33%2043.54%20M104.82%2046.42%20l-1.45%20-1.45%20M101.25%2046.25%20L97.52%2046.91%20M101.25%2046.25%20L101.91%2042.52%22%2F%3E%3Cpath%20d%3D%22M38%200%20L39.05%2011.95%20M38.24%202.75%20L43.47%205.77%20M40.85%204.26%20l0.18%202.10%20M38.24%202.75%20L33.62%206.63%20M35.93%204.69%20l0.18%202.10%20M38.45%205.14%20L42.68%207.58%20M40.56%206.36%20l0.15%201.70%20M38.45%205.14%20L34.71%208.28%20M36.58%206.71%20l0.15%201.70%20M38.66%207.53%20L41.89%209.40%20M40.27%208.46%20l0.11%201.30%20M38.66%207.53%20L35.80%209.93%20M37.23%208.73%20l0.11%201.30%20M38.85%209.68%20L41.18%2011.03%20M38.85%209.68%20L36.78%2011.41%22%2F%3E%3Cpath%20d%3D%22M83%2064%20L81.87%2051.05%20M82.74%2061.02%20L77.19%2057.82%20M79.97%2059.42%20l-0.20%20-2.23%20M82.74%2061.02%20L87.65%2056.90%20M85.19%2058.96%20l-0.20%20-2.23%20M82.51%2058.43%20L78.05%2055.85%20M80.28%2057.14%20l-0.16%20-1.80%20M82.51%2058.43%20L86.46%2055.12%20M84.49%2056.77%20l-0.16%20-1.80%20M82.29%2055.84%20L78.90%2053.89%20M80.59%2054.86%20l-0.12%20-1.36%20M82.29%2055.84%20L85.28%2053.33%20M83.78%2054.58%20l-0.12%20-1.36%20M82.08%2053.51%20L79.67%2052.12%20M82.08%2053.51%20L84.22%2051.72%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23f2fcff%22%20opacity%3D%22.45%22%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%229%22%20r%3D%221.3%22%2F%3E%3Ccircle%20cx%3D%22105%22%20cy%3D%2213%22%20r%3D%221.2%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2254%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%22111%22%20cy%3D%2249%22%20r%3D%221.4%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --mc-frost-medium: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2064%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%220.7%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23e8fbff%22%20stop-opacity%3D%22.87%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%239edfff%22%20stop-opacity%3D%22.08%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d9f9ff%22%20stop-opacity%3D%22.62%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url%28%23g%29%22%20d%3D%22M0%200H120L106%207%2096%204%2078%209%2061%203%2043%208%2025%204%2013%2013%200%2031ZM0%2064V41L11%2051%2024%2055%2038%2061%2057%2057%2073%2062%2091%2056%20107%2053%20120%2039V64Z%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e7faff%22%20stroke-width%3D%22.95%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.88%22%3E%3Cpath%20d%3D%22M3%203%20L23.13%2016.07%20M7.63%206.01%20L17.34%202.08%20M12.48%204.05%20l3.07%202.00%20M7.63%206.01%20L7.99%2016.47%20M7.81%2011.24%20l3.07%202.00%20M11.66%208.62%20L19.23%205.56%20M15.44%207.09%20l2.40%201.56%20M11.66%208.62%20L11.94%2016.78%20M11.80%2012.70%20l2.40%201.56%20M15.68%2011.23%20L21.12%209.04%20M18.40%2010.14%20l1.72%201.12%20M15.68%2011.23%20L15.89%2017.09%20M15.78%2014.16%20l1.72%201.12%20M19.30%2013.59%20L22.82%2012.17%20M19.30%2013.59%20L19.44%2017.37%22%2F%3E%3Cpath%20d%3D%22M0%2021%20L17.39%2016.34%20M4.00%2019.93%20L6.82%2012.17%20M5.41%2016.05%20l2.79%20-0.75%20M4.00%2019.93%20L10.32%2025.23%20M7.16%2022.58%20l2.79%20-0.75%20M7.48%2019.00%20L9.71%2012.87%20M8.59%2015.93%20l2.21%20-0.59%20M7.48%2019.00%20L12.47%2023.19%20M9.98%2021.09%20l2.21%20-0.59%20M10.95%2018.06%20L12.59%2013.56%20M11.77%2015.81%20l1.62%20-0.43%20M10.95%2018.06%20L14.63%2021.15%20M12.79%2019.61%20l1.62%20-0.43%20M14.08%2017.23%20L15.19%2014.18%20M14.08%2017.23%20L16.57%2019.31%22%2F%3E%3Cpath%20d%3D%22M8%2060%20L24.97%2043.03%20M11.90%2056.10%20L10.09%2045.79%20M10.99%2050.94%20l2.59%20-2.59%20M11.90%2056.10%20L22.21%2057.91%20M17.06%2057.01%20l2.59%20-2.59%20M15.30%2052.70%20L13.88%2044.66%20M14.59%2048.68%20l2.02%20-2.02%20M15.30%2052.70%20L23.34%2054.12%20M19.32%2053.41%20l2.02%20-2.02%20M18.69%2049.31%20L17.67%2043.54%20M18.18%2046.42%20l1.45%20-1.45%20M18.69%2049.31%20L24.46%2050.33%20M21.58%2049.82%20l1.45%20-1.45%20M21.75%2046.25%20L21.09%2042.52%20M21.75%2046.25%20L25.48%2046.91%22%2F%3E%3Cpath%20d%3D%22M116%202%20L97.09%2016.78%20M111.65%205.40%20L112.20%2015.85%20M111.92%2010.63%20l-2.89%202.26%20M111.65%205.40%20L101.64%202.34%20M106.64%203.87%20l-2.89%202.26%20M107.87%208.35%20L108.30%2016.51%20M108.08%2012.43%20l-2.25%201.76%20M107.87%208.35%20L100.06%205.97%20M103.96%207.16%20l-2.25%201.76%20M104.09%2011.31%20L104.39%2017.16%20M104.24%2014.24%20l-1.62%201.26%20M104.09%2011.31%20L98.48%209.59%20M101.28%2010.45%20l-1.62%201.26%20M100.68%2013.97%20L100.88%2017.75%20M100.68%2013.97%20L97.06%2012.86%22%2F%3E%3Cpath%20d%3D%22M120%2035%20L102.00%2035.00%20M115.86%2035.00%20L111.13%2041.76%20M113.49%2038.38%20l-2.89%200.00%20M115.86%2035.00%20L111.13%2028.24%20M113.49%2031.62%20l-2.89%200.00%20M112.26%2035.00%20L108.52%2040.34%20M110.39%2037.67%20l-2.28%200.00%20M112.26%2035.00%20L108.52%2029.66%20M110.39%2032.33%20l-2.28%200.00%20M108.66%2035.00%20L105.91%2038.93%20M107.28%2036.96%20l-1.68%200.00%20M108.66%2035.00%20L105.91%2031.07%20M107.28%2033.04%20l-1.68%200.00%20M105.42%2035.00%20L103.56%2037.66%20M105.42%2035.00%20L103.56%2032.34%22%2F%3E%3Cpath%20d%3D%22M115%2060%20L98.03%2043.03%20M111.10%2056.10%20L100.79%2057.91%20M105.94%2057.01%20l-2.59%20-2.59%20M111.10%2056.10%20L112.91%2045.79%20M112.01%2050.94%20l-2.59%20-2.59%20M107.70%2052.70%20L99.66%2054.12%20M103.68%2053.41%20l-2.02%20-2.02%20M107.70%2052.70%20L109.12%2044.66%20M108.41%2048.68%20l-2.02%20-2.02%20M104.31%2049.31%20L98.54%2050.33%20M101.42%2049.82%20l-1.45%20-1.45%20M104.31%2049.31%20L105.33%2043.54%20M104.82%2046.42%20l-1.45%20-1.45%20M101.25%2046.25%20L97.52%2046.91%20M101.25%2046.25%20L101.91%2042.52%22%2F%3E%3Cpath%20d%3D%22M38%200%20L39.05%2011.95%20M38.24%202.75%20L43.47%205.77%20M40.85%204.26%20l0.18%202.10%20M38.24%202.75%20L33.62%206.63%20M35.93%204.69%20l0.18%202.10%20M38.45%205.14%20L42.68%207.58%20M40.56%206.36%20l0.15%201.70%20M38.45%205.14%20L34.71%208.28%20M36.58%206.71%20l0.15%201.70%20M38.66%207.53%20L41.89%209.40%20M40.27%208.46%20l0.11%201.30%20M38.66%207.53%20L35.80%209.93%20M37.23%208.73%20l0.11%201.30%20M38.85%209.68%20L41.18%2011.03%20M38.85%209.68%20L36.78%2011.41%22%2F%3E%3Cpath%20d%3D%22M83%2064%20L81.87%2051.05%20M82.74%2061.02%20L77.19%2057.82%20M79.97%2059.42%20l-0.20%20-2.23%20M82.74%2061.02%20L87.65%2056.90%20M85.19%2058.96%20l-0.20%20-2.23%20M82.51%2058.43%20L78.05%2055.85%20M80.28%2057.14%20l-0.16%20-1.80%20M82.51%2058.43%20L86.46%2055.12%20M84.49%2056.77%20l-0.16%20-1.80%20M82.29%2055.84%20L78.90%2053.89%20M80.59%2054.86%20l-0.12%20-1.36%20M82.29%2055.84%20L85.28%2053.33%20M83.78%2054.58%20l-0.12%20-1.36%20M82.08%2053.51%20L79.67%2052.12%20M82.08%2053.51%20L84.22%2051.72%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23f2fcff%22%20opacity%3D%22.75%22%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%229%22%20r%3D%221.3%22%2F%3E%3Ccircle%20cx%3D%22105%22%20cy%3D%2213%22%20r%3D%221.2%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2254%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%22111%22%20cy%3D%2249%22%20r%3D%221.4%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --mc-frost-heavy: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2064%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%220.7%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23e8fbff%22%20stop-opacity%3D%22.87%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%239edfff%22%20stop-opacity%3D%22.08%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d9f9ff%22%20stop-opacity%3D%22.62%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url%28%23g%29%22%20d%3D%22M0%200H120L106%207%2096%204%2078%209%2061%203%2043%208%2025%204%2013%2013%200%2031ZM0%2064V41L11%2051%2024%2055%2038%2061%2057%2057%2073%2062%2091%2056%20107%2053%20120%2039V64Z%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e7faff%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20opacity%3D%221%22%3E%3Cpath%20d%3D%22M3%203%20L23.13%2016.07%20M7.63%206.01%20L17.34%202.08%20M12.48%204.05%20l3.07%202.00%20M7.63%206.01%20L7.99%2016.47%20M7.81%2011.24%20l3.07%202.00%20M11.66%208.62%20L19.23%205.56%20M15.44%207.09%20l2.40%201.56%20M11.66%208.62%20L11.94%2016.78%20M11.80%2012.70%20l2.40%201.56%20M15.68%2011.23%20L21.12%209.04%20M18.40%2010.14%20l1.72%201.12%20M15.68%2011.23%20L15.89%2017.09%20M15.78%2014.16%20l1.72%201.12%20M19.30%2013.59%20L22.82%2012.17%20M19.30%2013.59%20L19.44%2017.37%22%2F%3E%3Cpath%20d%3D%22M0%2021%20L17.39%2016.34%20M4.00%2019.93%20L6.82%2012.17%20M5.41%2016.05%20l2.79%20-0.75%20M4.00%2019.93%20L10.32%2025.23%20M7.16%2022.58%20l2.79%20-0.75%20M7.48%2019.00%20L9.71%2012.87%20M8.59%2015.93%20l2.21%20-0.59%20M7.48%2019.00%20L12.47%2023.19%20M9.98%2021.09%20l2.21%20-0.59%20M10.95%2018.06%20L12.59%2013.56%20M11.77%2015.81%20l1.62%20-0.43%20M10.95%2018.06%20L14.63%2021.15%20M12.79%2019.61%20l1.62%20-0.43%20M14.08%2017.23%20L15.19%2014.18%20M14.08%2017.23%20L16.57%2019.31%22%2F%3E%3Cpath%20d%3D%22M8%2060%20L24.97%2043.03%20M11.90%2056.10%20L10.09%2045.79%20M10.99%2050.94%20l2.59%20-2.59%20M11.90%2056.10%20L22.21%2057.91%20M17.06%2057.01%20l2.59%20-2.59%20M15.30%2052.70%20L13.88%2044.66%20M14.59%2048.68%20l2.02%20-2.02%20M15.30%2052.70%20L23.34%2054.12%20M19.32%2053.41%20l2.02%20-2.02%20M18.69%2049.31%20L17.67%2043.54%20M18.18%2046.42%20l1.45%20-1.45%20M18.69%2049.31%20L24.46%2050.33%20M21.58%2049.82%20l1.45%20-1.45%20M21.75%2046.25%20L21.09%2042.52%20M21.75%2046.25%20L25.48%2046.91%22%2F%3E%3Cpath%20d%3D%22M116%202%20L97.09%2016.78%20M111.65%205.40%20L112.20%2015.85%20M111.92%2010.63%20l-2.89%202.26%20M111.65%205.40%20L101.64%202.34%20M106.64%203.87%20l-2.89%202.26%20M107.87%208.35%20L108.30%2016.51%20M108.08%2012.43%20l-2.25%201.76%20M107.87%208.35%20L100.06%205.97%20M103.96%207.16%20l-2.25%201.76%20M104.09%2011.31%20L104.39%2017.16%20M104.24%2014.24%20l-1.62%201.26%20M104.09%2011.31%20L98.48%209.59%20M101.28%2010.45%20l-1.62%201.26%20M100.68%2013.97%20L100.88%2017.75%20M100.68%2013.97%20L97.06%2012.86%22%2F%3E%3Cpath%20d%3D%22M120%2035%20L102.00%2035.00%20M115.86%2035.00%20L111.13%2041.76%20M113.49%2038.38%20l-2.89%200.00%20M115.86%2035.00%20L111.13%2028.24%20M113.49%2031.62%20l-2.89%200.00%20M112.26%2035.00%20L108.52%2040.34%20M110.39%2037.67%20l-2.28%200.00%20M112.26%2035.00%20L108.52%2029.66%20M110.39%2032.33%20l-2.28%200.00%20M108.66%2035.00%20L105.91%2038.93%20M107.28%2036.96%20l-1.68%200.00%20M108.66%2035.00%20L105.91%2031.07%20M107.28%2033.04%20l-1.68%200.00%20M105.42%2035.00%20L103.56%2037.66%20M105.42%2035.00%20L103.56%2032.34%22%2F%3E%3Cpath%20d%3D%22M115%2060%20L98.03%2043.03%20M111.10%2056.10%20L100.79%2057.91%20M105.94%2057.01%20l-2.59%20-2.59%20M111.10%2056.10%20L112.91%2045.79%20M112.01%2050.94%20l-2.59%20-2.59%20M107.70%2052.70%20L99.66%2054.12%20M103.68%2053.41%20l-2.02%20-2.02%20M107.70%2052.70%20L109.12%2044.66%20M108.41%2048.68%20l-2.02%20-2.02%20M104.31%2049.31%20L98.54%2050.33%20M101.42%2049.82%20l-1.45%20-1.45%20M104.31%2049.31%20L105.33%2043.54%20M104.82%2046.42%20l-1.45%20-1.45%20M101.25%2046.25%20L97.52%2046.91%20M101.25%2046.25%20L101.91%2042.52%22%2F%3E%3Cpath%20d%3D%22M38%200%20L39.05%2011.95%20M38.24%202.75%20L43.47%205.77%20M40.85%204.26%20l0.18%202.10%20M38.24%202.75%20L33.62%206.63%20M35.93%204.69%20l0.18%202.10%20M38.45%205.14%20L42.68%207.58%20M40.56%206.36%20l0.15%201.70%20M38.45%205.14%20L34.71%208.28%20M36.58%206.71%20l0.15%201.70%20M38.66%207.53%20L41.89%209.40%20M40.27%208.46%20l0.11%201.30%20M38.66%207.53%20L35.80%209.93%20M37.23%208.73%20l0.11%201.30%20M38.85%209.68%20L41.18%2011.03%20M38.85%209.68%20L36.78%2011.41%22%2F%3E%3Cpath%20d%3D%22M83%2064%20L81.87%2051.05%20M82.74%2061.02%20L77.19%2057.82%20M79.97%2059.42%20l-0.20%20-2.23%20M82.74%2061.02%20L87.65%2056.90%20M85.19%2058.96%20l-0.20%20-2.23%20M82.51%2058.43%20L78.05%2055.85%20M80.28%2057.14%20l-0.16%20-1.80%20M82.51%2058.43%20L86.46%2055.12%20M84.49%2056.77%20l-0.16%20-1.80%20M82.29%2055.84%20L78.90%2053.89%20M80.59%2054.86%20l-0.12%20-1.36%20M82.29%2055.84%20L85.28%2053.33%20M83.78%2054.58%20l-0.12%20-1.36%20M82.08%2053.51%20L79.67%2052.12%20M82.08%2053.51%20L84.22%2051.72%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23f2fcff%22%20opacity%3D%22.75%22%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%229%22%20r%3D%221.3%22%2F%3E%3Ccircle%20cx%3D%22105%22%20cy%3D%2213%22%20r%3D%221.2%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2254%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%22111%22%20cy%3D%2249%22%20r%3D%221.4%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23d7faff%22%20stroke-width%3D%221.2%22%20opacity%3D%22.8%22%3E%3Cpath%20d%3D%22M0%2016L26%2023L38%208L52%200%20M26%2023L18%2037L0%2044%20M120%2013L95%2023L85%207L70%200%20M95%2023L104%2043L120%2048%20M0%2064L28%2048L42%2064%20M120%2064L91%2048L76%2064%22%2F%3E%3C%2Fg%3E%3Cpath%20fill%3D%22%23d9faff%22%20opacity%3D%22.35%22%20d%3D%22M0%200H120V5L98%208L78%204L60%209L40%204L18%2012L0%2026ZM0%2064H120V59L104%2051L85%2059L67%2055L46%2061L24%2054L0%2040Z%22%2F%3E%3C%2Fsvg%3E");
+  --mc-heat-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2064%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22f%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%220%22%20y2%3D%220%22%3E%3Cstop%20stop-color%3D%22%23ffdd70%22%2F%3E%3Cstop%20offset%3D%22.48%22%20stop-color%3D%22%23ff8e27%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ff5920%22%20stop-opacity%3D%22.1%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url%28%23f%29%22%20opacity%3D%22.9%22%20d%3D%22M0%2064V22Q12%2036%207%2046Q22%2038%2018%2024Q35%2040%2030%2055Q46%2051%2044%2043Q57%2054%2063%2058Q73%2052%2076%2041Q86%2045%2083%2055Q101%2044%2096%2024Q111%2031%20108%2046Q119%2038%20120%2022V64Z%22%2F%3E%3Cg%20fill%3D%22%23fff0ad%22%20opacity%3D%22.85%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2212%22%20r%3D%221.7%22%2F%3E%3Ccircle%20cx%3D%22108%22%20cy%3D%2217%22%20r%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%227%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%2297%22%20cy%3D%226%22%20r%3D%221.3%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+}
+
+/* 3.8.9: clearer wind ribbons and vortices, more legible than scratch-like streaks. */
+:host {
+  --mc-gust-light: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2042%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%3E%3Cstop%20stop-color%3D%22%2371849c%22%2F%3E%3Cstop%20offset%3D%22.48%22%20stop-color%3D%22%23f5faff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239baec4%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20opacity%3D%220.75%22%3E%3Cpath%20d%3D%22M1%207%20C10%20-1%2029%20-1%2041%207%20C31%2013%2025%2017%2028%2024%20C31%2033%2015%2036%2018%2044%20C21%2050%2012%2055%207%2059%20C14%2046%204%2039%2011%2028%20C18%2017%203%2016%201%207Z%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2352647d%22%20stroke-width%3D%222.3%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M4%208%20C13%2017%2032%202%2037%208%20M8%2019%20C21%2025%2029%2013%2028%2016%20M12%2030%20C18%2033%2029%2024%2026%2023%20M10%2041%20C20%2039%2023%2032%2021%2032%20M12%2049%20L17%2044%22%2F%3E%3C%2Fg%3E%3Cellipse%20cx%3D%2210%22%20cy%3D%2259%22%20rx%3D%229%22%20ry%3D%222%22%20fill%3D%22%23dceaf7%22%20opacity%3D%22.65%22%2F%3E%3Cg%20fill%3D%22%23f5faff%22%3E%3Ccircle%20cx%3D%223%22%20cy%3D%2254%22%20r%3D%221.3%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2256%22%20r%3D%221.5%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --mc-gust-medium: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2042%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%3E%3Cstop%20stop-color%3D%22%2371849c%22%2F%3E%3Cstop%20offset%3D%22.48%22%20stop-color%3D%22%23f5faff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239baec4%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20opacity%3D%220.9%22%3E%3Cpath%20d%3D%22M1%207%20C10%20-1%2029%20-1%2041%207%20C31%2013%2025%2017%2028%2024%20C31%2033%2015%2036%2018%2044%20C21%2050%2012%2055%207%2059%20C14%2046%204%2039%2011%2028%20C18%2017%203%2016%201%207Z%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2352647d%22%20stroke-width%3D%222.3%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M4%208%20C13%2017%2032%202%2037%208%20M8%2019%20C21%2025%2029%2013%2028%2016%20M12%2030%20C18%2033%2029%2024%2026%2023%20M10%2041%20C20%2039%2023%2032%2021%2032%20M12%2049%20L17%2044%22%2F%3E%3C%2Fg%3E%3Cellipse%20cx%3D%2210%22%20cy%3D%2259%22%20rx%3D%229%22%20ry%3D%222%22%20fill%3D%22%23dceaf7%22%20opacity%3D%22.65%22%2F%3E%3Cg%20fill%3D%22%23f5faff%22%3E%3Ccircle%20cx%3D%223%22%20cy%3D%2254%22%20r%3D%221.3%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2256%22%20r%3D%221.5%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --mc-gust-heavy: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2042%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%3E%3Cstop%20stop-color%3D%22%2371849c%22%2F%3E%3Cstop%20offset%3D%22.48%22%20stop-color%3D%22%23f5faff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239baec4%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20opacity%3D%221%22%3E%3Cpath%20d%3D%22M1%207%20C10%20-1%2029%20-1%2041%207%20C31%2013%2025%2017%2028%2024%20C31%2033%2015%2036%2018%2044%20C21%2050%2012%2055%207%2059%20C14%2046%204%2039%2011%2028%20C18%2017%203%2016%201%207Z%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2352647d%22%20stroke-width%3D%222.3%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M4%208%20C13%2017%2032%202%2037%208%20M8%2019%20C21%2025%2029%2013%2028%2016%20M12%2030%20C18%2033%2029%2024%2026%2023%20M10%2041%20C20%2039%2023%2032%2021%2032%20M12%2049%20L17%2044%22%2F%3E%3C%2Fg%3E%3Cellipse%20cx%3D%2210%22%20cy%3D%2259%22%20rx%3D%229%22%20ry%3D%222%22%20fill%3D%22%23dceaf7%22%20opacity%3D%22.65%22%2F%3E%3Cg%20fill%3D%22%23f5faff%22%3E%3Ccircle%20cx%3D%223%22%20cy%3D%2254%22%20r%3D%221.3%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2256%22%20r%3D%221.5%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+}
+.history-shell .table-wrap tbody tr td[data-col="vento"],
+.history-shell .table-wrap tbody tr:nth-child(even) td[data-col="vento"],
+.history-shell .table-wrap tfoot tr td[data-col="vento"],
+.history-shell .metric[data-col="vento"] {
+  background-image:
+    radial-gradient(circle at 84% 20%, rgb(255 255 255 / calc(var(--gust-strength,0) * .16)) 0%, transparent 18%),
+    linear-gradient(90deg, rgb(233 244 255 / calc(var(--gust-strength,0) * .05)) 0%, transparent 34%, transparent 68%, rgb(233 244 255 / calc(var(--gust-strength,0) * .08)) 100%),
+    var(--gust-texture,linear-gradient(transparent,transparent)),
+    var(--gust-base,linear-gradient(transparent,transparent)) !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / calc(var(--gust-strength,0) * .14)),
+    inset 0 0 14px rgb(224 239 255 / calc(var(--gust-strength,0) * .38));
+}
+.history-shell .metric[data-col="vento"] {
+  --gust-base: linear-gradient(145deg,var(--wash,#203b55),#0d2136 88%);
+  background-color: var(--wash,#203b55);
+}
+.history-shell .table-wrap tfoot td[data-col="vento"] {
+  --gust-base: linear-gradient(180deg,#ffffff12,#07182c55);
+  background-color: var(--wash-alt,#203b55) !important;
+}
+
+/* MC-TORNADO-3.8.12 START */
+.history-shell .table-wrap td[data-col="vento"],
+.history-shell .metric[data-col="vento"] strong {
+  text-shadow: 0 1px 2px #29101b, 1px 0 #29101b, -1px 0 #29101b, 0 -1px #29101b;
+}
+.history-shell .heat-swatches:has(> span:nth-child(7)) {
+  grid-template-columns: repeat(7,minmax(0,1fr));
+  gap: 1px;
+}
+.history-shell .heat-swatches:has(> span:nth-child(7)) > span {
+  font-size: clamp(9px, 1.15vw, 13px);
+  letter-spacing: -.3px;
+}
+/* MC-TORNADO-3.8.12 END */
+
+/* MC-TORNADO-3.8.13 START */
+/* Reserve a separate slot for the symbol, independent of the value. */
+.history-shell .table-wrap th[data-col="vento"],
+.history-shell > section.panel:last-child .table-wrap th[data-col="vento"] {
+  width: 12% !important;
+}
+.history-shell .table-wrap tbody tr td[data-col="vento"],
+.history-shell .table-wrap tbody tr:nth-child(even) td[data-col="vento"],
+.history-shell .table-wrap tfoot tr td[data-col="vento"] {
+  background-image: var(--gust-texture,linear-gradient(transparent,transparent)), var(--gust-base,linear-gradient(transparent,transparent)) !important;
+  background-size: 24% 76%, 100% 100% !important;
+  background-position: right 2px top 2px, center !important;
+  padding-right: 2px !important;
+  padding-left: 2px !important;
+  white-space: nowrap !important;
+  text-shadow: 0 1px 2px #29101b;
+}
+.history-shell .metric[data-col="vento"] {
+  background-image: var(--gust-texture,linear-gradient(transparent,transparent)), var(--gust-base,linear-gradient(transparent,transparent)) !important;
+  background-size: 18% 44%, 100% 100% !important;
+  background-position: right 4px top 4px, center !important;
+}
+@media (max-width: 1025px) and (orientation: portrait) {
+  .history-shell .table-wrap th[data-col="vento"],
+  .history-shell > section.panel:last-child .table-wrap th[data-col="vento"] { width: 12% !important; }
+  .history-shell .table-wrap td[data-col="vento"] { font-size: calc(var(--font-tabella-valore) * .85) !important; }
+}
+/* MC-TORNADO-3.8.13 END */
+
+/* MC 3.8.17 RAIN EFFECT START */
+:host {
+  --mc-rain-light: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2064%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22d%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23e3faff%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%2365ceff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23558bdc%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20opacity%3D%220.65%22%3E%3Cg%20transform%3D%22translate%288%2010%29%20rotate%2819%29%20scale%280.78%29%22%3E%3Cpath%20d%3D%22M0%20-7%20C-1%20-3%20-4%200%20-4%203%20A4%204%200%200%200%204%203%20C4%200%201%20-3%200%20-7Z%22%20fill%3D%22url%28%23d%29%22%20stroke%3D%22%23bcefff%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M-2%201%20Q-3%203%20-1%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28112%2010%29%20rotate%2819%29%20scale%280.78%29%22%3E%3Cpath%20d%3D%22M0%20-7%20C-1%20-3%20-4%200%20-4%203%20A4%204%200%200%200%204%203%20C4%200%201%20-3%200%20-7Z%22%20fill%3D%22url%28%23d%29%22%20stroke%3D%22%23bcefff%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M-2%201%20Q-3%203%20-1%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2813%2042%29%20rotate%2819%29%20scale%280.78%29%22%3E%3Cpath%20d%3D%22M0%20-7%20C-1%20-3%20-4%200%20-4%203%20A4%204%200%200%200%204%203%20C4%200%201%20-3%200%20-7Z%22%20fill%3D%22url%28%23d%29%22%20stroke%3D%22%23bcefff%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M-2%201%20Q-3%203%20-1%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28108%2042%29%20rotate%2819%29%20scale%280.78%29%22%3E%3Cpath%20d%3D%22M0%20-7%20C-1%20-3%20-4%200%20-4%203%20A4%204%200%200%200%204%203%20C4%200%201%20-3%200%20-7Z%22%20fill%3D%22url%28%23d%29%22%20stroke%3D%22%23bcefff%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M-2%201%20Q-3%203%20-1%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2837%205%29%20rotate%2819%29%20scale%280.78%29%22%3E%3Cpath%20d%3D%22M0%20-7%20C-1%20-3%20-4%200%20-4%203%20A4%204%200%200%200%204%203%20C4%200%201%20-3%200%20-7Z%22%20fill%3D%22url%28%23d%29%22%20stroke%3D%22%23bcefff%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M-2%201%20Q-3%203%20-1%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2883%205%29%20rotate%2819%29%20scale%280.78%29%22%3E%3Cpath%20d%3D%22M0%20-7%20C-1%20-3%20-4%200%20-4%203%20A4%204%200%200%200%204%203%20C4%200%201%20-3%200%20-7Z%22%20fill%3D%22url%28%23d%29%22%20stroke%3D%22%23bcefff%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M-2%201%20Q-3%203%20-1%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --mc-rain-medium: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2064%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22d%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23e3faff%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%2365ceff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23558bdc%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20opacity%3D%220.82%22%3E%3Cg%20transform%3D%22translate%288%2010%29%20rotate%2819%29%20scale%280.91%29%22%3E%3Cpath%20d%3D%22M0%20-7%20C-1%20-3%20-4%200%20-4%203%20A4%204%200%200%200%204%203%20C4%200%201%20-3%200%20-7Z%22%20fill%3D%22url%28%23d%29%22%20stroke%3D%22%23bcefff%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M-2%201%20Q-3%203%20-1%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28112%2010%29%20rotate%2819%29%20scale%280.91%29%22%3E%3Cpath%20d%3D%22M0%20-7%20C-1%20-3%20-4%200%20-4%203%20A4%204%200%200%200%204%203%20C4%200%201%20-3%200%20-7Z%22%20fill%3D%22url%28%23d%29%22%20stroke%3D%22%23bcefff%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M-2%201%20Q-3%203%20-1%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2813%2042%29%20rotate%2819%29%20scale%280.91%29%22%3E%3Cpath%20d%3D%22M0%20-7%20C-1%20-3%20-4%200%20-4%203%20A4%204%200%200%200%204%203%20C4%200%201%20-3%200%20-7Z%22%20fill%3D%22url%28%23d%29%22%20stroke%3D%22%23bcefff%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M-2%201%20Q-3%203%20-1%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28108%2042%29%20rotate%2819%29%20scale%280.91%29%22%3E%3Cpath%20d%3D%22M0%20-7%20C-1%20-3%20-4%200%20-4%203%20A4%204%200%200%200%204%203%20C4%200%201%20-3%200%20-7Z%22%20fill%3D%22url%28%23d%29%22%20stroke%3D%22%23bcefff%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M-2%201%20Q-3%203%20-1%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2837%205%29%20rotate%2819%29%20scale%280.91%29%22%3E%3Cpath%20d%3D%22M0%20-7%20C-1%20-3%20-4%200%20-4%203%20A4%204%200%200%200%204%203%20C4%200%201%20-3%200%20-7Z%22%20fill%3D%22url%28%23d%29%22%20stroke%3D%22%23bcefff%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M-2%201%20Q-3%203%20-1%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2883%205%29%20rotate%2819%29%20scale%280.91%29%22%3E%3Cpath%20d%3D%22M0%20-7%20C-1%20-3%20-4%200%20-4%203%20A4%204%200%200%200%204%203%20C4%200%201%20-3%200%20-7Z%22%20fill%3D%22url%28%23d%29%22%20stroke%3D%22%23bcefff%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M-2%201%20Q-3%203%20-1%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2822%2020%29%20rotate%2819%29%20scale%280.91%29%22%3E%3Cpath%20d%3D%22M0%20-7%20C-1%20-3%20-4%200%20-4%203%20A4%204%200%200%200%204%203%20C4%200%201%20-3%200%20-7Z%22%20fill%3D%22url%28%23d%29%22%20stroke%3D%22%23bcefff%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M-2%201%20Q-3%203%20-1%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2898%2020%29%20rotate%2819%29%20scale%280.91%29%22%3E%3Cpath%20d%3D%22M0%20-7%20C-1%20-3%20-4%200%20-4%203%20A4%204%200%200%200%204%203%20C4%200%201%20-3%200%20-7Z%22%20fill%3D%22url%28%23d%29%22%20stroke%3D%22%23bcefff%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M-2%201%20Q-3%203%20-1%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%285%2030%29%20rotate%2819%29%20scale%280.91%29%22%3E%3Cpath%20d%3D%22M0%20-7%20C-1%20-3%20-4%200%20-4%203%20A4%204%200%200%200%204%203%20C4%200%201%20-3%200%20-7Z%22%20fill%3D%22url%28%23d%29%22%20stroke%3D%22%23bcefff%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M-2%201%20Q-3%203%20-1%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28115%2030%29%20rotate%2819%29%20scale%280.91%29%22%3E%3Cpath%20d%3D%22M0%20-7%20C-1%20-3%20-4%200%20-4%203%20A4%204%200%200%200%204%203%20C4%200%201%20-3%200%20-7Z%22%20fill%3D%22url%28%23d%29%22%20stroke%3D%22%23bcefff%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M-2%201%20Q-3%203%20-1%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --mc-rain-heavy: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2064%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22d%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23e3faff%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%2365ceff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23558bdc%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20opacity%3D%221%22%3E%3Cg%20transform%3D%22translate%288%2010%29%20rotate%2819%29%20scale%281.04%29%22%3E%3Cpath%20d%3D%22M0%20-7%20C-1%20-3%20-4%200%20-4%203%20A4%204%200%200%200%204%203%20C4%200%201%20-3%200%20-7Z%22%20fill%3D%22url%28%23d%29%22%20stroke%3D%22%23bcefff%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M-2%201%20Q-3%203%20-1%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28112%2010%29%20rotate%2819%29%20scale%281.04%29%22%3E%3Cpath%20d%3D%22M0%20-7%20C-1%20-3%20-4%200%20-4%203%20A4%204%200%200%200%204%203%20C4%200%201%20-3%200%20-7Z%22%20fill%3D%22url%28%23d%29%22%20stroke%3D%22%23bcefff%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M-2%201%20Q-3%203%20-1%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2813%2042%29%20rotate%2819%29%20scale%281.04%29%22%3E%3Cpath%20d%3D%22M0%20-7%20C-1%20-3%20-4%200%20-4%203%20A4%204%200%200%200%204%203%20C4%200%201%20-3%200%20-7Z%22%20fill%3D%22url%28%23d%29%22%20stroke%3D%22%23bcefff%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M-2%201%20Q-3%203%20-1%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28108%2042%29%20rotate%2819%29%20scale%281.04%29%22%3E%3Cpath%20d%3D%22M0%20-7%20C-1%20-3%20-4%200%20-4%203%20A4%204%200%200%200%204%203%20C4%200%201%20-3%200%20-7Z%22%20fill%3D%22url%28%23d%29%22%20stroke%3D%22%23bcefff%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M-2%201%20Q-3%203%20-1%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2837%205%29%20rotate%2819%29%20scale%281.04%29%22%3E%3Cpath%20d%3D%22M0%20-7%20C-1%20-3%20-4%200%20-4%203%20A4%204%200%200%200%204%203%20C4%200%201%20-3%200%20-7Z%22%20fill%3D%22url%28%23d%29%22%20stroke%3D%22%23bcefff%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M-2%201%20Q-3%203%20-1%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2883%205%29%20rotate%2819%29%20scale%281.04%29%22%3E%3Cpath%20d%3D%22M0%20-7%20C-1%20-3%20-4%200%20-4%203%20A4%204%200%200%200%204%203%20C4%200%201%20-3%200%20-7Z%22%20fill%3D%22url%28%23d%29%22%20stroke%3D%22%23bcefff%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M-2%201%20Q-3%203%20-1%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2822%2020%29%20rotate%2819%29%20scale%281.04%29%22%3E%3Cpath%20d%3D%22M0%20-7%20C-1%20-3%20-4%200%20-4%203%20A4%204%200%200%200%204%203%20C4%200%201%20-3%200%20-7Z%22%20fill%3D%22url%28%23d%29%22%20stroke%3D%22%23bcefff%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M-2%201%20Q-3%203%20-1%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2898%2020%29%20rotate%2819%29%20scale%281.04%29%22%3E%3Cpath%20d%3D%22M0%20-7%20C-1%20-3%20-4%200%20-4%203%20A4%204%200%200%200%204%203%20C4%200%201%20-3%200%20-7Z%22%20fill%3D%22url%28%23d%29%22%20stroke%3D%22%23bcefff%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M-2%201%20Q-3%203%20-1%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%285%2030%29%20rotate%2819%29%20scale%281.04%29%22%3E%3Cpath%20d%3D%22M0%20-7%20C-1%20-3%20-4%200%20-4%203%20A4%204%200%200%200%204%203%20C4%200%201%20-3%200%20-7Z%22%20fill%3D%22url%28%23d%29%22%20stroke%3D%22%23bcefff%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M-2%201%20Q-3%203%20-1%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28115%2030%29%20rotate%2819%29%20scale%281.04%29%22%3E%3Cpath%20d%3D%22M0%20-7%20C-1%20-3%20-4%200%20-4%203%20A4%204%200%200%200%204%203%20C4%200%201%20-3%200%20-7Z%22%20fill%3D%22url%28%23d%29%22%20stroke%3D%22%23bcefff%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M-2%201%20Q-3%203%20-1%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2820%2051%29%20rotate%2819%29%20scale%281.04%29%22%3E%3Cpath%20d%3D%22M0%20-7%20C-1%20-3%20-4%200%20-4%203%20A4%204%200%200%200%204%203%20C4%200%201%20-3%200%20-7Z%22%20fill%3D%22url%28%23d%29%22%20stroke%3D%22%23bcefff%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M-2%201%20Q-3%203%20-1%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28100%2051%29%20rotate%2819%29%20scale%281.04%29%22%3E%3Cpath%20d%3D%22M0%20-7%20C-1%20-3%20-4%200%20-4%203%20A4%204%200%200%200%204%203%20C4%200%201%20-3%200%20-7Z%22%20fill%3D%22url%28%23d%29%22%20stroke%3D%22%23bcefff%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M-2%201%20Q-3%203%20-1%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2853%204%29%20rotate%2819%29%20scale%281.04%29%22%3E%3Cpath%20d%3D%22M0%20-7%20C-1%20-3%20-4%200%20-4%203%20A4%204%200%200%200%204%203%20C4%200%201%20-3%200%20-7Z%22%20fill%3D%22url%28%23d%29%22%20stroke%3D%22%23bcefff%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M-2%201%20Q-3%203%20-1%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2867%204%29%20rotate%2819%29%20scale%281.04%29%22%3E%3Cpath%20d%3D%22M0%20-7%20C-1%20-3%20-4%200%20-4%203%20A4%204%200%200%200%204%203%20C4%200%201%20-3%200%20-7Z%22%20fill%3D%22url%28%23d%29%22%20stroke%3D%22%23bcefff%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M-2%201%20Q-3%203%20-1%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+}
+.history-shell .table-wrap tbody tr td[data-col="pioggia"],
+.history-shell .table-wrap tbody tr:nth-child(even) td[data-col="pioggia"],
+.history-shell .table-wrap tbody tr td[data-col="pioggiaGiornalieraMax"],
+.history-shell .table-wrap tbody tr:nth-child(even) td[data-col="pioggiaGiornalieraMax"] {
+  background-image: var(--storm-rain-texture,linear-gradient(transparent,transparent)) !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+}
+/* MC 3.8.17 RAIN EFFECT END */
+
+/* MC 3.8.19 MONTH RAIN START */
+.history-shell .table-wrap tfoot tr td[data-col="pioggia"] {
+  background-image: var(--storm-rain-texture,linear-gradient(transparent,transparent)), linear-gradient(180deg,#ffffff12,#07182c55) !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+}
+.history-shell .metric[data-col="pioggia"] {
+  background-image: var(--storm-rain-texture,linear-gradient(transparent,transparent)), linear-gradient(145deg,var(--wash,#203b55),#0d2136 88%) !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+}
+/* MC 3.8.19 MONTH RAIN END */
