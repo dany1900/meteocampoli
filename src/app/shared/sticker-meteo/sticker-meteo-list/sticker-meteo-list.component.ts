@@ -55,9 +55,9 @@ export class StickerMeteoListComponent {
 
   @Input() totaleStazioni = 0;
 
-  @Input() limiteVisualizzazione = 24;
+  @Input() limiteVisualizzazione = 100;
 
-  @Input() dimensionePagina = 24;
+  @Input() dimensionePagina = 100;
 
   @Input() mostraConteggioPaginazione = true;
 

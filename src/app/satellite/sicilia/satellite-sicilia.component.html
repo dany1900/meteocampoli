@@ -1,5 +1,18 @@
 <section class="mc-sat-dashboard mc-sat-v2">
   <header class="mc-sat-hero">
+    <!-- MC_RADAR_ENTRY_V34 -->
+<div class="mc-observatory-v34 mc-ob-refined" role="group" aria-label="Meteo Campoli - Osservatorio Digitale">
+  <span class="mc-ob-head"><span class="mc-ob-site"><span class="mc-ob-symbol" aria-hidden="true">&#9678;</span> METEO CAMPOLI</span><a class="mc-ob-new ob345-badge" href="/mappa-meteo/radar" aria-label="Apri il nuovo radar live">&#9679; SCOPRI LA NUOVA FUNZIONALIT&Agrave;</a></span>
+  <span class="mc-ob-brand">OSSERVATORIO DIGITALE</span>
+  <span class="mc-ob-main">
+    <span class="mc-ob-screen" aria-hidden="true"><span class="mc-ob-echo one"></span><span class="mc-ob-echo two"></span><span class="mc-ob-scan"></span><span class="mc-ob-corner"></span></span>
+    <span class="mc-ob-copy"><strong>RADAR <em>LIVE</em><sup>3D</sup></strong><span>Precipitazioni in tempo reale</span><small>Intensit&agrave;, cumulate e riflettivit&agrave; Radar-DPC.<br>Webcam e stazioni meteo sulla stessa mappa.</small></span>
+  </span>
+  <span class="mc-ob-features"><a class="ob345-feature" href="/mappa-meteo/radar" aria-label="Esplora mappa RADAR" data-current="true"><b>&#9678; RADAR</b><small>Pioggia e cumulate</small></a><a class="ob345-feature" href="/mappa-meteo/webcam" aria-label="Esplora mappa WEBCAM"><b>&#9635; WEBCAM</b><small>Immagini in diretta</small></a><a class="ob345-feature" href="/mappa-meteo/stazioni" aria-label="Esplora mappa STAZIONI"><b>&#9673; STAZIONI</b><small>Misurazioni live</small></a></span>
+  <a class="mc-ob-cta ob345-cta" href="/mappa-meteo/radar"><span class="mc352-cta-label">ESPLORA RADAR LIVE <span>&#8594;</span></span><small class="mc352-cta-sub">Accedi all&apos;Osservatorio Digitale 3D</small></a>
+  <span class="mc-ob-source">RADAR-DPC &middot; PROTEZIONE CIVILE &middot; MONITORAGGIO NAZIONALE</span>
+</div>
+<!-- /MC_RADAR_ENTRY_V34 -->
     <nav class="mc-sat-nav mc-choice-group" aria-label="Sezioni monitoraggio meteo">
       <button type="button" class="mc-sat-shortcut mc-sat-shortcut-satellite mc-choice-button" (click)="vaiAllaSezione('satellite')">
         <svg class="mc-sat-shortcut-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m13 7 4 4-6 6-4-4zM5 3l4 4-4 4-4-4zM17 15l4 4-4 4-4-4zM9 7l4 4m-2 6 4 4M16 3a5 5 0 0 1 5 5M16 0a8 8 0 0 1 8 8"/></svg>
@@ -20,6 +33,8 @@
     </nav>
   </header>
 
+
+
   <p class="mc-sat-note mc-sat-note-clean mc-panel-secondary">
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="10.5" cy="10.5" r="6.5"></circle>
@@ -29,7 +44,7 @@
   </p>
 
   <section class="mc-sat-section mc-panel" id="mc-sat-satellite">
-    <h2 class="mc-sat-section-title mc-panel-title mc-section-title">01 · SATELLITE METEO</h2>
+    <h2 id="mc-sat-satellite-heading" class="mc-sat-section-title mc-panel-title mc-section-title">01 · SATELLITE METEO</h2>
     <article class="mc-sat-card mc-panel">
       <satellite
         [titleImgRadar]="'Satellite - Nuvolosità'"
@@ -37,12 +52,49 @@
         [infoAlt]="'Satellite - Nuvolosità'"
         [class]="'radar-meteonetwork'" [zoom]="1.1">
       </satellite>
-      <footer class="mc-sat-footer mc-panel-secondary">Fonte: media.ilmeteo.it</footer>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: media.ilmeteo.it · <a href="https://media.ilmeteo.it/sat/sat-ita.gif" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Apri immagine</a> · <a href="https://www.ilmeteo.it/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Sito fonte</a></footer>
     </article>
-  </section>
+  
+<article class="mc-sat-card mc-panel">
+      <satellite
+        [titleImgRadar]="'Satellite infrarosso - Animazione Europa e Alpi'"
+        [srcImage]="'https://modeles20.meteociel.fr/satellite/animsatirmtgeu.gif?v=' + cache.satellite"
+        [infoAlt]="'Satellite infrarosso - Animazione Europa e Alpi'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: Meteociel / EUMETSAT · <a href="https://modeles20.meteociel.fr/satellite/animsatirmtgeu.gif" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Apri immagine</a> · <a href="https://www.meteociel.fr/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Sito fonte</a></footer>
+    </article>
+<article class="mc-sat-card mc-panel">
+      <satellite
+        [titleImgRadar]="'Satellite infrarosso Italia - Meteosat 12, animazione'"
+        [srcImage]="'https://modeles20.meteociel.fr/satellite/animsatirmtgit.gif' + '?v=' + cache.satellite"
+        [infoAlt]="'Satellite infrarosso Italia - Meteosat 12, animazione'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: Meteociel / EUMETSAT · <a href="https://modeles20.meteociel.fr/satellite/animsatirmtgit.gif" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Apri immagine</a> · <a href="https://www.meteociel.fr/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Sito fonte</a></footer>
+    </article>
+<article class="mc-sat-card mc-panel">
+      <satellite
+        [titleImgRadar]="'Monitoraggio Fulminazioni - Animazione'"
+        [srcImage]="'https://www.meteociel.fr/obs/foudre/anim2h_it.gif?v=' + cache.radar"
+        [infoAlt]="'Satellite fulminazioni in movimento'"
+        [class]="'radar'">
+      </satellite>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: Meteociel · <a href="https://www.meteociel.fr/obs/foudre/anim2h_it.gif" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Apri immagine</a> · <a href="https://www.meteociel.fr/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Sito fonte</a></footer>
+    </article>
+<article class="mc-sat-card mc-panel">
+      <satellite
+        [titleImgRadar]="'Satellite RGB neve - Europa e Italia (diurno)'"
+        [srcImage]="'https://neige.meteociel.fr/satellite/latest-snow.png?v=' + cache.satellite"
+        [infoAlt]="'Satellite RGB neve - Europa e Italia (diurno)'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: Meteociel / EUMETSAT · <a href="https://neige.meteociel.fr/satellite/latest-snow.png" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Apri immagine</a> · <a href="https://www.meteociel.fr/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Sito fonte</a></footer>
+    </article>
+</section>
 
   <section class="mc-sat-section mc-panel" id="mc-sat-cumulate">
-    <h2 class="mc-sat-section-title mc-panel-title mc-section-title">02 · PRECIPITAZIONI CUMULATE</h2>
+    <h2 id="mc-sat-cumulate-heading" class="mc-sat-section-title mc-panel-title mc-section-title">02 · PRECIPITAZIONI CUMULATE</h2>
     <article class="mc-sat-card mc-panel">
       <satellite
         [titleImgRadar]="'Totale Precipitazioni Sud Italia - Giornaliere'"
@@ -50,18 +102,25 @@
         [infoAlt]="'Totale Precipitazioni Sud Italia - Giornaliere'"
         [class]="'radar-meteonetwork'">
       </satellite>
-      <footer class="mc-sat-footer mc-panel-secondary">Fonte: MeteoNetwork</footer>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: MeteoNetwork · <a href="https://cdn1.meteonetwork.it/models/malawi/wnetwork/mappe_realtime/realtime_prec_sud.png" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Apri immagine</a> · <a href="https://www.meteonetwork.it/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Sito fonte</a></footer>
     </article>
   </section>
 
   <section class="mc-sat-section mc-panel" id="mc-sat-radar">
-    <h2 class="mc-sat-section-title mc-panel-title mc-section-title">03 · RADAR PRECIPITAZIONI</h2>
+    <h2 id="mc-sat-radar-heading" class="mc-sat-section-title mc-panel-title mc-section-title">03 · RADAR PRECIPITAZIONI</h2>
+    <mc-satellite-radar-v509 area="sicilia" label="Sicilia"></mc-satellite-radar-v509>
     <article class="mc-sat-card mc-panel">
       <h3 class="mc-sat-card-title mc-content-title">Radar Precipitazioni Sicilia - Animazione</h3>
-      <iframe loading="lazy" class="radar-sardegna-windy mc-sat-interactive"
+      @defer (on viewport; on interaction) {
+        <iframe sandbox="allow-scripts allow-same-origin allow-popups" loading="lazy" class="radar-sardegna-windy mc-sat-interactive"
               src="https://embed.windy.com/embed2.html?lat=37.55&amp;lon=14.60&amp;zoom=7.5&amp;level=surface&amp;overlay=radar&amp;menu=&amp;message=true&amp;marker=&amp;calendar=&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=37.55&amp;detailLon=14.60&amp;metricWind=&amp;metricTemp=&amp;radarRange=-1"
               title="Radar Precipitazioni Sicilia - Animazione" frameborder="0" scrolling="no" allowfullscreen>
       </iframe>
+      } @placeholder {
+        <div class="radar-sardegna-windy mc-sat-interactive mc-v746-frame-placeholder">
+          <button type="button" class="mc-v746-frame-button" aria-label="Carica Radar Precipitazioni Sicilia - Animazione">Carica mappa Windy</button>
+        </div>
+      }
       <footer class="mc-sat-footer mc-panel-secondary">Fonte: Windy.com</footer>
     </article>
     <article class="mc-sat-card mc-panel">
@@ -71,12 +130,26 @@
         [infoAlt]="'Radar Precipitazioni Sud Italia - Animazione Ultima Ora'"
         [class]="'radar-no-heigth'">
       </satellite>
-      <footer class="mc-sat-footer mc-panel-secondary">Fonte: www.meteociel.fr</footer>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: www.meteociel.fr · <a href="https://www.meteociel.fr/cartes_obs/radar/lastradar_it_s.gif" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Apri immagine</a> · <a href="https://www.meteociel.fr/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Sito fonte</a></footer>
     </article>
-  </section>
+  
+<article class="mc-sat-card mc-panel">
+      <h3 class="mc-sat-card-title mc-content-title">Raffiche di vento Sicilia - Previsione ECMWF</h3>
+      @defer (on viewport; on interaction) {
+        <iframe sandbox="allow-scripts allow-same-origin allow-popups" loading="lazy" class="radar mc-sat-interactive"
+              src="https://embed.windy.com/embed2.html?lat=37.6&amp;lon=14.0&amp;zoom=7&amp;level=surface&amp;overlay=gust&amp;product=ecmwf&amp;menu=&amp;message=true&amp;marker=&amp;calendar=now&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=37.6&amp;detailLon=14.0&amp;metricWind=km%2Fh&amp;metricTemp=%C2%B0C&amp;radarRange=-1"
+              title="Raffiche di vento Sicilia - Previsione ECMWF" frameborder="0" allowfullscreen></iframe>
+      } @placeholder {
+        <div class="radar mc-sat-interactive mc-v746-frame-placeholder">
+          <button type="button" class="mc-v746-frame-button" aria-label="Carica Raffiche di vento Sicilia - Previsione ECMWF">Carica mappa Windy</button>
+        </div>
+      }
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: Windy.com</footer>
+    </article>
+</section>
 
   <section class="mc-sat-section mc-panel" id="mc-sat-temperature">
-    <h2 class="mc-sat-section-title mc-panel-title mc-section-title">04 · TEMPERATURE</h2>
+    <h2 id="mc-sat-temperature-heading" class="mc-sat-section-title mc-panel-title mc-section-title">04 · TEMPERATURE</h2>
     <article class="mc-sat-card mc-panel">
       <satellite
         [titleImgRadar]="'Temperature in Tempo Reale Sud Italia'"
@@ -84,7 +157,44 @@
         [infoAlt]="'Temperature in Tempo Reale Sud Italia'"
         [class]="'radar-zoomed-centro'" [zoom]="1.2">
       </satellite>
-      <footer class="mc-sat-footer mc-panel-secondary">Fonte: MeteoNetwork</footer>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: MeteoNetwork · <a href="https://cdn1.meteonetwork.it/models/malawi/wnetwork/mappe_realtime/realtime_temp_sud.png" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Apri immagine</a> · <a href="https://www.meteonetwork.it/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Sito fonte</a></footer>
     </article>
-  </section>
+  
+<article class="mc-sat-card mc-panel">
+      <satellite
+        [titleImgRadar]="'Temperature minime osservate - Italia'"
+        [srcImage]="'https://www.meteociel.fr/cartes_obs/tn_it.png?v=' + cache.temperature"
+        [infoAlt]="'Temperature minime osservate - Italia'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: Meteociel · <a href="https://www.meteociel.fr/cartes_obs/tn_it.png" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Apri immagine</a> · <a href="https://www.meteociel.fr/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Sito fonte</a></footer>
+    </article>
+<article class="mc-sat-card mc-panel">
+      <satellite
+        [titleImgRadar]="'Temperature massime osservate - Italia'"
+        [srcImage]="'https://www.meteociel.fr/cartes_obs/tx_it.png?v=' + cache.temperature"
+        [infoAlt]="'Temperature massime osservate - Italia'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: Meteociel · <a href="https://www.meteociel.fr/cartes_obs/tx_it.png" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Apri immagine</a> · <a href="https://www.meteociel.fr/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Sito fonte</a></footer>
+    </article>
+<article class="mc-sat-card mc-panel">
+      <satellite
+        [titleImgRadar]="'Raffiche di vento osservate - Italia'"
+        [srcImage]="'https://www.meteociel.fr/cartes_obs/rafales_it.png?v=' + cache.temperature"
+        [infoAlt]="'Raffiche di vento osservate - Italia'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: Meteociel · <a href="https://www.meteociel.fr/cartes_obs/rafales_it.png" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Apri immagine</a> · <a href="https://www.meteociel.fr/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Sito fonte</a></footer>
+    </article>
+<article class="mc-sat-card mc-panel">
+      <satellite
+        [titleImgRadar]="'Pressione atmosferica al suolo - Italia'"
+        [srcImage]="'https://www.meteociel.fr/cartes_obs/pression2_it.png?v=' + cache.temperature"
+        [infoAlt]="'Pressione atmosferica al suolo - Italia'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: Meteociel · <a href="https://www.meteociel.fr/cartes_obs/pression2_it.png" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Apri immagine</a> · <a href="https://www.meteociel.fr/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Sito fonte</a></footer>
+    </article>
+</section>
 </section>

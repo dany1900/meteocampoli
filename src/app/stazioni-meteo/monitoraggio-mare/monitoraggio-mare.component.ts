@@ -1,3 +1,4 @@
+import { scrollToSection } from '../../service/navigation-scroll';
 import { inject as mcPeriodicInject, NgZone as McPeriodicZone, ChangeDetectorRef } from '@angular/core';
 import { mcPeriodicTimer } from '../../service/meteo-periodic';
 import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
@@ -153,7 +154,7 @@ export class MonitoraggioMareComponent implements OnInit, OnDestroy {
   get opzioniParametri(): Parametro[] { return this.selezionata ? this.misure(this.selezionata) : []; }
   get parametroAttivo(): Parametro | undefined { return this.parametri.find(p => p.key === this.parametro); }
   cambiaStazione(id: string): void { this.stazioneId = id; this.verificaParametro(); }
-  vaiAllaSezione(id: string): void { document.getElementById(id)?.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+  vaiAllaSezione(id: string): void { if (typeof document !== 'undefined') scrollToSection(document.getElementById(id)); }
   mostraGrafico(id: string): void { this.cambiaStazione(id); this.vaiAllaSezione('mm-storico'); }
   dataTimestamp(t: number): string { return this.data(new Date(t * 1000).toISOString()); }
   verificaParametro(): void { if (!this.opzioniParametri.some(p => p.key === this.parametro)) this.parametro = this.opzioniParametri[0]?.key || ''; }

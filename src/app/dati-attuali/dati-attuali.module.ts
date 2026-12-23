@@ -7,7 +7,6 @@ import {StazionePratoComponent} from './stazione-prato/stazione-prato.component'
 import {TabDatiComponent} from './tab-dati/tab-dati.component';
 import {StazioneLazioComponent} from './stazione-lazio/stazione-lazio.component';
 import {MainPipe} from '../utils/pipe/main-pipe.module';
-import {StickerEcowittModule} from '../shared/sticker-ecowitt/sticker-ecowitt.module';
 import {MeteoLoadingModule} from '../shared/meteo-loading/meteo-loading.module';
 
 // Solo la UI delle quattro stazioni. Le altre pagine sono lazy-loaded.
@@ -17,7 +16,6 @@ import {MeteoLoadingModule} from '../shared/meteo-loading/meteo-loading.module';
     DatiAttualiRoutingModule,
     CommonModule,
     MainPipe,
-    StickerEcowittModule,
     MeteoLoadingModule
   ],
   declarations: [

@@ -1,3 +1,4 @@
+import { useRouteStyleV710 } from '../../../service/route-style-v710';
 import {Component, ViewEncapsulation, ChangeDetectionStrategy} from '@angular/core';
 
 // CSS condiviso tra le rotte stazioni e neve, incluso anche durante il prerender.
@@ -5,9 +6,10 @@ import {Component, ViewEncapsulation, ChangeDetectionStrategy} from '@angular/co
   selector: 'mc-stations-live-theme',
   standalone: true,
   template: '',
-  styleUrls: ['../../../../assets/css/stazioni-meteo-live.css'],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.Eager,
   host: {'style': 'display:none', 'aria-hidden': 'true'}
 })
-export class StationsLiveThemeComponent {}
+export class StationsLiveThemeComponent {
+  constructor() { void useRouteStyleV710('stations'); }
+}

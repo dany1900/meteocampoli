@@ -42,7 +42,7 @@ export class StazioniSiciliaComponent implements OnInit, OnDestroy {
   preventCache = Math.random();
   readonly locale = (this.mcIsBrowser ? window.location.hostname : '') === 'localhost' || (this.mcIsBrowser ? window.location.hostname : '') === '127.0.0.1';
   readonly sogliaMinuti = 180;
-  readonly passoVisualizzazione = 24;
+  readonly passoVisualizzazione = 100;
   readonly province = provinceDellaRegione('Sicilia');
   readonly stickerStorici: string[] = [
     'scl201', 'scl200', 'scl004', 'scl085', 'scl176', 'scl241', 'scl071', 'scl046', 'scl405',

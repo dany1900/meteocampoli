@@ -1,3 +1,24 @@
+<section class="mc-local-network-v509">
+  <h2>◉ RETE METEO CAMPOLI</h2>
+  <p>Le nostre quattro postazioni di Campoli Appennino</p>
+  <div class="mc-local-grid-v509">
+    @for(item of localV509;track item.key){
+      <article><h3>{{item.name}}</h3>
+        @if(localReadingsV509[item.key];as reading){<div class="mc-live-v531" [class.stale]="!reading.recent">{{reading.recent?'● LIVE':'● DATO NON RECENTE'}}</div><div class="mc-measures-v531"><div><small>TEMPERATURA</small><strong>{{reading.temp}}</strong></div><div><small>♧ PIOGGIA OGGI</small><b>{{reading.rain}}</b></div></div><small>{{reading.time}}</small>}
+        @else{<small>{{localLoadingV509?'Caricamento…':'Dato non disponibile'}}</small>}
+      </article>
+    }
+  </div>
+  <a href="/dati-attuali">Consulta dati e osservazioni Meteo Campoli →</a>
+</section>
+<h2 class="title-micro-section">Meteo Campoli – Osservatorio Digitale · Stazioni Meteo Italia</h2>
+<div class="mc-stations-embed-v517" #stationsTrigger>
+  @defer (on viewport(stationsTrigger); on interaction(stationsTrigger)) {
+    <mc-geoexplorer [embeddedStationsV517]="true"></mc-geoexplorer>
+  } @placeholder {
+    <button type="button">Carica la mappa stazioni meteo</button>
+  } @error { <p><a href="/mappa-meteo/stazioni">Apri la mappa stazioni meteo</a></p> }
+</div>
 <br>
 
 <h2 class="title-micro-section">
@@ -14,25 +35,3 @@
     title="Stazioni Meteo Italia - MeteoNetwork">
   </iframe>
 </div>
-
-<br>
-<br>
-
-<h2 class="title-micro-section">
-  Stazioni Meteo Lazio - Mappa Interattiva in Tempo Reale
-</h2>
-
-<br>
-
-<div class="rete-meteo-container meteo-lazio-container">
-  <iframe
-    src="https://www.meteoregionelazio.it/mappa-live/"
-    (load)="onIframeLoad()"
-    class="rete-meteo meteo-lazio-iframe"
-    title="Stazioni Meteo Lazio"
-    scrolling="no">
-  </iframe>
-</div>
-
-<br>
-<br>

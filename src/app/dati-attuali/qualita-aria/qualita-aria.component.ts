@@ -1,3 +1,4 @@
+import { scrollToSection } from '../../service/navigation-scroll';
 import { inject as mcZonelessInject, ChangeDetectorRef as McZonelessCdr } from '@angular/core';
 import { inject as mcPeriodicInject, NgZone as McPeriodicZone } from '@angular/core';
 import { mcPeriodicTimer } from '../../service/meteo-periodic';
@@ -300,10 +301,7 @@ export class QualitaAriaComponent implements OnInit, OnDestroy {
     if (typeof document === 'undefined') { return; }
     const sezione = document.getElementById('mc-qa-' + id);
     if (!sezione) { return; }
-    const movimentoRidotto = typeof window !== 'undefined' &&
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    sezione.scrollIntoView({ behavior: movimentoRidotto ? 'auto' : 'smooth', block: 'start' });
+    scrollToSection(sezione);
   }
 
   ngOnInit(): void {

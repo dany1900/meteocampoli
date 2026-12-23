@@ -10,6 +10,7 @@
 @if (!loading && errore && stazioni.length === 0) {
   <div role="status" aria-live="polite">{{ messaggioErrore }}</div>
 }
+@if (stazioni.length > 0) {
 <section class="se-strip" aria-label="Stazioni Ecowitt di Meteo Campoli">
   @for (s of stazioni; track trackByNome($index, s)) {
     <a class="se-card se-card-link"
@@ -74,3 +75,4 @@
     </a>
   }
 </section>
+}

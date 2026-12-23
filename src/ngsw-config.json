@@ -12,7 +12,7 @@
           "/favicon.ico",
           "/index.html",
           "/manifest.webmanifest",
-          "/*.css",
+          "/styles*.css",
           "/main.*.js",
           "/runtime.*.js",
           "/vendor.*.js",
@@ -25,6 +25,16 @@
       }
     },
     {
+      "name": "mc-v710-route-css",
+      "installMode": "lazy",
+      "updateMode": "lazy",
+      "resources": {
+        "files": [
+          "/mc-v710-*.css"
+        ]
+      }
+    },
+    {
       "name": "lazy-chunks",
       "installMode": "lazy",
       "updateMode": "lazy",
@@ -33,7 +43,9 @@
           "/*.js",
           "!/ngsw-worker.js",
           "!/safety-worker.js",
-          "!/worker-basic.min.js"
+          "!/worker-basic.min.js",
+          "/*.css",
+          "!/styles*.css"
         ]
       }
     },

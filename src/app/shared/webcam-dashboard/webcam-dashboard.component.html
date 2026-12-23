@@ -6,9 +6,9 @@
         <path d="M20 7v5h-5M4 17v-5h5"/>
         <path d="M5.5 8a7 7 0 0 1 11.6-2L20 12M4 12l2.9 6A7 7 0 0 0 18.5 16"/>
       </svg>
-      <span>RETE WEBCAM IN ESPANSIONE</span>
+      <span>ESPANSIONE RETE WEBCAM</span>
     </div>
-    <span class="wc-network-notice-date">DICEMBRE 2026</span>
+    <span class="wc-network-notice-date" aria-label="Dicembre 2026"><span class="mc851-date-full">DICEMBRE 2026</span><span class="mc851-date-short" aria-hidden="true">DIC 2026</span></span>
   </div>
   <p class="wc-network-notice-text">
     Nuove webcam e timelapse saranno aggiunti progressivamente.
@@ -18,7 +18,7 @@
 <section class="wc-shell wc-with-province" [attr.aria-label]="titolo">
   <header class="wc-header">
     <div class="wc-top-row">
-      <div class="wc-kicker">◉ METEO CAMPOLI / OSSERVATORIO DIGITALE</div>
+      <div class="wc-kicker"><span class="mc814-brand-dot" aria-hidden="true"></span>METEO CAMPOLI / OSSERVATORIO DIGITALE</div>
       <button class="wc-refresh wc-refresh-top" aria-label="Ricarica immagini"
         title="Ricarica immagini" type="button" (click)="aggiorna()">
         <span class="wc-refresh-icon" aria-hidden="true">
@@ -183,14 +183,21 @@
               </span>
             </span>
           </header>
-          @if (skylineInlinePlayer(w); as skylineUrl) {
+          <!-- MC_V112_EXTERNAL_CARD -->
+          @if (w.sourcePage && !w.immagine) {
+            <div class="wc-media"><div class="wc-unavailable">
+              Webcam sul sito del gestore<br>
+              <a [href]="fonteUrl(w)" target="_blank" rel="noopener noreferrer">Apri webcam originale ↗</a><br>
+              <small>Anteprima non incorporata · quota indicativa</small>
+            </div></div>
+          } @else if (skylineInlinePlayer(w); as skylineUrl) {
             <div class="wc-player wc-stream">
-              <iframe [src]="skylineUrl" [title]="'Video Skyline - ' + w.luogo"
+              <iframe [src]="skylineUrl" loading="lazy" [title]="'Video Skyline - ' + w.luogo"
                 allow="autoplay; fullscreen" allowfullscreen></iframe>
             </div>
           } @else if (feratelInlinePlayer(w); as feratelUrl) {
             <div class="wc-player wc-stream">
-              <iframe [src]="feratelUrl" [title]="'Video Feratel - ' + w.luogo"
+              <iframe [src]="feratelUrl" loading="lazy" [title]="'Video Feratel - ' + w.luogo"
                 allow="autoplay; fullscreen" allowfullscreen></iframe>
             </div>
           } @else if (w.streamUrl) {
@@ -203,27 +210,31 @@
           } @else {
             @if (playerAttivo !== w.id) {
               <div class="wc-media" [attr.data-mc-v62-slot]="w.id">
-                @if (mcActivatedV62.has(w.id)) {
-                @if ((!errori.has(w.id) && anteprimaV60(w)); as imageUrl) {
-                  <img data-mc-v62-photo="" [src]="imageUrl" [alt]="w.luogo" loading="eager"
-                    [attr.fetchpriority]="first ? 'high' : 'auto'" decoding="async" (load)="mcLoadedImageV62(w, $event)" (error)="erroreAnteprimaV60(w, $event)" (click)="apriZoom(w)">
-                  @if (mcPendingV62(w.id, imageUrl) && !inAttesaRetry.has(w.id)) {
-                    <div class="wc-unavailable mc-v62-loading" role="status">Caricamento fotografia…</div>
-                  }
-                    @if (inAttesaRetry.has(w.id)) {
-                      <div class="wc-unavailable" role="status" style="background: #061827; pointer-events: none;">
-                        <span>Ricaricamento webcam…</span>
-                        <small>Tentativo {{ (tentativi.get(w.id) || 0) + 2 }} di 4</small>
-                      </div>
-                    }
+                @if (errori.has(w.id)) {
+                  @if (ultimaFotoV801(w); as foto) {
+                    <img [src]="foto.src" [alt]="'Ultima fotografia disponibile - '+w.luogo" (error)="fotoStoricaFallitaV801(w)" loading="lazy" decoding="async">
+                    <div class="mc-v801-stale">Ultimo caricamento riuscito: {{oraFotoV801(foto.at)}} · non verificato live
+                      <button type="button" (click)="riprovaWebcamV801(w)">Riprova</button>
+                    </div>
                   } @else {
-                    <div class="wc-unavailable">
-                      Immagine non disponibile<br>
+                    <div class="wc-unavailable mc-v801-unavailable">
+                      <span>Immagine non disponibile</span>
+                      <button type="button" (click)="riprovaWebcamV801(w)">Riprova</button>
                       <a [href]="fonteUrl(w)" target="_blank" rel="noopener noreferrer">Apri fonte originale</a>
                     </div>
                   }
+                } @else if (inAttesaRetry.has(w.id)) {
+                  <div class="wc-unavailable mc-v801-unavailable" role="status">Nuovo tentativo in attesa…</div>
+                } @else if (mcActivatedV62.has(w.id)) {
+                  @if (anteprimaV60(w); as imageUrl) {
+                    <img data-mc-v62-photo="" [attr.referrerpolicy]="((imageUrl || '').includes('meteofilettino.it/') || (imageUrl || '').includes('hellotel.it/webcam/albanetti/') || (imageUrl || '').includes('hellotel.it/webcam/filettino/') || (imageUrl || '').includes('meteo-lazio.it/webcams/campo_staffi_2021/') || (imageUrl || '').includes('hellotelwifi.it/campostaffi/viperella1.jpg')) ? 'no-referrer' : null" [src]="imageUrl" [alt]="w.luogo" loading="eager"
+                      [attr.fetchpriority]="first ? 'high' : 'auto'" decoding="async" (load)="mcLoadedImageV62(w, $event)" (error)="erroreAnteprimaV60(w, $event)" (click)="apriZoom(w)">
+                    @if (mcPendingV62(w.id, imageUrl)) {
+                      <div class="wc-unavailable mc-v62-loading" role="status">Caricamento fotografia…</div>
+                    }
+                  }
                 } @else {
-                  <div class="wc-unavailable mc-v62-waiting" aria-hidden="true">Anteprima webcam</div>
+                  <div class="wc-unavailable mc-v62-waiting" aria-hidden="true">Anteprima webcam in attesa</div>
                 }
                   @if (contenuto === 'timelapse' && w.windyId) {
                     <button class="wc-play" type="button" (click)="togglePlayer(w)">▶ Avvia timelapse</button>
@@ -333,7 +344,7 @@
                 style="flex: 1 1 0; min-height: 0; width: 100%; border: 0;"
               allow="autoplay; fullscreen 'none'"></iframe>
             } @else {
-              <img [src]="immagine(zoom)" [alt]="zoom.luogo">
+              <img [attr.referrerpolicy]="((zoom.immagine || '').includes('meteofilettino.it/') || (zoom.immagine || '').includes('hellotel.it/webcam/albanetti/') || (zoom.immagine || '').includes('hellotel.it/webcam/filettino/') || (zoom.immagine || '').includes('meteo-lazio.it/webcams/campo_staffi_2021/') || (zoom.immagine || '').includes('hellotelwifi.it/campostaffi/viperella1.jpg')) ? 'no-referrer' : null" [src]="immagine(zoom)" [alt]="zoom.luogo">
             }
           </div>
         }

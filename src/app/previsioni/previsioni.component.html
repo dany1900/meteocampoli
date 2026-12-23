@@ -571,21 +571,7 @@
                 </article>
                 <article class="mc-fc-card">
                   <!-- WIDGET METEO2 - CAMPOLI APPENNINO -->
-                  <!-- <section class="mc-meteo2-section" aria-label="Previsioni Meteo2 Campoli Appennino">
-                  <h2 class="title-micro-section mc-content-title">Previsioni Campoli Appennino - Meteo2</h2>
-                  <div class="mc-meteo2-card">
-                    <iframe
-                      title="Previsioni Meteo2 Campoli Appennino"
-                      src="https://www.meteo2.it/custom/widget/localita/widget.php?localita=campoli_appennino_lazio"
-                      width="100%" height="290" frameborder="0" scrolling="no"
-                    loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-                    <div class="mc-meteo2-footer">
-                      <span>Fonte: Meteo2</span>
-                      <a href="https://www.meteo2.it/meteo-campoli-appennino/"
-                      target="_blank" rel="noopener noreferrer">Previsioni complete su Meteo2</a>
-                    </div>
-                  </div>
-                </section>-->
+                  
               </article>
               <article class="mc-fc-card">
                 <!-- NUOVI WIDGET CAMPOLI APPENNINO: WINDY.COM -->
@@ -645,49 +631,41 @@
               <h2 class="mc-fc-group-title mc-section-title">Previsioni Lazio e Italia</h2>
               <article class="mc-fc-card">
                 <h2 class="title-micro-section mc-content-title">Previsioni Meteo Lazio 6 Giorni</h2>
-                <div class="mc-fc-lazio-grid">
+                <div class="mc-fc-lazio-grid" aria-label="Previsioni Lazio, tocca le immagini per ingrandirle">
                   <a href="https://www.ilmeteo.it/Lazio" title="Meteo Lazio" target="_blank" rel="noreferrer">
-                    <img decoding="async" loading="lazy" src="https://www.ilmeteo.it/cartine2/0.LAZ.png" alt="Meteo Lazio" width="315" height="315" border="0"
+                    <img decoding="async" loading="lazy" src="https://www.ilmeteo.it/cartine2/0.LAZ.png" alt="Previsioni meteo Lazio, giorno 1" mcImageZoom="Previsioni Lazio · giorno 1" tabindex="0" role="button" (click)="$event.preventDefault()" width="315" height="315" border="0"
                       rel="noreferrer" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
                     <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span>
                   </a>
                   <a href="https://www.ilmeteo.it/Lazio" title="Meteo Lazio" target="_blank" rel="noreferrer">
-                    <img decoding="async" loading="lazy" src="https://www.ilmeteo.it/cartine2/1.LAZ.png" alt="Meteo Lazio" width="315" height="315" border="0"
+                    <img decoding="async" loading="lazy" src="https://www.ilmeteo.it/cartine2/1.LAZ.png" alt="Previsioni meteo Lazio, giorno 2" mcImageZoom="Previsioni Lazio · giorno 2" tabindex="0" role="button" (click)="$event.preventDefault()" width="315" height="315" border="0"
                       rel="noreferrer" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
                     <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span>
                   </a>
                   <a href="https://www.ilmeteo.it/Lazio" title="Meteo Lazio" target="_blank" rel="noreferrer">
-                    <img decoding="async" loading="lazy" src="https://www.ilmeteo.it/cartine2/2.LAZ.png" alt="Meteo Lazio" width="315" height="315" border="0"
+                    <img decoding="async" loading="lazy" src="https://www.ilmeteo.it/cartine2/2.LAZ.png" alt="Previsioni meteo Lazio, giorno 3" mcImageZoom="Previsioni Lazio · giorno 3" tabindex="0" role="button" (click)="$event.preventDefault()" width="315" height="315" border="0"
                       rel="noreferrer" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
                     <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span>
                   </a>
                   <a href="https://www.ilmeteo.it/Lazio" title="Meteo Lazio" target="_blank" rel="noreferrer">
-                    <img decoding="async" loading="lazy" src="https://www.ilmeteo.it/cartine2/3.LAZ.png" alt="Meteo Lazio" width="315" height="315" border="0"
+                    <img decoding="async" loading="lazy" src="https://www.ilmeteo.it/cartine2/3.LAZ.png" alt="Previsioni meteo Lazio, giorno 4" mcImageZoom="Previsioni Lazio · giorno 4" tabindex="0" role="button" (click)="$event.preventDefault()" width="315" height="315" border="0"
                       rel="noreferrer" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
                     <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span>
                   </a>
                   <a href="https://www.ilmeteo.it/Lazio" title="Meteo Lazio" target="_blank" rel="noreferrer">
-                    <img decoding="async" loading="lazy" src="https://www.ilmeteo.it/cartine2/4.LAZ.png" alt="Meteo Lazio" width="315" height="315" border="0"
+                    <img decoding="async" loading="lazy" src="https://www.ilmeteo.it/cartine2/4.LAZ.png" alt="Previsioni meteo Lazio, giorno 5" mcImageZoom="Previsioni Lazio · giorno 5" tabindex="0" role="button" (click)="$event.preventDefault()" width="315" height="315" border="0"
                       rel="noreferrer" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
                     <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span>
                   </a>
                   <a href="https://www.ilmeteo.it/LAzio" title="Meteo Lazio" target="_blank" rel="noreferrer">
-                    <img decoding="async" loading="lazy" src="https://www.ilmeteo.it/cartine2/5.LAZ.png" alt="Meteo Lazio" width="315" height="315" border="0"
+                    <img decoding="async" loading="lazy" src="https://www.ilmeteo.it/cartine2/5.LAZ.png" alt="Previsioni meteo Lazio, giorno 6" mcImageZoom="Previsioni Lazio · giorno 6" tabindex="0" role="button" (click)="$event.preventDefault()" width="315" height="315" border="0"
                       rel="noreferrer" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
                     <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span>
                   </a>
                 </div>
               </article>
-              <article class="mc-fc-card">
-                <h2 class="title-micro-section mc-content-title">Previsioni Meteo Italia Oggi</h2>
-                <a title="Meteo in Italia" href="/"><img alt="Previsioni meteo in Italia per oggi" decoding="async" loading="lazy" src="https://www.meteo2.it/custom/widget/italia/meteo-italia-widget.php?giorno=0" width="95%" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
-                  <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span></a>
-                </article>
-                <article class="mc-fc-card">
-                  <h2 class="title-micro-section mc-content-title">Previsioni Meteo Italia Domani</h2>
-                  <a title="Meteo in Italia" href="/"><img alt="Previsioni meteo in Italia per domani" decoding="async" loading="lazy" src="https://www.meteo2.it/custom/widget/italia/meteo-italia-widget.php?giorno=1" width="95%" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
-                    <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span></a>
-                  </article>
+              
+                
                 </section>
               </div>
             </section>

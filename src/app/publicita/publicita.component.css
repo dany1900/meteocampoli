@@ -46,3 +46,11 @@
 @media (max-width: 1025px), (orientation: portrait) {
   .advertising-container { min-height: 336px; }
 }
+
+/* MC V847: reserve the actual height of the mobile inline banner.
+   No clipping, no styling of Google's iframe or auto-anchor ads. */
+.advertising-container.mc847-mobile-ad {
+  min-height:100px;
+  margin:10px auto;
+  padding:0;
+}

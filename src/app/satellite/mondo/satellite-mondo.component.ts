@@ -1,3 +1,7 @@
+import { CommonModule } from '@angular/common';
+import { MeteoUiModule } from '../../shared/meteo-ui/meteo-ui.module';
+import { SatelliteLeafV68Module } from '../satellite-leaf-v68.module';
+import { scrollToSection } from '../../service/navigation-scroll';
 import { inject as mcPeriodicInject, NgZone as McPeriodicZone, ChangeDetectorRef } from '@angular/core';
 import { mcPeriodicTimer } from '../../service/meteo-periodic';
 import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
@@ -15,7 +19,8 @@ type GruppoSatellite = 'satellite' | 'fulmini' | 'radar' | 'sinottica';
     templateUrl: './satellite-mondo.component.html',
     styleUrls: ['../satellite.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    standalone: true,
+    imports: [CommonModule, MeteoUiModule, SatelliteLeafV68Module]
 })
 export class SatelliteMondoComponent implements OnInit, OnDestroy {
   private readonly mcPeriodicZone = mcPeriodicInject(McPeriodicZone);
@@ -101,6 +106,7 @@ export class SatelliteMondoComponent implements OnInit, OnDestroy {
   vaiAllaSezione(id: string): void {
     if (typeof document === 'undefined') { return; }
     const sezione = document.getElementById('mc-sat-' + id);
-    if (sezione) { sezione.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    if (!sezione || typeof window === 'undefined') { return; }
+    scrollToSection(sezione);
   }
 }

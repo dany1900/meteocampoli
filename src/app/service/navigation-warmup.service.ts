@@ -14,6 +14,7 @@ export class NavigationWarmupService {
   private candidate = '';
   private stopped = false;
   private idleHandle = 0;
+  private hintIdleHandle = 0;
 
   constructor(private router: Router, private zone: NgZone, @Inject(PLATFORM_ID) platformId: object) {
     this.browser = isPlatformBrowser(platformId);
@@ -23,6 +24,10 @@ export class NavigationWarmupService {
     if (!this.browser || this.stopped || document.hidden || !navigator.onLine) { return false; }
     const connection = (navigator as Navigator & {connection?: {saveData?: boolean; effectiveType?: string}}).connection;
     if (connection?.saveData || (connection?.effectiveType && connection.effectiveType !== '4g')) { return false; }
+    // Do not compile speculative bundles on resource-constrained devices.
+    const capacity = navigator as Navigator & {deviceMemory?: number};
+    if (idle && ((navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 4) ||
+        (typeof capacity.deviceMemory === 'number' && capacity.deviceMemory <= 4))) { return false; }
     // Without a network signal, only explicit hover/focus is used.
     return !idle || connection?.effectiveType === '4g';
   }
@@ -34,11 +39,22 @@ export class NavigationWarmupService {
   }
 
   hint(path: string): void {
-    if (!this.browser || path === this.candidate) { return; }
+    if (!this.browser || path === this.candidate ||
+        window.matchMedia('(hover: none) and (pointer: coarse)').matches) { return; }
     this.cancelHint();
     this.candidate = path;
     this.zone.runOutsideAngular(() => {
-      this.timer = window.setTimeout(() => { this.timer = 0; this.warm(path, false); }, 140);
+      this.timer = window.setTimeout(() => {
+        this.timer = 0;
+        if (typeof window.requestIdleCallback === 'function') {
+          this.hintIdleHandle = window.requestIdleCallback(() => {
+            this.hintIdleHandle = 0;
+            if (this.candidate === path) this.warm(path, false);
+          });
+        } else if (this.candidate === path) {
+          this.warm(path, false);
+        }
+      }, 200);
     });
   }
 
@@ -46,12 +62,16 @@ export class NavigationWarmupService {
     if (!this.browser) { return; }
     if (this.timer) { window.clearTimeout(this.timer); }
     this.timer = 0;
+    if (this.hintIdleHandle && typeof window.cancelIdleCallback === 'function') {
+      window.cancelIdleCallback(this.hintIdleHandle);
+    }
+    this.hintIdleHandle = 0;
     this.candidate = '';
   }
 
   /** A single small shell, well after initial render; never preload all modules. */
   scheduleIdle(): void {
-    if (!this.browser || this.idleTimer || window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(max-width: 1025px) and (orientation: portrait)").matches) { return; }
+    if (!this.browser || !this.connectionAllowsPrefetch(true) || this.idleTimer || window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(max-width: 1025px) and (orientation: portrait)").matches) { return; }
     this.zone.runOutsideAngular(() => {
       this.idleTimer = window.setTimeout(() => {
         this.idleTimer = 0;
@@ -84,12 +104,16 @@ export class NavigationWarmupService {
       .finally(() => { this.inFlight = false; });
   }
 
-  destroy(): void {
-    this.stopped = true;
-    this.cancelHint();
+  cancelIdle(): void {
     if (this.browser && this.idleHandle && typeof window.cancelIdleCallback === 'function') { window.cancelIdleCallback(this.idleHandle); }
     this.idleHandle = 0;
     if (this.browser && this.idleTimer) { window.clearTimeout(this.idleTimer); }
     this.idleTimer = 0;
+  }
+
+  destroy(): void {
+    this.stopped = true;
+    this.cancelHint();
+    this.cancelIdle();
   }
 }

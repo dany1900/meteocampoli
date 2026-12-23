@@ -268,3 +268,7 @@
 @media (max-width:360px) {
  :host .rs-page.mc-rs-hud.rs-v70 .rs-v68-section .rs-summary-grid {grid-template-columns:1fr!important;}
 }
+
+/* MC_SONDEHUB_TRIPLE_V22 */
+.rs-profile-table tr.rs-tripla-laterale > td { background: rgba(56, 150, 195, .23) !important; border-top: 1px solid rgba(133, 216, 249, .42); border-bottom: 1px solid rgba(133, 216, 249, .42); }
+.rs-profile-table tr.rs-tripla-centrale > td { background: rgba(56, 150, 195, .48) !important; border-top: 1px solid #a7eaff; border-bottom: 1px solid #a7eaff; font-weight: 700; }

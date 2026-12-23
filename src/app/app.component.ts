@@ -1,3 +1,4 @@
+import { scrollToHeading, cancelHeadingScroll } from './service/navigation-scroll';
 
 import {
   Component,
@@ -22,7 +23,6 @@ import {Router, NavigationStart, NavigationEnd, NavigationCancel, NavigationErro
 import {Subscription, filter, take} from 'rxjs';
 import {SEOService} from './service/seoservice.service';
 import {UtiliyService} from './service/utiliy.service';
-import {MeteoDeviceService} from './service/meteo-device.service';
 import {NavigationWarmupService} from './service/navigation-warmup.service';
 
 @Component({
@@ -49,7 +49,6 @@ export class AppComponent implements OnInit, OnDestroy {
   private navigating = false;
   private pendingScroll = false;
   private pendingUserIntent = false;
-  private scrollDestination: 'title' | 'sticker' = 'title';
   private initialNavigationCompleted = false;
   private progressTimer = 0;
   private activeNavigationId = 0;
@@ -65,6 +64,7 @@ export class AppComponent implements OnInit, OnDestroy {
     const target = event.target as Element | null;
     const link = target?.closest?.('app-menu a[href], .mc-station-nav a[href]') as HTMLAnchorElement | null;
     if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) { return; }
+    if (event.type === 'focusin' && !link.matches(':focus-visible')) { return; }
     // pointerover bubbles from children; only hint when entering the link.
     const from = (event as MouseEvent).relatedTarget;
     if (event.type === 'pointerover' && from instanceof Node && link.contains(from)) return;
@@ -73,7 +73,7 @@ export class AppComponent implements OnInit, OnDestroy {
     }
   };
 
-  private readonly onMenuLeave = (event: PointerEvent): void => {
+  private readonly onMenuLeave = (event: MouseEvent | FocusEvent): void => {
     const from = (event.target as Element | null)?.closest?.('app-menu a[href], .mc-station-nav a[href]');
     if (!from) { return; }
     const to = event.relatedTarget as Node | null;
@@ -90,16 +90,32 @@ export class AppComponent implements OnInit, OnDestroy {
     const target = event.target as Element | null;
     if (!target?.closest) { return; }
     if (target.closest('[role="tab"], .mc-station-nav a[href]')) {
-      this.requestUserNavigation('title');
+      this.requestUserNavigation();
       return;
     }
-    const link = target.closest('app-menu a[href]') as HTMLAnchorElement | null;
+    const link = target.closest('a[href]') as HTMLAnchorElement | null;
     if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) { return; }
     const href = link.getAttribute('href');
     if (!href || href.startsWith('#')) { return; }
-    if (link.origin === window.location.origin && !link.hash &&
-        /^\/(dati-attuali|riepilogo|stazioni-meteo|previsioni|satellite|webcam|terremoti|info|cumulus-site)(\/|$)/.test(link.pathname)) {
-      this.requestUserNavigation('sticker');
+    if (link.origin !== window.location.origin || link.hash) { return; }
+    const mapRoute = /^\/mappa-meteo(?:\/|$)/.test(link.pathname);
+    const explore = mapRoute && (link.matches('.mc-ob-cta, .ob345-feature, .mc-ob-feature') ||
+      /esplora/i.test(link.getAttribute('aria-label') || '') || /esplora/i.test(link.textContent || ''));
+    if (explore) {
+      // The portal banners are ordinary href links. Keep their crawlable URLs
+      // but navigate in Angular so title alignment works also on same URL.
+      event.preventDefault();
+      event.stopPropagation();
+      this.requestUserNavigation();
+      this.zone.run(() => {
+        void this.router.navigateByUrl(link.pathname + link.search).catch(error =>
+          console.warn('[Meteo Campoli] Navigazione mappa', error));
+      });
+      return;
+    }
+    if ((link.closest('app-menu') || mapRoute) &&
+        /^\/(dati-attuali|riepilogo|stazioni-meteo|previsioni|satellite|webcam|terremoti|info|cumulus-site|mappa-meteo)(\/|$)/.test(link.pathname)) {
+      this.requestUserNavigation();
     }
   };
 
@@ -108,7 +124,7 @@ export class AppComponent implements OnInit, OnDestroy {
     if (event.isTrusted && !event.repeat && !event.defaultPrevented &&
         !event.ctrlKey && !event.metaKey && !event.altKey &&
         (event.key === 'Enter' || event.key === ' ') && target?.closest?.('[role="tab"]')) {
-      this.requestUserNavigation('title');
+      this.requestUserNavigation();
     }
   };
 
@@ -123,7 +139,6 @@ export class AppComponent implements OnInit, OnDestroy {
     private zone: NgZone,
     private scroll: ViewportScroller,
     public utilityService: UtiliyService,
-    private deviceService: MeteoDeviceService,
     private warmup: NavigationWarmupService,
     @Inject(PLATFORM_ID) private platformId: object
   ) {
@@ -145,7 +160,7 @@ export class AppComponent implements OnInit, OnDestroy {
     this.lastPath = this.normalizePath(this.router.url);
     this.initialNavigationCompleted = this.router.navigated && !this.router.getCurrentNavigation();
     this.lastId = this.initialNavigationCompleted ? (window.history.state?.navigationId || 0) : 0;
-    // Keep the prerendered desktop placeholder during the initial render.
+    // Both positions exist in SSR HTML; CSS reserves only the visible slot.
     // Enable exactly one advertising slot after the first stable browser render.
     this.adPlacementSub = this.mcAppRef.isStable.pipe(
       filter(stable => stable), take(1)
@@ -154,7 +169,7 @@ export class AppComponent implements OnInit, OnDestroy {
         this.adPlacementTimer = window.setTimeout(() => {
           if (this.destroyed) { return; }
           this.zone.run(() => {
-            this.isMobile = this.deviceService.isMobile();
+            this.isMobile = window.matchMedia('(max-width: 767px), (hover: none) and (pointer: coarse)').matches;
             this.adsPlacementReady = true;
             this.mcCdr.markForCheck();
           });
@@ -174,8 +189,10 @@ export class AppComponent implements OnInit, OnDestroy {
           }
         }
       } else if (event instanceof NavigationStart) {
+        cancelHeadingScroll();
         this.navigating = true;
         this.warmup.cancelHint();
+        this.warmup.cancelIdle();
         this.activeNavigationId = event.id;
         this.navStartedAt = performance.now();
         this.navTarget = event.url;
@@ -191,7 +208,6 @@ export class AppComponent implements OnInit, OnDestroy {
         if (event.navigationTrigger === 'popstate') {
           this.restoreId = event.restoredState?.navigationId ?? null;
           this.pendingUserIntent = false;
-          this.scrollDestination = 'title';
           this.pendingScroll = false;
           this.utilityService.setEcowittNavigationPath('');
         } else if (this.normalizePath(event.url) !== this.lastPath) {
@@ -212,7 +228,6 @@ export class AppComponent implements OnInit, OnDestroy {
         if (event.urlAfterRedirects.includes('#') && this.restoreId === null) {
           this.pendingScroll = false;
           this.pendingUserIntent = false;
-          this.scrollDestination = 'title';
           return;
         }
         // Preserve the click origin; programmatic navigation defaults to the title.
@@ -237,7 +252,6 @@ export class AppComponent implements OnInit, OnDestroy {
         this.logNavigation('error', event.id);
         this.pendingScroll = false;
         this.pendingUserIntent = false;
-        this.scrollDestination = 'title';
         this.restoreId = null;
         this.cancelScheduledScroll();
       }
@@ -246,9 +260,14 @@ export class AppComponent implements OnInit, OnDestroy {
     this.zone.runOutsideAngular(() => {
       document.addEventListener('click', this.onNavigationClick, true);
       document.addEventListener('keydown', this.onTabKeydown, true);
-      document.addEventListener('pointerover', this.onMenuHint, true);
-      document.addEventListener('pointerout', this.onMenuLeave, true);
-      document.addEventListener('focusin', this.onMenuHint, true);
+      // Touch-only devices never speculate on hover. Avoid document-wide
+      // pointer/focus work where these hints cannot be used.
+      if (!window.matchMedia('(hover: none) and (pointer: coarse)').matches) {
+        document.addEventListener('pointerover', this.onMenuHint, true);
+        document.addEventListener('pointerout', this.onMenuLeave, true);
+        document.addEventListener('focusin', this.onMenuHint, true);
+        document.addEventListener('focusout', this.onMenuLeave, true);
+      }
     });
 
     if (this.initialNavigationCompleted) {
@@ -265,8 +284,8 @@ export class AppComponent implements OnInit, OnDestroy {
     return url.split(/[?#]/)[0].replace(/\/$/, '') || '/';
   }
 
-  private requestUserNavigation(destination: 'title' | 'sticker'): void {
-    this.scrollDestination = destination;
+  private requestUserNavigation(): void {
+    cancelHeadingScroll();
     this.restoreId = null;
     this.pendingScroll = true;
     this.pendingUserIntent = true;
@@ -294,6 +313,7 @@ export class AppComponent implements OnInit, OnDestroy {
             this.restoreId = null;
             this.pendingScroll = false;
             this.pendingUserIntent = false;
+            cancelHeadingScroll();
             this.scroll.scrollToPosition(position);
             return;
           }
@@ -308,21 +328,19 @@ export class AppComponent implements OnInit, OnDestroy {
               this.utilityService.setEcowittNavigationPath(path);
             }
           }
-          const sticker = this.scrollDestination === 'sticker' ? document.getElementById('mc-sticker-start') : null;
-          const destination = sticker && sticker.getClientRects().length > 0 ? sticker : this.findRouteTitle();
+          const destination = this.findRouteTitle();
           if (destination) {
             if (this.debugNavigation) {
-              console.debug('[Meteo Campoli scroll]', this.scrollDestination, destination.id || destination.className);
+              console.debug('[Meteo Campoli scroll]', 'title', destination.id || destination.className);
             }
-            this.scrollDestination = 'title';
-            destination.scrollIntoView({behavior: 'instant' as ScrollBehavior, block: 'start', inline: 'nearest'});
-          } else if (++this.scrollRetries <= 8) {
+              scrollToHeading(destination, false);
+          } else if (++this.scrollRetries <= 60) {
             // Some lazy views are attached one or more frames after NavigationEnd.
             this.pendingScroll = true;
+            this.pendingUserIntent = userIntent;
             this.scheduleScroll();
           } else {
-            this.scrollDestination = 'title';
-            document.getElementById('mc-route-start')?.scrollIntoView({behavior: 'instant' as ScrollBehavior, block: 'start'});
+              scrollToHeading(document.getElementById('mc-route-start'), false);
           }
 
         });
@@ -334,11 +352,13 @@ export class AppComponent implements OnInit, OnDestroy {
     const anchor = document.getElementById('mc-route-start');
     const content = document.getElementById('main-content');
     if (!anchor || !content) { return undefined; }
-    const headings = content.querySelectorAll<HTMLElement>('.header-macro-section, h1, .mc-seo-h1');
+    const geoHeadings = /^\/mappa-meteo(?:\/|$)/.test(this.normalizePath(this.router.url))
+      ? Array.from(content.querySelectorAll<HTMLElement>('mc-geoexplorer h1')) : [];
+    const headings = [...geoHeadings, ...Array.from(content.querySelectorAll<HTMLElement>('.header-macro-section, h1, .mc-seo-h1'))];
     for (let i = 0; i < headings.length; i++) {
       const heading = headings[i];
       if ((anchor.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0 &&
-          !!heading.textContent?.trim() && heading.getClientRects().length > 0) return heading;
+          !!heading.textContent?.trim() && heading.getClientRects().length > 0 && !heading.closest('[aria-hidden="true"], [inert], [hidden]') && getComputedStyle(heading).visibility === 'visible') return heading;
     }
     return undefined;
   }
@@ -378,6 +398,8 @@ export class AppComponent implements OnInit, OnDestroy {
       document.removeEventListener('pointerover', this.onMenuHint, true);
       document.removeEventListener('pointerout', this.onMenuLeave, true);
       document.removeEventListener('focusin', this.onMenuHint, true);
+      document.removeEventListener('focusout', this.onMenuLeave, true);
+      cancelHeadingScroll();
       this.stopProgress();
       this.warmup.destroy();
       this.cancelScheduledScroll();

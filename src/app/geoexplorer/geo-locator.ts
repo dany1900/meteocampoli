@@ -1,5 +1,5 @@
 export type GeoTown={nome:string;provincia:string;regione:string;lat:number;lng:number};
-export type GeoHit={lat:number;lng:number;approx:boolean;region?:string;method:string};
+export type GeoHit={lat:number;lng:number;approx:boolean;region?:string;province?:string;method:string};
 export const geoNorm=(v:unknown)=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 export const geoRegion=(v:unknown)=>{const n=geoNorm(v);return /^(trentinoaltoadige|trentino|sudtirol|altoadige)/.test(n)?'trentinoaltoadige':n.startsWith('valledaosta')?'valledaosta':n.startsWith('friuliveneziagiulia')?'friuliveneziagiulia':n;};
 const words=(v:unknown)=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/[a-z0-9]+/g)||[];
@@ -33,7 +33,7 @@ export class GeoLocator {
     const clean=name.replace(/\([A-Z]{2}\)\s*$/i,'');
     const key=JSON.stringify([clean,municipal,pr,reg]);if(this.memo.has(key))return this.memo.get(key)!;
     const exact=(v:unknown)=> (this.names.get(geoNorm(v))||[]).filter(t=>(!pr||geoNorm(t.provincia)===pr)&&(!reg||geoRegion(t.regione)===reg));
-    const hit=(t:GeoTown,method:string):GeoHit=>({lat:numeric(t.lat),lng:numeric(t.lng),approx:true,region:t.regione,method});
+    const hit=(t:GeoTown,method:string):GeoHit=>({lat:numeric(t.lat),lng:numeric(t.lng),approx:true,region:t.regione,province:t.provincia,method});
     let result:GeoHit|null=null;
     for(const [value,method] of [[municipal,'comune'],[clean,'nome']]){const matches=exact(value);if(matches.length===1){result=hit(matches[0],method);break;}}
     // Search whole words only, with geographic context; never guess among conflicting towns.

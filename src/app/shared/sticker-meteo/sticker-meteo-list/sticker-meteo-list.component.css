@@ -989,3 +989,39 @@
 :host .msl-buttons button.msl-active {background:linear-gradient(145deg,#15536a,#10374e) !important;color:#f0ffff !important;border-color:#63dfff !important;box-shadow:inset 0 -3px 0 #63dfff,0 0 8px #54dfff30;font-weight:700 !important;}
 :host .msl-pagination-current {color:#ffe1a0 !important;}
 :host .msl-pagination .msl-more button {background:linear-gradient(180deg,#c8efff,#8dcfe9);color:#102d45;}
+
+
+/* MC V840 - narrow portrait phones; native viewport retained. */
+@media (max-width:480px) and (orientation:portrait) {
+  :host .msl-view {padding:6px!important;}
+  :host .msl-view-title {font-size:15px!important;}
+  :host .msl-buttons {gap:4px!important;}
+  :host .msl-buttons button {font-size:12px!important;min-height:44px!important;height:auto!important;padding:5px 2px!important;gap:3px!important;}
+  :host .msl-buttons button svg {width:20px!important;height:20px!important;}
+}
+@media (max-width:350px) and (orientation:portrait) {
+  :host .msl-grid.msl-grid-compact {grid-template-columns:minmax(0,1fr)!important;}
+}
+
+
+/* MC V841 - compact responsive controls. */
+@media (min-width:481px) and (max-width:1025px) and (orientation:portrait) {
+ :host .msl-view {padding:7px!important;}
+ :host .msl-view-title {font-size:18px!important;}
+ :host .msl-buttons {gap:5px!important;}
+ :host .msl-buttons button {font-size:15px!important;min-height:48px!important;height:auto!important;padding:6px 3px!important;gap:4px!important;}
+ :host .msl-buttons button svg {width:23px!important;height:23px!important;}
+}
+
+
+/* MC V842 - responsive balance and native viewport. */
+@media (max-width:480px) and (orientation:portrait) {
+ :host .msl-view-title {font-size:17px!important;}
+ :host .msl-buttons button {font-size:14px!important;min-height:44px!important;}
+}
+
+/* V848: defer painting off-screen cards, retain explicit load-more and SSR content. */
+@supports (content-visibility:auto) {
+ .msl-grid > app-sticker-meteo:nth-child(n+26) {content-visibility:auto;contain-intrinsic-size:auto 220px;}
+}
+

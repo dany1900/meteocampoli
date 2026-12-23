@@ -32,6 +32,8 @@ export function archivioAggregabile() {
     ...WEBCAM_LOMBARDIA_V4,
 
     ...WEBCAM_PIEMONTE,
+    // MC V838: Lakeview; quota indicativa del resort, non della telecamera.
+    {"id": "mc-v838-cannobio-lakeview", "luogo": "CANNOBIO - LAGO MAGGIORE (VB)", "quota": 230, "fonte": "lakeview.eu", "sourcePage": "https://lakeview.eu/it/webcam-cannobio/", "immagine": "https://lakeview.eu/Webcam/webcam.jpg"},
     ...WEBCAM_LIGURIA_LOMBARDIA,
     {
       id: "nord-027",

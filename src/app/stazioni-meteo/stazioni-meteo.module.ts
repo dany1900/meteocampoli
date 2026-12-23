@@ -1,3 +1,4 @@
+import { GeoExplorerComponent } from '../geoexplorer/geoexplorer.component';
 import {StationsLiveThemeComponent} from '../shared/meteo-ui/route-themes/stations-live-theme.component';
 import { StazioniRegionalOutletDirective } from './regional-outlet.directive';
 import {StazioniNetworkThemeComponent} from './stazioni-network-theme.component';
@@ -17,6 +18,7 @@ import {TabSudStazioniComponent} from './tab-sud-stazioni/tab-sud-stazioni.compo
 @NgModule({
   imports: [
     StationsLiveThemeComponent,
+    GeoExplorerComponent,
     StazioniMeteoRoutingModule,
     MatTabsModule,
     CommonModule

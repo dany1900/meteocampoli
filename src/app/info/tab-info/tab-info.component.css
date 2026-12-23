@@ -2,3 +2,28 @@
   width: 500px !important;
   margin-left: 200px !important;
 }
+
+/* MC_TAB_NEW_V349: only tabs carrying the badge; preserve active underline */
+:host ::ng-deep .mat-mdc-tab .mc-tab-new-badge {
+  display:inline-block; flex:none; margin-inline-start:.3em;
+  padding:.1em .3em; border-radius:3px; white-space:nowrap;
+  font-size:.58em !important; line-height:1.15; font-weight:700;
+  color:#093b36 !important; background:#a4f5dc; border:1px solid #caffef;
+  text-shadow:none !important;
+}
+:host ::ng-deep .mat-mdc-tab:has(.mc-tab-new-badge) {
+  outline:1px solid rgba(115,240,221,.42); outline-offset:-1px;
+}
+:host ::ng-deep .mat-mdc-tab:has(.mc-tab-new-badge) .mdc-tab__content::after {
+  content:""; position:absolute; inset:0; pointer-events:none; border-radius:5px; padding:2px;
+  background:linear-gradient(100deg,transparent 38%,#79e7dc 47%,#f0ffff 50%,#79e7dc 53%,transparent 62%) 100% 0 / 300% 100% no-repeat;
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude;
+  animation:mcTabEdge349 3.4s linear infinite;
+}
+/* Make the overlay refer to the full tab, not just its label. */
+:host ::ng-deep .mat-mdc-tab:has(.mc-tab-new-badge) .mdc-tab__content {position:static;}
+@keyframes mcTabEdge349 {from {background-position:100% 0} to {background-position:0% 0}}
+@media (prefers-reduced-motion:reduce) {
+  :host ::ng-deep .mat-mdc-tab:has(.mc-tab-new-badge) .mdc-tab__content::after {animation:none;}
+}

@@ -41,7 +41,7 @@ export class StazioniPugliaComponent implements OnInit, OnDestroy {
   preventCache = Math.random();
   readonly locale = (this.mcIsBrowser ? window.location.hostname : '') === 'localhost' || (this.mcIsBrowser ? window.location.hostname : '') === '127.0.0.1';
   readonly sogliaMinuti = 180;
-  readonly passoVisualizzazione = 24;
+  readonly passoVisualizzazione = 100;
   readonly province = provinceDellaRegione('Puglia');
   readonly stickerStorici: string[] = [
     'pgl119', 'pgl226', 'pgl047', 'pgl168', 'pgl098', 'pgl250', 'pgl198', 'pgl199', 'pgl025',

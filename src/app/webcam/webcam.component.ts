@@ -1,3 +1,4 @@
+import { webcamCandidateV801, webcamDirectV801 } from '../shared/webcam-dashboard/webcam-image-v801';
 import { webcamThumbV61 } from '../shared/webcam-dashboard/webcam-thumb-v61.generated';
 
 import { MatDialogModule } from '@angular/material/dialog';
@@ -63,8 +64,8 @@ export class WebcamComponent
   private imageInput: string | null = null;
   private imageAttempt = 0;
   private imageTimer: ReturnType<typeof setTimeout> | null = null;
-  private readonly IMAGE_TIMEOUT_MS = 15000;
-  private readonly IMAGE_MAX_ATTEMPTS = 3;
+  private readonly IMAGE_TIMEOUT_MS = 10000;
+  private readonly IMAGE_MAX_ATTEMPTS = 2;
   private readonly IMAGE_OFFLINE_URL = './assets/img/webcam-offline.png';
   private readonly IMAGE_PROXY_BASE = 'https://meteocampoli.altervista.org/assets/php/webcam-proxy.php?cam=';
   private readonly proxyWebcamMatchers: {
@@ -496,17 +497,13 @@ export class WebcamComponent
 
       } else if (this.tipo === 'iframe') {
 
-        // Player iframe autorizzati: CamStreamer e Meteo2 Roccaraso.
+        // Player iframe autorizzati: CamStreamer.
         const camStreamerConsentito =
           url.hostname.toLowerCase() === 'camstreamer.com' &&
           url.pathname.startsWith('/embed/');
 
-        const meteo2Consentito =
-          url.hostname.toLowerCase() === 'player.meteo2.it' &&
-          url.pathname === '/player-unico/player.html' &&
-          url.search === '?cam=roccaraso';
 
-        if (!camStreamerConsentito && !meteo2Consentito) {
+        if (!camStreamerConsentito) {
           console.error(
             'Player iframe non consentito:',
             this.urlWebcam
@@ -671,25 +668,15 @@ src="https://webcams.windy.com/webcams/public/embed/v2/script/player.js">
         return;
       }
 
-      // CamStreamer
-      const sorgenteCamStreamer =
-        url.hostname.toLowerCase() === '5e0add8153fcd.streamlock.net' &&
-        url.pathname.startsWith('/vedetta/');
 
       // TurismoMeteo - Zurrone
       const sorgenteTurismoMeteo =
         url.hostname.toLowerCase() === 'streaming-05.dyndns.org' &&
         url.pathname === '/hls/zurrone.m3u8';
 
-      // Meteo2 - Roccaraso
-      const sorgenteMeteo2 =
-        url.hostname.toLowerCase() === 'player.meteo2.it' &&
-        url.pathname === '/hls-clean/webcam6-clean.m3u8';
 
       if (
-        !sorgenteCamStreamer &&
-        !sorgenteTurismoMeteo &&
-        !sorgenteMeteo2
+        !sorgenteTurismoMeteo
       ) {
         this.videoError = 'Sorgente HLS non consentita.';
         return;
@@ -1049,6 +1036,8 @@ src="https://webcams.windy.com/webcams/public/embed/v2/script/player.js">
   }
 
   private urlTentativoImmagine(originale: string, tentativo: number): string {
+    const candidateV801 = webcamCandidateV801(originale,tentativo-1,tentativo>1 ? Date.now() : 0);
+    if (candidateV801) return candidateV801;
     if (tentativo === 1) {
       return originale;
     }
@@ -1085,6 +1074,8 @@ src="https://webcams.windy.com/webcams/public/embed/v2/script/player.js">
     if (!this.mcIsBrowser || this.distrutto || this.tipo !== 'immagine') return;
     this.annullaTimerImmagine();
     this.mcReleaseV47();
+    this.imageSrc = '';
+    this.mcZonelessCdr.markForCheck();
     this.mcRetryPendingV47 = true;
     if (!this.mcImageVisibleV43) return;
     WebcamComponent.mcQueueV47.add(this);
@@ -1106,7 +1097,7 @@ src="https://webcams.windy.com/webcams/public/embed/v2/script/player.js">
     const tentativo = ++this.imageAttempt;
     // MC_THUMB_V61: first attempt only; existing retry queue preserves original fallback.
     const original = this.urlTentativoImmagine(this.imageInput, tentativo);
-    const url = (tentativo === 1 ? webcamThumbV61(original) : null) || original;
+    const url = (tentativo === 1 && !webcamDirectV801(original) ? webcamThumbV61(original) : null) || original;
     // Un nuovo elemento img permette di riprovare anche con URL identico.
     this.imageSrc = '';
     this.mcZonelessCdr.markForCheck();
@@ -1118,8 +1109,8 @@ src="https://webcams.windy.com/webcams/public/embed/v2/script/player.js">
         if (tentativo === this.imageAttempt && this.imageLoader) {
           this.caricaTentativoImmagine();
         }
-      }, tentativo === 1 && url !== original ? 8000 : this.IMAGE_TIMEOUT_MS);
-    }, tentativo === 1 ? 0 : 1000);
+      }, tentativo === 1 && url !== original ? 7500 : this.IMAGE_TIMEOUT_MS);
+    }, tentativo === 1 ? 0 : 500);
   }
 
   immagineCaricata(event?: Event): void {

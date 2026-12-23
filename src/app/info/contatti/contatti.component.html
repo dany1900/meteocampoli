@@ -1,7 +1,9 @@
 <section class="mc-info-section mc-contact-section mc-panel">
   <h2 class="mc-info-heading mc-panel-title">Contatta Meteo Campoli</h2>
-  <p class="mc-info-intro">Hai domande, suggerimenti o segnalazioni? Scrivici attraverso il modulo.</p>
-  @if (isVisible) {
+  @if (!sendSucceeded) {
+    <p class="mc-info-intro">Hai domande, suggerimenti o segnalazioni? Scrivici attraverso il modulo.</p>
+  }
+  @if (isVisible && !sendSucceeded) {
     <mat-card appearance="outlined" [hidden]="imageLoader" class="cp-card">
       <div class="cp-intro"><span aria-hidden="true">✉</span><div><strong>Scrivici direttamente</strong><p>Compila tutti i campi per inviarci il tuo messaggio.</p></div></div>
       <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="cp-form">
@@ -33,11 +35,31 @@
 </mat-card>
 }
 @if (imageLoader) {
-  <div class="mc-contact-loading"><mat-spinner mode="indeterminate" [diameter]="45"></mat-spinner><p>Attendi il completamento dell’operazione…</p></div>
+  <div class="mc-v839-loading" role="status" aria-live="polite">
+    <span class="mc-v839-spinner" aria-hidden="true"></span>
+    <div class="mc-v839-loading-copy">
+      <h3>Invio del messaggio in corso…</h3>
+      <p>Attendi qualche istante.</p>
+    </div>
+  </div>
 }
-@if (messageAfterSend) {
-  <ng-container [hidden]="imageLoader">
-    <p class="message-post-mail mc-contact-result" role="status">{{ messageAfterSend }}</p>
-  </ng-container>
+@if (!imageLoader && sendSucceeded) {
+  <div class="mc-v839-success">
+    <div class="mc-v839-confirmation" role="status" aria-live="polite">
+      <span class="mc-v839-check" aria-hidden="true">&#10003;</span>
+      <div class="mc-v839-copy">
+        <h3>Messaggio inviato!</h3>
+        <p>Grazie per aver contattato Meteo Campoli. Ti risponderemo appena possibile.</p>
+      </div>
+    </div>
+    <button type="button" class="mc-v839-retry" (click)="startNewMessage()">
+      Invia un altro messaggio <span aria-hidden="true">&#8594;</span>
+    </button>
+  </div>
+} @else if (!imageLoader && messageAfterSend) {
+  <div class="mc-v839-error" role="alert">
+    <strong>Invio non riuscito</strong>
+    <p>{{ messageAfterSend }}</p>
+  </div>
 }
 </section>

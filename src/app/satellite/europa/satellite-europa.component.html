@@ -1,5 +1,18 @@
 <section class="mc-sat-dashboard mc-sat-v2">
   <header class="mc-sat-hero">
+    <!-- MC_RADAR_ENTRY_V34 -->
+<div class="mc-observatory-v34 mc-ob-refined" role="group" aria-label="Meteo Campoli - Osservatorio Digitale">
+  <span class="mc-ob-head"><span class="mc-ob-site"><span class="mc-ob-symbol" aria-hidden="true">&#9678;</span> METEO CAMPOLI</span><a class="mc-ob-new ob345-badge" href="/mappa-meteo/radar" aria-label="Apri il nuovo radar live">&#9679; SCOPRI LA NUOVA FUNZIONALIT&Agrave;</a></span>
+  <span class="mc-ob-brand">OSSERVATORIO DIGITALE</span>
+  <span class="mc-ob-main">
+    <span class="mc-ob-screen" aria-hidden="true"><span class="mc-ob-echo one"></span><span class="mc-ob-echo two"></span><span class="mc-ob-scan"></span><span class="mc-ob-corner"></span></span>
+    <span class="mc-ob-copy"><strong>RADAR <em>LIVE</em><sup>3D</sup></strong><span>Precipitazioni in tempo reale</span><small>Intensit&agrave;, cumulate e riflettivit&agrave; Radar-DPC.<br>Webcam e stazioni meteo sulla stessa mappa.</small></span>
+  </span>
+  <span class="mc-ob-features"><a class="ob345-feature" href="/mappa-meteo/radar" aria-label="Esplora mappa RADAR" data-current="true"><b>&#9678; RADAR</b><small>Pioggia e cumulate</small></a><a class="ob345-feature" href="/mappa-meteo/webcam" aria-label="Esplora mappa WEBCAM"><b>&#9635; WEBCAM</b><small>Immagini in diretta</small></a><a class="ob345-feature" href="/mappa-meteo/stazioni" aria-label="Esplora mappa STAZIONI"><b>&#9673; STAZIONI</b><small>Misurazioni live</small></a></span>
+  <a class="mc-ob-cta ob345-cta" href="/mappa-meteo/radar"><span class="mc352-cta-label">ESPLORA RADAR LIVE <span>&#8594;</span></span><small class="mc352-cta-sub">Accedi all&apos;Osservatorio Digitale 3D</small></a>
+  <span class="mc-ob-source">RADAR-DPC &middot; PROTEZIONE CIVILE &middot; MONITORAGGIO NAZIONALE</span>
+</div>
+<!-- /MC_RADAR_ENTRY_V34 -->
     <nav class="mc-sat-nav mc-choice-group" aria-label="Sezioni monitoraggio meteo">
       <button type="button" class="mc-sat-shortcut mc-sat-shortcut-satellite mc-choice-button" (click)="vaiAllaSezione('satellite')">
         <svg class="mc-sat-shortcut-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m13 7 4 4-6 6-4-4zM5 3l4 4-4 4-4-4zM17 15l4 4-4 4-4-4zM9 7l4 4m-2 6 4 4M16 3a5 5 0 0 1 5 5M16 0a8 8 0 0 1 8 8"/></svg>
@@ -32,6 +45,8 @@
     </nav>
   </header>
 
+
+
   <p class="mc-sat-note mc-sat-note-clean mc-panel-secondary">
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="10.5" cy="10.5" r="6.5"></circle>
@@ -41,7 +56,7 @@
   </p>
 
   <section class="mc-sat-section mc-panel" id="mc-sat-satellite">
-    <h2 class="mc-sat-section-title mc-panel-title mc-section-title">01 · SATELLITE METEO</h2>
+    <h2 id="mc-sat-satellite-heading" class="mc-sat-section-title mc-panel-title mc-section-title">01 · SATELLITE METEO</h2>
     <article class="mc-sat-card mc-panel">
       <satellite
         [titleImgRadar]="'Satellite Europa'"
@@ -53,39 +68,89 @@
     </article>
     <article class="mc-sat-card mc-panel">
       <satellite
-        [titleImgRadar]="'Satellite Infrarossi Europa - Animazione Giornaliera'"
-        [srcImage]="'https://www.meteosatonline.it/anim2022/espana_infra.php?v=' + cache.satellite"
-        [infoAlt]="'Satellite Infrarossi Europa - Animazione Giornaliera'"
-        [class]="'radar'">
+        [titleImgRadar]="'Satellite infrarosso Europa - Meteosat 12, animazione 2 ore'"
+        [srcImage]="'https://modeles20.meteociel.fr/satellite/animsatirmtgeu.gif?v=' + cache.satellite"
+        [infoAlt]="'Satellite infrarosso Europa - Meteosat 12, animazione 2 ore'"
+        [class]="'radar-no-heigth'">
       </satellite>
-      <footer class="mc-sat-footer mc-panel-secondary">Fonte: www.meteosatonline.it</footer>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: Meteociel / EUMETSAT</footer>
     </article>
     <article class="mc-sat-card mc-panel">
       <satellite
-        [titleImgRadar]="'Satellite Infrarossi Europa - Animazione'"
+        [titleImgRadar]="'Satellite infrarosso - Francia ed Europa occidentale'"
         [srcImage]="'https://www.meteo60.fr/satellites/animation-satellite-ir-france.gif?v=' + cache.satellite"
-        [infoAlt]="'Satellite Infrarossi Europa - Animazione'"
+        [infoAlt]="'Satellite infrarosso - Francia ed Europa occidentale'"
         [class]="'radar'">
       </satellite>
       <footer class="mc-sat-footer mc-panel-secondary">Fonte: www.meteo60.fr</footer>
     </article>
+    <article class="mc-sat-card mc-panel">
+      <satellite
+        [titleImgRadar]="'Satellite RGB - Masse d’aria Europa'"
+        [srcImage]="'https://neige.meteociel.fr/satellite/latest-airmass.png?v=' + cache.satellite"
+        [infoAlt]="'Satellite RGB - Masse d’aria Europa'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: Meteociel / EUMETSAT</footer>
+    </article>
+    <article class="mc-sat-card mc-panel">
+      <satellite
+        [titleImgRadar]="'Satellite RGB neve - Europa (diurno)'"
+        [srcImage]="'https://neige.meteociel.fr/satellite/latest-snow.png?v=' + cache.satellite"
+        [infoAlt]="'Satellite RGB neve - Europa (diurno)'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: Meteociel / EUMETSAT</footer>
+    </article>
+    <article class="mc-sat-card mc-panel">
+      <satellite
+        [titleImgRadar]="'Satellite vapore acqueo 6,2 µm - Europa centrale'"
+        [srcImage]="'https://eumetview.eumetsat.int/static-images/latestImages/EUMETSAT_MSG_WV062_CentralEurope.jpg' + '?v=' + cache.satellite"
+        [fallbackSourcesV669]="['https://www.mgm.gov.tr/FTPDATA/uzal/uydu/eu_wv.jpg']"
+        [infoAlt]="'Satellite vapore acqueo 6,2 µm - Europa centrale'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: EUMETSAT / MGM (alternativa)</footer>
+    </article>
+    <article class="mc-sat-card mc-panel">
+      <satellite
+        [titleImgRadar]="'Satellite RGB - Colori naturali migliorati Europa centrale'"
+        [srcImage]="'https://eumetview.eumetsat.int/static-images/latestImages/EUMETSAT_MSG_RGBNatColourEnhncd_CentralEurope.jpg' + '?v=' + cache.satellite"
+        [infoAlt]="'Satellite RGB - Colori naturali migliorati Europa centrale'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: EUMETSAT</footer>
+    </article>
+    <article class="mc-sat-card mc-panel">
+      <satellite
+        [titleImgRadar]="'Copertura nevosa e ghiaccio - Emisfero nord'"
+        [srcImage]="'https://www.meteociel.fr/accueil/icesnow/curicesnownh.png' + '?v=' + cache.sinottica"
+        [infoAlt]="'Copertura nevosa e ghiaccio - Emisfero nord'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: Meteociel / NATICE</footer>
+    </article>
   </section>
 
   <section class="mc-sat-section mc-panel" id="mc-sat-fulmini">
-    <h2 class="mc-sat-section-title mc-panel-title mc-section-title">02 · FULMINAZIONI</h2>
+    <h2 id="mc-sat-fulmini-heading" class="mc-sat-section-title mc-panel-title mc-section-title">02 · FULMINAZIONI</h2>
     <article class="mc-sat-card mc-panel">
-      <satellite
-        [titleImgRadar]="'Satellite Fulminazioni Europa'"
-        [srcImage]="'https://images.lightningmaps.org/blitzortung/europe/index.php?map=0&amp;cache=' + cache.fulmini"
-        [infoAlt]="'Satellite Fulminazioni Europa'"
-        [class]="'radar'">
-      </satellite>
-      <footer class="mc-sat-footer mc-panel-secondary">Fonte: images.lightningmaps.org</footer>
+      <h3 class="mc-sat-card-title mc-content-title">Fulmini Europa - Mappa interattiva</h3>
+      @defer (on viewport; on interaction) {
+        <iframe loading="lazy" class="radar mc-sat-interactive"
+              src="https://map.blitzortung.org/index.php?interactive=1&amp;NavigationControl=1&amp;FullScreenControl=1&amp;ScaleControl=1&amp;MenuButtonDiv=1#4/50/12"
+              title="Fulmini Europa - Mappa interattiva" frameborder="0" allowfullscreen></iframe>
+      } @placeholder {
+        <div class="radar mc-sat-interactive mc-v746-frame-placeholder">
+          <button type="button" class="mc-v746-frame-button" aria-label="Carica Fulmini Europa - Mappa interattiva">Carica mappa Blitzortung</button>
+        </div>
+      }
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: Blitzortung.org</footer>
     </article>
   </section>
 
   <section class="mc-sat-section mc-panel" id="mc-sat-cumulate">
-    <h2 class="mc-sat-section-title mc-panel-title mc-section-title">03 · PRECIPITAZIONI CUMULATE</h2>
+    <h2 id="mc-sat-cumulate-heading" class="mc-sat-section-title mc-panel-title mc-section-title">03 · PRECIPITAZIONI CUMULATE</h2>
     <article class="mc-sat-card mc-panel">
       <satellite
         [titleImgRadar]="'Totale Precipitazioni Europa - Ultime 24H'"
@@ -95,31 +160,38 @@
       </satellite>
       <footer class="mc-sat-footer mc-panel-secondary">Fonte: www.meteociel.fr</footer>
     </article>
-    <article class="mc-sat-card mc-panel">
-      <satellite
-        [titleImgRadar]="'Pioggia Europa - Ultime 24H'"
-        [srcImage]="'https://www.meteociel.fr/cartes_obs/rr_eur2.png?v=' + cache.cumulate"
-        [infoAlt]="'Pioggia Europa - Ultime 24H'"
-        [class]="'radar-no-heigth'">
-      </satellite>
-      <footer class="mc-sat-footer mc-panel-secondary">Fonte: www.meteociel.fr</footer>
-    </article>
   </section>
 
   <section class="mc-sat-section mc-panel" id="mc-sat-radar">
-    <h2 class="mc-sat-section-title mc-panel-title mc-section-title">04 · RADAR PRECIPITAZIONI</h2>
+    <h2 id="mc-sat-radar-heading" class="mc-sat-section-title mc-panel-title mc-section-title">04 · RADAR PRECIPITAZIONI</h2>
     <article class="mc-sat-card mc-panel">
       <h3 class="mc-sat-card-title mc-content-title">Radar Precipitazioni Europa</h3>
-      <iframe loading="lazy" class="radar mc-sat-interactive"
+      @defer (on viewport; on interaction) {
+        <iframe sandbox="allow-scripts allow-same-origin allow-popups" loading="lazy" class="radar mc-sat-interactive"
               src="https://embed.windy.com/embed2.html?lat=50.00&amp;lon=14.50&amp;zoom=4&amp;level=surface&amp;overlay=radar&amp;menu=&amp;message=true&amp;marker=&amp;calendar=&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=42.11&amp;detailLon=13.30&amp;metricWind=&amp;metricTemp=&amp;radarRange=-1"
               title="Radar Precipitazioni Europa" frameborder="0" scrolling="no" allowfullscreen>
       </iframe>
+      } @placeholder {
+        <div class="radar mc-sat-interactive mc-v746-frame-placeholder">
+          <button type="button" class="mc-v746-frame-button" aria-label="Carica Radar Precipitazioni Europa">Carica mappa Windy</button>
+        </div>
+      }
       <footer class="mc-sat-footer mc-panel-secondary">Fonte: Windy.com</footer>
+    </article>
+    <article class="mc-sat-card mc-panel">
+      <satellite
+        [titleImgRadar]="'Radar Europa - Ultima riflettività massima disponibile'"
+        [srcImage]="fmiSourcesV669[0]"
+        [fallbackSourcesV669]="fmiSourcesV669"
+        [infoAlt]="'Radar Europa - Ultima riflettività massima disponibile'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: EUMETNET / FMI</footer>
     </article>
     <article class="mc-sat-card mc-panel">
       <h3 class="mc-sat-card-title mc-content-title">Precipitazioni Europa - Animazione</h3>
       <iframe loading="lazy" class="radar-no-heigth mc-sat-interactive mc-sat-eumetnet" id="frame-europ-mov" height="1195" style="height: 1195px;"
-              src="https://cdn.fmi.fi/demos/eumetnet-web-site-radar-animator"
+              src="https://cdn.fmi.fi/demos/eumetnet-web-site-radar-animator/"
               title="Precipitazioni Europa - Animazione" frameborder="0" scrolling="no" allowfullscreen>
       </iframe>
       <footer class="mc-sat-footer mc-panel-secondary">Fonte: EUMETNET / FMI</footer>
@@ -127,7 +199,7 @@
   </section>
 
   <section class="mc-sat-section mc-panel" id="mc-sat-temperature">
-    <h2 class="mc-sat-section-title mc-panel-title mc-section-title">05 · TEMPERATURE</h2>
+    <h2 id="mc-sat-temperature-heading" class="mc-sat-section-title mc-panel-title mc-section-title">05 · TEMPERATURE</h2>
     <article class="mc-sat-card mc-panel">
       <satellite
         [titleImgRadar]="'Temperature Europa Live'"
@@ -158,19 +230,43 @@
   </section>
 
   <section class="mc-sat-section mc-panel" id="mc-sat-vento">
-    <h2 class="mc-sat-section-title mc-panel-title mc-section-title">06 · VENTO</h2>
+    <h2 id="mc-sat-vento-heading" class="mc-sat-section-title mc-panel-title mc-section-title">06 · VENTO</h2>
     <article class="mc-sat-card mc-panel">
       <h3 class="mc-sat-card-title mc-content-title">Raffiche di vento Europa - Mappa interattiva</h3>
-      <iframe loading="lazy" class="radar mc-sat-interactive" id="frame-mov"
+      @defer (on viewport; on interaction) {
+        <iframe sandbox="allow-scripts allow-same-origin allow-popups" loading="lazy" class="radar mc-sat-interactive" id="frame-mov"
               src="https://embed.windy.com/embed2.html?lat=49.500&amp;lon=12.651&amp;zoom=4&amp;level=surface&amp;overlay=gust&amp;product=ecmwf&amp;menu=&amp;message=true&amp;marker=&amp;calendar=now&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=49.500&amp;detailLon=12.512&amp;metricWind=km%2Fh&amp;metricTemp=%C2%B0C&amp;radarRange=-1"
               title="Raffiche di vento Europa - Mappa interattiva" frameborder="0" scrolling="no" allowfullscreen>
       </iframe>
+      } @placeholder {
+        <div class="radar mc-sat-interactive mc-v746-frame-placeholder">
+          <button type="button" class="mc-v746-frame-button" aria-label="Carica Raffiche di vento Europa - Mappa interattiva">Carica mappa Windy</button>
+        </div>
+      }
       <footer class="mc-sat-footer mc-panel-secondary">Fonte: Windy.com</footer>
+    </article>
+    <article class="mc-sat-card mc-panel">
+      <satellite
+        [titleImgRadar]="'Vento osservato al suolo - Europa'"
+        [srcImage]="'https://www.meteociel.fr/cartes_obs/vent_eur2.png?v=' + cache.temperature"
+        [infoAlt]="'Vento osservato al suolo - Europa'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: Meteociel</footer>
+    </article>
+    <article class="mc-sat-card mc-panel">
+      <satellite
+        [titleImgRadar]="'Raffiche di vento osservate - Europa'"
+        [srcImage]="'https://www.meteociel.fr/cartes_obs/rafales_eur2.png?v=' + cache.temperature"
+        [infoAlt]="'Raffiche di vento osservate - Europa'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: Meteociel</footer>
     </article>
   </section>
 
   <section class="mc-sat-section mc-panel" id="mc-sat-sinottica">
-    <h2 class="mc-sat-section-title mc-panel-title mc-section-title">07 · ANALISI SINOTTICA E PREVISIONI</h2>
+    <h2 id="mc-sat-sinottica-heading" class="mc-sat-section-title mc-panel-title mc-section-title">07 · ANALISI SINOTTICA E PREVISIONI</h2>
     <article class="mc-sat-card mc-panel">
       <satellite
         [titleImgRadar]="'Sinottica Europa al suolo (aggiornamento orario)'"
@@ -197,6 +293,25 @@
         [class]="'radar-no-heigth'">
       </satellite>
       <footer class="mc-sat-footer mc-panel-secondary">Fonte: www.dwd.de</footer>
+    </article>
+    <article class="mc-sat-card mc-panel">
+      <satellite
+        [titleImgRadar]="'Pressione atmosferica osservata - Europa'"
+        [srcImage]="'https://www.meteociel.fr/cartes_obs/pression2_eur2.png?v=' + cache.sinottica"
+        [infoAlt]="'Pressione atmosferica osservata - Europa'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: Meteociel</footer>
+    </article>
+    <article class="mc-sat-card mc-panel">
+      <satellite
+        [titleImgRadar]="'Carta sinottica dei fronti - Ultima analisi disponibile'"
+        [srcImage]="metOfficeSourcesV669[0]"
+        [fallbackSourcesV669]="metOfficeSourcesV669"
+        [infoAlt]="'Carta sinottica dei fronti - Ultima analisi disponibile'"
+        [class]="'radar-no-heigth'">
+      </satellite>
+      <footer class="mc-sat-footer mc-panel-secondary">Fonte: Met Office</footer>
     </article>
   </section>
   <!-- Fonte disattivata: https://images.blitzortung.org/Images/image_b_eu.png -->

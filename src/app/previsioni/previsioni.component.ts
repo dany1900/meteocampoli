@@ -1,3 +1,4 @@
+import { scrollToSection } from '../service/navigation-scroll';
 import { inject as mcPeriodicInject, NgZone as McPeriodicZone, ChangeDetectorRef } from '@angular/core';
 import { mcPeriodicInterval } from '../service/meteo-periodic';
 import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
@@ -219,7 +220,7 @@ export class PrevisioniComponent implements OnInit, AfterViewInit, OnDestroy {
     if (typeof document === 'undefined') { return; }
     const sezione = document.getElementById('mc-fc-' + id);
     if (sezione) {
-      sezione.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      scrollToSection(sezione);
     }
   }
 

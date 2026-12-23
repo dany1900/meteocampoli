@@ -1015,3 +1015,44 @@
 .mc-fc-embed-ilmeteo:has(.mc-fc-v60-scroll) { aspect-ratio:750 / 590; }
 .mc-fc-embed-3b:has(.mc-fc-v60-scroll) { aspect-ratio:1030 / 561; }
 .mc-fc-embed-giuliacci:has(.mc-fc-v60-scroll) { aspect-ratio:1030 / 538; }
+
+
+/* MC_MOBILE_SEO_V528 */
+@media (max-width: 1025px) and (orientation: portrait) {
+  :host .mc-forecast-hud #mc-fc-lazio-italia { box-shadow: none !important; }
+  :host .mc-forecast-hud #mc-fc-lazio-italia > .mc-fc-card { border: 0 !important; box-shadow: none !important; }
+  :host .mc-forecast-hud #mc-fc-lazio-italia .mc-fc-lazio-grid { grid-template-columns: repeat(3,minmax(0,1fr)) !important; gap: 5px !important; }
+  :host .mc-forecast-hud #mc-fc-lazio-italia .mc-fc-lazio-grid img[mcImageZoom] { cursor: zoom-in; }
+}
+
+/* V848: compact phone typography and more room for charts. */
+@media (max-width:600px) {
+ :host .mc-forecast-hud .mc-fc-header h2.header-macro-section {font-size:clamp(18px,5vw,23px)!important;padding:9px 5px!important;line-height:1.2!important;}
+ :host .mc-forecast-hud .mc-fc-group-title {font-size:clamp(15px,4.2vw,19px)!important;line-height:1.2!important;}
+ :host .mc-forecast-hud .mc-fc-card .title-micro-section {font-size:clamp(16px,4.4vw,20px)!important;line-height:1.2!important;padding:6px 3px!important;}
+ :host .mc-forecast-hud .mc-fc-group {padding:5px!important;margin-block:8px!important;}
+ :host .mc-forecast-hud .mc-fc-card {padding:2px!important;}
+ :host .mc-forecast-hud .mc-fc-zoom-note {font-size:clamp(12px,3.4vw,15px)!important;padding:6px!important;margin:8px 0!important;gap:6px!important;}
+ :host .mc-forecast-hud .mc-fc-zoom-note svg {width:20px!important;height:20px!important;padding:5px!important;}
+ :host .mc-forecast-hud .mc-fc-shortcuts {display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:3px!important;}
+ :host .mc-forecast-hud .mc-fc-shortcut {min-width:0!important;min-height:54px!important;padding:5px 1px!important;}
+ :host .mc-forecast-hud .mc-fc-shortcut .mc-choice-label {font-size:clamp(9px,2.45vw,11px)!important;line-height:1.15!important;overflow-wrap:normal!important;word-break:normal!important;white-space:normal!important;}
+}
+@media (max-width:350px) { :host .mc-forecast-hud .mc-fc-shortcuts {grid-template-columns:repeat(2,minmax(0,1fr))!important;} }
+
+
+/* V849: preserve V848 phone typography at 412px; refine spacing and narrow screens. */
+@media (max-width:600px) {
+ :host .mc-forecast-hud {margin-top:5px!important;}
+ :host .mc-forecast-hud .mc-fc-group {padding:3px!important;}
+ :host .mc-forecast-hud .mc-fc-card {padding:1px!important;box-shadow:none!important;}
+ :host .mc-forecast-hud .mc-fc-card .title-micro-section {font-weight:700!important;margin-bottom:4px!important;}
+ :host .mc-forecast-hud .mc-fc-card img:is(.previsioni-frame,.previsioni-spaghi,.previsioni-no-heigth),
+ :host .mc-forecast-hud .mc-fc-card > a > img {border-width:1px!important;}
+ :host .mc-forecast-hud .mc-fc-shortcut {min-height:50px!important;padding-block:4px!important;}
+}
+@media (max-width:375px) {
+ :host .mc-forecast-hud .mc-fc-card .title-micro-section {font-size:clamp(14px,4.2vw,16px)!important;}
+ :host .mc-forecast-hud .mc-fc-group-title {font-size:clamp(14px,4.1vw,16px)!important;}
+ :host .mc-forecast-hud .mc-fc-header h2.header-macro-section {font-size:clamp(17px,4.8vw,19px)!important;}
+}

@@ -1,3 +1,4 @@
+import { scrollToSection } from '../../service/navigation-scroll';
 
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MeteoUiModule } from '../../shared/meteo-ui/meteo-ui.module';
@@ -39,7 +40,7 @@ export class ImmaginiComponent implements OnInit {
     if (typeof document === 'undefined') { return; }
     const sezione = document.getElementById('mc-gallery-' + id);
     if (sezione) {
-      sezione.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      scrollToSection(sezione);
     }
   }
 }

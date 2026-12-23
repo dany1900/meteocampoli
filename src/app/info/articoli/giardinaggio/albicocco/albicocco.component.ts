@@ -20,8 +20,7 @@ export class AlbicoccoComponent implements OnInit, OnChanges {
 
 
   ngOnInit(): void {
-    const el = this.myElement.nativeElement.querySelector('.header-macro-section');
-    this.utility.scrollIntoView(el, {behavior: 'smooth'});
+    // Page navigation scroll is handled by AppComponent.
   }
 
   ngOnChanges() {

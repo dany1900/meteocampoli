@@ -284,13 +284,7 @@ export const WEBCAM_V9_EST = [
         "fonte":  "ARPA FVG / OSMER / https://www.whatsupcams.com/it/webcams/italia/friuli-venezia-giulia-it/savogna-sovodnje/webcam-matajur-dom-na-matajure/",
         "immagine":  "https://www.osmer.fvg.it/webcam/img/ext/monte_matajur_rif_dom_na_matajure.webp"
     },
-    {
-        "id":  "wc-v9-fvg-58",
-        "luogo":  "MONTE MATAJUR - RIF. PELIZZO (UD)",
-        "quota":  1320,
-        "fonte":  "ARPA FVG / OSMER / https://vedetta.org",
-        "immagine":  "https://www.osmer.fvg.it/webcam/img/ext/monte_matajur_rif_pelizzo.webp"
-    },
+    
     {
         "id":  "wc-v9-fvg-59",
         "luogo":  "RESIA - LOCALITÀ OSEACCO (UD)",

@@ -35,7 +35,7 @@
   </app-stazioni-meteo-status>
   @if (stazioniVisibili.length > 0) {
     <app-sticker-meteo-list [stazioni]="stazioniVisibili" [sogliaMinuti]="sogliaMinuti"
-      [totaleStazioni]="stazioniFiltrate.length" [limiteVisualizzazione]="limiteVisualizzazione" [dimensionePagina]="24"
+      [totaleStazioni]="stazioniFiltrate.length" [limiteVisualizzazione]="limiteVisualizzazione" [dimensionePagina]="100"
       [mostraPaginazione]="true" [mostraConteggioPaginazione]="true" (mostraAltre)="mostraAltre()">
     </app-sticker-meteo-list>
   }

@@ -92,14 +92,7 @@ export function archivioAggregabile() {
       "windyId": "1579682315"
     },
     {"id": "puglia-008", "luogo": "CRISPIANO (TA)", "quota": 243, "fonte": "meteo.bauline.it", "immagine": "https://meteo.bauline.it/webcam/crispiano-image.jpg", "windyId": "1578713059"},
-    {
-      "id": "puglia-009",
-      "luogo": "MARUGGIO (TA)",
-      "quota": 4,
-      "fonte": "vedetta.org",
-      "immagine": "https://images-webcams.windy.com/19/1650493719/current/full/1650493719.jpg",
-      "windyId": "1650493719"
-    },
+    
     {
       "id": "puglia-010",
       "luogo": "OSTUNI (BR)",

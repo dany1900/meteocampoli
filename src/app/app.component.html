@@ -5,7 +5,9 @@
     <app-menu></app-menu>
     <slider></slider>
 
-    <div class="content" role="main" id="main-content">
+    <div class="content" role="main" id="main-content"
+         [class.mc-ad-placement-ready]="adsPlacementReady"
+         [class.mc-ad-placement-mobile]="isMobile">
       <br>
 
         <!-- Televideo Rai Premium -->
@@ -27,7 +29,7 @@
                   src="https://www.rainews.it/tlvd/images/nazionale/16_9_page-101.png"
                   alt="Televideo Rai: pagina 101, notizie Ultim'ora"
                   title="Ultim'ora Televideo Rai, pagina 101"
-                  width="644" height="400" loading="eager" fetchpriority="high" decoding="async">
+                  width="644" height="400" loading="lazy" fetchpriority="low" decoding="async">
               </div>
               <div class="mc-teletext__card-footer">
                 <span>Fonte: Rai Televideo</span>
@@ -69,23 +71,18 @@
 
         <app-sticker-ecowitt-lazy id="mc-sticker-start" ngSkipHydration></app-sticker-ecowitt-lazy>
 
-        @if (isMobile) {
-          <publicita [enabled]="adsPlacementReady"></publicita>
-        }
-
-        <br>
 
           <div id="mc-route-start" aria-hidden="true"></div>
           <router-outlet></router-outlet>
+          <mc-seo-guide></mc-seo-guide>
+          <mc-related-pages></mc-related-pages>
 
-          <br>
+          <publicita class="mc-ad-mobile" placement="mobile"
+              [enabled]="adsPlacementReady && isMobile"></publicita>
+            <publicita class="mc-ad-desktop" placement="desktop"
+              [enabled]="adsPlacementReady && !isMobile"></publicita>
 
-            @if (!isMobile) {
-              <publicita [enabled]="adsPlacementReady"></publicita>
-            }
 
-            <br>
-              <br>
 
               </div>
 

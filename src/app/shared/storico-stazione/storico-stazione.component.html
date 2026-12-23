@@ -42,10 +42,10 @@
         </div>
       </div>
       <div class="heat-legends" *ngIf="righe.length">
-        <div class="heat-legend"><span>Temperatura °C</span><div class="heat-swatches"><span *ngFor="let stop of legende.temp" [style.--swatch]="stop.color">{{stop.label}}</span></div></div>
-        <div class="heat-legend" *ngIf="colonne.includes('vento')"><span>Raffica · km/h</span><div class="heat-swatches"><span *ngFor="let stop of legende.wind" [style.--swatch]="stop.color">{{stop.label}}</span></div></div>
-        <div class="heat-legend"><span>Pioggia giornaliera · mm</span><div class="heat-swatches"><span *ngFor="let stop of legende.day" [style.--swatch]="stop.color">{{stop.label}}</span></div></div>
-        <div class="heat-legend" *ngIf="riepilogo"><span>Totale mensile · mm</span><div class="heat-swatches"><span *ngFor="let stop of legende.month" [style.--swatch]="stop.color">{{stop.label}}</span></div></div>
+        <div class="heat-legend"><span class="mc846-legend-title" title="Temperatura °C"><span class="mc846-long">Temperatura °C</span><span class="mc846-short" aria-hidden="true">Temp. °C</span></span><div class="heat-swatches"><span *ngFor="let stop of legende.temp" [style.--swatch]="stop.color">{{stop.label}}</span></div></div>
+        <div class="heat-legend" *ngIf="colonne.includes('vento')"><span class="mc846-legend-title" title="Raffica · km/h"><span class="mc846-long">Raffica · km/h</span><span class="mc846-short" aria-hidden="true">Raff. km/h</span></span><div class="heat-swatches"><span *ngFor="let stop of legende.wind" [style.--swatch]="stop.color">{{stop.label}}</span></div></div>
+        <div class="heat-legend"><span class="mc846-legend-title" title="Pioggia giornaliera · mm"><span class="mc846-long">Pioggia giornaliera · mm</span><span class="mc846-short" aria-hidden="true">Giorno mm</span></span><div class="heat-swatches"><span *ngFor="let stop of legende.day" [style.--swatch]="stop.color">{{stop.label}}</span></div></div>
+        <div class="heat-legend" *ngIf="riepilogo"><span class="mc846-legend-title" title="Totale mensile · mm"><span class="mc846-long">Totale mensile · mm</span><span class="mc846-short" aria-hidden="true">Mese mm</span></span><div class="heat-swatches"><span *ngFor="let stop of legende.month" [style.--swatch]="stop.color">{{stop.label}}</span></div></div>
       </div>
       <div class="table-wrap" *ngIf="righe.length; else emptyMonth">
         <table aria-label="Rilevazioni meteorologiche giornaliere" [attr.data-columns]="colonne.length">
@@ -110,10 +110,10 @@
     </span>Caricamento annuali…</div>
     <ng-container *ngIf="!loadingAnnuali">
       <div class="heat-legends" *ngIf="righeAnnuali.length">
-        <div class="heat-legend"><span>Temperatura °C</span><div class="heat-swatches"><span *ngFor="let stop of legende.temp" [style.--swatch]="stop.color">{{stop.label}}</span></div></div>
-        <div class="heat-legend" *ngIf="colonneAnnuali.includes('vento')"><span>Raffica · km/h</span><div class="heat-swatches"><span *ngFor="let stop of legende.windYear" [style.--swatch]="stop.color">{{stop.label}}</span></div></div>
-        <div class="heat-legend"><span>Totale annuo · mm</span><div class="heat-swatches"><span *ngFor="let stop of legende.year" [style.--swatch]="stop.color">{{stop.label}}</span></div></div>
-        <div class="heat-legend" *ngIf="colonneAnnuali.includes('pioggiaGiornalieraMax')"><span>Massima in 24 h · mm</span><div class="heat-swatches"><span *ngFor="let stop of legende.day" [style.--swatch]="stop.color">{{stop.label}}</span></div></div>
+        <div class="heat-legend"><span class="mc846-legend-title" title="Temperatura °C"><span class="mc846-long">Temperatura °C</span><span class="mc846-short" aria-hidden="true">Temp. °C</span></span><div class="heat-swatches"><span *ngFor="let stop of legende.temp" [style.--swatch]="stop.color">{{stop.label}}</span></div></div>
+        <div class="heat-legend" *ngIf="colonneAnnuali.includes('vento')"><span class="mc846-legend-title" title="Raffica · km/h"><span class="mc846-long">Raffica · km/h</span><span class="mc846-short" aria-hidden="true">Raff. km/h</span></span><div class="heat-swatches"><span *ngFor="let stop of legende.windYear" [style.--swatch]="stop.color">{{stop.label}}</span></div></div>
+        <div class="heat-legend"><span class="mc846-legend-title" title="Totale annuo · mm"><span class="mc846-long">Totale annuo · mm</span><span class="mc846-short" aria-hidden="true">Anno mm</span></span><div class="heat-swatches"><span *ngFor="let stop of legende.year" [style.--swatch]="stop.color">{{stop.label}}</span></div></div>
+        <div class="heat-legend" *ngIf="colonneAnnuali.includes('pioggiaGiornalieraMax')"><span class="mc846-legend-title" title="Massima in 24 h · mm"><span class="mc846-long">Massima in 24 h · mm</span><span class="mc846-short" aria-hidden="true">Max 24h mm</span></span><div class="heat-swatches"><span *ngFor="let stop of legende.day" [style.--swatch]="stop.color">{{stop.label}}</span></div></div>
       </div>
       <div class="table-wrap" *ngIf="righeAnnuali.length; else emptyYear">
         <table aria-label="Riepiloghi meteorologici annuali" [attr.data-columns]="colonneAnnuali.length">

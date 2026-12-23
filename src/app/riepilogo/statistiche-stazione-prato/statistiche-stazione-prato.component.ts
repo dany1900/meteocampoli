@@ -339,10 +339,10 @@ export class StatisticheStazionePratoComponent implements OnInit, OnDestroy {
     let monthTempSum = 0;
     let monthTempCount = 0;
 
-    this.richiestaMese = this.fileService.getCSV(this.csvUrlMese).subscribe({
-      next: (csvText) => {
+    this.richiestaMese = this.fileService.getParsedCSV(this.csvUrlMese, ',').subscribe({
+      next: (csvRows) => {
         this.mcZonelessCdr.markForCheck();
-        this.csvDataMese = this.fileService.parseCSV(csvText, ',');
+        this.csvDataMese = csvRows;
 
         for (const row of this.csvDataMese) {
           const dateObj = new Date(row.ora);

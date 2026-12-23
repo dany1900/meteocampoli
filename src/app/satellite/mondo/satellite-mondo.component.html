@@ -1,5 +1,18 @@
 <section class="mc-sat-dashboard mc-sat-v2">
   <header class="mc-sat-hero">
+    <!-- MC_RADAR_ENTRY_V34 -->
+<div class="mc-observatory-v34 mc-ob-refined" role="group" aria-label="Meteo Campoli - Osservatorio Digitale">
+  <span class="mc-ob-head"><span class="mc-ob-site"><span class="mc-ob-symbol" aria-hidden="true">&#9678;</span> METEO CAMPOLI</span><a class="mc-ob-new ob345-badge" href="/mappa-meteo/radar" aria-label="Apri il nuovo radar live">&#9679; SCOPRI LA NUOVA FUNZIONALIT&Agrave;</a></span>
+  <span class="mc-ob-brand">OSSERVATORIO DIGITALE</span>
+  <span class="mc-ob-main">
+    <span class="mc-ob-screen" aria-hidden="true"><span class="mc-ob-echo one"></span><span class="mc-ob-echo two"></span><span class="mc-ob-scan"></span><span class="mc-ob-corner"></span></span>
+    <span class="mc-ob-copy"><strong>RADAR <em>LIVE</em><sup>3D</sup></strong><span>Precipitazioni in tempo reale</span><small>Intensit&agrave;, cumulate e riflettivit&agrave; Radar-DPC.<br>Webcam e stazioni meteo sulla stessa mappa.</small></span>
+  </span>
+  <span class="mc-ob-features"><a class="ob345-feature" href="/mappa-meteo/radar" aria-label="Esplora mappa RADAR" data-current="true"><b>&#9678; RADAR</b><small>Pioggia e cumulate</small></a><a class="ob345-feature" href="/mappa-meteo/webcam" aria-label="Esplora mappa WEBCAM"><b>&#9635; WEBCAM</b><small>Immagini in diretta</small></a><a class="ob345-feature" href="/mappa-meteo/stazioni" aria-label="Esplora mappa STAZIONI"><b>&#9673; STAZIONI</b><small>Misurazioni live</small></a></span>
+  <a class="mc-ob-cta ob345-cta" href="/mappa-meteo/radar"><span class="mc352-cta-label">ESPLORA RADAR LIVE <span>&#8594;</span></span><small class="mc352-cta-sub">Accedi all&apos;Osservatorio Digitale 3D</small></a>
+  <span class="mc-ob-source">RADAR-DPC &middot; PROTEZIONE CIVILE &middot; MONITORAGGIO NAZIONALE</span>
+</div>
+<!-- /MC_RADAR_ENTRY_V34 -->
     <nav class="mc-sat-nav mc-choice-group" aria-label="Sezioni monitoraggio meteo">
       <button type="button" class="mc-sat-shortcut mc-sat-shortcut-satellite mc-choice-button" (click)="vaiAllaSezione('satellite')">
         <svg class="mc-sat-shortcut-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m13 7 4 4-6 6-4-4zM5 3l4 4-4 4-4-4zM17 15l4 4-4 4-4-4zM9 7l4 4m-2 6 4 4M16 3a5 5 0 0 1 5 5M16 0a8 8 0 0 1 8 8"/></svg>
@@ -24,6 +37,8 @@
     </nav>
   </header>
 
+
+
   <p class="mc-sat-note mc-sat-note-clean mc-panel-secondary">
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="10.5" cy="10.5" r="6.5"></circle>
@@ -35,94 +50,105 @@
   <section class="mc-sat-section mc-panel" id="mc-sat-satellite">
     <h2 class="mc-sat-section-title mc-panel-title mc-section-title">01 · SATELLITE METEO</h2>
     <article class="mc-sat-card mc-panel">
-      <satellite
-        [titleImgRadar]="'Satellite - Americhe'"
-        [srcImage]="'https://cdn.star.nesdis.noaa.gov/GOES16/ABI/FD/07/1808x1808.jpg?v=' + cache.satellite"
-        [infoAlt]="'Satellite - Americhe'"
-        [class]="'radar-mondo'">
-      </satellite>
-      <footer class="mc-sat-footer mc-panel-secondary">Fonte: cdn.star.nesdis.noaa.gov</footer>
+      <h3 class="mc-sat-card-title mc-content-title">Americhe e Atlantico – GeoColor</h3>
+      <a style="color:#b5f2ff !important;font-size:clamp(17px, 1.9vw, 21px) !important" [href]="'https://cdn.star.nesdis.noaa.gov/GOES19/ABI/FD/GEOCOLOR/678x678.jpg?v=' + cache.satellite" target="_blank" rel="noopener" aria-label="Ingrandisci Americhe e Atlantico – GeoColor">
+        <img loading="lazy" decoding="async" fetchpriority="low" [src]="'https://cdn.star.nesdis.noaa.gov/GOES19/ABI/FD/GEOCOLOR/678x678.jpg?v=' + cache.satellite" alt="Americhe e Atlantico – GeoColor" style="width:100%;height:auto;max-width:900px" (error)="$any($event.target).style.display='none'; $any($event.target).parentElement.nextElementSibling.hidden=false" (load)="$any($event.target).style.display=''; $any($event.target).parentElement.nextElementSibling.hidden=true">
+      </a>
+      <div hidden style="padding:20px;text-align:center;color:#bcecff;background:#102b40;border:1px dashed #43869e;border-radius:8px">Immagine temporaneamente non disponibile. Consulta la fonte qui sotto.</div>
+      <footer class="mc-sat-footer mc-panel-secondary" style="font-size:clamp(16px, 1.8vw, 20px) !important;line-height:1.5 !important;color:#eafaff !important">Fonte: CIRA/NOAA · <a style="color:#b5f2ff !important;font-size:clamp(17px, 1.9vw, 21px) !important" href="https://cdn.star.nesdis.noaa.gov/GOES19/ABI/FD/GEOCOLOR/678x678.jpg" target="_blank" rel="noopener">Apri immagine originale</a></footer>
     </article>
     <article class="mc-sat-card mc-panel">
-      <satellite
-        [titleImgRadar]="'Satellite - Centro America - Caraibi'"
-        [srcImage]="'https://cdn.star.nesdis.noaa.gov/GOES16/ABI/SECTOR/CAR/GEOCOLOR/GOES16-CAR-GEOCOLOR-1000x1000.gif?v=' + cache.satellite"
-        [infoAlt]="'Satellite - Centro America - Caraibi'"
-        [class]="'radar-mondo'">
-      </satellite>
-      <footer class="mc-sat-footer mc-panel-secondary">Fonte: cdn.star.nesdis.noaa.gov</footer>
+      <h3 class="mc-sat-card-title mc-content-title">Americhe e Atlantico – Infrarosso</h3>
+      <a style="color:#b5f2ff !important;font-size:clamp(17px, 1.9vw, 21px) !important" [href]="'https://cdn.star.nesdis.noaa.gov/GOES19/ABI/FD/13/678x678.jpg?v=' + cache.satellite" target="_blank" rel="noopener" aria-label="Ingrandisci Americhe e Atlantico – Infrarosso">
+        <img loading="lazy" decoding="async" fetchpriority="low" [src]="'https://cdn.star.nesdis.noaa.gov/GOES19/ABI/FD/13/678x678.jpg?v=' + cache.satellite" alt="Americhe e Atlantico – Infrarosso" style="width:100%;height:auto;max-width:900px" (error)="$any($event.target).style.display='none'; $any($event.target).parentElement.nextElementSibling.hidden=false" (load)="$any($event.target).style.display=''; $any($event.target).parentElement.nextElementSibling.hidden=true">
+      </a>
+      <div hidden style="padding:20px;text-align:center;color:#bcecff;background:#102b40;border:1px dashed #43869e;border-radius:8px">Immagine temporaneamente non disponibile. Consulta la fonte qui sotto.</div>
+      <footer class="mc-sat-footer mc-panel-secondary" style="font-size:clamp(16px, 1.8vw, 20px) !important;line-height:1.5 !important;color:#eafaff !important">Fonte: NOAA · <a style="color:#b5f2ff !important;font-size:clamp(17px, 1.9vw, 21px) !important" href="https://cdn.star.nesdis.noaa.gov/GOES19/ABI/FD/13/678x678.jpg" target="_blank" rel="noopener">Apri immagine originale</a></footer>
     </article>
     <article class="mc-sat-card mc-panel">
-      <satellite
-        [titleImgRadar]="'Satellite - Centro-Nord America - Archivio 06/01/2023'"
-        [srcImage]="'https://media.meteonews.net/sat/usKont_800x600_c1/sat_20230106_1830.jpg'"
-        [infoAlt]="'Satellite - Centro-Nord America - Archivio 06/01/2023'"
-        [class]="'radar-no-heigth'">
-      </satellite>
-      <footer class="mc-sat-footer mc-panel-secondary">Fonte: media.meteonews.net</footer>
+      <h3 class="mc-sat-card-title mc-content-title">Americhe e Atlantico – Vapore acqueo</h3>
+      <a style="color:#b5f2ff !important;font-size:clamp(17px, 1.9vw, 21px) !important" [href]="'https://cdn.star.nesdis.noaa.gov/GOES19/ABI/FD/08/678x678.jpg?v=' + cache.satellite" target="_blank" rel="noopener" aria-label="Ingrandisci Americhe e Atlantico – Vapore acqueo">
+        <img loading="lazy" decoding="async" fetchpriority="low" [src]="'https://cdn.star.nesdis.noaa.gov/GOES19/ABI/FD/08/678x678.jpg?v=' + cache.satellite" alt="Americhe e Atlantico – Vapore acqueo" style="width:100%;height:auto;max-width:900px" (error)="$any($event.target).style.display='none'; $any($event.target).parentElement.nextElementSibling.hidden=false" (load)="$any($event.target).style.display=''; $any($event.target).parentElement.nextElementSibling.hidden=true">
+      </a>
+      <div hidden style="padding:20px;text-align:center;color:#bcecff;background:#102b40;border:1px dashed #43869e;border-radius:8px">Immagine temporaneamente non disponibile. Consulta la fonte qui sotto.</div>
+      <footer class="mc-sat-footer mc-panel-secondary" style="font-size:clamp(16px, 1.8vw, 20px) !important;line-height:1.5 !important;color:#eafaff !important">Fonte: NOAA · <a style="color:#b5f2ff !important;font-size:clamp(17px, 1.9vw, 21px) !important" href="https://cdn.star.nesdis.noaa.gov/GOES19/ABI/FD/08/678x678.jpg" target="_blank" rel="noopener">Apri immagine originale</a></footer>
     </article>
     <article class="mc-sat-card mc-panel">
-      <satellite
-        [titleImgRadar]="'Satellite Mondo - Europa e Africa'"
-        [srcImage]="'https://eumetview.eumetsat.int/static-images/latestImages/EUMETSAT_MSG_IR108Color_LowResolution.jpg?v=' + cache.satellite"
-        [infoAlt]="'Satellite Mondo - Europa e Africa'"
-        [class]="'radar-mondo'">
-      </satellite>
-      <footer class="mc-sat-footer mc-panel-secondary">Fonte: eumetview.eumetsat.int</footer>
+      <h3 class="mc-sat-card-title mc-content-title">Pacifico orientale – GeoColor</h3>
+      <a style="color:#b5f2ff !important;font-size:clamp(17px, 1.9vw, 21px) !important" [href]="'https://cdn.star.nesdis.noaa.gov/GOES18/ABI/FD/GEOCOLOR/678x678.jpg?v=' + cache.satellite" target="_blank" rel="noopener" aria-label="Ingrandisci Pacifico orientale – GeoColor">
+        <img loading="lazy" decoding="async" fetchpriority="low" [src]="'https://cdn.star.nesdis.noaa.gov/GOES18/ABI/FD/GEOCOLOR/678x678.jpg?v=' + cache.satellite" alt="Pacifico orientale – GeoColor" style="width:100%;height:auto;max-width:900px" (error)="$any($event.target).style.display='none'; $any($event.target).parentElement.nextElementSibling.hidden=false" (load)="$any($event.target).style.display=''; $any($event.target).parentElement.nextElementSibling.hidden=true">
+      </a>
+      <div hidden style="padding:20px;text-align:center;color:#bcecff;background:#102b40;border:1px dashed #43869e;border-radius:8px">Immagine temporaneamente non disponibile. Consulta la fonte qui sotto.</div>
+      <footer class="mc-sat-footer mc-panel-secondary" style="font-size:clamp(16px, 1.8vw, 20px) !important;line-height:1.5 !important;color:#eafaff !important">Fonte: CIRA/NOAA · <a style="color:#b5f2ff !important;font-size:clamp(17px, 1.9vw, 21px) !important" href="https://cdn.star.nesdis.noaa.gov/GOES18/ABI/FD/GEOCOLOR/678x678.jpg" target="_blank" rel="noopener">Apri immagine originale</a></footer>
     </article>
     <article class="mc-sat-card mc-panel">
-      <satellite
-        [titleImgRadar]="'Satellite Mondo - Oceano Indiano e Medio Oriente'"
-        [srcImage]="'https://eumetview.eumetsat.int/static-images/latestImages/EUMETSAT_MSGIODC_IR108Color_LowResolution.jpg?v=' + cache.satellite"
-        [infoAlt]="'Satellite Mondo - Oceano Indiano e Medio Oriente'"
-        [class]="'radar-mondo'">
-      </satellite>
-      <footer class="mc-sat-footer mc-panel-secondary">Fonte: eumetview.eumetsat.int</footer>
+      <h3 class="mc-sat-card-title mc-content-title">Pacifico orientale – Infrarosso</h3>
+      <a style="color:#b5f2ff !important;font-size:clamp(17px, 1.9vw, 21px) !important" [href]="'https://cdn.star.nesdis.noaa.gov/GOES18/ABI/FD/13/678x678.jpg?v=' + cache.satellite" target="_blank" rel="noopener" aria-label="Ingrandisci Pacifico orientale – Infrarosso">
+        <img loading="lazy" decoding="async" fetchpriority="low" [src]="'https://cdn.star.nesdis.noaa.gov/GOES18/ABI/FD/13/678x678.jpg?v=' + cache.satellite" alt="Pacifico orientale – Infrarosso" style="width:100%;height:auto;max-width:900px" (error)="$any($event.target).style.display='none'; $any($event.target).parentElement.nextElementSibling.hidden=false" (load)="$any($event.target).style.display=''; $any($event.target).parentElement.nextElementSibling.hidden=true">
+      </a>
+      <div hidden style="padding:20px;text-align:center;color:#bcecff;background:#102b40;border:1px dashed #43869e;border-radius:8px">Immagine temporaneamente non disponibile. Consulta la fonte qui sotto.</div>
+      <footer class="mc-sat-footer mc-panel-secondary" style="font-size:clamp(16px, 1.8vw, 20px) !important;line-height:1.5 !important;color:#eafaff !important">Fonte: NOAA · <a style="color:#b5f2ff !important;font-size:clamp(17px, 1.9vw, 21px) !important" href="https://cdn.star.nesdis.noaa.gov/GOES18/ABI/FD/13/678x678.jpg" target="_blank" rel="noopener">Apri immagine originale</a></footer>
     </article>
     <article class="mc-sat-card mc-panel">
-      <satellite
-        [titleImgRadar]="'Satellite Mondo - Oceano Pacifico e Polinesia'"
-        [srcImage]="'https://www.goes.noaa.gov/dimg/west/fd/vis/10.gif?v=' + cache.satellite"
-        [infoAlt]="'Satellite Mondo - Oceano Pacifico e Polinesia'"
-        [class]="'radar-mondo'">
-      </satellite>
-      <footer class="mc-sat-footer mc-panel-secondary">Fonte: www.goes.noaa.gov</footer>
+      <h3 class="mc-sat-card-title mc-content-title">Pacifico orientale – Vapore acqueo</h3>
+      <a style="color:#b5f2ff !important;font-size:clamp(17px, 1.9vw, 21px) !important" [href]="'https://cdn.star.nesdis.noaa.gov/GOES18/ABI/FD/08/678x678.jpg?v=' + cache.satellite" target="_blank" rel="noopener" aria-label="Ingrandisci Pacifico orientale – Vapore acqueo">
+        <img loading="lazy" decoding="async" fetchpriority="low" [src]="'https://cdn.star.nesdis.noaa.gov/GOES18/ABI/FD/08/678x678.jpg?v=' + cache.satellite" alt="Pacifico orientale – Vapore acqueo" style="width:100%;height:auto;max-width:900px" (error)="$any($event.target).style.display='none'; $any($event.target).parentElement.nextElementSibling.hidden=false" (load)="$any($event.target).style.display=''; $any($event.target).parentElement.nextElementSibling.hidden=true">
+      </a>
+      <div hidden style="padding:20px;text-align:center;color:#bcecff;background:#102b40;border:1px dashed #43869e;border-radius:8px">Immagine temporaneamente non disponibile. Consulta la fonte qui sotto.</div>
+      <footer class="mc-sat-footer mc-panel-secondary" style="font-size:clamp(16px, 1.8vw, 20px) !important;line-height:1.5 !important;color:#eafaff !important">Fonte: NOAA · <a style="color:#b5f2ff !important;font-size:clamp(17px, 1.9vw, 21px) !important" href="https://cdn.star.nesdis.noaa.gov/GOES18/ABI/FD/08/678x678.jpg" target="_blank" rel="noopener">Apri immagine originale</a></footer>
     </article>
+    <article class="mc-sat-card mc-panel">
+      <h3 class="mc-sat-card-title mc-content-title">Caraibi – GeoColor</h3>
+      <a style="color:#b5f2ff !important;font-size:clamp(17px, 1.9vw, 21px) !important" [href]="'https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/CAR/GEOCOLOR/1000x1000.jpg?v=' + cache.satellite" target="_blank" rel="noopener" aria-label="Ingrandisci Caraibi – GeoColor">
+        <img loading="lazy" decoding="async" fetchpriority="low" [src]="'https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/CAR/GEOCOLOR/1000x1000.jpg?v=' + cache.satellite" alt="Caraibi – GeoColor" style="width:100%;height:auto;max-width:900px" (error)="$any($event.target).style.display='none'; $any($event.target).parentElement.nextElementSibling.hidden=false" (load)="$any($event.target).style.display=''; $any($event.target).parentElement.nextElementSibling.hidden=true">
+      </a>
+      <div hidden style="padding:20px;text-align:center;color:#bcecff;background:#102b40;border:1px dashed #43869e;border-radius:8px">Immagine temporaneamente non disponibile. Consulta la fonte qui sotto.</div>
+      <footer class="mc-sat-footer mc-panel-secondary" style="font-size:clamp(16px, 1.8vw, 20px) !important;line-height:1.5 !important;color:#eafaff !important">Fonte: CIRA/NOAA · <a style="color:#b5f2ff !important;font-size:clamp(17px, 1.9vw, 21px) !important" href="https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/CAR/GEOCOLOR/1000x1000.jpg" target="_blank" rel="noopener">Apri immagine originale</a></footer>
+    </article>
+    <article class="mc-sat-card mc-panel">
+      <h3 class="mc-sat-card-title mc-content-title">Caraibi – Infrarosso</h3>
+      <a style="color:#b5f2ff !important;font-size:clamp(17px, 1.9vw, 21px) !important" [href]="'https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/CAR/13/1000x1000.jpg?v=' + cache.satellite" target="_blank" rel="noopener" aria-label="Ingrandisci Caraibi – Infrarosso">
+        <img loading="lazy" decoding="async" fetchpriority="low" [src]="'https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/CAR/13/1000x1000.jpg?v=' + cache.satellite" alt="Caraibi – Infrarosso" style="width:100%;height:auto;max-width:900px" (error)="$any($event.target).style.display='none'; $any($event.target).parentElement.nextElementSibling.hidden=false" (load)="$any($event.target).style.display=''; $any($event.target).parentElement.nextElementSibling.hidden=true">
+      </a>
+      <div hidden style="padding:20px;text-align:center;color:#bcecff;background:#102b40;border:1px dashed #43869e;border-radius:8px">Immagine temporaneamente non disponibile. Consulta la fonte qui sotto.</div>
+      <footer class="mc-sat-footer mc-panel-secondary" style="font-size:clamp(16px, 1.8vw, 20px) !important;line-height:1.5 !important;color:#eafaff !important">Fonte: NOAA · <a style="color:#b5f2ff !important;font-size:clamp(17px, 1.9vw, 21px) !important" href="https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/CAR/13/1000x1000.jpg" target="_blank" rel="noopener">Apri immagine originale</a></footer>
+    </article>
+    <article class="mc-sat-card mc-panel">
+      <h3 class="mc-sat-card-title mc-content-title">Europa e Africa – Infrarosso</h3>
+      <a style="color:#b5f2ff !important;font-size:clamp(17px, 1.9vw, 21px) !important" [href]="'https://view.eumetsat.int/geoserver/wms?service=WMS&version=1.1.1&request=GetMap&layers=msg_fes:ir108&styles=&srs=EPSG:4326&bbox=-80,-80,80,80&width=800&height=800&format=image/png&v=' + cache.satellite" target="_blank" rel="noopener" aria-label="Ingrandisci Europa e Africa – Infrarosso">
+        <img loading="lazy" decoding="async" fetchpriority="low" [src]="'https://view.eumetsat.int/geoserver/wms?service=WMS&version=1.1.1&request=GetMap&layers=msg_fes:ir108&styles=&srs=EPSG:4326&bbox=-80,-80,80,80&width=800&height=800&format=image/png&v=' + cache.satellite" alt="Europa e Africa – Infrarosso" style="width:100%;height:auto;max-width:900px" (error)="$any($event.target).style.display='none'; $any($event.target).parentElement.nextElementSibling.hidden=false" (load)="$any($event.target).style.display=''; $any($event.target).parentElement.nextElementSibling.hidden=true">
+      </a>
+      <div hidden style="padding:20px;text-align:center;color:#bcecff;background:#102b40;border:1px dashed #43869e;border-radius:8px">Immagine temporaneamente non disponibile. Consulta la fonte qui sotto.</div>
+      <footer class="mc-sat-footer mc-panel-secondary" style="font-size:clamp(16px, 1.8vw, 20px) !important;line-height:1.5 !important;color:#eafaff !important">Fonte: © EUMETSAT · <a style="color:#b5f2ff !important;font-size:clamp(17px, 1.9vw, 21px) !important" href="https://view.eumetsat.int/" target="_blank" rel="noopener">Apri EUMETView</a> · <a style="color:#b5f2ff !important;font-size:clamp(17px, 1.9vw, 21px) !important" href="https://view.eumetsat.int/geoserver/wms?service=WMS&version=1.1.1&request=GetMap&layers=msg_fes:ir108&styles=&srs=EPSG:4326&bbox=-80,-80,80,80&width=800&height=800&format=image/png" target="_blank" rel="noopener">Apri immagine originale</a></footer>
+    </article>
+    <article class="mc-sat-card mc-panel">
+      <h3 class="mc-sat-card-title mc-content-title">Oceano Indiano – Infrarosso</h3>
+      <a style="color:#b5f2ff !important;font-size:clamp(17px, 1.9vw, 21px) !important" [href]="'https://view.eumetsat.int/geoserver/wms?service=WMS&version=1.1.1&request=GetMap&layers=msg_iodc:ir108&styles=&srs=EPSG:4326&bbox=-35,-80,125,80&width=800&height=800&format=image/png&v=' + cache.satellite" target="_blank" rel="noopener" aria-label="Ingrandisci Oceano Indiano – Infrarosso">
+        <img loading="lazy" decoding="async" fetchpriority="low" [src]="'https://view.eumetsat.int/geoserver/wms?service=WMS&version=1.1.1&request=GetMap&layers=msg_iodc:ir108&styles=&srs=EPSG:4326&bbox=-35,-80,125,80&width=800&height=800&format=image/png&v=' + cache.satellite" alt="Oceano Indiano – Infrarosso" style="width:100%;height:auto;max-width:900px" (error)="$any($event.target).style.display='none'; $any($event.target).parentElement.nextElementSibling.hidden=false" (load)="$any($event.target).style.display=''; $any($event.target).parentElement.nextElementSibling.hidden=true">
+      </a>
+      <div hidden style="padding:20px;text-align:center;color:#bcecff;background:#102b40;border:1px dashed #43869e;border-radius:8px">Immagine temporaneamente non disponibile. Consulta la fonte qui sotto.</div>
+      <footer class="mc-sat-footer mc-panel-secondary" style="font-size:clamp(16px, 1.8vw, 20px) !important;line-height:1.5 !important;color:#eafaff !important">Fonte: © EUMETSAT · <a style="color:#b5f2ff !important;font-size:clamp(17px, 1.9vw, 21px) !important" href="https://view.eumetsat.int/" target="_blank" rel="noopener">Apri EUMETView</a> · <a style="color:#b5f2ff !important;font-size:clamp(17px, 1.9vw, 21px) !important" href="https://view.eumetsat.int/geoserver/wms?service=WMS&version=1.1.1&request=GetMap&layers=msg_iodc:ir108&styles=&srs=EPSG:4326&bbox=-35,-80,125,80&width=800&height=800&format=image/png" target="_blank" rel="noopener">Apri immagine originale</a></footer>
+    </article>
+<article class="mc-sat-card mc-panel"><h3 class="mc-sat-card-title mc-content-title">Asia e Oceania – Himawari-9</h3><div style="padding:18px;display:grid;gap:12px;font-size:22px !important"><a style="color:#b5f2ff !important;font-size:22px !important;line-height:1.5;text-decoration:underline" href="https://slider.cira.colostate.edu/?sat=himawari" target="_blank" rel="noopener">Apri osservazioni GeoColor e infrarosso ↗</a><a style="color:#b5f2ff !important;font-size:22px !important;line-height:1.5;text-decoration:underline" href="https://www.data.jma.go.jp/mscweb/data/himawari/sat_img.php?area=fd_" target="_blank" rel="noopener">Apri immagini ufficiali JMA ↗</a></div><footer class="mc-sat-footer mc-panel-secondary" style="font-size:clamp(16px, 1.8vw, 20px) !important;line-height:1.5 !important;color:#eafaff !important">Fonti: JMA · CIRA/NOAA</footer></article>
+    <p>Altre osservazioni: <a style="color:#b5f2ff !important;font-size:clamp(17px, 1.9vw, 21px) !important" href="https://www.jma.go.jp/bosai/map.html#contents=himawari" target="_blank" rel="noopener">Himawari – Asia e Oceania (JMA)</a> · <a style="color:#b5f2ff !important;font-size:clamp(17px, 1.9vw, 21px) !important" href="https://worldview.earthdata.nasa.gov/" target="_blank" rel="noopener">NASA Worldview – Mondo</a></p>
   </section>
 
   <section class="mc-sat-section mc-panel" id="mc-sat-fulmini">
-    <h2 class="mc-sat-section-title mc-panel-title mc-section-title">02 · FULMINAZIONI</h2>
-    <article class="mc-sat-card mc-panel">
-      <satellite
-        [titleImgRadar]="'Satellite Mondo - Fulminazioni Nord America'"
-        [srcImage]="'https://images.lightningmaps.org/blitzortung/america/index.php?map=north_middle_america&amp;cache=' + cache.fulmini"
-        [infoAlt]="'Satellite Mondo - Fulminazioni Nord America'"
-        [class]="'radar-mondo'">
-      </satellite>
-      <footer class="mc-sat-footer mc-panel-secondary">Fonte: images.lightningmaps.org</footer>
-    </article>
-    <article class="mc-sat-card mc-panel">
-      <satellite
-        [titleImgRadar]="'Satellite Mondo - Fulminazioni Sud America'"
-        [srcImage]="'https://images.lightningmaps.org/blitzortung/america/index.php?map=south_america&amp;cache=' + cache.fulmini"
-        [infoAlt]="'Satellite Mondo - Fulminazioni Sud America'"
-        [class]="'radar-mondo'">
-      </satellite>
-      <footer class="mc-sat-footer mc-panel-secondary">Fonte: images.lightningmaps.org</footer>
-    </article>
-    <article class="mc-sat-card mc-panel">
-      <satellite
-        [titleImgRadar]="'Satellite Mondo - Fulminazioni Oceania'"
-        [srcImage]="'https://images.lightningmaps.org/blitzortung/oceania/index.php?map=oceania_big&amp;bo_t=27700711&amp;cache=' + cache.fulmini"
-        [infoAlt]="'Satellite Mondo - Fulminazioni Oceania'"
-        [class]="'radar-mondo'">
-      </satellite>
-      <footer class="mc-sat-footer mc-panel-secondary">Fonte: images.lightningmaps.org</footer>
-    </article>
-  </section>
+<h2 class="mc-sat-section-title mc-panel-title mc-section-title">02 · FULMINAZIONI</h2>
+<article class="mc-sat-card mc-panel" style="padding:20px;text-align:center">
+<h3>Monitoraggio mondiale delle fulminazioni</h3>
+<p style="font-size:18px">Consulta le rilevazioni disponibili direttamente sulla mappa interattiva della rete.</p>
+<a href="https://www.lightningmaps.org/" target="_blank" rel="noopener" style="display:inline-block;padding:14px;color:#9beaff;border:1px solid #42849c;border-radius:8px;font-size:20px">Apri mappa fulminazioni ↗</a>
+<footer class="mc-sat-footer mc-panel-secondary" style="font-size:clamp(16px, 1.8vw, 20px) !important;line-height:1.5 !important;color:#eafaff !important">Fonte: LightningMaps.org</footer>
+</article>
+
+<article class="mc-sat-card mc-panel"><h3 class="mc-sat-card-title mc-content-title">Fulminazioni – Americhe e Atlantico</h3><a style="color:#b5f2ff !important;font-size:clamp(17px, 1.9vw, 21px) !important" href="https://www.star.nesdis.noaa.gov/goes/fulldisk_band.php?band=EXTENT3&sat=G19" target="_blank" rel="noopener"><img loading="lazy" decoding="async" fetchpriority="low" [src]="'https://cdn.star.nesdis.noaa.gov/GOES19/GLM/FD/EXTENT3/678x678.jpg?v=' + cache.fulmini" alt="Fulminazioni – Americhe e Atlantico" style="width:100%;height:auto;max-width:900px" (error)="$any($event.target).style.display='none'; $any($event.target).parentElement.nextElementSibling.hidden=false" (load)="$any($event.target).style.display=''; $any($event.target).parentElement.nextElementSibling.hidden=true"></a><div hidden style="padding:18px;font-size:20px !important;color:#eafaff">Immagine non disponibile. Consulta la fonte ufficiale.</div><footer class="mc-sat-footer mc-panel-secondary" style="font-size:clamp(16px, 1.8vw, 20px) !important;line-height:1.5 !important;color:#eafaff !important">Fonte: NOAA / GLM · <a style="color:#b5f2ff !important;font-size:clamp(17px, 1.9vw, 21px) !important" href="https://www.star.nesdis.noaa.gov/goes/fulldisk_band.php?band=EXTENT3&sat=G19" target="_blank" rel="noopener">Osservazioni ufficiali ↗</a></footer></article>
+<article class="mc-sat-card mc-panel"><h3 class="mc-sat-card-title mc-content-title">Fulminazioni – Pacifico orientale</h3><a style="color:#b5f2ff !important;font-size:clamp(17px, 1.9vw, 21px) !important" href="https://www.star.nesdis.noaa.gov/goes/fulldisk_band.php?band=EXTENT3&sat=G18" target="_blank" rel="noopener"><img loading="lazy" decoding="async" fetchpriority="low" [src]="'https://cdn.star.nesdis.noaa.gov/GOES18/GLM/FD/EXTENT3/678x678.jpg?v=' + cache.fulmini" alt="Fulminazioni – Pacifico orientale" style="width:100%;height:auto;max-width:900px" (error)="$any($event.target).style.display='none'; $any($event.target).parentElement.nextElementSibling.hidden=false" (load)="$any($event.target).style.display=''; $any($event.target).parentElement.nextElementSibling.hidden=true"></a><div hidden style="padding:18px;font-size:20px !important;color:#eafaff">Immagine non disponibile. Consulta la fonte ufficiale.</div><footer class="mc-sat-footer mc-panel-secondary" style="font-size:clamp(16px, 1.8vw, 20px) !important;line-height:1.5 !important;color:#eafaff !important">Fonte: NOAA / GLM · <a style="color:#b5f2ff !important;font-size:clamp(17px, 1.9vw, 21px) !important" href="https://www.star.nesdis.noaa.gov/goes/fulldisk_band.php?band=EXTENT3&sat=G18" target="_blank" rel="noopener">Osservazioni ufficiali ↗</a></footer></article>
+</section>
+
 
   <section class="mc-sat-section mc-panel" id="mc-sat-radar">
-    <h2 class="mc-sat-section-title mc-panel-title mc-section-title">03 · RADAR PRECIPITAZIONI</h2>
+    <h2 id="mc-sat-radar-heading" class="mc-sat-section-title mc-panel-title mc-section-title">03 · RADAR PRECIPITAZIONI</h2>
     <article class="mc-sat-card mc-panel">
       <satellite
         [titleImgRadar]="'Radar Precipitazioni USA - Animazione'"
@@ -130,48 +156,72 @@
         [infoAlt]="'Radar Precipitazioni USA - Animazione'"
         [class]="'radar-mondo'">
       </satellite>
-      <footer class="mc-sat-footer mc-panel-secondary">Fonte: www.meteociel.fr</footer>
+      <footer class="mc-sat-footer mc-panel-secondary" style="font-size:clamp(16px, 1.8vw, 20px) !important;line-height:1.5 !important;color:#eafaff !important">Fonte: www.meteociel.fr</footer>
     </article>
     <article class="mc-sat-card mc-panel">
       <h3 class="mc-sat-card-title mc-content-title">Radar Precipitazioni America &amp; Europa</h3>
-      <iframe loading="lazy" class="radar-windy-mondo-precipitazioni mc-sat-interactive"
+      @defer (on viewport; on interaction) {
+        <iframe sandbox="allow-scripts allow-same-origin allow-popups" loading="lazy" class="radar-windy-mondo-precipitazioni mc-sat-interactive"
               src="https://embed.windy.com/embed2.html?lat=25.00&amp;lon=-65.00&amp;zoom=1&amp;level=surface&amp;overlay=radar&amp;menu=&amp;message=true&amp;marker=&amp;calendar=&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=67.00&amp;detailLon=-45.00&amp;metricWind=&amp;metricTemp=&amp;radarRange=-1"
               title="Radar Precipitazioni America &amp; Europa" frameborder="0" scrolling="no" allowfullscreen>
       </iframe>
-      <footer class="mc-sat-footer mc-panel-secondary">Fonte: Windy.com</footer>
+      } @placeholder {
+        <div class="radar-windy-mondo-precipitazioni mc-sat-interactive mc-v746-frame-placeholder">
+          <button type="button" class="mc-v746-frame-button" aria-label="Carica Radar Precipitazioni America &amp; Europa">Carica mappa Windy</button>
+        </div>
+      }
+      <footer class="mc-sat-footer mc-panel-secondary" style="font-size:clamp(16px, 1.8vw, 20px) !important;line-height:1.5 !important;color:#eafaff !important">Fonte: Windy.com</footer>
     </article>
     <article class="mc-sat-card mc-panel">
       <h3 class="mc-sat-card-title mc-content-title">Radar Precipitazioni Africa &amp; Asia</h3>
-      <iframe loading="lazy" class="radar-windy-mondo-precipitazioni mc-sat-interactive"
+      @defer (on viewport; on interaction) {
+        <iframe sandbox="allow-scripts allow-same-origin allow-popups" loading="lazy" class="radar-windy-mondo-precipitazioni mc-sat-interactive"
               src="https://embed.windy.com/embed2.html?lat=30.00&amp;lon=90.00&amp;zoom=1&amp;level=surface&amp;overlay=radar&amp;menu=&amp;message=true&amp;marker=&amp;calendar=&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=67.00&amp;detailLon=-45.00&amp;metricWind=&amp;metricTemp=&amp;radarRange=-1"
               title="Radar Precipitazioni Africa &amp; Asia" frameborder="0" scrolling="no" allowfullscreen>
       </iframe>
-      <footer class="mc-sat-footer mc-panel-secondary">Fonte: Windy.com</footer>
+      } @placeholder {
+        <div class="radar-windy-mondo-precipitazioni mc-sat-interactive mc-v746-frame-placeholder">
+          <button type="button" class="mc-v746-frame-button" aria-label="Carica Radar Precipitazioni Africa &amp; Asia">Carica mappa Windy</button>
+        </div>
+      }
+      <footer class="mc-sat-footer mc-panel-secondary" style="font-size:clamp(16px, 1.8vw, 20px) !important;line-height:1.5 !important;color:#eafaff !important">Fonte: Windy.com</footer>
     </article>
   </section>
 
   <section class="mc-sat-section mc-panel" id="mc-sat-vento">
-    <h2 class="mc-sat-section-title mc-panel-title mc-section-title">04 · VENTO</h2>
+    <h2 id="mc-sat-vento-heading" class="mc-sat-section-title mc-panel-title mc-section-title">04 · VENTO</h2>
     <article class="mc-sat-card mc-panel">
       <h3 class="mc-sat-card-title mc-content-title">Raffiche di vento America &amp; Europa</h3>
-      <iframe loading="lazy" class="radar-windy-mondo mc-sat-interactive" id="frame-europa-america"
+      @defer (on viewport; on interaction) {
+        <iframe sandbox="allow-scripts allow-same-origin allow-popups" loading="lazy" class="radar-windy-mondo mc-sat-interactive" id="frame-europa-america"
               src="https://embed.windy.com/embed2.html?lat=67.00&amp;lon=-45.00&amp;zoom=1&amp;level=surface&amp;overlay=gust&amp;product=ecmwf&amp;menu=&amp;message=true&amp;marker=&amp;calendar=now&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=67.00&amp;detailLon=-45.00&amp;metricWind=km%2Fh&amp;metricTemp=%C2%B0C&amp;radarRange=-1"
               title="Raffiche di vento America &amp; Europa" frameborder="0" scrolling="no" allowfullscreen>
       </iframe>
-      <footer class="mc-sat-footer mc-panel-secondary">Fonte: Windy.com</footer>
+      } @placeholder {
+        <div class="radar-windy-mondo mc-sat-interactive mc-v746-frame-placeholder">
+          <button type="button" class="mc-v746-frame-button" aria-label="Carica Raffiche di vento America &amp; Europa">Carica mappa Windy</button>
+        </div>
+      }
+      <footer class="mc-sat-footer mc-panel-secondary" style="font-size:clamp(16px, 1.8vw, 20px) !important;line-height:1.5 !important;color:#eafaff !important">Fonte: Windy.com</footer>
     </article>
     <article class="mc-sat-card mc-panel">
       <h3 class="mc-sat-card-title mc-content-title">Raffiche di vento Africa &amp; Asia</h3>
-      <iframe loading="lazy" class="radar-windy-mondo mc-sat-interactive" id="frame-asia"
+      @defer (on viewport; on interaction) {
+        <iframe sandbox="allow-scripts allow-same-origin allow-popups" loading="lazy" class="radar-windy-mondo mc-sat-interactive" id="frame-asia"
               src="https://embed.windy.com/embed2.html?lat=40.00&amp;lon=90.00&amp;zoom=1&amp;level=surface&amp;overlay=gust&amp;product=ecmwf&amp;menu=&amp;message=true&amp;marker=&amp;calendar=now&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=40.00&amp;detailLon=90.00&amp;metricWind=km%2Fh&amp;metricTemp=%C2%B0C&amp;radarRange=-1"
               title="Raffiche di vento Africa &amp; Asia" frameborder="0" scrolling="no" allowfullscreen>
       </iframe>
-      <footer class="mc-sat-footer mc-panel-secondary">Fonte: Windy.com</footer>
+      } @placeholder {
+        <div class="radar-windy-mondo mc-sat-interactive mc-v746-frame-placeholder">
+          <button type="button" class="mc-v746-frame-button" aria-label="Carica Raffiche di vento Africa &amp; Asia">Carica mappa Windy</button>
+        </div>
+      }
+      <footer class="mc-sat-footer mc-panel-secondary" style="font-size:clamp(16px, 1.8vw, 20px) !important;line-height:1.5 !important;color:#eafaff !important">Fonte: Windy.com</footer>
     </article>
   </section>
 
   <section class="mc-sat-section mc-panel" id="mc-sat-sinottica">
-    <h2 class="mc-sat-section-title mc-panel-title mc-section-title">05 · ANALISI SINOTTICA</h2>
+    <h2 id="mc-sat-sinottica-heading" class="mc-sat-section-title mc-panel-title mc-section-title">05 · ANALISI SINOTTICA</h2>
     <article class="mc-sat-card mc-panel">
       <satellite
         [titleImgRadar]="'Surface Analysis Atlantico'"
@@ -179,7 +229,8 @@
         [infoAlt]="'Surface Analysis Atlantico'"
         [class]="'radar-no-heigth'">
       </satellite>
-      <footer class="mc-sat-footer mc-panel-secondary">Fonte: metoc.navy.mil</footer>
+      <footer class="mc-sat-footer mc-panel-secondary" style="font-size:clamp(16px, 1.8vw, 20px) !important;line-height:1.5 !important;color:#eafaff !important">Fonte: metoc.navy.mil</footer>
     </article>
   </section>
+<details class="mc-sat-guide mc-v526" style="margin:16px auto;padding:16px;background:linear-gradient(135deg,#071b2c,#123c50);border:1px solid #42849c;color:#eaf6ff;border-radius:12px;width:97%;box-sizing:border-box"><summary style="display:list-item;cursor:pointer;font-size:clamp(20px, 2.4vw, 26px) !important;font-weight:700;color:#9beaff;line-height:1.5">◉ GUIDA ALL’OSSERVAZIONE · Come interpretare le immagini satellitari</summary><p class="mc-sat-guide-content" style="font-size:clamp(19px, 2vw, 23px) !important;line-height:1.65 !important;text-align:left;margin:16px 0 0">Le immagini satellitari mostrano la distribuzione delle nubi e l'evoluzione delle perturbazioni. GeoColor combina prodotti visibili di giorno e infrarossi di notte. L'infrarosso aiuta a distinguere le temperature delle sommità nuvolose; il vapore acqueo evidenzia l'umidità soprattutto nella media e alta troposfera. Le immagini non misurano direttamente la pioggia al suolo.</p></details>
 </section>

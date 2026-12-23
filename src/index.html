@@ -8,18 +8,17 @@
 
   <base href="/">
 
-  <link rel="preconnect" href="https://www.rainews.it">
-  <!-- v9.39: discover the first panoramic image before Angular starts. -->
-  <link rel="preload" as="image"
-        imagesrcset="/assets/img/campoli-verde-min-slider-v95-v936-760.webp 760w, /assets/img/campoli-verde-min-slider-v95-v937-950.webp 950w"
-        imagesizes="(max-width: 1025px) and (orientation: portrait) 1100px, (min-width: 1001px) and (max-width: 4999px) and (orientation: landscape) 760px, 1100px"
-        fetchpriority="high">
-
-
   <meta
     name="viewport"
     content="width=device-width, initial-scale=1"
   >
+
+  <link rel="dns-prefetch" href="https://www.rainews.it">
+  <!-- V747: responsive first-image preload; keep sizes identical to SliderComponent. -->
+  <link rel="preload" as="image"
+        imagesrcset="/assets/img/campoli-verde-min-slider-v95-v936-760.webp 760w, /assets/img/campoli-verde-min-slider-v95-v937-950.webp 950w"
+        imagesizes="(max-width: 1000px) 100vw, (max-width: 1025px) and (orientation: portrait) 100vw, (min-width: 1001px) and (max-width: 4999px) and (orientation: landscape) 760px, 1100px"
+        fetchpriority="high">
 
   <meta
     name="description"
@@ -68,9 +67,9 @@
   <link rel="preload" href="/assets/fonts/fontawesome-webfont-v470.woff2" as="font" type="font/woff2" crossorigin="anonymous">
 
   <link data-beasties-skip rel="preload" as="style"
-    href="/assets/css/font-awesome-v38.min.css"
+    href="/assets/css/font-awesome-v715.css"
     onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link data-beasties-skip rel="stylesheet" href="/assets/css/font-awesome-v38.min.css"></noscript>
+  <noscript><link data-beasties-skip rel="stylesheet" href="/assets/css/font-awesome-v715.css"></noscript>
 
   <!-- Google Consent Mode v2: default before Google tags -->
   <script>
@@ -153,6 +152,11 @@
   <!-- Desktop: conserva la scala del sito senza ridimensionare il documento
        o intervenire sui contenitori pubblicitari automatici di Google. -->
   <style>
+    /* MC V842: prevent an intermediate desktop scale before Angular styles load. */
+    @media screen and (max-width:1000px), screen and (max-width:1200px) and (orientation:portrait) {
+      html:root { zoom:1!important; width:100%; max-width:100%; }
+      body > app-root { display:block; zoom:1!important; width:100%; max-width:100%; min-width:0; }
+    }
     @media screen and (min-width: 1001px) and (max-width: 4999px) and (orientation: landscape) {
       html:root { zoom: 1 !important; }
       body > app-root { display: block; zoom: .7 !important; }

@@ -23,14 +23,35 @@ export class SatelliteComponent implements OnChanges, AfterViewInit, OnDestroy {
   @Input() titleImgRadar: string;
   @Input() srcImage: string;
   @Input() infoAlt: string;
+  @Input() fallbackSourcesV669: readonly string[] = [];
   @Input() class = 'radar-test';
   @Input() zoom: string | number;
   imageLoader = true;
   immagineCorrente = '';
-  private readonly fallback = './assets/img/immagine-indisponibile.png';
+  private candidatesV669: string[] = [];
+  private candidateIndexV669 = 0;
+  imageUnavailableV669 = false;
+
+  private loadImageV669(forceV746 = false): void {
+    const primary = this.srcImage || '';
+    const clean = primary.replace(/([?&])(?:v|cache)=\d+$/, '');
+    const candidates = Array.from(new Set([primary, clean, ...this.fallbackSourcesV669].filter(Boolean)));
+    if (!forceV746 && this.immagineCorrente && !this.imageUnavailableV669 &&
+        candidates.length === this.candidatesV669.length &&
+        candidates.every((value, index) => value === this.candidatesV669[index])) return;
+    this.candidatesV669 = candidates;
+    this.candidateIndexV669 = 0;
+    this.imageUnavailableV669 = this.candidatesV669.length === 0;
+    this.immagineCorrente = this.candidatesV669[0] || '';
+    this.mcCdr.markForCheck();
+  }
+
+  retryImageV669(): void {
+    this.loadImageV669(true);
+  }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes.srcImage && this.mcVisible) { this.immagineCorrente = this.srcImage || this.fallback; }
+    if ((changes.srcImage || changes.fallbackSourcesV669) && this.mcVisible) { this.loadImageV669(); }
   }
 
   ngAfterViewInit(): void {
@@ -39,8 +60,7 @@ export class SatelliteComponent implements OnChanges, AfterViewInit, OnDestroy {
       if (this.mcDestroyedV57 || this.mcVisible === visible) return;
       this.mcVisible = visible;
       if (visible) {
-        this.immagineCorrente = this.srcImage || this.fallback;
-        this.mcCdr.markForCheck();
+        this.loadImageV669();
       }
     };
     if (typeof IntersectionObserver === 'undefined') {
@@ -80,6 +100,14 @@ export class SatelliteComponent implements OnChanges, AfterViewInit, OnDestroy {
   }
 
   errorHandler(): void {
-    if (this.immagineCorrente !== this.fallback) { this.immagineCorrente = this.fallback; }
+    if (!this.immagineCorrente || this.imageUnavailableV669) return;
+    this.candidateIndexV669++;
+    if (this.candidateIndexV669 < this.candidatesV669.length) {
+      this.immagineCorrente = this.candidatesV669[this.candidateIndexV669];
+    } else {
+      this.immagineCorrente = '';
+      this.imageUnavailableV669 = true;
+    }
+    this.mcCdr.markForCheck();
   }
 }

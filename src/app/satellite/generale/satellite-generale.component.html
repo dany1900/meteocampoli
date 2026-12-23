@@ -1,5 +1,18 @@
 <section class="mc-sat-dashboard mc-sat-v2">
   <header class="mc-sat-hero">
+    <!-- MC_RADAR_ENTRY_V34 -->
+<div class="mc-observatory-v34 mc-ob-refined" role="group" aria-label="Meteo Campoli - Osservatorio Digitale">
+  <span class="mc-ob-head"><span class="mc-ob-site"><span class="mc-ob-symbol" aria-hidden="true">&#9678;</span> METEO CAMPOLI</span><a class="mc-ob-new ob345-badge" href="/mappa-meteo/radar" aria-label="Apri il nuovo radar live">&#9679; SCOPRI LA NUOVA FUNZIONALIT&Agrave;</a></span>
+  <span class="mc-ob-brand">OSSERVATORIO DIGITALE</span>
+  <span class="mc-ob-main">
+    <span class="mc-ob-screen" aria-hidden="true"><span class="mc-ob-echo one"></span><span class="mc-ob-echo two"></span><span class="mc-ob-scan"></span><span class="mc-ob-corner"></span></span>
+    <span class="mc-ob-copy"><strong>RADAR <em>LIVE</em><sup>3D</sup></strong><span>Precipitazioni in tempo reale</span><small>Intensit&agrave;, cumulate e riflettivit&agrave; Radar-DPC.<br>Webcam e stazioni meteo sulla stessa mappa.</small></span>
+  </span>
+  <span class="mc-ob-features"><a class="ob345-feature" href="/mappa-meteo/radar" aria-label="Esplora mappa RADAR" data-current="true"><b>&#9678; RADAR</b><small>Pioggia e cumulate</small></a><a class="ob345-feature" href="/mappa-meteo/webcam" aria-label="Esplora mappa WEBCAM"><b>&#9635; WEBCAM</b><small>Immagini in diretta</small></a><a class="ob345-feature" href="/mappa-meteo/stazioni" aria-label="Esplora mappa STAZIONI"><b>&#9673; STAZIONI</b><small>Misurazioni live</small></a></span>
+  <a class="mc-ob-cta ob345-cta" href="/mappa-meteo/radar"><span class="mc352-cta-label">ESPLORA RADAR LIVE <span>&#8594;</span></span><small class="mc352-cta-sub">Accedi all&apos;Osservatorio Digitale 3D</small></a>
+  <span class="mc-ob-source">RADAR-DPC &middot; PROTEZIONE CIVILE &middot; MONITORAGGIO NAZIONALE</span>
+</div>
+<!-- /MC_RADAR_ENTRY_V34 -->
     <nav class="mc-sat-nav mc-choice-group" aria-label="Sezioni monitoraggio meteo">
       <button type="button" class="mc-sat-shortcut mc-sat-shortcut-satellite mc-choice-button" (click)="vaiAllaSezione('satellite')">
         <svg class="mc-sat-shortcut-icon mc-choice-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m13 7 4 4-6 6-4-4zM5 3l4 4-4 4-4-4zM17 15l4 4-4 4-4-4zM9 7l4 4m-2 6 4 4M16 3a5 5 0 0 1 5 5M16 0a8 8 0 0 1 8 8"/></svg>
@@ -36,6 +49,8 @@
     </nav>
   </header>
 
+
+
   <p class="mc-sat-note mc-sat-note-clean mc-panel-secondary">
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="10.5" cy="10.5" r="6.5"></circle>
@@ -45,7 +60,7 @@
   </p>
 
   <section class="mc-sat-section mc-panel" id="mc-sat-satellite">
-    <h2 class="mc-sat-section-title mc-panel-title mc-section-title">01 · SATELLITE METEO</h2>
+    <h2 id="mc-sat-satellite-heading" class="mc-sat-section-title mc-panel-title mc-section-title">01 · SATELLITE METEO</h2>
     <!--<p class="mc-sat-intro">Immagini visibili e infrarosse delle nubi.</p>
     <a class="mc-sat-source-link" href="https://view.eumetsat.int/" target="_blank" rel="noopener noreferrer">EUMETView – immagini satellitari ufficiali ↗</a>-->
     <article class="mc-sat-card mc-panel">
@@ -87,7 +102,7 @@
   </section>
 
   <section class="mc-sat-section mc-panel" id="mc-sat-fulmini">
-    <h2 class="mc-sat-section-title mc-panel-title mc-section-title">02 · FULMINAZIONI</h2>
+    <h2 id="mc-sat-fulmini-heading" class="mc-sat-section-title mc-panel-title mc-section-title">02 · FULMINAZIONI</h2>
     <p class="mc-sat-intro">Monitoraggio dell’attività elettrica dei temporali.</p>
     <a class="mc-sat-source-link" href="https://view.eumetsat.int/" target="_blank" rel="noopener noreferrer">EUMETView – prodotti satellitari e Lightning Imager ↗</a>
     <article class="mc-sat-card mc-panel">
@@ -110,11 +125,17 @@
     </article>
     <article class="mc-sat-card mc-panel">
       <h3 class="mc-sat-card-title mc-content-title">Fulminazioni in tempo reale · Lazio e Centro Italia</h3>
-      @defer (on interaction) {
-      <iframe loading="lazy" class="radar mc-sat-interactive"
+      @defer (on viewport; on interaction) {
+      @defer (on viewport; on interaction) {
+        <iframe loading="lazy" class="radar mc-sat-interactive"
               src="https://map.blitzortung.org/index.php?interactive=1&amp;NavigationControl=1&amp;FullScreenControl=1&amp;ScaleControl=1&amp;MenuButtonDiv=1#8/41.735/13.684"
               title="Mappa interattiva Blitzortung centrata su Campoli Appennino" frameborder="0" allowfullscreen>
       </iframe>
+      } @placeholder {
+        <div class="radar mc-sat-interactive mc-v746-frame-placeholder">
+          <button type="button" class="mc-v746-frame-button" aria-label="Carica Mappa interattiva Blitzortung centrata su Campoli Appennino">Carica mappa Blitzortung</button>
+        </div>
+      }
       } @placeholder {
         <button type="button" class="mc-sat-interactive mc-sat-load-v43">Carica Mappa interattiva Blitzortung centrata su Campoli Appennino</button>
       }
@@ -123,7 +144,7 @@
   </section>
 
   <section class="mc-sat-section mc-panel" id="mc-sat-cumulate">
-    <h2 class="mc-sat-section-title mc-panel-title mc-section-title">03 · PRECIPITAZIONI CUMULATE</h2>
+    <h2 id="mc-sat-cumulate-heading" class="mc-sat-section-title mc-panel-title mc-section-title">03 · PRECIPITAZIONI CUMULATE</h2>
     <p class="mc-sat-intro">Accumuli osservati secondo l’intervallo indicato dalla fonte.</p>
     <article class="mc-sat-card mc-panel">
       <satellite
@@ -146,16 +167,22 @@
   </section>
 
   <section class="mc-sat-section mc-panel" id="mc-sat-radar">
-    <h2 class="mc-sat-section-title mc-panel-title mc-section-title">04 · RADAR PRECIPITAZIONI</h2>
-    <p class="mc-sat-intro">Intensità e movimento delle precipitazioni osservate.</p>
+    <h2 id="mc-sat-radar-heading" class="mc-sat-section-title mc-panel-title mc-section-title">04 · RADAR PRECIPITAZIONI</h2>
+    <mc-satellite-radar-v509 area="lazio" label="Lazio"></mc-satellite-radar-v509>
     <a class="mc-sat-source-link" href="https://mappe.protezionecivile.gov.it/it/mappe-e-dashboard-rischi/piattaforma-radar/" target="_blank" rel="noopener noreferrer">Radar nazionale Protezione Civile ↗</a>
     <article class="mc-sat-card mc-panel">
       <h3 class="mc-sat-card-title mc-content-title">Radar Precipitazioni</h3>
-      @defer (on interaction) {
-      <iframe loading="lazy" class="radar mc-sat-interactive"
+      @defer (on viewport; on interaction) {
+      @defer (on viewport; on interaction) {
+        <iframe sandbox="allow-scripts allow-same-origin allow-popups" loading="lazy" class="radar mc-sat-interactive"
               src="https://embed.windy.com/embed2.html?lat=42.11&amp;lon=13.30&amp;zoom=8&amp;level=surface&amp;overlay=radar&amp;menu=&amp;message=true&amp;marker=&amp;calendar=&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=42.11&amp;detailLon=13.30&amp;metricWind=&amp;metricTemp=&amp;radarRange=-1"
               title="Radar Precipitazioni" frameborder="0" scrolling="no" allowfullscreen>
       </iframe>
+      } @placeholder {
+        <div class="radar mc-sat-interactive mc-v746-frame-placeholder">
+          <button type="button" class="mc-v746-frame-button" aria-label="Carica Radar Precipitazioni">Carica mappa Windy</button>
+        </div>
+      }
       } @placeholder {
         <button type="button" class="mc-sat-interactive mc-sat-load-v43">Carica Radar Precipitazioni</button>
       }
@@ -163,7 +190,7 @@
     </article>
     <article class="mc-sat-card mc-panel">
       <h3 class="mc-sat-card-title mc-content-title">Radar Precipitazioni RainViewer - Zoom Animazione Live</h3>
-      @defer (on interaction) {
+      @defer (on viewport; on interaction) {
       <iframe loading="lazy" class="radar mc-sat-interactive"
               src="https://www.rainviewer.com/map.html?loc=41.6778,13.5786,10&amp;oS=1&amp;c=1&amp;o=83&amp;v=1&amp;run=1"
               title="Radar Precipitazioni RainViewer - Zoom Animazione Live" frameborder="0" scrolling="no" allowfullscreen>
@@ -185,7 +212,7 @@
   </section>
 
   <section class="mc-sat-section mc-panel" id="mc-sat-temperature">
-    <h2 class="mc-sat-section-title mc-panel-title mc-section-title">05 · TEMPERATURE</h2>
+    <h2 id="mc-sat-temperature-heading" class="mc-sat-section-title mc-panel-title mc-section-title">05 · TEMPERATURE</h2>
     <p class="mc-sat-intro">Temperature osservate nel Lazio.</p>
     <article class="mc-sat-card mc-panel">
       <satellite
@@ -219,15 +246,21 @@
   </section>
 
   <section class="mc-sat-section mc-panel" id="mc-sat-vento">
-    <h2 class="mc-sat-section-title mc-panel-title mc-section-title">06 · VENTO</h2>
+    <h2 id="mc-sat-vento-heading" class="mc-sat-section-title mc-panel-title mc-section-title">06 · VENTO</h2>
     <p class="mc-sat-intro">Raffiche previste dal modello ECMWF: non sono misure osservate.</p>
     <article class="mc-sat-card mc-panel">
       <h3 class="mc-sat-card-title mc-content-title">Raffiche di vento - Mappa interattiva</h3>
-      @defer (on interaction) {
-      <iframe loading="lazy" class="radar mc-sat-interactive" id="frame-mov"
+      @defer (on viewport; on interaction) {
+      @defer (on viewport; on interaction) {
+        <iframe sandbox="allow-scripts allow-same-origin allow-popups" loading="lazy" class="radar mc-sat-interactive" id="frame-mov"
               src="https://embed.windy.com/embed2.html?lat=41.874&amp;lon=12.651&amp;zoom=5&amp;level=surface&amp;overlay=gust&amp;product=ecmwf&amp;menu=&amp;message=true&amp;marker=&amp;calendar=now&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;detailLat=41.890&amp;detailLon=12.512&amp;metricWind=km%2Fh&amp;metricTemp=%C2%B0C&amp;radarRange=-1"
               title="Raffiche di vento - Mappa interattiva" frameborder="0" scrolling="no" allowfullscreen>
       </iframe>
+      } @placeholder {
+        <div class="radar mc-sat-interactive mc-v746-frame-placeholder">
+          <button type="button" class="mc-v746-frame-button" aria-label="Carica Raffiche di vento - Mappa interattiva">Carica mappa Windy</button>
+        </div>
+      }
       } @placeholder {
         <button type="button" class="mc-sat-interactive mc-sat-load-v43">Carica Raffiche di vento - Mappa interattiva</button>
       }
@@ -236,7 +269,7 @@
   </section>
 
   <section class="mc-sat-section mc-panel" id="mc-sat-sinottica">
-    <h2 class="mc-sat-section-title mc-panel-title mc-section-title">07 · ANALISI SINOTTICA</h2>
+    <h2 id="mc-sat-sinottica-heading" class="mc-sat-section-title mc-panel-title mc-section-title">07 · ANALISI SINOTTICA</h2>
     <p class="mc-sat-intro">Pressione al suolo e analisi atmosferica.</p>
     <article class="mc-sat-card mc-panel">
       <satellite
@@ -276,7 +309,7 @@
     </article>
   </section>
   <section class="mc-sat-section mc-panel" id="mc-sat-neve">
-    <h2 class="mc-sat-section-title mc-panel-title mc-section-title">08 · NEVE E GELO</h2>
+    <h2 id="mc-sat-neve-heading" class="mc-sat-section-title mc-panel-title mc-section-title">08 · NEVE E GELO</h2>
     <p class="mc-sat-intro">Copertura nevosa visibile da satellite e temperature minime osservate. La mappa RGB richiede luce solare e non misura lo spessore della neve; nubi e oscurità possono impedire la rilevazione.</p>
     <article class="mc-sat-card mc-panel">
       <satellite

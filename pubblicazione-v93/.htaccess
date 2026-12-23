@@ -1,5 +1,5 @@
 # =====================================================
-# METEO CAMPOLI - SEO VERSIONE 4.8 - COMPATIBILITA PRERENDER
+# METEO CAMPOLI - SEO VERSIONE 5.0 - COMPATIBILITA PRERENDER
 # REDIRECT PERMANENTI VERIFICATI
 # =====================================================
 
@@ -100,6 +100,8 @@ Header set X-Content-Type-Options "nosniff"
 Header append X-Frame-Options "SAMEORIGIN"
 Header set X-XSS-Protection "1; mode=block"
 Header unset X-Powered-By
+# MC SEO 6.3.1 - noindex esclusivamente per la mappa generica.
+Header always set X-Robots-Tag "noindex, follow" "expr=%{THE_REQUEST} =~ m#^[A-Z]+[[:space:]]+/geoexplorer(?:/(?:index[.]html)?)?(?:[?[:space:]])#"
 Header edit Set-Cookie ^(.*)$ "$1; httpOnly; secure"
 
 
@@ -154,7 +156,7 @@ Header edit Set-Cookie ^(.*)$ "$1; httpOnly; secure"
   RewriteRule ^index\.html?$ https://meteocampoli.altervista.org/dati-attuali [R=301,L]
 
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-  RewriteRule ^riepilogo\.htm$ https://meteocampoli.altervista.org/riepilogo [R=302,L]
+  RewriteRule ^riepilogo\.htm$ https://meteocampoli.altervista.org/riepilogo [R=301,L]
 
   # ===================================================
   # STAZIONI METEOROLOGICHE
@@ -164,45 +166,45 @@ Header edit Set-Cookie ^(.*)$ "$1; httpOnly; secure"
   RewriteRule ^temperature-meteonetwork\.html$ https://meteocampoli.altervista.org/stazioni-meteo/generale [R=301,L]
 
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-  RewriteRule ^temperature\.htm$ https://meteocampoli.altervista.org/stazioni-meteo/generale [R=302,L]
+  RewriteRule ^temperature\.htm$ https://meteocampoli.altervista.org/stazioni-meteo/generale [R=301,L]
 
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
   RewriteRule ^lazio\.html$ https://meteocampoli.altervista.org/stazioni-meteo/lazio [R=301,L]
 
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-  RewriteRule ^abruzzo\.html$ https://meteocampoli.altervista.org/stazioni-meteo/abruzzo [R=302,L]
+  RewriteRule ^abruzzo\.html$ https://meteocampoli.altervista.org/stazioni-meteo/abruzzo [R=301,L]
 
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-  RewriteRule ^molise\.html$ https://meteocampoli.altervista.org/stazioni-meteo/molise [R=302,L]
+  RewriteRule ^molise\.html$ https://meteocampoli.altervista.org/stazioni-meteo/molise [R=301,L]
 
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-  RewriteRule ^retemeteo\.html$ https://meteocampoli.altervista.org/stazioni-meteo/rete-meteo [R=302,L]
+  RewriteRule ^retemeteo\.html$ https://meteocampoli.altervista.org/stazioni-meteo/rete-meteo [R=301,L]
 
   # ===================================================
   # PREVISIONI
   # ===================================================
 
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-  RewriteRule ^thisyear\.htm$ https://meteocampoli.altervista.org/previsioni [R=302,L]
+  RewriteRule ^thisyear\.htm$ https://meteocampoli.altervista.org/previsioni [R=301,L]
 
   # ===================================================
   # WEBCAM
   # ===================================================
 
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-  RewriteRule ^images\.htm$ https://meteocampoli.altervista.org/webcam/immagini [R=302,L]
+  RewriteRule ^images\.htm$ https://meteocampoli.altervista.org/webcam/immagini [R=301,L]
 
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-  RewriteRule ^(webcam\.htm|webcam-lazio\.html)$ https://meteocampoli.altervista.org/webcam/montagna/lazio [R=302,L]
+  RewriteRule ^(webcam\.htm|webcam-lazio\.html)$ https://meteocampoli.altervista.org/webcam/montagna/lazio [R=301,L]
 
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-  RewriteRule ^webcam1\.htm$ https://meteocampoli.altervista.org/webcam/limitrofe [R=302,L]
+  RewriteRule ^webcam1\.htm$ https://meteocampoli.altervista.org/webcam/limitrofe [R=301,L]
 
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-  RewriteRule ^webcam-abruzzo\.html$ https://meteocampoli.altervista.org/webcam/montagna/abruzzo [R=302,L]
+  RewriteRule ^webcam-abruzzo\.html$ https://meteocampoli.altervista.org/webcam/montagna/abruzzo [R=301,L]
 
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-  RewriteRule ^webcam-umbro-marchigiane\.html$ https://meteocampoli.altervista.org/webcam/montagna/umbria [R=302,L]
+  RewriteRule ^webcam-umbro-marchigiane\.html$ https://meteocampoli.altervista.org/webcam/montagna/umbria [R=301,L]
 
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
   RewriteRule ^webcam-molise\.html$ https://meteocampoli.altervista.org/webcam/montagna/molise [R=301,L]
@@ -215,42 +217,42 @@ Header edit Set-Cookie ^(.*)$ "$1; httpOnly; secure"
   RewriteRule ^satellite\.htm$ https://meteocampoli.altervista.org/satellite/generale [R=301,L]
 
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-  RewriteRule ^satellite-protezione-civile\.html$ https://meteocampoli.altervista.org/satellite/italia [R=302,L]
+  RewriteRule ^satellite-protezione-civile\.html$ https://meteocampoli.altervista.org/satellite/italia [R=301,L]
 
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
   RewriteRule ^satellite-centro\.html$ https://meteocampoli.altervista.org/satellite/centro-italia [R=301,L]
 
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-  RewriteRule ^satelliteCentro\.html$ https://meteocampoli.altervista.org/satellite/centro-italia [R=302,L]
+  RewriteRule ^satelliteCentro\.html$ https://meteocampoli.altervista.org/satellite/centro-italia [R=301,L]
 
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-  RewriteRule ^satellite-nord\.html$ https://meteocampoli.altervista.org/satellite/nord-italia [R=302,L]
+  RewriteRule ^satellite-nord\.html$ https://meteocampoli.altervista.org/satellite/nord-italia [R=301,L]
 
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-  RewriteRule ^satellite-sud\.html$ https://meteocampoli.altervista.org/satellite/sud-italia [R=302,L]
+  RewriteRule ^satellite-sud\.html$ https://meteocampoli.altervista.org/satellite/sud-italia [R=301,L]
 
   # ===================================================
   # TERREMOTI
   # ===================================================
 
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-  RewriteRule ^(terremoti\.html|terremoti-italia\.html)$ https://meteocampoli.altervista.org/terremoti/italia [R=302,L]
+  RewriteRule ^(terremoti\.html|terremoti-italia\.html)$ https://meteocampoli.altervista.org/terremoti/italia [R=301,L]
 
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-  RewriteRule ^terremoti-mondo\.html$ https://meteocampoli.altervista.org/terremoti/mondo [R=302,L]
+  RewriteRule ^terremoti-mondo\.html$ https://meteocampoli.altervista.org/terremoti/mondo [R=301,L]
 
   # ===================================================
   # INFORMAZIONI
   # ===================================================
 
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-  RewriteRule ^infos\.htm$ https://meteocampoli.altervista.org/info/curiosita [R=302,L]
+  RewriteRule ^infos\.htm$ https://meteocampoli.altervista.org/info/curiosita [R=301,L]
 
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-  RewriteRule ^(effemeridi\.htm|sole-monitoraggio\.html)$ https://meteocampoli.altervista.org/info/effemeridi [R=302,L]
+  RewriteRule ^(effemeridi\.htm|sole-monitoraggio\.html)$ https://meteocampoli.altervista.org/info/effemeridi [R=301,L]
 
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-  RewriteRule ^ondata-caldo-2017\.html$ https://meteocampoli.altervista.org/info/curiosita/ondata-caldo-2017 [R=302,L]
+  RewriteRule ^ondata-caldo-2017\.html$ https://meteocampoli.altervista.org/info/curiosita/ondata-caldo-2017 [R=301,L]
 
   # ===================================================
   # SEO 4.3 - ALIAS STORICI DA GOOGLE SEARCH CONSOLE
@@ -313,15 +315,48 @@ Header edit Set-Cookie ^(.*)$ "$1; httpOnly; secure"
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
   RewriteRule ^info/articoli/meteo$ /info/articoli/meteo/index.html [END]
 
-  # PRERENDER: solo le 89 route note, senza redirect HTTP.
+
+  # SEO 5.0 - alias storici e sitemap
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^sitemap\.xml$ https://meteocampoli.altervista.org/sitemaps.xml [R=301,L]
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^webcam/montagna/nord-italia(?:/(?:index\.html)?)?$ https://meteocampoli.altervista.org/webcam/montagna/tutte-nord [R=301,L]
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^webcam/mappa(?:/(?:index\.html)?)?$ https://meteocampoli.altervista.org/mappa-meteo/webcam [R=301,L]
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^stazioni-meteo/mappa(?:/(?:index\.html)?)?$ https://meteocampoli.altervista.org/mappa-meteo/stazioni [R=301,L]
+  # MC SEO 6.3.1 BEGIN - alias Angular gia esistenti, redirect HTTP
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^radar-precipitazioni(?:/(?:index\.html)?)?$ https://meteocampoli.altervista.org/mappa-meteo/radar [R=301,L]
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^stazioni-meteo/umbria-marche(?:/(?:index\.html)?)?$ https://meteocampoli.altervista.org/stazioni-meteo/umbria [R=301,L]
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^webcam/montagna/isole(?:/(?:index\.html)?)?$ https://meteocampoli.altervista.org/webcam/montagna/tutte-isole [R=301,L]
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^webcam/nord-italia(?:/(?:index\.html)?)?$ https://meteocampoli.altervista.org/webcam/montagna/tutte-nord [R=301,L]
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^webcam/sud-italia(?:/(?:index\.html)?)?$ https://meteocampoli.altervista.org/webcam/montagna/tutte-sud [R=301,L]
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^satellite/isole(?:/(?:index\.html)?)?$ https://meteocampoli.altervista.org/satellite/sardegna [R=301,L]
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^webcam/montagna/nord-est(?:/(?:index\.html)?)?$ https://meteocampoli.altervista.org/webcam/montagna/tutte-nord [R=301,L]
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^webcam/montagna/nord-ovest(?:/(?:index\.html)?)?$ https://meteocampoli.altervista.org/webcam/montagna/tutte-nord [R=301,L]
+  # MC SEO 6.3.1 END
+  # MC SEO 5.0 BEGIN
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
   RewriteCond %{THE_REQUEST} "\s/+[^?\s]+/(?:index\.html)?(?:[?\s])"
-  RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
-  RewriteRule ^(dati-attuali|dati-attuali/stazione-prato|dati-attuali/cicerone|dati-attuali/san-pancrazio|dati-attuali/radio-sondaggi|dati-attuali/incendi|dati-attuali/qualita-aria|riepilogo|riepilogo/stazione-prato|riepilogo/stazione-cicerone|riepilogo/stazione-san-pancrazio|riepilogo/temperature-mare|riepilogo/anomalie|riepilogo/neve-montagna|stazioni-meteo/generale|stazioni-meteo/rete-meteo|stazioni-meteo/monitoraggio-mare|stazioni-meteo/lazio|stazioni-meteo/abruzzo|stazioni-meteo/molise|stazioni-meteo/umbria|stazioni-meteo/marche|stazioni-meteo/toscana|stazioni-meteo/nord-est|stazioni-meteo/nord-ovest|stazioni-meteo/emilia-romagna|stazioni-meteo/campania|stazioni-meteo/calabria|stazioni-meteo/puglia|stazioni-meteo/basilicata|stazioni-meteo/sardegna|stazioni-meteo/sicilia|webcam/immagini|webcam/limitrofe|webcam/montagna/lazio|webcam/montagna/abruzzo|webcam/montagna/molise|webcam/montagna/umbria|webcam/montagna/marche|webcam/montagna/toscana|webcam/montagna/nord-est|webcam/montagna/nord-ovest|webcam/montagna/emilia-romagna|webcam/montagna/campania|webcam/montagna/calabria|webcam/montagna/puglia|webcam/montagna/basilicata|webcam/montagna/sardegna|webcam/montagna/sicilia|satellite/generale|satellite/italia|satellite/nord-italia|satellite/centro-italia|satellite/sud-italia|satellite/sardegna|satellite/sicilia|satellite/europa|satellite/mondo|previsioni|previsioni/bollettino-meteo|previsioni/indici-climatici|previsioni/gfs/500Hpa|previsioni/gfs/850Hpa|previsioni/gfs/precipitazioni|previsioni/ecmwf/500Hpa|previsioni/ecmwf/850Hpa|previsioni/ecmwf/precipitazioni|previsioni/gem/500Hpa|previsioni/gem/850Hpa|previsioni/gem/precipitazioni|terremoti/italia|terremoti/mondo|terremoti/informazioni|info/curiosita|info/contatti|info/effemeridi|info/articoli/meteo|info/articoli/giardinaggio|info/curiosita/ondata-caldo-2017|info/articoli/meteo/inquinamento-rimedi|info/articoli/meteo/rosa-venti|info/articoli/meteo/stratwarming|info/articoli/meteo/atmosfera|info/articoli/meteo/vortice-polare|info/articoli/giardinaggio/ulivo|info/articoli/giardinaggio/vite|info/articoli/giardinaggio/pesco|info/articoli/giardinaggio/nocciolo|info/articoli/giardinaggio/albicocco)/(?:index\.html)?$ https://meteocampoli.altervista.org/$1 [R=301,L]
+  RewriteRule ^(dati\-attuali|dati\-attuali/cicerone|dati\-attuali/incendi|dati\-attuali/qualita\-aria|dati\-attuali/radio\-sondaggi|dati\-attuali/san\-pancrazio|dati\-attuali/stazione\-prato|info/articoli/giardinaggio|info/articoli/giardinaggio/albicocco|info/articoli/giardinaggio/nocciolo|info/articoli/giardinaggio/pesco|info/articoli/giardinaggio/ulivo|info/articoli/giardinaggio/vite|info/articoli/meteo|info/articoli/meteo/atmosfera|info/articoli/meteo/inquinamento\-rimedi|info/articoli/meteo/rosa\-venti|info/articoli/meteo/stratwarming|info/articoli/meteo/vortice\-polare|info/contatti|info/curiosita|info/curiosita/ondata\-caldo\-2017|info/effemeridi|mappa\-meteo/interpolate|mappa\-meteo/massime|mappa\-meteo/minime|mappa\-meteo/pioggia|mappa\-meteo/pressione|mappa\-meteo/radar|mappa\-meteo/raffiche|mappa\-meteo/stazioni|mappa\-meteo/temperature|mappa\-meteo/umidita|mappa\-meteo/vento|mappa\-meteo/webcam|previsioni|previsioni/bollettino\-meteo|previsioni/ecmwf/500Hpa|previsioni/ecmwf/850Hpa|previsioni/ecmwf/precipitazioni|previsioni/gem/500Hpa|previsioni/gem/850Hpa|previsioni/gem/precipitazioni|previsioni/gfs/500Hpa|previsioni/gfs/850Hpa|previsioni/gfs/precipitazioni|previsioni/indici\-climatici|riepilogo|riepilogo/anomalie|riepilogo/neve\-montagna|riepilogo/stazione\-cicerone|riepilogo/stazione\-prato|riepilogo/stazione\-san\-pancrazio|riepilogo/temperature\-mare|satellite/centro\-italia|satellite/europa|satellite/generale|satellite/italia|satellite/mondo|satellite/nord\-italia|satellite/sardegna|satellite/sicilia|satellite/sud\-italia|stazioni\-meteo/abruzzo|stazioni\-meteo/basilicata|stazioni\-meteo/calabria|stazioni\-meteo/campania|stazioni\-meteo/emilia\-romagna|stazioni\-meteo/generale|stazioni\-meteo/lazio|stazioni\-meteo/marche|stazioni\-meteo/molise|stazioni\-meteo/monitoraggio\-mare|stazioni\-meteo/nord\-est|stazioni\-meteo/nord\-ovest|stazioni\-meteo/puglia|stazioni\-meteo/rete\-meteo|stazioni\-meteo/sardegna|stazioni\-meteo/sicilia|stazioni\-meteo/toscana|stazioni\-meteo/umbria|terremoti/informazioni|terremoti/italia|terremoti/mondo|webcam/immagini|webcam/limitrofe|webcam/montagna/abruzzo|webcam/montagna/basilicata|webcam/montagna/calabria|webcam/montagna/campania|webcam/montagna/emilia\-romagna|webcam/montagna/friuli\-venezia\-giulia|webcam/montagna/lazio|webcam/montagna/liguria|webcam/montagna/lombardia|webcam/montagna/marche|webcam/montagna/molise|webcam/montagna/piemonte|webcam/montagna/puglia|webcam/montagna/sardegna|webcam/montagna/sicilia|webcam/montagna/toscana|webcam/montagna/trentino\-alto\-adige|webcam/montagna/tutte|webcam/montagna/tutte\-centro|webcam/montagna/tutte\-isole|webcam/montagna/tutte\-nord|webcam/montagna/tutte\-sud|webcam/montagna/umbria|webcam/montagna/valle\-daosta|webcam/montagna/veneto)/(?:index\.html)?$ https://meteocampoli.altervista.org/$1 [R=301,L]
 
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-  RewriteCond %{REQUEST_FILENAME}/index.html -f
-  RewriteRule ^(dati-attuali|dati-attuali/stazione-prato|dati-attuali/cicerone|dati-attuali/san-pancrazio|dati-attuali/radio-sondaggi|dati-attuali/incendi|dati-attuali/qualita-aria|riepilogo|riepilogo/stazione-prato|riepilogo/stazione-cicerone|riepilogo/stazione-san-pancrazio|riepilogo/temperature-mare|riepilogo/anomalie|riepilogo/neve-montagna|stazioni-meteo/generale|stazioni-meteo/rete-meteo|stazioni-meteo/monitoraggio-mare|stazioni-meteo/lazio|stazioni-meteo/abruzzo|stazioni-meteo/molise|stazioni-meteo/umbria|stazioni-meteo/marche|stazioni-meteo/toscana|stazioni-meteo/nord-est|stazioni-meteo/nord-ovest|stazioni-meteo/emilia-romagna|stazioni-meteo/campania|stazioni-meteo/calabria|stazioni-meteo/puglia|stazioni-meteo/basilicata|stazioni-meteo/sardegna|stazioni-meteo/sicilia|webcam/immagini|webcam/limitrofe|webcam/montagna/lazio|webcam/montagna/abruzzo|webcam/montagna/molise|webcam/montagna/umbria|webcam/montagna/marche|webcam/montagna/toscana|webcam/montagna/nord-est|webcam/montagna/nord-ovest|webcam/montagna/emilia-romagna|webcam/montagna/campania|webcam/montagna/calabria|webcam/montagna/puglia|webcam/montagna/basilicata|webcam/montagna/sardegna|webcam/montagna/sicilia|satellite/generale|satellite/italia|satellite/nord-italia|satellite/centro-italia|satellite/sud-italia|satellite/sardegna|satellite/sicilia|satellite/europa|satellite/mondo|previsioni|previsioni/bollettino-meteo|previsioni/indici-climatici|previsioni/gfs/500Hpa|previsioni/gfs/850Hpa|previsioni/gfs/precipitazioni|previsioni/ecmwf/500Hpa|previsioni/ecmwf/850Hpa|previsioni/ecmwf/precipitazioni|previsioni/gem/500Hpa|previsioni/gem/850Hpa|previsioni/gem/precipitazioni|terremoti/italia|terremoti/mondo|terremoti/informazioni|info/curiosita|info/contatti|info/effemeridi|info/articoli/meteo|info/articoli/giardinaggio|info/curiosita/ondata-caldo-2017|info/articoli/meteo/inquinamento-rimedi|info/articoli/meteo/rosa-venti|info/articoli/meteo/stratwarming|info/articoli/meteo/atmosfera|info/articoli/meteo/vortice-polare|info/articoli/giardinaggio/ulivo|info/articoli/giardinaggio/vite|info/articoli/giardinaggio/pesco|info/articoli/giardinaggio/nocciolo|info/articoli/giardinaggio/albicocco)$ $1/index.html [L]
+  RewriteRule ^(dati\-attuali|dati\-attuali/cicerone|dati\-attuali/incendi|dati\-attuali/qualita\-aria|dati\-attuali/radio\-sondaggi|dati\-attuali/san\-pancrazio|dati\-attuali/stazione\-prato|info/articoli/giardinaggio|info/articoli/giardinaggio/albicocco|info/articoli/giardinaggio/nocciolo|info/articoli/giardinaggio/pesco|info/articoli/giardinaggio/ulivo|info/articoli/giardinaggio/vite|info/articoli/meteo|info/articoli/meteo/atmosfera|info/articoli/meteo/inquinamento\-rimedi|info/articoli/meteo/rosa\-venti|info/articoli/meteo/stratwarming|info/articoli/meteo/vortice\-polare|info/contatti|info/curiosita|info/curiosita/ondata\-caldo\-2017|info/effemeridi|mappa\-meteo/interpolate|mappa\-meteo/massime|mappa\-meteo/minime|mappa\-meteo/pioggia|mappa\-meteo/pressione|mappa\-meteo/radar|mappa\-meteo/raffiche|mappa\-meteo/stazioni|mappa\-meteo/temperature|mappa\-meteo/umidita|mappa\-meteo/vento|mappa\-meteo/webcam|previsioni|previsioni/bollettino\-meteo|previsioni/ecmwf/500Hpa|previsioni/ecmwf/850Hpa|previsioni/ecmwf/precipitazioni|previsioni/gem/500Hpa|previsioni/gem/850Hpa|previsioni/gem/precipitazioni|previsioni/gfs/500Hpa|previsioni/gfs/850Hpa|previsioni/gfs/precipitazioni|previsioni/indici\-climatici|riepilogo|riepilogo/anomalie|riepilogo/neve\-montagna|riepilogo/stazione\-cicerone|riepilogo/stazione\-prato|riepilogo/stazione\-san\-pancrazio|riepilogo/temperature\-mare|satellite/centro\-italia|satellite/europa|satellite/generale|satellite/italia|satellite/mondo|satellite/nord\-italia|satellite/sardegna|satellite/sicilia|satellite/sud\-italia|stazioni\-meteo/abruzzo|stazioni\-meteo/basilicata|stazioni\-meteo/calabria|stazioni\-meteo/campania|stazioni\-meteo/emilia\-romagna|stazioni\-meteo/generale|stazioni\-meteo/lazio|stazioni\-meteo/marche|stazioni\-meteo/molise|stazioni\-meteo/monitoraggio\-mare|stazioni\-meteo/nord\-est|stazioni\-meteo/nord\-ovest|stazioni\-meteo/puglia|stazioni\-meteo/rete\-meteo|stazioni\-meteo/sardegna|stazioni\-meteo/sicilia|stazioni\-meteo/toscana|stazioni\-meteo/umbria|terremoti/informazioni|terremoti/italia|terremoti/mondo|webcam/immagini|webcam/limitrofe|webcam/montagna/abruzzo|webcam/montagna/basilicata|webcam/montagna/calabria|webcam/montagna/campania|webcam/montagna/emilia\-romagna|webcam/montagna/friuli\-venezia\-giulia|webcam/montagna/lazio|webcam/montagna/liguria|webcam/montagna/lombardia|webcam/montagna/marche|webcam/montagna/molise|webcam/montagna/piemonte|webcam/montagna/puglia|webcam/montagna/sardegna|webcam/montagna/sicilia|webcam/montagna/toscana|webcam/montagna/trentino\-alto\-adige|webcam/montagna/tutte|webcam/montagna/tutte\-centro|webcam/montagna/tutte\-isole|webcam/montagna/tutte\-nord|webcam/montagna/tutte\-sud|webcam/montagna/umbria|webcam/montagna/valle\-daosta|webcam/montagna/veneto)$ /$1/index.html [END]
+  # MC SEO 5.0 END
+
+  # MC SEO 6.3.1 - mappa generica non inclusa nella sitemap.
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^geoexplorer/(?:index\.html)?$ https://meteocampoli.altervista.org/geoexplorer [R=301,L]
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^geoexplorer$ /geoexplorer/index.html [END]
 
   # Mantiene le directory storiche con slash, sempre in HTTPS.
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
@@ -339,6 +374,20 @@ Header edit Set-Cookie ^(.*)$ "$1; httpOnly; secure"
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule \.(?:js|mjs|css|wasm)$ - [R=404,L,NC]
 
+  # MC SEO 6.3.1 - fallback solo per contenitori Angular non in sitemap.
+  # Le route pubbliche sono servite dal blocco MC SEO 5.0 rigenerato al rilascio.
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(?:cumulus-site|stazioni-meteo|satellite|webcam|webcam/montagna|terremoti|info|info/articoli|mappa-meteo)/?$ /app-shell.html [END]
+
+  # GET/HEAD inesistenti: status reale 404, non HTML Angular con 200.
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . - [R=404,L]
+
+  # Mantiene il comportamento precedente dei metodi non GET/HEAD.
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule . app-shell.html [L]

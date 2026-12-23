@@ -111,7 +111,7 @@ export class StazioniUmbriaComponent implements OnInit, OnDestroy {
   readonly province = provinceDellaRegione('Umbria');
 
   readonly sogliaMinuti = 180;
-  readonly passoVisualizzazione = 24;
+  readonly passoVisualizzazione = 100;
 
   readonly ordinamenti: Array<{
     valore: OrdinamentoUmbria;
@@ -172,7 +172,7 @@ export class StazioniUmbriaComponent implements OnInit, OnDestroy {
   reteSelezionata: ReteUmbria = 'Tutte';
   ordinamento: OrdinamentoUmbria = 'quota-desc';
   soloRecenti = true;
-  limiteVisualizzazione = 24;
+  limiteVisualizzazione = 100;
 
   tutteLeStazioni: StazioneUmbria[] = [];
   stazioniFiltrate: StazioneUmbria[] = [];

@@ -198,7 +198,7 @@ export class StazioniCalabriaComponent implements OnInit, OnDestroy {
   preventCache = Math.random();
   readonly locale = (this.mcIsBrowser ? window.location.hostname : '') === 'localhost' || (this.mcIsBrowser ? window.location.hostname : '') === '127.0.0.1';
   readonly sogliaMinuti = 180;
-  readonly passoVisualizzazione = 24;
+  readonly passoVisualizzazione = 100;
   readonly province = provinceDellaRegione('Calabria');
   readonly stickerStorici: string[] = [
     'clb215', 'clb318', 'clb186', 'clb245', 'clb060', 'clb049', 'clb188', 'clb317', 'clb071',

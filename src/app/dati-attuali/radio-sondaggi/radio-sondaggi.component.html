@@ -198,15 +198,15 @@
             <button type="button" class="rs-button" [class.rs84-active]="risoluzioneTabella === 50"
             [attr.aria-pressed]="risoluzioneTabella === 50" (click)="cambiaRisoluzioneTabella(50)">Dettagliata · 50 m</button>
           </div>
-          <p class="rs83-table-note">Misure ogni ~{{ risoluzioneTabella }} m · evidenziati i livelli vicini a 850 hPa, 500 hPa e zero termico.</p>
-          <!--        <p class="rs-note rs-profile-table-caption">Prime {{ profiloTabella.length > (risoluzioneTabella === 50 ? 120 : 24) ? 24 : profiloTabella.length }} osservazioni campionate · quote di riferimento evidenziate.</p>-->
+          <p class="rs83-table-note">Misure ogni ~{{ risoluzioneTabella }} m · 850 hPa, 500 hPa e zero termico: misura precedente, centrale e successiva, quando disponibili.</p>
+          <!--        <p class="rs-note rs-profile-table-caption">Prime {{ profiloTabella.length > limiteTabellaSondeHub ? 24 : profiloTabella.length }} osservazioni campionate · quote di riferimento evidenziate.</p>-->
           <div class="rs-table-container rs-profile-table-container">
             <table class="rs-table rs-profile-table">
               <thead><tr><th>Quota</th><th>Pressione</th><th>Temperatura</th><th>Umidità</th><th>Ora (Italia)</th></tr></thead>
               <tbody>
-                @for (punto of profiloTabella | slice:0:(risoluzioneTabella === 50 ? 120 : 24); track punto) {
+                @for (punto of profiloTabella | slice:0:limiteTabellaSondeHub; track punto) {
                   <tr
-                    [class.rs-highlight]="evidenziaRigaProfilo(punto)">
+                    [class.rs-highlight]="evidenziaRigaProfilo(punto)" [class.rs-tripla-centrale]="evidenziaCentraleSondeHub(punto)" [class.rs-tripla-laterale]="evidenziaLateraleSondeHub(punto)">
                     <td>{{ formattaQuota(punto.quota) }}</td>
                     <td [class.rs-missing]="punto.pressioneStimata == null">{{ punto.pressioneOrigine === 'ricostruita' ? '≈ ' : '' }}{{ formattaPressioneStimata(punto.pressioneStimata) }}</td>
                     <td [class.rs-missing]="punto.temperatura == null" [class.rs-cold]="punto.temperatura != null && punto.temperatura < 0" [class.rs-warm]="punto.temperatura != null && punto.temperatura >= 0">
@@ -219,11 +219,11 @@
               </tbody>
             </table>
           </div>
-          @if (profiloTabella.length > (risoluzioneTabella === 50 ? 120 : 24)) {
+          @if (profiloTabella.length > limiteTabellaSondeHub) {
             <details class="rs-noaa-table-details rs-profile-more">
               <summary class="rs-noaa-table-summary mc-panel-secondary">
                 <span class="rs-noaa-table-summary-text">
-                  <strong>Altri {{ profiloTabella.length - (risoluzioneTabella === 50 ? 120 : 24) }} livelli</strong>
+                  <strong>Altri {{ profiloTabella.length - limiteTabellaSondeHub }} livelli</strong>
                   <small>Osservazioni alle quote superiori</small>
                 </span>
                 <span class="rs-noaa-table-toggle" aria-hidden="true">
@@ -235,9 +235,9 @@
                 <table class="rs-table rs-profile-table">
                   <thead><tr><th>Quota</th><th>Pressione</th><th>Temperatura</th><th>Umidità</th><th>Ora (Italia)</th></tr></thead>
                   <tbody>
-                    @for (punto of profiloTabella | slice:(risoluzioneTabella === 50 ? 120 : 24); track punto) {
+                    @for (punto of profiloTabella | slice:limiteTabellaSondeHub; track punto) {
                       <tr
-                        [class.rs-highlight]="evidenziaRigaProfilo(punto)">
+                        [class.rs-highlight]="evidenziaRigaProfilo(punto)" [class.rs-tripla-centrale]="evidenziaCentraleSondeHub(punto)" [class.rs-tripla-laterale]="evidenziaLateraleSondeHub(punto)">
                         <td>{{ formattaQuota(punto.quota) }}</td>
                         <td [class.rs-missing]="punto.pressioneStimata == null">{{ punto.pressioneOrigine === 'ricostruita' ? '≈ ' : '' }}{{ formattaPressioneStimata(punto.pressioneStimata) }}</td>
                         <td [class.rs-missing]="punto.temperatura == null" [class.rs-cold]="punto.temperatura != null && punto.temperatura < 0" [class.rs-warm]="punto.temperatura != null && punto.temperatura >= 0">

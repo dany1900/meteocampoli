@@ -1,6 +1,11 @@
 <br>
 <h2 class="title-micro-section">{{ titleImgRadar }}</h2>
-<img decoding="async" [ngClass]="class" [attr.src]="immagineCorrente || null" [alt]="infoAlt" width="1048"
+@if (!imageUnavailableV669) {
+<img class="mc-v746-satellite-image" decoding="async" [ngClass]="class" [attr.src]="immagineCorrente || null" [alt]="infoAlt" width="1048"
      (error)="errorHandler()" [mcImageZoom]="titleImgRadar" tabindex="0"
      [ngStyle]="{zoom: zoom}" loading="lazy" fetchpriority="low" referrerpolicy="no-referrer"/>
+} @else {
+  <p class="mc-panel-secondary" role="status">Mappa temporaneamente non disponibile.</p>
+  <button type="button" class="mc-choice-button" (click)="retryImageV669()">Riprova</button>
+}
 <br/>

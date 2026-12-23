@@ -2,7 +2,6 @@ import { Component, Input, OnInit, OnDestroy, ChangeDetectorRef, PendingTasks, i
 import { WebcamDashboardComponent, WebcamDashboardItem } from '../shared/webcam-dashboard/webcam-dashboard.component';
 import { SEOService } from '../service/seoservice.service';
 import { UtiliyService } from '../service/utiliy.service';
-import { WebcamComponent } from './webcam.component';
 import { webcamSources as loaders, selezionaWebcamItaliaV68 } from '../shared/webcam-dashboard/webcam-archive-v68';
 
 type RegioneNord = 'valle-daosta' | 'piemonte' | 'lombardia' | 'trentino-alto-adige' | 'veneto' | 'friuli-venezia-giulia' | 'liguria' | 'emilia-romagna';
@@ -55,7 +54,7 @@ const titoli: Record<Ambito, string> = {
 @Component({
   selector: 'app-webcam-aggregato',
   standalone: true,
-  imports: [WebcamDashboardComponent, WebcamComponent],
+  imports: [WebcamDashboardComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (errore) {
@@ -70,8 +69,7 @@ const titoli: Record<Ambito, string> = {
           <h2>Streaming live · Provincia di Viterbo</h2>
           <button type="button" (click)="mostraLive = !mostraLive">{{ mostraLive ? 'Chiudi live' : 'Apri live' }}</button>
           @if (mostraLive) {
-          <webcam [luogo]="'CIVITA DI BAGNOREGIO (VT)'" [altitudine]="'443'" [urlSite]="'vedetta.org'"
-            [urlWebcam]="'https://5e0add8153fcd.streamlock.net:1936/vedetta/civita-bagnoregio.stream/playlist.m3u8'" [tipo]="'hls'"></webcam>
+          
           }
         </section>
       }

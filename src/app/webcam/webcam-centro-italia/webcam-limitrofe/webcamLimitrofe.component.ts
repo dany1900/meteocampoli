@@ -34,58 +34,31 @@ export class WebCamLimitrofeComponent implements OnInit {
 // MC_ARCHIVIO_COMPLESSIVO_V33 - unica fonte dati, usata anche dalle viste aggregate.
 export function archivioAggregabile() {
   return [
+    {"id":"mc-v121-meteoliri-0","luogo":"ISOLA DEL LIRI - PANORAMA 0 (FR)","quota": 217 /* quota indicativa del centro abitato */,"fonte":"www.meteoliri.it","immagine":"https://www.meteoliri.it/webcam0.jpg"},
+    {"id":"mc-v121-meteoliri-1","luogo":"ISOLA DEL LIRI - PANORAMA 1 (FR)","quota": 217 /* quota indicativa del centro abitato */,"fonte":"www.meteoliri.it","immagine":"https://www.meteoliri.it/webcam1.jpg"},
+    {"id":"mc-v121-meteoliri-2","luogo":"ISOLA DEL LIRI - PANORAMA 2 (FR)","quota": 217 /* quota indicativa del centro abitato */,"fonte":"www.meteoliri.it","immagine":"https://www.meteoliri.it/webcam2.jpg"},
+    {"id":"mc-v121-meteoliri-3","luogo":"ISOLA DEL LIRI - PANORAMA 3 (FR)","quota": 217 /* quota indicativa del centro abitato */,"fonte":"www.meteoliri.it","immagine":"https://www.meteoliri.it/webcam3.jpg"},
+    {"id":"mc-v121-meteoliri-7","luogo":"ISOLA DEL LIRI - PANORAMA 7 (FR)","quota": 217 /* quota indicativa del centro abitato */,"fonte":"www.meteoliri.it","immagine":"https://www.meteoliri.it/webcam7.jpg"},
     {
-      "id": "1",
-      "luogo": "SAN DONATO VAL DI COMINO - STRADA REGIONALE 509 (FR)",
-      "quota": 1400,
-      "fonte": "windy.com",
-      "windyId": "1793908062"
-    },
-    {
-      "id": "2",
-      "luogo": "SAN DONATO VAL DI COMINO - RIFUGIO (FR)",
-      "quota": 1350,
-      "fonte": "windy.com",
-      "windyId": "1793910670"
-    },
-    {
-      "id": "3",
-      "luogo": "SAN DONATO VAL DI COMINO - PAESE (FR)",
-      "quota": 728,
-      "fonte": "windy.com",
-      "windyId": "1744033633"
-    },
-    {
-      "id": "4",
-      "luogo": "SAN DONATO VAL DI COMINO - SUD OVEST (FR)",
-      "quota": 640,
-      "fonte": "windy.com",
-      "windyId": "1758543237"
-    },
+      "id": "mc-v121-filettino-albanetti",
+      "luogo": "FILETTINO - ALBANETTI (FR)",
+      "quota": 1014 /* quota indicativa del centro abitato */,
+      "fonte": "www.meteofilettino.it",
+      "immagine": "https://www.meteofilettino.it/albanetti/filettino4.jpg?a=1873801838"
+},
+    {"id":"1","luogo":"SAN DONATO VAL DI COMINO - COLLE NERO - RIFUGIO LA CASTELLUCCIA (FR)","quota":1350,"fonte":"visitsandonatovaldicomino.it","immagine":"https://webcamsrc.visitsandonatovaldicomino.it/collenero/webcam.php","sourcePage":"https://visitsandonatovaldicomino.it/webcam/"},
+    {"id":"2","luogo":"SAN DONATO VAL DI COMINO - MONTE PANICO - RIFUGIO LA CASTELLUCCIA (FR)","quota":1350,"fonte":"visitsandonatovaldicomino.it","immagine":"https://webcamsrc.visitsandonatovaldicomino.it/rifugiolacastelluccia/webcam.php","sourcePage":"https://visitsandonatovaldicomino.it/webcam/"},
+    {"id":"3","luogo":"SAN DONATO VAL DI COMINO - VIALE MARCONI (FR)","quota":728,"fonte":"visitsandonatovaldicomino.it","immagine":"https://webcamsrc.visitsandonatovaldicomino.it/gmarconi/webcam.php","sourcePage":"https://visitsandonatovaldicomino.it/webcam/"},
+    {"id":"4","luogo":"SAN DONATO VAL DI COMINO - VALLE DI COMINO (FR)","quota":650,"fonte":"visitsandonatovaldicomino.it","immagine":"https://webcamsrc.visitsandonatovaldicomino.it/valledicomino/webcam.php","sourcePage":"https://visitsandonatovaldicomino.it/webcam/"},
     {
       "id": "5",
       "luogo": "SORA (FR)",
       "quota": 300,
       "fonte": "www.meteoliri.it",
-      "immagine": "https://images-webcams.windy.com/61/1517151761/current/full/1517151761.jpg",
-      "windyId": "1517151761"
+      "immagine": "https://www.meteoliri.it/stazioneSO/bannerino.php"
     },
-    {
-      "id": "6",
-      "luogo": "ISOLA DEL LIRI - VISTA MONTI ERNICI (FR)",
-      "quota": 270,
-      "fonte": "www.meteoliri.it",
-      "immagine": "https://images-webcams.windy.com/94/1275214094/current/full/1275214094.jpg",
-      "windyId": "1275214094"
-    },
-    {
-      "id": "7",
-      "luogo": "ISOLA DEL LIRI - SORA E MONTI MARSICANI (FR)",
-      "quota": 290,
-      "fonte": "www.meteoliri.it",
-      "immagine": "https://images-webcams.windy.com/59/1275214259/current/full/1275214259.jpg",
-      "windyId": "1275214259"
-    },
+    
+    
     {
       "id": "8",
       "luogo": "ARPINO (FR)",
@@ -114,7 +87,7 @@ export function archivioAggregabile() {
       "quota": 747,
       "fonte": "www.meteoliri.it",
       "immagine": "https://www.meteoliri.it/davisFI/webcam.jpg"
-    },
+},
     {
       "id": "12",
       "luogo": "FROSINONE (FR)",
@@ -131,17 +104,17 @@ export function archivioAggregabile() {
     },
     {
       "id": "14",
-      "luogo": "FILETTINO (FR)",
+      "luogo": "FILETTINO - PAESE (FR)",
       "quota": 1063,
       "fonte": "www.meteofilettino.it",
-      "immagine": "https://www.meteofilettino.it/cam.jpg"
-    },
+      "immagine": "https://www.meteofilettino.it/cam.jpg?a=1111182661"
+},
     {
       "id": "15",
-      "luogo": "FILETTINO (FR)",
+      "luogo": "FILETTINO - PIAZZA (FR)",
       "quota": 1063,
       "fonte": "www.meteofilettino.it",
-      "immagine": "https://www.meteofilettino.it/piazza.jpg"
+      "immagine": "https://www.meteofilettino.it/piazza.jpg?a=1778363648"
     },
     {
       "id": "16",

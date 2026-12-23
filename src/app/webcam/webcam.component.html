@@ -40,7 +40,7 @@
               [disabled]="imageLoader || imageOffline"
               [attr.aria-label]="'Ingrandisci webcam ' + luogo"
               (click)="openModal(imageSrc)">
-              <img [src]="imageSrc" [alt]="'Webcam ' + luogo"
+              <img [attr.referrerpolicy]="((imageSrc || '').includes('meteofilettino.it/') || (imageSrc || '').includes('hellotel.it/webcam/albanetti/') || (imageSrc || '').includes('hellotel.it/webcam/filettino/') || (imageSrc || '').includes('meteo-lazio.it/webcams/campo_staffi_2021/') || (imageSrc || '').includes('hellotelwifi.it/campostaffi/viperella1.jpg')) ? 'no-referrer' : null" [src]="imageSrc" [alt]="'Webcam ' + luogo"
                 (load)="immagineCaricata($event)"
                 (error)="errorHandler(timeout, $event)"
                 decoding="async" class="webcam" />

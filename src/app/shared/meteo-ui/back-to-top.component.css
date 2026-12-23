@@ -66,3 +66,27 @@
   .mc-back-top span { font-size: inherit !important; line-height: 1.1; }
   .mc-back-top:hover { background: #197e99 !important; }
 }
+
+
+/* MC_MOBILE_SEO_V528 */
+@media (max-width: 1025px) and (orientation: portrait) {
+  :host .mc-back-top { --mc-ad-clearance: 166px; bottom: calc(var(--mc-ad-clearance) + env(safe-area-inset-bottom, 0px)) !important; }
+}
+
+
+/* MC V840 - narrow portrait phones; native viewport retained. */
+@media (max-width:480px) and (orientation:portrait) {
+  :host .mc-back-top {width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;
+    padding:3px!important;gap:0;right:9px!important;border-radius:12px!important;font-size:12px!important;border-width:1px!important;
+    --mc-ad-clearance:166px;}
+  :host .mc-back-top svg {width:23px!important;height:23px!important;}
+  :host .mc-back-top span {font-size:12px!important;}
+}
+
+
+/* MC V841 - compact responsive controls. */
+@media (max-width:1025px) and (orientation:portrait), (max-width:1000px) and (orientation:landscape) {
+  :host .mc-back-top {width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;padding:3px!important;gap:0;right:9px!important;border-radius:11px!important;font-size:12px!important;border-width:1px!important;}
+  :host .mc-back-top svg {width:23px!important;height:23px!important;}
+  :host .mc-back-top span {font-size:12px!important;}
+}

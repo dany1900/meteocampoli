@@ -56,7 +56,7 @@ export function archivioAggregabile() {
       "fonte": "www.skylinewebcams.com",
       "immagine": "https://weather-cams.visioray.com/snap/1376.jpg"
     },
-    {"id": "sicilia-003", "luogo": "MILO - ETNA EST (CT)", "quota": 824, "fonte": "vedetta.org", "immagine": "https://vedetta.org/image-client/vulcano-etna-est/image.jpg"},
+    
     
     
     

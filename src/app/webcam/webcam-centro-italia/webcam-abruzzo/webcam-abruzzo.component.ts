@@ -160,13 +160,7 @@ export function archivioAggregabile() {
       "fonte": "www.campofelice.it",
       "immagine": "https://webcam.witel.it/img/campofelice/ipcam/02/hires/snapshot.jpg"
     },
-    {
-      "id": "abruzzo-aq-16",
-      "luogo": "ROCCARASO - PIZZALTO (AQ)",
-      "quota": 1483,
-      "fonte": "vedetta.org",
-      "immagine": "https://vedetta.org/image-client/roccaraso-pizzalto/image.jpg?rand=4a2gb"
-    },
+    
     {
       "id": "abruzzo-aq-17",
       "luogo": "ALTOPIANO DELLE CINQUE MIGLIA - VISTA MONTE ZURRONE (AQ)",
@@ -194,13 +188,6 @@ export function archivioAggregabile() {
       "quota": 1414,
       "fonte": "www.campofelice.it",
       "immagine": "https://webcam.witel.it/img/campofelice/ipcam/03/hires/snapshot.jpg"
-    },
-    {
-      "id": "abruzzo-aq-21",
-      "luogo": "MARSIA (AQ)",
-      "quota": 1410,
-      "fonte": "www.meteoregioneabruzzo.it",
-      "immagine": "https://www.meteoregioneabruzzo.it/webcams/marsia/FI9900P_00626E8664A2/snap/webcam.php"
     },
     {
       "id": "abruzzo-aq-22",
@@ -238,13 +225,7 @@ export function archivioAggregabile() {
       "fonte": "windy.com",
       "windyId": "1738088405"
     },
-    {
-      "id": "abruzzo-aq-28",
-      "luogo": "ROCCARASO - CENTRO (AQ)",
-      "quota": 1236,
-      "fonte": "https://vedetta.org",
-      "immagine": "https://vedetta.org/image-client/roccaraso-centro/image.jpg"
-    },
+    
     {
       "id": "abruzzo-aq-29",
       "luogo": "BISEGNA (AQ)",
@@ -343,13 +324,6 @@ export function archivioAggregabile() {
       "quota": 690,
       "fonte": "www.windy.com",
       "immagine": "https://imgproxy.windy.com/_/full/plain/current/1709206357/original.jpg"
-    },
-    {
-      "id": "abruzzo-te-44",
-      "luogo": "RIFUGIO FRANCHETTI (TE)",
-      "quota": 2433,
-      "fonte": "www.caputfrigoris.it",
-      "immagine": "https://caputfrigoris.altervista.org/webcam_franch/webcam.php"
     },
     {
       "id": "abruzzo-te-45",

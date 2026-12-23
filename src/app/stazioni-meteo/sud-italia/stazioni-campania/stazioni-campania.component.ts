@@ -40,7 +40,7 @@ export class StazioniCampaniaComponent implements OnInit, OnDestroy {
   preventCache = Math.random();
   readonly locale = (this.mcIsBrowser ? window.location.hostname : '') === 'localhost' || (this.mcIsBrowser ? window.location.hostname : '') === '127.0.0.1';
   readonly sogliaMinuti = 180;
-  readonly passoVisualizzazione = 24;
+  readonly passoVisualizzazione = 100;
   readonly province = provinceDellaRegione('Campania');
   // Associazioni per le postazioni DPCN Campania con provincia mancante nel feed.
   // Denominazioni ambigue non vengono forzate ad alcuna provincia.

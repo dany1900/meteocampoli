@@ -11,11 +11,11 @@
             @if (entry === null) {
               <li class="divider"></li>
             } @else {
-              <li>
+              <li [class.mc-menu-new-item]="entry.isNew">
                 @if (entry.route !== null) {
-                  <a [routerLink]="entry.route" [attr.title]="entry.title" [attr.rel]="entry.rel" [attr.target]="entry.target">{{ entry.label }}@if (entry.isNew) {&nbsp;<img src="../../assets/img/new.gif" alt="nuova sezione" class="img-new" width="28" height="11">}</a>
+                  <a [routerLink]="entry.route" [attr.title]="entry.title" [attr.rel]="entry.rel" [attr.target]="entry.target">{{ entry.label }}@if (entry.isNew) {<span class="mc-menu-new-badge">NUOVO</span>}</a>
                 } @else {
-                  <a [attr.href]="entry.href" [attr.title]="entry.title" [attr.rel]="entry.rel" [attr.target]="entry.target">{{ entry.label }}@if (entry.isNew) {&nbsp;<img src="../../assets/img/new.gif" alt="nuova sezione" class="img-new" width="28" height="11">}</a>
+                  <a [attr.href]="entry.href" [attr.title]="entry.title" [attr.rel]="entry.rel" [attr.target]="entry.target">{{ entry.label }}@if (entry.isNew) {<span class="mc-menu-new-badge">NUOVO</span>}</a>
                 }
               </li>
             }

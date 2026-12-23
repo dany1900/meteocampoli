@@ -40,7 +40,7 @@ export class StazioniToscanaComponent implements OnInit, OnDestroy {
   preventCache = Math.random();
   readonly locale = (this.mcIsBrowser ? window.location.hostname : '') === 'localhost' || (this.mcIsBrowser ? window.location.hostname : '') === '127.0.0.1';
   readonly sogliaMinuti = 180;
-  readonly passoVisualizzazione = 24;
+  readonly passoVisualizzazione = 100;
   readonly province = provinceDellaRegione('Toscana');
   readonly stickerStorici: string[] = [
     'tsc238', 'tsc109', 'tsc195', 'tsc200'

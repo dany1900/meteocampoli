@@ -1,4 +1,4 @@
-<div class="advertising-container">
+<div class="advertising-container" [class.mc847-mobile-ad]="placement==='mobile' || isMobile">
 
   @if (adReady && !isMobile) {
     <ng2-adsense
@@ -11,13 +11,10 @@
   }
 
   @if (adReady && isMobile) {
-    <ng2-adsense
-      [adClient]="'ca-pub-6215193089819382'"
-      [adSlot]="7040002445"
-      [adFormat]="'auto'"
-      [display]="'block'"
-      [fullWidthResponsive]="true">
-    </ng2-adsense>
+    <ins #mc847MobileAd class="adsbygoogle"
+      style="display:block;width:100%;max-width:100%;height:100px;margin:0 auto"
+      data-ad-client="ca-pub-6215193089819382"
+      data-ad-slot="7040002445"></ins>
   }
 
 </div>

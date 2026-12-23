@@ -263,12 +263,12 @@ export class StatisticheStazioneCiceroneComponent implements OnInit {
     const urField = 'Valle del Rio - Umidità Relativa - 51437 (%)';
     const tempField = 'Valle del Rio - Temperatura Aria - 51436 (°C)';
 
-    this.fileService.getCSV(this.csvUrlMese).subscribe({
-      next: (csvText) => {
+    this.fileService.getParsedCSV(this.csvUrlMese, ';').subscribe({
+      next: (csvRows) => {
         this.mcZonelessCdr.markForCheck();
         if (richiesta !== this.richiestaMese) { return; }
         // parse col separatore corretto
-        this.csvDataMese = this.fileService.parseCSV(csvText, ';');
+        this.csvDataMese = csvRows;
 
         for (const row of this.csvDataMese) {
           const dateObj = new Date(row.Orario);

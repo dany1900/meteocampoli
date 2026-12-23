@@ -262,11 +262,11 @@ export class StatisticheStazioneSanPancrazioComponent implements OnInit {
       };
     } = {};
 
-    this.fileService.getCSV(this.csvUrlMese).subscribe({
-      next: (csvText) => {
+    this.fileService.getParsedCSV(this.csvUrlMese, ';').subscribe({
+      next: (csvRows) => {
         this.mcZonelessCdr.markForCheck();
         if (richiesta !== this.richiestaMese) { return; }
-        this.csvDataMese = this.fileService.parseCSV(csvText, ';');
+        this.csvDataMese = csvRows;
 
         for (const row of this.csvDataMese) {
           const dateObj = new Date(row.Orario);

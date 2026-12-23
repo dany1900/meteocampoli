@@ -1,3 +1,4 @@
+import { webcamCandidateV801, webcamDirectV801 } from './webcam-image-v801';
 import { webcamThumbV61 } from './webcam-thumb-v61.generated';
 
 import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
@@ -7,6 +8,7 @@ import { ChangeDetectorRef as McZonelessCdr } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 export interface WebcamDashboardItem {
+  sourcePage?: string;
   id: string;
   luogo: string;
   quota: number;
@@ -368,7 +370,7 @@ export class WebcamDashboardComponent implements OnInit, OnChanges, AfterViewIni
   errori = new Set<string>();
   versione = 0;
   // Ritardi tra tentativi, soltanto dopo un errore effettivo.
-  readonly ritardiRetry = [3000, 8000, 15000];
+  readonly ritardiRetry = [900]; // MC_V117: un solo retry
   readonly tentativi = new Map<string, number>();
   readonly inAttesaRetry = new Set<string>();
   private readonly timerRetry = new Map<string, ReturnType<typeof setTimeout>>();
@@ -413,6 +415,43 @@ export class WebcamDashboardComponent implements OnInit, OnChanges, AfterViewIni
       this.mcScanV62();
     });
   };
+  // Last successful URL, bounded and explicitly labelled; no cross-origin image copying.
+  private readonly mcLastGoodV801 = new Map<string,{src:string;at:number}>();
+  private mcGoodKeyV801(w: WebcamDashboardItem): string {
+    return w.id+'|'+(w.immagine || w.windyId || '');
+  }
+  private mcRememberV801(w: WebcamDashboardItem, src: string): void {
+    const key = this.mcGoodKeyV801(w);
+    this.mcLastGoodV801.delete(key);
+    this.mcLastGoodV801.set(key,{src,at:Date.now()});
+    if (this.mcLastGoodV801.size > 80) {
+      const first = this.mcLastGoodV801.keys().next().value;
+      if (first !== undefined) this.mcLastGoodV801.delete(first);
+    }
+  }
+  ultimaFotoV801(w: WebcamDashboardItem): {src:string;at:number}|undefined {
+    const value = this.mcLastGoodV801.get(this.mcGoodKeyV801(w));
+    return value && Date.now()-value.at <= 1800000 ? value : undefined;
+  }
+  fotoStoricaFallitaV801(w: WebcamDashboardItem): void {
+    this.mcLastGoodV801.delete(this.mcGoodKeyV801(w));
+    this.mcZonelessCdr.markForCheck();
+  }
+  oraFotoV801(at: number): string {
+    return new Date(at).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+  }
+  riprovaWebcamV801(w: WebcamDashboardItem): void {
+    const id=w.id;
+    this.errori.delete(id);
+    this.mcActivatedV62.delete(id);
+    this.mcLoadedV62.delete(id);
+    this.mcAttemptV62.delete(id);
+    this.tentativi.delete(id);
+    this.nonceRetry.set(id,String(Date.now()));
+    this.mcLastScanV62=0;
+    this.mcZonelessCdr.markForCheck();
+    this.mcScrollV62();
+  }
   private mcResetV62(): void {
     this.mcActivatedV62.clear();
     this.mcLoadedV62.clear();
@@ -423,10 +462,12 @@ export class WebcamDashboardComponent implements OnInit, OnChanges, AfterViewIni
   }
   mcLoadedImageV62(w:WebcamDashboardItem, event:Event): void {
     const img = event.target as HTMLImageElement;
-    if (!this.mcActivatedV62.has(w.id) || img.getAttribute('src') !== this.anteprimaV60(w)) return;
+    if (!this.mcActivatedV62.has(w.id) || this.inAttesaRetry.has(w.id) || this.errori.has(w.id) || img.getAttribute('src') !== this.anteprimaV60(w)) return;
     this.mcLoadedV62.set(w.id, img.getAttribute('src') || '');
+    this.mcRememberV801(w,img.getAttribute('src') || '');
     this.mcAttemptV62.delete(w.id);
     this.caricata(w);
+    this.mcLastScanV62 = 0;
     this.mcScrollV62();
   }
   private mcScanV62(): void {
@@ -438,7 +479,7 @@ export class WebcamDashboardComponent implements OnInit, OnChanges, AfterViewIni
     const vh = window.innerHeight, vw = window.innerWidth;
     const rects = slots.map(el => ({el, r:el.getBoundingClientRect()}));
     const near = rects.filter(({r}) => r.width > 0 && r.height > 0 &&
-      r.bottom >= -250 && r.top <= vh + 250 && r.right >= 0 && r.left <= vw);
+      r.bottom >= -600 && r.top <= vh + 600 && r.right >= 0 && r.left <= vw);
     const nearSlots = new Set(near.map(({el}) => el));
     const items = new Map(this.webcamPagina.map(w => [w.id,w]));
     let changed = false;
@@ -447,7 +488,7 @@ export class WebcamDashboardComponent implements OnInit, OnChanges, AfterViewIni
     // Read DOM before modifying Angular state; count all admitted, unfinished slots.
     for (const {el} of rects) {
       const id = el.dataset['mcV62Slot'] || '';
-      if (!id || !this.mcActivatedV62.has(id) || this.errori.has(id)) continue;
+      if (!id || !this.mcActivatedV62.has(id) || this.errori.has(id) || this.inAttesaRetry.has(id)) continue;
       const img = el.querySelector<HTMLImageElement>('img[data-mc-v62-photo]');
       const item = items.get(id);
       if (!item) continue;
@@ -473,6 +514,7 @@ export class WebcamDashboardComponent implements OnInit, OnChanges, AfterViewIni
       if (img.complete && img.naturalWidth > 0) {
         if (this.mcLoadedV62.get(id) !== src) {
           this.mcLoadedV62.set(id,src);
+          this.mcRememberV801(item,src);
           this.mcAttemptV62.delete(id);
           this.caricata(item);
           changed = true;
@@ -492,13 +534,12 @@ export class WebcamDashboardComponent implements OnInit, OnChanges, AfterViewIni
         changed = true;
         continue;
       }
-      if (this.inAttesaRetry.has(id)) {active++;continue;}
       const previous = this.mcAttemptV62.get(id);
       const thumb = /^\/assets\/php\/webcam-thumb-v(?:60|61)\.php\?/.test(src);
       if (!previous || previous.src !== src) {
         this.mcAttemptV62.set(id,{src,since:now});
       }
-      const expired = !!previous && previous.src === src && now - previous.since >= (thumb ? 8000 : 15000);
+      const expired = !!previous && previous.src === src && now - previous.since >= (thumb ? 7500 : 10000);
       // A missed error/load callback must not leave a permanently black frame.
       if ((img.complete && img.naturalWidth === 0) || expired) {
         this.mcAttemptV62.delete(id);
@@ -508,21 +549,25 @@ export class WebcamDashboardComponent implements OnInit, OnChanges, AfterViewIni
           active++; // replacement will start on the next Angular render
         } else {
           this.errore(item);
-          if (!this.errori.has(id)) active++;
         }
         changed = true;
       } else active++;
     }
-    const limit = window.matchMedia('(pointer: coarse), (max-width: 1025px)').matches ? 3 : 5;
-    // On-screen photographs first, then the 250px prefetch margin.
+    // MC_V119_PREFETCH: 600px; reserve two slots for visible photographs.
+    const limit = window.matchMedia('(pointer: coarse), (max-width: 1025px)').matches ? 4 : 6;
+    // On-screen photographs first, then the 600px prefetch margin.
     near.sort((a,b) => {
       const distance = (r:DOMRect) => r.bottom < 0 ? -r.bottom : r.top > vh ? r.top-vh : 0;
       return distance(a.r)-distance(b.r) || a.r.top-b.r.top;
     });
-    for (const {el} of near) {
+    for (const {el,r} of near) {
       if (active >= limit) break;
+      const visible = r.bottom >= 0 && r.top <= vh;
+      if (!visible && active >= limit - 2) continue;
       const id = el.dataset['mcV62Slot'] || '';
-      if (!id || !items.has(id) || this.mcActivatedV62.has(id)) continue;
+      if (!id || !items.has(id) || this.mcActivatedV62.has(id) || this.errori.has(id) || this.inAttesaRetry.has(id)) continue;
+      const item = items.get(id)!;
+      if (!this.anteprimaV60(item)) continue;
       this.mcActivatedV62.add(id);
       active++;
       changed = true;
@@ -541,7 +586,7 @@ export class WebcamDashboardComponent implements OnInit, OnChanges, AfterViewIni
       window.addEventListener('scroll', this.mcScrollV62, {passive:true,capture:true});
       window.addEventListener('resize', this.mcScrollV62, {passive:true});
       document.addEventListener('visibilitychange', this.mcScrollV62);
-      this.mcWatchV62 = setInterval(() => this.mcScanV62(),1000);
+      this.mcWatchV62 = setInterval(() => this.mcScanV62(),500);
       this.mcScrollV62();
       if (typeof ResizeObserver !== 'undefined') {
         this.observer = new ResizeObserver(entries => {
@@ -874,8 +919,8 @@ export class WebcamDashboardComponent implements OnInit, OnChanges, AfterViewIni
 
   get perPagina(): number {
     return this.dimensioneManuale ?? (this.layout === 'compatta'
-      ? (this.mobilePagine ? 72 : 144)
-      : (this.mobilePagine ? 48 : 96));
+      ? (this.mobilePagine ? 48 : 72)
+      : (this.mobilePagine ? 24 : 48));
   }
 
   get totalePagine(): number { return Math.max(1, Math.ceil(this.filtrate.length / this.perPagina)); }
@@ -1076,7 +1121,7 @@ export class WebcamDashboardComponent implements OnInit, OnChanges, AfterViewIni
   };
   anteprimaV60(w: WebcamDashboardItem): string {
     const original = this.immagine(w);
-    if (!original || w.storica || this.mcThumbFailedV60.has(w.id) || !this.mcIsBrowser || location.hostname !== 'meteocampoli.altervista.org') return original;
+    if (!original || w.storica || webcamDirectV801(original) || this.mcThumbFailedV60.has(w.id) || !this.mcIsBrowser || location.hostname !== 'meteocampoli.altervista.org') return original;
     try {
       const u = new URL(original);
       u.searchParams.delete('_mc');
@@ -1090,9 +1135,10 @@ export class WebcamDashboardComponent implements OnInit, OnChanges, AfterViewIni
   }
   erroreAnteprimaV60(w: WebcamDashboardItem, event: Event): void {
     const src = (event.target as HTMLImageElement).getAttribute('src') || '';
-    if (!this.mcActivatedV62.has(w.id) || src !== this.anteprimaV60(w)) return;
+    if (!this.mcActivatedV62.has(w.id) || this.inAttesaRetry.has(w.id) || this.errori.has(w.id) || src !== this.anteprimaV60(w)) return;
     this.mcAttemptV62.delete(w.id);
     this.mcLoadedV62.delete(w.id);
+    this.mcLastScanV62 = 0;
     this.mcScrollV62();
     if ((src.startsWith('/assets/php/webcam-thumb-v60.php?') || src.startsWith('/assets/php/webcam-thumb-v61.php?')) && !this.mcThumbFailedV60.has(w.id)) {
       this.mcThumbFailedV60.add(w.id);
@@ -1109,6 +1155,11 @@ export class WebcamDashboardComponent implements OnInit, OnChanges, AfterViewIni
 
     if (this.urlBloccato(originale)) return '';
     if (!originale || webcam.storica) return originale;
+    const tentativoV801 = this.tentativi.get(webcam.id) || 0;
+    const nonceV801 = this.nonceRetry.get(webcam.id);
+    const revisionV801 = nonceV801 ? Number(nonceV801.split('-').pop()) || this.versione : this.versione;
+    const candidateV801 = webcamCandidateV801(originale,tentativoV801,revisionV801);
+    if (candidateV801) return candidateV801;
     const url = this.urlProxyWebcam(originale);
 
     try {
@@ -1675,6 +1726,9 @@ export class WebcamDashboardComponent implements OnInit, OnChanges, AfterViewIni
   }
 
   fonteUrl(webcam: WebcamDashboardItem): string {
+    // MC_V112_SOURCE_PAGE
+    if (webcam.id === 'mc-v838-cannobio-lakeview' && webcam.sourcePage === 'https://lakeview.eu/it/webcam-cannobio/') return webcam.sourcePage;
+    if (webcam.sourcePage && /^https:\/\/www\.(neveappennino|turismometeo)\.it\//.test(webcam.sourcePage)) return webcam.sourcePage;
     if (this.isSkyline(webcam)) return this.skylinePageUrl(webcam);
     if (webcam.streamUrl && !this.urlBloccato(webcam.streamUrl)) return webcam.streamUrl;
     if (this.urlBloccato('https://' + webcam.fonte)) return '#';
@@ -1710,7 +1764,11 @@ export class WebcamDashboardComponent implements OnInit, OnChanges, AfterViewIni
       this.inAttesaRetry.delete(id);
       this.tentativi.set(id, tentativo + 1);
       this.nonceRetry.set(id, `${this.versione}-${tentativo + 1}-${Date.now()}`);
+      this.mcActivatedV62.delete(id);
+      this.mcAttemptV62.delete(id);
+      this.mcLastScanV62=0;
       this.mcZonelessCdr.markForCheck();
+      this.mcScrollV62();
     }, this.ritardiRetry[tentativo]);
     this.timerRetry.set(id, timer);
   }

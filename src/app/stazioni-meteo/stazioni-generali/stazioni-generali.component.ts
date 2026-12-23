@@ -49,7 +49,7 @@ export class StazioniGeneraliComponent implements OnInit, OnDestroy {
 
   readonly locale = ['localhost', '127.0.0.1'].includes((this.mcIsBrowser ? window.location.hostname : ''));
   readonly sogliaMinuti = 180;
-  readonly passoVisualizzazione = 24;
+  readonly passoVisualizzazione = 100;
   readonly regioni = Object.keys(PROVINCE_PER_REGIONE);
 
   readonly ordinamenti: Array<{ valore: OrdineGenerali; etichetta: string }> = [
@@ -73,7 +73,7 @@ export class StazioniGeneraliComponent implements OnInit, OnDestroy {
   ricercaStazione = '';
   soloRecenti = true;
   ordinamento: OrdineGenerali = 'quota-desc';
-  limiteVisualizzazione = 24;
+  limiteVisualizzazione = 100;
   stazioniVisibili: StazioneGenerali[] = [];
   regioniDisponibili: Array<{ nome: string; numero: number }> = [];
   provinceDisponibili: Array<{ codice: string; nome: string; numero: number }> = [];

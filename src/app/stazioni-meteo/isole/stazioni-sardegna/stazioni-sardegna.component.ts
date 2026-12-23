@@ -41,7 +41,7 @@ export class StazioniSardegnaComponent implements OnInit, OnDestroy {
   preventCache = Math.random();
   readonly locale = (this.mcIsBrowser ? window.location.hostname : '') === 'localhost' || (this.mcIsBrowser ? window.location.hostname : '') === '127.0.0.1';
   readonly sogliaMinuti = 180;
-  readonly passoVisualizzazione = 24;
+  readonly passoVisualizzazione = 100;
   readonly province = provinceDellaRegione('Sardegna');
   readonly stickerStorici: string[] = [
     'srd057', 'srd036', 'srd061', 'srd111', 'srd104', 'srd068', 'srd046', 'srd131', 'srd158',

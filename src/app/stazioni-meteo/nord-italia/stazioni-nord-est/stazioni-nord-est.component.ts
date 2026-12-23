@@ -161,8 +161,8 @@ export class StazioniNordEstComponent implements OnInit, OnDestroy {
 
   soloRecenti = !this.locale;
   readonly sogliaMinuti = 180;
-  readonly passoVisualizzazione = 24;
-  limiteVisualizzazione = 24;
+  readonly passoVisualizzazione = 100;
+  limiteVisualizzazione = 100;
 
   caricamentoStazioni = false;
   erroreStazioni = '';

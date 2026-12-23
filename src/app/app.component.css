@@ -230,3 +230,63 @@
 .mc-nav-progress--active::after { content: ''; display: block; width: 35%; height: 100%; background: #5de7ff; animation: mc-nav-progress 1s linear infinite; }
 @keyframes mc-nav-progress { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
 @media (prefers-reduced-motion: reduce) { .mc-nav-progress--active::after { width: 100%; animation: none; } }
+
+/* MC_PERF_V652: reserve one ad position from the prerendered HTML.
+   Keep the same media rule in app.component.ts. Once activated, the chosen
+   placement remains fixed until a full page load, even after rotation. */
+.mc-ad-mobile { display: none !important; }
+.mc-ad-desktop { display: block !important; }
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  .mc-ad-mobile { display: block !important; }
+  .mc-ad-desktop { display: none !important; }
+}
+.mc-ad-placement-ready .mc-ad-mobile { display: none !important; }
+.mc-ad-placement-ready .mc-ad-desktop { display: block !important; }
+.mc-ad-placement-ready.mc-ad-placement-mobile .mc-ad-mobile { display: block !important; }
+.mc-ad-placement-ready.mc-ad-placement-mobile .mc-ad-desktop { display: none !important; }
+
+
+/* MC V842 - responsive balance and native viewport. */
+@media (max-width:1200px) and (orientation:portrait), (max-width:1000px) and (orientation:landscape) {
+ :host .main>.content>br:first-child {display:none!important;}
+ :host .mc-teletext {padding:6px!important;margin:0 auto 9px!important;border-radius:12px!important;}
+ :host .mc-teletext__grid {gap:6px!important;grid-template-columns:repeat(2,minmax(0,1fr));}
+ :host .mc-teletext__card {padding:0!important;border-radius:9px!important;min-width:0;}
+ :host .mc-teletext__card-header,:host .mc-teletext__card-footer {padding:5px 6px!important;gap:4px!important;line-height:1.25!important;flex-wrap:wrap;}
+ :host .mc-teletext__card-name {font-size:clamp(13px,2.2vw,19px)!important;display:inline-flex;align-items:center;gap:4px;min-width:0;white-space:normal;line-height:1.2;}
+ :host .mc-teletext__card-name .fa {margin:0!important;width:auto!important;height:auto!important;font-size:inherit!important;}
+ :host .mc-teletext__page {font-size:clamp(10px,1.4vw,12px)!important;padding:3px 4px!important;border-radius:5px;letter-spacing:0;}
+ :host .mc-teletext__image-wrap {margin:0 3px!important;border-width:1px!important;border-radius:5px;}
+ :host .mc-teletext__card-footer,:host .mc-teletext__link-text {font-size:clamp(12px,1.9vw,15px)!important;}
+ :host .mc-teletext__link-text .fa {width:auto!important;height:auto!important;font-size:inherit!important;margin-left:2px!important;}
+}
+
+/* MC V843 - responsive detail */
+@media (max-width:1000px), (max-width:1200px) and (orientation:portrait) {
+ :host .mc-teletext {container-type:inline-size;padding:clamp(3px,.75vw,9px)!important;}
+ :host .mc-teletext__grid {gap:clamp(3px,.9cqi,10px)!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+ :host .mc-teletext__card {display:grid;grid-template-rows:auto auto 1fr;min-width:0;}
+ :host .mc-teletext__card-header,:host .mc-teletext__card-footer {display:flex;flex-wrap:nowrap!important;align-items:center;justify-content:space-between;gap:clamp(2px,.45cqi,6px)!important;padding:clamp(4px,.9cqi,8px) clamp(3px,.7cqi,8px)!important;white-space:nowrap!important;}
+ :host .mc-teletext__card-name {font-size:clamp(9px,2.85cqi,19px)!important;white-space:nowrap!important;gap:2px!important;line-height:1.15;}
+ :host .mc-teletext__page {font-size:clamp(7px,1.9cqi,12px)!important;padding:2px 3px!important;}
+ :host .mc-teletext__card-footer,:host .mc-teletext__link-text {font-size:clamp(7px,2.25cqi,15px)!important;line-height:1.25!important;}
+ :host .mc-teletext__card-footer span {white-space:nowrap!important;}
+ :host .mc-teletext__image-wrap {margin:0 3px!important;min-width:0;}
+}
+
+/* MC V844 - compact navigation refinements */
+:host .mc-teletext {--mc-teletext-revision:844;}
+@media (max-width:350px) {
+ :host .mc-teletext__card-header {min-height:23px!important;box-sizing:border-box;}
+ :host .mc-teletext__card-name {font-size:9px!important;gap:2px!important;}
+ :host .mc-teletext__page {font-size:7px!important;}
+}
+
+/* MC V848: compact transition from stickers to route */
+#mc-sticker-start {margin-bottom:8px!important;}
+#mc-route-start {margin:0!important;padding:0!important;}
+#mc-route-start + router-outlet + * {margin-top:0!important;}
+
+
+/* V849: small gap after the station stickers on phones. */
+@media (max-width:600px) { :host #mc-sticker-start {margin-bottom:4px!important;} }

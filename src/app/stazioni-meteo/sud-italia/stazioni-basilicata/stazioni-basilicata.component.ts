@@ -48,7 +48,7 @@ export class StazioniBasilicataComponent implements OnInit, OnDestroy {
   preventCache = Math.random();
   readonly locale = (this.mcIsBrowser ? window.location.hostname : '') === 'localhost' || (this.mcIsBrowser ? window.location.hostname : '') === '127.0.0.1';
   readonly sogliaMinuti = 180;
-  readonly passoVisualizzazione = 24;
+  readonly passoVisualizzazione = 100;
   readonly province = provinceDellaRegione('Basilicata');
   readonly stickerStorici: string[] = [
     'bsl023', 'bsl020', 'bsl026', 'bsl008', 'bsl031', 'bsl030', 'bsl032', 'bsl014'

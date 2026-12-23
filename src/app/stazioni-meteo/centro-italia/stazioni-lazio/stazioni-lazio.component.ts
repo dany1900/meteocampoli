@@ -114,7 +114,7 @@ export class StazioniLazioComponent implements OnInit, OnDestroy {
 
   readonly province = provinceDellaRegione('Lazio');
 
-  readonly passoVisualizzazione = 24;
+  readonly passoVisualizzazione = 100;
   readonly sogliaMinuti = 180;
 
   readonly parametriFiltro: Array<{
@@ -203,7 +203,7 @@ export class StazioniLazioComponent implements OnInit, OnDestroy {
 
   soloRecenti = true;
   ordinamento: OrdinamentoLazio = 'quota-desc';
-  limiteVisualizzazione = 24;
+  limiteVisualizzazione = 100;
 
   caricamentoStazioni = false;
   rispostaRicevuta = false;

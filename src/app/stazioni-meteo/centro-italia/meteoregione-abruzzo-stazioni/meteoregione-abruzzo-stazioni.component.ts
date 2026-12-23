@@ -39,7 +39,7 @@ export class MeteoregioneAbruzzoStazioniComponent implements OnInit, OnDestroy {
   @Input() sogliaMinuti = 60;
 
   readonly endpoint = '/assets/php/meteoregione-abruzzo.php';
-  readonly passo = 24;
+  readonly passo = 100;
   readonly province: Array<{ valore: ProvinciaAbruzzo; nome: string }> = [
     { valore: 'AQ', nome: 'L\'Aquila' },
     { valore: 'CH', nome: 'Chieti' },
@@ -61,7 +61,7 @@ export class MeteoregioneAbruzzoStazioniComponent implements OnInit, OnDestroy {
   provincia: ProvinciaAbruzzo = 'Tutte';
   ordine: OrdineAbruzzo = 'quota-desc';
   soloRecenti = true;
-  limite = 24;
+  limite = 100;
   caricamento = false;
   rispostaRicevuta = false;
   errore = '';

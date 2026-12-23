@@ -5,17 +5,13 @@
   </h1>
   
   <!-- MC MAP ENTRY V23.4 START -->
-<a href="/webcam/mappa" aria-label="Apri MAPPA WEBCAM LIVE 3D" style="display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important;max-width:none!important;min-height:110px!important;box-sizing:border-box!important;margin:10px 0 14px!important;padding:14px 16px!important;border:2px solid #68e4ff!important;border-radius:10px!important;background:repeating-linear-gradient(90deg,transparent 0,transparent 31px,#71dfff0b 32px),linear-gradient(115deg,#102b45,#18536a 55%,#071e32)!important;color:#effbff!important;text-decoration:none!important;text-align:left!important;box-shadow:inset 4px 0 #8ef3ff,0 0 16px #42c8ee40!important;">
-  <span style="display:flex!important;align-items:center!important;gap:14px!important;flex:1 1 270px!important;min-width:0!important;">
-    <svg viewBox="0 0 64 64" width="58" height="58" fill="none" aria-hidden="true" style="display:block!important;flex:0 0 58px!important;color:#8ef3ff!important;"><circle cx="32" cy="32" r="29" stroke="currentColor" stroke-opacity=".35"/><circle cx="32" cy="32" r="21" stroke="currentColor" stroke-width="1.5"/><ellipse cx="32" cy="32" rx="10" ry="21" stroke="currentColor" stroke-opacity=".6"/><path d="M11 32h42M16 19h32M16 45h32M32 2v8M32 54v8M2 32h8M54 32h8" stroke="currentColor" stroke-opacity=".65"/><path d="M32 16a8 8 0 0 0-8 8c0 6 8 14 8 14s8-8 8-14a8 8 0 0 0-8-8Z" fill="#092b42" stroke="#c6faff" stroke-width="2"/><circle cx="32" cy="24" r="3" fill="#8ef3ff"/></svg>
-    <span style="display:flex!important;flex-direction:column!important;gap:5px!important;min-width:0!important;">
-      <span style="color:#9ce4ff!important;font-size:clamp(12px,1.5vw,16px)!important;font-weight:700!important;letter-spacing:1.3px!important;line-height:1.25!important;">&#9678; OSSERVATORIO DIGITALE</span>
-      <strong style="color:#fff!important;font-size:clamp(20px,2.7vw,32px)!important;font-weight:700!important;line-height:1.15!important;">MAPPA WEBCAM LIVE 3D</strong>
-      <span style="color:#d2edfa!important;font-size:clamp(14px,1.5vw,18px)!important;font-weight:600!important;line-height:1.35!important;">Esplora le webcam e le stazioni meteo sulla mappa interattiva.</span>
-    </span>
-  </span>
-  <span style="display:flex!important;flex:1 1 175px!important;max-width:260px;align-items:center!important;justify-content:center!important;gap:10px!important;min-height:52px!important;padding:10px 16px!important;box-sizing:border-box!important;border:1px solid #c1f7ff!important;border-radius:7px!important;background:linear-gradient(180deg,#b2f6ff,#68d9f3)!important;color:#082b40!important;font-size:clamp(16px,1.8vw,20px)!important;font-weight:700!important;line-height:1.2!important;text-align:center!important;">ESPLORA MAPPA <span aria-hidden="true">&rarr;</span></span>
-</a>
+<div class="mc-ob-entry344 mc-ob-webcam mc-ob-refined" role="group" aria-label="Meteo Campoli - Osservatorio Digitale">
+  <span class="ob344-head"><span>&#9678; METEO CAMPOLI</span><a class="ob344-new ob345-badge" href="/mappa-meteo/radar" aria-label="Apri il nuovo radar live">&#9679; SCOPRI LA NUOVA FUNZIONALIT&Agrave;</a></span>
+  <span class="ob344-brand">OSSERVATORIO DIGITALE</span>
+  <span class="ob344-main"><span class="ob344-decor" aria-hidden="true"><span class="ob344-disc"></span><span class="ob344-sweep"></span><span class="ob344-points"></span><span class="ob344-reticle"></span></span><span class="ob344-copy"><strong>WEBCAM ITALIA <em>LIVE</em><sup>3D</sup></strong><span>Immagini in diretta da tutta Italia</span><small>Montagne, citt&agrave; e coste. Esplora webcam, stazioni meteo e radar sulla stessa mappa.</small></span></span>
+  <span class="ob344-features"><a class="ob345-feature" href="/mappa-meteo/radar" aria-label="Esplora mappa RADAR"><b>&#9678; RADAR</b><small>Pioggia e cumulate</small></a><a class="ob345-feature" href="/mappa-meteo/webcam" aria-label="Esplora mappa WEBCAM" data-current="true"><b>&#9635; WEBCAM</b><small>Immagini in diretta</small></a><a class="ob345-feature" href="/mappa-meteo/stazioni" aria-label="Esplora mappa STAZIONI"><b>&#9673; STAZIONI</b><small>Misurazioni live</small></a></span>
+  <a class="ob344-cta ob345-cta" href="/mappa-meteo/webcam"><span class="mc352-cta-label">ESPLORA MAPPA WEBCAM <span>&#8594;</span></span><small class="mc352-cta-sub">Accedi all&apos;Osservatorio Digitale 3D</small></a><span class="ob344-source">WEBCAM LIVE &middot; MONITORAGGIO NAZIONALE</span>
+</div>
 <!-- MC MAP ENTRY V23.4 END -->
 
 
@@ -26,7 +22,8 @@
     [selectedIndex]="id"
     (selectedIndexChange)="tabSelectionChanged($event)">
 
-    <mat-tab [label]="utility.isMobile() ? 'CENTRO ITALIA' : 'CENTRO MONTAGNA'">
+    <mat-tab>
+      <ng-template mat-tab-label><span class="mc-v850-full">{{ utility.isMobile() ? 'CENTRO ITALIA' : 'CENTRO MONTAGNA' }}</span><span class="mc-v850-short">CENTRO</span></ng-template>
       <ng-template matTabContent>
         <tab-centro-webcam></tab-centro-webcam>
       </ng-template>
@@ -38,13 +35,15 @@
       </ng-template>
     </mat-tab>
 
-    <mat-tab [label]="utility.isMobile() ? 'NORD ITALIA' : 'NORD'">
+    <mat-tab>
+      <ng-template mat-tab-label><span class="mc-v850-full">{{ utility.isMobile() ? 'NORD ITALIA' : 'NORD' }}</span><span class="mc-v850-short">NORD</span></ng-template>
       <ng-template matTabContent>
         <tab-nord-webcam></tab-nord-webcam>
       </ng-template>
     </mat-tab>
 
-    <mat-tab [label]="utility.isMobile() ? 'SUD ITALIA' : 'SUD'">
+    <mat-tab>
+      <ng-template mat-tab-label><span class="mc-v850-full">{{ utility.isMobile() ? 'SUD ITALIA' : 'SUD' }}</span><span class="mc-v850-short">SUD</span></ng-template>
       <ng-template matTabContent>
         <tab-sud-webcam></tab-sud-webcam>
       </ng-template>
@@ -56,7 +55,8 @@
       </ng-template>
     </mat-tab>
 
-    <mat-tab label="TUTTA ITALIA">
+    <mat-tab>
+      <ng-template mat-tab-label><span class="mc-v850-full">TUTTA ITALIA</span><span class="mc-v850-short">ITALIA</span></ng-template>
     <ng-template matTabContent>
       <app-webcam-aggregato ambito="italia"></app-webcam-aggregato>
     </ng-template>

@@ -1,5 +1,5 @@
 # =====================================================
-# METEO CAMPOLI - SEO VERSIONE 4.6 - COMPATIBILITA PRERENDER
+# METEO CAMPOLI - SEO VERSIONE 5.0 - COMPATIBILITA PRERENDER
 # REDIRECT PERMANENTI VERIFICATI
 # =====================================================
 
@@ -127,18 +127,6 @@ Header edit Set-Cookie ^(.*)$ "$1; httpOnly; secure"
 
 </IfModule>
 
-# V48: fingerprinted bundles only; manifests/workers must revalidate.
-<IfModule mod_headers.c>
-  <FilesMatch "^(main|chunk|polyfills|styles)-[A-Za-z0-9]{8,}\.(js|css)$">
-    Header set Cache-Control "public, max-age=31536000, immutable"
-  </FilesMatch>
-  <FilesMatch "^(ngsw\.json|ngsw-worker\.js|safety-worker\.js|worker-basic\.min\.js|manifest\.webmanifest)$">
-    Header unset Cache-Control
-    Header always unset Cache-Control
-    Header always set Cache-Control "no-cache, must-revalidate, max-age=0"
-  </FilesMatch>
-</IfModule>
-
 # =====================================================
 # REWRITE - SEO E ANGULAR
 # =====================================================
@@ -156,9 +144,8 @@ Header edit Set-Cookie ^(.*)$ "$1; httpOnly; secure"
 
   RewriteBase /
 
-  # V55 - verified historical aliases
-  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-  RewriteRule ^webcam/montagna/nord-italia/?$ https://meteocampoli.altervista.org/webcam/montagna/tutte-nord [R=301,L]
+  # SEO V782 - Rimozione definitiva pagina Ecowitt obsoleta
+  RewriteRule ^ecowitt/thisyear\.htm$ - [G,L]
 
   # ===================================================
   # HOMEPAGE STORICA - REDIRECT 301 VERIFICATO
@@ -284,6 +271,10 @@ Header edit Set-Cookie ^(.*)$ "$1; httpOnly; secure"
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
   RewriteRule ^info/articoli/meteo/nocciolo/?$ https://meteocampoli.altervista.org/info/articoli/giardinaggio/nocciolo [R=301,L]
 
+  # SEO 4.8 - vecchio indice degli articoli
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^articoli/index\.htm$ https://meteocampoli.altervista.org/info/articoli/meteo [R=301,L]
+
   # SEO 4.4 - redirect gia previsto dal routing Angular
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
   RewriteRule ^stazioni-meteo/sud-italia/?$ https://meteocampoli.altervista.org/stazioni-meteo/campania [R=301,L]
@@ -310,7 +301,7 @@ Header edit Set-Cookie ^(.*)$ "$1; httpOnly; secure"
   # ===================================================
 
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-  RewriteRule ^$ https://meteocampoli.altervista.org/dati-attuali [R=302,L]
+  RewriteRule ^$ https://meteocampoli.altervista.org/dati-attuali [R=301,L]
 
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
   RewriteRule ^satellite/estero/?$ https://meteocampoli.altervista.org/satellite/europa [R=302,L]
@@ -319,21 +310,30 @@ Header edit Set-Cookie ^(.*)$ "$1; httpOnly; secure"
   # Solo richieste esterne con slash o index.html: canonical senza slash.
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
   RewriteCond %{THE_REQUEST} "\s/+info/articoli/meteo/(?:index\.html)?(?:[?\s])"
-  RewriteRule ^info/articoli/meteo/(?:index\.html)?$ https://meteocampoli.altervista.org/info/articoli/meteo [R=302,L]
+  RewriteRule ^info/articoli/meteo/(?:index\.html)?$ https://meteocampoli.altervista.org/info/articoli/meteo [R=301,L]
 
   # Serve direttamente il file noto, senza il test REQUEST_FILENAME/-f.
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
   RewriteRule ^info/articoli/meteo$ /info/articoli/meteo/index.html [END]
 
-  # PRERENDER: route canoniche senza slash.
+
+  # SEO 5.0 - alias storici e sitemap
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^sitemap\.xml$ https://meteocampoli.altervista.org/sitemaps.xml [R=301,L]
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^webcam/montagna/nord-italia(?:/(?:index\.html)?)?$ https://meteocampoli.altervista.org/webcam/montagna/tutte-nord [R=301,L]
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^webcam/mappa(?:/(?:index\.html)?)?$ https://meteocampoli.altervista.org/mappa-meteo/webcam [R=301,L]
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^stazioni-meteo/mappa(?:/(?:index\.html)?)?$ https://meteocampoli.altervista.org/mappa-meteo/stazioni [R=301,L]
+  # MC SEO 5.0 BEGIN
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
   RewriteCond %{THE_REQUEST} "\s/+[^?\s]+/(?:index\.html)?(?:[?\s])"
-  RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
-  RewriteRule ^(dati-attuali|dati-attuali/stazione-prato|dati-attuali/cicerone|dati-attuali/san-pancrazio|dati-attuali/radio-sondaggi|dati-attuali/incendi|dati-attuali/qualita-aria|riepilogo|riepilogo/stazione-prato|riepilogo/stazione-cicerone|riepilogo/stazione-san-pancrazio|riepilogo/temperature-mare|riepilogo/anomalie|riepilogo/neve-montagna|stazioni-meteo/generale|stazioni-meteo/rete-meteo|stazioni-meteo/monitoraggio-mare|stazioni-meteo/lazio|stazioni-meteo/abruzzo|stazioni-meteo/molise|stazioni-meteo/umbria|stazioni-meteo/marche|stazioni-meteo/toscana|stazioni-meteo/nord-est|stazioni-meteo/nord-ovest|stazioni-meteo/emilia-romagna|stazioni-meteo/campania|stazioni-meteo/calabria|stazioni-meteo/puglia|stazioni-meteo/basilicata|stazioni-meteo/sardegna|stazioni-meteo/sicilia|webcam/immagini|webcam/limitrofe|webcam/montagna/lazio|webcam/montagna/abruzzo|webcam/montagna/molise|webcam/montagna/umbria|webcam/montagna/marche|webcam/montagna/toscana|webcam/montagna/nord-est|webcam/montagna/nord-ovest|webcam/montagna/emilia-romagna|webcam/montagna/campania|webcam/montagna/calabria|webcam/montagna/puglia|webcam/montagna/basilicata|webcam/montagna/sardegna|webcam/montagna/sicilia|satellite/generale|satellite/italia|satellite/nord-italia|satellite/centro-italia|satellite/sud-italia|satellite/sardegna|satellite/sicilia|satellite/europa|satellite/mondo|previsioni|previsioni/bollettino-meteo|previsioni/indici-climatici|previsioni/gfs/500Hpa|previsioni/gfs/850Hpa|previsioni/gfs/precipitazioni|previsioni/ecmwf/500Hpa|previsioni/ecmwf/850Hpa|previsioni/ecmwf/precipitazioni|previsioni/gem/500Hpa|previsioni/gem/850Hpa|previsioni/gem/precipitazioni|terremoti/italia|terremoti/mondo|terremoti/informazioni|info/curiosita|info/contatti|info/effemeridi|info/articoli/meteo|info/articoli/giardinaggio|info/curiosita/ondata-caldo-2017|info/articoli/meteo/inquinamento-rimedi|info/articoli/meteo/rosa-venti|info/articoli/meteo/stratwarming|info/articoli/meteo/atmosfera|info/articoli/meteo/vortice-polare|info/articoli/giardinaggio/ulivo|info/articoli/giardinaggio/vite|info/articoli/giardinaggio/pesco|info/articoli/giardinaggio/nocciolo|info/articoli/giardinaggio/albicocco|webcam/montagna/friuli-venezia-giulia|webcam/montagna/liguria|webcam/montagna/lombardia|webcam/montagna/piemonte|webcam/montagna/trentino-alto-adige|webcam/montagna/tutte|webcam/montagna/tutte-centro|webcam/montagna/tutte-isole|webcam/montagna/tutte-nord|webcam/montagna/tutte-sud|webcam/montagna/valle-daosta|webcam/montagna/veneto)/(?:index\.html)?$ https://meteocampoli.altervista.org/$1 [R=302,L]
+  RewriteRule ^(dati\-attuali|dati\-attuali/cicerone|dati\-attuali/incendi|dati\-attuali/qualita\-aria|dati\-attuali/radio\-sondaggi|dati\-attuali/san\-pancrazio|dati\-attuali/stazione\-prato|info/articoli/giardinaggio|info/articoli/giardinaggio/albicocco|info/articoli/giardinaggio/nocciolo|info/articoli/giardinaggio/pesco|info/articoli/giardinaggio/ulivo|info/articoli/giardinaggio/vite|info/articoli/meteo|info/articoli/meteo/atmosfera|info/articoli/meteo/inquinamento\-rimedi|info/articoli/meteo/rosa\-venti|info/articoli/meteo/stratwarming|info/articoli/meteo/vortice\-polare|info/contatti|info/curiosita|info/curiosita/ondata\-caldo\-2017|info/effemeridi|mappa\-meteo/interpolate|mappa\-meteo/massime|mappa\-meteo/minime|mappa\-meteo/pioggia|mappa\-meteo/pressione|mappa\-meteo/radar|mappa\-meteo/raffiche|mappa\-meteo/stazioni|mappa\-meteo/temperature|mappa\-meteo/umidita|mappa\-meteo/vento|mappa\-meteo/webcam|previsioni|previsioni/bollettino\-meteo|previsioni/ecmwf/500Hpa|previsioni/ecmwf/850Hpa|previsioni/ecmwf/precipitazioni|previsioni/gem/500Hpa|previsioni/gem/850Hpa|previsioni/gem/precipitazioni|previsioni/gfs/500Hpa|previsioni/gfs/850Hpa|previsioni/gfs/precipitazioni|previsioni/indici\-climatici|riepilogo|riepilogo/anomalie|riepilogo/neve\-montagna|riepilogo/stazione\-cicerone|riepilogo/stazione\-prato|riepilogo/stazione\-san\-pancrazio|riepilogo/temperature\-mare|satellite/centro\-italia|satellite/europa|satellite/generale|satellite/italia|satellite/mondo|satellite/nord\-italia|satellite/sardegna|satellite/sicilia|satellite/sud\-italia|stazioni\-meteo/abruzzo|stazioni\-meteo/basilicata|stazioni\-meteo/calabria|stazioni\-meteo/campania|stazioni\-meteo/emilia\-romagna|stazioni\-meteo/generale|stazioni\-meteo/lazio|stazioni\-meteo/marche|stazioni\-meteo/molise|stazioni\-meteo/monitoraggio\-mare|stazioni\-meteo/nord\-est|stazioni\-meteo/nord\-ovest|stazioni\-meteo/puglia|stazioni\-meteo/rete\-meteo|stazioni\-meteo/sardegna|stazioni\-meteo/sicilia|stazioni\-meteo/toscana|stazioni\-meteo/umbria|terremoti/informazioni|terremoti/italia|terremoti/mondo|webcam/immagini|webcam/limitrofe|webcam/montagna/abruzzo|webcam/montagna/basilicata|webcam/montagna/calabria|webcam/montagna/campania|webcam/montagna/emilia\-romagna|webcam/montagna/friuli\-venezia\-giulia|webcam/montagna/lazio|webcam/montagna/liguria|webcam/montagna/lombardia|webcam/montagna/marche|webcam/montagna/molise|webcam/montagna/piemonte|webcam/montagna/puglia|webcam/montagna/sardegna|webcam/montagna/sicilia|webcam/montagna/toscana|webcam/montagna/trentino\-alto\-adige|webcam/montagna/tutte|webcam/montagna/tutte\-centro|webcam/montagna/tutte\-isole|webcam/montagna/tutte\-nord|webcam/montagna/tutte\-sud|webcam/montagna/umbria|webcam/montagna/valle\-daosta|webcam/montagna/veneto)/(?:index\.html)?$ https://meteocampoli.altervista.org/$1 [R=301,L]
 
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-  RewriteCond %{REQUEST_FILENAME}/index.html -f
-  RewriteRule ^(dati-attuali|dati-attuali/stazione-prato|dati-attuali/cicerone|dati-attuali/san-pancrazio|dati-attuali/radio-sondaggi|dati-attuali/incendi|dati-attuali/qualita-aria|riepilogo|riepilogo/stazione-prato|riepilogo/stazione-cicerone|riepilogo/stazione-san-pancrazio|riepilogo/temperature-mare|riepilogo/anomalie|riepilogo/neve-montagna|stazioni-meteo/generale|stazioni-meteo/rete-meteo|stazioni-meteo/monitoraggio-mare|stazioni-meteo/lazio|stazioni-meteo/abruzzo|stazioni-meteo/molise|stazioni-meteo/umbria|stazioni-meteo/marche|stazioni-meteo/toscana|stazioni-meteo/nord-est|stazioni-meteo/nord-ovest|stazioni-meteo/emilia-romagna|stazioni-meteo/campania|stazioni-meteo/calabria|stazioni-meteo/puglia|stazioni-meteo/basilicata|stazioni-meteo/sardegna|stazioni-meteo/sicilia|webcam/immagini|webcam/limitrofe|webcam/montagna/lazio|webcam/montagna/abruzzo|webcam/montagna/molise|webcam/montagna/umbria|webcam/montagna/marche|webcam/montagna/toscana|webcam/montagna/nord-est|webcam/montagna/nord-ovest|webcam/montagna/emilia-romagna|webcam/montagna/campania|webcam/montagna/calabria|webcam/montagna/puglia|webcam/montagna/basilicata|webcam/montagna/sardegna|webcam/montagna/sicilia|satellite/generale|satellite/italia|satellite/nord-italia|satellite/centro-italia|satellite/sud-italia|satellite/sardegna|satellite/sicilia|satellite/europa|satellite/mondo|previsioni|previsioni/bollettino-meteo|previsioni/indici-climatici|previsioni/gfs/500Hpa|previsioni/gfs/850Hpa|previsioni/gfs/precipitazioni|previsioni/ecmwf/500Hpa|previsioni/ecmwf/850Hpa|previsioni/ecmwf/precipitazioni|previsioni/gem/500Hpa|previsioni/gem/850Hpa|previsioni/gem/precipitazioni|terremoti/italia|terremoti/mondo|terremoti/informazioni|info/curiosita|info/contatti|info/effemeridi|info/articoli/meteo|info/articoli/giardinaggio|info/curiosita/ondata-caldo-2017|info/articoli/meteo/inquinamento-rimedi|info/articoli/meteo/rosa-venti|info/articoli/meteo/stratwarming|info/articoli/meteo/atmosfera|info/articoli/meteo/vortice-polare|info/articoli/giardinaggio/ulivo|info/articoli/giardinaggio/vite|info/articoli/giardinaggio/pesco|info/articoli/giardinaggio/nocciolo|info/articoli/giardinaggio/albicocco|webcam/montagna/friuli-venezia-giulia|webcam/montagna/liguria|webcam/montagna/lombardia|webcam/montagna/piemonte|webcam/montagna/trentino-alto-adige|webcam/montagna/tutte|webcam/montagna/tutte-centro|webcam/montagna/tutte-isole|webcam/montagna/tutte-nord|webcam/montagna/tutte-sud|webcam/montagna/valle-daosta|webcam/montagna/veneto)$ $1/index.html [L]
+  RewriteRule ^(dati\-attuali|dati\-attuali/cicerone|dati\-attuali/incendi|dati\-attuali/qualita\-aria|dati\-attuali/radio\-sondaggi|dati\-attuali/san\-pancrazio|dati\-attuali/stazione\-prato|info/articoli/giardinaggio|info/articoli/giardinaggio/albicocco|info/articoli/giardinaggio/nocciolo|info/articoli/giardinaggio/pesco|info/articoli/giardinaggio/ulivo|info/articoli/giardinaggio/vite|info/articoli/meteo|info/articoli/meteo/atmosfera|info/articoli/meteo/inquinamento\-rimedi|info/articoli/meteo/rosa\-venti|info/articoli/meteo/stratwarming|info/articoli/meteo/vortice\-polare|info/contatti|info/curiosita|info/curiosita/ondata\-caldo\-2017|info/effemeridi|mappa\-meteo/interpolate|mappa\-meteo/massime|mappa\-meteo/minime|mappa\-meteo/pioggia|mappa\-meteo/pressione|mappa\-meteo/radar|mappa\-meteo/raffiche|mappa\-meteo/stazioni|mappa\-meteo/temperature|mappa\-meteo/umidita|mappa\-meteo/vento|mappa\-meteo/webcam|previsioni|previsioni/bollettino\-meteo|previsioni/ecmwf/500Hpa|previsioni/ecmwf/850Hpa|previsioni/ecmwf/precipitazioni|previsioni/gem/500Hpa|previsioni/gem/850Hpa|previsioni/gem/precipitazioni|previsioni/gfs/500Hpa|previsioni/gfs/850Hpa|previsioni/gfs/precipitazioni|previsioni/indici\-climatici|riepilogo|riepilogo/anomalie|riepilogo/neve\-montagna|riepilogo/stazione\-cicerone|riepilogo/stazione\-prato|riepilogo/stazione\-san\-pancrazio|riepilogo/temperature\-mare|satellite/centro\-italia|satellite/europa|satellite/generale|satellite/italia|satellite/mondo|satellite/nord\-italia|satellite/sardegna|satellite/sicilia|satellite/sud\-italia|stazioni\-meteo/abruzzo|stazioni\-meteo/basilicata|stazioni\-meteo/calabria|stazioni\-meteo/campania|stazioni\-meteo/emilia\-romagna|stazioni\-meteo/generale|stazioni\-meteo/lazio|stazioni\-meteo/marche|stazioni\-meteo/molise|stazioni\-meteo/monitoraggio\-mare|stazioni\-meteo/nord\-est|stazioni\-meteo/nord\-ovest|stazioni\-meteo/puglia|stazioni\-meteo/rete\-meteo|stazioni\-meteo/sardegna|stazioni\-meteo/sicilia|stazioni\-meteo/toscana|stazioni\-meteo/umbria|terremoti/informazioni|terremoti/italia|terremoti/mondo|webcam/immagini|webcam/limitrofe|webcam/montagna/abruzzo|webcam/montagna/basilicata|webcam/montagna/calabria|webcam/montagna/campania|webcam/montagna/emilia\-romagna|webcam/montagna/friuli\-venezia\-giulia|webcam/montagna/lazio|webcam/montagna/liguria|webcam/montagna/lombardia|webcam/montagna/marche|webcam/montagna/molise|webcam/montagna/piemonte|webcam/montagna/puglia|webcam/montagna/sardegna|webcam/montagna/sicilia|webcam/montagna/toscana|webcam/montagna/trentino\-alto\-adige|webcam/montagna/tutte|webcam/montagna/tutte\-centro|webcam/montagna/tutte\-isole|webcam/montagna/tutte\-nord|webcam/montagna/tutte\-sud|webcam/montagna/umbria|webcam/montagna/valle\-daosta|webcam/montagna/veneto)$ /$1/index.html [END]
+  # MC SEO 5.0 END
 
   # Mantiene le directory storiche con slash, sempre in HTTPS.
   RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
@@ -341,6 +341,10 @@ Header edit Set-Cookie ^(.*)$ "$1; httpOnly; secure"
   RewriteRule ^(.+[^/])$ https://meteocampoli.altervista.org/$1/ [R=302,L]
 
   RewriteRule ^index\.html$ - [L]
+
+  # Discovery: un file assente deve restituire 404, non HTML Angular.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^(?:llms\.txt|\.well-known/(?:ard|ai-catalog)\.json|agent-skills/meteocampoli/SKILL\.md)$ - [R=404,L]
 
   # Non restituire HTML per bundle o moduli mancanti.
   RewriteCond %{REQUEST_FILENAME} !-f
@@ -486,3 +490,44 @@ SetOutputFilter DEFLATE
     Header always unset Expires
   </IfModule>
 </FilesMatch>
+
+# Cache lunga esclusivamente per bundle con hash e risorse versionate note.
+<IfModule mod_headers.c>
+  <FilesMatch "^(?:(?:main|chunk|polyfills|styles)-[A-Za-z0-9_-]{8,}\.(?:js|css)|fontawesome-webfont-v470\.woff2|campoli-(?:verde|neve)-min-slider-v95(?:-v[0-9]+-[0-9]+)?\.webp)$">
+    Header unset Cache-Control
+    Header always unset Cache-Control
+    Header always set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+# File di discovery: aggiornabili senza cache lunga.
+<FilesMatch "^(llms\.txt|ard\.json|SKILL\.md)$">
+  <IfModule mod_expires.c>
+    ExpiresActive Off
+  </IfModule>
+  <IfModule mod_headers.c>
+    Header unset Cache-Control
+    Header always unset Cache-Control
+    Header always set Cache-Control "no-cache, must-revalidate, max-age=0"
+  </IfModule>
+</FilesMatch>
+<IfModule mod_mime.c>
+  AddType text/markdown .md
+</IfModule>
+
+# MC V746 - keep known versioned panorama derivatives reusable.
+# Stable route styles must revalidate after a release: names are not content hashes.
+<IfModule mod_headers.c>
+  <FilesMatch "^(?:campoli-(?:verde-min-slider-v95-v936-760|neve-min-slider-v95-v936-760|notturna-2-slider-v93-v936-760)|(?:rifugio-neve-vicino|dolina-alto-min|tartufi-min|big-bench-panoramica|lacerno-cascata-reale)-slider-v93-v936-(?:760|1080))\.webp$">
+    Header unset Cache-Control
+    Header always unset Cache-Control
+    Header always set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "^mc-v710-(geo|stations|satellite)\.css$">
+    Header unset Cache-Control
+    Header always unset Cache-Control
+    Header always set Cache-Control "public, max-age=0, must-revalidate"
+    Header unset Expires
+    Header always unset Expires
+  </FilesMatch>
+</IfModule>

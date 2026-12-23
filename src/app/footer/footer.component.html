@@ -1,3 +1,24 @@
+<nav class="mc-site-directory" aria-label="Esplora Meteo Campoli">
+  <details>
+    <summary>
+      <span class="mc-directory-icon" aria-hidden="true">&#9678;</span>
+      <span class="mc-directory-heading"><span class="mc-directory-title">Esplora Meteo Campoli</span><span class="mc-directory-subtitle">Tutte le sezioni del portale meteorologico</span></span>
+      <span class="mc-directory-chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="mc-directory-grid">
+      @for (group of directoryGroups; track group.title) {
+        <details class="mc-directory-group">
+          <summary><span class="mc-group-icon" aria-hidden="true">{{ group.icon }}</span><strong>{{ group.title }}</strong><span class="mc-group-count">{{ group.links.length }}</span><span class="mc-group-arrow" aria-hidden="true"></span></summary>
+          <ul>
+            @for (entry of group.links; track entry.route) {
+              <li><a [routerLink]="entry.route">{{ entry.label }}</a></li>
+            }
+          </ul>
+        </details>
+      }
+    </div>
+  </details>
+</nav>
 <div class="footer">
   <span class="footer-desc"> Stazione Meteo Amatoriale VIA TREO - CAMPOLI APPENNINO - FROSINONE - ITALIA </span>
   <br>

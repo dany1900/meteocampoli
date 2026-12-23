@@ -110,7 +110,7 @@ export class StazioniMoliseComponent implements OnInit, OnDestroy {
 
   readonly province = provinceDellaRegione('Molise');
 
-  readonly passoVisualizzazione = 24;
+  readonly passoVisualizzazione = 100;
 
   // Soglia comune per filtro e stato delle schede.
   readonly sogliaMinuti = 180;
@@ -222,7 +222,7 @@ export class StazioniMoliseComponent implements OnInit, OnDestroy {
 
   ordinamento: OrdinamentoMolise = 'quota-desc';
   soloRecenti = true;
-  limiteVisualizzazione = 24;
+  limiteVisualizzazione = 100;
 
   tutteLeStazioni: StazioneMolise[] = [];
   stazioniFiltrate: StazioneMolise[] = [];

@@ -26,6 +26,7 @@ export class ContattiComponent implements OnInit {
   imageLoader = true;
   isVisible = true;
   messageAfterSend = '';
+  sendSucceeded = false;
 
   constructor(private fb: FormBuilder, private seo: SEOService,
               protected router: Router, public utilityService: UtiliyService) {
@@ -44,8 +45,13 @@ export class ContattiComponent implements OnInit {
     this.imageLoader = false;
   }
 
+  startNewMessage(): void {
+    this.sendSucceeded = false;
+    this.messageAfterSend = '';
+  }
+
   async onSubmit(): Promise<void> {
-    if (this.imageLoader) { return; }
+    if (this.imageLoader || this.sendSucceeded) { return; }
     this.messageAfterSend = '';
     if (this.contactForm.invalid) {
       this.contactForm.markAllAsTouched();
@@ -65,6 +71,7 @@ export class ContattiComponent implements OnInit {
       console.info('[Meteo Campoli] EmailJS invio riuscito:', response.status);
       this.messageAfterSend = 'Grazie per averci contattato, forniremo una risposta quanto prima.';
       this.contactForm.reset({name: '', email: '', message: ''});
+      this.sendSucceeded = true;
     } catch (error) {
       const dettaglio = error as {status?: number; text?: string; message?: string} | null;
       const status = dettaglio && dettaglio.status;
@@ -76,8 +83,8 @@ export class ContattiComponent implements OnInit {
         (status ? ' (codice ' + status + ')' : '') +
         '. Ti preghiamo di riprovare.';
     } finally {
-      this.mcZonelessCdr.markForCheck();
       this.imageLoader = false;
+      this.mcZonelessCdr.markForCheck();
     }
     this.utilityService.scrollToDown();
   }

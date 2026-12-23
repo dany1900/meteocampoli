@@ -21,8 +21,8 @@ interface Slide {
 })
 export class SliderComponent implements AfterViewInit, OnDestroy {
   readonly carouselInterval = 5000;
-  // Portrait retains the existing wide layout; desktop uses the .7 CSS zoom.
-  readonly imageSizes = '(max-width: 1025px) and (orientation: portrait) 1100px, (min-width: 1001px) and (max-width: 4999px) and (orientation: landscape) 760px, 1100px';
+  // V747: native viewport on mobile; desktop retains the .7 CSS zoom.
+  readonly imageSizes = '(max-width: 1000px) 100vw, (max-width: 1025px) and (orientation: portrait) 100vw, (min-width: 1001px) and (max-width: 4999px) and (orientation: landscape) 760px, 1100px';
   readonly slides: Slide[] = [
     {src: '/assets/img/campoli-verde-min-slider-v95-v937-950.webp', srcset: '/assets/img/campoli-verde-min-slider-v95-v936-760.webp 760w, /assets/img/campoli-verde-min-slider-v95-v937-950.webp 950w', alt: 'Panorama verde di Campoli Appennino', kicker: 'PAESAGGI · CAMPOLI APPENNINO', title: 'La natura di Campoli', width: 950, height: 330},
     {src: '/assets/img/campoli-neve-min-slider-v95.webp', srcset: '/assets/img/campoli-neve-min-slider-v95-v936-760.webp 760w, /assets/img/campoli-neve-min-slider-v95.webp 1108w', alt: 'Campoli Appennino con la neve', kicker: 'INVERNO · CAMPOLI APPENNINO', title: 'Campoli sotto la neve', width: 1108, height: 330},
@@ -41,6 +41,7 @@ export class SliderComponent implements AfterViewInit, OnDestroy {
   private focused = false;
   private destroyed = false;
   private timer: number | undefined;
+  private fadeTimer: number | undefined;
   private progress: Animation | undefined;
   private observer: IntersectionObserver | undefined;
   private motion: MediaQueryList | undefined;
@@ -63,6 +64,7 @@ export class SliderComponent implements AfterViewInit, OnDestroy {
       this.motion = this.win!.matchMedia('(prefers-reduced-motion: reduce)');
       this.motion.addEventListener('change', this.onVisibility);
       this.doc.addEventListener('visibilitychange', this.onVisibility);
+      this.win!.addEventListener('load', this.onVisibility, {once: true});
       if (typeof IntersectionObserver !== 'undefined') {
         this.observer = new IntersectionObserver(entries => {
           this.visible = entries.some(entry => entry.isIntersecting);
@@ -106,16 +108,17 @@ export class SliderComponent implements AfterViewInit, OnDestroy {
     if (!this.win || this.destroyed || !this.visible || this.doc.hidden || this.paused || this.hovered || this.focused || this.motion?.matches || this.pending) { return; }
     // Give mobile readers more time to read the caption and avoid competing
     // image downloads during initial rendering. Desktop cadence is unchanged.
-    const mobile = this.win.matchMedia('(max-width: 1025px) and (orientation: portrait)').matches;
+    if (this.doc.readyState !== 'complete') { return; }
+    const mobile = this.win.matchMedia('(max-width: 1000px), (max-width: 1025px) and (orientation: portrait)').matches;
     const connection = (this.win.navigator as Navigator & {
       connection?: { saveData?: boolean; effectiveType?: string };
     }).connection;
     const constrained = connection?.saveData || /^(slow-)?2g$|^3g$/.test(connection?.effectiveType || '');
     // Do not race initial page assets on a slow connection.
-    const interval = constrained ? 40000 : (mobile || this.doc.readyState !== 'complete') ? 20000 : this.carouselInterval;
+    const interval = constrained ? 40000 : mobile ? 20000 : this.carouselInterval;
     this.zone.runOutsideAngular(() => {
       const fill = this.host.nativeElement.querySelector<HTMLElement>('.mc-slider-progress-fill');
-      if (fill && typeof fill.animate === 'function') {
+      if (fill && !mobile && !constrained && typeof fill.animate === 'function') {
         this.progress = fill.animate([
           { transform: 'scaleX(0)' },
           { transform: 'scaleX(1)' }
@@ -145,6 +148,15 @@ export class SliderComponent implements AfterViewInit, OnDestroy {
         this.mcAutomaticPendingV58 = false;
         this.previousIndex = this.activeIndex;
         this.activeIndex = next;
+        if (this.fadeTimer !== undefined) this.win!.clearTimeout(this.fadeTimer);
+        if (this.motion?.matches) this.previousIndex = -1;
+        else this.fadeTimer = this.win!.setTimeout(() => {
+          this.fadeTimer = undefined;
+          if (!this.destroyed) {
+            this.previousIndex = -1;
+            this.cdr.markForCheck();
+          }
+        }, 700);
         this.cdr.detectChanges();
         this.schedule();
       };
@@ -176,7 +188,11 @@ export class SliderComponent implements AfterViewInit, OnDestroy {
     this.clearTimer();
     this.observer?.disconnect();
     this.motion?.removeEventListener('change', this.onVisibility);
-    if (this.win) { this.doc.removeEventListener('visibilitychange', this.onVisibility); }
+    if (this.win) {
+      this.doc.removeEventListener('visibilitychange', this.onVisibility);
+      this.win.removeEventListener('load', this.onVisibility);
+      if (this.fadeTimer !== undefined) this.win.clearTimeout(this.fadeTimer);
+    }
     this.cancelPendingV58();
   }
 }

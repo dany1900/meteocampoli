@@ -50,7 +50,7 @@
                [infoAlt]="'vento live italia'"></satellite>
   </div>
   <div class="col-md-6 col-xs-6 col-sm-6 col-lg-6">
-    <iframe id="frame-mov" class="radar-windy"
+    <iframe sandbox="allow-scripts allow-same-origin allow-popups" loading="lazy" id="frame-mov" class="radar-windy"
             src="https://embed.windy.com/embed2.html?lat=41.874&lon=12.651&detailLat=41.890&detailLon=12.512&width=500&height=500&zoom=5&level=surface&overlay=gust&product=ecmwf&menu=&message=true&marker=&calendar=now&pressure=&type=map&location=coordinates&detail=&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1"
             frameborder="0"></iframe>
   </div>
@@ -113,12 +113,12 @@
 <br>
 <br>
 <p class="title-micro-section">Radar precipitazioni in tempo reale Zoom</p>
-<iframe class="radar" src="../../../assets/php/radar_zoom.html" alt="radar precipitazioni zoom"></iframe>
+<iframe loading="lazy" class="radar" src="../../../assets/php/radar_zoom.html" alt="radar precipitazioni zoom"></iframe>
 
 <br>
 <br>
 <p class="title-micro-section">Radar precipitazioni 24h Zoom</p>
-<iframe class="radar" src="../../../assets/php/radar_zoom_24.html" alt="radar precipitazioni zoom"></iframe>
+<iframe loading="lazy" class="radar" src="../../../assets/php/radar_zoom_24.html" alt="radar precipitazioni zoom"></iframe>
 <br>
 <br>
 <button class="btn btn-primary scroll-top" aria-label="scroll-top" data-scroll="up" type="button"

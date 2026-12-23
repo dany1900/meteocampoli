@@ -76,7 +76,7 @@ export class StazioniEmiliaRomagnaComponent implements OnInit, OnDestroy {
     (this.mcIsBrowser ? window.location.hostname : '') === '127.0.0.1';
 
   readonly sogliaMinuti = 180;
-  readonly passoVisualizzazione = 24;
+  readonly passoVisualizzazione = 100;
   readonly retiEmilia: ReteEmilia[] = ['mnw', 'locali', 'simnpr', 'simnbo', 'agrmet', 'spdsra', 'urbane'];
   readonly nomiRete: Record<ReteEmilia, ReteFiltro> = { mnw: 'MeteoNetwork', ...{ locali: 'Reti locali', simnpr: 'SIMN Parma', simnbo: 'SIMN Bologna', agrmet: 'AGRMET', spdsra: 'SPDSRA', urbane: 'Urbane' } } as Record<ReteEmilia, ReteFiltro>;
   readonly retiDisponibili = this.retiEmilia.map(r => ({ valore: this.nomiRete[r], etichetta: this.nomiRete[r] }));

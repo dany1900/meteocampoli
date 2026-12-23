@@ -1473,3 +1473,9 @@ a.se-card.se-card-link:focus-visible {
  .se-card .se-rs-compact .se-rs-label {font-size:2.8cqw!important;}
  .se-card .se-rs-compact .se-rs-date {font-size:2.8cqw!important;}
 }
+
+/* MC V746: match the lazy shell while actual station data is being requested.
+   Scope to shared shell; standalone sticker usage is not affected. */
+:host-context(app-sticker-ecowitt-lazy) .se-initial-loader {
+  min-height: clamp(150px, calc(40cqw + 20px), 480px);
+}

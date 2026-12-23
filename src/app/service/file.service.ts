@@ -1,8 +1,7 @@
 // file.service.ts
 import {Injectable} from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import {Observable} from 'rxjs';
-import * as Papa from 'papaparse';
+import {Observable, from, switchMap} from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -14,26 +13,9 @@ export class FileService {
   // Metodo per caricare e parsare un file CSV
   loadCSV(filePath: string): Observable<any[]> {
     // mcCsvV57: propagate HTTP errors and cancel the request on unsubscribe.
-    return new Observable<any[]>(observer => {
-      const subscription = this.http.get(filePath, {responseType: 'text'}).subscribe({
-        next: data => {
-          try {
-            Papa.parse(data, {
-              header: true,
-              complete: result => {
-                observer.next(result.data);
-                observer.complete();
-              },
-              error: error => observer.error(error)
-            });
-          } catch (error) {
-            observer.error(error);
-          }
-        },
-        error: error => observer.error(error)
-      });
-      return () => subscription.unsubscribe();
-    });
+    return this.http.get(filePath, {responseType: 'text'}).pipe(
+      switchMap(data => from(this.parseCSV(data, '', false)))
+    );
   }
 
   // Metodo per ottenere il CSV da un URL
@@ -50,12 +32,12 @@ export class FileService {
   }
 
   // Metodo per parsare il CSV
-  parseCSV(csvData: string, delimiter: string): any[] {
-    const parsedData = Papa.parse(csvData, {
-      header: true,  // Puoi impostarlo su 'true' se il CSV ha intestazioni
-      skipEmptyLines: true,
-      delimiter: delimiter,  // Specifica il delimitatore
-    });
-    return parsedData.data;  // Restituisce i dati parsati
+  async parseCSV(csvData: string, delimiter: string, skipEmptyLines = true): Promise<any[]> {
+    const Papa = await import('papaparse');
+    return Papa.parse(csvData, {header: true, skipEmptyLines, delimiter}).data;
+  }
+
+  getParsedCSV(url: string, delimiter: string): Observable<any[]> {
+    return this.getCSV(url).pipe(switchMap(data => from(this.parseCSV(data, delimiter))));
   }
 }

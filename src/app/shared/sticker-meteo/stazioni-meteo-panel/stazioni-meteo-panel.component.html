@@ -12,23 +12,36 @@
       <path d="M4 17A9 9 0 0 0 20 15"></path>
       <path d="M4 22V17H9"></path>
     </svg>
-    <strong class="msp-network-update-title">Potenziamento reti meteo</strong>
-    <span class="msp-network-update-date">Dicembre 2026</span>
+    <strong class="msp-network-update-title">ESPANSIONE RETE METEO</strong>
+    <span class="msp-network-update-date" aria-label="Dicembre 2026"><span class="mc851-date-full">Dicembre 2026</span><span class="mc851-date-short" aria-hidden="true">DIC 2026</span></span>
   </div>
   <div class="msp-network-update-description">
-    È in corso l'ampliamento delle reti meteorologiche.
-    Nuove stazioni e fonti di rilevamento saranno progressivamente integrate.
+    Nuove stazioni e reti di rilevamento saranno integrate progressivamente.
   </div>
 </div>
 
 <!-- FILTRI PRINCIPALI -->
-<div class="mc-filtri mc-panel">
-  <label>
+<div class="mc-filtri mc-panel msp-v849-filters" [class.msp-v849-has-network]="mostraFiltroRete">
+  <label class="msp-v849-search">
     Cerca stazione
     <input type="search" [placeholder]="placeholderRicerca"
       [value]="ricercaStazione"
       (input)="ricercaChange.emit($any($event.target).value)">
   </label>
+  @if (mostraFiltroRete) {
+    <label class="msp-v849-network">
+      Rete
+      <select [value]="reteSelezionata" (change)="reteChange.emit($any($event.target).value)">
+        <option value="Tutte" [selected]="reteSelezionata === 'Tutte'">Tutte le reti</option>
+        @for (r of retiDisponibili; track trackOpzione($index, r)) {
+          @if (r.valore !== 'Tutte') {
+            <option [value]="r.valore"
+            [selected]="reteSelezionata === r.valore">{{ r.etichetta }}</option>
+          }
+        }
+      </select>
+    </label>
+  }
   @if (mostraFiltroRegione) {
     <label>
       Regione
@@ -62,20 +75,6 @@
             [value]="valoreProvincia(p)" [selected]="provinciaSelezionata === valoreProvincia(p)">
             {{ p.nome }} ({{ p.numero }})
           </option>
-        }
-      </select>
-    </label>
-  }
-  @if (mostraFiltroRete) {
-    <label>
-      Rete
-      <select [value]="reteSelezionata" (change)="reteChange.emit($any($event.target).value)">
-        <option value="Tutte" [selected]="reteSelezionata === 'Tutte'">Tutte le reti</option>
-        @for (r of retiDisponibili; track trackOpzione($index, r)) {
-          @if (r.valore !== 'Tutte') {
-            <option [value]="r.valore"
-            [selected]="reteSelezionata === r.valore">{{ r.etichetta }}</option>
-          }
         }
       </select>
     </label>

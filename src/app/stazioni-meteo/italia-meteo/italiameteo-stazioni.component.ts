@@ -62,7 +62,7 @@ export class ItaliaMeteoStazioniComponent
   readonly locale = ['localhost', '127.0.0.1']
     .includes((this.mcIsBrowser ? window.location.hostname : ''));
 
-  readonly passoVisualizzazione = 24;
+  readonly passoVisualizzazione = 100;
 
   readonly ordinamenti: Array<{
     valore: Ordine;
@@ -145,7 +145,7 @@ export class ItaliaMeteoStazioniComponent
   provinciaSelezionata: Provincia = 'Tutte';
   ordinamento: Ordine = 'quota-desc';
 
-  limiteVisualizzazione = 24;
+  limiteVisualizzazione = 100;
 
   tutteLeStazioni: StazioneItaliaMeteoGiornaliera[] = [];
   stazioniFiltrate: StazioneItaliaMeteoGiornaliera[] = [];

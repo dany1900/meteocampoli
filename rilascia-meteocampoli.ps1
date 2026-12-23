@@ -17,7 +17,8 @@ $success = $false
 $transcribing = $false
 $env:Path = 'C:\nvm4w\nodejs;' + $env:Path
 $publicationFiles = @('llms.txt', '.well-known/ard.json', 'agent-skills/meteocampoli/SKILL.md')
-if ($IncludiConfigurazioneServer) { $publicationFiles += '.htaccess' }
+$publicationFiles += '.htaccess'
+if (-not $Sitemap) { $Sitemap = Join-Path $root 'src\sitemaps.xml' }
 
 function Assert-SafePath([string]$relative) {
     if ($relative -notmatch '^[A-Za-z0-9_./ -]+$' -or
@@ -105,7 +106,7 @@ try {
 
     foreach ($route in $routes) {
 
-        if ($route -notmatch '^/(dati-attuali|riepilogo|stazioni-meteo|webcam|satellite|previsioni|terremoti|info|geoexplorer)(/[A-Za-z0-9-]+)*$') {
+        if ($route -notmatch '^/(dati-attuali|riepilogo|stazioni-meteo|webcam|satellite|previsioni|terremoti|info|geoexplorer|mappa-meteo)(/[A-Za-z0-9-]+)*$') {
 
             throw "Route non ammessa: $route"
         }
@@ -291,7 +292,7 @@ try {
         if ($html -notmatch '(?i)name=["'']description["'']' -or $html -notmatch '\bngh\s*=' -or $html -notmatch '__nghData__') { throw "Description o Hydration mancante: $route" }
 
         if (-not $title -or
-            $canonical -cne $(if ($route -in @('/stazioni-meteo/mappa', '/webcam/mappa')) { "$base$route/" } else { "$base$route" }) -or
+            $canonical -cne "$base$route" -or
             $h1 -ne 1) {
 
             throw "SEO non coerente: $route (title=$title; canonical=$canonical; H1=$h1)"
@@ -501,6 +502,31 @@ try {
             $upload
     }
 
+    # MC SEO 6.3.2 BEGIN
+    # GeoExplorer resta fuori dalla sitemap, ma il suo HTML noindex va pubblicato.
+    if ($routes -contains '/geoexplorer') {
+        throw 'GeoExplorer non deve essere incluso nella sitemap pubblica.'
+    }
+    $mcGeoFile = Join-Path $dist 'geoexplorer\index.html'
+    if (-not (Test-Path -LiteralPath $mcGeoFile -PathType Leaf)) {
+        throw 'HTML prerender GeoExplorer mancante.'
+    }
+    $mcGeoHtml = [IO.File]::ReadAllText($mcGeoFile)
+    $mcGeoRobots = @(
+        [regex]::Matches($mcGeoHtml, '(?is)<meta\b[^>]*>') |
+        ForEach-Object { $_.Value } |
+        Where-Object { $_ -match '(?i)\bname\s*=\s*["'']robots["'']' }
+    )
+    if ($mcGeoRobots.Count -ne 1 -or $mcGeoRobots[0] -notmatch '(?i)\bcontent\s*=\s*["''][^"'']*\bnoindex\b') {
+        throw 'GeoExplorer: direttiva robots noindex mancante o duplicata.'
+    }
+    if ($mcGeoHtml -notmatch '\bngh\s*=' -or $mcGeoHtml -notmatch '__nghData__') {
+        throw 'GeoExplorer: HTML prerender/hydration non valido.'
+    }
+    Copy-ReleaseFile 'geoexplorer/index.html' $upload
+    Write-Host 'GeoExplorer: HTML noindex incluso (fuori sitemap).' -ForegroundColor Green
+    # MC SEO 6.3.2 END
+
     # HTML principali e service worker.
 
     foreach ($name in @(
@@ -536,7 +562,27 @@ try {
         }
         $target = Join-Path $upload $name
         New-Item -ItemType Directory -Path (Split-Path -Parent $target) -Force | Out-Null
-        Copy-Item -LiteralPath $source -Destination $target -Force
+        if ($name -eq '.htaccess') {
+            $config = [IO.File]::ReadAllText($source)
+            $pattern = (($routes | ForEach-Object { [regex]::Escape($_.TrimStart('/')) }) -join '|')
+            $block = @'
+  # MC SEO 5.0 BEGIN
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteCond %{THE_REQUEST} "\s/+[^?\s]+/(?:index\.html)?(?:[?\s])"
+  RewriteRule ^(PATTERN)/(?:index\.html)?$ https://meteocampoli.altervista.org/$1 [R=301,L]
+
+  RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+  RewriteRule ^(PATTERN)$ /$1/index.html [END]
+  # MC SEO 5.0 END
+'@
+            $block = $block.Replace('PATTERN', $pattern)
+            $marker = '(?ms)^  # MC SEO 5\.0 BEGIN\r?\n.*?^  # MC SEO 5\.0 END'
+            if ([regex]::Matches($config, $marker).Count -ne 1) { throw 'Blocco SEO 5.0 mancante o duplicato.' }
+            $config = [regex]::Replace($config, $marker, [System.Text.RegularExpressions.MatchEvaluator]{ param($m) $block })
+            [IO.File]::WriteAllText($target, $config, (New-Object System.Text.UTF8Encoding($false)))
+        } else {
+            Copy-Item -LiteralPath $source -Destination $target -Force
+        }
     }
 
 
@@ -616,10 +662,10 @@ try {
         'FASE 2: caricare pagine prerenderizzate, app-shell e altri file; escludere ngsw.json.',
         'FASE 3: solo dopo verifica risorse, caricare ngsw.json per ultimo e invalidare cache se necessario.',
         'Non usare sincronizzazione con cancellazione.',
-        'PHP, cache, archivi e robots.txt non inclusi. Discovery incluso automaticamente; .htaccess solo con -IncludiConfigurazioneServer.',
+        'PHP, cache, archivi e robots.txt non inclusi. Discovery incluso automaticamente; .htaccess incluso automaticamente.',
         'Prima della pubblicazione verificare MIME JavaScript dei file .mjs su Altervista e fallback Apache /app-shell.html.',
         'COLLAUDO OBBLIGATORIO: Hydration, Zoneless, PDF e radiosondaggi. Non cancellare i vecchi bundle.',
-        'Sitemap inclusa solo con parametro -Sitemap.',
+        'Sitemap ufficiale inclusa automaticamente.',
         'Asset statici fuori manifest inclusi solo con -AssetStatici.',
         'Usare modalita trasferimento binaria in FileZilla per preservare gli hash.'
     ) | Set-Content `

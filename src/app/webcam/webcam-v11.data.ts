@@ -248,48 +248,12 @@ export const WEBCAM_V11_ABRUZZO = [
         "immagine":  "https://www.wildlifemajella.com/webcam/cdg/cdg.php"
     },
 
-{
-        "id":  "mc-v13-a8f6b28e695f3da6",
-        "luogo": "ROCCARASO (AQ)",
-        "quota":  1236,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/live.php?cam=roccaraso"
-    },
-    {
-        "id":  "mc-v13-b69c8d2344bf26f8",
-        "luogo": "ROCCARASO AREMOGNA (AQ)",
-        "quota":  1650,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/live.php?cam=roccaraso-aremogna"
-    },
-    {
-        "id":  "mc-v13-2dd0966de013a75c",
-        "luogo": "ROCCARASO CENTRO (AQ)",
-        "quota":  1236,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/live.php?cam=roccaraso-centro-live-streaming"
-    },
-    {
-        "id":  "mc-v13-48d28ca05252295d",
-        "luogo": "ARINGO DI MONTEREALE (AQ)",
-        "quota":  1000,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/aringo-panorama.jpg"
-    },
-    {
-        "id":  "mc-v13-be0e3235ea2b65dd",
-        "luogo": "CRECCHIO (CH)",
-        "quota":  209,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/crecchio-villatucci-sudovest.jpg"
-    },
-    {
-        "id":  "mc-v13-424a7b4abde29164",
-        "luogo": "LANCIANO (CH)",
-        "quota":  265,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/lanciano-est.jpg"
-    },
+
+    
+    
+    
+    
+    
 
     {
         "id":  "ss-v11-01a08f08-a002-71b5-86e4-24731f8ad907",
@@ -2877,13 +2841,7 @@ export const WEBCAM_V11_MOLISE = [
         "immagine":  "https://streaming-06.dyndns.org/hls/mirandapet.jpg"
     },
 
-{
-        "id":  "mc-v18-41a94854dd4de0c3",
-        "luogo":  "CAPRACOTTA (IS)",
-        "quota":  1421,
-        "fonte":  "webcam-meteo.net",
-        "immagine":  "https://webcam-meteo.net/thumb/capracotta-falconi.jpg"
-    },
+
     {
         "id":  "mc-v18-481232d640968d0a",
         "luogo":  "ACQUAVIVA DI ISERNIA (IS)",
@@ -2898,41 +2856,11 @@ export const WEBCAM_V11_MOLISE = [
         "fonte":  "embed.skylinewebcams.com",
         "immagine":  "https://embed.skylinewebcams.com/media.php?id=4554\u0026w=750"
     },
-    {
-        "id":  "mc-v18-c24e4281d035d1d0",
-        "luogo":  "BONEFRO (CB)",
-        "quota":  631,
-        "fonte":  "vedetta.org",
-        "immagine":  "https://vedetta.org/image-client/bonefro/image.jpg"
-    },
-    {
-        "id":  "mc-v18-8de52f5b8b045186",
-        "luogo":  "CAMPITELLO MATESE - COLLE DEL CAPRIO (CB)",
-        "quota":  1850,
-        "fonte":  "vedetta.org",
-        "immagine":  "https://vedetta.org/image-client/campitello-matese-colle-del-caprio/image.jpg?21="
-    },
-    {
-        "id":  "mc-v18-79c48f3c3f41fb89",
-        "luogo":  "CAMPITELLO MATESE - PIANORO (CB)",
-        "quota":  1450,
-        "fonte":  "vedetta.org",
-        "immagine":  "https://vedetta.org/image-client/campitello-matese-pianoro/image.jpg"
-    },
-    {
-        "id":  "mc-v18-9cfd5d30bb63cd22",
-        "luogo":  "CAMPITELLO MATESE LAVARELLE (CB)",
-        "quota":  1450,
-        "fonte":  "vedetta.org",
-        "immagine":  "https://vedetta.org/image-client/campitello-matese-lavarelle/image.jpg"
-    },
-    {
-        "id":  "mc-v18-52a836e6f6c2d8ea",
-        "luogo":  "CASACALENDA (CB)",
-        "quota":  641,
-        "fonte":  "vedetta.org",
-        "immagine":  "https://vedetta.org/image-client/casacalenda/image.jpg"
-    },
+    
+    
+    
+    
+    
     {
         "id":  "mc-v18-5ddf5f7c1e2f54f6",
         "luogo":  "RICCIA (CB)",
@@ -2940,13 +2868,7 @@ export const WEBCAM_V11_MOLISE = [
         "fonte":  "embed.skylinewebcams.com",
         "immagine":  "https://embed.skylinewebcams.com/media.php?id=1476\u0026w=750"
     },
-    {
-        "id":  "mc-v18-b435fc2b11ec82a4",
-        "luogo":  "RIPABOTTONI (CB)",
-        "quota":  650,
-        "fonte":  "vedetta.org",
-        "immagine":  "https://vedetta.org/image-client/ripabottoni/image.jpg"
-    },
+    
     {
         "id":  "mc-v18-0bb2a9bded98c5d3",
         "luogo":  "SAN GIULIANO DI PUGLIA (CB)",
@@ -2970,209 +2892,35 @@ export const WEBCAM_V11_MOLISE = [
         "immagine":  "https://streaming-06.dyndns.org/hls/pizzone.jpg"
     },
 
-{
-        "id":  "mc-v13-a4277d2f650f1ee4",
-        "luogo": "CAMPOBASSO PIAZZA DEL MUNICIPIO (CB)",
-        "quota":  701,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/live.php?cam=campobasso"
-    },
-    {
-        "id":  "mc-v13-4efcd53d8d30f510",
-        "luogo": "CAMPOLIETO (CB)",
-        "quota":  735,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/live.php?cam=campolieto"
-    },
-    {
-        "id":  "mc-v13-17b9b882f19e7cc2",
-        "luogo": "CAPRACOTTA (IS)",
-        "quota":  1421,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/live.php?cam=capracotta"
-    },
-    {
-        "id":  "mc-v13-b0017e2b1ba0158e",
-        "luogo": "JELSI (CB)",
-        "quota":  580,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/live.php?cam=jelsi"
-    },
-    {
-        "id":  "mc-v13-fe8d12018177c65b",
-        "luogo": "POGGIO SANNITA (IS)",
-        "quota":  705,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/live.php?cam=poggio-sannita"
-    },
-    {
-        "id":  "mc-v13-df8f3e159a01bcb8",
-        "luogo": "BAGNOLI DEL TRIGNO (IS)",
-        "quota":  660,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/bagnoli-del-trigno/webcam.php"
-    },
-    {
-        "id":  "mc-v13-b96238a7d66ce96f",
-        "luogo": "CAMPITELLO MATESE (CB)",
-        "quota":  1450,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/campitello/webcam.php"
-    },
-    {
-        "id":  "mc-v13-2e06f943a78e7f26",
-        "luogo": "CAMPOBASSO CASTELLO MONFORTE (CB)",
-        "quota":  790,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/campobasso-castello-monforte/webcam.php"
-    },
-    {
-        "id":  "mc-v13-19f07fcc4284b129",
-        "luogo": "CAMPOCHIARO OASI WWF (CB)",
-        "quota":  750,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/campochiaro/webcam.php"
-    },
-    {
-        "id":  "mc-v13-0b6f9e25efaf375d",
-        "luogo": "CAMPODIPIETRA (CB)",
-        "quota":  520,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/campodipietra2/webcam.php"
-    },
-    {
-        "id":  "mc-v13-a7b8c048e107980f",
-        "luogo": "CAROVILLI IN (IS)",
-        "quota":  860,
-        "fonte":  "vedetta.org",
-        "immagine":  "https://vedetta.org/image-client/carovilli/image.jpg?rand=x0njl"
-    },
-    {
-        "id":  "mc-v13-b1285ea472c55b3c",
-        "luogo": "CASACALENDA (CB)",
-        "quota":  641,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/casacalenda/webcam.php"
-    },
-    {
-        "id":  "mc-v13-f82f7921b363a2d7",
-        "luogo": "CASALCIPRANO (CB)",
-        "quota":  662,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/casalciprano/webcam.php"
-    },
-    {
-        "id":  "mc-v13-84132585f18eb753",
-        "luogo": "CASTEL SAN VINCENZO (IS)",
-        "quota":  749,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/castel-san-vincenzo/webcam.php"
-    },
-    {
-        "id":  "mc-v13-b6a86946c176ba0f",
-        "luogo": "CASTELMAURO (CB)",
-        "quota":  692,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/castelmauro/webcam.php"
-    },
-    {
-        "id":  "mc-v13-fc99c4a8fbe0dfd6",
-        "luogo": "GAMBATESA (CB)",
-        "quota":  468,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/gambatesa/webcam.php"
-    },
-    {
-        "id":  "mc-v13-9982399332e34835",
-        "luogo": "LARINO (CB)",
-        "quota":  341,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/larino/webcam.php"
-    },
-    {
-        "id":  "mc-v13-8ddcca164b9200e8",
-        "luogo": "LIMOSANO (CB)",
-        "quota":  617,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/limosano/webcam.php"
-    },
-    {
-        "id":  "mc-v13-35cef960e71540f6",
-        "luogo": "MACCHIAGODENA (IS)",
-        "quota":  864,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/macchiagodena/webcam.php"
-    },
-    {
-        "id":  "mc-v13-a35d3ed2f5d27043",
-        "luogo": "PALATA (CB)",
-        "quota":  520,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/palata/webcam.php"
-    },
-    {
-        "id":  "mc-v13-2ad4dbcd0d50be53",
-        "luogo": "PESCOPENNATARO (IS)",
-        "quota":  1190,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/pescopennataro-nne.jpg"
-    },
-    {
-        "id":  "mc-v13-06de9c9d68a37105",
-        "luogo": "PROVVIDENTI (CB)",
-        "quota":  585,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/provvidenti/webcam.php"
-    },
-    {
-        "id":  "mc-v13-fee22ae90d9a6e69",
-        "luogo": "RIONERO SANNITICO (IS)",
-        "quota":  1051,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/rionero-sannitico/webcam.php"
-    },
-    {
-        "id":  "mc-v13-ab96c1b978859f46",
-        "luogo": "RIPALIMOSANI (CB)",
-        "quota":  640,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/ripalimosani/webcam.php"
-    },
-    {
-        "id":  "mc-v13-5ea4ea52924c6b25",
-        "luogo": "SAN PIETRO AVELLANA PIAZZA (IS)",
-        "quota":  960,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/san-pietro-avellana-piazza/webcam.php"
-    },
-    {
-        "id":  "mc-v13-e1b25aa0c27690b8",
-        "luogo": "SANTA CROCE DI MAGLIANO (CB)",
-        "quota":  608,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/santa-croce-di-magliano/webcam.php"
-    },
-    {
-        "id":  "mc-v13-99a6573a1dceb0d1",
-        "luogo": "TRIVENTO (CB)",
-        "quota":  599,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/trivento/webcam.php"
-    },
-    {
-        "id":  "mc-v13-69a09a7c5500de1e",
-        "luogo": "VENAFRO (IS)",
-        "quota":  222,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/venafro/webcam.php"
-    },
-    {
-        "id":  "mc-v13-f4d538d2e1413206",
-        "luogo": "VINCHIATURO (CB)",
-        "quota":  620,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/vinchiaturo/webcam.php"
-    },
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
 
     {
         "id":  "ss-v11-01a07f0f-2a18-73e3-a122-61ec373c7413",
@@ -4332,20 +4080,8 @@ export const WEBCAM_V11_PUGLIA = [
         "fonte":  "www.meteotaranto.org",
         "immagine":  "https://www.meteotaranto.org/webcam/webcam.jpg?cb=2025031215"
     },
-    {
-        "id":  "mc-v13-6e75fd400fb3b636",
-        "luogo": "SAN DOMINO ISOLE TREMITI (FG)",
-        "quota":  40,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/live.php?cam=isole-tremiti-san-domino"
-    },
-    {
-        "id":  "mc-v13-9d27a10dbc9fd6bd",
-        "luogo": "ISOLE TREMITI SAN NICOLA (FG)",
-        "quota":  50,
-        "fonte":  "www.meteo2.it",
-        "immagine":  "https://www.meteo2.it/custom/webcam/live.php?cam=isole-tremiti-san-nicola"
-    },
+    
+    
 
 {
         "id":  "mc-v12-a3b90750cb91fef4",

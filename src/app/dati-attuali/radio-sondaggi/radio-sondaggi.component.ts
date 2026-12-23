@@ -1,3 +1,4 @@
+import { scrollToSection } from '../../service/navigation-scroll';
 import { ProfiloAtmosfericoService, RispostaOpenMeteo, LivelloQuota, PRESSIONI_PROFILO, URL_PROFILO, parametriProfilo, trovaOraCorrente, livelliProfilo, statisticheProfilo } from '../../service/profilo-atmosferico.service';
 import { inject as mcZonelessInject, ChangeDetectorRef as McZonelessCdr } from '@angular/core';
 import { inject as mcPeriodicInject, NgZone as McPeriodicZone } from '@angular/core';
@@ -538,10 +539,7 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
     if (typeof document === 'undefined') { return; }
     const sezione = document.getElementById('mc-rs-' + id);
     if (!sezione) { return; }
-    const movimentoRidotto = typeof window !== 'undefined' &&
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    sezione.scrollIntoView({ behavior: movimentoRidotto ? 'auto' : 'smooth', block: 'start' });
+    scrollToSection(sezione);
   }
 
   ngOnInit(): void {
@@ -997,56 +995,94 @@ export class RadioSondaggiComponent implements OnInit, OnDestroy {
     this.risoluzioneTabella = risoluzione;
   }
 
-  private mcV44RowsRef: RispostaProfiloSonda | null | undefined;
-  private mcV44RowsResolution = 0;
-  private mcV44Rows: PuntoProfiloSonda[] = [];
+  // MC_SONDEHUB_V126: selezione unica V124/V125 + Tripla V2.2.
+  private mcTriplaRighe: PuntoProfiloSonda[] = [];
+  private mcTriplaCentrali = new Set<PuntoProfiloSonda>();
+  private mcTriplaLaterali = new Set<PuntoProfiloSonda>();
+  private mcTriplaSnapshot: PuntoProfiloSonda[] | undefined;
+  private mcTriplaProfilo: RispostaProfiloSonda | null | undefined;
+  private mcTriplaRisoluzione = 0;
+  private mcTriplaLength = -1;
+  private mcTriplaLimite = 24;
 
-  get profiloTabella(): PuntoProfiloSonda[] {
-    if (this.mcV44RowsRef !== this.profiloSonda ||
-        this.mcV44RowsResolution !== this.risoluzioneTabella) {
-      this.mcV44RowsRef = this.profiloSonda;
-      this.mcV44RowsResolution = this.risoluzioneTabella;
-      const punti = this.profiloSonda?.profilo || [];
-      this.mcV44Rows = this.risoluzioneTabella === 50 ? punti : punti.filter(p => p.visibile !== false);
+  private preparaTriplaSondeHub(): void {
+    const punti = this.profiloSonda?.profilo || [];
+    if (this.mcTriplaProfilo === this.profiloSonda && this.mcTriplaRisoluzione === this.risoluzioneTabella && this.mcTriplaSnapshot === this.profiloSonda?.profilo && this.mcTriplaLength === punti.length) return;
+    this.mcTriplaProfilo = this.profiloSonda;
+    this.mcTriplaRisoluzione = this.risoluzioneTabella;
+    this.mcTriplaSnapshot = this.profiloSonda?.profilo;
+    this.mcTriplaLength = punti.length;
+    this.mcTriplaCentrali.clear();
+    this.mcTriplaLaterali.clear();
+    // Le righe di riferimento sono osservazioni disponibili, mai punti sintetici.
+    const originali = punti.filter(p => !p.interpolato);
+    const temperaturaValida = (p: PuntoProfiloSonda): boolean => p.temperatura != null && Number.isFinite(p.temperatura);
+    const aggiungiTripla = (indice: number, distanzaMassima: number): void => {
+      if (indice < 0) return;
+      const centrale = originali[indice];
+      this.mcTriplaCentrali.add(centrale);
+      for (const i of [indice - 1, indice + 1]) {
+        const vicino = originali[i];
+        if (vicino && Math.abs(vicino.quota - centrale.quota) <= distanzaMassima) this.mcTriplaLaterali.add(vicino);
+      }
+    };
+    const livelli = this.livelloProfiloPressione;
+    for (const livello of [850, 500]) {
+      const attraversamento = livelli.find(l => l.pressione === livello)?.punto;
+      if (!attraversamento) continue;
+      let indice = -1;
+      let distanza = Infinity;
+      for (let i = 0; i < originali.length; i++) {
+        const p = originali[i];
+        if (!this.pressioneValida(p.pressioneStimata) || !temperaturaValida(p) || Math.abs(p.quota - attraversamento.quota) > 350) continue;
+        const d = Math.abs(p.pressioneStimata - livello);
+        if (d < distanza) { indice = i; distanza = d; }
+      }
+      aggiungiTripla(indice, 600);
     }
-    return this.mcV44Rows;
+    const zero = this.zeroTermicoSondeHub;
+    if (zero !== null) {
+      let indice = -1;
+      let distanza = 60;
+      for (let i = 0; i < originali.length; i++) {
+        const p = originali[i];
+        if (!temperaturaValida(p)) continue;
+        const d = Math.abs(p.quota - zero);
+        if (d <= distanza) { indice = i; distanza = d; }
+      }
+      aggiungiTripla(indice, 300);
+    }
+    // Solo dopo aver selezionato tutti e tre i riferimenti si applica il filtro.
+    this.mcTriplaRighe = punti.filter(p => this.risoluzioneTabella === 50 || p.visibile !== false || this.mcTriplaCentrali.has(p) || this.mcTriplaLaterali.has(p));
+    this.mcTriplaLimite = this.risoluzioneTabella === 50 ? 120 : 24;
+    this.mcTriplaRighe.forEach((p, i) => {
+      if (this.mcTriplaCentrali.has(p) || this.mcTriplaLaterali.has(p)) this.mcTriplaLimite = Math.max(this.mcTriplaLimite, i + 1);
+    });
   }
 
-  private righeRifProfilo: RispostaProfiloSonda | null = null;
-  private righeRifRisoluzione: number = 0;
-  private righeRifSelezionate = new Set<PuntoProfiloSonda>();
+  get profiloTabella(): PuntoProfiloSonda[] {
+    this.preparaTriplaSondeHub();
+    return this.mcTriplaRighe;
+  }
+
+  get limiteTabellaSondeHub(): number {
+    this.preparaTriplaSondeHub();
+    return this.mcTriplaLimite;
+  }
 
   evidenziaRigaProfilo(punto: PuntoProfiloSonda): boolean {
-    if (this.righeRifProfilo !== this.profiloSonda || this.righeRifRisoluzione !== this.risoluzioneTabella) {
-      this.righeRifProfilo = this.profiloSonda;
-      this.righeRifRisoluzione = this.risoluzioneTabella;
-      this.righeRifSelezionate.clear();
-      const righe = this.profiloTabella;
-      const livelli = this.livelloProfiloPressione;
-      for (const livello of [850, 500]) {
-        const attraversamento = livelli.find(l => l.pressione === livello)?.punto;
-        if (!attraversamento) continue;
-        let migliore: PuntoProfiloSonda | null = null;
-        let distanza = Infinity;
-        for (const r of righe) {
-          if (!this.pressioneValida(r.pressioneStimata) || Math.abs(r.quota - attraversamento.quota) > (this.risoluzioneTabella === 50 ? 100 : 350)) continue;
-          const d = Math.abs(r.pressioneStimata - livello);
-          if (d < distanza) { migliore = r; distanza = d; }
-        }
-        if (migliore) this.righeRifSelezionate.add(migliore);
-      }
-      const zero = this.zeroTermicoSondeHub;
-      if (zero !== null) {
-        let migliore: PuntoProfiloSonda | null = null;
-        let distanza = this.risoluzioneTabella === 50 ? 60 : 300;
-        for (const r of righe) {
-          const d = Math.abs(r.quota - zero);
-          if (d <= distanza) { migliore = r; distanza = d; }
-        }
-        if (migliore) this.righeRifSelezionate.add(migliore);
-      }
-    }
-    return this.righeRifSelezionate.has(punto);
+    this.preparaTriplaSondeHub();
+    return this.mcTriplaCentrali.has(punto) || this.mcTriplaLaterali.has(punto);
+  }
+
+  evidenziaCentraleSondeHub(punto: PuntoProfiloSonda): boolean {
+    this.preparaTriplaSondeHub();
+    return this.mcTriplaCentrali.has(punto);
+  }
+
+  evidenziaLateraleSondeHub(punto: PuntoProfiloSonda): boolean {
+    this.preparaTriplaSondeHub();
+    return !this.mcTriplaCentrali.has(punto) && this.mcTriplaLaterali.has(punto);
   }
 
   get livelloProfiloPressione(): Array<{ pressione: number; punto: PuntoProfiloSonda | null }> {

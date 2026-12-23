@@ -74,11 +74,16 @@ td {
 
 .bg_clouds {
   background: url(../img/bg_clouds.webp) no-repeat center center fixed;
-  -webkit-background-size: cover;
-  -moz-background-size: cover;
-  -o-background-size: cover;
+  
+  
+  
   background-size: cover;
-  min-width: 1110px;
+  min-width: 0;
+}
+
+/* V747: preserve legacy desktop minimum only in desktop layout. */
+@media (min-width: 1001px) and (orientation: landscape), (min-width: 1026px) {
+  .bg_clouds { min-width: 1110px; }
 }
 
 .main {
@@ -292,7 +297,7 @@ h4 {
 }
 
 .content {
-  border-radius: 100px;
+  
   border-radius: 50px;
   border: 14px;
   border-style: solid;
@@ -1608,26 +1613,7 @@ and (orientation: portrait) {
 
 
 /* Titolo principale: cornice HUD, senza aggiungere testo. */
-html body .header-macro-section {
-  box-sizing: border-box;
-  width: 96%;
-  max-width: 1440px;
-  margin: 20px auto 24px;
-  padding: 14px 20px 17px;
-  text-align: center !important;
-  font-size: var(--mc-nav-title-size) !important;
-  font-weight: 800 !important;
-  font-style: normal !important;
-  line-height: 1.3 !important;
-  color: #f0fbff !important;
-  background: linear-gradient(90deg, transparent, #9ce4ff, transparent) center bottom 5px / 42% 2px no-repeat,
-  linear-gradient(145deg, #14283d, #294960 50%, #14283d) !important;
-  border: 1px solid var(--mc-nav-line) !important;
-  border-radius: 9px;
-  box-shadow: inset 0 1px 0 #9ce4ff35, 0 4px 12px #10283e30 !important;
-  text-shadow: 0 1px 5px #071725 !important;
-  overflow-wrap: anywhere;
-}
+
 
 /* Titoli secondari: gerarchia più leggera rispetto alla testata. */
 
@@ -1686,7 +1672,7 @@ html body .mc-navigation-panel mat-tab-group > .mat-mdc-tab-header {
   min-height: 0;
   box-sizing: border-box;
   margin: 0 auto !important;
-  padding: var(--mc-w-nav-padding);
+  
   background: var(--mc-w-nav-bg) !important;
   border: 1px solid var(--mc-w-nav-border) !important;
   border-radius: 0 0 12px 12px !important;

@@ -1,3 +1,5 @@
+import { SeoGuideComponent } from './shared/seo-guide/seo-guide.component';
+import { RelatedPagesComponent } from './shared/related-pages/related-pages.component';
 import {
     BrowserModule,
     provideClientHydration,
@@ -22,7 +24,6 @@ import {ServiceWorkerModule} from '@angular/service-worker';
 import {environment} from '../environments/environment';
 import {CommonModule} from '@angular/common';
 import {AdsenseModule} from 'ng2-adsense';
-import {MainPipe} from './utils/pipe/main-pipe.module';
 import {StickerEcowittLazyComponent} from './shared/sticker-ecowitt/sticker-ecowitt-lazy.component';
 import {MeteoUiModule} from './shared/meteo-ui/meteo-ui.module';
 
@@ -38,17 +39,17 @@ import {MeteoUiModule} from './shared/meteo-ui/meteo-ui.module';
         FbLikeComponent
     ],
     exports: [PublicitaComponent],
-    bootstrap: [AppComponent], imports: [CommonModule,
+    bootstrap: [AppComponent], imports: [SeoGuideComponent, RelatedPagesComponent, CommonModule,
         AppRoutingModule,
         BrowserModule,
-        MainPipe,
         AdsenseModule.forRoot({
             adClient: 'ca-pub-6215193089819382'
         }),
         // GA4 rimane in src/index.html. Le integrazioni UA sono rimosse.
         ServiceWorkerModule.register('ngsw-worker.js', {
             enabled: environment.production,
-            registrationStrategy: 'registerWhenStable:30000'
+            // MC V748: avoid first-install precache competing with initial rendering.
+            registrationStrategy: 'registerWithDelay:12000'
         }),
         
         MeteoUiModule], providers: [

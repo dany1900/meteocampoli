@@ -4,35 +4,23 @@
   <div class="mc-article-grid">
     <articoli [titleArticle]="'Inquinamento dell\'aria e rimedi naturali'"
               [descArticle]="'L\'inquinamento dell\'aria sulle aree notoriamente più soggette sta acquisendo sempre maggior importanza...'"
-              [srcImage]="'../../assets/img/articolo-inquinamento.png'" [routerArticle]="'meteo/inquinamento-rimedi'">
+              [srcImage]="'../../assets/img/articolo-inquinamento.png'" [routerArticle]="'/info/articoli/meteo/inquinamento-rimedi'">
     </articoli>
     <articoli [titleArticle]="'Rosa dei venti'"
               [descArticle]="'La rosa dei venti è un diagramma che rappresenta la provenienza dei venti...'"
-              [srcImage]="'../../assets/img/rosa-venti.png'" [routerArticle]="'meteo/rosa-venti'">
+              [srcImage]="'../../assets/img/rosa-venti.png'" [routerArticle]="'/info/articoli/meteo/rosa-venti'">
     </articoli>
-    <article class="mc-article-card mc-article-pending">
-      <h3 class="mc-article-title">Atmosfera</h3>
-      <img loading="lazy" decoding="async" src="./assets/img/articolo-atmosfera.png" alt="Atmosfera" width="274" height="200">
-      <div class="mc-article-content">
-        <span class="mc-article-status">In preparazione</span>
-        <a class="mc-article-pending-link" routerLink="meteo/atmosfera">Disponibile a breve…</a>
-      </div>
-    </article>
-    <article class="mc-article-card mc-article-pending">
-      <h3 class="mc-article-title">Stratwarming</h3>
-      <img loading="lazy" decoding="async" src="./assets/img/articolo-stratwarming.png" alt="Stratwarming" width="274" height="200">
-      <div class="mc-article-content">
-        <span class="mc-article-status">In preparazione</span>
-        <a class="mc-article-pending-link" routerLink="meteo/stratwarming">Disponibile a breve…</a>
-      </div>
-    </article>
-    <article class="mc-article-card mc-article-pending">
-      <h3 class="mc-article-title">Vortice Polare</h3>
-      <img loading="lazy" decoding="async" src="./assets/img/articolo-vortice-polare.png" alt="Vortice Polare" width="274" height="200">
-      <div class="mc-article-content">
-        <span class="mc-article-status">In preparazione</span>
-        <a class="mc-article-pending-link" routerLink="meteo/vortice-polare">Disponibile a breve…</a>
-      </div>
-    </article>
+    <articoli [titleArticle]="'Atmosfera terrestre'"
+              [descArticle]="'Gli strati atmosferici, la pressione e le osservazioni in quota.'"
+              [srcImage]="'/assets/img/articolo-atmosfera.png'" [routerArticle]="'/info/articoli/meteo/atmosfera'">
+    </articoli>
+    <articoli [titleArticle]="'Stratwarming'"
+              [descArticle]="'Il riscaldamento stratosferico e i possibili effetti sulla circolazione invernale.'"
+              [srcImage]="'/assets/img/articolo-stratwarming.png'" [routerArticle]="'/info/articoli/meteo/stratwarming'">
+    </articoli>
+    <articoli [titleArticle]="'Vortice polare'"
+              [descArticle]="'Il vortice stratosferico, la corrente a getto e gli indici AO e NAO.'"
+              [srcImage]="'/assets/img/articolo-vortice-polare.png'" [routerArticle]="'/info/articoli/meteo/vortice-polare'">
+    </articoli>
   </div>
 </section>

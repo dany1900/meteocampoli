@@ -1851,3 +1851,19 @@ html body .mc-stazioni-live .mc-network-diagnostics-body p { font-size: var(--mc
   .mc-stazioni-live .mc-network-diagnostics { --mc-diag-title: 19px; --mc-diag-text: 17px; --mc-diag-icon: 22px; }
   .mc-stazioni-live .mc-network-diagnostics-summary { gap: 8px; padding: 12px 10px; }
 }
+
+
+/* MC V840 - narrow portrait phones; native viewport retained. */
+@media (max-width:480px) and (orientation:portrait) {
+  html body .mc-stazioni-live .mc-summary-tag strong {font-size:12px!important;}
+  html body .mc-stazioni-live .mc-summary-tag {font-size:12px!important;}
+}
+@media (max-width:350px) and (orientation:portrait) {
+  html body .mc-stazioni-live .mc-sticker-grid.msl-grid-compact {grid-template-columns:minmax(0,1fr)!important;}
+}
+
+
+/* MC V842 - responsive balance and native viewport. */
+@media (max-width:480px) and (orientation:portrait) {
+ html body .mc-stazioni-live .mc-summary-tag strong,html body .mc-stazioni-live .mc-summary-tag {font-size:14px!important;}
+}
