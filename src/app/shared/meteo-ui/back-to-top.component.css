@@ -90,3 +90,10 @@
   :host .mc-back-top svg {width:23px!important;height:23px!important;}
   :host .mc-back-top span {font-size:12px!important;}
 }
+
+/* V859.19 */
+@media (max-width:600px) {
+:host .mc-back-top{width:34px!important;height:36px!important;min-width:34px!important;min-height:36px!important;padding:2px!important;right:4px!important;border-radius:8px!important;}
+:host .mc-back-top svg{width:17px!important;height:17px!important;}
+:host .mc-back-top span{font-size:9px!important;}
+}

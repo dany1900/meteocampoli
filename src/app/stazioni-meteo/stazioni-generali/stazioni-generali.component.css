@@ -1,0 +1,13 @@
+
+
+/* MC V859.13 - compact station archive controls only */
+@media (max-width:600px) {
+ :host .mc-network-diagnostics {margin:6px 0!important;}
+ :host .mc-network-diagnostics .mc-network-diagnostics-summary {padding:7px!important;gap:5px!important;}
+ :host .mc-network-diagnostics .mc-network-diagnostics-heading strong {font-size:clamp(11px,3.3vw,15px)!important;line-height:1.2!important;}
+ :host .mc-network-diagnostics .mc-network-diagnostics-heading span {font-size:12px!important;line-height:1.3!important;}
+ :host .mc-network-diagnostics .mc-network-diagnostics-body {font-size:12px!important;}
+ :host section[aria-label="Fonti dei dati meteorologici"] {margin:8px 0!important;padding:7px!important;}
+ :host section[aria-label="Fonti dei dati meteorologici"] h3 {margin-bottom:5px!important;}
+ :host section[aria-label="Fonti dei dati meteorologici"] a {padding:5px 2px!important;gap:3px!important;}
+}

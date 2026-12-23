@@ -102,3 +102,22 @@
   .mc-climate-hud { --ci-title: 26px; --ci-subtitle: 22px; --ci-card-title: 23px; --ci-text: 19px; --ci-source: 15px; }
   .mc-ci-pair { grid-template-columns: 1fr; }
 }
+
+/* MC V859.20 mobile */
+@media(max-width:600px){
+:host .mc-climate-hud {--ci-title:15px;--ci-subtitle:clamp(11px,3.2vw,15px);--ci-card-title:clamp(13px,3.8vw,16px);--ci-text:13px;--ci-source:11px;width:100%;padding:2px!important;margin:5px auto;box-shadow:none;}
+:host .mc-climate-hud .mc-ci-header .header-macro-section {padding:7px 3px!important;margin-bottom:5px;}
+:host .mc-climate-hud .mc-ci-card {padding:2px;margin-bottom:6px;}
+:host .mc-climate-hud .mc-ci-card-head {padding:5px;gap:5px;margin-bottom:3px;}
+:host .mc-climate-hud .mc-ci-code {padding:3px 5px;font-size:13px;}
+:host .mc-climate-hud .mc-ci-description {padding:7px!important;line-height:1.45!important;overflow-wrap:break-word;word-break:normal;}
+:host .mc-climate-hud .mc-ci-info {padding:5px 8px;}
+:host .mc-climate-hud .mc-ci-figure {margin:4px 0;}
+}
+
+/* V859.21 mobile: recover chart width */
+@media(max-width:600px){
+:host .mc-climate-hud {padding:0!important;border:0!important;}
+:host .mc-climate-hud .mc-ci-card {padding:1px!important;box-shadow:none!important;}
+:host .mc-climate-hud .mc-ci-figure {margin:3px 0!important;}
+}

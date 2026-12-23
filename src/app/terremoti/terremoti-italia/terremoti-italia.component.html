@@ -272,6 +272,10 @@
 
       <div class="eq-table-wrapper">
 
+        <div class="eq-magnitude-legend" aria-label="Scala cromatica della magnitudo">
+          <span>Magnitudo</span>
+          <span style="--eq-magnitude-color:#536579">&lt;2</span><span style="--eq-magnitude-color:#21658c">2</span><span style="--eq-magnitude-color:#238063">3</span><span style="--eq-magnitude-color:#b8a12c">4</span><span style="--eq-magnitude-color:#bd6b24">5</span><span style="--eq-magnitude-color:#ae3038">6</span><span style="--eq-magnitude-color:#9b286c">7</span><span style="--eq-magnitude-color:#642d9e">8+</span>
+        </div>
         <table
           mat-table
           [dataSource]="dataSource"
@@ -396,7 +400,7 @@
               mat-cell
               *matCellDef="let element">
 
-              <span class="eq-magnitude-badge">
+              <span class="eq-magnitude-badge" [style.--eq-magnitude-color]="magnitudeColor(element.magnitudo)">
                 {{ element.magnitudo }}
               </span>
 

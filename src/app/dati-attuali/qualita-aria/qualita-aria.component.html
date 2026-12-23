@@ -133,6 +133,19 @@
           </span>
         </div>
 
+
+        <div class="qa17-scale" aria-label="Fasce indice europeo AQI">
+          <div class="qa17-bands" aria-hidden="true">
+            <span style="background:#00b89c" [class.qa17-active]="principale.aqi !== null && principale.aqi <= 20"></span>
+            <span style="background:#3498db" [class.qa17-active]="principale.aqi !== null && principale.aqi > 20 && principale.aqi <= 40"></span>
+            <span style="background:#d89914" [class.qa17-active]="principale.aqi !== null && principale.aqi > 40 && principale.aqi <= 60"></span>
+            <span style="background:#ee793e" [class.qa17-active]="principale.aqi !== null && principale.aqi > 60 && principale.aqi <= 80"></span>
+            <span style="background:#d9534f" [class.qa17-active]="principale.aqi !== null && principale.aqi > 80 && principale.aqi <= 100"></span>
+            <span style="background:#963ca9" [class.qa17-active]="principale.aqi !== null && principale.aqi > 100"></span>
+          </div>
+          <div class="qa17-labels"><span>Buona</span><span>Estremamente scarsa</span></div>
+        </div>
+
         <div class="qa-pm-values">
 
           <div>

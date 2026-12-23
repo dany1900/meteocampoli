@@ -16,24 +16,24 @@
               <td class="effemeridi-giorno-body" mat-cell *matCellDef="let element">{{ element.giorno }}</td>
             </ng-container>
             <ng-container matColumnDef="durataGiorno">
-              <th class="effemeridi-durata-header" mat-header-cell *matHeaderCellDef mat-sort-header>Durata giorno</th>
+              <th class="effemeridi-durata-header" mat-header-cell *matHeaderCellDef mat-sort-header>Durata</th>
               <td class="effemeridi-durata-body" mat-cell *matCellDef="let element">{{ element.dayLength }}</td>
             </ng-container>
             <ng-container matColumnDef="alba">
               <th class="effemeridi-alba-header" mat-header-cell *matHeaderCellDef mat-sort-header>☀ Alba</th>
-              <td class="effemeridi-alba-body" mat-cell *matCellDef="let element">{{ element.sunrise }}</td>
+              <td class="effemeridi-alba-body" mat-cell *matCellDef="let element">{{ formatSolarTime(element.sunrise) }}</td>
             </ng-container>
             <ng-container matColumnDef="tramonto">
               <th class="effemeridi-tramonto-header" mat-header-cell *matHeaderCellDef mat-sort-header>Tramonto</th>
-              <td class="effemeridi-tramonto-body" mat-cell *matCellDef="let element">{{ element.sunset }}</td>
+              <td class="effemeridi-tramonto-body" mat-cell *matCellDef="let element">{{ formatSolarTime(element.sunset) }}</td>
             </ng-container>
             <ng-container matColumnDef="inizioCrepuscolo">
-              <th class="effemeridi-inizio-crepuscolo-header" mat-header-cell *matHeaderCellDef mat-sort-header>Inizio crepuscolo</th>
-              <td class="effemeridi-inizio-crepuscolo-body" mat-cell *matCellDef="let element">{{ element.civilTwilightBegin }}</td>
+              <th class="effemeridi-inizio-crepuscolo-header" mat-header-cell *matHeaderCellDef mat-sort-header>Inizio crep.</th>
+              <td class="effemeridi-inizio-crepuscolo-body" mat-cell *matCellDef="let element">{{ formatSolarTime(element.civilTwilightBegin) }}</td>
             </ng-container>
             <ng-container matColumnDef="fineCrepuscolo">
-              <th class="effemeridi-fine-crepuscolo-header" mat-header-cell *matHeaderCellDef mat-sort-header>Fine crepuscolo</th>
-              <td class="effemeridi-fine-crepuscolo-body" mat-cell *matCellDef="let element">{{ element.civilTwilightEnd }}</td>
+              <th class="effemeridi-fine-crepuscolo-header" mat-header-cell *matHeaderCellDef mat-sort-header>Fine crep.</th>
+              <td class="effemeridi-fine-crepuscolo-body" mat-cell *matCellDef="let element">{{ formatSolarTime(element.civilTwilightEnd) }}</td>
             </ng-container>
             <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
             <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>

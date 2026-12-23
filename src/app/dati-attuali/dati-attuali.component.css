@@ -12,3 +12,8 @@ iframe {
   width: calc(100% + 17px) !important;
   max-width: none !important;
 }
+
+/* V858.11: keep external frame within the station panel */
+:host .mc-station-frame {width:100%;min-width:0;box-sizing:border-box;}
+:host .mc-station-frame iframe {width:100%!important;max-width:100%!important;min-width:0!important;border:0;}
+

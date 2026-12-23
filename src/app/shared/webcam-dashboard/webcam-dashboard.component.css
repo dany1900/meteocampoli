@@ -3045,3 +3045,62 @@ screen and (max-width: 700px) {
 
 :host .mc851-date-short {display:none;}
 @media (max-width:767px) { :host .mc851-date-full {display:none;} :host .mc851-date-short {display:inline;} }
+
+/* MC V859.10 - shared webcam archive controls, smartphones only */
+@media (max-width:600px) {
+ :host .wc-shell.wc-with-province {padding:6px!important;}
+ :host .wc-shell .wc-header {gap:4px!important;}
+ :host .wc-shell .wc-top-row {display:flex!important;flex-wrap:wrap!important;gap:3px!important;align-items:center!important;}
+ :host .wc-shell .wc-top-row .wc-kicker {flex:1 1 100%!important;font-size:clamp(8px,2.65vw,13px)!important;letter-spacing:0!important;white-space:nowrap!important;line-height:1.2!important;}
+ :host .wc-shell .wc-top-row .wc-refresh.wc-refresh-top {margin-left:auto!important;min-height:32px!important;height:32px!important;font-size:11px!important;padding:3px 6px!important;}
+ :host .wc-shell .wc-heading-row h2 {font-size:clamp(18px,5.3vw,25px)!important;line-height:1.15!important;}
+ :host .wc-shell .wc-stats {gap:3px!important;}
+ :host .wc-shell .wc-stats > div {padding:4px 5px!important;gap:2px!important;min-height:0!important;}
+ :host .wc-shell .wc-stats small {font-size:clamp(8px,2.5vw,12px)!important;min-height:0!important;white-space:nowrap!important;}
+ :host .wc-shell .wc-stats strong {font-size:clamp(19px,5.8vw,27px)!important;line-height:1.1!important;}
+ :host .wc-shell.wc-with-province .wc-controls {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;padding:5px!important;margin:6px 0!important;}
+ :host .wc-shell.wc-with-province .wc-controls > .wc-control-mode {grid-column:auto!important;min-width:0!important;}
+ :host .wc-shell .wc-controls > .wc-control-mode > span, :host .wc-shell .wc-controls > .wc-control > span {font-size:clamp(10px,3vw,14px)!important;font-weight:650!important;line-height:1.2!important;letter-spacing:0!important;}
+ :host .wc-shell.wc-with-province .wc-controls > .wc-control-mode .wc-segments button {font-size:clamp(8px,2.5vw,13px)!important;min-height:34px!important;height:34px!important;padding:2px!important;white-space:nowrap!important;letter-spacing:0!important;}
+ :host .wc-shell .wc-controls :is(input:not([type=checkbox]),select) {height:36px!important;min-height:36px!important;font-size:12px!important;padding:4px!important;min-width:0!important;width:100%!important;}
+ :host .wc-shell .wc-check {font-size:11px!important;line-height:1.2!important;gap:4px!important;}
+ :host .wc-shell .wc-layout-alert {background:#153b52!important;color:#bce5f8!important;border:1px solid #527d94!important;box-shadow:none!important;font-size:11px!important;margin:5px 0!important;padding:5px 6px!important;white-space:normal!important;overflow:visible!important;gap:4px!important;}
+ :host .wc-shell .wc-layout-alert span {white-space:normal!important;min-width:0!important;}
+ :host .wc-shell .wc-layout-alert .wc-layout-alert-icon {width:14px!important;height:14px!important;min-width:14px!important;max-width:14px!important;flex:0 0 14px!important;}
+}
+
+/* MC V859.11 - compact independent mode panels and header */
+@media (max-width:600px) {
+ :host .wc-shell .wc-header {display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:5px!important;}
+ :host .wc-shell .wc-top-row {display:contents!important;}
+ :host .wc-shell .wc-top-row .wc-kicker {grid-column:1/-1;grid-row:1;}
+ :host .wc-shell .wc-heading-row {grid-column:1;grid-row:2;min-width:0!important;}
+ :host .wc-shell .wc-heading-row h2 {font-size:clamp(15px,4.8vw,23px)!important;overflow-wrap:normal!important;}
+ :host .wc-shell .wc-top-row .wc-refresh.wc-refresh-top {grid-column:2;grid-row:2;align-self:center!important;min-height:32px!important;height:32px!important;padding:3px 6px!important;gap:4px!important;}
+ :host .wc-shell .wc-refresh-icon {width:19px!important;height:19px!important;min-width:19px!important;flex:0 0 19px!important;}
+ :host .wc-shell .wc-refresh-icon svg {width:14px!important;height:14px!important;}
+ :host .wc-shell .wc-stats {grid-column:1/-1;grid-row:3;}
+ :host .wc-shell.wc-with-province .wc-controls {align-items:start!important;grid-auto-rows:auto!important;row-gap:6px!important;}
+ :host .wc-shell.wc-with-province .wc-controls > .wc-control-mode {align-self:stretch!important;min-height:0!important;margin:0!important;padding:4px 3px!important;gap:4px!important;border:1px solid #639bb6!important;border-radius:8px!important;background:linear-gradient(155deg,#204d65,#102d43)!important;box-shadow:inset 0 1px 0 #b5efff24!important;}
+ :host .wc-shell.wc-with-province .wc-controls > .wc-control-mode > span {font-size:clamp(10px,3vw,14px)!important;font-weight:800!important;text-transform:uppercase;white-space:nowrap;color:#c5efff!important;}
+ :host .wc-shell.wc-with-province .wc-controls > .wc-control-mode .wc-segments {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:2px!important;min-height:0!important;}
+ :host .wc-shell.wc-with-province .wc-controls > .wc-control-mode .wc-segments button {min-width:0!important;font-size:clamp(8px,2.55vw,13px)!important;padding:1px!important;height:36px!important;min-height:36px!important;line-height:1.1!important;}
+ :host .wc-shell.wc-with-province .wc-controls > .wc-control-mode .wc-segments button.active {background:linear-gradient(155deg,#286d88,#17485f)!important;border-color:#85eaff!important;box-shadow:inset 0 -3px 0 #79eaff!important;color:#fff!important;}
+ :host .wc-shell .wc-controls > .wc-control {min-height:0!important;margin:0!important;}
+ :host .wc-shell .wc-check {align-self:end!important;min-height:36px!important;}
+ :host .wc-shell .wc-layout-alert {font-size:clamp(9px,2.65vw,12px)!important;padding:4px 5px!important;}
+ :host .wc-shell .mc-pagebar .mc-pagebar-count, :host .wc-shell .mc-pagebar .mc-pagebar-density {border:0!important;background:none!important;box-shadow:none!important;min-height:30px!important;padding:2px!important;gap:3px!important;flex-wrap:nowrap!important;}
+ :host .wc-shell .mc-pagebar .mc-pagebar-density-label {font-size:clamp(8px,2.3vw,11px)!important;}
+ :host .wc-shell .mc-pagebar .mc-pagebar-track {gap:3px!important;padding:3px!important;}
+ :host .wc-network-notice {padding:5px 7px!important;margin-bottom:5px!important;}
+ :host .wc-network-notice-text {font-size:clamp(10px,2.9vw,14px)!important;}
+}
+
+/* MC V859.12 */
+@media (max-width:600px) {
+ :host .wc-shell .wc-layout-alert {background:#fff2cf!important;color:#79531b!important;border:1px solid #d5ad5c!important;box-shadow:none!important;font-size:clamp(8px,2.55vw,12px)!important;line-height:1.2!important;padding:5px 4px!important;white-space:nowrap!important;gap:3px!important;}
+ :host .wc-shell .wc-layout-alert span {white-space:nowrap!important;color:inherit!important;letter-spacing:0!important;}
+ :host .wc-shell .wc-layout-alert strong {color:inherit!important;}
+ :host .wc-shell .wc-layout-alert .wc-layout-alert-icon {color:#94651c!important;flex:0 0 12px!important;width:12px!important;min-width:12px!important;}
+ :host .wc-shell.wc-with-province .wc-controls > .wc-control-mode .wc-segments button {font-size:clamp(8px,2.65vw,13px)!important;letter-spacing:-.15px!important;}
+}

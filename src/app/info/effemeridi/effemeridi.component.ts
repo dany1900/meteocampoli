@@ -57,6 +57,13 @@ export class EffemeridiComponent implements OnInit, AfterViewInit {
   ngAfterViewInit() {
   }
 
+  formatSolarTime(value: string): string {
+    const m = /^(\d{1,2}):(\d{2}):(\d{2})\s*(AM|PM)$/i.exec(value || '');
+    if (!m) return value;
+    const hour = Number(m[1]) % 12 + (m[4].toUpperCase() === 'PM' ? 12 : 0);
+    return String(hour).padStart(2, '0') + ':' + m[2] + ':' + m[3];
+  }
+
   tabellaEffemeridi() {
     const url = 'https://api.sunrise-sunset.org/json?lat=41.4412&lng=-13.41422';
     const headers = new HttpHeaders();

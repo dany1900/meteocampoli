@@ -1,6 +1,6 @@
 <section class="mc-navigation-panel mc-info-dashboard">
   <h1 class="header-macro-section" data-navigation-label="METEO CAMPOLI / INFORMAZIONI">
-    {{ utility.titleMatTab }}
+    {{ id === 1 ? 'Curiosità' : id === 2 ? 'Effemeridi – Alba e Tramonto' : id === 3 ? 'Contattaci' : (utility.titleMatTab.includes('Giardinaggio') ? 'Articoli e Giardinaggio' : 'Articoli e Meteorologia') }}
   </h1>
   <mat-tab-group animationDuration="0ms" class="mc-navigation-tabs mc-info-tabs"
                  [selectedIndex]="id" (selectedIndexChange)="tabSelectionChanged($event)">

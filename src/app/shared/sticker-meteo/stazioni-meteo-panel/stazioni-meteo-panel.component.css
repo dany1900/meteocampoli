@@ -304,3 +304,40 @@
 
 :host .mc851-date-short {display:none;}
 @media (max-width:767px) { :host .mc851-date-full {display:none;} :host .mc851-date-short {display:inline;} }
+
+/* MC V859.12 - shared compact station archive */
+@media (max-width:600px) {
+ :host .msp-network-update {padding:5px 7px!important;margin-bottom:5px!important;}
+ :host .msp-network-update-description {font-size:clamp(10px,2.9vw,14px)!important;}
+ :host .mc-filtri.msp-v849-filters {gap:5px!important;padding:6px!important;margin-bottom:0!important;}
+ :host .mc-filtri.msp-v849-filters > label, :host .mc-filtri.mc-filtri-misure label {font-size:clamp(11px,3.2vw,14px)!important;gap:3px!important;line-height:1.2!important;}
+ :host .mc-filtri.msp-v849-filters > label > :is(select,input[type=search]), :host .mc-filtri.mc-filtri-misure select {height:36px!important;min-height:36px!important;font-size:clamp(11px,3.4vw,14px)!important;padding:4px 5px!important;}
+ :host .mc-filtri.msp-v849-filters > label.mc-check {min-height:36px!important;padding:3px 5px!important;}
+ :host .mc-filtri.mc-filtri-misure {padding:5px 6px!important;margin:0 0 6px!important;}
+ :host .msp-summary-v63 {padding:6px!important;margin-top:6px!important;gap:5px!important;}
+ :host .msp-summary-v63 .msp-summary-toolbar {margin:0 0 5px!important;gap:4px!important;}
+ :host .msp-summary-v63 .msp-summary-toolbar button.msp-summary-action {font-size:12px!important;min-height:34px!important;padding:3px 6px!important;}
+ :host .msp-summary-v63 .msp-action-icon {width:18px!important;height:18px!important;}
+ :host .msp-summary-v63 .mc-summary-main {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:5px!important;padding-bottom:5px!important;}
+ :host .msp-summary-v63 .msp-count-block {grid-column:1!important;display:grid!important;grid-template-columns:auto 1fr auto!important;align-items:center!important;gap:3px 6px!important;text-align:left!important;}
+ :host .msp-summary-v63 .msp-count-block .mc-summary-eyebrow {grid-column:1/-1!important;font-size:11px!important;}
+ :host .msp-summary-v63 .msp-count-block .mc-summary-number {grid-column:1!important;font-size:26px!important;line-height:1!important;}
+ :host .msp-summary-v63 .msp-count-block .mc-summary-label {grid-column:2!important;font-size:12px!important;}
+ :host .msp-summary-v63 .msp-count-block .mc-summary-subtitle {grid-column:3!important;font-size:11px!important;margin:0!important;}
+ :host .msp-summary-v63 .mc-summary-main .msp-network-chips {grid-column:1!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:3px!important;--msp-chip-height:26px;}
+ :host .msp-summary-v63 .mc-summary-main .msp-network-chips .msp-network-chip {height:26px!important;min-height:26px!important;padding:3px 4px!important;}
+ :host .msp-summary-v63 .mc-summary-main .msp-network-chips :is(.msp-chip-name,.msp-chip-count) {font-size:clamp(9px,2.8vw,12px)!important;}
+ :host .msp-summary-v63 .mc-summary-tags .mc-summary-tag {font-size:11px!important;padding:3px 4px!important;}
+}
+
+
+/* MC V859.13 - compact station archive controls only */
+@media (max-width:600px) {
+ :host .msp-summary-v63 .mc-summary-tags {gap:3px!important;}
+ :host .msp-summary-v63 .mc-summary-tags .mc-summary-tag {font-size:10px!important;padding:3px!important;line-height:1.2!important;}
+ :host .msp-summary-v63 .mc-summary-tags .mc-summary-tag strong {font-size:inherit!important;}
+ :host .msp-summary-v63 .mc-summary-info {padding:4px!important;margin:0!important;}
+ :host .mc-filtri.mc-filtri-misure {padding:3px 6px!important;gap:3px!important;}
+ :host .mc-filtri.msp-v849-filters > label > select {font-size:clamp(10px,3.1vw,13px)!important;}
+ :host .mc-filtri.msp-v849-filters > label.mc-check {min-height:34px!important;}
+}

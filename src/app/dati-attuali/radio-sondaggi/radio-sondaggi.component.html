@@ -719,17 +719,17 @@
 
   <div class="rs-table-container">
 
-    <table class="rs-table">
+    <table class="rs-table mc-v85919-table">
 
       <thead>
         <tr>
-          <th>Pressione</th>
-          <th>Quota</th>
-          <th>Temperatura</th>
-          <th>Rugiada</th>
-          <th>Umidità</th>
-          <th>Vento</th>
-          <th>Direzione</th>
+          <th><span class="mc-rs-desktop-label">Pressione</span><span class="mc-rs-mobile-label">Press.<small class="mc-rs-unit">hPa</small></span></th>
+          <th><span class="mc-rs-desktop-label">Quota</span><span class="mc-rs-mobile-label">Quota<small class="mc-rs-unit">m</small></span></th>
+          <th><span class="mc-rs-desktop-label">Temperatura</span><span class="mc-rs-mobile-label">Temp.<small class="mc-rs-unit">°C</small></span></th>
+          <th><span class="mc-rs-desktop-label">Rugiada</span><span class="mc-rs-mobile-label">Rug.<small class="mc-rs-unit">°C</small></span></th>
+          <th><span class="mc-rs-desktop-label">Umidità</span><span class="mc-rs-mobile-label">UR<small class="mc-rs-unit">%</small></span></th>
+          <th><span class="mc-rs-desktop-label">Vento</span><span class="mc-rs-mobile-label">Vento<small class="mc-rs-unit">km/h</small></span></th>
+          <th><span class="mc-rs-desktop-label">Direzione</span><span class="mc-rs-mobile-label">Dir.<small class="mc-rs-unit">°</small></span></th>
         </tr>
       </thead>
 
@@ -744,11 +744,11 @@
             ">
             <td>
               <strong>
-                {{ livello.pressione }} hPa
+                {{ livello.pressione }}<span class="mc-rs-unit-value"> hPa</span>
               </strong>
             </td>
             <td>
-              {{ formattaQuota(livello.quota) }}
+              {{ formattaQuota(livello.quota).replace(' m', '') }}<span class="mc-rs-unit-value">{{ formattaQuota(livello.quota) === 'N/D' ? '' : ' m' }}</span>
             </td>
             <td>
               <strong
@@ -761,28 +761,38 @@
                 ">
                 {{ formattaTemperatura(
                 livello.temperatura
-                ) }}
+                ).replace(' °C', '') }}<span class="mc-rs-unit-value">{{ formattaTemperatura(
+                livello.temperatura
+                ) === 'N/D' ? '' : ' °C' }}</span>
               </strong>
             </td>
             <td>
               {{ formattaTemperatura(
               livello.rugiada
-              ) }}
+              ).replace(' °C', '') }}<span class="mc-rs-unit-value">{{ formattaTemperatura(
+              livello.rugiada
+              ) === 'N/D' ? '' : ' °C' }}</span>
             </td>
             <td>
               {{ formattaUmidita(
               livello.umidita
-              ) }}
+              ).replace('%', '') }}<span class="mc-rs-unit-value">{{ formattaUmidita(
+              livello.umidita
+              ) === 'N/D' ? '' : '%' }}</span>
             </td>
             <td>
               {{ formattaVento(
               livello.vento
-              ) }}
+              ).replace(' km/h', '') }}<span class="mc-rs-unit-value">{{ formattaVento(
+              livello.vento
+              ) === 'N/D' ? '' : ' km/h' }}</span>
             </td>
             <td>
               {{ formattaDirezione(
               livello.direzione
-              ) }}
+              ).replace('°', '') }}<span class="mc-rs-unit-value">{{ formattaDirezione(
+              livello.direzione
+              ) === 'N/D' ? '' : '°' }}</span>
             </td>
           </tr>
         }
@@ -1109,23 +1119,23 @@
       <span>Pressione, quota, temperatura, rugiada, umidità e vento · ≈ dato ricostruito</span>
     </div>
     <div class="rs-table-container rs-noaa-visible-table">
-      <table class="rs-table">
+      <table class="rs-table mc-v85919-table">
         <thead><tr>
-          <th>Pressione</th><th>Quota</th><th>Temperatura</th>
-          <th>Rugiada</th><th>Umidità</th><th>Vento</th><th>Direzione</th>
+          <th><span class="mc-rs-desktop-label">Pressione</span><span class="mc-rs-mobile-label">Press.<small class="mc-rs-unit">hPa</small></span></th><th><span class="mc-rs-desktop-label">Quota</span><span class="mc-rs-mobile-label">Quota<small class="mc-rs-unit">m</small></span></th><th><span class="mc-rs-desktop-label">Temperatura</span><span class="mc-rs-mobile-label">Temp.<small class="mc-rs-unit">°C</small></span></th>
+          <th><span class="mc-rs-desktop-label">Rugiada</span><span class="mc-rs-mobile-label">Rug.<small class="mc-rs-unit">°C</small></span></th><th><span class="mc-rs-desktop-label">Umidità</span><span class="mc-rs-mobile-label">UR<small class="mc-rs-unit">%</small></span></th><th><span class="mc-rs-desktop-label">Vento</span><span class="mc-rs-mobile-label">Vento<small class="mc-rs-unit">km/h</small></span></th><th><span class="mc-rs-desktop-label">Direzione</span><span class="mc-rs-mobile-label">Dir.<small class="mc-rs-unit">°</small></span></th>
         </tr></thead>
         <tbody>
           @for (livello of livelliOsservati; track livello) {
             @if (livello.pressione >= 500) {
               <tr
                 [class.rs-highlight]="livello.pressione === 850 || livello.pressione === 700 || livello.pressione === 500">
-                <td>{{ livello.pressione }} hPa</td>
-                <td [class.rs-missing]="livello.quota == null"><span [class.rs82-derived]="livello.quotaStimata" [attr.title]="livello.quotaStimata ? 'Quota ricostruita tra livelli noti' : null">{{ livello.quotaStimata ? "≈ " : "" }}{{ formattaQuota(livello.quota) }}</span></td>
-                <td [class.rs-missing]="livello.temperatura == null" [class.rs-cold]="livello.temperatura != null && livello.temperatura < 0" [class.rs-warm]="livello.temperatura != null && livello.temperatura >= 0">{{ formattaTemperatura(livello.temperatura) }}</td>
-                <td [class.rs-missing]="livello.rugiada == null">{{ formattaTemperatura(livello.rugiada) }}</td>
-                <td [class.rs-missing]="livello.umidita == null"><span [class.rs82-derived]="livello.umiditaStimata" [attr.title]="livello.umiditaStimata ? 'Umidità derivata da temperatura e rugiada' : null">{{ livello.umiditaStimata ? "≈ " : "" }}{{ formattaUmidita(livello.umidita) }}</span></td>
-                <td [class.rs-missing]="livello.vento == null">{{ formattaVento(livello.vento) }}</td>
-                <td [class.rs-missing]="livello.direzione == null">{{ formattaDirezione(livello.direzione) }}</td>
+                <td>{{ livello.pressione }}<span class="mc-rs-unit-value"> hPa</span></td>
+                <td [class.rs-missing]="livello.quota == null"><span [class.rs82-derived]="livello.quotaStimata" [attr.title]="livello.quotaStimata ? 'Quota ricostruita tra livelli noti' : null">{{ livello.quotaStimata ? "≈ " : "" }}{{ formattaQuota(livello.quota).replace(' m', '') }}<span class="mc-rs-unit-value">{{ formattaQuota(livello.quota) === 'N/D' ? '' : ' m' }}</span></span></td>
+                <td [class.rs-missing]="livello.temperatura == null" [class.rs-cold]="livello.temperatura != null && livello.temperatura < 0" [class.rs-warm]="livello.temperatura != null && livello.temperatura >= 0">{{ formattaTemperatura(livello.temperatura).replace(' °C', '') }}<span class="mc-rs-unit-value">{{ formattaTemperatura(livello.temperatura) === 'N/D' ? '' : ' °C' }}</span></td>
+                <td [class.rs-missing]="livello.rugiada == null">{{ formattaTemperatura(livello.rugiada).replace(' °C', '') }}<span class="mc-rs-unit-value">{{ formattaTemperatura(livello.rugiada) === 'N/D' ? '' : ' °C' }}</span></td>
+                <td [class.rs-missing]="livello.umidita == null"><span [class.rs82-derived]="livello.umiditaStimata" [attr.title]="livello.umiditaStimata ? 'Umidità derivata da temperatura e rugiada' : null">{{ livello.umiditaStimata ? "≈ " : "" }}{{ formattaUmidita(livello.umidita).replace('%', '') }}<span class="mc-rs-unit-value">{{ formattaUmidita(livello.umidita) === 'N/D' ? '' : '%' }}</span></span></td>
+                <td [class.rs-missing]="livello.vento == null">{{ formattaVento(livello.vento).replace(' km/h', '') }}<span class="mc-rs-unit-value">{{ formattaVento(livello.vento) === 'N/D' ? '' : ' km/h' }}</span></td>
+                <td [class.rs-missing]="livello.direzione == null">{{ formattaDirezione(livello.direzione).replace('°', '') }}<span class="mc-rs-unit-value">{{ formattaDirezione(livello.direzione) === 'N/D' ? '' : '°' }}</span></td>
               </tr>
             }
           }
@@ -1146,23 +1156,23 @@
           </span>
         </summary>
         <div class="rs-table-container rs-noaa-visible-table rs-noaa-additional-table">
-          <table class="rs-table">
+          <table class="rs-table mc-v85919-table">
             <thead><tr>
-              <th>Pressione</th><th>Quota</th><th>Temperatura</th>
-              <th>Rugiada</th><th>Umidità</th><th>Vento</th><th>Direzione</th>
+              <th><span class="mc-rs-desktop-label">Pressione</span><span class="mc-rs-mobile-label">Press.<small class="mc-rs-unit">hPa</small></span></th><th><span class="mc-rs-desktop-label">Quota</span><span class="mc-rs-mobile-label">Quota<small class="mc-rs-unit">m</small></span></th><th><span class="mc-rs-desktop-label">Temperatura</span><span class="mc-rs-mobile-label">Temp.<small class="mc-rs-unit">°C</small></span></th>
+              <th><span class="mc-rs-desktop-label">Rugiada</span><span class="mc-rs-mobile-label">Rug.<small class="mc-rs-unit">°C</small></span></th><th><span class="mc-rs-desktop-label">Umidità</span><span class="mc-rs-mobile-label">UR<small class="mc-rs-unit">%</small></span></th><th><span class="mc-rs-desktop-label">Vento</span><span class="mc-rs-mobile-label">Vento<small class="mc-rs-unit">km/h</small></span></th><th><span class="mc-rs-desktop-label">Direzione</span><span class="mc-rs-mobile-label">Dir.<small class="mc-rs-unit">°</small></span></th>
             </tr></thead>
             <tbody>
               @for (livello of livelliOsservati; track livello) {
                 @if (livello.pressione < 500) {
                   <tr
                     [class.rs-highlight]="livello.pressione === 850 || livello.pressione === 700 || livello.pressione === 500">
-                    <td>{{ livello.pressione }} hPa</td>
-                    <td [class.rs-missing]="livello.quota == null"><span [class.rs82-derived]="livello.quotaStimata" [attr.title]="livello.quotaStimata ? 'Quota ricostruita tra livelli noti' : null">{{ livello.quotaStimata ? "≈ " : "" }}{{ formattaQuota(livello.quota) }}</span></td>
-                    <td [class.rs-missing]="livello.temperatura == null" [class.rs-cold]="livello.temperatura != null && livello.temperatura < 0" [class.rs-warm]="livello.temperatura != null && livello.temperatura >= 0">{{ formattaTemperatura(livello.temperatura) }}</td>
-                    <td [class.rs-missing]="livello.rugiada == null">{{ formattaTemperatura(livello.rugiada) }}</td>
-                    <td [class.rs-missing]="livello.umidita == null"><span [class.rs82-derived]="livello.umiditaStimata" [attr.title]="livello.umiditaStimata ? 'Umidità derivata da temperatura e rugiada' : null">{{ livello.umiditaStimata ? "≈ " : "" }}{{ formattaUmidita(livello.umidita) }}</span></td>
-                    <td [class.rs-missing]="livello.vento == null">{{ formattaVento(livello.vento) }}</td>
-                    <td [class.rs-missing]="livello.direzione == null">{{ formattaDirezione(livello.direzione) }}</td>
+                    <td>{{ livello.pressione }}<span class="mc-rs-unit-value"> hPa</span></td>
+                    <td [class.rs-missing]="livello.quota == null"><span [class.rs82-derived]="livello.quotaStimata" [attr.title]="livello.quotaStimata ? 'Quota ricostruita tra livelli noti' : null">{{ livello.quotaStimata ? "≈ " : "" }}{{ formattaQuota(livello.quota).replace(' m', '') }}<span class="mc-rs-unit-value">{{ formattaQuota(livello.quota) === 'N/D' ? '' : ' m' }}</span></span></td>
+                    <td [class.rs-missing]="livello.temperatura == null" [class.rs-cold]="livello.temperatura != null && livello.temperatura < 0" [class.rs-warm]="livello.temperatura != null && livello.temperatura >= 0">{{ formattaTemperatura(livello.temperatura).replace(' °C', '') }}<span class="mc-rs-unit-value">{{ formattaTemperatura(livello.temperatura) === 'N/D' ? '' : ' °C' }}</span></td>
+                    <td [class.rs-missing]="livello.rugiada == null">{{ formattaTemperatura(livello.rugiada).replace(' °C', '') }}<span class="mc-rs-unit-value">{{ formattaTemperatura(livello.rugiada) === 'N/D' ? '' : ' °C' }}</span></td>
+                    <td [class.rs-missing]="livello.umidita == null"><span [class.rs82-derived]="livello.umiditaStimata" [attr.title]="livello.umiditaStimata ? 'Umidità derivata da temperatura e rugiada' : null">{{ livello.umiditaStimata ? "≈ " : "" }}{{ formattaUmidita(livello.umidita).replace('%', '') }}<span class="mc-rs-unit-value">{{ formattaUmidita(livello.umidita) === 'N/D' ? '' : '%' }}</span></span></td>
+                    <td [class.rs-missing]="livello.vento == null">{{ formattaVento(livello.vento).replace(' km/h', '') }}<span class="mc-rs-unit-value">{{ formattaVento(livello.vento) === 'N/D' ? '' : ' km/h' }}</span></td>
+                    <td [class.rs-missing]="livello.direzione == null">{{ formattaDirezione(livello.direzione).replace('°', '') }}<span class="mc-rs-unit-value">{{ formattaDirezione(livello.direzione) === 'N/D' ? '' : '°' }}</span></td>
                   </tr>
                 }
               }

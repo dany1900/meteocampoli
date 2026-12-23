@@ -1435,3 +1435,121 @@ button:focus-visible,select:focus-visible {
  :host .history-shell .panel .heat-legends .heat-swatches>span {font-size:clamp(6px,1.65cqi,10px)!important;}
 }
 
+
+/* MC V858: fit actual archive width, no broken words. */
+:host .history-shell .hero > div:first-child {flex:1 1 0;min-width:0;container-type:inline-size;}
+:host .history-shell .hero .archive-mark {flex:none;}
+:host .history-shell .hero h2.font-titolo-stazione,
+:host .history-shell .hero p.font-sottotitolo {white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;}
+:host .history-shell .hero h2.font-titolo-stazione {font-size:var(--mc858-fit, min(var(--font-titolo-stazione),6cqi))!important;}
+:host .history-shell .hero p.font-sottotitolo {font-size:var(--mc858-fit,min(var(--font-sottotitolo),4.3cqi))!important;}
+:host .history-shell .table-wrap th .column-heading {min-width:0!important;width:100%!important;padding-inline:1px!important;}
+:host .history-shell .table-wrap th .column-heading .font-tabella-header,
+:host .history-shell .table-wrap th .column-heading .font-tabella-unita {white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;font-size:var(--mc858-fit, min(12px,2.4cqi))!important;}
+:host .history-shell .table-wrap td {white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;}
+@media(max-width:1100px) {
+ :host .history-shell .hero {gap:5px!important;}
+ :host .history-shell .hero .archive-mark {padding:5px!important;}
+ :host .history-shell .table-wrap {container-type:inline-size;overflow-x:auto!important;}
+ :host .history-shell .table-wrap table {table-layout:fixed!important;min-width:0!important;width:100%!important;}
+ :host .history-shell .table-wrap table :is(th,td) {padding-inline:1px!important;}
+ :host .history-shell .table-wrap th .column-heading {min-height:44px!important;gap:2px!important;}
+}
+
+/* MC V858.1: balanced archive typography, shrink only. */
+:host .history-shell .table-wrap { --mc858-value-cap: 18px; --mc858-header-cap: 14px; }
+@media (max-width:1100px) {
+ :host .history-shell .table-wrap { --mc858-value-cap: clamp(11px, 2.45vw, 22px); --mc858-header-cap: clamp(10px, 1.8vw, 16px); }
+}
+:host .history-shell .table-wrap table :is(tbody,tfoot) td {
+ font-size:var(--mc858-value-cap)!important; font-weight:650!important; line-height:1.15!important; padding-block:8px!important;
+}
+:host .history-shell .table-wrap table :is(tbody,tfoot) td .fit-text {
+ font-size:min(var(--fit-font,var(--mc858-value-cap)),var(--mc858-value-cap))!important; font-weight:650!important;
+}
+:host .history-shell .table-wrap table :is(tbody,tfoot) td .fit-text :is(.range-value,.range-separator) {font-size:inherit!important;font-weight:inherit!important;}
+:host .history-shell .table-wrap th .column-heading .font-tabella-header {font-size:var(--mc858-fit,var(--mc858-header-cap))!important;}
+:host .history-shell .table-wrap th .column-heading .font-tabella-unita {font-size:var(--mc858-fit,calc(var(--mc858-header-cap) * .8))!important;}
+
+/* MC V858.2: compact period controls and monthly cards only. */
+:host .history-shell .panel .toolbar {display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)!important;align-items:end!important;gap:4px!important;container-type:inline-size;}
+:host .history-shell .panel .toolbar > div:first-child {min-width:0!important;}
+:host .history-shell .panel .toolbar .font-macro-area {white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;font-size:var(--mc858-fit,min(var(--font-macro-area),4.4cqi))!important;margin-bottom:0!important;}
+:host .history-shell .panel .toolbar .eyebrow {white-space:nowrap!important;font-size:var(--mc858-fit,min(var(--font-sezione),3cqi))!important;}
+:host .history-shell .panel .toolbar .navigation {display:grid!important;grid-template-columns:minmax(0,.35fr) minmax(0,1.35fr) minmax(0,.85fr) minmax(0,.35fr)!important;gap:3px!important;width:100%!important;min-width:0!important;align-items:center!important;}
+:host .history-shell .panel .toolbar .navigation :is(button,select) {width:100%!important;min-width:0!important;max-width:100%!important;height:clamp(28px,6cqi,42px)!important;min-height:0!important;padding:1px!important;box-sizing:border-box!important;white-space:nowrap!important;}
+:host .history-shell .panel .toolbar .navigation select {font-size:clamp(7px,2.7cqi,19px)!important;}
+:host .history-shell .panel .toolbar .navigation button {font-size:clamp(12px,4cqi,24px)!important;}
+:host .history-shell .panel .metrics .metric {min-width:0!important;container-type:inline-size;}
+:host .history-shell .panel .metrics .metric .font-card-label {display:block!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;font-size:var(--mc858-fit,min(16px,15cqi))!important;line-height:1.2!important;}
+:host .history-shell .panel .metrics .metric .font-card-valore {white-space:nowrap!important;font-size:min(18px,18cqi)!important;}
+
+
+
+/* V858.6: single period picker, four controls, shared responsive layout */
+:host .history-shell .panel .toolbar {position:relative;z-index:30;overflow:visible!important;align-items:center!important;grid-template-columns:minmax(0, .85fr) minmax(0,1.55fr)!important;gap:6px!important;}
+:host .history-shell .panel .toolbar .navigation {position:static;overflow:visible!important;grid-template-columns:minmax(0,.42fr) minmax(0,1.5fr) minmax(0,.9fr) minmax(0,.42fr)!important;gap:3px!important;}
+:host .history-shell .panel .toolbar .navigation > button,
+:host .history-shell .mc8583-picker summary {height:clamp(28px,6.8cqi,50px)!important;min-height:0!important;box-sizing:border-box;}
+:host .history-shell .panel .toolbar .navigation > button {display:grid!important;place-items:center;background:linear-gradient(145deg,#286583,#102d46);border:1px solid #65a6c5;border-radius:7px;color:#b9efff;}
+:host .history-shell .mc8583-picker {display:block;position:static;min-width:0;margin:0;}
+:host .history-shell .mc8583-picker summary {list-style:none;display:flex;align-items:center;justify-content:space-between;gap:2px;min-width:0;padding:0 clamp(2px,.8cqi,8px);border:1px solid #65a6c5;border-radius:7px;background:linear-gradient(145deg,#286583,#102d46);color:#e6f6ff;font-size:clamp(7px,2.4cqi,18px)!important;font-weight:700;cursor:pointer;white-space:nowrap;}
+:host .history-shell .mc8583-picker summary::-webkit-details-marker {display:none;}
+:host .history-shell .mc8586-chevron,:host .history-shell .mc8586-arrow {display:block;flex:none;width:clamp(5px,1.2cqi,10px);height:clamp(5px,1.2cqi,10px);border-right:2px solid #b9efff;border-bottom:2px solid #b9efff;transform:rotate(45deg);margin:0 2px 3px;}
+:host .history-shell .mc8586-arrow.prev {transform:rotate(135deg);margin:0;}
+:host .history-shell .mc8586-arrow.next {transform:rotate(-45deg);margin:0;}
+:host .history-shell .mc8583-picker[open] summary .mc8586-chevron {transform:rotate(225deg);margin-bottom:0;}
+:host .history-shell .mc8583-picker[open] summary {border-color:#9ce8ff;box-shadow:0 0 8px #65c6ef55;}
+:host .history-shell .mc8583-pop {position:absolute;right:0;top:calc(100% + 6px);z-index:1000;width:min(360px,100%);box-sizing:border-box;padding:8px;border:1px solid #639cbd;border-radius:10px;background:#102c45;box-shadow:0 12px 30px #0009;color:#e5f5ff;max-height:55vh;overflow:auto;}
+:host .history-shell .mc8583-caption {font-size:12px;font-weight:750;color:#9ce8ff;margin-bottom:8px;}
+:host .history-shell .mc8583-months {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;}
+:host .history-shell .panel .toolbar .navigation .mc8583-pop button {height:44px!important;font-size:clamp(10px,3cqi,16px)!important;background:#204560!important;color:#e5f5ff!important;border:1px solid #426e89!important;border-radius:5px;cursor:pointer;}
+:host .history-shell .panel .toolbar .navigation .mc8583-pop button[aria-pressed=true] {background:#286d91!important;border-color:#9ce8ff!important;}
+:host .history-shell .mc8583-pop button:disabled {opacity:.4;cursor:not-allowed;}
+:host .history-shell .mc8583-years {width:min(180px,100%);}
+:host .history-shell .mc8583-years button {margin-bottom:4px;}
+:host .history-shell .mc8583-picker :is(summary,button):focus-visible {outline:2px solid #a8edff;outline-offset:1px;}
+
+/* V858.7: top-layer period panels, independent of ancestor clipping. */
+:host .history-shell .panel .toolbar .navigation {gap:4px!important;grid-template-columns:minmax(0,.42fr) minmax(0,1.5fr) minmax(0,.9fr) minmax(0,.42fr)!important;}
+:host .history-shell .mc8587-picker {min-width:0;}
+:host .history-shell .panel .toolbar .navigation > button,
+:host .history-shell .panel .toolbar .navigation .mc8587-trigger {height:clamp(30px,8cqi,58px)!important;min-height:0!important;}
+:host .history-shell .panel .toolbar .navigation .mc8587-trigger {display:flex!important;align-items:center;justify-content:space-between;gap:3px;padding-inline:clamp(2px,1cqi,12px)!important;font-size:clamp(9px,2.8cqi,22px)!important;font-weight:750;color:#e6f6ff;background:linear-gradient(145deg,#286583,#102d46);border:1px solid #65a6c5;border-radius:8px;cursor:pointer;}
+:host .history-shell .mc8586-chevron,:host .history-shell .mc8586-arrow {width:clamp(5px,1.6cqi,13px);height:clamp(5px,1.6cqi,13px);border-width:clamp(1.5px,.35cqi,3px);pointer-events:none;}
+:host .history-shell .mc8587-picker:has(.mc8587-pop:popover-open) .mc8586-chevron {transform:rotate(225deg);margin-bottom:0;}
+:host .history-shell .mc8587-pop {position:fixed!important;inset:0!important;margin:auto!important;width:min(420px,calc(100vw - 24px))!important;max-height:min(65vh,480px)!important;height:max-content;overflow:auto!important;padding:14px!important;background:linear-gradient(145deg,#173e5c,#0b2035)!important;border:1px solid #75c8e8!important;box-shadow:0 12px 40px #000b;}
+:host .history-shell .mc8587-pop:not(:popover-open) {display:none!important;}
+:host .history-shell .mc8587-pop:popover-open {display:block!important;}
+:host .history-shell .mc8587-pop::backdrop {background:#06152355;}
+:host .history-shell .panel .toolbar .navigation .mc8587-pop button {font-size:clamp(12px,3.8vw,17px)!important;height:48px!important;min-height:44px!important;padding:3px!important;}
+:host .history-shell .mc8587-pop .mc8583-caption {font-size:15px;margin-bottom:12px;}
+:host .history-shell .mc8587-trigger:focus-visible {outline:2px solid #a8edff;outline-offset:1px;}
+
+/* V858.8: period picker visual refinement only. */
+:host .history-shell .mc8586-chevron,:host .history-shell .mc8586-arrow {width:clamp(6px,1.9cqi,15px);height:clamp(6px,1.9cqi,15px);border-width:clamp(2px,.4cqi,3.5px);border-color:#b9efff;}
+:host .history-shell .mc8587-pop::backdrop {background:#06152338;}
+:host .history-shell .mc8587-pop {border-radius:14px;box-shadow:0 16px 48px #0009,0 0 16px #63c8ed22;}
+:host .history-shell .mc8587-pop .mc8583-caption {display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:clamp(13px,2.4vw,18px);letter-spacing:.045em;}
+:host .history-shell .panel .toolbar .navigation .mc8587-pop button {background:linear-gradient(145deg,#28546d,#17364e)!important;}
+:host .history-shell .panel .toolbar .navigation .mc8587-pop button[aria-pressed=true] {background:linear-gradient(145deg,#337b9a,#20516e)!important;box-shadow:inset 0 0 0 1px #9ce8ff,0 0 8px #65c6ef44;}
+:host .history-shell .panel .toolbar .navigation .mc8587-pop .mc8588-close {width:36px!important;height:36px!important;min-height:36px!important;flex:none;font-size:23px!important;line-height:1!important;}
+@media (min-width:1025px) and (hover:hover) and (pointer:fine) {
+ :host .history-shell .mc8587-pop {width:min(480px,calc(100vw - 24px))!important;}
+ :host .history-shell .panel .toolbar .navigation .mc8587-trigger {font-size:clamp(12px,3.1cqi,24px)!important;}
+ :host .history-shell .panel .toolbar .navigation .mc8587-pop button {font-size:19px!important;height:52px!important;}
+}
+
+
+/* V858.9 - narrow period toolbar only */
+@media (max-width:480px) {
+ :host .history-shell .panel .toolbar {grid-template-columns:minmax(0, .92fr) minmax(0,1.6fr)!important;gap:6px!important;}
+ :host .history-shell .panel .toolbar .eyebrow {font-size:min(10px,2.7cqi)!important;letter-spacing:.035em!important;}
+ :host .history-shell .panel .toolbar .font-macro-area {font-size:min(15px,3.8cqi)!important;}
+ :host .history-shell .panel .toolbar .navigation {grid-template-columns:minmax(0,.42fr) minmax(0,1.55fr) minmax(0,1fr) minmax(0,.42fr)!important;gap:2px!important;}
+ :host .history-shell .panel .toolbar .navigation .mc8587-trigger {font-size:clamp(8px,2.6cqi,12px)!important;padding-inline:3px!important;gap:2px;}
+ :host .history-shell .panel .toolbar .navigation > button,:host .history-shell .panel .toolbar .navigation .mc8587-trigger {height:32px!important;}
+ :host .history-shell .mc8586-chevron,:host .history-shell .mc8586-arrow {width:6px;height:6px;border-width:2px;margin-inline:1px;}
+ :host .history-shell .mc8587-pop {padding:8px!important;max-width:calc(100vw - 20px)!important;}
+ :host .history-shell .panel .toolbar .navigation .mc8587-pop button {font-size:clamp(10px,3.5vw,15px)!important;}
+}

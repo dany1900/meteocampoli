@@ -16,14 +16,24 @@
         <h2 class="font-macro-area">{{titoloMese}}</h2>
       </div>
       <div class="navigation">
-        <button class="font-frecce" type="button" aria-label="Mese precedente" [disabled]="!puoIndietro" (click)="sposta(-1)">‹</button>
-        <select class="font-navigazione" aria-label="Mese" (change)="scegli(anno,+$any($event.target).value)">
-          <option *ngFor="let m of mesi; let i=index" [value]="i+1" [selected]="i+1 === +mese" [disabled]="anno===oggi.getFullYear() && i>oggi.getMonth()">{{m}}</option>
-        </select>
-        <select class="font-navigazione" aria-label="Anno" (change)="cambiaAnno($any($event.target).value)">
-          <option *ngFor="let a of anni" [value]="a" [selected]="a === +anno">{{a}}</option>
-        </select>
-        <button class="font-frecce" type="button" aria-label="Mese successivo" [disabled]="!puoAvanti" (click)="sposta(1)">›</button>
+        <button class="font-frecce" type="button" aria-label="Mese precedente" [disabled]="!puoIndietro" (click)="sposta(-1)"><span class="mc8586-arrow prev" aria-hidden="true"></span></button>
+        <div class="mc8587-picker">
+          <button type="button" class="mc8587-trigger" #monthTrigger (click)="$event.stopPropagation(); monthPop.togglePopover()" aria-label="Seleziona mese" aria-haspopup="dialog">{{mesi[+mese-1]}} <span class="mc8586-chevron" aria-hidden="true"></span></button>
+          <div class="mc8583-pop mc8587-pop" popover="auto" #monthPop role="dialog" aria-label="Seleziona mese">
+            <div class="mc8583-caption"><span>SELEZIONA MESE</span><button type="button" class="mc8588-close" aria-label="Chiudi selettore" (click)="monthPop.hidePopover()">×</button></div><div class="mc8583-months">
+              <button type="button" *ngFor="let m of mesi; let i=index" [disabled]="anno===oggi.getFullYear() && i>oggi.getMonth()" [attr.aria-pressed]="i+1===+mese" (click)="scegli(anno,i+1); monthPop.hidePopover(); monthTrigger.focus()">{{m}}<span *ngIf="i+1===+mese" aria-hidden="true"> ✓</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="mc8587-picker">
+          <button type="button" class="mc8587-trigger" #yearTrigger (click)="$event.stopPropagation(); yearPop.togglePopover()" aria-label="Seleziona anno" aria-haspopup="dialog">{{anno}} <span class="mc8586-chevron" aria-hidden="true"></span></button>
+          <div class="mc8583-pop mc8587-pop mc8583-years" popover="auto" #yearPop role="dialog" aria-label="Seleziona anno">
+            <div class="mc8583-caption"><span>SELEZIONA ANNO</span><button type="button" class="mc8588-close" aria-label="Chiudi selettore" (click)="yearPop.hidePopover()">×</button></div><div class="mc8583-months">
+              <button type="button" *ngFor="let a of anni" [attr.aria-pressed]="a===+anno" (click)="cambiaAnno(''+a); yearPop.hidePopover(); yearTrigger.focus()">{{a}}<span *ngIf="a===+anno" aria-hidden="true"> ✓</span></button>
+            </div>
+          </div>
+        </div>
+        <button class="font-frecce" type="button" aria-label="Mese successivo" [disabled]="!puoAvanti" (click)="sposta(1)"><span class="mc8586-arrow next" aria-hidden="true"></span></button>
       </div>
     </div>
     <div class="status font-dettagli" *ngIf="dettagli">{{ dettagli }}</div>

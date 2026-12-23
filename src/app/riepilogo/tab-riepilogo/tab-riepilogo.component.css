@@ -1,8 +1,11 @@
+@import "../../station-tabs-responsive.css";
 
 /* MDC: selettore aggiornato; verifica visiva richiesta. */
+@media (min-width:601px) {
 :host ::ng-deep .mat-mdc-tab{
   min-width: 150px!important;
   width: 150px!important;
+}
 }
 
 
@@ -30,3 +33,5 @@
 @media (prefers-reduced-motion:reduce) {
   :host ::ng-deep .mat-mdc-tab:has(.mc-tab-new-badge) .mdc-tab__content::after {animation:none;}
 }
+
+

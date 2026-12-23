@@ -1,3 +1,4 @@
+import { magnitudeColor } from '../magnitude-color';
 import { inject as mcZonelessInject, ChangeDetectorRef as McZonelessCdr } from '@angular/core';
 import { Component, OnInit, OnDestroy, Renderer2, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { SEOService } from '../../service/seoservice.service';
@@ -19,6 +20,7 @@ import { Subscription } from 'rxjs';
     standalone: false
 })
 export class TerremotiMondoComponent implements OnInit, OnDestroy {
+  readonly magnitudeColor = magnitudeColor;
   private readonly mcZonelessCdr = mcZonelessInject(McZonelessCdr);
 
   title = 'Terremoti Mondo - Meteo Campoli';

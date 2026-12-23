@@ -1207,3 +1207,57 @@ html body .mc-qa-hud :is(.qa-limits-panel,.qa-history-panel,.qa-forecast-panel,.
   border-color:var(--mc-steel-line) !important;
   box-shadow:var(--mc-steel-glow) !important;
 }
+
+
+/* V859.17 - mobile AQI */
+@media (max-width:600px) {
+html body .qualita-aria-page.mc-qa-hud {--qa-title:20px;--qa-section-title:15px;--qa-body:13px;--qa-note:11px;--qa-value:22px;--qa-gap:6px;}
+html body .qualita-aria-page.mc-qa-hud :is(.qa-section,.qa-sources) {padding:7px!important;margin-top:12px!important;}
+html body .qualita-aria-page.mc-qa-hud .title-micro-section {font-size:clamp(10px,3.3vw,17px)!important;padding:8px 3px!important;margin:0 0 8px!important;}
+html body .qualita-aria-page.mc-qa-hud #mc-qa-aqi > .title-micro-section {white-space:nowrap;font-size:clamp(9px,2.9vw,16px)!important;}
+html body .qualita-aria-page.mc-qa-hud :is(.qa-section-description,.qa-intro p) {font-size:12px!important;line-height:1.4;margin:6px auto 10px;}
+html body .qualita-aria-page.mc-qa-hud .qa-toolbar {gap:6px;margin:6px 0;font-size:11px;}
+html body .qualita-aria-page.mc-qa-hud .qa-refresh {min-height:34px;padding:5px 10px;font-size:12px!important;}
+html body .qualita-aria-page.mc-qa-hud .qa-main-card {padding:9px;border-width:1px;border-radius:10px;}
+html body .qualita-aria-page.mc-qa-hud .qa-card-heading {margin-bottom:6px;}
+html body .qualita-aria-page.mc-qa-hud .qa-eyebrow {font-size:clamp(9px,2.7vw,13px)!important;letter-spacing:.2px;white-space:nowrap;}
+html body .qualita-aria-page.mc-qa-hud .qa-card-heading h3 {font-size:clamp(16px,5vw,25px)!important;margin:4px 0;white-space:nowrap;}
+html body .qualita-aria-page.mc-qa-hud .qa-card-heading p {font-size:11px!important;line-height:1.4;}
+html body .qualita-aria-page.mc-qa-hud .qa-main-values {grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:7px;padding:4px 0;}
+html body .qualita-aria-page.mc-qa-hud .qa-aqi-number {min-height:62px;height:62px;font-size:34px!important;border-width:2px;border-radius:9px;padding:4px;}
+html body .qualita-aria-page.mc-qa-hud .qa-aqi-description {gap:4px;}
+html body .qualita-aria-page.mc-qa-hud .qa-quality-label {font-size:18px!important;line-height:1.2;}
+html body .qualita-aria-page.mc-qa-hud .qa-aqi-caption {font-size:11px!important;}
+html body .qualita-aria-page.mc-qa-hud .qa-pm-values {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}
+html body .qualita-aria-page.mc-qa-hud .qa-pm-values > div {min-width:0;min-height:55px;padding:6px 3px;gap:3px;border-width:1px;border-radius:8px;}
+html body .qualita-aria-page.mc-qa-hud .qa-pm-values span {font-size:12px!important;}
+html body .qualita-aria-page.mc-qa-hud .qa-pm-values strong {font-size:clamp(13px,4vw,20px)!important;white-space:nowrap;}
+html body .qualita-aria-page.mc-qa-hud .qa-card-footer {font-size:10px!important;gap:4px;padding-top:6px;margin-top:6px;}
+html body .qualita-aria-page.mc-qa-hud .qa17-scale {display:grid;grid-column:1/-1;gap:3px;}
+html body .qualita-aria-page.mc-qa-hud .qa17-bands {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;}
+html body .qualita-aria-page.mc-qa-hud .qa17-bands span {height:7px;border-radius:3px;opacity:.65;position:relative;}
+html body .qualita-aria-page.mc-qa-hud .qa17-bands span.qa17-active {opacity:1;outline:2px solid #fff;outline-offset:1px;}
+html body .qualita-aria-page.mc-qa-hud .qa17-labels {display:flex;justify-content:space-between;font-size:9px;}
+html body .qualita-aria-page.mc-qa-hud :is(.qa-extra-card,.qa-city-card,.qa-subindex-item) {padding:8px 4px;gap:4px;min-width:0;}
+html body .qualita-aria-page.mc-qa-hud :is(.qa-extra-name,.qa-city-name,.qa-city-quality,.qa-subindex-item span) {font-size:12px!important;}
+html body .qualita-aria-page.mc-qa-hud :is(.qa-city-aqi,.qa-subindex-item strong) {font-size:24px!important;margin:4px 0;}
+html body .qualita-aria-page.mc-qa-hud :is(.qa-extra-note,.qa-extra-index,.qa-city-pm strong,.qa-city-pm > div) {font-size:11px!important;}
+html body .qualita-aria-page.mc-qa-hud .qa-city-pm {margin-top:5px;padding-top:5px;}
+html body .qualita-aria-page.mc-qa-hud :is(.qa-subindices-panel,.qa-limits-panel,.qa-history-panel,.qa-forecast-panel,.qa-pollen-panel,.qa-pollen-legend,.qa-arpa-panel,.qa-legend) {padding:8px;margin-top:12px;}
+html body .qualita-aria-page.mc-qa-hud :is(.qa-subindex-track,.qa-forecast-track,.qa-pollen-track) {height:7px;}
+}
+@media (min-width:601px) {html body .mc-qa-hud .qa17-scale {display:none!important;}}
+
+/* V859.19 */
+@media (max-width:600px) {
+html body .qualita-aria-page.mc-qa-hud.mc-qa-hud  :is(.qa-cities-grid,.qa-extra-grid,.qa-legend-items) {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;}
+html body .qualita-aria-page.mc-qa-hud.mc-qa-hud :is(.qa-city-card,.qa-extra-card){padding:6px 3px!important;min-width:0!important;gap:3px!important;min-height:0!important;}
+html body .qualita-aria-page.mc-qa-hud.mc-qa-hud :is(.qa-city-name,.qa-extra-name,.qa-city-quality,.qa-extra-note,.qa-extra-index){font-size:clamp(9px,2.7vw,12px)!important;line-height:1.2!important;overflow-wrap:normal!important;word-break:normal!important;}
+html body .qualita-aria-page.mc-qa-hud.mc-qa-hud :is(.qa-city-aqi,.qa-extra-value,.qa-extra-card > strong){font-size:clamp(14px,4.5vw,22px)!important;line-height:1.15!important;}
+html body .qualita-aria-page.mc-qa-hud.mc-qa-hud :is(.qa-city-aqi small,.qa-extra-value small){font-size:9px!important;}
+html body .qualita-aria-page.mc-qa-hud.mc-qa-hud .qa-city-pm > div{display:flex!important;flex-wrap:wrap!important;gap:1px 3px!important;font-size:9px!important;justify-content:space-between!important;}
+html body .qualita-aria-page.mc-qa-hud.mc-qa-hud .qa-city-pm strong{font-size:9px!important;white-space:nowrap!important;}
+html body .qualita-aria-page.mc-qa-hud.mc-qa-hud .qa-legend-items span{padding:5px 2px!important;font-size:10px!important;line-height:1.2!important;white-space:normal!important;text-align:center!important;min-width:0!important;}
+html body .qualita-aria-page.mc-qa-hud.mc-qa-hud .qa-extra-index{padding:3px!important;}
+html body .qualita-aria-page.mc-qa-hud.mc-qa-hud .qa-extra-value small{display:block!important;}
+}

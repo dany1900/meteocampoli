@@ -86,6 +86,9 @@ export class StoricoStazioneComponent implements OnChanges, AfterViewInit, OnDes
   scegli(anno: number, mese: number): void { const d = new Date(Number(anno), Number(mese) - 1, 1); const now = new Date(); if (d.getFullYear() < this.annoInizio || d > now)
     return; this.periodoChange.emit(d); }
   sposta(delta: number): void { const d = new Date(this.anno, Number(this.mese) - 1 + delta, 1); this.scegli(d.getFullYear(), d.getMonth() + 1); }
+  closePeriodPicker(event: FocusEvent, picker: HTMLDetailsElement): void {
+    if (!picker.contains(event.relatedTarget as Node | null)) picker.open = false;
+  }
   cambiaAnno(value: string): void { const a = Number(value); this.scegli(a, a === this.oggi.getFullYear() ? Math.min(Number(this.mese), this.oggi.getMonth() + 1) : Number(this.mese)); }
   numero(v: any): number | null { if (v === null || v === undefined || String(v).trim() === '')
     return null; const n = Number(String(v).replace(',', '.')); return Number.isFinite(n) ? n : null; }
@@ -192,7 +195,30 @@ export class StoricoStazioneComponent implements OnChanges, AfterViewInit, OnDes
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
+    // V858: measure headings and hero text against their real available width.
+    const fitLabel = (el: HTMLElement, box: HTMLElement, cap: number) => {
+      el.style.removeProperty('--mc858-fit');
+      const st = window.getComputedStyle(el);
+      const max = Math.min(cap, parseFloat(st.fontSize) || cap);
+      const bs = window.getComputedStyle(box);
+      const available = box.clientWidth - (parseFloat(bs.paddingLeft) || 0) - (parseFloat(bs.paddingRight) || 0) - 3;
+      if (available <= 0) return;
+      ctx.font = `${st.fontWeight} ${max}px ${st.fontFamily}`;
+      const measured = ctx.measureText(el.textContent?.trim().replace(/\s+/g, ' ') || '').width;
+      const size = Math.max(1, Math.floor(Math.min(max, measured ? max * available / measured : max) * 10) / 10);
+      el.style.setProperty('--mc858-fit', `${size}px`);
+    };
+    this.host.nativeElement.querySelectorAll<HTMLElement>('.hero h2.font-titolo-stazione, .hero p.font-sottotitolo').forEach(el => {
+      if (el.parentElement) fitLabel(el, el.parentElement, el.tagName === 'H2' ? 48 : 25);
+    });
+    this.host.nativeElement.querySelectorAll<HTMLElement>('.toolbar .font-macro-area, .toolbar .eyebrow, .metrics .font-card-label').forEach(el => {
+      if (el.parentElement) fitLabel(el, el.parentElement, el.classList.contains('font-macro-area') ? 32 : 16);
+    });
     tables.forEach(table => {
+      table.querySelectorAll<HTMLElement>('th .font-tabella-header, th .font-tabella-unita').forEach(el => {
+        const cell = el.closest('th');
+        if (cell) fitLabel(el, cell, 19);
+      });
       // Footer separato: la scritta MENSILE non rimpicciolisce i giorni.
       for (const section of ['tbody', 'tfoot']) {
         const groups = new Map<string, { elements: HTMLElement[]; size: number }>();
@@ -214,8 +240,9 @@ export class StoricoStazioneComponent implements OnChanges, AfterViewInit, OnDes
           group.size = Math.min(group.size, Math.max(1, size));
           groups.set(col, group);
         });
-        groups.forEach(group => {
-          const size = `${group.size}px`;
+        const commonSize = Math.min(...Array.from(groups.entries()).filter(([col]) => !['giorno', 'anno', 'pressione', 'umidita'].includes(col)).map(([, group]) => group.size));
+        groups.forEach((group, col) => {
+          const size = `${['giorno', 'anno', 'pressione', 'umidita'].includes(col) ? group.size : Math.min(group.size, commonSize)}px`;
           group.elements.forEach(el => {
             if (el.style.getPropertyValue('--fit-font') !== size) el.style.setProperty('--fit-font', size);
           });

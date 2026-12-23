@@ -421,3 +421,28 @@ html body .mc-bm-hud .bm-link-action { margin-top: 20px !important; }
     padding: 18px 12px !important;
   }html body .mc-bm-hud .bm-alert-risk-grid { gap: 14px !important; }html body .mc-bm-hud .bm-section:last-child { margin-bottom: 0 !important; }}
 @media (max-width: 1025px) and (orientation: portrait) {html body .bm-page.mc-bm-hud {--bm-title:var(--mc-mobile-title);--bm-card-title:var(--mc-mobile-section);--bm-body:var(--mc-mobile-body);--bm-note:var(--mc-mobile-note);--bm-action:var(--mc-mobile-input);--bm-risk-name:var(--mc-mobile-label);}}
+/* MC V859.24 */
+@media(max-width:600px){
+html body .bm-page.mc-bm-hud.mc-bm-hud{padding:4px!important;--bm-gap:6px;--bm-padding:6px;--bm-risk-name:11px;--bm-risk-level:14px;--bm-unavailable:11px;}
+html body .bm-page.mc-bm-hud.mc-bm-hud .bm-intro{padding:8px!important;margin-bottom:8px!important;}
+html body .bm-page.mc-bm-hud.mc-bm-hud .bm-intro p{font-size:13px!important;line-height:1.4!important;margin:0!important;}
+html body .bm-page.mc-bm-hud.mc-bm-hud .bm-section{padding:6px!important;margin-bottom:10px!important;}
+html body .bm-page.mc-bm-hud.mc-bm-hud .title-micro-section{font-size:clamp(11px,3.6vw,16px)!important;padding:6px!important;margin-bottom:7px!important;}
+html body .bm-page.mc-bm-hud.mc-bm-hud :is(.bm-description,.bm-header p,.bm-notice p,.bm-legend-note,.bm-info-card p,.bm-link-card p){font-size:12px!important;line-height:1.4!important;margin:6px 0!important;}
+html body .bm-page.mc-bm-hud.mc-bm-hud .bm-alert-dashboard > .bm-main-card{padding:4px!important;}
+html body .bm-page.mc-bm-hud.mc-bm-hud .bm-header h3{font-size:15px!important;margin:8px 0!important;}
+html body .bm-page.mc-bm-hud.mc-bm-hud .bm-tag{font-size:11px!important;padding:6px!important;}
+html body .bm-page.mc-bm-hud.mc-bm-hud .bm-alert-days{gap:6px!important;margin:8px 0!important;}
+html body .bm-page.mc-bm-hud.mc-bm-hud .bm-alert-day{padding:6px!important;}
+html body .bm-page.mc-bm-hud.mc-bm-hud .bm-alert-day > h3{font-size:14px!important;padding:5px!important;margin:0 0 5px!important;}
+html body .bm-page.mc-bm-hud.mc-bm-hud .bm-alert-date{font-size:11px!important;margin:4px 0!important;}
+html body .bm-page.mc-bm-hud.mc-bm-hud .bm-alert-risk-grid{gap:4px!important;}
+html body .bm-page.mc-bm-hud.mc-bm-hud .bm-alert-risk{min-height:0!important;padding:6px!important;gap:3px!important;}
+html body .bm-page.mc-bm-hud.mc-bm-hud .bm-actions-row{margin:8px 0!important;gap:5px!important;}
+html body .bm-page.mc-bm-hud.mc-bm-hud :is(.bm-refresh-button,.bm-primary-link,.bm-link-action){font-size:12px!important;min-height:34px!important;padding:7px!important;margin:4px 0!important;}
+html body .bm-page.mc-bm-hud.mc-bm-hud :is(.bm-main-card,.bm-info-card,.bm-notice,.bm-link-card,.bm-level-card){padding:8px!important;}
+html body .bm-page.mc-bm-hud.mc-bm-hud .bm-level-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;}
+html body .bm-page.mc-bm-hud.mc-bm-hud .bm-level-card *{font-size:11px!important;line-height:1.3!important;}
+html body .bm-page.mc-bm-hud.mc-bm-hud .bm-link-card h3{font-size:14px!important;}
+html body .bm-page.mc-bm-hud.mc-bm-hud .bm-link-symbol{width:30px!important;height:30px!important;font-size:16px!important;}
+}

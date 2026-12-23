@@ -105,3 +105,28 @@
 @media (prefers-reduced-motion:reduce) {
   :host .mc-v839-spinner {animation:none;}
 }
+
+
+/* MC V859.15 - compact contact form, mobile only */
+@media (max-width:600px) {
+  :host .cp-card { padding:10px; border-radius:10px; box-shadow:none; }
+  :host .cp-intro { gap:8px; padding:0 0 9px; margin-bottom:10px; }
+  :host .cp-intro > span { flex-basis:34px; height:34px; font-size:22px; border-radius:8px; }
+  :host .cp-card .cp-intro strong { font-size:clamp(14px,4.2vw,19px); }
+  :host .cp-intro p { font-size:12px; line-height:1.35; margin-top:3px; }
+  :host .cp-form { gap:9px; }
+  :host .cp-field { gap:4px; }
+  :host .cp-field label { font-size:14px; }
+  :host .cp-card .cp-form .cp-field :is(input,textarea) { font-size:16px !important; padding:8px 10px !important; line-height:1.3 !important; border-radius:7px !important; }
+  :host .cp-field input { min-height:42px; }
+  :host .cp-field textarea { min-height:100px; }
+  :host .cp-error { font-size:12px; }
+  :host .cp-card .cp-form .cp-actions .cp-send { min-height:44px; padding:8px 12px; font-size:15px !important; border-radius:8px; }
+  :host :is(.mc-v839-success,.mc-v839-loading,.mc-v839-error) { padding:10px; }
+  :host .mc-v839-loading { min-height:76px; }
+  :host :is(.mc-v839-copy,.mc-v839-loading-copy) h3 { font-size:16px; }
+  :host :is(.mc-v839-copy,.mc-v839-loading-copy) p { font-size:13px; }
+  :host .mc-v839-error strong { font-size:15px; }
+  :host .mc-v839-error p { font-size:13px; }
+  :host .mc-v839-retry { min-height:42px; font-size:14px !important; margin-top:9px !important; }
+}

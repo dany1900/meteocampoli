@@ -4,7 +4,7 @@
   <nav class="mc-station-nav" aria-label="Stazioni meteorologiche locali">
     @for (path of paths; track path; let i = $index) {
       <a [routerLink]="path"
-      [class.is-active]="id === i" [attr.aria-current]="id === i ? 'page' : null">{{ labels[i] }}</a>
+      [class.is-active]="id === i" [attr.aria-current]="id === i ? 'page' : null">{{ labels[i] }} @if (i >= 2) {<span class="mc-tab-new-badge">NUOVO</span>}</a>
     }
   </nav>
   <div class="mc-station-content">

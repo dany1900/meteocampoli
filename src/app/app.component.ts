@@ -34,7 +34,60 @@ import {NavigationWarmupService} from './service/navigation-warmup.service';
 })
 export class AppComponent implements OnInit, OnDestroy {
 
+  private stopTitleFit?: () => void;
   private navSub?: Subscription;
+
+  private installTitleFit(): void {
+    this.zone.runOutsideAngular(() => {
+      const media = window.matchMedia('(max-width: 600px)');
+      const saved = new Map<HTMLElement, Array<[string, string, string]>>();
+      const props = ['font-size', 'white-space', 'overflow-wrap', 'word-break'];
+      let frame = 0;
+      const restore = (el: HTMLElement) => {
+        for (const [name, value, priority] of saved.get(el) || []) {
+          if (value) el.style.setProperty(name, value, priority); else el.style.removeProperty(name);
+        }
+        saved.delete(el);
+      };
+      const fit = () => {
+        frame = 0;
+        for (const el of saved.keys()) if (!media.matches || !el.isConnected) restore(el);
+        if (!media.matches) return;
+        for (const el of document.querySelectorAll<HTMLElement>('.header-macro-section, .title-micro-section, h2.mc-content-title, h3.mc-content-title, h2.mc-section-title, h3.mc-section-title, h2.mc-panel-title, h3.mc-panel-title, .mc-sat-card-title, .mc-fc-group-title, .mc-models-section-title')) {
+          if (!el.clientWidth || !el.textContent?.trim()) continue;
+          // Measure the original typography on each resize, not the previous fitted size.
+          if (saved.has(el)) restore(el);
+          const originalSize = parseFloat(getComputedStyle(el).fontSize);
+          if (!Number.isFinite(originalSize) || originalSize <= 0) continue;
+          saved.set(el, props.map(name => [name, el.style.getPropertyValue(name), el.style.getPropertyPriority(name)]));
+          el.style.setProperty('white-space', 'nowrap', 'important');
+          el.style.setProperty('overflow-wrap', 'normal', 'important');
+          el.style.setProperty('word-break', 'normal', 'important');
+          if (el.scrollWidth <= el.clientWidth) continue;
+          let lo = 1, hi = originalSize;
+          while (hi - lo > 0.25) {
+            const mid = (lo + hi) / 2;
+            el.style.setProperty('font-size', `${mid}px`, 'important');
+            if (el.scrollWidth <= el.clientWidth) lo = mid; else hi = mid;
+          }
+          el.style.setProperty('font-size', `${lo}px`, 'important');
+        }
+      };
+      const schedule = () => { if (!frame) frame = window.requestAnimationFrame(fit); };
+      const observer = new MutationObserver(schedule);
+      observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+      window.addEventListener('resize', schedule);
+      document.fonts?.addEventListener('loadingdone', schedule);
+      schedule();
+      this.stopTitleFit = () => {
+        observer.disconnect(); window.removeEventListener('resize', schedule);
+        document.fonts?.removeEventListener('loadingdone', schedule);
+        if (frame) window.cancelAnimationFrame(frame);
+        for (const el of saved.keys()) restore(el);
+      };
+    });
+  }
+
   private stabilitySub?: Subscription;
   private adPlacementSub?: Subscription;
   private adPlacementTimer?: number;
@@ -147,6 +200,7 @@ export class AppComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.seo.initialize();
     if (!isPlatformBrowser(this.platformId)) { return; }
+    this.installTitleFit();
     // Development-only check before enabling hydration in the next phase.
     if (isDevMode()) {
       this.stabilitySub = this.mcAppRef.isStable.pipe(
@@ -387,6 +441,7 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.stopTitleFit?.();
     this.destroyed = true;
     this.navSub?.unsubscribe();
     this.stabilitySub?.unsubscribe();

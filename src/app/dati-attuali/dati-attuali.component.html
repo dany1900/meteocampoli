@@ -8,8 +8,9 @@
       </div>
     </div>
   </header>
+  <p class="mc-station-note"><a href="https://www.ecowitt.net/home/share?authorize=K86HXD" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:8px;color:#bcecff;text-decoration:underline;">Apri dashboard Ecowitt a schermo intero ↗</a></p>
   <div class="mc-station-frame" #ecowittFrame
-    style="position: relative;" [style.min-height]="ecowittVisible ? height + 'px' : '240px'">
+    style="position: relative; width:100%; min-width:0;" [style.min-height]="ecowittVisible ? height + 'px' : '240px'">
     @if (!ecowittVisible || !ecowittLoaded) {
       <div class="mc-ecowitt-wait"
         [class.mc-ecowitt-wait--loading]="ecowittVisible">
@@ -27,7 +28,7 @@
     @if (ecowittVisible) {
       <iframe (load)="ecowittLoaded = true" loading="eager" src="https://www.ecowitt.net/home/share?authorize=K86HXD"
         title="Monitoraggio meteo Via Treo"
-      width="100%" [height]="height" scrolling="no"></iframe>
+      style="display:block;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box;border:0;" width="100%" [height]="height" scrolling="auto"></iframe>
     }
   </div>
   <p class="mc-station-note">Fonte: Ecowitt · Consulta la dashboard per l'orario dell'ultimo aggiornamento.</p>
