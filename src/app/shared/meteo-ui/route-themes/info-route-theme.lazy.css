@@ -358,3 +358,28 @@ html body .mc-effemeridi.mc-effemeridi .mc-eph-average strong{font-size:22px!imp
 html body .mc-effemeridi.mc-effemeridi .mc-eph-facts > div{padding:8px 3px!important;}
 html body .mc-effemeridi.mc-effemeridi .mc-eph-facts strong{font-size:clamp(12px,4vw,18px)!important;}
 }
+
+/* MC V859.27 tablet */
+@media (min-width:601px) and (max-width:1024px) {
+html body .mc-info-dashboard :is(.mc-info-tabs,.mc-article-tabs) .mdc-tab__text-label {font-size:17px!important;}
+html body .mc-effemeridi.mc-effemeridi .mc-eph-section h3 {font-size:20px!important;}
+html body .mc-effemeridi.mc-effemeridi table.mc-eph-table :is(th,td) {font-size:14px!important;}
+html body .mc-info-dashboard.mc-info-dashboard:has(.mc-article-list) .mc-info-heading {font-size:21px!important;}
+html body .mc-info-dashboard.mc-info-dashboard .mc-article-title {font-size:18px!important;}
+html body .mc-info-dashboard.mc-info-dashboard .mc-article-content p {font-size:15px!important;}
+html body .mc-info-dashboard.mc-info-dashboard .mc-article-button {font-size:14px!important;}
+html body .mc-effemeridi.mc-effemeridi .mc-eph-scroll table.mc-eph-table :is(th,td) {font-size:14px!important;}
+html body .mc-info-dashboard .mc-articles-section > .mc-info-heading {font-size:21px!important;}
+html body .mc-info-dashboard.mc-info-dashboard .mc-articles-section .mc-article-card .mc-article-title {font-size:16px!important;}
+html body .mc-info-dashboard.mc-info-dashboard .mc-articles-section .mc-article-content p {font-size:13px!important;}
+html body .mc-info-dashboard.mc-info-dashboard .mc-articles-section .mc-article-button {font-size:13px!important;}
+html body .mc-info-dashboard.mc-info-dashboard .mc-info-tabs .mdc-tab__text-label {font-size:14px!important;}
+html body .mc-info-dashboard.mc-info-dashboard .mc-info-tabs .mc-tab-new-badge {font-size:13px!important;}
+html body .mc-info-dashboard.mc-info-dashboard .mc-curiosita .mc-article-title{font-size:16px!important;}
+html body .mc-info-dashboard.mc-info-dashboard .mc-curiosita .mc-article-content p{font-size:13px!important;}
+html body .mc-info-dashboard.mc-info-dashboard .mc-curiosita .mc-article-button{font-size:13px!important;}
+html body .mc-effemeridi.mc-effemeridi .mc-eph-months .mc-eph-month strong{font-size:17px!important;}
+html body .mc-effemeridi.mc-effemeridi .mc-eph-months .mc-eph-month span{font-size:15px!important;}
+html body .mc-effemeridi.mc-effemeridi .mc-eph-average strong{font-size:25px!important;}
+html body .mc-effemeridi.mc-effemeridi .mc-eph-facts strong{font-size:21px!important;}
+}

@@ -121,3 +121,8 @@
 :host .mc-climate-hud .mc-ci-card {padding:1px!important;box-shadow:none!important;}
 :host .mc-climate-hud .mc-ci-figure {margin:3px 0!important;}
 }
+
+/* V859.32 tablet */
+@media (min-width: 601px) and (max-width: 1024px) {
+ :host .mc-climate-hud .mc-ci-description,:host .mc-climate-hud .mc-ci-description p,:host .mc-climate-hud .mc-ci-description :is(b,strong){font-size:16px!important;line-height:1.55!important;} :host .mc-climate-hud .mc-ci-description{padding:10px!important;} :host .mc-climate-hud .mc-ci-card-head h2{font-size:21px!important;} :host .mc-climate-hud .mc-ci-code{font-size:20px!important;} :host .mc-climate-hud .mc-ci-subtitle{font-size:22px!important;} :host .mc-climate-hud .mc-ci-figure{min-width:0;max-width:100%;margin-inline:0;} :host .mc-climate-hud .mc-ci-figure img{display:block;width:100%!important;max-width:100%!important;height:auto!important;} :host .mc-climate-hud .mc-ci-figure figcaption{font-size:13px!important;}
+}

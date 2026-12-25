@@ -37,13 +37,7 @@ export const WEBCAM_V11_ABRUZZO = [
         "fonte":  "www.prowebcam.it",
         "immagine":  "https://www.prowebcam.it/webcam/image/carpineto"
     },
-    {
-        "id":  "mc-v23-de2e0689c230eb58",
-        "luogo":  "MONTEBELLO DI BERTONA - CAMPO DELLE PIANE (PE)",
-        "quota":  450,
-        "fonte":  "www.prowebcam.it",
-        "immagine":  "https://www.prowebcam.it/webcam/image/montebello"
-    },
+    
     {
         "id":  "mc-v23-05839cb48271bb14",
         "luogo":  "PENNE - PORTACALDAIA OVEST (PE)",
@@ -94,13 +88,7 @@ export const WEBCAM_V11_ABRUZZO = [
         "fonte":  "www.prowebcam.it",
         "immagine":  "https://www.prowebcam.it/webcam/image/scalate1"
     },
-    {
-        "id":  "mc-v23-df2fbc36175b639d",
-        "luogo":  "VILLA CELIERA - BELVEDERE (PE)",
-        "quota":  714,
-        "fonte":  "www.prowebcam.it",
-        "immagine":  "https://www.prowebcam.it/webcam/image/villaceliera2"
-    },
+    
 
 {
         "id":  "mc-v21-446d8ecd7f109ec7",
@@ -173,13 +161,7 @@ export const WEBCAM_V11_ABRUZZO = [
         "immagine":  "https://www.ovindoli.tv/webcam/4.jpg"
     },
 
-{
-        "id":  "mc-v16-01853068df1a1002",
-        "luogo":  "L\u0027AQUILA – VISTA DAL QUARTIERE DI SAN GIACOMO (AQ)",
-        "quota":  810,
-        "fonte":  "www.caputfrigoris.it",
-        "immagine":  "https://www.caputfrigoris.it/aquila/web.jpg"
-    },
+
     
     
     {
@@ -2680,13 +2662,7 @@ export const WEBCAM_V11_LAZIO = [
 
 
 
-    {
-        "id":  "ss-v11-01a099c9-8d8a-7147-9b7c-13255bcd9075",
-        "luogo": "VELLETRI (RM)",
-        "quota":  477,
-        "fonte":  "www.meteocloud.it",
-        "immagine":  "https://www.meteocloud.it/ftpservice/webcamhikvision/provinciadiromacomunedivelletricollegiorgi/webcamcollegiorgi.php"
-    },
+    
     {
         "id":  "ss-v11-01a099c9-901f-71dd-9257-8003f1373122",
         "luogo": "VICOVARO (RM)",

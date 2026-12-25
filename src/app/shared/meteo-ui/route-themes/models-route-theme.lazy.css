@@ -87,3 +87,12 @@ html body .mc-models-maps .mc-models-card figcaption {
  html body .mc-models-dashboard .mc-models-tabs .mdc-tab__text-label {font-size:clamp(9px,2.9vw,12px) !important;white-space:nowrap;letter-spacing:0 !important;}
  html body .mc-models-maps .mc-models-note {font-size:11px !important;margin:6px 0 10px !important;}
 }
+
+/* MC V859.27 tablet */
+@media (min-width:601px) and (max-width:1024px) {
+html body .mc-models-dashboard .mc-models-section-title {font-size:20px!important;}
+html body .mc-models-maps .mc-models-meta span {font-size:14px!important;}
+html body .mc-models-maps .mc-models-meta span strong {font-size:15px!important;}
+html body .mc-models-dashboard .mc-models-tabs .mdc-tab__text-label {font-size:14px!important;}
+html body .mc-models-maps .mc-models-note {font-size:13px!important;}
+}

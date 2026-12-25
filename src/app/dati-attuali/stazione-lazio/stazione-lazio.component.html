@@ -50,7 +50,7 @@
     @if (sensori.length < campi.length) {
       <div class="ml-note ml-missing">I sensori senza misure disponibili non sono visualizzati.</div>
     }
-    <h3 class="ml-section-title mc-section-title">STATISTICHE GIORNALIERE · {{ d.giorno }}</h3>
+    <h3 class="ml-section-title mc-section-title">STATISTICHE GIORNALIERE · {{ d.giorno?.split('-')?.reverse()?.join('/') }}</h3>
     @if (statistiche.length) {
       <div class="ml-grid">
         @for (s of statistiche; track s) {

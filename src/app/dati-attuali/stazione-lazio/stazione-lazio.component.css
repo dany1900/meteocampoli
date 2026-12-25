@@ -90,3 +90,92 @@
   .ml-rain-summary { font-size:17px; } .mc-lazio .ml-rain-summary strong { font-size:36px; }
   .ml-footer { font-size:16px; }
 }
+
+/* V859.28 - responsive Lazio station detail */
+@media (max-width:1025px) and (orientation:portrait) {
+ .mc-lazio {padding:14px;font-size:16px;}
+ .mc-lazio .ml-heading h2 {font-size:clamp(18px,3vw,30px)!important;margin:3px 0!important;}
+ .mc-lazio .ml-source,.mc-lazio .ml-note {font-size:14px;}
+ .mc-lazio .ml-temperature-value {font-size:clamp(48px,8vw,82px)!important;}
+ .mc-lazio .ml-label {font-size:16px;}
+ .mc-lazio .ml-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+ .mc-lazio .ml-tile {min-height:90px;padding:10px 6px;gap:5px;}
+ .mc-lazio .ml-value {font-size:28px;}
+}
+@media (max-width:600px) {
+ .mc-lazio {padding:9px!important;font-size:14px;border-radius:12px;}
+ .mc-lazio .ml-heading {gap:7px;padding:0 0 8px;}
+ .mc-lazio .ml-heading-text {flex:1 1 100%;}
+ .mc-lazio .ml-heading h2 {font-size:clamp(15px,4.5vw,19px)!important;}
+ .mc-lazio .ml-source {font-size:12px;}
+ .mc-lazio .ml-altitude {flex-direction:row;justify-content:center;gap:6px;padding:5px 8px;border-radius:8px;width:100%;}
+ .mc-lazio .ml-altitude svg {width:20px;height:17px;}
+ .mc-lazio .ml-altitude>span {font-size:10px;letter-spacing:.3px;}
+ .mc-lazio .ml-altitude strong {font-size:20px!important;white-space:nowrap;}
+ .mc-lazio .ml-altitude small {font-size:11px;}
+ .mc-lazio .ml-toolbar {flex-wrap:nowrap;gap:5px;margin:9px 0;}
+ .mc-lazio .ml-status {flex:1;min-width:0;font-size:clamp(10px,2.9vw,12px);padding:6px;gap:4px;border-radius:8px;min-height:36px;}
+ .mc-lazio .ml-status:before {width:7px;height:7px;}
+ .mc-lazio .ml-toolbar button {width:auto!important;flex:0 0 auto;min-height:36px;padding:5px 7px;font-size:11px!important;gap:4px;border-radius:8px;}
+ .mc-lazio .ml-refresh-symbol {font-size:18px;}
+ .mc-lazio .ml-temperature {gap:7px;margin:9px 0;padding:12px 8px;border-radius:12px;}
+ .mc-lazio .ml-label {font-size:13px;}
+ .mc-lazio .ml-temperature-value {font-size:clamp(46px,13vw,56px)!important;letter-spacing:-1px;}
+ .mc-lazio .ml-extremes {gap:6px;flex-wrap:nowrap;}
+ .mc-lazio .ml-extremes>div {flex:1 1 0;padding:7px 4px;gap:3px;border-radius:8px;}
+ .mc-lazio .ml-extremes>div>span {font-size:11px;}
+ .mc-lazio .ml-extremes strong {font-size:21px!important;}
+ .mc-lazio .ml-note {font-size:11px;line-height:1.4!important;}
+ .mc-lazio .ml-missing {margin:7px 0;}
+ .mc-lazio .ml-section-title {font-size:clamp(11px,3.3vw,15px)!important;margin:12px 0 6px!important;padding:5px 0!important;}
+ .mc-lazio .ml-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:7px 0;}
+ .mc-lazio .ml-tile {min-height:72px;padding:7px 4px;gap:4px;border-radius:9px;}
+ .mc-lazio .ml-value {font-size:24px;}
+ .mc-lazio .ml-chart {margin:8px 0;padding:8px 5px;}
+ .mc-lazio .ml-chart h4 {font-size:14px!important;margin:3px 0 6px!important;}
+ .mc-lazio .ml-chart-extremes {font-size:12px;margin:5px 0;}
+ .mc-lazio .ml-chart-extremes>span {padding:4px 8px;}
+ .mc-lazio .ml-rain-summary {font-size:12px;}
+ .mc-lazio .ml-rain-summary strong {font-size:26px!important;}
+ .mc-lazio .ml-footer {font-size:11px;margin-top:10px;padding-top:8px;}
+ .mc-lazio .ml-message {padding:8px;}
+}
+@media (min-width:480px) and (max-width:600px) { .mc-lazio .ml-grid {grid-template-columns:repeat(3,minmax(0,1fr));} }
+
+/* V859.29 - tablet detail, both orientations */
+@media (min-width:601px) and (max-width:1180px) {
+ .mc-lazio {padding:clamp(12px,1.5vw,18px);font-size:16px;}
+ .mc-lazio .ml-heading {gap:12px;padding:4px 0 12px;flex-wrap:nowrap;}
+ .mc-lazio .ml-heading-text {flex:1 1 0;}
+ .mc-lazio .ml-heading h2 {font-size:clamp(20px,2.5vw,29px)!important;margin:3px 0!important;}
+ .mc-lazio .ml-source,.mc-lazio .ml-note {font-size:14px;}
+ .mc-lazio .ml-altitude {flex-direction:row;gap:7px;padding:9px 12px;border-radius:10px;flex-wrap:wrap;justify-content:center;max-width:42%;}
+ .mc-lazio .ml-altitude svg {width:26px;height:22px;}
+ .mc-lazio .ml-altitude>span {font-size:12px;letter-spacing:.3px;}
+ .mc-lazio .ml-altitude strong {font-size:28px!important;white-space:nowrap;}
+ .mc-lazio .ml-altitude small {font-size:13px;}
+ .mc-lazio .ml-toolbar {margin:12px 0;gap:8px;}
+ .mc-lazio .ml-status {font-size:15px;padding:8px 11px;gap:7px;}
+ .mc-lazio .ml-status:before {width:9px;height:9px;}
+ .mc-lazio .ml-toolbar button {font-size:16px!important;min-height:42px;padding:8px 14px;gap:7px;}
+ .mc-lazio .ml-refresh-symbol {font-size:23px;}
+ .mc-lazio .ml-temperature {padding:16px 12px;gap:9px;margin:12px 0;}
+ .mc-lazio .ml-label {font-size:16px;}
+ .mc-lazio .ml-temperature-value {font-size:clamp(52px,6vw,60px)!important;letter-spacing:-1px;}
+ .mc-lazio .ml-extremes {gap:10px;flex-wrap:nowrap;}
+ .mc-lazio .ml-extremes>div {flex:1 1 0;padding:10px 8px;gap:4px;}
+ .mc-lazio .ml-extremes>div>span {font-size:15px;}
+ .mc-lazio .ml-extremes strong {font-size:30px!important;}
+ .mc-lazio .ml-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0;}
+ .mc-lazio .ml-tile {min-height:88px;padding:10px 7px;gap:5px;}
+ .mc-lazio .ml-value {font-size:28px;}
+ .mc-lazio .ml-section-title {font-size:18px!important;margin:14px 0 8px!important;}
+ .mc-lazio .ml-chart {padding:12px;margin:12px 0;}
+ .mc-lazio .ml-chart h4 {font-size:20px!important;}
+ .mc-lazio .ml-chart-extremes,.mc-lazio .ml-rain-summary {font-size:15px;}
+ .mc-lazio .ml-rain-summary strong {font-size:32px!important;}
+ .mc-lazio .ml-footer {font-size:13px;padding-top:12px;margin-top:14px;}
+}
+@media (min-width:900px) and (max-width:1180px) {
+ .mc-lazio .ml-grid {grid-template-columns:repeat(4,minmax(0,1fr));}
+}

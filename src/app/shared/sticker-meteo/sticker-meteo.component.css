@@ -1232,3 +1232,8 @@
 :host .nm-card .nm-meteo-foot-line{gap:3px!important;}
 :host .nm-card .nm-meteo-source-line{padding-top:3px!important;}
 }
+
+/* V859.32 tablet */
+@media (min-width: 601px) and (max-width: 1024px) {
+ :host .nm-card .nm-card-name h3{font-size:22px!important;line-height:1.2!important;overflow-wrap:anywhere;} :host .nm-card.nm-card-meteo .nm-card-name .nm-meteo-altitudine{font-size:19px!important;} :host .nm-card .nm-label{font-size:15px!important;} :host .nm-card .nm-recency{font-size:14px!important;}
+}

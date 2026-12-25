@@ -64,6 +64,61 @@ export class WebcamAbruzzoComponent implements OnInit {
 // MC_ARCHIVIO_COMPLESSIVO_V33 - unica fonte dati, usata anche dalle viste aggregate.
 export function archivioAggregabile() {
   return [
+    {"id": "maq-v85945-001", "luogo": "AEROPORTO PRETURO SUD (AQ)", "quota": 674, "fonte": "www.meteoregioneabruzzo.it", "immagine": "https://www.meteoregioneabruzzo.it/webcam-aereoporto-aq2/webcam.php"},
+    {"id": "maq-v85945-002", "luogo": "ALTOPIANO DI CASCINA (AQ)", "quota": 1015, "fonte": "www.webcam-abruzzo.it", "immagine": "https://www.webcam-abruzzo.it/altopianocascina/webcam.php"},
+    {"id": "maq-v85945-003", "luogo": "CIVITA DI BAGNO (AQ)", "quota": 637, "fonte": "www.meteoregioneabruzzo.it", "immagine": "https://www.meteoregioneabruzzo.it/webcam-civitadibagno/webcam.php"},
+    {"id": "maq-v85945-004", "luogo": "PESCASSEROLI MONTE DELLE VITELLE (AQ)", "quota": 1820, "fonte": "www.meteoregioneabruzzo.it", "immagine": "https://www.meteoregioneabruzzo.it/rete-meteo/pescasseroli_centro/webcam-montevitelle.php"},
+    {"id": "maq-v85945-005", "luogo": "PIZZOLI (AQ)", "quota": 738, "fonte": "www.meteoregioneabruzzo.it", "immagine": "https://www.meteoregioneabruzzo.it/webcam-pizzoli/webcam.php"},
+    {"id": "maq-v85945-006", "luogo": "VALICO DI FORCA D'ACERO (AQ)", "quota": 1538, "fonte": "www.meteo-lazio.it", "immagine": "https://www.meteo-lazio.it/webcam-forca-rasp/webcam.php"},
+    {"id": "maq-v85945-007", "luogo": "AEROPORTO PRETURO NORD (AQ)", "quota": 674, "fonte": "www.meteoregioneabruzzo.it", "immagine": "https://www.meteoregioneabruzzo.it/webcam-aereoporto-aq/webcam.php"},
+    {"id": "maq-v85945-008", "luogo": "CAMPO DI GIOVE (AQ)", "quota": 1060, "fonte": "www.chietimeteo.it", "immagine": "https://www.chietimeteo.it/cdg/FoscamCamera_E8ABFAA80FAA/snap/webcam2.php"},
+    {"id": "maq-v85945-009", "luogo": "CAMPO FELICE COLLE DESTRO (AQ)", "quota": 1725, "fonte": "webcam.witel.it", "immagine": "https://webcam.witel.it/img/campofelice/ipcam/06/hires/snapshot.jpg"},
+    {"id": "maq-v85945-010", "luogo": "CAMPO FELICE LAGO CISTERNA (AQ)", "quota": 1655, "fonte": "webcam.witel.it", "immagine": "https://webcam.witel.it/img/campofelice/ipcam/07/hires/snapshot.jpg"},
+    {"id": "maq-v85945-011", "luogo": "CAMPO FELICE PARTENZA C.FELICE (AQ)", "quota": 1545, "fonte": "webcam.witel.it", "immagine": "https://webcam.witel.it/img/campofelice/ipcam/12/hires/snapshot.jpg"},
+    {"id": "maq-v85945-012", "luogo": "CAMPO FELICE SNOW PARK (AQ)", "quota": 1620, "fonte": "webcam.witel.it", "immagine": "https://webcam.witel.it/img/campofelice/ipcam/10/hires/snapshot.jpg"},
+    {"id": "maq-v85945-013", "luogo": "CAMPO IMPERATORE 1950 M (AQ)", "quota": 1950, "fonte": "win.meteomont.com", "immagine": "https://win.meteomont.com/webcam/Campo_Imperatore.jpg"},
+    {"id": "maq-v85945-014", "luogo": "CIVITA DI BAGNO SUD EST (AQ)", "quota": 637, "fonte": "www.webcam-abruzzo.it", "immagine": "https://www.webcam-abruzzo.it/civitabagno3/webcam.php"},
+    {"id": "maq-v85945-015", "luogo": "CIVITA DI BAGNO SUD OVEST (AQ)", "quota": 637, "fonte": "www.webcam-abruzzo.it", "immagine": "https://www.webcam-abruzzo.it/civitabagno4/webcam.php"},
+    {"id": "maq-v85945-016", "luogo": "LUCOLI (AQ)", "quota": 930, "fonte": "www.lucoli.it", "immagine": "https://www.lucoli.it/webcam/webcam-Lucoli.jpg"},
+
+    {"id": "mra-v85944-001", "luogo": "VALLEFREDDA - PIANO AREMOGNA (AQ)", "quota": 1404, "fonte": "www.meteoregioneabruzzo.it", "immagine": "https://www.meteoregioneabruzzo.it/rete-meteo/roccaraso-pianoaremogna/webcam_aremogna.php"},
+    
+    {"id": "mra-v85944-010", "luogo": "SULMONA (AQ)", "quota": 400, "fonte": "www.meteoregioneabruzzo.it", "immagine": "https://www.meteoregioneabruzzo.it/webcam_sulmona/FI9900P_00626EA7D640/snap/webcam.php"},
+    {"id": "mra-v85944-012", "luogo": "IL FUCINO DAL MONTE ALTO (AQ)", "quota": 1787, "fonte": "www.meteoregioneabruzzo.it", "immagine": "https://www.meteoregioneabruzzo.it/rete-meteo/fucino-borgo8000/webcamfucino.php"},
+    {"id": "mra-v85944-019", "luogo": "LAGO DI CAMPOTOSTO (AQ)", "quota": 1311, "fonte": "www.meteoregioneabruzzo.it", "immagine": "https://www.meteoregioneabruzzo.it/webcams/lago-campotosto/FoscamCamera_00626EEF1395/snap/webcam.php"},
+    
+    
+    
+    {"id": "mra-v85944-031", "luogo": "ARSITA (TE)", "quota": 560, "fonte": "www.prowebcam.it", "immagine": "https://www.prowebcam.it/webcam/image/arsita"},
+    {"id": "mra-v85944-033", "luogo": "TORTORETO LIDO (TE)", "quota": 1, "fonte": "imgproxy.windy.com", "immagine": "https://imgproxy.windy.com/_/thumbnail/plain/current/1199888126/original.jpg"},
+    {"id": "mra-v85944-038", "luogo": "LORETO APRUTINO (PE)", "quota": 260, "fonte": "www.prowebcam.it", "immagine": "https://www.prowebcam.it/webcam/image/loreto"},
+    {"id": "mra-v85944-041", "luogo": "SAN NICOLAO DI CARAMANICO TERME (PE)", "quota": 700, "fonte": "www.prowebcam.it", "immagine": "https://www.prowebcam.it/webcam/image/sannicolao1"},
+    {"id": "mra-v85944-046", "luogo": "GUARDIAGRELE (CH)", "quota": 575, "fonte": "www.prowebcam.it", "immagine": "https://www.prowebcam.it/webcam/image/guardiagrele"},
+    {"id": "mra-v85944-048", "luogo": "ORTONA PORTO (CH)", "quota": 5, "fonte": "www.prowebcam.it", "immagine": "https://www.prowebcam.it/webcam/image/ortona2"},
+    
+
+    {"id": "mrl-v85937-006", "luogo": "ALTOPIANO DELLE ROCCHE - TERRANERA (AQ)", "quota": 1260, "fonte": "www.webcam-abruzzo.it", "immagine": "https://www.webcam-abruzzo.it/altopianodellerocche/webcam.php"},
+    
+    {"id": "mrl-v85937-014", "luogo": "ARINGO DI MONTEREALE (AQ)", "quota": 985, "fonte": "www.aringo.eu", "immagine": "https://www.aringo.eu/cam/cam1.jpg"},
+    {"id": "mrl-v85937-015", "luogo": "ARINGO DI MONTEREALE (AQ)", "quota": 985, "fonte": "www.aringo.eu", "immagine": "https://www.aringo.eu/cam/cam2.jpg"},
+    
+    {"id": "mrl-v85937-025", "luogo": "CAMPO FELICE (AQ)", "quota": 1545, "fonte": "www.webcam-abruzzo.it", "immagine": "https://www.webcam-abruzzo.it/campofelice/mra-aq42/webcam.php"},
+    {"id": "mrl-v85937-037", "luogo": "CARSOLI (AQ)", "quota": 605, "fonte": "www.meteoregioneabruzzo.it", "immagine": "https://www.meteoregioneabruzzo.it/webcams/carsoli/FI9900P_00626E9449B9/snap/webcam33.jpg"},
+    
+    {"id": "mrl-v85937-050", "luogo": "COLLEBRINCIONI (AQ)", "quota": 1090, "fonte": "www.webcam-abruzzo.it", "immagine": "https://www.webcam-abruzzo.it/collebrincioni/webcam.php"},
+    
+    {"id": "mrl-v85937-085", "luogo": "MARSIA (AQ)", "quota": 1410, "fonte": "imgproxy.windy.com", "immagine": "https://imgproxy.windy.com/_/full/plain/current/1637697480/original.jpg"},
+    
+    
+    {"id": "mrl-v85937-113", "luogo": "PESCASSEROLI (AQ)", "quota": 1170, "fonte": "www.meteoregioneabruzzo.it", "immagine": "https://www.meteoregioneabruzzo.it/webcams/pescasseroli-paese/FI9900P_00626E6E7207/snap/webcam.php"},
+    {"id": "mrl-v85937-114", "luogo": "PESCASSEROLI (AQ)", "quota": 1170, "fonte": "www.webcam-abruzzo.it", "immagine": "https://www.webcam-abruzzo.it/pescasseroli-ovest/webcam.php"},
+    {"id": "mrl-v85937-115", "luogo": "PESCASSEROLI - VALLECHIARA (AQ)", "quota": 1190, "fonte": "www.meteoregioneabruzzo.it", "immagine": "https://www.meteoregioneabruzzo.it/webcams/pescasseroli_vallechiara/FI9900P_00626E85D8AA/snap/webcam.php"},
+    
+    
+    {"id": "mrl-v85937-153", "luogo": "SELLA DI CORNO (AQ)", "quota": 987, "fonte": "www.meteoaquilano.it", "immagine": "https://www.meteoaquilano.it/webcam/FoscamCamera_00626ED84D31/snap/webcam.php"},
+    {"id": "mrl-v85937-158", "luogo": "TAGLIACOZZO - PICCOLA SVIZZERA (AQ)", "quota": 990, "fonte": "www.meteoregioneabruzzo.it", "immagine": "https://www.meteoregioneabruzzo.it/webcams/piccola_svizzera/FI9900P_00626E6D2154/snap/webcam.php"},
+    {"id": "mrl-v85937-163", "luogo": "TUFO BASSO (AQ)", "quota": 820, "fonte": "www.meteoregioneabruzzo.it", "immagine": "https://www.meteoregioneabruzzo.it/webcams/tufo_basso/webcam.php"},
+
     ...WEBCAM_V11_ABRUZZO,
     ...WEBCAM_V10_ABRUZZO,
     {"id": "abruzzo-aq-01", "luogo": "PESCASSEROLI - VISTA SUL PAESE (AQ)", "quota": 1167, "fonte": "www.meteoregioneabruzzo.it", "windyId": "1609880545", "immagine": "https://www.meteoregioneabruzzo.it/webcam-pescasseroli/webcam.php"},
@@ -145,14 +200,7 @@ export function archivioAggregabile() {
       "fonte": "www.ovindolimagnola.it",
       "immagine": "https://ovindolimagnola.it/ovindolimagnola.it/webcam01/MMI_image_01.jpg"
     },
-    {
-      "id": "abruzzo-aq-14",
-      "luogo": "OVINDOLI - PESE (AQ)",
-      "quota": 1375,
-      "fonte": "webcams.ventusky.com",
-      "immagine": "https://webcams.ventusky.com/data/25/298103925/hour/20261101_1200.jpg?1793534883",
-      "storica": true
-    },
+    
     {
       "id": "abruzzo-aq-15",
       "luogo": "CAMPO FELICE - ARRIVO SEGGIOVIA BRECCIARA (AQ)",
@@ -296,13 +344,7 @@ export function archivioAggregabile() {
       "fonte": "windy.com",
       "windyId": "1738611786"
     },
-    {
-      "id": "abruzzo-aq-39",
-      "luogo": "L AQUILA (AQ)",
-      "quota": 714,
-      "fonte": "www.meteoregioneabruzzo.it",
-      "immagine": "https://images-webcams.windy.com/11/1627720211/current/full/1627720211.jpg"
-    },
+    
     {"id": "abruzzo-aq-40", "luogo": "TAGLIACOZZO - POGGETELLO (AQ)", "quota": 814, "fonte": "www.meteoregioneabruzzo.it", "immagine": "https://www.meteoregioneabruzzo.it/webcams/poggetello/FI9900P_00626E85DF2C/snap/webcam.php", "windyId": "1644522439"},
     {
       "id": "abruzzo-aq-41",
@@ -395,12 +437,6 @@ export function archivioAggregabile() {
       "fonte": "www.torrevecchiameteo.it",
       "immagine": "https://www.meteotorre.it/webcam3/webcam.jpg"
     },
-    {
-      "id": "abruzzo-pe-55",
-      "luogo": "PESCARA - PORTO TURISTICO (PE)",
-      "quota": 5,
-      "fonte": "www.pescarameteo.net",
-      "immagine": "https://images-webcams.windy.com/20/1518822820/current/full/1518822820.jpg"
-    }
+    
   ];
 }

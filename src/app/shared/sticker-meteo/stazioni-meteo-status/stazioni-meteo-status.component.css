@@ -338,3 +338,8 @@
  :host :is(.mc-note-icon,.mc-temporal-icon) {width:15px!important;height:15px!important;flex:0 0 15px!important;}
  :host .mc-status-note {font-size:13px!important;padding:7px!important;margin:5px 0!important;}
 }
+
+/* V859.32 tablet */
+@media (min-width: 601px) and (max-width: 1024px) {
+ :host .mc-info-note {padding:8px 12px!important;margin:7px 0!important;border-radius:9px!important;} :host .mc-info-note-row{gap:3px!important;} :host .mc-info-note .mc-info-note-title{font-size:17px!important;line-height:1.25!important;} :host .mc-info-note .mc-info-note-text{font-size:14px!important;line-height:1.4!important;font-weight:500!important;} :host :is(.mc-note-icon,.mc-temporal-icon){width:19px!important;height:19px!important;flex-basis:19px!important;} :host .mc-status-note{font-size:15px!important;padding:9px!important;}
+}

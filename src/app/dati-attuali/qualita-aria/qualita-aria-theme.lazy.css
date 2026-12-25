@@ -1261,3 +1261,46 @@ html body .qualita-aria-page.mc-qa-hud.mc-qa-hud .qa-legend-items span{padding:5
 html body .qualita-aria-page.mc-qa-hud.mc-qa-hud .qa-extra-index{padding:3px!important;}
 html body .qualita-aria-page.mc-qa-hud.mc-qa-hud .qa-extra-value small{display:block!important;}
 }
+
+/* MC V859.27 tablet */
+@media (min-width:601px) and (max-width:1024px) {
+html body .qualita-aria-page.mc-qa-hud .qa-card-heading h3 {font-size:28px!important;}
+html body .qualita-aria-page.mc-qa-hud .qa-eyebrow {font-size:17px!important;}
+html body .qualita-aria-page.mc-qa-hud .qa-pm-values span {font-size:22px!important;}
+html body .qualita-aria-page.mc-qa-hud .qa-extra-name {font-size:18px!important;}
+html body .qualita-aria-page.mc-qa-hud .qa-extra-index {font-size:16px!important;}
+html body .qualita-aria-page.mc-qa-hud .qa-subindex-item strong {font-size:28px!important;}
+html body .qualita-aria-page.mc-qa-hud .qa-limits-table :is(th,td) {font-size:15px!important;}
+html body .qualita-aria-page.mc-qa-hud .title-micro-section {font-size:20px!important;}
+html body .qualita-aria-page.mc-qa-hud #mc-qa-aqi > .title-micro-section {font-size:18px!important;}
+html body .qualita-aria-page.mc-qa-hud :is(.qa-section-description,.qa-intro p) {font-size:14px!important;}
+html body .qualita-aria-page.mc-qa-hud .qa-toolbar {font-size:13px!important;}
+html body .qualita-aria-page.mc-qa-hud .qa-refresh {font-size:14px!important;}
+html body .qualita-aria-page.mc-qa-hud .qa-eyebrow {font-size:15px!important;}
+html body .qualita-aria-page.mc-qa-hud .qa-card-heading h3 {font-size:28px!important;}
+html body .qualita-aria-page.mc-qa-hud .qa-card-heading p {font-size:13px!important;}
+html body .qualita-aria-page.mc-qa-hud .qa-aqi-number {font-size:28px!important;}
+html body .qualita-aria-page.mc-qa-hud .qa-quality-label {font-size:21px!important;}
+html body .qualita-aria-page.mc-qa-hud .qa-aqi-caption {font-size:13px!important;}
+html body .qualita-aria-page.mc-qa-hud .qa-pm-values span {font-size:14px!important;}
+html body .qualita-aria-page.mc-qa-hud .qa-pm-values strong {font-size:23px!important;}
+html body .qualita-aria-page.mc-qa-hud .qa-card-footer {font-size:13px!important;}
+html body .qualita-aria-page.mc-qa-hud .qa17-labels {font-size:13px!important;}
+html body .qualita-aria-page.mc-qa-hud :is(.qa-extra-name,.qa-city-name,.qa-city-quality,.qa-subindex-item span) {font-size:14px!important;}
+html body .qualita-aria-page.mc-qa-hud :is(.qa-city-aqi,.qa-subindex-item strong) {font-size:28px!important;}
+html body .qualita-aria-page.mc-qa-hud :is(.qa-extra-note,.qa-extra-index,.qa-city-pm strong,.qa-city-pm > div) {font-size:13px!important;}
+html body .qualita-aria-page.mc-qa-hud.mc-qa-hud :is(.qa-city-name,.qa-extra-name,.qa-city-quality,.qa-extra-note,.qa-extra-index){font-size:14px!important;}
+html body .qualita-aria-page.mc-qa-hud.mc-qa-hud :is(.qa-city-aqi,.qa-extra-value,.qa-extra-card > strong){font-size:25px!important;}
+html body .qualita-aria-page.mc-qa-hud.mc-qa-hud :is(.qa-city-aqi small,.qa-extra-value small){font-size:13px!important;}
+html body .qualita-aria-page.mc-qa-hud.mc-qa-hud .qa-city-pm > div{font-size:13px!important;}
+html body .qualita-aria-page.mc-qa-hud.mc-qa-hud .qa-city-pm strong{font-size:13px!important;}
+html body .qualita-aria-page.mc-qa-hud.mc-qa-hud .qa-legend-items span{font-size:13px!important;}
+}
+
+/* MC V859.30 */
+@media (min-width:601px) and (max-width:1180px) {
+html body .qualita-aria-page.mc-qa-hud.mc-qa-hud :is(.qa-cities-grid,.qa-legend-items) {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;}
+html body .qualita-aria-page.mc-qa-hud.mc-qa-hud .qa-city-card {min-width:0!important;min-height:0!important;padding:10px!important;gap:5px!important;}
+html body .qualita-aria-page.mc-qa-hud.mc-qa-hud .qa-legend-items span {display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;min-height:38px!important;padding:6px!important;font-size:13px!important;text-align:center!important;white-space:normal!important;}
+html body .qualita-aria-page.mc-qa-hud.mc-qa-hud .qa-city-pm {margin-top:8px!important;padding-top:8px!important;}
+}

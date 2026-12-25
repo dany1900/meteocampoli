@@ -765,6 +765,15 @@ export class WebcamDashboardComponent implements OnInit, OnChanges, AfterViewIni
       if (width <= 0) continue;
       const key = [width, window.innerWidth, window.innerHeight, this.layout, el.textContent].join('|');
       if (this.titoliMisurati.get(el) === key && el.scrollWidth <= el.clientWidth) continue;
+      // MC_V85938_TITLES
+      if (window.innerWidth <= 767) {
+        el.style.removeProperty('font-size');
+        el.style.removeProperty('letter-spacing');
+        el.style.removeProperty('white-space');
+        el.style.removeProperty('overflow-wrap');
+        this.titoliMisurati.set(el, key);
+        continue;
+      }
       el.style.removeProperty('font-size');
       el.style.removeProperty('letter-spacing');
       el.style.setProperty('white-space', 'nowrap', 'important');

@@ -1079,3 +1079,16 @@
 :host .mc-forecast-hud .mc-fc-local .mc-fc-embed:has(.mc-fc-v60-scroll) {aspect-ratio:auto!important;}
 :host .mc-forecast-hud .mc-fc-local .mc-fc-card:not(:has(h2,iframe,button,section)) {display:none!important;}
 }
+
+/* MC V859.27 tablet */
+@media (min-width:601px) and (max-width:1024px) {
+:host .mc-forecast-hud .mc-fc-header h2.header-macro-section {font-size:26px!important;}
+:host .mc-forecast-hud .mc-fc-group-title {font-size:22px!important;}
+:host .mc-forecast-hud .mc-fc-card .title-micro-section {font-size:23px!important;}
+:host .mc-forecast-hud .mc-fc-zoom-note {font-size:17px!important;}
+:host .mc-forecast-hud .mc-fc-shortcut .mc-choice-label {font-size:13px!important;}
+:host .mc-forecast-hud .mc-fc-card .cape-controls button {font-size:15px!important;}
+:host .mc-forecast-hud .mc-fc-card summary {font-size:17px!important;}
+:host .mc-forecast-hud .mc-fc-local .mc-windy-map-details summary {font-size:15px!important;}
+:host .mc-forecast-hud .mc-fc-card summary.forecast-note-title {font-size:14px!important;}
+}

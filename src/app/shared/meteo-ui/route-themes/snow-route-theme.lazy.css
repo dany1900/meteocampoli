@@ -118,3 +118,22 @@ html body .mc-snow-dashboard.mc-snow-dashboard .nm-page .nm-filter-note{font-siz
 html body .mc-snow-dashboard.mc-snow-dashboard .nm-page .nm-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;gap:6px!important;}
 html body .mc-snow-dashboard.mc-snow-dashboard .nm-page .nm-results-head{gap:6px!important;}
 }
+
+/* MC V859.27 tablet */
+@media (min-width:601px) and (max-width:1024px) {
+html body .mc-snow-dashboard.mc-snow-dashboard .nm-page .nm-intro p{font-size:15px!important;}
+html body .mc-snow-dashboard.mc-snow-dashboard .nm-page .nm-tab{font-size:16px!important;}
+html body .mc-snow-dashboard.mc-snow-dashboard .nm-page .nm-tab-count{font-size:21px!important;}
+html body .mc-snow-dashboard.mc-snow-dashboard .nm-page .nm-controls-main label{font-size:13px!important;}
+html body .mc-snow-dashboard.mc-snow-dashboard .nm-page .nm-controls-main :is(input,select){font-size:13px!important;}
+html body .mc-snow-dashboard.mc-snow-dashboard .nm-page .nm-check{font-size:13px!important;}
+html body .mc-snow-dashboard.mc-snow-dashboard .nm-page .nm-check small{font-size:13px!important;}
+html body .mc-snow-dashboard.mc-snow-dashboard .nm-page .nm-stat span{font-size:13px!important;}
+html body .mc-snow-dashboard.mc-snow-dashboard .nm-page .nm-stat strong:not(.nm-stat-date){font-size:26px!important;}
+html body .mc-snow-dashboard.mc-snow-dashboard .nm-page .nm-stat .nm-stat-date{font-size:14px!important;}
+html body .mc-snow-dashboard.mc-snow-dashboard .nm-page .nm-title{font-size:17px!important;}
+html body .mc-snow-dashboard.mc-snow-dashboard .nm-page .nm-actions button{font-size:14px!important;}
+html body .mc-snow-dashboard.mc-snow-dashboard .nm-page .nm-check{font-size:13px!important;}
+html body .mc-snow-dashboard.mc-snow-dashboard .nm-page .nm-warning{font-size:14px!important;}
+html body .mc-snow-dashboard.mc-snow-dashboard .nm-page .nm-filter-note{font-size:13px!important;}
+}

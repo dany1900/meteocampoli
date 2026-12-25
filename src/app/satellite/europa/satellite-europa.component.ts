@@ -17,7 +17,7 @@ type GruppoSatellite = 'satellite' | 'fulmini' | 'cumulate' | 'temperature' | 's
 @Component({
     selector: 'satellite-europa',
     templateUrl: './satellite-europa.component.html',
-    styleUrls: ['../satellite.component.css'],
+    styleUrls: ['../satellite.component.css', './satellite-europa-v85949.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [CommonModule, MeteoUiModule, SatelliteLeafV68Module]

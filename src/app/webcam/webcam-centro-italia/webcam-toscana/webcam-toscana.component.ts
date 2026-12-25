@@ -70,6 +70,12 @@ export class WebcamToscanaComponent implements OnInit {
 // MC_ARCHIVIO_COMPLESSIVO_V33 - unica fonte dati, usata anche dalle viste aggregate.
 export function archivioAggregabile() {
   return [
+    {"id": "mrl-v85937-041", "luogo": "CASTELL AZZARA - LOC. SELVENA (GR)", "quota": 685, "fonte": "zarameteo.altervista.org", "immagine": "https://zarameteo.altervista.org/selvena/webcam.php"},
+    {"id": "mrl-v85937-089", "luogo": "MONTE AMIATA - VETTA (GR)", "quota": 1678, "fonte": "www.panoramiweb.it", "immagine": "http://www.panoramiweb.it/wp-content/vettamiata/webcam.php"},
+    {"id": "mrl-v85937-090", "luogo": "MONTE AMIATA - VETTA (GR)", "quota": 1678, "fonte": "meteoaquesio.altervista.org", "immagine": "https://meteoaquesio.altervista.org/gg/FI9900P_00626EA28907/snap/webcam.php"},
+    {"id": "mrl-v85937-091", "luogo": "MONTE AMIATA - VETTA (GR)", "quota": 1678, "fonte": "www.panoramiweb.it", "immagine": "http://www.panoramiweb.it/wp-content/vettamiata/webcam1.php"},
+    {"id": "mrl-v85937-128", "luogo": "PRATO DELLE MACINAIE (GR)", "quota": 1385, "fonte": "lemacinaie.it", "immagine": "https://lemacinaie.it/webcam-macinaie2.php"},
+
     ...WEBCAM_V11_TOSCANA,
     ...WEBCAM_V10_TOSCANA,
 

@@ -64,6 +64,10 @@ export class WebcamUmbriaComponent implements OnInit {
 // MC_ARCHIVIO_COMPLESSIVO_V33 - unica fonte dati, usata anche dalle viste aggregate.
 export function archivioAggregabile() {
   return [
+    {"id": "mrl-v85937-053", "luogo": "FABRO (TR)", "quota": 390, "fonte": "admin.meteobridge.com", "immagine": "https://admin.meteobridge.com/cam/974efe5780eca570a1f578fc3a34f187/camplus.jpg"},
+    {"id": "mrl-v85937-055", "luogo": "FABRO - LOC. COLONNETTA (TR)", "quota": 253, "fonte": "content.meteobridge.com", "immagine": "https://content.meteobridge.com/cam/b7c057ff79b04dd333c68ae34f3e0e73/camplus.jpg"},
+    {"id": "mrl-v85937-127", "luogo": "PORANO (TR)", "quota": 457, "fonte": "www.meteoporano.it", "immagine": "https://www.meteoporano.it/Webcam.jpg"},
+
     ...WEBCAM_V11_UMBRIA,
 
     // ========================================

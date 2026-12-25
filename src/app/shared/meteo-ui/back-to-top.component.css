@@ -97,3 +97,8 @@
 :host .mc-back-top svg{width:17px!important;height:17px!important;}
 :host .mc-back-top span{font-size:9px!important;}
 }
+
+/* V859.32 tablet */
+@media (min-width: 601px) and (max-width: 1024px) {
+ :host .mc-back-top{position:fixed!important;display:flex!important;right:12px!important;bottom:calc(24px + env(safe-area-inset-bottom,0px))!important;width:44px!important;height:46px!important;min-width:44px!important;min-height:46px!important;padding:3px!important;border-radius:10px!important;z-index:9990!important;font-size:11px!important;} :host .mc-back-top svg{width:22px!important;height:22px!important;} :host .mc-back-top span{font-size:11px!important;}
+}

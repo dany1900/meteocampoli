@@ -34,6 +34,25 @@ export class WebCamLimitrofeComponent implements OnInit {
 // MC_ARCHIVIO_COMPLESSIVO_V33 - unica fonte dati, usata anche dalle viste aggregate.
 export function archivioAggregabile() {
   return [
+    {"id": "maq-v85945-004", "luogo": "PESCASSEROLI MONTE DELLE VITELLE (AQ)", "quota": 1820, "fonte": "www.meteoregioneabruzzo.it", "immagine": "https://www.meteoregioneabruzzo.it/rete-meteo/pescasseroli_centro/webcam-montevitelle.php"},
+    {"id": "maq-v85945-006", "luogo": "VALICO DI FORCA D'ACERO (AQ)", "quota": 1538, "fonte": "www.meteo-lazio.it", "immagine": "https://www.meteo-lazio.it/webcam-forca-rasp/webcam.php"},
+
+    {"id": "mra-v85944-012", "luogo": "IL FUCINO DAL MONTE ALTO (AQ)", "quota": 1787, "fonte": "www.meteoregioneabruzzo.it", "immagine": "https://www.meteoregioneabruzzo.it/rete-meteo/fucino-borgo8000/webcamfucino.php"},
+    
+
+    
+    {"id": "mrl-v85937-010", "luogo": "ANAGNI - LOC. PANTANELLO (FR)", "quota": 234, "fonte": "www.meteoliri.it", "immagine": "http://www.meteoliri.it/weatherAN/webcam.jpg"},
+    
+    
+    {"id": "mrl-v85937-043", "luogo": "CECCANO (FR)", "quota": 220, "fonte": "www.meteoliri.it", "immagine": "https://www.meteoliri.it/meteoceccano/webcam/webcam2.php"},
+    {"id": "mrl-v85937-057", "luogo": "FERENTINO (FR)", "quota": 365, "fonte": "www.meteoferentino.it", "immagine": "https://www.meteoferentino.it/webcam/current2.jpg"},
+    {"id": "mrl-v85937-067", "luogo": "FROSINONE CENTRO (FR)", "quota": 270, "fonte": "frosinonemeteo.it", "immagine": "https://frosinonemeteo.it/webcam2/webcam.php"},
+    
+    {"id": "mrl-v85937-124", "luogo": "PONTECORVO (FR)", "quota": 98, "fonte": "meteopontecorvo.altervista.org", "immagine": "https://meteopontecorvo.altervista.org/webcam/webcam.jpg?"},
+    {"id": "lazio-fr-02", "luogo": "CAMPOCATINO – IL PIAZZALE DEL PAESE (FR)", "quota": 1800, "fonte": "www.campocatinometeo.it", "windyId": "1258320410", "immagine": "https://www.campocatinometeo.it/capture1.jpg"},
+    {"id": "lazio-fr-03", "luogo": "CAMPOSTAFFI - MONTE TARINO (FR)", "quota": 1961, "fonte": "www.hellotelwifi.it", "immagine": "https://www.hellotelwifi.it/campostaffi/webcamcampostaffi1.jpg"},
+    {"id": "lazio-fr-04", "luogo": "CAMPOSTAFFI - RIFUGIO VIPERELLA (FR)", "quota": 1806, "fonte": "www.meteo-lazio.it", "immagine": "https://www.meteo-lazio.it/webcams/campo_staffi_2021/FoscamCamera_00626EEF6572/snap/webcam.php"},
+
     {"id":"mc-v121-meteoliri-0","luogo":"ISOLA DEL LIRI - PANORAMA 0 (FR)","quota": 217 /* quota indicativa del centro abitato */,"fonte":"www.meteoliri.it","immagine":"https://www.meteoliri.it/webcam0.jpg"},
     {"id":"mc-v121-meteoliri-1","luogo":"ISOLA DEL LIRI - PANORAMA 1 (FR)","quota": 217 /* quota indicativa del centro abitato */,"fonte":"www.meteoliri.it","immagine":"https://www.meteoliri.it/webcam1.jpg"},
     {"id":"mc-v121-meteoliri-2","luogo":"ISOLA DEL LIRI - PANORAMA 2 (FR)","quota": 217 /* quota indicativa del centro abitato */,"fonte":"www.meteoliri.it","immagine":"https://www.meteoliri.it/webcam2.jpg"},
@@ -59,13 +78,7 @@ export function archivioAggregabile() {
     },
     
     
-    {
-      "id": "8",
-      "luogo": "ARPINO (FR)",
-      "quota": 500,
-      "fonte": "sre.altervista.org",
-      "immagine": "https://sre.altervista.org/webcam/webcam.php"
-    },
+    
     {
       "id": "9",
       "luogo": "CASTELLIRI - VIA SELVA (FR)",
@@ -88,13 +101,6 @@ export function archivioAggregabile() {
       "fonte": "www.meteoliri.it",
       "immagine": "https://www.meteoliri.it/davisFI/webcam.jpg"
 },
-    {
-      "id": "12",
-      "luogo": "FROSINONE (FR)",
-      "quota": 300,
-      "fonte": "alatrimeteo.altervista.org",
-      "immagine": "https://alatrimeteo.altervista.org/foscam/FoscamCamera_00626EECEA8F/snap/webcamlogo1.php"
-    },
     {
       "id": "13",
       "luogo": "FERENTINO (FR)",
@@ -127,9 +133,8 @@ export function archivioAggregabile() {
       "id": "17",
       "luogo": "ALATRI (FR)",
       "quota": 320,
-      "fonte": "webcams.ventusky.com",
-      "immagine": "https://webcams.ventusky.com/data/38/934954238/hour/20261101_1100.jpg?1793532757",
-      "storica": true
+      "fonte": "alatrimeteo.altervista.org",
+      "immagine": "https://alatrimeteo.altervista.org/foscam/FoscamCamera_00626EECEA8F/snap/webcamlogo1.php"
     },
     {
       "id": "18",
