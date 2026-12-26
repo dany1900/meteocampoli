@@ -212,8 +212,37 @@ export class StoricoStazioneComponent implements OnChanges, AfterViewInit, OnDes
       if (el.parentElement) fitLabel(el, el.parentElement, el.tagName === 'H2' ? 48 : 25);
     });
     this.host.nativeElement.querySelectorAll<HTMLElement>('.toolbar .font-macro-area, .toolbar .eyebrow, .metrics .font-card-label').forEach(el => {
-      if (el.parentElement) fitLabel(el, el.parentElement, el.classList.contains('font-macro-area') ? 32 : 16);
+      if (el.parentElement) fitLabel(el, el.parentElement, el.classList.contains('font-macro-area') ? 46 : 24);
     });
+    this.host.nativeElement.querySelectorAll<HTMLElement>('.panel .status.font-dettagli').forEach(el => {
+      if (el.parentElement) fitLabel(el, el.parentElement, 19);
+    });
+    this.host.nativeElement.querySelectorAll<HTMLElement>('.metrics .font-card-valore').forEach(el => {
+      el.style.removeProperty('--mc85963-fit');
+      const cap = parseFloat(window.getComputedStyle(el).fontSize);
+      if (!cap || !el.clientWidth) return;
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const width = range.getBoundingClientRect().width;
+      const size = Math.max(1, Math.floor(Math.min(cap, width ? cap * Math.max(1, el.clientWidth - 2) / width : cap) * 10) / 10);
+      el.style.setProperty('--mc85963-fit', `${size}px`);
+    });
+    // V859.66: uniform typography within each metric row on mobile/tablet.
+    if (window.matchMedia('(max-width: 1100px), (pointer: coarse)').matches) {
+      this.host.nativeElement.querySelectorAll<HTMLElement>('.panel .metrics').forEach(group => {
+        for (const [selector, prop] of [
+          ['.font-card-label', '--mc858-fit'],
+          ['.font-card-valore', '--mc85963-fit']
+        ]) {
+          const elements = Array.from(group.querySelectorAll<HTMLElement>(selector));
+          const sizes = elements.map(el => parseFloat(window.getComputedStyle(el).fontSize)).filter(n => Number.isFinite(n) && n > 0);
+          if (sizes.length) {
+            const size = Math.min(...sizes);
+            elements.forEach(el => el.style.setProperty(prop, `${size}px`));
+          }
+        }
+      });
+    }
     tables.forEach(table => {
       table.querySelectorAll<HTMLElement>('th .font-tabella-header, th .font-tabella-unita').forEach(el => {
         const cell = el.closest('th');

@@ -1,11 +1,24 @@
 <br>
 <h2 class="title-micro-section">{{ titleImgRadar }}</h2>
-@if (!imageUnavailableV669) {
-<img class="mc-v746-satellite-image" decoding="async" [ngClass]="class" [attr.src]="immagineCorrente || null" [alt]="infoAlt" width="1048"
-     (error)="errorHandler()" [mcImageZoom]="titleImgRadar" tabindex="0"
-     [ngStyle]="{zoom: zoom}" loading="lazy" fetchpriority="low" referrerpolicy="no-referrer"/>
-} @else {
-  <p class="mc-panel-secondary" role="status">Mappa temporaneamente non disponibile.</p>
-  <button type="button" class="mc-choice-button" (click)="retryImageV669()">Riprova</button>
-}
+<div class="mc-v20-satellite-shell" [class.mc-v20-has-satellite]="activeV20 >= 0" [attr.aria-busy]="loadingV20">
+  @if (!imageUnavailableV669 || activeV20 >= 0) {
+    @for (f of framesV20; track f.token; let slot = $index) {
+      <img class="mc-v746-satellite-image" decoding="async" [ngClass]="class"
+           [class.mc-v20-sat-stage]="activeV20 >= 0 ? activeV20 !== slot : slot !== 0"
+           [attr.src]="f.url || null" [alt]="infoAlt" width="1048"
+           (load)="frameLoadedV20(slot,f.token,$event)" (error)="frameErrorV20(slot,f.token)"
+           [mcImageZoom]="titleImgRadar" [attr.tabindex]="activeV20 === slot ? 0 : -1"
+           [ngStyle]="{zoom: zoom}" loading="eager" fetchpriority="low" referrerpolicy="no-referrer"/>
+    }
+    @if (activeV20 < 0 || loadingV20) {
+      <div class="mc-v20-satellite-wait" role="status">{{ activeV20 >= 0 ? 'Aggiornamento mappa…' : 'Caricamento mappa satellitare…' }}</div>
+    }
+  }
+  @if (imageUnavailableV669) {
+    <div class="mc-v20-satellite-error" role="status">
+      {{activeV20 >= 0 ? 'Ultima mappa disponibile · aggiornamento non riuscito' : 'Mappa temporaneamente non disponibile.'}}
+      <button type="button" class="mc-choice-button" (click)="retryImageV669()">Riprova</button>
+    </div>
+  }
+</div>
 <br/>

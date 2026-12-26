@@ -1,4 +1,57 @@
 export const WEBCAM_V11_ABRUZZO = [
+{"id": "cl-v85972-214", "luogo": "PESCASSEROLI (AQ)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/pescasseroli/pescasseroli.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=pescasseroli"},
+{"id": "cl-v85972-215", "luogo": "CAMPO FELICE (AQ)", "quota": 1714, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/campofelice/seggioviacolledestro.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=campofelice2"},
+{"id": "cl-v85972-216", "luogo": "SCANNO (AQ)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/scanno/passogodi.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=scanno"},
+{"id": "cl-v85972-218", "luogo": "PESCOCOSTANZO (AQ)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/pescocostanzo/pescocostanzo.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=pescocostanzo"},
+{"id": "cl-v85972-219", "luogo": "MONTE PRATELLO (AQ)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/roccaraso/pratellodirettissima.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=pratellodirettissima"},
+{"id": "cl-v85972-220", "luogo": "CASTEL DI SANGRO (AQ)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/casteldisangro/casteldisangro.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=casteldisangro"},
+{"id": "cl-v85972-221", "luogo": "ROCCARASO AREMOGNA (AQ)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/roccaraso/aremognapallottieri.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=roccarasopallottieri"},
+{"id": "cl-v85972-222", "luogo": "ROCCARASO CENTRO (AQ)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/roccaraso/roccarasocentro.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=roccaraso"},
+{"id": "cl-v85972-223", "luogo": "ROCCARASO AREMOGNA MT. 1500 (AQ)", "quota": 1500, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/roccaraso/aremognapianoro.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=roccarasoaremognamacchione"},
+{"id": "cl-v85972-224", "luogo": "ROCCARASO AREMOGNA MT 1500 (AQ)", "quota": 1500, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/roccaraso/aremognagravare.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=roccarasobiancaneve"},
+{"id": "cl-v85972-226", "luogo": "RIVISONDOLI (AQ)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/rivisondoli/rivisondoli.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=rivisondoli"},
+{"id": "cl-v85972-227", "luogo": "CAMPO DI GIOVE (AQ)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/campodigiove/campodigiove.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=campodigiove"},
+{"id": "cl-v85972-228", "luogo": "MAJELLA (CH)", "quota": 1310, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/maiella/rifugiolabaita.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=majella"},
+{"id": "cl-v85972-230", "luogo": "CAMPO FELICE (AQ)", "quota": 1658, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/campofelicepistagemelli.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=campofelice3"},
+{"id": "cl-v85972-232", "luogo": "ROCCA DI MEZZO - ROVERE (AQ)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/rovere/rovere.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=rovere"},
+{"id": "cl-v85972-234", "luogo": "CAMPO IMPERATORE (AQ)", "quota": 2150, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/campoimperatore/campoimperatore.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=campoimperatore"},
+{"id": "cl-v85972-235", "luogo": "L'AQUILA (AQ)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/aquila/aquilatorrette.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=aquila"},
+{"id": "cl-v85972-237", "luogo": "BARREA (AQ)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/barrea/barrea.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=barrea"},
+{"id": "cl-v85972-244", "luogo": "MAIELLA (CH)", "quota": 1892, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/maiella/rifugiopomilio.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=maiella2"},
+{"id": "cl-v85972-245", "luogo": "OVINDOLI MONTE MAGNOLA (AQ)", "quota": 1440, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/ovindoli/montefreddo.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=ovindolimagnola"},
+{"id": "cl-v85972-246", "luogo": "OVINDOLI MONTE MAGNOLA (AQ)", "quota": 1880, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/ovindoli/montemagnolaimbarco.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=ovindolimagnola2"},
+{"id": "cl-v85972-247", "luogo": "OVINDOLI MONTE MAGNOLA (AQ)", "quota": 1441, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/ovindoli/montemagnolaimbarco3.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=ovindolimagnola3"},
+{"id": "cl-v85972-248", "luogo": "MAIELLETTA (CH)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/maiella/maielletta.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=maiella3"},
+{"id": "cl-v85972-249", "luogo": "MAIELLA PASSO LANCIANO (CH)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/maiella/passolancianoramsat.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=passolanciano"},
+{"id": "cl-v85972-250", "luogo": "FUNIVIA GRAN SASSO (AQ)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/campoimperatore/funiviagransasso.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=campoimperatore2"},
+{"id": "cl-v85972-251", "luogo": "PESCASSEROLI PANORAMA PAESE (AQ)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/pescasseroli/pescasseroli2.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=pescasseroli2"},
+{"id": "cl-v85972-252", "luogo": "ROCCA PIA (AQ)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/roccapia/roccapia.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=roccapia"},
+{"id": "cl-v85972-254", "luogo": "CIVITA DI BAGNO (AQ)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/civitadibagno/civitadibagno.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=civitadibagno"},
+{"id": "cl-v85972-255", "luogo": "LUCOLI (AQ)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/lucoli/lucoli.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=lucoli"},
+{"id": "cl-v85972-256", "luogo": "ROCCA DI CAMBIO (AQ)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/roccadicambio/roccadicambio.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=roccadicambio"},
+{"id": "cl-v85972-257", "luogo": "CAMPO FELICE (AQ)", "quota": 1414, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/campofelice/campofelice-brecciara.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=campofelice4"},
+{"id": "cl-v85972-260", "luogo": "CAMPO IMPERATORE MT 2141 (AQ)", "quota": 2141, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/campoimperatore/campoimperatoreosservatorio.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=campoimperatoreosservatorio"},
+{"id": "cl-v85972-261", "luogo": "GRAN SASSO D'ITALIA CORNO GRANDE (AQ)", "quota": 2388, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/campoimperatore/gransassocornogrande.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=gransassocornogrande"},
+{"id": "cl-v85972-262", "luogo": "CAMPO IMPERATORE (AQ)", "quota": 2388, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/campoimperatore/campoimperatorepanoramaabruzzi.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=campoimperatorepanorama"},
+{"id": "cl-v85972-264", "luogo": "CAMPO FELICE (AQ)", "quota": 1450, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/campofelice/seggioviacampofelice.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=campofelice"},
+{"id": "cl-v85972-265", "luogo": "GRAN SASSO D'ITALIA - PANORAMICA (AQ)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/campoimperatore/gransassocornopiccolo.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=gransassocornopiccolo"},
+{"id": "cl-v85972-267", "luogo": "ROCCARASO AREMOGNA - CRETE ROSSE (AQ)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/roccaraso/creterosse.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=creterosse"},
+{"id": "cl-v85972-268", "luogo": "PESCASSEROLI - MONTE VITELLE (AQ)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/pescasseroli/pescasserolivitelle.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=montevitelle"},
+
+{"id": "lm-v85970-119-1", "luogo": "AVEZZANO (AQ)", "quota": 700, "fonte": "www.fabriziolombardi.altervista.org", "immagine": "https://www.fabriziolombardi.altervista.org/FL/webcam2.php"},
+{"id": "lm-v85970-732-1", "luogo": "CARAMANICO TERME (PE)", "quota": 675, "fonte": "www.locandadelbarone.it", "immagine": "https://www.locandadelbarone.it/foto.jpg"},
+{"id": "lm-v85970-496-1", "luogo": "CASOLI (CH)", "quota": 310, "fonte": "www.meteocasoli.it", "immagine": "https://www.meteocasoli.it/webcam/webcam.jpg"},
+{"id": "lm-v85970-1224-1", "luogo": "CASTELNUOVO VOMANO - CAM 1 (TE)", "quota": 120, "fonte": "www.castelnuovovomanometeo.it", "immagine": "https://www.castelnuovovomanometeo.it/weather28/uploadWV/webcam_canon/cam.jpg"},
+{"id": "lm-v85970-1224-2", "luogo": "CASTELNUOVO VOMANO - CAM 2 (TE)", "quota": 120, "fonte": "www.castelnuovovomanometeo.it", "immagine": "https://www.castelnuovovomanometeo.it/weather28/uploadWV/FoscamCamera_00626ED84E3C/snap/webcam.jpg"},
+{"id": "lm-v85970-25-1", "luogo": "CHIETI SCALO (CH)", "quota": 49, "fonte": "www.meteotorre.it", "immagine": "https://www.meteotorre.it/chieti.php"},
+{"id": "lm-v85970-2840-1", "luogo": "LA TRAVERSA DI CAMPLI (TE)", "quota": 516, "fonte": "www.caputfrigoris.it", "immagine": "https://www.caputfrigoris.it/rete-meteo/campli/foscam/FI9900P_00626E86A285/snap/webcam.php"},
+{"id": "lm-v85970-4282-1", "luogo": "PESCARA (PE)", "quota": 20, "fonte": "meteomeow.altervista.org", "immagine": "https://meteomeow.altervista.org/webcam.jpg"},
+{"id": "lm-v85970-440-1", "luogo": "PIZZOLI (AQ)", "quota": 740, "fonte": "www.pizzolimeteo.it", "immagine": "https://www.pizzolimeteo.it/webcam/webcam.php"},
+{"id": "lm-v85970-1852-1", "luogo": "SCHIAVI DI ABRUZZO - CAM 1 (CH)", "quota": 1150, "fonte": "www.giampaolodibiase.it", "immagine": "https://www.giampaolodibiase.it/webcam/schiavi-di-abruzzo-live.jpg"},
+{"id": "lm-v85970-2898-1", "luogo": "SILVI (TE)", "quota": 235, "fonte": "meteosilvi.altervista.org", "immagine": "https://meteosilvi.altervista.org/wp-content/snap/webcamlogo.php"},
+{"id": "lm-v85970-810-1", "luogo": "TORTORETO - CAM 1 (TE)", "quota": 213, "fonte": "www.meteotortoreto.it", "immagine": "https://www.meteotortoreto.it/webcam/cam.jpg"},
+{"id": "lm-v85970-810-2", "luogo": "TORTORETO - CAM 2 (TE)", "quota": 213, "fonte": "www.meteotortoreto.it", "immagine": "https://www.meteotortoreto.it/webcam3/cam.jpg"},
+
 {"id": "mc-v31-7400504bc8c0", "luogo": "OVINDOLI, IMBARCO DOLCE VITA (AQ)", "quota": 1419, "fonte": "ovindolimagnola.it", "immagine": "https://ovindolimagnola.it/ovindolimagnola.it/webcam03/MMI_image_03.jpg"},
 {"id": "mc-v31-c667429212ad", "luogo": "OVINDOLI, PIAZZALE BIGLIETTERIA (AQ)", "quota": 1450, "fonte": "ovindolimagnola.it", "immagine": "https://ovindolimagnola.it/ovindolimagnola.it/webcam04/MMI_image_04.jpg"},
 {"id": "mc-v31-ab7a62a0acad", "luogo": "OVINDOLI, PIAZZALE BRIN (AQ)", "quota": 1785, "fonte": "ovindolimagnola.it", "immagine": "https://ovindolimagnola.it/ovindolimagnola.it/webcam05/MMI_image_05.jpg"},
@@ -281,6 +334,10 @@ export const WEBCAM_V11_ABRUZZO = [
     }
 ];
 export const WEBCAM_V11_BASILICATA = [
+{"id": "cl-v85972-239", "luogo": "LAGO SIRINO (PZ)", "quota": 788, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/sirino/sirinolago.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=lagosirino"},
+{"id": "cl-v85972-241", "luogo": "MONTE SIRINO - LAGO LAUDEMIO (PZ)", "quota": 1575, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/sirino/laudemio.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=lagolaudemio"},
+{"id": "cl-v85972-263", "luogo": "MONTE SIRINO FORCELLA 1850 MT (PZ)", "quota": 1850, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/sirino/sirinopolicastro.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=sirinopanoramacilento"},
+
 {
         "id":  "mc-v18-6ab9fa8113f9f7be",
         "luogo":  "POTENZA (PZ)",
@@ -526,6 +583,188 @@ export const WEBCAM_V11_CALABRIA = [
     }
 ];
 export const WEBCAM_V11_CAMPANIA = [
+{"id": "cl-v85972-001", "luogo": "AVELLINO PANORAMA DAL MT.ESCA (AV)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/monteforte/avellino-panorama.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=avellinopanorama"},
+{"id": "cl-v85972-002", "luogo": "GOLFO DI NAPOLI - VESUVIO (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/napolivesuvio/napoli.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=napolivesuvio"},
+{"id": "cl-v85972-003", "luogo": "NAPOLI - SAN MARTINO (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/napolisanmartino/napolisanmartino.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=napolisanmartino"},
+{"id": "cl-v85972-004", "luogo": "NAPOLI CENTRO - VESUVIO (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/napolicentro/napolicentro.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=napolicentro"},
+{"id": "cl-v85972-005", "luogo": "NAPOLI CENTRO - VESUVIO (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/napolicentro/napolicentrovesuvio.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=napolicentrovesuviosantelmo"},
+{"id": "cl-v85972-006", "luogo": "NAPOLI CAMALDOLI DA S.MARTINO (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/napolicentro/napolicamaldolisantelmo.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=napolicamalolisantelmo"},
+{"id": "cl-v85972-007", "luogo": "NAPOLI MERGELLINA E GOLFO (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/napolicentro/napolisantelmomergellina.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=napolisantelmomergellina"},
+{"id": "cl-v85972-008", "luogo": "NAPOLI CENTRO - PORTO (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/napolicentro/napoliporto.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=napoliporto"},
+{"id": "cl-v85972-009", "luogo": "NAPOLI CENTRO MASCHIO ANGIOINO (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/napoli/napolimaschioangioino.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=napolimaschioangioino"},
+{"id": "cl-v85972-010", "luogo": "VESUVIO DA PORTICI (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/porticivesuvio/vesuvioportici.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=vesuvioportici"},
+{"id": "cl-v85972-011", "luogo": "VESUVIO DA TERZIGNO (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/vesuvioterzigno/vesuvioterzigno.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=veusvioterzigno"},
+{"id": "cl-v85972-012", "luogo": "NAPOLI CENTRO (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/napolisanmarcellino/sanmarcellinoest.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=napolisanmarcellino"},
+{"id": "cl-v85972-013", "luogo": "BACOLI CENTRO (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/bacolicentro/bacolicentro.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=bacolicentro"},
+{"id": "cl-v85972-014", "luogo": "CAMPI FLEGREI DAI CAMALDOLI (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/darmon/campiflegrei.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=napolicampiflegrei"},
+{"id": "cl-v85972-015", "luogo": "LAGO PATRIA (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/lagopatria/lagopatria.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=lagopatria"},
+{"id": "cl-v85972-016", "luogo": "CASALNUOVO (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/casalnuovo/casalnuovo.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=napolicasalnuovo"},
+{"id": "cl-v85972-017", "luogo": "NAPOLI - CASTEL DELL'OVO (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/napoli/casteldellovo.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=napolicasteldellovo"},
+{"id": "cl-v85972-018", "luogo": "NAPOLI FUORIGROTTA IST. AUGUSTO RIGHI (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/napolifuorigrottarighi/napolifuorigrottarighi.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=napolifuorigrottarighi"},
+{"id": "cl-v85972-019", "luogo": "NAPOLI IL PORTO (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/napolisanmarcellino/sanmarcellinosud.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=napolisanmarcellinoporto"},
+{"id": "cl-v85972-020", "luogo": "AGNANO PENDICI SOLFATARA (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/agnano/agnanosolfatara.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=agnanosolfatara"},
+{"id": "cl-v85972-021", "luogo": "NAPOLI - CASTEL SANT'ELMO (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/napolisantelmo/napolisantelmo.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=napolicastelsantelmo"},
+{"id": "cl-v85972-022", "luogo": "FUNIVIA FAITO (NA)", "quota": 1100, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/faito/faitofunivia.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=montefaitofunivia"},
+{"id": "cl-v85972-023", "luogo": "MONTE FAITO MT. 1150 (NA)", "quota": 1150, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/faito/montefaito.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=montefaito"},
+{"id": "cl-v85972-024", "luogo": "MONTE FAITO 1000 MT. (NA)", "quota": 1000, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/faito/montefaitosantangelo.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=montefaitosantangelo"},
+{"id": "cl-v85972-025", "luogo": "MONTE FAITO TERRAZZA BELVEDERE MT. 1022 (NA)", "quota": 1022, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/faito/montefaito-bar-belvedere.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=montefaitobarbelvedere"},
+
+{"id": "cl-v85972-027", "luogo": "MARANO DI NAPOLI VIA NORVEGIA (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/maranovianorvegia/maranovianorvegia.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=maranodinapoli"},
+{"id": "cl-v85972-028", "luogo": "SANTACROCE OSSERVATORIO METEO ASTRO COLAURI (NA)", "quota": 239, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/camaldolisantacroce/camaldolisantacrocesnowalert.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=santacrocemeteoalert"},
+
+{"id": "cl-v85972-031", "luogo": "SORRENTO (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/sorrento/sorrentocapo.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=sorrentocapo"},
+{"id": "cl-v85972-032", "luogo": "SORRENTO - MARINA GRANDE (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/sorrento/marinagrande.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=sorrentomarinagrande"},
+{"id": "cl-v85972-033", "luogo": "ISCHIA - CASTELLO ARAGONESE (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/ischia/ponte.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=ischiaponte"},
+{"id": "cl-v85972-034", "luogo": "CAPO MISENO ED ISCHIA (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/napolibagnolilungomare/ischia.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=napolibagnolilungomare"},
+{"id": "cl-v85972-035", "luogo": "BACOLI LIDO TURISTICO (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/bacoli/bacolilidoturistico.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=bacolilidoturistico"},
+{"id": "cl-v85972-037", "luogo": "MUGNANO DI NAPOLI (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/mugnano/mugnano.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=mugnanodinapoli"},
+{"id": "cl-v85972-038", "luogo": "POMPEI (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/pompei/pompei.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=pompei"},
+
+{"id": "cl-v85972-040", "luogo": "LETTERE (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/lettere/lettere.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=lettere"},
+{"id": "cl-v85972-041", "luogo": "NAPOLI - MONTEDONZELLI (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/napolimontedonzelli/montedonzelli.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=napolimontedonzelli"},
+{"id": "cl-v85972-042", "luogo": "NAPOLI - CAMALDOLI (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/napolicamaldoli/camaldoli.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=napolicamaldoli"},
+{"id": "cl-v85972-043", "luogo": "ANACAPRI (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/capri/anacaprifullhd.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=anacapri2"},
+
+{"id": "cl-v85972-045", "luogo": "GOLFO DI NAPOLI - LUNGOMARE (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/napoli/lungomare.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=napoligolfo"},
+{"id": "cl-v85972-046", "luogo": "ISCHIA - SANT'ANGELO (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/ischia/ischiasantangelopaese.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=ischiasantangelopaese"},
+{"id": "cl-v85972-047", "luogo": "SORRENTO & GOLFO (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/sorrento/sorrentonido.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=sorrentonido"},
+{"id": "cl-v85972-048", "luogo": "ISCHIA - CASTELLO ARAGONESE (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/ischia/castelloaragonese.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=ischiacastelloaragonese"},
+{"id": "cl-v85972-049", "luogo": "ISCHIA - SANT'ANGELO (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/ischia/santangelo.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=ischiasantangelo"},
+{"id": "cl-v85972-050", "luogo": "ISCHIA - SANT'ANGELO (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/ischia/spiaggiasantangelo.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=ischiasantangelospiaggia"},
+{"id": "cl-v85972-051", "luogo": "ISCHIA - FORIO PANORAMA (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/ischia/forio.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=ischiaforio"},
+{"id": "cl-v85972-052", "luogo": "ISCHIA - FORIO (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/ischia/forio2.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=ischiaforio2"},
+{"id": "cl-v85972-053", "luogo": "ISCHIA - MONTE EPOMEO (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/ischia/monteepomeo.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=ischiaepomeo"},
+{"id": "cl-v85972-054", "luogo": "ISCHIA - BARANO (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/ischia/barano.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=ischiabarano"},
+{"id": "cl-v85972-055", "luogo": "ISCHIA - CITARA (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/ischia/citara.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=ischiacitara"},
+
+
+
+
+{"id": "cl-v85972-060", "luogo": "CAPRI (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/capri/seggiovia.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=capriseggiovia"},
+{"id": "cl-v85972-061", "luogo": "CAPRI BELVEDERE CASEAR AUGUSTUS LIVE (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/capri/caesar.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=caprimarinagrande"},
+
+{"id": "cl-v85972-065", "luogo": "NAPOLI - CAMALDOLI (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/napoli/camaldoli.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=napolisandomenico"},
+{"id": "cl-v85972-066", "luogo": "NAPOLI - MONTEDONZELLI (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/napolimontedonzelli/montedonzelli2.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=napolimontedonzelli2"},
+{"id": "cl-v85972-067", "luogo": "POZZUOLI (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/pozzuoli/pozzuoli_golfo.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=pozzuoli"},
+{"id": "cl-v85972-068", "luogo": "PROCIDA PORTO (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/procidaporto/procidaporto.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=procidaporto"},
+{"id": "cl-v85972-069", "luogo": "PROCIDA LOC.CIRACCIO (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/procidaciraccio/procidaciraccio.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=procidaciraccio"},
+{"id": "cl-v85972-070", "luogo": "NAPOLI - PIAZZA VANVITELLI (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/napolivanvitelli/vanvitelli.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=napolivanvitelli"},
+{"id": "cl-v85972-071", "luogo": "BOSCOREALE (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/boscoreale/boscorealevesuvio.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=boscorealevesuvio"},
+{"id": "cl-v85972-072", "luogo": "MELITO (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/melito/melitonordovest.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=melitodinapoli2"},
+
+{"id": "cl-v85972-074", "luogo": "MELITO (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/melito/melitonordest.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=melitodinapoli"},
+{"id": "cl-v85972-075", "luogo": "CASTELLAMMARE DI STABIA (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/castellammaredistabia/castellammarespiaggia.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=castellammaredistabia2"},
+{"id": "cl-v85972-076", "luogo": "CASTELLAMMARE DI STABIA (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/castellammaredistabia/castellammare.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=castellammaredistabia"},
+{"id": "cl-v85972-077", "luogo": "NAPOLI CAVALLEGGERI (NA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/napolicavalleggeri/napolicavalleggeri.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=napolicavalleggeri"},
+{"id": "cl-v85972-079", "luogo": "PARTENIO - FAGGETA MT. 1500 (AV)", "quota": 1500, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montetavola/monteparteniobosco.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=montetavolabosco"},
+{"id": "cl-v85972-081", "luogo": "MONTE TAVOLA SANTUARIO MT 1500 (AV)", "quota": 1500, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montetavola/tavolasantuario.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=santuariomontetavola"},
+{"id": "cl-v85972-084", "luogo": "PIANORO DEL LACENO (AV)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/laceno/Pianorodellaceno.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=pianorodellaceno"},
+{"id": "cl-v85972-087", "luogo": "MONTE PARTENIO - ASTA NIVOMETRICA MONTE TAVOLA MT.1480 (AV)", "quota": 1480, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montetavola/montetavolanivometro.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=montetavolanivometro"},
+{"id": "cl-v85972-090", "luogo": "MONTEVERGINE (AV)", "quota": 1250, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montevergine/monteverginepiazzale.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=montevergine2"},
+{"id": "cl-v85972-091", "luogo": "MONTEVERGINE (AV)", "quota": 1280, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montevergine/monteverginedeck.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=montevergine3"},
+{"id": "cl-v85972-093", "luogo": "PARTENIO - CAMPO MAGGIORE ALTOPIANO (AV)", "quota": 1460, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montevergine/campomaggiore.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=campomaggiore"},
+{"id": "cl-v85972-094", "luogo": "PARTENIO - CAMPO MAGGIORE (AV)", "quota": 1460, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montevergine/campomaggiore_est.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=campomaggioreest"},
+{"id": "cl-v85972-095", "luogo": "FORINO MT. 440 (AV)", "quota": 440, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/forino/forino.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=forino"},
+{"id": "cl-v85972-097", "luogo": "CERVINARA - PARCO DEL PARTENIO (AV)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/cervinara/cervinara.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=cervinara"},
+{"id": "cl-v85972-100", "luogo": "OSPEDALETTO D'ALPINOLO (AV)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/ospedaletto/ospedaletto2.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=ospedaletto2"},
+{"id": "cl-v85972-102", "luogo": "TERMINIO PIANO VERTEGLIA 1200 MT (AV)", "quota": 1200, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/terminioverteglia/terminioverteglia.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=terminioverteglia"},
+{"id": "cl-v85972-103", "luogo": "AVELLINO TERMINIO MT.1806 (AV)", "quota": 1806, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/terminio/terminio.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=avellinoterminio"},
+{"id": "cl-v85972-105", "luogo": "MIRABELLA ECLANO (AV)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/mirabellaeclano/mirabellaeclano.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=mirabellaeclano"},
+{"id": "cl-v85972-106", "luogo": "CALITRI (AV)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/calitri/calitri.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=calitri"},
+{"id": "cl-v85972-107", "luogo": "PATERNOPOLI (AV)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/paternopoli/paternopoli.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=paternopoli"},
+{"id": "cl-v85972-108", "luogo": "ARIANO IRPINO (AV)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/arianoirpino/arianoirpino.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=arianoirpino"},
+{"id": "cl-v85972-109", "luogo": "ARIANO IRPINO CARDITO (AV)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/arianoirpino/cardito/arianoirpinocardito.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=Arianoirpinocardito"},
+{"id": "cl-v85972-111", "luogo": "MONTAGUTO (AV)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montaguto/montaguto2.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=montaguto2"},
+
+{"id": "cl-v85972-113", "luogo": "ATRIPALDA (AV)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/atripalda/atripalda.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=atripalda"},
+{"id": "cl-v85972-114", "luogo": "CAPRIGLIA IRPINA (AV)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/capriglia/caprigliapartenio.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=capriglia"},
+{"id": "cl-v85972-117", "luogo": "MERCOGLIANO PANORAMA (AV)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/mercogliano/panorama/mercoglianopanorama.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=mercoglianopanorama"},
+{"id": "cl-v85972-118", "luogo": "BAGNOLI IRPINO MT. 660 (AV)", "quota": 660, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/bagnoliirpino/bagnoliirpino.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=bagnoliirpino"},
+{"id": "cl-v85972-120", "luogo": "MONTE PARTENIO - FAGGETA OASI DI PANNARANO MT.1185 (BN)", "quota": 1185, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/pannarano/pannaranofaggeta.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=pannaranooasifaggeta"},
+{"id": "cl-v85972-122", "luogo": "CASTELLO DI LIMATOLA (BN)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/limatola/castello.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=castellodilimatola"},
+{"id": "cl-v85972-124", "luogo": "BASELICE (BN)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/baselice/baselice.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=baselice"},
+{"id": "cl-v85972-125", "luogo": "BASELICE (BN)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/baselice/baselicepozzillo.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=baselicepozzillo"},
+{"id": "cl-v85972-126", "luogo": "PAUPISI (BN)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/paupisi/paupisiIVnovembre.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=paupisi3"},
+{"id": "cl-v85972-129", "luogo": "VITULANO FRAZ PONTERUTTO (BN)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/taburno/taburnopanoramica.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=taburnopanoramica"},
+{"id": "cl-v85972-130", "luogo": "FAICCHIO (BN)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/faicchio/faicchio.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=faicchio"},
+{"id": "cl-v85972-131", "luogo": "FAICCHIO OVEST (BN)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/faicchio/faicchioovest.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=faicchioovest"},
+{"id": "cl-v85972-132", "luogo": "SAN MARCO DE CAVOTI (BN)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/sanmarcodeicavoti/sanmarcodeicavoti.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=sanmarcodeicavoti"},
+{"id": "cl-v85972-133", "luogo": "BENEVENTO - ARCO DI TRAIANO (BN)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/benevento/beneventotraiano.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=beneventotraiano"},
+{"id": "cl-v85972-134", "luogo": "BENEVENTO - CORSO GARIBALDI (BN)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/benevento/beneventogaribaldi.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=beneventogaribaldi"},
+{"id": "cl-v85972-135", "luogo": "BENEVENTO C.SO GARIBALDI (BN)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/benevento/beneventogaribaldi2.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=beneventogaribaldi2"},
+{"id": "cl-v85972-136", "luogo": "BENEVENTO (BN)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/benevento/beneventosantasofia.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=benevento"},
+{"id": "cl-v85972-137", "luogo": "SAN BARTOLOMEO IN GALDO (BN)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/sanbartolomeoingaldo/sanbartolomeoingaldo.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=sanbartolomeoingaldo"},
+{"id": "cl-v85972-138", "luogo": "MONTEFALCONE DI VAL FORTORE (BN)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montefalcone/montefalcone.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=montefalconedivalfortore"},
+{"id": "cl-v85972-139", "luogo": "BENEVENTO - FIUME CALORE (BN)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/benevento/beneventocalore.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=beneventocalore"},
+{"id": "cl-v85972-140", "luogo": "BENEVENTO - CIANCELLE (BN)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/benevento/beneventociancelle.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=beneventociancelle"},
+{"id": "cl-v85972-141", "luogo": "CAUTANO (BN)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/cautano/cautano.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=cautano"},
+{"id": "cl-v85972-143", "luogo": "CASERTA CENTRO (CE)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/casertasalesiani/casertasalesiani.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=casertasalesiani"},
+{"id": "cl-v85972-144", "luogo": "ISCHITELLA LIDO GALLO (CE)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/ischitella/ischitella.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=ischitellalido"},
+{"id": "cl-v85972-145", "luogo": "ISCHITELLA LIDO CALIFORNIA (CE)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/ischitellacalifornia/ischitellacalifornia.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=ischitellalidocalifornia"},
+{"id": "cl-v85972-146", "luogo": "CASERTAVECCHIA (CE)", "quota": 401, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/casertavecchia/casertavecchia.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=casertavecchia"},
+{"id": "cl-v85972-148", "luogo": "SAN NICOLA LA STRADA (CE)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/sannicolalastrada/protezionecivile.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=sannicolalastrada"},
+{"id": "cl-v85972-149", "luogo": "MADDALONI (CE)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/maddaloni/maddaloni.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=maddaloni"},
+{"id": "cl-v85972-150", "luogo": "MADDALONI (CE)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/maddaloni/maddalonicortese.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=maddalonicortese"},
+{"id": "cl-v85972-151", "luogo": "SESSA AURUNCA (CE)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/sessaaurunca/sessaaurunca.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=sessaaurunca"},
+
+
+{"id": "cl-v85972-154", "luogo": "AVERSA (CE)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/aversa/aversa.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=aversa"},
+
+{"id": "cl-v85972-156", "luogo": "MONDRAGONE (CE)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/mondragone/mondragone.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=mondragone"},
+{"id": "cl-v85972-158", "luogo": "MONDRAGONE ROCCA MONTIS (CE)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/mondragone/mondragonecastello.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=mondragonecastello"},
+{"id": "cl-v85972-159", "luogo": "BAIA MURENA (CE)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/baiamurena/baiamurena.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=baiamurena"},
+{"id": "cl-v85972-160", "luogo": "PIEDIMONTE MATESE (CE)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/piedimontematese/piedimontematese.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=piedimontematese"},
+{"id": "cl-v85972-162", "luogo": "POSITANO (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/positano/positano.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=positano"},
+{"id": "cl-v85972-163", "luogo": "POSITANO - LA SPIAGGIA (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/positano/positanospiaggia.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=positanospiaggia"},
+{"id": "cl-v85972-165", "luogo": "EBOLI (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/eboli/eboli.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=eboli"},
+{"id": "cl-v85972-167", "luogo": "SAPRI (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/sapri/sapri2.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=sapri2"},
+{"id": "cl-v85972-168", "luogo": "BOSCO FRAZ. S.GIOVANNI A PIRO (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/bosco/bosco.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=bosco"},
+
+{"id": "cl-v85972-170", "luogo": "BATTIPAGLIA (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/battipaglia/battipaglia.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=battipaglia"},
+{"id": "cl-v85972-171", "luogo": "RAVELLO (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/ravello/ravello.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=ravello"},
+{"id": "cl-v85972-172", "luogo": "FISCIANO - MONTI MAI E PIZZO SAN MICHELE (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/fisciano/fisciano.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=fisciano"},
+{"id": "cl-v85972-173", "luogo": "BOSCO FRAZ. S.GIOVANNI A PIRO (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/bosco/boscopolicastro.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=boscopolicastro"},
+{"id": "cl-v85972-174", "luogo": "GAIANO MT. 450 (SA)", "quota": 450, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/gaiano/gaiano.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=gaiano"},
+{"id": "cl-v85972-175", "luogo": "CAVA DE'TIRRENI SS.ANNUNZIATA (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/cavadetirreni/annunziata.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=cavaannunziata"},
+{"id": "cl-v85972-176", "luogo": "CAVA DE TIRRENI - PREGIATO (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/cavadetirreni/cavapregiato.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=cavapregiato"},
+
+
+
+{"id": "cl-v85972-180", "luogo": "CONTURSI TERME (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/contursi/contursiterme.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=contursi"},
+{"id": "cl-v85972-181", "luogo": "GIOI CILENTO (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/gioicilento/gioicilento.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=gioicilento"},
+{"id": "cl-v85972-182", "luogo": "GIOI CILENTO - FRAZIONE CARDILE (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/gioicilento/cardile.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=cardile"},
+{"id": "cl-v85972-183", "luogo": "CETARA (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/cetara/cetara.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=cetara"},
+{"id": "cl-v85972-184", "luogo": "VALLO DI DIANO (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/vallodidiano/vallodidiano.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=vallodidiano"},
+{"id": "cl-v85972-185", "luogo": "PADULA (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/padula/padula.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=padula"},
+{"id": "cl-v85972-186", "luogo": "ATRANI (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/amalfi/atrani.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=amalfi"},
+{"id": "cl-v85972-187", "luogo": "ROSCIGNO (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/roscigno/roscigno.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=roscigno"},
+{"id": "cl-v85972-188", "luogo": "AGROPOLI (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/agropoli/agropoli.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=agropoli"},
+{"id": "cl-v85972-189", "luogo": "SALERNO CENTRO (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/salerno/salernocentro.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=salerno"},
+{"id": "cl-v85972-190", "luogo": "BARONISSI - PANORAMA (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/unisa/baronissi.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=baronissi"},
+{"id": "cl-v85972-191", "luogo": "FISCIANO - CAMPUS UNIVERSITARIO (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/unisa/piazzacampus.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=baronissipiazzacampus"},
+{"id": "cl-v85972-192", "luogo": "FISCIANO - MONTE SAN MICHELE (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/unisa/sanmichele.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=baronissisanmichele"},
+{"id": "cl-v85972-193", "luogo": "FISCIANO - VISTA VERSO NORD PIZZOLANO (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/unisa/mercatosanseverino.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=fiscianouniversita"},
+{"id": "cl-v85972-194", "luogo": "FISCIANO - VISTA VERSO OVEST (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/unisa/fisciano_west.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=fiscianoovest"},
+{"id": "cl-v85972-195", "luogo": "FISCIANO - VISTA VERSO OVEST (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/unisa/fiscianoest.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=fiscianoterminal"},
+{"id": "cl-v85972-196", "luogo": "NOCERA INFERIORE VESCOVADO (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/nocerainferiore/nocerainferiore.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=nocerainferiore"},
+{"id": "cl-v85972-197", "luogo": "AGROPOLI CENTRO (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/agropoli/agropoli3.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=agropolicentro"},
+{"id": "cl-v85972-198", "luogo": "AGROPOLI (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/agropoli/agropoli2.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=agropoli2"},
+{"id": "cl-v85972-199", "luogo": "MONTANO ANTILIA (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montanoantilia/montano.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=montanoantilia"},
+{"id": "cl-v85972-200", "luogo": "ASCEA MARINA (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/asceamarina/asceamarina.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=ascea"},
+
+{"id": "cl-v85972-202", "luogo": "CAPO PALINURO (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/palinuro/capopalinurofaro.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=capopalinuro"},
+{"id": "cl-v85972-203", "luogo": "MARINA DI ARECHI (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/arechi/marinadiarechi.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=salernoarechi"},
+{"id": "cl-v85972-204", "luogo": "ROFRANO - FRAZIONE SAN MENALE (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/centaurino/montecentaurino.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=centaurino"},
+{"id": "cl-v85972-205", "luogo": "PALINURO (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/palinuro/capopalinuropaese.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=capopalinuropaese"},
+{"id": "cl-v85972-206", "luogo": "ALTAVILLA SILENTINA (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/altavillasilentina/altavillasilentina.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=altavillasilentina"},
+{"id": "cl-v85972-207", "luogo": "CONTRONE (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/controne/controne.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=controne"},
+{"id": "cl-v85972-208", "luogo": "MONTI ALBURNI (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/alburni/alburni.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=montialburni"},
+{"id": "cl-v85972-209", "luogo": "CAGGIANO - 820 MT. (SA)", "quota": 820, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/caggiano/caggiano.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=caggiano"},
+{"id": "cl-v85972-210", "luogo": "CAPACCIO PAESTUM (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/capaccio-paestum/capaccio.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=capacciopaestum"},
+{"id": "cl-v85972-211", "luogo": "MARINA DI CAMEROTA (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/marinadicamerota/current1.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=marinadicamerota"},
+{"id": "cl-v85972-212", "luogo": "AQUARA (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/aquara/aquara.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=aquara"},
+{"id": "cl-v85972-213", "luogo": "PORTO DI CASTELLABATE (SA)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/castellabate/castellabate.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=castellabate"},
+
 {
         "id":  "mc-v18-bddf840ba353099c",
         "luogo":  "RIFUGIO CERVATI (SA)",
@@ -2442,6 +2681,22 @@ export const WEBCAM_V11_EST = [
     }
 ];
 export const WEBCAM_V11_LAZIO = [
+{"id": "cl-v85972-242", "luogo": "CAMPO CATINO (FR)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/campocatino/campocatino.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=campocatino"},
+{"id": "cl-v85972-243", "luogo": "CAMPO STAFFI (FR)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/campostaffi/campostaffi.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=campostaffi"},
+{"id": "cl-v85972-259", "luogo": "MONTE TERMINILLO (RI)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/terminillo/terminillo.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=terminillo"},
+
+{"id": "lm-v85970-1346-1", "luogo": "CECCANO (FR)", "quota": 220, "fonte": "www.meteoceccano.it", "immagine": "https://www.meteoceccano.it/webcam/index.php"},
+{"id": "lm-v85970-548-1", "luogo": "FERENTINO (FR)", "quota": 375, "fonte": "ferentinomet.altervista.org", "immagine": "https://ferentinomet.altervista.org/?meteo_feed=webcam"},
+{"id": "lm-v85970-128-1", "luogo": "FROSINONE - CAM 1 (FR)", "quota": 183, "fonte": "www.frosinonemeteo.it", "immagine": "https://www.frosinonemeteo.it/webcam/webcam.php"},
+{"id": "lm-v85970-127-1", "luogo": "ISOLA DEL LIRI - CAM 1 (FR)", "quota": 272, "fonte": "www.meteoliri.it", "immagine": "https://www.meteoliri.it/w0.jpg"},
+{"id": "lm-v85970-127-2", "luogo": "ISOLA DEL LIRI - CAM 2 (FR)", "quota": 272, "fonte": "www.meteoliri.it", "immagine": "https://www.meteoliri.it/w1.jpg"},
+{"id": "lm-v85970-2910-1", "luogo": "MAGLIANO SABINA (RI)", "quota": 70, "fonte": "assets2.webcam.io", "immagine": "https://assets2.webcam.io/w/9kAJez/latest.jpg"},
+{"id": "lm-v85970-30-2", "luogo": "MARTA - CAM 2 (VT)", "quota": 320, "fonte": "www.meteoaltatuscia.it", "immagine": "https://www.meteoaltatuscia.it/webcam-marta-lago-di-bolsena/FI9900P_00626E830B37/snap/webcam.php"},
+{"id": "lm-v85970-1793-1", "luogo": "ROMA - LA GIUSTINIANA (RM)", "quota": 80, "fonte": "admin.meteobridge.com", "immagine": "https://admin.meteobridge.com/cam/6d707da5d4d1a871c5fc01ba32e8f7ce/camplus.jpg"},
+{"id": "lm-v85970-632-1", "luogo": "ROMA SPINACETO - CAM 1 (RM)", "quota": 65, "fonte": "www.meteospinaceto.it", "immagine": "https://www.meteospinaceto.it/_altervista_ht/webcam.php"},
+{"id": "lm-v85970-2852-1", "luogo": "SAN FELICE CIRCEO (LT)", "quota": 98, "fonte": "www.meteoferentino.it", "immagine": "https://www.meteoferentino.it/WeatherLT/wLT.jpg"},
+{"id": "lm-v85970-3636-1", "luogo": "SERMONETA - TOR TRE PONTI (LT)", "quota": 10, "fonte": "webcam.soluzionimeteo.it", "immagine": "https://webcam.soluzionimeteo.it/sermoneta/webcam.jpg"},
+
 {"id": "mc-v32-b823e10fa256", "luogo": "MONTE FRATTA (RI)", "quota": 1541, "fonte": "www.meteo-lazio.it", "immagine": "https://www.meteo-lazio.it/webcam-montefratta/webcam.php"},
 {"id": "mc-v32-a8ea8f258f13", "luogo": "ALTOPIANO DI CORNINO (RI)", "quota": 1265, "fonte": "www.meteo-lazio.it", "immagine": "https://www.meteo-lazio.it/webcam-cornino/webcam.php"},
 {"id": "mc-v32-5eb8a562ae04", "luogo": "ACCUMOLI - MONTI DELLA LAGA (RI)", "quota": 1048, "fonte": "stazioni.meteoproject.it", "immagine": "https://stazioni.meteoproject.it/webcam/accumolilaga/accumolilaga.jpg"},
@@ -2715,6 +2970,8 @@ export const WEBCAM_V11_LAZIO = [
     }
 ];
 export const WEBCAM_V11_MARCHE = [
+{"id": "cl-v85972-266", "luogo": "WEBCAM FRONTIGNANO USSITA (MC)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/forcacanapine/ovest.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=frontignano"},
+
 {
         "id":  "mc-v18-854f72d51bde7c5b",
         "luogo":  "ACQUASANTA TERME (AP)",
@@ -2809,13 +3066,16 @@ export const WEBCAM_V11_MARCHE = [
     }
 ];
 export const WEBCAM_V11_MOLISE = [
-{
-        "id":  "mc-v23-859d0ca270ac721d",
-        "luogo":  "MIRANDA - PANORAMA NORD (IS)",
-        "quota":  860,
-        "fonte":  "streaming-06.dyndns.org",
-        "immagine":  "https://streaming-06.dyndns.org/hls/mirandapet.jpg"
-    },
+{"id": "neve-v85972-montecampo", "luogo": "CAPRACOTTA - MONTE CAMPO (IS)", "quota": 1421, "fonte": "www.neveappennino.it", "immagine": "https://www.neveappennino.it/foscam/FoscamCamera_E8ABFAA5AE95/snap/webcam.php", "sourcePage": "https://www.neveappennino.it/stazioni-meteo/meteo-capracotta/"},
+{"id": "neve-v85972-matese", "luogo": "CAPRACOTTA - MASSICCIO DEL MATESE (IS)", "quota": 1421, "fonte": "www.neveappennino.it", "immagine": "https://www.neveappennino.it/foscam5/FoscamCamera_00626EEC631D/snap/webcam.php", "sourcePage": "https://www.neveappennino.it/stazioni-meteo/meteo-capracotta/"},
+
+{"id": "cl-v85971-228", "luogo": "CAMPITELLO MATESE (CB)", "quota": 1450, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/campitellomatese/campitello2.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=campitellomatese2"},
+{"id": "cl-v85971-232", "luogo": "CAMPOBASSO (CB)", "quota": 701, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/campobasso/campobasso.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=campobasso"},
+{"id": "cl-v85971-235", "luogo": "PESCOPENNATARO (IS)", "quota": 1190, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/pescopennataro/pescopennataro.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=pescopennataro"},
+
+{"id": "lm-v85970-439-1", "luogo": "SANT'EUSANIO (IS)", "quota": 200, "fonte": "www.meteosaneusanio.altervista.org", "immagine": "https://www.meteosaneusanio.altervista.org/foscam/FI9900P_00626E81B5B9/snap/webcam.php"},
+
+
 
 
     {
@@ -2860,13 +3120,7 @@ export const WEBCAM_V11_MOLISE = [
         "immagine":  "https://embed.skylinewebcams.com/media.php?id=4560\u0026w=750"
     },
 
-{
-        "id":  "mc-v16-e1427a8d5ab9cd1a",
-        "luogo":  "PIZZONE - MAINARDE (IS)",
-        "quota":  730,
-        "fonte":  "streaming-06.dyndns.org",
-        "immagine":  "https://streaming-06.dyndns.org/hls/pizzone.jpg"
-    },
+
 
 
     
@@ -4992,6 +5246,8 @@ export const WEBCAM_V11_TOSCANA = [
     }
 ];
 export const WEBCAM_V11_UMBRIA = [
+{"id": "cl-v85972-231", "luogo": "CASTELLUCCIO DI NORCIA (PG)", "quota": 0, "fonte": "www.campanialive.it", "immagine": "https://www.campanialive.it/webcam/montagna/castellucciodinorcia/castelluccio.jpg", "sourcePage": "https://www.campanialive.it/webcam.asp?localita=castellucciodinorcia"},
+
 {
         "id":  "mc-v16-194b9f2c22c4138c",
         "luogo":  "FOLIGNO, COLFIORITO (PG)",
@@ -5055,13 +5311,6 @@ export const WEBCAM_V11_UMBRIA = [
         "quota":  240,
         "fonte":  "www.meteofoligno.it",
         "immagine":  "https://www.meteofoligno.it/summit/webcam/webcam.php"
-    },
-    {
-        "id":  "ss-v11-01a08f08-5e3e-7360-9ced-54dfe2b92a06",
-        "luogo": "CANTONE - UMBRIA, ITALIA (PG)",
-        "quota":  682,
-        "fonte":  "sangiustinometeo.altervista.org",
-        "immagine":  "https://sangiustinometeo.altervista.org/Foscam/FoscamCamera_E8ABFAA9B9B6/snap/webcam.jpg"
     },
     {
         "id":  "ss-v11-01a07f0c-c779-7386-a353-80b00bd41f96",

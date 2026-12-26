@@ -69,6 +69,14 @@ export class WebcamMarcheComponent implements OnInit {
 export function archivioAggregabile() {
   return [
     ...WEBCAM_V11_MARCHE,
+    // MC V859.68 - nuove fonti regionali
+    {"luogo": "FABRIANO (AN)", "quota": 370, "fonte": "www.argalia.it", "immagine": "http://www.argalia.it/webcam.jpg", "id": "ma-v85968-a9112dd4a7df"},
+    {"luogo": "MACERATA (MC)", "quota": 261, "fonte": "maceratameteo.it", "immagine": "https://maceratameteo.it/cam/maceratapiazza.jpg", "id": "ma-v85968-eaefd223b2de"},
+    {"luogo": "MASSIGNANO (AP)", "quota": 120, "fonte": "www.lacasettabio.it", "immagine": "https://www.lacasettabio.it/webcam/img.jpg", "id": "ma-v85968-df5106145b7a"},
+    {"luogo": "SAN COSTANZO - CAM 1 (PU)", "quota": 96, "fonte": "sancostanzometeo.it", "immagine": "https://sancostanzometeo.it/template/webcam/webcam.jpg", "id": "ma-v85968-0dd5f1e31623"},
+    {"luogo": "SAN COSTANZO - CAM 2 (PU)", "quota": 96, "fonte": "sancostanzometeo.it", "immagine": "https://sancostanzometeo.it/template/webcam/webcam2.jpg", "id": "ma-v85968-75c6a29e408f"},
+    {"luogo": "SENIGALLIA (AN)", "quota": 3, "fonte": "senameteo.altervista.org", "immagine": "https://senameteo.altervista.org/webcam/webcam.jpg", "id": "ma-v85968-f0ca182e66b6"},
+
 
     // ========================================
     // PROVINCIA DI MACERATA
@@ -94,14 +102,6 @@ export function archivioAggregabile() {
       quota: 1420,
       fonte: 'www.scenaridigitali.com',
       immagine: 'https://api.scenaridigitali.com/media/sassotetto/image.jpg'
-    },
-    {
-      id: 'marche-sarnano',
-      luogo: 'SARNANO (MC)',
-      quota: 1414,
-      fonte: 'www.windy.com',
-      immagine: 'https://images-webcams.windy.com/64/1644943164/current/full/1644943164.jpg',
-      windyId: '1644943164'
     },
     {
       id: 'marche-frontignano-torrone',
@@ -162,13 +162,6 @@ export function archivioAggregabile() {
     // PROVINCIA DI ANCONA
     // ========================================
 
-    {
-      id: 'marche-maiolati-spontini',
-      luogo: 'MAIOLATI SPONTINI (AN)',
-      quota: 405,
-      fonte: 'www.meteoindiretta.it',
-      immagine: 'https://www.meteoindiretta.it/get_webcam.php?src=http%3A%2F%2Fwww.meteosystem.com%2Fwebcam%2Fmaiolatis%2Fmaiolati.jpg&w=630'
-    },
 
     // ========================================
     // PROVINCIA DI PESARO E URBINO
@@ -194,13 +187,6 @@ export function archivioAggregabile() {
       quota: 1280,
       fonte: 'www.meteoplanet.it',
       immagine: 'https://www.meteoplanet.it/layout/webcam/view/?url=https://www.eremomontecarpegna.it/public/webcam/air2.jpg'
-    },
-    {
-      id: 'marche-frontino',
-      luogo: 'FRONTINO (PU)',
-      quota: 512,
-      fonte: 'www.meteoindiretta.it',
-      immagine: 'https://www.meteoindiretta.it/get_webcam.php?src=http%3A%2F%2Fftp.comune.frontino.pu.it%2Ffrontino.jpg&w=630'
     },
 
     // ========================================

@@ -2,7 +2,7 @@
   <div class="mc-nav-items">
     @for (group of menuGroups; track group.id) {
       <div class="btn-group-vertical" [class.open]="openIndex === group.id">
-        <a type="button" class="btn btn-pulup" [routerLink]="group.route" [attr.title]="group.title"><i [class]="group.icon" aria-hidden="true"></i><span class="mc-menu-label">{{ group.label }}</span></a>
+        <a type="button" class="btn btn-pulup" [routerLink]="group.route" [attr.title]="group.title" [attr.aria-label]="group.label"><i [class]="group.icon" aria-hidden="true"></i><span class="mc-menu-label"><span class="mc-menu-full">{{ group.label }}</span><span class="mc-menu-short" aria-hidden="true">{{ group.label === 'Dati Attuali' ? 'Dati' : group.label }}</span></span></a>
         <button type="button" class="btn btn-puldown" [attr.aria-label]="group.aria" [attr.aria-expanded]="openIndex === group.id" [attr.aria-controls]="'mc-submenu-' + group.id" (click)="toggle(group.id)">
           <i class="fa fa-caret-down arrow"></i>
         </button>

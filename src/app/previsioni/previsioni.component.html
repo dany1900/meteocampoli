@@ -1,3 +1,4 @@
+@if (!lammaOnly) {
 <section class="mc-forecast-hud">
   <header class="mc-fc-header">
     <h2 class="header-macro-section h1 mc-seo-h1">Previsioni e Indici Climatici</h2>
@@ -168,7 +169,7 @@
           @if (statoAnimazioni['cape'] === 'caricamento') {
             <div
               class="forecast-animation-status" role="status">
-              Le immagini vengono verificate quando questa sezione è visibile.
+              Caricamento delle immagini meteorologiche…
             </div>
           }
           @if (statoAnimazioni['cape'] === 'non-disponibile') {
@@ -207,261 +208,8 @@
           </div>
         </div>
       </article>
-      <article class="mc-fc-card">
-        <h2 class="title-micro-section mc-content-title">
-          Animazione Precipitazioni 3h - LAMMA WRF IFS (ECMWF)
-        </h2>
-
-        <details class="forecast-note">
-          <summary class="forecast-note-title">
-            🌧️ Come leggere la mappa LAMMA WRF IFS
-          </summary>
-          <p>
-            La mappa mostra le precipitazioni previste nelle 3 ore.
-            Colori più intensi indicano quantitativi di pioggia più elevati.
-          </p>
-          <p>
-            È utile per individuare rovesci intensi, temporali localizzati
-            e fenomeni più dettagliati rispetto ai modelli a scala più ampia.
-          </p>
-        </details>
-
-        <div class="cape-wrapper" data-mc-animation-v42="lammaWrfIfs">
-          @if (statoAnimazioni['lammaWrfIfs'] === 'caricamento') {
-            <div
-              class="forecast-animation-status" role="status">
-              Le immagini vengono verificate quando questa sezione è visibile.
-            </div>
-          }
-          @if (statoAnimazioni['lammaWrfIfs'] === 'non-disponibile') {
-            <div
-              class="forecast-animation-status forecast-animation-unavailable" role="status">
-              Immagini temporaneamente non disponibili dalla fonte.
-            </div>
-          }
-          @if (currentLammaWrfIfsImage) {
-            <div class="mc-frame-buffer">
-              @for (slot of [0, 1]; track slot) {
-                <img decoding="async" loading="eager" class="previsioni-no-heigth"
-              width="95%"
-              height="797"
-              [src]="mcFrameBuffers['lammaWrfIfs'].urls[slot]"
-              alt="animazione precipitazioni LAMMA WRF IFS"
-              rel="noreferrer"
-              mcImageZoom
-              [class.mc-frame-visible]="mcFrameBuffers['lammaWrfIfs'].active === slot"
-              [class.mc-frame-first]="mcFrameBuffers['lammaWrfIfs'].active < 0 && slot === 0"
-              [attr.tabindex]="mcFrameBuffers['lammaWrfIfs'].active === slot ? 0 : -1"
-              [attr.aria-hidden]="mcFrameBuffers['lammaWrfIfs'].active !== slot ? 'true' : null"
-              (load)="mcFrameLoaded('lammaWrfIfs', slot, $event)"
-              (error)="mcFrameError('lammaWrfIfs', slot, $event)">
-              }
-            </div>
-          }
-
-          <br>
-
-            <div class="cape-controls-wrapper">
-              <div class="cape-controls">
-                <button type="button" (click)="prevLammaWrfIfsImage()">⏮ Indietro</button>
-                <button type="button" (click)="startLammaWrfIfsAnimation()">▶ Play</button>
-                <button type="button" (click)="stopLammaWrfIfsAnimation()">⏸ Stop</button>
-                <button type="button" (click)="nextLammaWrfIfsImage()">⏭ Avanti</button>
-              </div>
-            </div>
-          </div>
-        </article>
-        <article class="mc-fc-card">
-          <h2 class="title-micro-section mc-content-title">
-            Animazione Precipitazioni 3h - LAMMA Moloch GFS
-          </h2>
-          <details class="forecast-note">
-            <summary class="forecast-note-title">
-              🌧️ Come leggere la mappa LAMMA Moloch GFS
-            </summary>
-            <p>
-              La mappa mostra le precipitazioni previste nelle 3 ore.
-              Colori più intensi indicano quantitativi di pioggia più elevati.
-            </p>
-            <p>
-              È utile per individuare nuclei temporaleschi, rovesci intensi
-              e le aree con precipitazioni più persistenti.
-            </p>
-          </details>
-          <div class="cape-wrapper" data-mc-animation-v42="lammaMolochGfs">
-            @if (statoAnimazioni['lammaMolochGfs'] === 'caricamento') {
-              <div
-                class="forecast-animation-status" role="status">
-                Le immagini vengono verificate quando questa sezione è visibile.
-              </div>
-            }
-            @if (statoAnimazioni['lammaMolochGfs'] === 'non-disponibile') {
-              <div
-                class="forecast-animation-status forecast-animation-unavailable" role="status">
-                Immagini temporaneamente non disponibili dalla fonte.
-              </div>
-            }
-            @if (currentLammaMolochGfsImage) {
-            <div class="mc-frame-buffer">
-              @for (slot of [0, 1]; track slot) {
-                <img decoding="async" loading="eager" class="previsioni-no-heigth"
-                width="95%"
-                height="797"
-                [src]="mcFrameBuffers['lammaMolochGfs'].urls[slot]"
-                alt="animazione precipitazioni LAMMA Moloch GFS"
-                rel="noreferrer"
-                mcImageZoom
-              [class.mc-frame-visible]="mcFrameBuffers['lammaMolochGfs'].active === slot"
-              [class.mc-frame-first]="mcFrameBuffers['lammaMolochGfs'].active < 0 && slot === 0"
-              [attr.tabindex]="mcFrameBuffers['lammaMolochGfs'].active === slot ? 0 : -1"
-              [attr.aria-hidden]="mcFrameBuffers['lammaMolochGfs'].active !== slot ? 'true' : null"
-              (load)="mcFrameLoaded('lammaMolochGfs', slot, $event)"
-                (error)="mcFrameError('lammaMolochGfs', slot, $event)">
-              }
-            </div>
-          }
-
-            <br>
-
-              <div class="cape-controls-wrapper">
-                <div class="cape-controls">
-                  <button type="button" (click)="prevLammaMolochGfsImage()">⏮ Indietro</button>
-                  <button type="button" (click)="startLammaMolochGfsAnimation()">▶ Play</button>
-                  <button type="button" (click)="stopLammaMolochGfsAnimation()">⏸ Stop</button>
-                  <button type="button" (click)="nextLammaMolochGfsImage()">⏭ Avanti</button>
-                </div>
-              </div>
-            </div>
-          </article>
-          <article class="mc-fc-card">
-            <h2 class="title-micro-section mc-content-title">
-              Animazione Precipitazioni 3h - LAMMA Moloch IFS (ECMWF)
-            </h2>
-
-            <details class="forecast-note">
-              <summary class="forecast-note-title">
-                🌧️ Come leggere la mappa LAMMA Moloch IFS
-              </summary>
-              <p>
-                La mappa mostra le precipitazioni previste nelle 3 ore.
-                Colori più intensi indicano quantitativi di pioggia più elevati.
-              </p>
-              <p>
-                È utile per individuare nuclei temporaleschi, rovesci intensi
-                e le aree con precipitazioni più persistenti.
-              </p>
-            </details>
-
-            <div class="cape-wrapper" data-mc-animation-v42="lammaMolochIfs">
-              @if (statoAnimazioni['lammaMolochIfs'] === 'caricamento') {
-                <div
-                  class="forecast-animation-status" role="status">
-                  Le immagini vengono verificate quando questa sezione è visibile.
-                </div>
-              }
-              @if (statoAnimazioni['lammaMolochIfs'] === 'non-disponibile') {
-                <div
-                  class="forecast-animation-status forecast-animation-unavailable" role="status">
-                  Immagini temporaneamente non disponibili dalla fonte.
-                </div>
-              }
-              @if (currentLammaMolochIfsImage) {
-            <div class="mc-frame-buffer">
-              @for (slot of [0, 1]; track slot) {
-                <img decoding="async" loading="eager" class="previsioni-no-heigth"
-                  width="95%"
-                  height="797"
-                  [src]="mcFrameBuffers['lammaMolochIfs'].urls[slot]"
-                  alt="animazione precipitazioni LAMMA Moloch IFS"
-                  rel="noreferrer"
-                  mcImageZoom
-              [class.mc-frame-visible]="mcFrameBuffers['lammaMolochIfs'].active === slot"
-              [class.mc-frame-first]="mcFrameBuffers['lammaMolochIfs'].active < 0 && slot === 0"
-              [attr.tabindex]="mcFrameBuffers['lammaMolochIfs'].active === slot ? 0 : -1"
-              [attr.aria-hidden]="mcFrameBuffers['lammaMolochIfs'].active !== slot ? 'true' : null"
-              (load)="mcFrameLoaded('lammaMolochIfs', slot, $event)"
-                  (error)="mcFrameError('lammaMolochIfs', slot, $event)">
-              }
-            </div>
-          }
-
-              <br>
-
-                <div class="cape-controls-wrapper">
-                  <div class="cape-controls">
-                    <button type="button" (click)="prevLammaMolochIfsImage()">⏮ Indietro</button>
-                    <button type="button" (click)="startLammaMolochIfsAnimation()">▶ Play</button>
-                    <button type="button" (click)="stopLammaMolochIfsAnimation()">⏸ Stop</button>
-                    <button type="button" (click)="nextLammaMolochIfsImage()">⏭ Avanti</button>
-                  </div>
-                </div>
-              </div>
-            </article>
-            <article class="mc-fc-card">
-              <h2 class="title-micro-section mc-content-title">
-                Animazione Temperatura 850 hPa - LAMMA Moloch IFS (ECMWF)
-              </h2>
-
-              <details class="forecast-note">
-                <summary class="forecast-note-title">
-                  🌡️ Come leggere la mappa Temperatura 850 hPa
-                </summary>
-                <p>
-                  La mappa mostra la temperatura prevista a circa 1500 metri di quota.
-                  È molto utile per valutare masse d’aria, ingressi freddi o caldi e il potenziale termico generale.
-                </p>
-                <p>
-                  Valori più bassi indicano aria più fredda in quota, valori più alti aria più calda.
-                  È una delle mappe più usate per seguire evoluzioni termiche e possibili nevicate a quote medio-basse.
-                </p>
-              </details>
-
-              <div class="cape-wrapper" data-mc-animation-v42="lammaMolochIfs850">
-                @if (statoAnimazioni['lammaMolochIfs850'] === 'caricamento') {
-                  <div
-                    class="forecast-animation-status" role="status">
-                    Le immagini vengono verificate quando questa sezione è visibile.
-                  </div>
-                }
-                @if (statoAnimazioni['lammaMolochIfs850'] === 'non-disponibile') {
-                  <div
-                    class="forecast-animation-status forecast-animation-unavailable" role="status">
-                    Immagini temporaneamente non disponibili dalla fonte.
-                  </div>
-                }
-                @if (currentLammaMolochIfs850Image) {
-            <div class="mc-frame-buffer">
-              @for (slot of [0, 1]; track slot) {
-                <img decoding="async" loading="eager" class="previsioni-no-heigth"
-                    width="95%"
-                    height="797"
-                    [src]="mcFrameBuffers['lammaMolochIfs850'].urls[slot]"
-                    alt="animazione temperatura 850 hPa LAMMA Moloch IFS"
-                    rel="noreferrer"
-                    mcImageZoom
-              [class.mc-frame-visible]="mcFrameBuffers['lammaMolochIfs850'].active === slot"
-              [class.mc-frame-first]="mcFrameBuffers['lammaMolochIfs850'].active < 0 && slot === 0"
-              [attr.tabindex]="mcFrameBuffers['lammaMolochIfs850'].active === slot ? 0 : -1"
-              [attr.aria-hidden]="mcFrameBuffers['lammaMolochIfs850'].active !== slot ? 'true' : null"
-              (load)="mcFrameLoaded('lammaMolochIfs850', slot, $event)"
-                    (error)="mcFrameError('lammaMolochIfs850', slot, $event)">
-              }
-            </div>
-          }
-
-                <br>
-
-                  <div class="cape-controls-wrapper">
-                    <div class="cape-controls">
-                      <button type="button" (click)="prevLammaMolochIfs850Image()">⏮ Indietro</button>
-                      <button type="button" (click)="startLammaMolochIfs850Animation()">▶ Play</button>
-                      <button type="button" (click)="stopLammaMolochIfs850Animation()">⏸ Stop</button>
-                      <button type="button" (click)="nextLammaMolochIfs850Image()">⏭ Avanti</button>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </section>
+      <ng-container *ngTemplateOutlet="lammaConsole"></ng-container>
+</section>
             <section class="mc-fc-group" id="mc-fc-tendenza">
               <h2 class="mc-fc-group-title mc-section-title">Evoluzione a medio termine</h2>
               <article class="mc-fc-card">
@@ -488,7 +236,7 @@
                   @if (statoAnimazioni['dust'] === 'caricamento') {
                     <div
                       class="forecast-animation-status" role="status">
-                      Le immagini vengono verificate quando questa sezione è visibile.
+                      Caricamento delle immagini meteorologiche…
                     </div>
                   }
                   @if (statoAnimazioni['dust'] === 'non-disponibile') {
@@ -632,40 +380,351 @@
               <article class="mc-fc-card">
                 <h2 class="title-micro-section mc-content-title">Previsioni Meteo Lazio 6 Giorni</h2>
                 <div class="mc-fc-lazio-grid" aria-label="Previsioni Lazio, tocca le immagini per ingrandirle">
-                  <a href="https://www.ilmeteo.it/Lazio" title="Meteo Lazio" target="_blank" rel="noreferrer">
-                    <img decoding="async" loading="lazy" src="https://www.ilmeteo.it/cartine2/0.LAZ.png" alt="Previsioni meteo Lazio, giorno 1" mcImageZoom="Previsioni Lazio · giorno 1" tabindex="0" role="button" (click)="$event.preventDefault()" width="315" height="315" border="0"
+                  <div class="mc-fc-lazio-tile">
+                    <img decoding="async" loading="lazy" src="https://www.ilmeteo.it/cartine2/0.LAZ.png" alt="Previsioni meteo Lazio, giorno 1" mcImageZoom="Previsioni Lazio · giorno 1" tabindex="0" role="button" width="315" height="315" border="0"
                       rel="noreferrer" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
                     <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span>
-                  </a>
-                  <a href="https://www.ilmeteo.it/Lazio" title="Meteo Lazio" target="_blank" rel="noreferrer">
-                    <img decoding="async" loading="lazy" src="https://www.ilmeteo.it/cartine2/1.LAZ.png" alt="Previsioni meteo Lazio, giorno 2" mcImageZoom="Previsioni Lazio · giorno 2" tabindex="0" role="button" (click)="$event.preventDefault()" width="315" height="315" border="0"
+                  </div>
+                  <div class="mc-fc-lazio-tile">
+                    <img decoding="async" loading="lazy" src="https://www.ilmeteo.it/cartine2/1.LAZ.png" alt="Previsioni meteo Lazio, giorno 2" mcImageZoom="Previsioni Lazio · giorno 2" tabindex="0" role="button" width="315" height="315" border="0"
                       rel="noreferrer" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
                     <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span>
-                  </a>
-                  <a href="https://www.ilmeteo.it/Lazio" title="Meteo Lazio" target="_blank" rel="noreferrer">
-                    <img decoding="async" loading="lazy" src="https://www.ilmeteo.it/cartine2/2.LAZ.png" alt="Previsioni meteo Lazio, giorno 3" mcImageZoom="Previsioni Lazio · giorno 3" tabindex="0" role="button" (click)="$event.preventDefault()" width="315" height="315" border="0"
+                  </div>
+                  <div class="mc-fc-lazio-tile">
+                    <img decoding="async" loading="lazy" src="https://www.ilmeteo.it/cartine2/2.LAZ.png" alt="Previsioni meteo Lazio, giorno 3" mcImageZoom="Previsioni Lazio · giorno 3" tabindex="0" role="button" width="315" height="315" border="0"
                       rel="noreferrer" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
                     <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span>
-                  </a>
-                  <a href="https://www.ilmeteo.it/Lazio" title="Meteo Lazio" target="_blank" rel="noreferrer">
-                    <img decoding="async" loading="lazy" src="https://www.ilmeteo.it/cartine2/3.LAZ.png" alt="Previsioni meteo Lazio, giorno 4" mcImageZoom="Previsioni Lazio · giorno 4" tabindex="0" role="button" (click)="$event.preventDefault()" width="315" height="315" border="0"
+                  </div>
+                  <div class="mc-fc-lazio-tile">
+                    <img decoding="async" loading="lazy" src="https://www.ilmeteo.it/cartine2/3.LAZ.png" alt="Previsioni meteo Lazio, giorno 4" mcImageZoom="Previsioni Lazio · giorno 4" tabindex="0" role="button" width="315" height="315" border="0"
                       rel="noreferrer" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
                     <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span>
-                  </a>
-                  <a href="https://www.ilmeteo.it/Lazio" title="Meteo Lazio" target="_blank" rel="noreferrer">
-                    <img decoding="async" loading="lazy" src="https://www.ilmeteo.it/cartine2/4.LAZ.png" alt="Previsioni meteo Lazio, giorno 5" mcImageZoom="Previsioni Lazio · giorno 5" tabindex="0" role="button" (click)="$event.preventDefault()" width="315" height="315" border="0"
+                  </div>
+                  <div class="mc-fc-lazio-tile">
+                    <img decoding="async" loading="lazy" src="https://www.ilmeteo.it/cartine2/4.LAZ.png" alt="Previsioni meteo Lazio, giorno 5" mcImageZoom="Previsioni Lazio · giorno 5" tabindex="0" role="button" width="315" height="315" border="0"
                       rel="noreferrer" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
                     <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span>
-                  </a>
-                  <a href="https://www.ilmeteo.it/LAzio" title="Meteo Lazio" target="_blank" rel="noreferrer">
-                    <img decoding="async" loading="lazy" src="https://www.ilmeteo.it/cartine2/5.LAZ.png" alt="Previsioni meteo Lazio, giorno 6" mcImageZoom="Previsioni Lazio · giorno 6" tabindex="0" role="button" (click)="$event.preventDefault()" width="315" height="315" border="0"
+                  </div>
+                  <div class="mc-fc-lazio-tile">
+                    <img decoding="async" loading="lazy" src="https://www.ilmeteo.it/cartine2/5.LAZ.png" alt="Previsioni meteo Lazio, giorno 6" mcImageZoom="Previsioni Lazio · giorno 6" tabindex="0" role="button" width="315" height="315" border="0"
                       rel="noreferrer" (error)="$any($event.target).classList.add('mc-fc-image-failed')" (load)="$any($event.target).classList.remove('mc-fc-image-failed')"/>
                     <span class="mc-fc-image-fallback" role="status">Immagine temporaneamente non disponibile dalla fonte.</span>
-                  </a>
+                  </div>
                 </div>
+                <div class="mc-fc-source"><a href="https://www.ilmeteo.it/Lazio" target="_blank" rel="noopener noreferrer">Apri su ilMeteo Lazio ↗</a></div>
               </article>
               
                 
                 </section>
               </div>
             </section>
+
+} @else {
+<section class="mc-forecast-hud"><ng-container *ngTemplateOutlet="lammaConsole"></ng-container></section>
+}
+<ng-template #lammaConsole>
+<div class="mc-lamma-console">
+<div class="mc-lamma-toolbar">
+  <strong>LAMMA · Visualizzazione</strong>
+  <div class="mc-lamma-toggle">
+    <button type="button" [class.selected]="!lammaCompare" [attr.aria-pressed]="!lammaCompare" (click)="setLammaCompare(false)">{{ !lammaCompare ? "✓ Singola" : "Singola" }}</button>
+    <button type="button" [class.selected]="lammaCompare" [attr.aria-pressed]="lammaCompare" (click)="setLammaCompare(true)">{{ lammaCompare ? "✓ Confronto" : "Confronto" }}</button>
+  </div>
+  @if (!lammaCompare) {
+    <div class="mc-v26-param-panel" role="group" aria-label="Seleziona parametro meteo">
+      <div class="mc-v26-param-heading">SELEZIONA PARAMETRO METEO</div>
+      <div class="mc-v26-param-grid">
+        @for (p of lammaParams; track p.id) {
+          <button type="button" class="mc-v26-param" [class.mc-v26-active]="p.id === lammaLeft" [attr.aria-pressed]="p.id === lammaLeft" [attr.aria-label]="p.label" (click)="setLammaParam('left', p.id)">
+            <span class="mc-v26-icon" aria-hidden="true">@if (p.id === 'pcp3h') { ☂ } @else if (p.id === 'gust') { ≋ } @else { <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14.5V5a3 3 0 0 1 6 0v9.5a5 5 0 1 1-6 0Z"/><path d="M12 8v9"/><circle cx="12" cy="18" r="1.5" fill="currentColor"/></svg> }</span>
+            <span class="mc-v26-name">{{ p.id === 'pcp3h' ? 'Precipitazioni' : p.id === 'gust' ? 'Raffiche' : 'Temperatura' }}</span>
+            <span class="mc-v26-sub">{{ p.id === 'pcp3h' ? '3 ore' : p.id === 'gust' ? 'Vento 10 m' : '850 hPa' }}</span>
+            @if (p.id === lammaLeft) { <span class="mc-v26-check" aria-hidden="true">✓</span> }
+          </button>
+        }
+      </div>
+    </div>
+  } @else {
+    <div class="mc-lamma-grid mc-v263-grid">
+      <div class="mc-v263-heading">PARAMETRI A CONFRONTO</div>
+      <details class="mc-v14-picker" [class.mc-rain]="lammaLeft === 'pcp3h'" [class.mc-wind]="lammaLeft === 'gust'" #mcParam0 name="mc-v14-lamma" (keydown.escape)="mcParam0.open = false; mcSummary0.focus()" (focusout)="!mcParam0.contains($any($event.relatedTarget)) && (mcParam0.open = false)">
+   <summary #mcSummary0 [attr.aria-label]="(lammaCompare ? 'Primo parametro: ' : 'Parametro: ') + lammaLabel(lammaLeft)"><span class="mc-v263-map">MAPPA 1</span><span class="mc-v14-symbol" aria-hidden="true">@if (lammaLeft === 'pcp3h') { ☂ } @else if (lammaLeft === 'gust') { ≋ } @else { <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14.5V5a3 3 0 0 1 6 0v9.5a5 5 0 1 1-6 0Z"/><path d="M12 8v9"/><circle cx="12" cy="18" r="1.5" fill="currentColor"/></svg> }</span><span class="mc-v14-label"><span class="mc-v16-long">{{lammaLabel(lammaLeft)}}</span><span class="mc-v16-short">{{lammaLabel(lammaLeft).replace('Temperatura', 'Temp.').replace('Precipitazioni', 'Prec.').replace('Raffica di vento', 'Raffica')}}</span></span></summary>
+   <div class="mc-v14-options" role="group" [attr.aria-label]="lammaCompare ? 'Primo parametro' : 'Parametro'">
+   @for (p of lammaParams; track p.id) {
+     <button type="button" [class.mc-v14-active]="p.id === lammaLeft" [attr.aria-pressed]="p.id === lammaLeft" (click)="setLammaParam('left', p.id); mcParam0.open = false; mcSummary0.focus()"><span class="mc-v14-symbol" aria-hidden="true">{{ p.id === 'pcp3h' ? '☂' : p.id === 'gust' ? '≋' : '°' }}</span><span class="mc-v14-label">{{p.label}}</span>@if (p.id === lammaLeft) {<span aria-hidden="true">✓</span>}</button>
+   }
+   </div></details>
+      @if (lammaCompare) {
+      <details class="mc-v14-picker" [class.mc-rain]="lammaRight === 'pcp3h'" [class.mc-wind]="lammaRight === 'gust'" #mcParam1 name="mc-v14-lamma" (keydown.escape)="mcParam1.open = false; mcSummary1.focus()" (focusout)="!mcParam1.contains($any($event.relatedTarget)) && (mcParam1.open = false)">
+   <summary #mcSummary1 [attr.aria-label]="'Secondo parametro: ' + lammaLabel(lammaRight)"><span class="mc-v263-map">MAPPA 2</span><span class="mc-v14-symbol" aria-hidden="true">@if (lammaRight === 'pcp3h') { ☂ } @else if (lammaRight === 'gust') { ≋ } @else { <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14.5V5a3 3 0 0 1 6 0v9.5a5 5 0 1 1-6 0Z"/><path d="M12 8v9"/><circle cx="12" cy="18" r="1.5" fill="currentColor"/></svg> }</span><span class="mc-v14-label"><span class="mc-v16-long">{{lammaLabel(lammaRight)}}</span><span class="mc-v16-short">{{lammaLabel(lammaRight).replace('Temperatura', 'Temp.').replace('Precipitazioni', 'Prec.').replace('Raffica di vento', 'Raffica')}}</span></span></summary>
+   <div class="mc-v14-options" role="group" aria-label="Secondo parametro">
+   @for (p of lammaParams; track p.id) {
+     <button type="button" [class.mc-v14-active]="p.id === lammaRight" [attr.aria-pressed]="p.id === lammaRight" (click)="setLammaParam('right', p.id); mcParam1.open = false; mcSummary1.focus()"><span class="mc-v14-symbol" aria-hidden="true">{{ p.id === 'pcp3h' ? '☂' : p.id === 'gust' ? '≋' : '°' }}</span><span class="mc-v14-label">{{p.label}}</span>@if (p.id === lammaRight) {<span aria-hidden="true">✓</span>}</button>
+   }
+   </div></details>
+      }
+    </div>
+  }
+</div>
+<article class="mc-fc-card mc-lamma-card" #lammaCard0 [class.mc-v6-hidden]="lammaOnly && lammaModel !== 'all' && lammaModel !== 'wrf'">
+        <h2 class="title-micro-section mc-content-title">
+          {{lammaCompare ? "Confronto" : "Animazione " + lammaLabel(lammaLeft)}} - LAMMA WRF IFS (ECMWF)
+        </h2>
+@if (lammaCompare) {
+<button type="button" class="mc-lamma-full" (click)="toggleLammaFullscreen(lammaCard0)">⛶ {{lammaFullscreenCard === lammaCard0 ? 'Chiudi schermo intero' : 'Confronto a schermo intero'}}</button>
+}
+
+
+        <details class="forecast-note">
+          <summary class="forecast-note-title">
+            {{lammaCompare ? "◈" : lammaLeft === "pcp3h" ? "🌧️" : lammaLeft === "gust" ? "≋" : "°"}} Come leggere la mappa LAMMA WRF IFS
+          </summary>
+          @for (param of lammaActiveParams; track param) {
+            <p><strong>{{lammaLabel(param)}}:</strong> {{lammaDescription(param)}}</p>
+          }
+        </details>
+
+        <div class="cape-wrapper" data-mc-animation-v42="lammaWrfIfs">
+          @if (!lammaUsesDerivedFrames && statoAnimazioni['lammaWrfIfs'] === 'caricamento') {
+            <div
+              class="forecast-animation-status" role="status">
+              Caricamento delle immagini meteorologiche…
+            </div>
+          }
+          @if (!lammaUsesDerivedFrames && statoAnimazioni['lammaWrfIfs'] === 'non-disponibile') {
+            <div
+              class="forecast-animation-status forecast-animation-unavailable" role="status">
+              Immagini temporaneamente non disponibili dalla fonte.
+            </div>
+          }
+          @if (currentLammaWrfIfsImage) {
+            <div class="mc-frame-buffer" [class.mc-lamma-hidden]="lammaUsesDerivedFrames">
+              @for (slot of [0, 1]; track slot) {
+                <img decoding="async" loading="eager" class="previsioni-no-heigth"
+              width="95%"
+              height="797"
+              [src]="mcFrameBuffers['lammaWrfIfs'].urls[slot]"
+              alt="animazione precipitazioni LAMMA WRF IFS"
+              rel="noreferrer"
+              mcImageZoom
+              [class.mc-frame-visible]="mcFrameBuffers['lammaWrfIfs'].active === slot"
+              [class.mc-frame-first]="mcFrameBuffers['lammaWrfIfs'].active < 0 && slot === 0"
+              [attr.tabindex]="!lammaUsesDerivedFrames && mcFrameBuffers['lammaWrfIfs'].active === slot ? 0 : -1"
+              [attr.aria-hidden]="lammaUsesDerivedFrames || mcFrameBuffers['lammaWrfIfs'].active !== slot ? 'true' : null"
+              (load)="mcFrameLoaded('lammaWrfIfs', slot, $event)"
+              (error)="mcFrameError('lammaWrfIfs', slot, $event)">
+              }
+            </div>
+          }
+
+          @if (lammaUsesDerivedFrames) {
+  <div class="mc-lamma-grid" [class.mc-v25-single]="!lammaCompare">
+    @for (param of lammaActiveParams; track $index; let i = $index) {
+      <div class="mc-lamma-panel">
+        <strong>{{lammaLabel(param)}}</strong>
+        <div class="mc-lamma-stack">
+          @for (slot of [0,1]; track slot) {
+            @if (lammaPairs['lammaWrfIfs'].slots[slot][i]; as url) {
+              <img class="previsioni-no-heigth" [class.mc-lamma-active]="lammaPairs['lammaWrfIfs'].active === slot" [src]="url" [alt]="lammaLabel(param)" mcImageZoom [attr.aria-hidden]="lammaPairs['lammaWrfIfs'].active !== slot ? 'true' : null" [attr.tabindex]="lammaPairs['lammaWrfIfs'].active === slot ? 0 : -1" (load)="lammaPairLoaded('lammaWrfIfs',slot,i,$event)" (error)="lammaPairError('lammaWrfIfs',slot,i,$event)">
+            }
+          }
+        </div>
+        @if (lammaPairs['lammaWrfIfs'].active >= 0 && lammaPairs['lammaWrfIfs'].urls[i]) {
+          <div class="mc-lamma-hour">+{{lammaPairs['lammaWrfIfs'].hour}} h
+            @if (lammaHourlySingle && lammaPairs['lammaWrfIfs'].failed) { <span class="mc-v25-frame-warning" role="status"> · +{{lammaPairs['lammaWrfIfs'].pendingHour}} h non disponibile</span> }
+          </div>
+        }
+        @if (lammaPairs['lammaWrfIfs'].active < 0 || !lammaPairs['lammaWrfIfs'].urls[i]) {
+          <div class="forecast-animation-status" [class.forecast-animation-unavailable]="!lammaDerivedLoading('lammaWrfIfs')" role="status">{{lammaDerivedLoading('lammaWrfIfs') ? 'Caricamento…' : 'Mappa non disponibile'}}</div>
+        }
+      </div>
+    }
+  </div>
+}
+<br>
+
+            <div class="cape-controls-wrapper">
+              <div class="cape-controls">
+                <button type="button" (click)="prevLammaWrfIfsImage()">⏮ Indietro</button>
+                <button type="button" [class.mc-lamma-playing]="!!lammaWrfIfsInterval" (click)="startLammaWrfIfsAnimation()">▶ Play</button>
+                <button type="button" (click)="stopLammaWrfIfsAnimation()">⏸ Stop</button>
+                <button type="button" (click)="nextLammaWrfIfsImage()">⏭ Avanti</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="mc-fc-card mc-lamma-card" #lammaCard1 [class.mc-v6-hidden]="lammaOnly && lammaModel !== 'all' && lammaModel !== 'gfs'">
+          <h2 class="title-micro-section mc-content-title">
+            {{lammaCompare ? "Confronto" : "Animazione " + lammaLabel(lammaLeft)}} - LAMMA Moloch GFS
+          </h2>
+@if (lammaCompare) {
+<button type="button" class="mc-lamma-full" (click)="toggleLammaFullscreen(lammaCard1)">⛶ {{lammaFullscreenCard === lammaCard1 ? 'Chiudi schermo intero' : 'Confronto a schermo intero'}}</button>
+}
+
+          <details class="forecast-note">
+            <summary class="forecast-note-title">
+            {{lammaCompare ? "◈" : lammaLeft === "pcp3h" ? "🌧️" : lammaLeft === "gust" ? "≋" : "°"}} Come leggere la mappa LAMMA Moloch GFS
+          </summary>
+          @for (param of lammaActiveParams; track param) {
+            <p><strong>{{lammaLabel(param)}}:</strong> {{lammaDescription(param)}}</p>
+          }
+          </details>
+          <div class="cape-wrapper" data-mc-animation-v42="lammaMolochGfs">
+            @if (!lammaUsesDerivedFrames && statoAnimazioni['lammaMolochGfs'] === 'caricamento') {
+              <div
+                class="forecast-animation-status" role="status">
+                Caricamento delle immagini meteorologiche…
+              </div>
+            }
+            @if (!lammaUsesDerivedFrames && statoAnimazioni['lammaMolochGfs'] === 'non-disponibile') {
+              <div
+                class="forecast-animation-status forecast-animation-unavailable" role="status">
+                Immagini temporaneamente non disponibili dalla fonte.
+              </div>
+            }
+            @if (currentLammaMolochGfsImage) {
+            <div class="mc-frame-buffer" [class.mc-lamma-hidden]="lammaUsesDerivedFrames">
+              @for (slot of [0, 1]; track slot) {
+                <img decoding="async" loading="eager" class="previsioni-no-heigth"
+                width="95%"
+                height="797"
+                [src]="mcFrameBuffers['lammaMolochGfs'].urls[slot]"
+                alt="animazione precipitazioni LAMMA Moloch GFS"
+                rel="noreferrer"
+                mcImageZoom
+              [class.mc-frame-visible]="mcFrameBuffers['lammaMolochGfs'].active === slot"
+              [class.mc-frame-first]="mcFrameBuffers['lammaMolochGfs'].active < 0 && slot === 0"
+              [attr.tabindex]="!lammaUsesDerivedFrames && mcFrameBuffers['lammaMolochGfs'].active === slot ? 0 : -1"
+              [attr.aria-hidden]="lammaUsesDerivedFrames || mcFrameBuffers['lammaMolochGfs'].active !== slot ? 'true' : null"
+              (load)="mcFrameLoaded('lammaMolochGfs', slot, $event)"
+                (error)="mcFrameError('lammaMolochGfs', slot, $event)">
+              }
+            </div>
+          }
+
+            @if (lammaUsesDerivedFrames) {
+  <div class="mc-lamma-grid" [class.mc-v25-single]="!lammaCompare">
+    @for (param of lammaActiveParams; track $index; let i = $index) {
+      <div class="mc-lamma-panel">
+        <strong>{{lammaLabel(param)}}</strong>
+        <div class="mc-lamma-stack">
+          @for (slot of [0,1]; track slot) {
+            @if (lammaPairs['lammaMolochGfs'].slots[slot][i]; as url) {
+              <img class="previsioni-no-heigth" [class.mc-lamma-active]="lammaPairs['lammaMolochGfs'].active === slot" [src]="url" [alt]="lammaLabel(param)" mcImageZoom [attr.aria-hidden]="lammaPairs['lammaMolochGfs'].active !== slot ? 'true' : null" [attr.tabindex]="lammaPairs['lammaMolochGfs'].active === slot ? 0 : -1" (load)="lammaPairLoaded('lammaMolochGfs',slot,i,$event)" (error)="lammaPairError('lammaMolochGfs',slot,i,$event)">
+            }
+          }
+        </div>
+        @if (lammaPairs['lammaMolochGfs'].active >= 0 && lammaPairs['lammaMolochGfs'].urls[i]) {
+          <div class="mc-lamma-hour">+{{lammaPairs['lammaMolochGfs'].hour}} h
+            @if (lammaHourlySingle && lammaPairs['lammaMolochGfs'].failed) { <span class="mc-v25-frame-warning" role="status"> · +{{lammaPairs['lammaMolochGfs'].pendingHour}} h non disponibile</span> }
+          </div>
+        }
+        @if (lammaPairs['lammaMolochGfs'].active < 0 || !lammaPairs['lammaMolochGfs'].urls[i]) {
+          <div class="forecast-animation-status" [class.forecast-animation-unavailable]="!lammaDerivedLoading('lammaMolochGfs')" role="status">{{lammaDerivedLoading('lammaMolochGfs') ? 'Caricamento…' : 'Mappa non disponibile'}}</div>
+        }
+      </div>
+    }
+  </div>
+}
+<br>
+
+              <div class="cape-controls-wrapper">
+                <div class="cape-controls">
+                  <button type="button" (click)="prevLammaMolochGfsImage()">⏮ Indietro</button>
+                  <button type="button" [class.mc-lamma-playing]="!!lammaMolochGfsInterval" (click)="startLammaMolochGfsAnimation()">▶ Play</button>
+                  <button type="button" (click)="stopLammaMolochGfsAnimation()">⏸ Stop</button>
+                  <button type="button" (click)="nextLammaMolochGfsImage()">⏭ Avanti</button>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="mc-fc-card mc-lamma-card" #lammaCard2 [class.mc-v6-hidden]="lammaOnly && lammaModel !== 'all' && lammaModel !== 'ifs'">
+            <h2 class="title-micro-section mc-content-title">
+              {{lammaCompare ? "Confronto" : "Animazione " + lammaLabel(lammaLeft)}} - LAMMA Moloch IFS (ECMWF)
+            </h2>
+@if (lammaCompare) {
+<button type="button" class="mc-lamma-full" (click)="toggleLammaFullscreen(lammaCard2)">⛶ {{lammaFullscreenCard === lammaCard2 ? 'Chiudi schermo intero' : 'Confronto a schermo intero'}}</button>
+}
+
+
+            <details class="forecast-note">
+              <summary class="forecast-note-title">
+            {{lammaCompare ? "◈" : lammaLeft === "pcp3h" ? "🌧️" : lammaLeft === "gust" ? "≋" : "°"}} Come leggere la mappa LAMMA Moloch IFS
+          </summary>
+          @for (param of lammaActiveParams; track param) {
+            <p><strong>{{lammaLabel(param)}}:</strong> {{lammaDescription(param)}}</p>
+          }
+            </details>
+
+            <div class="cape-wrapper" data-mc-animation-v42="lammaMolochIfs">
+              @if (!lammaUsesDerivedFrames && statoAnimazioni['lammaMolochIfs'] === 'caricamento') {
+                <div
+                  class="forecast-animation-status" role="status">
+                  Caricamento delle immagini meteorologiche…
+                </div>
+              }
+              @if (!lammaUsesDerivedFrames && statoAnimazioni['lammaMolochIfs'] === 'non-disponibile') {
+                <div
+                  class="forecast-animation-status forecast-animation-unavailable" role="status">
+                  Immagini temporaneamente non disponibili dalla fonte.
+                </div>
+              }
+              @if (currentLammaMolochIfsImage) {
+            <div class="mc-frame-buffer" [class.mc-lamma-hidden]="lammaUsesDerivedFrames">
+              @for (slot of [0, 1]; track slot) {
+                <img decoding="async" loading="eager" class="previsioni-no-heigth"
+                  width="95%"
+                  height="797"
+                  [src]="mcFrameBuffers['lammaMolochIfs'].urls[slot]"
+                  alt="animazione precipitazioni LAMMA Moloch IFS"
+                  rel="noreferrer"
+                  mcImageZoom
+              [class.mc-frame-visible]="mcFrameBuffers['lammaMolochIfs'].active === slot"
+              [class.mc-frame-first]="mcFrameBuffers['lammaMolochIfs'].active < 0 && slot === 0"
+              [attr.tabindex]="!lammaUsesDerivedFrames && mcFrameBuffers['lammaMolochIfs'].active === slot ? 0 : -1"
+              [attr.aria-hidden]="lammaUsesDerivedFrames || mcFrameBuffers['lammaMolochIfs'].active !== slot ? 'true' : null"
+              (load)="mcFrameLoaded('lammaMolochIfs', slot, $event)"
+                  (error)="mcFrameError('lammaMolochIfs', slot, $event)">
+              }
+            </div>
+          }
+
+              @if (lammaUsesDerivedFrames) {
+  <div class="mc-lamma-grid" [class.mc-v25-single]="!lammaCompare">
+    @for (param of lammaActiveParams; track $index; let i = $index) {
+      <div class="mc-lamma-panel">
+        <strong>{{lammaLabel(param)}}</strong>
+        <div class="mc-lamma-stack">
+          @for (slot of [0,1]; track slot) {
+            @if (lammaPairs['lammaMolochIfs'].slots[slot][i]; as url) {
+              <img class="previsioni-no-heigth" [class.mc-lamma-active]="lammaPairs['lammaMolochIfs'].active === slot" [src]="url" [alt]="lammaLabel(param)" mcImageZoom [attr.aria-hidden]="lammaPairs['lammaMolochIfs'].active !== slot ? 'true' : null" [attr.tabindex]="lammaPairs['lammaMolochIfs'].active === slot ? 0 : -1" (load)="lammaPairLoaded('lammaMolochIfs',slot,i,$event)" (error)="lammaPairError('lammaMolochIfs',slot,i,$event)">
+            }
+          }
+        </div>
+        @if (lammaPairs['lammaMolochIfs'].active >= 0 && lammaPairs['lammaMolochIfs'].urls[i]) {
+          <div class="mc-lamma-hour">+{{lammaPairs['lammaMolochIfs'].hour}} h
+            @if (lammaHourlySingle && lammaPairs['lammaMolochIfs'].failed) { <span class="mc-v25-frame-warning" role="status"> · +{{lammaPairs['lammaMolochIfs'].pendingHour}} h non disponibile</span> }
+          </div>
+        }
+        @if (lammaPairs['lammaMolochIfs'].active < 0 || !lammaPairs['lammaMolochIfs'].urls[i]) {
+          <div class="forecast-animation-status" [class.forecast-animation-unavailable]="!lammaDerivedLoading('lammaMolochIfs')" role="status">{{lammaDerivedLoading('lammaMolochIfs') ? 'Caricamento…' : 'Mappa non disponibile'}}</div>
+        }
+      </div>
+    }
+  </div>
+}
+<br>
+
+                <div class="cape-controls-wrapper">
+                  <div class="cape-controls">
+                    <button type="button" (click)="prevLammaMolochIfsImage()">⏮ Indietro</button>
+                    <button type="button" [class.mc-lamma-playing]="!!lammaMolochIfsInterval" (click)="startLammaMolochIfsAnimation()">▶ Play</button>
+                    <button type="button" (click)="stopLammaMolochIfsAnimation()">⏸ Stop</button>
+                    <button type="button" (click)="nextLammaMolochIfsImage()">⏭ Avanti</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+            
+            </div>
+</ng-template>

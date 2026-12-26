@@ -10,7 +10,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { formatDate } from '@angular/common';
-import { Subscription } from 'rxjs';
+import { Subscription, timeout } from 'rxjs';
 
 @Component({
     selector: 'terremoti-italia',
@@ -43,7 +43,7 @@ export class TerremotiItaliaComponent implements OnInit, OnDestroy {
   displayedColumns: string[] = ['dataOra', 'profondita', 'zona', 'magnitudo'];
   dataSource = new MatTableDataSource<TerremotiResponse>([]);
 
-  pageSize = 40;
+  pageSize = 25;
   currentPage = 0;
   totalSize = 0;
   pageEvent!: PageEvent;
@@ -213,7 +213,7 @@ export class TerremotiItaliaComponent implements OnInit, OnDestroy {
     }
     this.caricamento = true;
     this.errore = '';
-    this.ricercaEffettuata = false;
+    // V21: conserva l'ultimo risultato valido fino al completamento della ricerca.
 
     const url = 'https://webservices.ingv.it/fdsnws/event/1/query';
     const inizio = new Date(startDate + 'T00:00:00');
@@ -250,7 +250,7 @@ export class TerremotiItaliaComponent implements OnInit, OnDestroy {
     }
 
     console.log('[TERREMOTI ITALIA] REQUEST URL:', url + '?' + queryParams.toString());
-    this.richiesta = this.http.get(url, { params: queryParams, responseType: 'text' }).subscribe(
+    this.richiesta = this.http.get(url, { params: queryParams, responseType: 'text' }).pipe(timeout(30000)).subscribe(
       data => {
         this.mcZonelessCdr.markForCheck();
         this.aggiornaRisultati(this.leggiRisposta(data || ''));
@@ -260,11 +260,12 @@ export class TerremotiItaliaComponent implements OnInit, OnDestroy {
       error => {
         this.mcZonelessCdr.markForCheck();
         console.error('[TERREMOTI ITALIA] Errore HTTP:', error);
-        this.aggiornaRisultati([]);
-        this.ricercaEffettuata = false;
-        this.errore = 'Impossibile recuperare i terremoti da INGV. ' +
-          (error.status ? 'Errore HTTP ' + error.status + '. ' : '') +
-          'Modifica i filtri o riprova.';
+        // Non scartare risultati, paginazione e ordinamento su errore di rete.
+        this.errore = error.name === 'TimeoutError'
+          ? 'INGV non ha risposto entro 30 secondi. Riprova tra poco.'
+          : 'Impossibile recuperare i terremoti da INGV. ' +
+            (error.status ? 'Errore HTTP ' + error.status + '. ' : '') +
+            'Modifica i filtri o riprova.';
         this.terminaCaricamento();
       }
     );
@@ -347,7 +348,7 @@ export class TerremotiItaliaComponent implements OnInit, OnDestroy {
 
   cambiaDimensionePagina(valore: string): void {
     const dimensione = Number(valore);
-    if ([10, 20, 40, 100].indexOf(dimensione) === -1) { return; }
+    if ([10, 25, 50, 100].indexOf(dimensione) === -1) { return; }
     this.pageSize = dimensione;
     this.vaiAllaPagina(0);
   }

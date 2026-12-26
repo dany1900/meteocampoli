@@ -1,5 +1,17 @@
 <section class="mc-navigation-panel mc-models-dashboard">
-  <h1 class="header-macro-section">{{ utility.titleMatTab }}</h1>
+  <nav class="mc-v7-macro" aria-label="Famiglia di modelli">
+    <a routerLink="/previsioni/gfs/500Hpa" [class.active]="!lammaView" [attr.aria-current]="!lammaView ? 'page' : null"><strong>{{ !lammaView ? '✓ ' : '' }}MODELLI MATEMATICI</strong><small>GFS · ECMWF · GEM</small></a>
+    <a routerLink="/previsioni/lamma" [class.active]="lammaView" [attr.aria-current]="lammaView ? 'page' : null"><strong>{{ lammaView ? '✓ ' : '' }}MODELLI LAMMA</strong><small>WRF · MOLOCH</small></a>
+  </nav>
+  <h1 class="header-macro-section">{{ lammaView ? lammaTitle : utility.titleMatTab }}</h1>
+  @if (lammaView) {
+    <nav class="mc-v7-local" aria-label="Modelli LAMMA">
+      @for (item of lammaOptions; track item.id) {
+        <a [routerLink]="item.path" [class.active]="lammaModel === item.id" [attr.aria-current]="lammaModel === item.id ? 'page' : null">{{ lammaModel === item.id ? '✓ ' : '' }}{{ item.label }}</a>
+      }
+    </nav>
+  }
+  @if (!lammaView) {
   <mat-tab-group animationDuration="0ms" class="mc-navigation-tabs mc-models-tabs"
                  [selectedIndex]="id" (selectedIndexChange)="tabSelectionChanged($event)">
     <mat-tab label="GFS">
@@ -18,5 +30,6 @@
       </ng-template>
     </mat-tab>
   </mat-tab-group>
+  } @else { <previsioni [lammaOnly]="true" [lammaModel]="lammaModel"></previsioni> }
 </section>
 <mc-models-route-theme></mc-models-route-theme>

@@ -43,18 +43,25 @@ export class AppComponent implements OnInit, OnDestroy {
       const saved = new Map<HTMLElement, Array<[string, string, string]>>();
       const props = ['font-size', 'white-space', 'overflow-wrap', 'word-break'];
       let frame = 0;
+      const selector = '.header-macro-section, .title-micro-section, h2.mc-content-title, h3.mc-content-title, h2.mc-section-title, h3.mc-section-title, h2.mc-panel-title, h3.mc-panel-title, .mc-sat-card-title, .mc-fc-group-title, .mc-models-section-title';
+      const measured = new WeakMap<HTMLElement, {width: number; text: string}>();
       const restore = (el: HTMLElement) => {
         for (const [name, value, priority] of saved.get(el) || []) {
           if (value) el.style.setProperty(name, value, priority); else el.style.removeProperty(name);
         }
         saved.delete(el);
+        measured.delete(el);
       };
       const fit = () => {
         frame = 0;
         for (const el of saved.keys()) if (!media.matches || !el.isConnected) restore(el);
         if (!media.matches) return;
-        for (const el of document.querySelectorAll<HTMLElement>('.header-macro-section, .title-micro-section, h2.mc-content-title, h3.mc-content-title, h2.mc-section-title, h3.mc-section-title, h2.mc-panel-title, h3.mc-panel-title, .mc-sat-card-title, .mc-fc-group-title, .mc-models-section-title')) {
-          if (!el.clientWidth || !el.textContent?.trim()) continue;
+        for (const el of document.querySelectorAll<HTMLElement>(selector)) {
+          const width = el.clientWidth;
+          const text = el.textContent || '';
+          if (!width || !text.trim()) continue;
+          const previous = measured.get(el);
+          if (previous?.width === width && previous.text === text) continue;
           // Measure the original typography on each resize, not the previous fitted size.
           if (saved.has(el)) restore(el);
           const originalSize = parseFloat(getComputedStyle(el).fontSize);
@@ -63,6 +70,7 @@ export class AppComponent implements OnInit, OnDestroy {
           el.style.setProperty('white-space', 'nowrap', 'important');
           el.style.setProperty('overflow-wrap', 'normal', 'important');
           el.style.setProperty('word-break', 'normal', 'important');
+          measured.set(el, {width: el.clientWidth, text});
           if (el.scrollWidth <= el.clientWidth) continue;
           let lo = 1, hi = originalSize;
           while (hi - lo > 0.25) {
@@ -74,14 +82,28 @@ export class AppComponent implements OnInit, OnDestroy {
         }
       };
       const schedule = () => { if (!frame) frame = window.requestAnimationFrame(fit); };
-      const observer = new MutationObserver(schedule);
+      const relevant = (node: Node): boolean => {
+        const el = node instanceof Element ? node : node.parentElement;
+        return !!el && (!!el.closest(selector) || !!el.querySelector(selector));
+      };
+      const observer = new MutationObserver(records => {
+        if (!media.matches) return;
+        if (records.some(record => {
+          const el = record.target instanceof Element ? record.target : record.target.parentElement;
+          return !!el?.closest(selector) || Array.from(record.addedNodes).some(relevant) || Array.from(record.removedNodes).some(relevant);
+        })) schedule();
+      });
+      const invalidate = () => {
+        for (const el of saved.keys()) measured.delete(el);
+        schedule();
+      };
       observer.observe(document.body, { childList: true, subtree: true, characterData: true });
-      window.addEventListener('resize', schedule);
-      document.fonts?.addEventListener('loadingdone', schedule);
+      window.addEventListener('resize', invalidate);
+      document.fonts?.addEventListener('loadingdone', invalidate);
       schedule();
       this.stopTitleFit = () => {
-        observer.disconnect(); window.removeEventListener('resize', schedule);
-        document.fonts?.removeEventListener('loadingdone', schedule);
+        observer.disconnect(); window.removeEventListener('resize', invalidate);
+        document.fonts?.removeEventListener('loadingdone', invalidate);
         if (frame) window.cancelAnimationFrame(frame);
         for (const el of saved.keys()) restore(el);
       };

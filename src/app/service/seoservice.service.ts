@@ -410,7 +410,7 @@ export class SEOService {
     const config = SEO_PAGES[path];
     if (!config || config.index === false || !SEO_PUBLIC_ROUTES.includes(path)) return;
     const canonical = this.publicPageURL(path);
-    const website = {'@type': 'WebSite', '@id': SEO_SITE_URL + '/#website', name: SEO_SITE_NAME, alternateName: 'Meteo Campoli Appennino', url: SEO_SITE_URL + '/', inLanguage: 'it-IT'};
+    const website = {'@type': 'WebSite', '@id': SEO_SITE_URL + '/#website', name: SEO_SITE_NAME, alternateName: ['Meteo Campoli Appennino', 'MeteoCampoli', 'meteocampoli.altervista.org'], url: SEO_SITE_URL + '/', inLanguage: 'it-IT'};
     const organization = {'@type': 'Organization', '@id': SEO_SITE_URL + '/#organization', name: SEO_SITE_NAME, url: this.publicPageURL('/dati-attuali')};
     const datasets = ["/riepilogo", "/riepilogo/stazione-prato", "/riepilogo/stazione-cicerone", "/riepilogo/stazione-san-pancrazio"];
     const articles = ["/info/articoli/giardinaggio/albicocco", "/info/articoli/giardinaggio/nocciolo", "/info/articoli/giardinaggio/pesco", "/info/articoli/giardinaggio/ulivo", "/info/articoli/giardinaggio/vite", "/info/articoli/meteo/atmosfera", "/info/articoli/meteo/inquinamento-rimedi", "/info/articoli/meteo/rosa-venti", "/info/articoli/meteo/stratwarming", "/info/articoli/meteo/vortice-polare", "/info/curiosita/ondata-caldo-2017"];

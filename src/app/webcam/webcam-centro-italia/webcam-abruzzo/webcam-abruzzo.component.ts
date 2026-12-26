@@ -69,7 +69,6 @@ export function archivioAggregabile() {
     {"id": "maq-v85945-003", "luogo": "CIVITA DI BAGNO (AQ)", "quota": 637, "fonte": "www.meteoregioneabruzzo.it", "immagine": "https://www.meteoregioneabruzzo.it/webcam-civitadibagno/webcam.php"},
     {"id": "maq-v85945-004", "luogo": "PESCASSEROLI MONTE DELLE VITELLE (AQ)", "quota": 1820, "fonte": "www.meteoregioneabruzzo.it", "immagine": "https://www.meteoregioneabruzzo.it/rete-meteo/pescasseroli_centro/webcam-montevitelle.php"},
     {"id": "maq-v85945-005", "luogo": "PIZZOLI (AQ)", "quota": 738, "fonte": "www.meteoregioneabruzzo.it", "immagine": "https://www.meteoregioneabruzzo.it/webcam-pizzoli/webcam.php"},
-    {"id": "maq-v85945-006", "luogo": "VALICO DI FORCA D'ACERO (AQ)", "quota": 1538, "fonte": "www.meteo-lazio.it", "immagine": "https://www.meteo-lazio.it/webcam-forca-rasp/webcam.php"},
     {"id": "maq-v85945-007", "luogo": "AEROPORTO PRETURO NORD (AQ)", "quota": 674, "fonte": "www.meteoregioneabruzzo.it", "immagine": "https://www.meteoregioneabruzzo.it/webcam-aereoporto-aq/webcam.php"},
     {"id": "maq-v85945-008", "luogo": "CAMPO DI GIOVE (AQ)", "quota": 1060, "fonte": "www.chietimeteo.it", "immagine": "https://www.chietimeteo.it/cdg/FoscamCamera_E8ABFAA80FAA/snap/webcam2.php"},
     {"id": "maq-v85945-009", "luogo": "CAMPO FELICE COLLE DESTRO (AQ)", "quota": 1725, "fonte": "webcam.witel.it", "immagine": "https://webcam.witel.it/img/campofelice/ipcam/06/hires/snapshot.jpg"},

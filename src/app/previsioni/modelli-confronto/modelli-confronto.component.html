@@ -1,13 +1,14 @@
-<section class="mc-models-maps mc-animatore">
-  <h2 class="mc-models-section-title mc-section-title">Evoluzione previsionale</h2>
-  <div class="mc-models-meta">
-    <span>Modello <strong>{{ modello }}</strong></span>
-    <span>Parametro <strong>{{ nomeParametro }}</strong></span>
+<section class="mc-models-maps mc-animatore" [class.mc-v10-comparison]="vista === 'confronto'">
+  <div class="mc-models-meta" [class.mc-v9-meta-pair]="vista === 'confronto'">
+    <span>✓ Modello <strong>{{ modello }}</strong></span>
+    @if (vista !== 'confronto') { <span>Parametro <strong>{{ nomeParametro }}</strong></span> }
     <span>Scadenze <strong>0–240 h</strong></span>
   </div>
+  <h2 class="mc-v9-label">Visualizzazione previsionale</h2>
   <div class="mc-mode" aria-label="Modalità di visualizzazione">
-    <button type="button" [class.mc-active]="vista === 'animatore'" [attr.aria-pressed]="vista === 'animatore'" (click)="cambiaVista('animatore')">Animatore</button>
-    <button type="button" [class.mc-active]="vista === 'griglia'" [attr.aria-pressed]="vista === 'griglia'" (click)="cambiaVista('griglia')">Tutte le mappe</button>
+    <button type="button" [class.mc-active]="vista === 'animatore'" [attr.aria-pressed]="vista === 'animatore'" (click)="cambiaVista('animatore')">{{ vista === 'animatore' ? '✓ ' : '' }}Animatore</button>
+    <button type="button" [class.mc-active]="vista === 'confronto'" [attr.aria-pressed]="vista === 'confronto'" (click)="cambiaVista('confronto')">{{ vista === 'confronto' ? '✓ ' : '' }}Confronto</button>
+    <button type="button" [class.mc-active]="vista === 'griglia'" [attr.aria-pressed]="vista === 'griglia'" (click)="cambiaVista('griglia')">{{ vista === 'griglia' ? '✓ ' : '' }}Tutte le mappe</button>
   </div>
   <div class="mc-run">
     <strong>Emissione UTC</strong>
@@ -17,9 +18,41 @@
       }
     </div>
   </div>
-  @if (vista === 'animatore') {
-    <div class="mc-player">
-      <div class="mc-player-heading"><strong>{{ modello }} · {{ nomeParametro }} · {{ modelsRun }}Z</strong><strong class="mc-hour">+{{ ora }} h</strong></div>
+  @if (vista !== 'griglia') {
+    <div class="mc-player" #player [class.mc-compare-overlay]="vista === 'confronto' && zoom">
+      @if (vista === 'confronto') {
+        <div class="mc-compare-select mc-v263-grid">
+      <div class="mc-v263-heading">PARAMETRI A CONFRONTO</div>
+          <details class="mc-v14-picker" [class.mc-rain]="sinistra === 4" [class.mc-wind]="false" #mcParam0 name="mc-v14-global" (keydown.escape)="mcParam0.open = false; mcSummary0.focus()" (focusout)="!mcParam0.contains($any($event.relatedTarget)) && (mcParam0.open = false)">
+   <summary #mcSummary0 [attr.aria-label]="'Primo parametro: ' + nome(sinistra)"><span class="mc-v263-map">MAPPA 1</span><span class="mc-v14-symbol" aria-hidden="true">@if (sinistra === 4) { ☂ } @else if (false) { ≋ } @else { <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14.5V5a3 3 0 0 1 6 0v9.5a5 5 0 1 1-6 0Z"/><path d="M12 8v9"/><circle cx="12" cy="18" r="1.5" fill="currentColor"/></svg> }</span><span class="mc-v14-label"><span class="mc-v16-long">{{nome(sinistra)}}</span><span class="mc-v16-short">{{nome(sinistra).replace('Temperatura', 'Temp.').replace('Precipitazioni', 'Prec.').replace('Raffica di vento', 'Raffica')}}</span></span></summary>
+   <div class="mc-v14-options" role="group" aria-label="Primo parametro">
+   @for (p of parametri; track p.id) {
+     <button type="button" [class.mc-v14-active]="p.id === sinistra" [attr.aria-pressed]="p.id === sinistra" (click)="cambiaParametro('sinistra', p.id); mcParam0.open = false; mcSummary0.focus()"><span class="mc-v14-symbol" aria-hidden="true">{{ p.id === 4 ? '☂' : '°' }}</span><span class="mc-v14-label">{{p.nome}}</span>@if (p.id === sinistra) {<span aria-hidden="true">✓</span>}</button>
+   }
+   </div></details>
+          <details class="mc-v14-picker" [class.mc-rain]="destra === 4" [class.mc-wind]="false" #mcParam1 name="mc-v14-global" (keydown.escape)="mcParam1.open = false; mcSummary1.focus()" (focusout)="!mcParam1.contains($any($event.relatedTarget)) && (mcParam1.open = false)">
+   <summary #mcSummary1 [attr.aria-label]="'Secondo parametro: ' + nome(destra)"><span class="mc-v263-map">MAPPA 2</span><span class="mc-v14-symbol" aria-hidden="true">@if (destra === 4) { ☂ } @else if (false) { ≋ } @else { <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14.5V5a3 3 0 0 1 6 0v9.5a5 5 0 1 1-6 0Z"/><path d="M12 8v9"/><circle cx="12" cy="18" r="1.5" fill="currentColor"/></svg> }</span><span class="mc-v14-label"><span class="mc-v16-long">{{nome(destra)}}</span><span class="mc-v16-short">{{nome(destra).replace('Temperatura', 'Temp.').replace('Precipitazioni', 'Prec.').replace('Raffica di vento', 'Raffica')}}</span></span></summary>
+   <div class="mc-v14-options" role="group" aria-label="Secondo parametro">
+   @for (p of parametri; track p.id) {
+     <button type="button" [class.mc-v14-active]="p.id === destra" [attr.aria-pressed]="p.id === destra" (click)="cambiaParametro('destra', p.id); mcParam1.open = false; mcSummary1.focus()"><span class="mc-v14-symbol" aria-hidden="true">{{ p.id === 4 ? '☂' : '°' }}</span><span class="mc-v14-label">{{p.nome}}</span>@if (p.id === destra) {<span aria-hidden="true">✓</span>}</button>
+   }
+   </div></details>
+        </div>
+        <button class="mc-compare-full" type="button" (click)="zoom ? zoom=false : schermoIntero(player)">{{zoom ? 'Chiudi schermo intero' : '⛶ Confronto a schermo intero'}}</button>
+      }
+      <div class="mc-player-heading"><strong>{{ modello }} · {{ vista === 'confronto' ? 'Confronto' : nomeParametro }} · {{ modelsRun }}Z</strong><strong class="mc-hour">+{{ ora }} h</strong></div>
+      @if (vista === 'confronto') {
+        <div class="mc-compare-pair" [attr.aria-busy]="caricamento">
+          @for (c of [{src:srcAttuale,id:sinistra},{src:srcSeconda,id:destra}]; track $index) {
+            <div class="mc-compare-card"><strong>{{nome(c.id)}}</strong>
+              @if(c.src) {<img [src]="c.src" [alt]="nome(c.id) + ' +' + ora + ' h'" referrerpolicy="no-referrer">}
+              @else {<div class="mc-map-error">{{caricamento ? 'Caricamento…' : 'Carta non disponibile'}}</div>}
+              <strong>+{{ora}} h</strong>
+            </div>
+          }
+        </div>
+        @if (errore) {<button type="button" (click)="vai(indice)">Riprova</button>}
+      } @else {
       <div class="mc-map-stage" [attr.aria-busy]="caricamento">
         @if (srcAttuale) {
           <img class="modelli" [src]="srcAttuale" [alt]="'Mappa ' + modello + ' ' + nomeParametro + ' a +' + ora + ' ore'" referrerpolicy="no-referrer" (error)="erroreImmagine()" (click)="ferma(); zoom=true">
@@ -31,6 +64,7 @@
           <div class="mc-map-error" role="alert">Carta non disponibile per questa emissione e scadenza.<button type="button" (click)="vai(indice)">Riprova</button></div>
         }
       </div>
+      }
       <div class="mc-play-controls">
         <button type="button" aria-label="Prima scadenza" (click)="vai(0)" [disabled]="indice===0">|◀</button>
         <button type="button" aria-label="Scadenza precedente" (click)="vai(indice-1)" [disabled]="indice===0">◀</button>
@@ -67,7 +101,7 @@
     }
   }
   <p class="mc-models-note">Fonte mappe: <a href="https://www.wetterzentrale.de/" target="_blank" rel="noopener noreferrer">Wetterzentrale</a> · METEO CAMPOLI</p>
-  @if (zoom && srcAttuale) {
+  @if (zoom && srcAttuale && vista !== 'confronto') {
     <div class="mc-zoom" role="dialog" aria-label="Carta ingrandita" (click)="zoom=false" (keydown.escape)="zoom=false" tabindex="0">
       <button type="button" class="mc-close" (click)="zoom=false; $event.stopPropagation()">✕ Chiudi</button>
       <img [src]="srcAttuale" [alt]="'Carta ingrandita a +' + ora + ' ore'" referrerpolicy="no-referrer" (click)="$event.stopPropagation()">

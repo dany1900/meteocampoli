@@ -82,6 +82,11 @@ export class PublicitaComponent implements OnInit, OnChanges, AfterViewInit, OnD
   }
 
   ngOnChanges(): void {
+    if (!this.enabled && !this.adReady) {
+      this.observer?.disconnect();
+      this.observer = undefined;
+      this.observing = false;
+    }
     this.startObservation();
   }
 
@@ -96,6 +101,7 @@ export class PublicitaComponent implements OnInit, OnChanges, AfterViewInit, OnD
       const activate = () => {
         if (this.adReady || this.destroyed || !this.enabled) { return; }
         this.observer?.disconnect();
+        this.observing = false;
         this.zone.run(() => {
           this.adReady = true;
           this.mcCdr.markForCheck();

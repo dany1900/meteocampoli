@@ -2889,3 +2889,9 @@ html body .mc-windy-footer a {font-size: inherit !important; font-weight: inheri
  html body .mc-navigation-panel:is(.mc-stations-dashboard,.mc-archive-dashboard) :is(.mc-station-nav a,.mc-archive-tabs.mat-mdc-tab-group > .mat-mdc-tab-header.mat-mdc-tab-header.mat-mdc-tab-header.mat-mdc-tab-header .mat-mdc-tab.mat-mdc-tab) {min-height:36px!important;height:36px!important;}
 }
 
+
+/* MC V23: local station navigation, stable row and larger hit area */
+@media (max-width:1024px) {
+ html body .mc-navigation-panel.mc-stations-dashboard .mc-station-nav a {min-height:44px!important;height:44px!important;box-sizing:border-box;}
+}
+html body .mc-navigation-panel.mc-stations-dashboard .mc-station-nav a {font-family:Arial,sans-serif!important;line-height:1.15!important;}

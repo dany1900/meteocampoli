@@ -100,6 +100,8 @@ Header set X-Content-Type-Options "nosniff"
 Header append X-Frame-Options "SAMEORIGIN"
 Header set X-XSS-Protection "1; mode=block"
 Header unset X-Powered-By
+# MC SEO V859.61 - Noindex legacy Cumulus
+Header always set X-Robots-Tag "noindex, follow" "expr=%{THE_REQUEST} =~ m#^[A-Z]+[[:space:]]+/(?:cumulus-site(?:/(?:index[.]html)?)?|ecowitt/(?:index|monthlyrecord|noaareport|today|record)[.]htm)(?:[?[:space:]])#"
 # MC SEO 6.3.1 - noindex esclusivamente per la mappa generica.
 Header always set X-Robots-Tag "noindex, follow" "expr=%{THE_REQUEST} =~ m#^[A-Z]+[[:space:]]+/geoexplorer(?:/(?:index[.]html)?)?(?:[?[:space:]])#"
 Header edit Set-Cookie ^(.*)$ "$1; httpOnly; secure"
@@ -145,6 +147,9 @@ Header edit Set-Cookie ^(.*)$ "$1; httpOnly; secure"
   RewriteOptions AllowNoSlash
 
   RewriteBase /
+
+  # SEO V859.59 - Rimozione pagina Ecowitt obsoleta
+  RewriteRule ^ecowitt/thisyear\.htm$ - [G,L]
 
   # ===================================================
   # HOMEPAGE STORICA - REDIRECT 301 VERIFICATO

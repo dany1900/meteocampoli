@@ -1477,5 +1477,16 @@ a.se-card.se-card-link:focus-visible {
 /* MC V746: match the lazy shell while actual station data is being requested.
    Scope to shared shell; standalone sticker usage is not affected. */
 :host-context(app-sticker-ecowitt-lazy) .se-initial-loader {
-  min-height: clamp(150px, calc(40cqw + 20px), 480px);
+  min-height: var(--mc-v27-sticker-height, 125px);
+  margin:7px 0 10px;
 }
+
+/* MC V23: stable radiosonde typography without hiding data */
+.se-card .se-rs-head,.se-card .se-rs-values {min-height:4.8cqw;}
+.se-card .se-rs-date,.se-card .se-rs-cell strong,.se-card .se-rs-height {font-variant-numeric:tabular-nums;}
+.se-card .se-rs-cell {min-width:0;}
+
+/* MC V27: keep loader and error footprint consistent; do not constrain live cards. */
+:host-context(app-sticker-ecowitt-lazy) .se-v27-error { min-height:var(--mc-v27-sticker-height,125px); margin:7px 0 10px; display:grid;place-items:center;text-align:center; }
+@media (prefers-reduced-motion:reduce) { .se-initial-spinner {animation:none;} }
+@media (max-width:600px) { :host-context(app-sticker-ecowitt-lazy) .se-initial-loader {padding:4px;gap:2px;} :host-context(app-sticker-ecowitt-lazy) .se-initial-description {font-size:11px;} }

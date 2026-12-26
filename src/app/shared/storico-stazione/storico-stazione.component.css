@@ -1553,3 +1553,42 @@ button:focus-visible,select:focus-visible {
  :host .history-shell .mc8587-pop {padding:8px!important;max-width:calc(100vw - 20px)!important;}
  :host .history-shell .panel .toolbar .navigation .mc8587-pop button {font-size:clamp(10px,3.5vw,15px)!important;}
 }
+
+/* V859.63 - adaptive monthly metric typography */
+:host .history-shell .panel .metrics .metric .font-card-label {font-size:var(--mc858-fit,min(18px,17.25cqi))!important;}
+:host .history-shell .panel .metrics .metric .font-card-valore {font-size:var(--mc85963-fit,min(22px,21.6cqi))!important;white-space:nowrap!important;}
+:host .history-shell .panel .metrics .metric .font-card-unita {font-size:.76em!important;}
+
+/* V859.64 - digital metric typography, five columns */
+:host .history-shell .panel .metrics {grid-template-columns:repeat(5,minmax(0,1fr))!important;}
+:host .history-shell .panel .metrics .metric {padding-inline:clamp(2px,.55vw,6px)!important;}
+:host .history-shell .panel .metrics .metric .font-card-label {font-size:var(--mc858-fit,min(24px,23cqi))!important;font-weight:800!important;letter-spacing:0!important;}
+:host .history-shell .panel .metrics .metric .font-card-valore {display:block!important;font-size:var(--mc85963-fit,min(30px,30cqi))!important;font-weight:800!important;font-variant-numeric:tabular-nums;letter-spacing:0!important;line-height:1.15!important;white-space:nowrap!important;overflow-wrap:normal!important;text-shadow:0 0 7px #bceaff33;}
+:host .history-shell .panel .metrics .metric .font-card-unita {font-size:.72em!important;}
+:host .history-shell .panel .status.font-dettagli {font-size:var(--mc858-fit,clamp(11px,2.4vw,19px))!important;font-weight:750!important;font-variant-numeric:tabular-nums;white-space:nowrap!important;letter-spacing:0!important;color:#c5e8fa;}
+
+/* V859.65 - match metric labels to monthly table headers; stronger section headings */
+:host .history-shell .panel .metrics .metric .font-card-label {color:var(--head,#d3e4fa)!important;}
+:host .history-shell .panel .metrics .metric[data-col="vento"] .font-card-label {color:#ff6579!important;}
+:host .history-shell .panel .toolbar .eyebrow {font-size:var(--mc858-fit,min(24px,3.6cqi))!important;font-weight:850!important;letter-spacing:.025em!important;color:#99deff!important;}
+:host .history-shell .panel .toolbar .font-macro-area {font-size:var(--mc858-fit,min(41.4px,4.554cqi))!important;font-weight:800!important;line-height:1.15!important;}
+:host .history-shell > section.panel:last-child .toolbar {grid-template-columns:minmax(0,1fr)!important;}
+@media(max-width:480px) {
+ :host .history-shell .panel .toolbar .eyebrow {font-size:var(--mc858-fit,min(12px,3.24cqi))!important;}
+ :host .history-shell .panel .toolbar .font-macro-area {font-size:var(--mc858-fit,min(15.525px,3.933cqi))!important;}
+}
+
+/* V859.66 - annual heading slightly smaller */
+:host .history-shell > section.panel:last-child .toolbar .font-macro-area {font-size:var(--mc858-fit,min(40.48px,4.4528cqi))!important;}
+@media(max-width:480px) {
+ :host .history-shell > section.panel:last-child .toolbar .font-macro-area {font-size:var(--mc858-fit,min(15.18px,3.8456cqi))!important;}
+}
+
+/* V859.67 - period headings: smaller caps, preserve adaptive fit. */
+:host .history-shell .panel .toolbar:has(> .navigation) {column-gap:12px!important;}
+:host .history-shell .panel .toolbar .font-macro-area {font-size:min(var(--mc858-fit,37.26px),37.26px,4.0986cqi)!important;}
+:host .history-shell > section.panel:last-child .toolbar .font-macro-area {font-size:min(var(--mc858-fit,36.432px),36.432px,4.00752cqi)!important;}
+@media(max-width:480px) {
+ :host .history-shell .panel .toolbar .font-macro-area {font-size:min(var(--mc858-fit,13.9725px),13.9725px,3.5397cqi)!important;}
+ :host .history-shell > section.panel:last-child .toolbar .font-macro-area {font-size:min(var(--mc858-fit,13.662px),13.662px,3.46104cqi)!important;}
+}

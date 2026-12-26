@@ -10,6 +10,12 @@ import { HttpClient } from '@angular/common/http';
     selector: 'stazione-prato',
     templateUrl: './stazione-prato.component.html',
     styles: [`
+    /* V27.2: reserve the same responsive height before and after iframe creation. */
+    :host .mc-station-frame { --mc-frame-height: 3900px; min-height: calc(var(--mc-frame-height) + 8px); }
+    :host .mc-station-frame iframe { height: var(--mc-frame-height); }
+    @media (max-width: 1024px) {
+      :host .mc-station-frame { --mc-frame-height: 2400px; }
+    }
     .mc-ecowitt-wait {
       min-height: 240px; padding: 28px 20px; box-sizing: border-box;
       display: flex; flex-direction: column; align-items: center;

@@ -2684,3 +2684,67 @@ and (orientation: portrait) {
   background: #203344 !important;
   color: #ffe4a3 !important;
 }
+
+
+/* MC_SMART_LOADING_V20_START */
+/* V20 - no change to the appearance of loaded media. */
+@keyframes mcV20Spin { to { transform:rotate(360deg); } }
+.mc-v20-ring,[data-mc-v20-spinner][data-mc-v20-visible]::before {
+  content:"";display:inline-block;vertical-align:middle;flex:0 0 auto;
+  width:clamp(23px,5vw,36px);height:clamp(23px,5vw,36px);
+  border:3px solid #6bd9f442;border-top-color:#a1f4ff;border-right-color:#62d5f7;
+  border-radius:50%;box-sizing:border-box;box-shadow:0 0 12px #4bd7ff40;
+  animation:mcV20Spin .85s linear infinite;margin-inline:6px;
+}
+[data-mc-v20-spinner][data-mc-v20-visible]::before { margin:5px 10px 5px 0; }
+[data-mc-v20-slow]::after {
+  content:"Caricamento più lento del previsto";display:block;font-size:.78em;
+  color:#b8dcea;font-weight:500;line-height:1.2;margin:4px 0;
+}
+#mc-v20-media-layer {position:fixed;inset:0;pointer-events:none;z-index:25;contain:layout style;}
+.mc-v20-media-badge {
+  position:absolute;transform:translate(-50%,-50%);pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  min-width:90px;padding:10px 12px;box-sizing:border-box;border:1px solid #65cbe8;
+  border-radius:9px;background:linear-gradient(145deg,#173b51f5,#061a2bf5);
+  box-shadow:0 3px 14px #0005;color:#e3f7ff;
+  font:700 clamp(12px,2.7vw,16px)/1.25 Arial,Helvetica,sans-serif;text-align:center;
+}
+.mc-v20-media-badge button {
+  pointer-events:auto;min-height:44px;min-width:76px;border:1px solid #91e6f4;border-radius:6px;
+  background:#d5f5ff;color:#09354a;font:inherit;cursor:pointer;padding:5px 10px;
+}
+.mc-v20-media-badge button:focus-visible {outline:3px solid #ffce00;outline-offset:2px;}
+.mc-v20-section-wait {
+  display:grid;place-content:center;justify-items:center;gap:8px;
+  text-align:center;min-height:clamp(300px,56dvh,650px);box-sizing:border-box;
+  background:#0b2233;color:#d9f5ff;border:1px solid #497b91;border-radius:8px;
+}
+.mc-v20-satellite-wait{
+  color:#d5f4ff;background:#0b2234;border:1px solid #497b91;border-radius:7px;
+  box-sizing:border-box;padding:10px;text-align:center;font-weight:700;
+}
+.mc-v20-sat-stage { display:none!important; }
+.mc-v20-satellite-shell {position:relative;min-width:0;}
+.mc-v20-satellite-shell:not(.mc-v20-has-satellite) .mc-v20-satellite-wait{
+  position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:6px;
+}
+.mc-v20-satellite-shell.mc-v20-has-satellite .mc-v20-satellite-wait{
+  position:absolute;bottom:8px;left:8px;right:8px;padding:5px;font-size:clamp(12px,2.5vw,16px);
+  pointer-events:none;background:#0b2234e8;
+}
+.mc-v20-satellite-shell .mc-v20-satellite-error {padding:8px;text-align:center;color:#e2f6ff;background:#18384b;}
+.mc-v20-satellite-shell:not(.mc-v20-has-satellite) .mc-v20-satellite-error{
+  min-height:clamp(130px,50vw,500px);display:grid;place-content:center;justify-items:center;gap:10px;
+}
+.mc-stations-embed-v517 > button {min-height:clamp(300px,56dvh,650px);width:100%;box-sizing:border-box;}
+.mc-sat-dashboard satellite img.mc-v746-satellite-image:not(.zoomed) {aspect-ratio:auto 4 / 3;}
+.mc-models-maps img.modelli[loading="lazy"]:not([height]):not(.zoomed) {aspect-ratio:auto 4 / 3;}
+.mc-forecast-hud .mc-fc-embed:has(.mc-fc-v60-scroll) .mc-fc-v60-scroll {min-height:clamp(180px,46vw,500px);}
+@media(prefers-reduced-motion:reduce){
+  .mc-v20-ring,[data-mc-v20-spinner][data-mc-v20-visible]::before{animation:none;}
+}
+.mc-v20-satellite-shell:not(.mc-v20-has-satellite) {min-height:clamp(150px,48vw,480px);}
+.mc-forecast-hud .mc-fc-card img.previsioni-no-heigth[loading="lazy"]:not([height]):not(.zoomed){aspect-ratio:auto 4 / 3;}
+.qa-refresh[data-mc-v20-slow]::after{content:none;}
+/* MC_SMART_LOADING_V20_END */

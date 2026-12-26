@@ -31,19 +31,63 @@ export class SatelliteComponent implements OnChanges, AfterViewInit, OnDestroy {
   private candidatesV669: string[] = [];
   private candidateIndexV669 = 0;
   imageUnavailableV669 = false;
+  framesV20 = [{url:'',token:0}, {url:'',token:1}];
+  activeV20 = -1;
+  pendingV20 = -1;
+  loadingV20 = false;
+  private seqV20 = 1;
+  private timerV20?: ReturnType<typeof setTimeout>;
+  private clearTimerV20(): void {
+    if (this.timerV20 !== undefined) clearTimeout(this.timerV20);
+    this.timerV20 = undefined;
+  }
+  private startFrameV20(): void {
+    this.clearTimerV20();
+    const url = this.candidatesV669[this.candidateIndexV669] || '';
+    if (!url) {
+      this.loadingV20 = false;
+      this.pendingV20 = -1;
+      this.imageUnavailableV669 = true;
+      this.mcCdr.markForCheck();
+      return;
+    }
+    const slot = this.activeV20 === 0 ? 1 : 0;
+    this.pendingV20 = slot;
+    this.loadingV20 = true;
+    const token = ++this.seqV20;
+    this.framesV20 = this.framesV20.map((frame,i) => i === slot ? {url,token} : frame);
+    this.timerV20 = setTimeout(() => this.frameErrorV20(slot,token), 35000);
+    this.mcCdr.markForCheck();
+  }
+  frameLoadedV20(slot:number,token:number,event:Event): void {
+    if (this.mcDestroyedV57 || this.pendingV20 !== slot || this.framesV20[slot].token !== token ||
+        !(event.target as HTMLImageElement).naturalWidth) return;
+    this.clearTimerV20();
+    this.activeV20 = slot;
+    this.pendingV20 = -1;
+    this.immagineCorrente = this.framesV20[slot].url;
+    this.loadingV20 = false;
+    this.imageUnavailableV669 = false;
+    this.mcCdr.markForCheck();
+  }
+  frameErrorV20(slot:number,token:number): void {
+    if (this.mcDestroyedV57 || this.pendingV20 !== slot || this.framesV20[slot].token !== token) return;
+    this.clearTimerV20();
+    this.candidateIndexV669++;
+    this.startFrameV20();
+  }
 
   private loadImageV669(forceV746 = false): void {
     const primary = this.srcImage || '';
     const clean = primary.replace(/([?&])(?:v|cache)=\d+$/, '');
     const candidates = Array.from(new Set([primary, clean, ...this.fallbackSourcesV669].filter(Boolean)));
-    if (!forceV746 && this.immagineCorrente && !this.imageUnavailableV669 &&
+    if (!forceV746 && (this.immagineCorrente || this.loadingV20) && !this.imageUnavailableV669 &&
         candidates.length === this.candidatesV669.length &&
         candidates.every((value, index) => value === this.candidatesV669[index])) return;
     this.candidatesV669 = candidates;
     this.candidateIndexV669 = 0;
     this.imageUnavailableV669 = this.candidatesV669.length === 0;
-    this.immagineCorrente = this.candidatesV669[0] || '';
-    this.mcCdr.markForCheck();
+    this.startFrameV20();
   }
 
   retryImageV669(): void {
@@ -74,7 +118,7 @@ export class SatelliteComponent implements OnChanges, AfterViewInit, OnDestroy {
         const callbacks = new Map<Element, (visible: boolean) => void>();
         const observer = new IntersectionObserver(entries => {
           for (const entry of entries) callbacks.get(entry.target)?.(entry.isIntersecting);
-        }, {rootMargin: '100px 0px'});
+        }, {rootMargin: '250px 0px'});
         pool = {observer, callbacks};
         SatelliteComponent.mcPoolV58 = pool;
       }
@@ -87,6 +131,7 @@ export class SatelliteComponent implements OnChanges, AfterViewInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.mcDestroyedV57 = true;
+    this.clearTimerV20();
     const pool = SatelliteComponent.mcPoolV58;
     const target = this.mcObservedV58;
     this.mcObservedV58 = undefined;
@@ -99,15 +144,4 @@ export class SatelliteComponent implements OnChanges, AfterViewInit, OnDestroy {
     }
   }
 
-  errorHandler(): void {
-    if (!this.immagineCorrente || this.imageUnavailableV669) return;
-    this.candidateIndexV669++;
-    if (this.candidateIndexV669 < this.candidatesV669.length) {
-      this.immagineCorrente = this.candidatesV669[this.candidateIndexV669];
-    } else {
-      this.immagineCorrente = '';
-      this.imageUnavailableV669 = true;
-    }
-    this.mcCdr.markForCheck();
-  }
 }

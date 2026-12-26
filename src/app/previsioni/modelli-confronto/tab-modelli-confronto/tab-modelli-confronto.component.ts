@@ -1,5 +1,5 @@
 import {Component, ElementRef, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
-import {Router} from '@angular/router';
+import {ActivatedRoute, Router} from '@angular/router';
 import {UtiliyService} from '../../../service/utiliy.service';
 import {ModelliCostants} from '../../../shared/constants/stazioni-meteo.constants';
 
@@ -12,6 +12,9 @@ import {ModelliCostants} from '../../../shared/constants/stazioni-meteo.constant
 })
 export class TabModelliConfrontoComponent implements OnInit {
 
+  lammaView = false;
+  lammaModel = 'all';
+  readonly lammaOptions = [{id:'wrf',label:'WRF IFS',path:'/previsioni/lamma/wrf-ifs'},{id:'gfs',label:'MOLOCH GFS',path:'/previsioni/lamma/moloch-gfs'},{id:'ifs',label:'MOLOCH IFS',path:'/previsioni/lamma/moloch-ifs'},{id:'all',label:'TUTTI',path:'/previsioni/lamma'}];
   id: number;
   pathGFS500Hpa = '/previsioni/gfs/500Hpa';
   pathECMWF500Hpa = '/previsioni/ecmwf/500Hpa';
@@ -28,7 +31,9 @@ export class TabModelliConfrontoComponent implements OnInit {
   modelloECMWF = ModelliCostants.ECMWF;
   modelloGEM = ModelliCostants.GEM;
 
-  constructor(private myElement: ElementRef, protected router: Router, public utility: UtiliyService) {
+  constructor(private myElement: ElementRef, protected router: Router, public utility: UtiliyService, private route: ActivatedRoute) {
+    this.lammaView = this.route.snapshot.data['lamma'] === true;
+    if (this.lammaView) { this.lammaModel = this.route.snapshot.data['lammaModel'] || 'all'; this.id = 0; this.utility.titleMatTab = 'LAMMA · Modelli ad alta risoluzione'; return; }
     let paramTab: any;
     paramTab = this.utility.currentTabPath(this.router);
     switch (paramTab) {
@@ -75,12 +80,15 @@ export class TabModelliConfrontoComponent implements OnInit {
     this.tabSelectionChanged(this.id, paramTab);
   }
 
+  get lammaTitle(): string { return this.lammaModel === 'all' ? 'LAMMA · Modelli ad alta risoluzione' : 'LAMMA · ' + (this.lammaOptions.find(m => m.id === this.lammaModel)?.label || ''); }
+
   ngOnInit() {
     const el = this.myElement.nativeElement.querySelector('mat-tab-group');
-    this.utility.scrollIntoView(el);
+    if (el) this.utility.scrollIntoView(el);
   }
 
   tabSelectionChanged(event, paramTab?: string) {
+    if (this.lammaView) return;
     if (event === 0 && !paramTab) {
       this.utility.titleMatTab = 'Previsione Modelli Meteo - GFS 500Hpa';
       this.utility.navigateTab(this.router, this.pathGFS500Hpa);

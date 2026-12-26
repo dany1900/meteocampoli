@@ -1,56 +1,13 @@
-:host {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-}
-
+/* V27.2: identical reservation before and after the ad request. */
+:host { display:block; width:100%; max-width:100%; min-width:0; }
 .advertising-container {
-  display: block;
-  position: relative;
-
-  width: 100%;
-  max-width: 100%;
-
-  min-height: 100px;
-  margin: 20px auto;
-  padding: 0;
-
-  text-align: center;
-
-  overflow: visible;
-  box-sizing: border-box;
+  display:block; position:relative; width:100%; max-width:100%; min-width:0;
+  min-height:300px; margin:20px auto; padding:0; text-align:center;
+  overflow:visible; box-sizing:border-box;
 }
-
-.advertising-container ng2-adsense {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  margin: 0 auto;
+.advertising-container ng2-adsense { display:block; width:100%; max-width:100%; margin:0 auto; }
+@media (max-width:1025px), (orientation:portrait) {
+  .advertising-container { min-height:336px; }
 }
-
-/* Reserve desktop space before the responsive ad is requested.
- * No maximum height: larger ads remain visible. */
-@media (min-width: 1001px) and (orientation: landscape) {
-  .advertising-container {
-    min-height: 280px;
-  }
-}
-
-/* MC_V60_AD_RESERVE: reserve space for responsive ads without clipping. */
-@media (max-width: 1025px), (orientation: portrait) {
-  .advertising-container { min-height: 280px; }
-}
-
-/* MC_V61_AD_STABILITY: reserve a stable minimum, without clipping responsive ads. */
-.advertising-container { min-height: 300px; }
-@media (max-width: 1025px), (orientation: portrait) {
-  .advertising-container { min-height: 336px; }
-}
-
-/* MC V847: reserve the actual height of the mobile inline banner.
-   No clipping, no styling of Google's iframe or auto-anchor ads. */
-.advertising-container.mc847-mobile-ad {
-  min-height:100px;
-  margin:10px auto;
-  padding:0;
-}
+.advertising-container.mc847-mobile-ad { min-height:100px; margin:10px auto; padding:0; }
+/* Never clip or resize the provider's iframe. */

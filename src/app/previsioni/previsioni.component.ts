@@ -3,7 +3,7 @@ import { inject as mcPeriodicInject, NgZone as McPeriodicZone, ChangeDetectorRef
 import { mcPeriodicInterval } from '../service/meteo-periodic';
 import { inject as mcInject, PLATFORM_ID as MC_PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser as mcIsPlatformBrowser } from '@angular/common';
-import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, Renderer2} from '@angular/core';
+import {AfterViewInit, Component, Input, ElementRef, OnDestroy, OnInit, Renderer2} from '@angular/core';
 import {SEOService} from '../service/seoservice.service';
 import {Router} from '@angular/router';
 import {UtiliyService} from '../service/utiliy.service';
@@ -17,6 +17,42 @@ import {MeteoDeviceService} from '../service/meteo-device.service';
     standalone: false
 })
 export class PrevisioniComponent implements OnInit, AfterViewInit, OnDestroy {
+  @Input() lammaOnly = false;
+  private mcV6Model = 'all';
+  @Input() set lammaModel(value: string) {
+    if (value === this.mcV6Model) return;
+    this.mcV6Model = value;
+    this.stopLammaWrfIfsAnimation();
+    this.stopLammaMolochGfsAnimation();
+    this.stopLammaMolochIfsAnimation();
+  }
+  get lammaModel(): string { return this.mcV6Model; }
+  lammaFullscreenCard: HTMLElement | null = null;
+  async toggleLammaFullscreen(card: HTMLElement): Promise<void> {
+    const doc = card.ownerDocument;
+    if (doc.fullscreenElement === card) {
+      await doc.exitFullscreen();
+      this.lammaFullscreenCard = null;
+      return;
+    }
+    if (this.lammaFullscreenCard === card) {
+      card.classList.remove('mc-lamma-expanded');
+      this.lammaFullscreenCard = null;
+      return;
+    }
+    try {
+      if (!card.requestFullscreen) throw new Error('Fullscreen unavailable');
+      await card.requestFullscreen();
+      this.lammaFullscreenCard = card;
+      doc.addEventListener('fullscreenchange', () => {
+        if (doc.fullscreenElement !== card) this.lammaFullscreenCard = null;
+      }, { once: true });
+    } catch {
+      card.classList.add('mc-lamma-expanded');
+      this.lammaFullscreenCard = card;
+    }
+  }
+
   private readonly mcPeriodicZone = mcPeriodicInject(McPeriodicZone);
   private readonly mcCdr = mcPeriodicInject(ChangeDetectorRef);
 
@@ -77,17 +113,21 @@ export class PrevisioniComponent implements OnInit, AfterViewInit, OnDestroy {
       document.addEventListener('visibilitychange', this.mcResumeV42);
       if (typeof IntersectionObserver === 'undefined') {
         nodes.forEach(node => this.mcVisibleV42.add(node.dataset['mcAnimationV42']!));
+        nodes.forEach(node => this.ensureLammaDerivedFrame(node.dataset['mcAnimationV42']!));
         this.mcPumpV42();
         return;
       }
       this.mcObserverV42 = new IntersectionObserver(entries => {
         for (const entry of entries) {
           const name = (entry.target as HTMLElement).dataset['mcAnimationV42']!;
-          if (entry.isIntersecting) this.mcVisibleV42.add(name);
+          if (entry.isIntersecting) {
+            this.mcVisibleV42.add(name);
+            this.ensureLammaDerivedFrame(name);
+          }
           else this.mcVisibleV42.delete(name);
         }
         this.mcPumpV42();
-      }, {threshold: 0, rootMargin: '0px'});
+      }, {threshold: 0, rootMargin: '250px 0px'});
       nodes.forEach(node => this.mcObserverV42!.observe(node));
     });
   }
@@ -130,6 +170,8 @@ export class PrevisioniComponent implements OnInit, AfterViewInit, OnDestroy {
     b.urls[slot === 0 ? 1 : 0] = null;
     b.pending = -1;
     this.statoAnimazioni[name] = 'pronta';
+    if (this.lammaCompare && this.lammaPairs[name]) void this.updateLammaPair(name, b.urls[slot]!);
+    else this.ensureLammaDerivedFrame(name);
     this.mcCdr.markForCheck();
   }
 
@@ -163,6 +205,148 @@ export class PrevisioniComponent implements OnInit, AfterViewInit, OnDestroy {
     if (!this.componenteDistrutto) { this.mcCdr.markForCheck(); }
   }
 
+
+
+  lammaCompare = false;
+  lammaLeft = 'pcp3h';
+  lammaRight = 'zt850';
+  readonly lammaParams = [{id:'pcp3h', label:'Precipitazioni 3h'}, {id:'zt850', label:'Temperatura 850 hPa'}, {id:'gust', label:'Raffica di vento 10 m'}];
+  readonly lammaKeys = ['lammaWrfIfs', 'lammaMolochGfs', 'lammaMolochIfs'];
+  lammaPairs: Record<string, {urls: string[]; loading: boolean; failed: boolean; token: number; slots: string[][]; active: number; ready: boolean[]; hour: number; pendingHour: number}> = Object.fromEntries(this.lammaKeys.map(k => [k, {urls: [], loading: false, failed: false, token: 0, slots: [[], []], active: -1, ready: [false,false], hour: 0, pendingHour: 0}]));
+  // V25: the first parameter is shared by Single and Compare.
+  get lammaHourlySingle(): boolean { return !this.lammaCompare && this.lammaLeft !== 'pcp3h'; }
+  get lammaUsesDerivedFrames(): boolean { return this.lammaCompare || this.lammaHourlySingle; }
+  get lammaActiveParams(): string[] { return this.lammaCompare ? [this.lammaLeft, this.lammaRight] : [this.lammaLeft]; }
+  lammaDescription(id: string): string {
+    if (id === 'zt850') return 'Temperatura dell’aria al livello di 850 hPa, espressa in °C. Consulta l’altitudine del livello e la scala della mappa: non rappresenta la temperatura al suolo.';
+    if (id === 'gust') return 'Raffiche di vento previste a 10 metri dal suolo. Colori e valori seguono la scala riportata nella mappa della fonte.';
+    return 'Precipitazioni cumulate nelle 3 ore, espresse nella scala della mappa. Colori più intensi indicano quantitativi maggiori.';
+  }
+  private lammaSource(key: string): string | undefined {
+    const b = this.mcFrameBuffers[key];
+    const active = b.active >= 0 ? b.urls[b.active] : null;
+    if (active) return active;
+    if (!this.lammaHourlySingle) return undefined;
+    // The original URLs remain usable even when the precipitation product is unavailable.
+    return (key === 'lammaWrfIfs' ? this.lammaWrfIfsImages :
+      key === 'lammaMolochGfs' ? this.lammaMolochGfsImages : this.lammaMolochIfsImages)[0];
+  }
+  private ensureLammaDerivedFrame(key: string): void {
+    const p = this.lammaPairs[key];
+    if (!this.lammaUsesDerivedFrames || !p || p.loading || p.urls.length ||
+        !this.mcVisibleV42.has(key) || this.componenteDistrutto) return;
+    const source = this.lammaSource(key);
+    if (source) void this.updateLammaPair(key, source);
+  }
+  lammaDerivedLoading(key: string): boolean {
+    const p = this.lammaPairs[key];
+    return p.loading || (p.active < 0 && !p.failed &&
+      (this.lammaHourlySingle || this.statoAnimazioni[key] !== 'non-disponibile'));
+  }
+  private stepLammaHourly(key: string, delta: number): boolean {
+    if (!this.lammaHourlySingle) return false;
+    const p = this.lammaPairs[key];
+    const source = this.lammaSource(key);
+    if (!source || p.loading) return true;
+    if (p.active < 0 && !p.failed) {
+      void this.updateLammaPair(key, source);
+      return true;
+    }
+    // Same 0–72 h forecast horizon as the original 25 three-hourly maps.
+    const hour = (p.pendingHour + delta + 73) % 73;
+    void this.updateLammaPair(key, source, hour);
+    return true;
+  }
+  private cancelLammaHourly(key: string): void {
+    const p = this.lammaPairs[key];
+    if (!this.lammaHourlySingle || !p.loading || p.active < 0) return;
+    p.token++; p.loading = false; p.failed = false; p.pendingHour = p.hour;
+    p.slots[1-p.active] = [];
+    this.mcCdr.markForCheck();
+  }
+  lammaLabel(id: string): string { return this.lammaParams.find(p => p.id === id)?.label || id; }
+  setLammaCompare(value: boolean): void {
+    if (this.lammaCompare === value) return;
+    this.pauseLammaPlayers();
+    this.lammaCompare = value;
+    this.refreshLammaPairs();
+  }
+  setLammaParam(side: string, value: string): void {
+    if (!this.lammaParams.some(p => p.id === value) ||
+        (side === 'left' ? this.lammaLeft : this.lammaRight) === value) return;
+    this.pauseLammaPlayers();
+    if (side === 'left') { if (value === this.lammaRight) this.lammaRight = this.lammaLeft; this.lammaLeft = value; }
+    else { if (value === this.lammaLeft) this.lammaLeft = this.lammaRight; this.lammaRight = value; }
+    this.refreshLammaPairs();
+  }
+  private pauseLammaPlayers(): void {
+    for (const timer of [this.lammaWrfIfsInterval, this.lammaMolochGfsInterval, this.lammaMolochIfsInterval]) {
+      if (timer) clearInterval(timer);
+    }
+    this.lammaWrfIfsInterval = this.lammaMolochGfsInterval = this.lammaMolochIfsInterval = null;
+  }
+  private refreshLammaPairs(): void {
+    for (const key of this.lammaKeys) {
+      const p = this.lammaPairs[key];
+      p.token++; p.loading = false; p.failed = false; p.urls = []; p.slots = [[], []]; p.active = -1;
+      p.ready = []; p.hour = 0; p.pendingHour = 0;
+      this.ensureLammaDerivedFrame(key);
+    }
+  }
+  private async updateLammaPair(key: string, source: string, hourlyHour?: number): Promise<void> {
+    const p = this.lammaPairs[key];
+    if (!this.lammaUsesDerivedFrames || !p || !this.mcIsBrowser || this.componenteDistrutto) return;
+    const token = ++p.token;
+    p.loading = true; p.failed = false;
+    const index = Number(source.match(/\.(\d+)\.png$/)?.[1] || 1);
+    const hour = hourlyHour ?? (index - 1) * 3;
+    p.pendingHour = hour;
+    this.mcCdr.markForCheck();
+    const urls = await Promise.all(this.lammaActiveParams.map(async param => {
+      const url = source.replace('/pcp3h.', '/' + param + '.').replace(/\.\d+\.png$/, '.' + (param === 'pcp3h' ? index : hour + 1) + '.png');
+      if (await this.verificaImmagine(url)) return url;
+      if (param === 'gust') {
+        const fallback = url.replace('.z2.', '.z1.');
+        if (fallback !== url && await this.verificaImmagine(fallback)) return fallback;
+      }
+      return '';
+    }));
+    if (this.componenteDistrutto || !this.lammaUsesDerivedFrames || p.token !== token) return;
+    const slot = p.active === 0 ? 1 : 0;
+    p.ready = urls.map(url => !url); p.pendingHour = hour; p.slots[slot] = urls;
+    this.finishLammaPair(key, slot);
+    this.mcCdr.markForCheck();
+    setTimeout(() => {
+      if (this.componenteDistrutto || p.token !== token || !p.loading) return;
+      for (let side = 0; side < urls.length; side++) if (!p.ready[side]) { p.slots[slot][side] = ''; p.ready[side] = true; }
+      this.finishLammaPair(key, slot); this.mcCdr.markForCheck();
+    }, 12000);
+  }
+  private finishLammaPair(key: string, slot: number): void {
+    const p = this.lammaPairs[key];
+    if (!p.loading || !p.ready.every(Boolean)) return;
+    if (this.lammaHourlySingle && p.active >= 0 && p.urls.some(Boolean) && !p.slots[slot].some(Boolean)) {
+      // Keep the last decoded map, with its true hour, when the requested frame fails.
+      p.slots[slot] = []; p.loading = false; p.failed = true;
+      return;
+    }
+    p.active = slot; p.urls = p.slots[slot]; p.hour = p.pendingHour; p.slots[1-slot] = []; p.loading = false; p.failed = !p.urls.some(Boolean);
+  }
+  lammaPairError(key: string, slot: number, side: number, event: Event): void {
+    const p = this.lammaPairs[key]; const img = event.target as HTMLImageElement;
+    if (!p.loading || slot === p.active || img.getAttribute('src') !== p.slots[slot][side]) return;
+    p.slots[slot][side] = ''; p.ready[side] = true;
+    this.finishLammaPair(key, slot); this.mcCdr.markForCheck();
+  }
+  async lammaPairLoaded(key: string, slot: number, side: number, event: Event): Promise<void> {
+    const p = this.lammaPairs[key]; const img = event.target as HTMLImageElement; const token = p.token;
+    if (!p.loading || slot === p.active || img.getAttribute('src') !== p.slots[slot][side]) return;
+    try { await img.decode(); } catch { return; }
+    if (this.componenteDistrutto || !this.lammaUsesDerivedFrames || p.token !== token || !p.loading || img.getAttribute('src') !== p.slots[slot][side]) return;
+    p.ready[side] = true;
+    this.finishLammaPair(key, slot);
+    this.mcCdr.markForCheck();
+  }
 
   // animazione mappe
   capeImages: string[] = [];
@@ -208,9 +392,6 @@ export class PrevisioniComponent implements OnInit, AfterViewInit, OnDestroy {
     this.keywords = 'previsioni meteo campoli, previsioni italia, meteogrammi, meteogramma gfs, meteogramma ecmwf, previsiono campoli 3bmeteo, previsioni campoli appennino, Tendenza meteo, previsioni meteo campoli appennino';
     this.ogUrl = 'www.meteocampoli.altervista.org/previsioni';
     this.ogImage = '';
-    this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
-    this.seo.cleanCanonicalUrl();
-    this.seo.setCanonicalURL();
     this.linkEcmwf = this.calculateDateEcmwf();
     this.linkGfs = this.calculateDateGfs();
   }
@@ -225,8 +406,13 @@ export class PrevisioniComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    if (!this.lammaOnly) {
+    this.seo.updateMetaInfo(this.title, this.description, this.keywords, this.ogUrl, this.ogImage);
+    this.seo.cleanCanonicalUrl();
+    this.seo.setCanonicalURL();
+    }
     if (!this.mcIsBrowser) { return; }
-    this.utilityService.scrollToSpecifyPosition();
+    if (!this.lammaOnly) this.utilityService.scrollToSpecifyPosition();
     this.buildCapeImages();
     this.buildDustImages();
     this.buildLammaMolochGfsImages();
@@ -251,31 +437,33 @@ export class PrevisioniComponent implements OnInit, AfterViewInit, OnDestroy {
     }));
     this.mcJobsV42.set('lammaWrfIfs', () => this.preparaAnimazione('lammaWrfIfs', this.lammaWrfIfsImages, validi => {
       this.lammaWrfIfsImages = validi;
-      this.currentLammaWrfIfsIndex = 0;
-      this.currentLammaWrfIfsImage = validi[0];
+      // Prefer +3 h when available; +0 h remains accessible manually.
+      const firstForecast = validi.findIndex(url => /\.2\.png$/.test(url));
+      this.currentLammaWrfIfsIndex = firstForecast >= 0 ? firstForecast : 0;
+      this.currentLammaWrfIfsImage = validi[this.currentLammaWrfIfsIndex];
       this.mcRequestFrame('lammaWrfIfs', this.currentLammaWrfIfsImage);
-      this.startLammaWrfIfsAnimation();
     }));
     this.mcJobsV42.set('lammaMolochGfs', () => this.preparaAnimazione('lammaMolochGfs', this.lammaMolochGfsImages, validi => {
       this.lammaMolochGfsImages = validi;
-      this.currentLammaMolochGfsIndex = 0;
-      this.currentLammaMolochGfsImage = validi[0];
+      // Prefer +3 h when available; +0 h remains accessible manually.
+      const firstForecast = validi.findIndex(url => /\.2\.png$/.test(url));
+      this.currentLammaMolochGfsIndex = firstForecast >= 0 ? firstForecast : 0;
+      this.currentLammaMolochGfsImage = validi[this.currentLammaMolochGfsIndex];
       this.mcRequestFrame('lammaMolochGfs', this.currentLammaMolochGfsImage);
-      this.startLammaMolochGfsAnimation();
     }));
     this.mcJobsV42.set('lammaMolochIfs', () => this.preparaAnimazione('lammaMolochIfs', this.lammaMolochIfsImages, validi => {
       this.lammaMolochIfsImages = validi;
-      this.currentLammaMolochIfsIndex = 0;
-      this.currentLammaMolochIfsImage = validi[0];
+      // Prefer +3 h when available; +0 h remains accessible manually.
+      const firstForecast = validi.findIndex(url => /\.2\.png$/.test(url));
+      this.currentLammaMolochIfsIndex = firstForecast >= 0 ? firstForecast : 0;
+      this.currentLammaMolochIfsImage = validi[this.currentLammaMolochIfsIndex];
       this.mcRequestFrame('lammaMolochIfs', this.currentLammaMolochIfsImage);
-      this.startLammaMolochIfsAnimation();
     }));
     this.mcJobsV42.set('lammaMolochIfs850', () => this.preparaAnimazione('lammaMolochIfs850', this.lammaMolochIfs850Images, validi => {
       this.lammaMolochIfs850Images = validi;
       this.currentLammaMolochIfs850Index = 0;
       this.currentLammaMolochIfs850Image = validi[0];
       this.mcRequestFrame('lammaMolochIfs850', this.currentLammaMolochIfs850Image);
-      this.startLammaMolochIfs850Animation();
     }));
   }
 
@@ -534,7 +722,8 @@ export class PrevisioniComponent implements OnInit, AfterViewInit, OnDestroy {
     this.stopLammaMolochGfsAnimation();
 
     this.lammaMolochGfsInterval = mcPeriodicInterval(this.mcPeriodicZone, () => {
-      if (!this.mcVisibleV42.has('lammaMolochGfs') || document.hidden || this.mcFrameBuffers['lammaMolochGfs'].pending >= 0) { return; }
+      if (!this.mcVisibleV42.has('lammaMolochGfs') || document.hidden || ((!this.lammaHourlySingle && this.mcFrameBuffers['lammaMolochGfs'].pending >= 0) || (this.lammaUsesDerivedFrames && this.lammaPairs['lammaMolochGfs'].loading))) { return; }
+      if (this.stepLammaHourly('lammaMolochGfs', 1)) return;
       this.currentLammaMolochGfsIndex =
         (this.currentLammaMolochGfsIndex + 1) % this.lammaMolochGfsImages.length;
 
@@ -554,7 +743,8 @@ export class PrevisioniComponent implements OnInit, AfterViewInit, OnDestroy {
     this.stopLammaMolochIfsAnimation();
 
     this.lammaMolochIfsInterval = mcPeriodicInterval(this.mcPeriodicZone, () => {
-      if (!this.mcVisibleV42.has('lammaMolochIfs') || document.hidden || this.mcFrameBuffers['lammaMolochIfs'].pending >= 0) { return; }
+      if (!this.mcVisibleV42.has('lammaMolochIfs') || document.hidden || ((!this.lammaHourlySingle && this.mcFrameBuffers['lammaMolochIfs'].pending >= 0) || (this.lammaUsesDerivedFrames && this.lammaPairs['lammaMolochIfs'].loading))) { return; }
+      if (this.stepLammaHourly('lammaMolochIfs', 1)) return;
       this.currentLammaMolochIfsIndex =
         (this.currentLammaMolochIfsIndex + 1) % this.lammaMolochIfsImages.length;
 
@@ -574,7 +764,8 @@ export class PrevisioniComponent implements OnInit, AfterViewInit, OnDestroy {
     this.stopLammaWrfIfsAnimation();
 
     this.lammaWrfIfsInterval = mcPeriodicInterval(this.mcPeriodicZone, () => {
-      if (!this.mcVisibleV42.has('lammaWrfIfs') || document.hidden || this.mcFrameBuffers['lammaWrfIfs'].pending >= 0) { return; }
+      if (!this.mcVisibleV42.has('lammaWrfIfs') || document.hidden || ((!this.lammaHourlySingle && this.mcFrameBuffers['lammaWrfIfs'].pending >= 0) || (this.lammaUsesDerivedFrames && this.lammaPairs['lammaWrfIfs'].loading))) { return; }
+      if (this.stepLammaHourly('lammaWrfIfs', 1)) return;
       this.currentLammaWrfIfsIndex =
         (this.currentLammaWrfIfsIndex + 1) % this.lammaWrfIfsImages.length;
 
@@ -614,6 +805,7 @@ export class PrevisioniComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   stopLammaMolochIfsAnimation(): void {
+    this.cancelLammaHourly('lammaMolochIfs');
     this.mcCancelFrame('lammaMolochIfs');
     if (this.lammaMolochIfsInterval) {
       clearInterval(this.lammaMolochIfsInterval);
@@ -622,6 +814,7 @@ export class PrevisioniComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   stopLammaMolochGfsAnimation(): void {
+    this.cancelLammaHourly('lammaMolochGfs');
     this.mcCancelFrame('lammaMolochGfs');
     if (this.lammaMolochGfsInterval) {
       clearInterval(this.lammaMolochGfsInterval);
@@ -638,6 +831,7 @@ export class PrevisioniComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   stopLammaWrfIfsAnimation(): void {
+    this.cancelLammaHourly('lammaWrfIfs');
     this.mcCancelFrame('lammaWrfIfs');
     if (this.lammaWrfIfsInterval) {
       clearInterval(this.lammaWrfIfsInterval);
@@ -679,7 +873,8 @@ export class PrevisioniComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   nextLammaMolochGfsImage(): void {
-    if (this.mcFrameBuffers['lammaMolochGfs'].pending >= 0) { return; }
+    if (this.stepLammaHourly('lammaMolochGfs', 1)) return;
+    if (((!this.lammaHourlySingle && this.mcFrameBuffers['lammaMolochGfs'].pending >= 0) || (this.lammaUsesDerivedFrames && this.lammaPairs['lammaMolochGfs'].loading))) { return; }
     if (!this.lammaMolochGfsImages.length) {
       return;
     }
@@ -693,7 +888,8 @@ export class PrevisioniComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   nextLammaMolochIfsImage(): void {
-    if (this.mcFrameBuffers['lammaMolochIfs'].pending >= 0) { return; }
+    if (this.stepLammaHourly('lammaMolochIfs', 1)) return;
+    if (((!this.lammaHourlySingle && this.mcFrameBuffers['lammaMolochIfs'].pending >= 0) || (this.lammaUsesDerivedFrames && this.lammaPairs['lammaMolochIfs'].loading))) { return; }
     if (!this.lammaMolochIfsImages.length) {
       return;
     }
@@ -707,7 +903,8 @@ export class PrevisioniComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   nextLammaWrfIfsImage(): void {
-    if (this.mcFrameBuffers['lammaWrfIfs'].pending >= 0) { return; }
+    if (this.stepLammaHourly('lammaWrfIfs', 1)) return;
+    if (((!this.lammaHourlySingle && this.mcFrameBuffers['lammaWrfIfs'].pending >= 0) || (this.lammaUsesDerivedFrames && this.lammaPairs['lammaWrfIfs'].loading))) { return; }
     if (!this.lammaWrfIfsImages.length) {
       return;
     }
@@ -760,7 +957,8 @@ export class PrevisioniComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   prevLammaMolochGfsImage(): void {
-    if (this.mcFrameBuffers['lammaMolochGfs'].pending >= 0) { return; }
+    if (this.stepLammaHourly('lammaMolochGfs', -1)) return;
+    if (((!this.lammaHourlySingle && this.mcFrameBuffers['lammaMolochGfs'].pending >= 0) || (this.lammaUsesDerivedFrames && this.lammaPairs['lammaMolochGfs'].loading))) { return; }
     if (!this.lammaMolochGfsImages.length) {
       return;
     }
@@ -774,7 +972,8 @@ export class PrevisioniComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   prevLammaMolochIfsImage(): void {
-    if (this.mcFrameBuffers['lammaMolochIfs'].pending >= 0) { return; }
+    if (this.stepLammaHourly('lammaMolochIfs', -1)) return;
+    if (((!this.lammaHourlySingle && this.mcFrameBuffers['lammaMolochIfs'].pending >= 0) || (this.lammaUsesDerivedFrames && this.lammaPairs['lammaMolochIfs'].loading))) { return; }
     if (!this.lammaMolochIfsImages.length) {
       return;
     }
@@ -788,7 +987,8 @@ export class PrevisioniComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   prevLammaWrfIfsImage(): void {
-    if (this.mcFrameBuffers['lammaWrfIfs'].pending >= 0) { return; }
+    if (this.stepLammaHourly('lammaWrfIfs', -1)) return;
+    if (((!this.lammaHourlySingle && this.mcFrameBuffers['lammaWrfIfs'].pending >= 0) || (this.lammaUsesDerivedFrames && this.lammaPairs['lammaWrfIfs'].loading))) { return; }
     if (!this.lammaWrfIfsImages.length) {
       return;
     }

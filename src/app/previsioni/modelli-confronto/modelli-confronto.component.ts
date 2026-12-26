@@ -30,7 +30,7 @@ export class ModelliConfrontoComponent implements OnInit, OnDestroy {
   modelsRun = '00';
   tipoModello: string;
   tipoModelloQuery = 1;
-  vista: 'animatore' | 'griglia' = 'animatore';
+  vista: 'animatore' | 'griglia' | 'confronto' = 'animatore';
   ore = Array.from({length: 41}, (_, i) => i * 6);
   coppie = Array.from({length: 21}, (_, i) => this.ore.slice(i * 2, i * 2 + 2));
   indice = 0;
@@ -46,6 +46,21 @@ export class ModelliConfrontoComponent implements OnInit, OnDestroy {
   private distrutto = false;
   private immagini = new Map<string, Promise<boolean>>();
   srcAttuale = '';
+  srcSeconda = '';
+  sinistra = 4;
+  destra = 2;
+  parametri = [{id:4,nome:'Precipitazioni'},{id:2,nome:'Temperatura 850 hPa'},{id:1,nome:'500 hPa'}];
+  nome(id: number): string { return this.parametri.find(p => p.id === id)?.nome || ''; }
+  cambiaParametro(lato: string, id: number): void {
+    if (!this.parametri.some(p => p.id === id)) return;
+    this.ferma();
+    if (lato === 'sinistra') this.sinistra = id; else this.destra = id;
+    this.srcAttuale = ''; this.srcSeconda = ''; this.seleziona(this.indice);
+  }
+  async schermoIntero(el: HTMLElement): Promise<void> {
+    if (!this.mcIsBrowser) return;
+    try { if (document.fullscreenElement) await document.exitFullscreen(); else await el.requestFullscreen(); } catch { this.zoom = !this.zoom; this.mcZonelessCdr.markForCheck(); }
+  }
 
   constructor(private seo: SEOService, public utilityService: UtiliyService,
               public renderer: Renderer2, private activeRouted: ActivatedRoute,
@@ -58,6 +73,7 @@ export class ModelliConfrontoComponent implements OnInit, OnDestroy {
       this.modello = data.modello || this.modello;
       this.tipoModello = data.tipo;
       this.modelsRun = this.calculateRunModel();
+      if (this.vista === 'confronto') { this.sinistra = this.tipoModelloQuery; this.destra = this.sinistra === 2 ? 4 : 2; }
       this.immagini.clear();
       this.aggiornaSeo();
       if (this.mcIsBrowser) {
@@ -124,8 +140,8 @@ export class ModelliConfrontoComponent implements OnInit, OnDestroy {
     return h >= 19 || h < 7 ? '12' : '00';
   }
 
-  urlMappa(ora: number): string {
-    return `https://www.wetterzentrale.de/maps/${this.modello}OPEU${this.modelsRun}_${ora}_${this.tipoModelloQuery}.png`;
+  urlMappa(ora: number, parametro = this.tipoModelloQuery): string {
+    return `https://www.wetterzentrale.de/maps/${this.modello}OPEU${this.modelsRun}_${ora}_${parametro}.png`;
   }
 
   private precarica(url: string): Promise<boolean> {
@@ -144,7 +160,10 @@ export class ModelliConfrontoComponent implements OnInit, OnDestroy {
       };
       const timeout = setTimeout(() => completa(false), 12000);
       img.referrerPolicy = 'no-referrer';
-      img.onload = () => completa(true);
+      img.onload = () => {
+        if (typeof img.decode === 'function') { img.decode().then(() => completa(true), () => completa(false)); }
+        else { completa(true); }
+      };
       img.onerror = () => completa(false);
       img.src = url;
     });
@@ -157,20 +176,24 @@ export class ModelliConfrontoComponent implements OnInit, OnDestroy {
     if (!this.mcIsBrowser) { return; }
     const ticket = ++this.generazione;
     const prossimo = Math.max(0, Math.min(this.ultimoIndice, Math.round(indice)));
-    const url = this.urlMappa(this.ore[prossimo]);
+    const confronto = this.vista === 'confronto';
+    const url = this.urlMappa(this.ore[prossimo], confronto ? this.sinistra : this.tipoModelloQuery);
+    const seconda = confronto ? this.urlMappa(this.ore[prossimo], this.destra) : '';
     this.caricamento = true;
     this.errore = false;
-    const ok = await this.precarica(url);
+    const [ok, ok2] = await Promise.all([this.precarica(url), seconda ? this.precarica(seconda) : Promise.resolve(true)]);
     if (this.distrutto || ticket !== this.generazione) { return; }
     this.indice = prossimo;
     this.srcAttuale = ok ? url : '';
+    this.srcSeconda = ok2 ? seconda : ''; 
     this.caricamento = false;
-    this.errore = !ok;
+    this.errore = !ok || !ok2;
     this.mcZonelessCdr.markForCheck();
-    if (!ok) { this.ferma(); return; }
+    if (!ok || !ok2) { this.ferma(); return; }
     // Solo due carte successive: evita decine di richieste simultanee.
     for (let i = prossimo + 1; i <= Math.min(prossimo + 2, this.ultimoIndice); i++) {
-      this.precarica(this.urlMappa(this.ore[i]));
+      this.precarica(this.urlMappa(this.ore[i], confronto ? this.sinistra : this.tipoModelloQuery));
+      if (confronto) this.precarica(this.urlMappa(this.ore[i], this.destra));
     }
     if (this.inRiproduzione) { this.programma(); }
   }
@@ -202,7 +225,7 @@ export class ModelliConfrontoComponent implements OnInit, OnDestroy {
   cambiaRun(run: string): void {
     if (this.runs.indexOf(run) === -1) { return; }
     this.ferma(); this.modelsRun = run; this.zoom = false;
-    this.srcAttuale = ''; this.indice = 0; this.immagini.clear(); this.seleziona(0);
+    this.srcAttuale = ''; this.srcSeconda = ''; this.indice = 0; this.immagini.clear(); this.seleziona(0);
   }
   cambiaVelocita(valore: string): void {
     const ms = Number(valore);
@@ -210,8 +233,15 @@ export class ModelliConfrontoComponent implements OnInit, OnDestroy {
     this.velocita = ms;
     if (this.inRiproduzione) { this.programma(); }
   }
-  cambiaVista(vista: 'animatore' | 'griglia'): void {
-    this.ferma(); this.zoom = false; this.vista = vista;
+  cambiaVista(vista: 'animatore' | 'griglia' | 'confronto'): void {
+    this.ferma(); this.zoom = false;
+    if (vista === 'confronto' && this.vista !== 'confronto') {
+      this.sinistra = this.tipoModelloQuery;
+      this.destra = this.sinistra === 2 ? 4 : 2;
+    }
+    this.vista = vista;
+    this.generazione++; this.srcAttuale = ''; this.srcSeconda = '';
+    if (vista !== 'griglia') this.seleziona(this.indice);
   }
   erroreImmagine(): void { this.errore = true; this.srcAttuale = ''; this.ferma(); }
   toggleClass(event: any, classe: string): void {

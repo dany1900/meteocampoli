@@ -34,10 +34,8 @@ export class WebCamLimitrofeComponent implements OnInit {
 // MC_ARCHIVIO_COMPLESSIVO_V33 - unica fonte dati, usata anche dalle viste aggregate.
 export function archivioAggregabile() {
   return [
-    {"id": "maq-v85945-004", "luogo": "PESCASSEROLI MONTE DELLE VITELLE (AQ)", "quota": 1820, "fonte": "www.meteoregioneabruzzo.it", "immagine": "https://www.meteoregioneabruzzo.it/rete-meteo/pescasseroli_centro/webcam-montevitelle.php"},
-    {"id": "maq-v85945-006", "luogo": "VALICO DI FORCA D'ACERO (AQ)", "quota": 1538, "fonte": "www.meteo-lazio.it", "immagine": "https://www.meteo-lazio.it/webcam-forca-rasp/webcam.php"},
+    {"id": "maq-v85945-006", "luogo": "VALICO DI FORCA D'ACERO (FR)", "quota": 1538, "fonte": "www.meteo-lazio.it", "immagine": "https://www.meteo-lazio.it/webcam-forca-rasp/webcam.php"},
 
-    {"id": "mra-v85944-012", "luogo": "IL FUCINO DAL MONTE ALTO (AQ)", "quota": 1787, "fonte": "www.meteoregioneabruzzo.it", "immagine": "https://www.meteoregioneabruzzo.it/rete-meteo/fucino-borgo8000/webcamfucino.php"},
     
 
     
@@ -87,13 +85,7 @@ export function archivioAggregabile() {
       "immagine": "https://images-webcams.windy.com/76/1347722476/current/full/1347722476.jpg",
       "windyId": "1347722476"
     },
-    {
-      "id": "10",
-      "luogo": "VALICO DI FORCA D ACERO (FR)",
-      "quota": 1538,
-      "fonte": "www.meteoregionelazio.it",
-      "immagine": "https://www.meteoregionelazio.it/webcams/forca_acero/FI9900P_00626E9449B9/snap/webcam.php"
-    },
+    
     {
       "id": "11",
       "luogo": "FIUGGI (FR)",
@@ -172,5 +164,5 @@ export function archivioAggregabile() {
       "immagine": "https://images-webcams.windy.com/43/1609104243/current/full/1609104243.jpg",
       "windyId": "1609104243"
     }
-  ];
+  ].filter(w => /\(FR\)\s*$/i.test(w.luogo));
 }

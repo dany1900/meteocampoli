@@ -1,4 +1,4 @@
-<div class="terremoti-page mc-eq-hud mc-eq-world">
+<div class="terremoti-page mc-eq-hud mc-eq-v21 mc-eq-world">
 
   <!-- TESTATA E RICERCA -->
 
@@ -31,6 +31,7 @@
             <button
               type="button"
               [class.active]="periodoSelezionato === giorni"
+              [attr.aria-pressed]="periodoSelezionato === giorni"
               (click)="impostaPeriodo(giorni)">
               {{ giorni === 1 ? '24 ore' : giorni + ' giorni' }}
             </button>
@@ -188,9 +189,9 @@
 
       <div class="eq-results-count">
 
-        <span>Eventi trovati</span>
+        <span>{{ ricercaEffettuata && (caricamento || errore) ? 'Eventi precedenti' : 'Eventi trovati' }}</span>
 
-        <strong>{{ totalSize }}</strong>
+        <strong>{{ ricercaEffettuata ? totalSize : '—' }}</strong>
 
       </div>
 
@@ -213,17 +214,20 @@
 
     </div>
 
-    @if (caricamento) {
-      <div class="eq-loading-panel">
-        <mat-spinner
-          mode="indeterminate"
-          [diameter]="45">
-        </mat-spinner>
-        <span>Caricamento eventi sismici...</span>
-      </div>
-    }
+    <div class="eq-v21-status" role="status" aria-live="polite">
+      @if (caricamento) {
+        <div class="eq-loading-panel" [class.eq-v21-first]="!ricercaEffettuata">
+          <span class="mc-v20-ring eq-v21-ring" aria-hidden="true"></span>
+          <span>{{ ricercaEffettuata ? 'Ricerca in corso · risultati precedenti ancora visibili' : 'Caricamento eventi sismici...' }}</span>
+        </div>
+      } @else if (errore && ricercaEffettuata) {
+        <div class="eq-v21-retained">Risultati della ricerca precedente. La nuova ricerca non è stata completata.</div>
+      } @else if (errore) {
+        <div class="eq-v21-retained">Nessun dato caricato. Riprova con il pulsante Cerca terremoti.</div>
+      }
+    </div>
 
-    <div class="eq-table-panel" [hidden]="caricamento">
+    <div class="eq-table-panel" [attr.aria-busy]="caricamento">
 
       <!-- FILTRO TESTUALE -->
 
@@ -234,6 +238,7 @@
         </div>
 
         <div class="filter-box">
+          <span class="eq-v21-lens" aria-hidden="true"></span>
 
           <input
             class="filter-input"
@@ -263,9 +268,10 @@
       <div class="eq-table-wrapper">
 
         <div class="eq-magnitude-legend" aria-label="Scala cromatica della magnitudo">
-          <span>Magnitudo</span>
-          <span style="--eq-magnitude-color:#536579">&lt;2</span><span style="--eq-magnitude-color:#21658c">2</span><span style="--eq-magnitude-color:#238063">3</span><span style="--eq-magnitude-color:#b8a12c">4</span><span style="--eq-magnitude-color:#bd6b24">5</span><span style="--eq-magnitude-color:#ae3038">6</span><span style="--eq-magnitude-color:#9b286c">7</span><span style="--eq-magnitude-color:#642d9e">8+</span>
+          <span>Scala magnitudo</span>
+          <span style="--eq-magnitude-color:#536579">≤1</span><span style="--eq-magnitude-color:#21658c">2</span><span style="--eq-magnitude-color:#238063">3</span><span style="--eq-magnitude-color:#b8a12c">4</span><span style="--eq-magnitude-color:#bd6b24">5</span><span style="--eq-magnitude-color:#ae3038">6</span><span style="--eq-magnitude-color:#9b286c">7</span><span style="--eq-magnitude-color:#642d9e">8+</span>
         </div>
+        <div class="eq-v21-scroll" role="region" aria-label="Elenco eventi sismici">
         <table
           mat-table
           [dataSource]="dataSource"
@@ -329,10 +335,8 @@
               <div class="eq-depth-value">
 
                 <strong class="eq-depth-chip">
-                  {{ element.profondita }}
+                  {{ element.profondita }} <small class="eq-depth-unit">km</small>
                 </strong>
-
-                <small class="eq-depth-unit">km</small>
 
               </div>
 
@@ -400,7 +404,7 @@
 
           <tr
             mat-header-row
-            *matHeaderRowDef="displayedColumns">
+            *matHeaderRowDef="displayedColumns; sticky: true">
           </tr>
 
           <tr
@@ -410,11 +414,12 @@
           </tr>
 
         </table>
+        </div>
 
-        @if (ricercaEffettuata && totaleFiltrato === 0) {
+        @if (!caricamento && ricercaEffettuata && totaleFiltrato === 0) {
           <div
             class="eq-empty-results">
-            Nessun terremoto corrisponde ai filtri selezionati.
+            {{ errore ? 'Nessun evento nei risultati precedenti visualizzati.' : 'Nessun terremoto corrisponde ai filtri selezionati.' }}
           </div>
         }
 
@@ -432,8 +437,8 @@
           <label class="eq-native-size">
             <span>Eventi per pagina</span>
             <select [value]="pageSize" (change)="cambiaDimensionePagina($any($event.target).value)" aria-label="Eventi per pagina">
-              @for (dimensione of [10, 20, 40, 100]; track dimensione) {
-                <option [value]="dimensione">{{ dimensione }}</option>
+              @for (dimensione of [10, 25, 50, 100]; track dimensione) {
+                <option [value]="dimensione" [selected]="dimensione === pageSize">{{ dimensione }}</option>
               }
             </select>
           </label>
@@ -474,7 +479,7 @@
 
     <div class="eq-map-card">
 
-      <img
+      <img loading="lazy" decoding="async"
         src="./assets/img/terremoti-mondo.png"
         alt="Mappa storica dei terremoti nel mondo"
         class="terremoti-mondo"

@@ -7,6 +7,17 @@
   <meta charset="utf-8">
 
   <base href="/">
+  <!-- MC V20: record actual media events before deferred scripts and hydration. -->
+  <script>
+    window.__mcV20MediaEvents = new WeakMap();
+    for (const type of ['load','error']) document.addEventListener(type, function(e) {
+      const el = e.target;
+      if (el instanceof HTMLImageElement || el instanceof HTMLIFrameElement) {
+        window.__mcV20MediaEvents.set(el, {type:type,key:el.getAttribute('src') || el.getAttribute('srcdoc') || el.getAttribute('srcset') || ''});
+      }
+    }, true);
+  </script>
+  <script defer src="/assets/js/mc-smart-loading-v20.js"></script>
 
   <meta
     name="viewport"

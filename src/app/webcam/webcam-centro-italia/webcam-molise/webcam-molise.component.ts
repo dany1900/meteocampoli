@@ -79,7 +79,7 @@ export function archivioAggregabile() {
     {"id":"mc-v112-capracotta-prato-gentile","luogo":"CAPRACOTTA - PRATO GENTILE STADIO DEL FONDO (IS)","quota":1573,"fonte":"www.neveappennino.it","sourcePage":"https://www.neveappennino.it/webcam/webcam-prato-gentile-le-immagini-in-hd-dalla-patria-del-fondo/","immagine":"https://www.neveappennino.it/prato_gentile/FoscamCamera_E8ABFAA5AECA/snap/webcam.php"},
     // MC_V112_EXTERNAL: schede consultabili presso la fonte, nessun download. Quote indicative.
     // MC_V110_WINDY_EMBED: player ufficiale su richiesta; quota non documentata (0).
-    { id: 'mc-v110-campomarino-a14', luogo: 'CAMPOMARINO - A14 (CB)', quota: 0, fonte: 'windy.com', windyId: '1290167873', comune: 'Campomarino' },
+    
     { id: 'mc-v110-termoli-riovivo', luogo: 'TERMOLI - A14 RIOVIVO EST (CB)', quota: 0, fonte: 'windy.com', windyId: '1670587668', comune: 'Termoli' },
 
     // ========================================
@@ -153,13 +153,7 @@ export function archivioAggregabile() {
     
     
     
-    {
-      id: 'molise-salcito',
-      luogo: 'BORGO DI SALCITO (CB)',
-      quota: 675,
-      fonte: 'www.meteoplanet.it',
-      immagine: 'https://www.meteoplanet.it/layout/webcam/view/?url=https://streaming.vistalive.cloud/memfs/1286a910-9d7d-4c2f-992f-5a766c4c209d.jpg'
-    },
+    
     
     
     {
@@ -174,14 +168,7 @@ export function archivioAggregabile() {
     
     
     
-    {
-      id: 'molise-bojano',
-      luogo: 'BOJANO (CB)',
-      quota: 545,
-      fonte: 'www.windy.com',
-      immagine: 'https://images-webcams.windy.com/20/1674041120/current/full/1674041120.jpg',
-      windyId: '1674041120'
-    },
+    
     
     
     

@@ -15,6 +15,7 @@ import {
           <span>Impossibile caricare le stazioni.</span>
           <button type="button" (click)="load()">Riprova</button>
         } @else {
+          <span class="mc-v27-spinner" aria-hidden="true"></span>
           <span>Connessione alle stazioni Ecowitt...</span>
         }
         <strong>METEO CAMPOLI</strong>
@@ -23,18 +24,21 @@ import {
     <ng-template #target></ng-template>
   `,
   styles: [`
-    :host { display:block;width:100%;min-width:0;container-type:inline-size; }
+    :host { display:block;width:100%;min-width:0;container-type:inline-size; --mc-v27-sticker-height:clamp(100px, calc(29cqw + 12px), 480px); }
     .mc-sticker-loader {
       display:flex; flex-direction:column; align-items:center;
-      justify-content:center; width:100%; min-height:clamp(150px, calc(40cqw + 20px), 480px);
-      gap:6px; padding:12px; margin:6px 0 10px; box-sizing:border-box;
+      justify-content:center; width:100%; min-height:var(--mc-v27-sticker-height);
+      gap:6px; padding:12px; margin:7px 0 10px; box-sizing:border-box;
       background:linear-gradient(140deg,#074b79 0%,#043150 44%,#00162d 100%);
       border:2px solid #37dfff; border-radius:10px; color:white;
       font-family:Arial,Helvetica,sans-serif; text-align:center;
     }
+    .mc-v27-spinner { width:20px;height:20px;border:2px solid #ffffff30;border-top-color:#65eaff;border-radius:50%;animation:mcV27Spin .9s linear infinite;flex:none; }
+    @keyframes mcV27Spin { to { transform:rotate(360deg); } }
+    @media (prefers-reduced-motion:reduce) { .mc-v27-spinner { animation:none; } }
     .mc-sticker-loader button { min-height:44px;color:#102333;background:#e8faff;border-radius:6px; }
     @media (max-width:600px) {
-      .mc-sticker-loader {padding:8px;gap:4px;border-width:1px;border-radius:7px;}
+      .mc-sticker-loader {padding:4px;gap:2px;border-width:1px;border-radius:7px;font-size:11px;line-height:1.1;}
     }
   `]
 })
@@ -55,7 +59,7 @@ export class StickerEcowittLazyComponent implements OnDestroy {
         void this.load();
         return;
       }
-      // MC V748: on a phone do not download data/modules before the sticker is visible.
+      // MC V27: bounded near-viewport preload.
       const win = this.host.nativeElement.ownerDocument.defaultView;
       const mobile = win?.matchMedia('(max-width: 1000px), (max-width: 1025px) and (orientation: portrait), (pointer: coarse)').matches ?? false;
       this.observer = new IntersectionObserver(entries => {
@@ -63,7 +67,7 @@ export class StickerEcowittLazyComponent implements OnDestroy {
           this.observer?.disconnect();
           void this.load();
         }
-      }, { rootMargin: mobile ? '0px' : '150px 0px' });
+      }, { rootMargin: mobile ? '180px 0px' : '250px 0px' });
       this.observer.observe(this.host.nativeElement);
     });
   }

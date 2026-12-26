@@ -17,6 +17,8 @@
     <mc-geoexplorer [embeddedStationsV517]="true"></mc-geoexplorer>
   } @placeholder {
     <button type="button">Carica la mappa stazioni meteo</button>
+   } @loading (after 0ms) {
+      <div class="mc-v20-section-wait" role="status">Caricamento della mappa meteo…</div>
   } @error { <p><a href="/mappa-meteo/stazioni">Apri la mappa stazioni meteo</a></p> }
 </div>
 <br>

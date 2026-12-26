@@ -234,7 +234,7 @@
                     }
                   }
                 } @else {
-                  <div class="wc-unavailable mc-v62-waiting" aria-hidden="true">Anteprima webcam in attesa</div>
+                  <div class="wc-unavailable mc-v62-waiting" role="status">Caricamento anteprima webcam…</div>
                 }
                   @if (contenuto === 'timelapse' && w.windyId) {
                     <button class="wc-play" type="button" (click)="togglePlayer(w)">▶ Avvia timelapse</button>

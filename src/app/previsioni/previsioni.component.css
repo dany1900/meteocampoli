@@ -1092,3 +1092,242 @@
 :host .mc-forecast-hud .mc-fc-local .mc-windy-map-details summary {font-size:15px!important;}
 :host .mc-forecast-hud .mc-fc-card summary.forecast-note-title {font-size:14px!important;}
 }
+
+/* V859.62 - accessible forecast controls, scoped to this page */
+:host .mc-forecast-hud .mc-fc-source a {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 44px; padding: 4px 10px; box-sizing: border-box;
+}
+:host .mc-forecast-hud .mc-fc-source { margin-block: 4px; }
+:host .mc-forecast-hud .mc-fc-v60-scroll { min-height: 44px; }
+:host .mc-forecast-hud .mc-fc-lazio-grid { gap: 8px !important; }
+:host .mc-forecast-hud .mc-fc-lazio-tile { min-width: 0; }
+:host .mc-forecast-hud .mc-fc-lazio-tile img { aspect-ratio: 1 / 1; object-fit: contain; }
+:host .mc-forecast-hud .mc-fc-source a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* LAMMA comparison: scoped to forecast cards. */
+:host .mc-lamma-toolbar { background:#102b3e; color:#e4f5ff; border:1px solid #6593ac; padding:8px; margin:6px 0; display:grid; gap:6px; text-align:center; }
+:host .mc-lamma-toggle, :host .mc-lamma-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; }
+:host .mc-lamma-toggle button, :host .mc-lamma-grid select { width:100%; min-width:0; color:#e4f5ff; background:#193e55; border:1px solid #6593ac; border-radius:4px; padding:6px 2px; font-size:clamp(10px,2.7vw,14px); }
+:host .mc-lamma-toggle button.selected { background:#286482; border-color:#a6e8ff; font-weight:700; }
+:host .mc-lamma-grid label, :host .mc-lamma-panel { min-width:0; font-size:clamp(10px,2.7vw,14px); }
+:host .mc-lamma-panel { border:1px solid #6593ac; text-align:center; overflow:hidden; }
+:host .mc-lamma-panel img.previsioni-no-heigth { width:100%!important; height:auto!important; display:block; margin:0!important; }
+:host .mc-forecast-hud .mc-frame-buffer.mc-lamma-hidden { position:absolute!important; width:1px!important; height:1px!important; overflow:hidden!important; opacity:0; pointer-events:none; }
+
+/* LAMMA V2 */
+:host .mc-forecast-hud .mc-lamma-toolbar > strong {font-size:clamp(12px,3vw,17px)!important;line-height:1.3!important;}
+:host .mc-forecast-hud .mc-lamma-toggle button {font-size:clamp(12px,3.2vw,17px)!important;min-height:36px!important;line-height:1.2!important;}
+:host .mc-forecast-hud .mc-lamma-toggle button.selected {box-shadow:inset 0 0 0 1px #a6e8ff;background:#286482!important;color:#fff!important;}
+:host .mc-forecast-hud .mc-lamma-grid label, :host .mc-forecast-hud .mc-lamma-panel > strong {font-size:clamp(10px,2.7vw,15px)!important;line-height:1.3!important;}
+:host .mc-forecast-hud .mc-lamma-grid select {display:block;min-height:32px;font-size:clamp(10px,2.7vw,14px)!important;color:#e4f5ff!important;background:#193e55!important;}
+
+/* LAMMA V3 */
+:host .mc-forecast-hud .mc-lamma-toggle button {font-size:clamp(14px,3.8vw,19px)!important;min-height:42px!important;}
+:host .mc-forecast-hud .mc-lamma-grid select {font-size:clamp(11px,3vw,16px)!important;min-height:38px;}
+:host .mc-forecast-hud .mc-lamma-panel > strong {display:block;padding:4px 1px;font-size:clamp(11px,2.8vw,16px)!important;}
+:host .mc-lamma-stack {display:grid;grid-template-columns:minmax(0,1fr);background:#fff;}
+:host .mc-lamma-stack > img {grid-area:1/1;visibility:hidden;pointer-events:none;align-self:start;}
+:host .mc-lamma-stack > img.mc-lamma-active {visibility:visible;pointer-events:auto;z-index:1;}
+:host .mc-lamma-hour {font-weight:700;color:#b9e8ff;padding:3px;}
+:host .mc-forecast-hud button.mc-lamma-playing {background:#176a65!important;box-shadow:inset 0 0 0 1px #8df5dc;}
+
+/* LAMMA V4 console */
+:host .mc-forecast-hud .mc-lamma-console {border:3px solid #508aa9;box-shadow:inset 0 0 0 2px #122d40,0 0 10px #28799b55;border-radius:10px;padding:clamp(3px,1vw,12px);min-width:0;background:#0b2233;}
+:host .mc-forecast-hud .mc-lamma-toolbar {border:2px solid #69b4d2;border-radius:8px;padding:clamp(6px,1.4vw,16px);gap:10px;background:linear-gradient(145deg,#102c40,#183f56);}
+:host .mc-forecast-hud .mc-lamma-toolbar > strong {font-size:clamp(20px,4.8vw,32px)!important;text-transform:uppercase;letter-spacing:.05em;color:#d0f4ff;}
+:host .mc-forecast-hud .mc-lamma-toggle button {font-size:clamp(17px,4.5vw,26px)!important;min-height:54px!important;border:2px solid #659db9;border-radius:7px;}
+:host .mc-forecast-hud .mc-lamma-toggle button.selected {background:linear-gradient(135deg,#15536e,#277f94)!important;box-shadow:inset 0 0 0 1px #b6f3ff,0 0 8px #55cbe966;}
+:host .mc-forecast-hud .mc-lamma-toolbar .mc-lamma-grid select {font-size:clamp(13px,3.8vw,23px)!important;min-height:50px!important;border:2px solid #6ca9c3;padding:6px 3px;}
+:host .mc-forecast-hud .mc-lamma-card {border:2px solid #508aa9!important;border-radius:8px!important;margin-block:10px!important;}
+:host .mc-forecast-hud .mc-lamma-full {display:block;width:100%;min-height:44px;background:linear-gradient(135deg,#153b54,#24647b);border:2px solid #78c4dd;border-radius:6px;color:#e3faff;font-weight:800;font-size:clamp(14px,3.8vw,22px);margin:5px 0;cursor:pointer;}
+:host .mc-forecast-hud .mc-lamma-card:fullscreen, :host .mc-forecast-hud .mc-lamma-card.mc-lamma-expanded {background:#0b2233!important;color:#e3faff;width:100%!important;max-width:none!important;height:100dvh!important;max-height:none!important;margin:0!important;padding:8px!important;box-sizing:border-box;overflow:auto!important;}
+:host .mc-forecast-hud .mc-lamma-card.mc-lamma-expanded {position:fixed!important;inset:0!important;z-index:2147483000!important;}
+:host .mc-forecast-hud .mc-lamma-card:fullscreen .mc-lamma-stack img, :host .mc-forecast-hud .mc-lamma-card.mc-lamma-expanded .mc-lamma-stack img {max-height:calc(100dvh - 220px)!important;object-fit:contain;}
+:host .mc-forecast-hud .mc-lamma-card:fullscreen .cape-controls, :host .mc-forecast-hud .mc-lamma-card.mc-lamma-expanded .cape-controls {position:sticky;bottom:0;background:#102b3e;z-index:3;}
+
+/* LAMMA V5: larger map labels and forecast hours */
+:host .mc-forecast-hud .mc-lamma-panel > strong {font-size:clamp(13px,3.8vw,25px)!important;line-height:1.2!important;padding:7px 2px;font-weight:800;letter-spacing:.015em;background:linear-gradient(135deg,#102b40,#24516a);color:#e0f8ff;}
+:host .mc-forecast-hud .mc-lamma-hour {font-size:clamp(13px,3.6vw,23px)!important;line-height:1.2;padding:6px 2px;color:#a8efff;font-variant-numeric:tabular-nums;background:#102d40;}
+:host .mc-forecast-hud .mc-lamma-card .mc-lamma-grid {gap:3px;margin-inline:0;}
+:host .mc-forecast-hud .mc-lamma-card .mc-lamma-panel img.previsioni-no-heigth {padding:0!important;border:0!important;box-sizing:border-box;}
+@media(max-width:375px){:host .mc-forecast-hud .mc-lamma-panel > strong {font-size:clamp(10px,3.4vw,13px)!important;letter-spacing:0;}}
+
+:host .mc-forecast-hud .mc-v6-hidden{display:none!important}
+
+/* V12: local forecast console, consistent with global visualization */
+:host .mc-forecast-hud .mc-lamma-console{padding:clamp(3px,.65vw,8px);border:2px solid #508aa9;box-shadow:none}
+:host .mc-forecast-hud .mc-lamma-toolbar{background:linear-gradient(145deg,#242d45,#343c58);border-color:#777fa8;padding:clamp(6px,1vw,12px);gap:8px;margin:2px 0 8px}
+:host .mc-forecast-hud .mc-lamma-toolbar > strong{color:#d5dcff;font-size:clamp(17px,4vw,28px)!important;letter-spacing:.035em}
+:host .mc-forecast-hud .mc-lamma-toggle button{background:linear-gradient(145deg,#414962,#2e354e)!important;border-color:#8189af;color:#e9edff!important}
+:host .mc-forecast-hud .mc-lamma-toggle button.selected{background:linear-gradient(145deg,#666e99,#464e76)!important;border-color:#b9c3ff;box-shadow:inset 0 -3px #b9c3ff}
+:host .mc-forecast-hud .mc-lamma-toolbar .mc-lamma-grid select{background:#173e3b!important;border-color:#59998a;color:#e2fff4!important}
+:host .mc-forecast-hud .mc-lamma-card{margin-block:7px!important;padding:clamp(3px,.6vw,8px)!important}
+:host .mc-forecast-hud .mc-lamma-card .forecast-note{margin-block:4px!important}
+:host .mc-forecast-hud .mc-lamma-card .mc-content-title{line-height:1.2!important;font-size:clamp(12px,3.3vw,23px)!important}
+:host .mc-forecast-hud .mc-lamma-full{min-height:48px;font-size:clamp(13px,3.4vw,22px)!important}
+@media(max-width:600px){:host .mc-forecast-hud .mc-lamma-toggle button{min-height:44px!important;font-size:clamp(13px,3.5vw,19px)!important}:host .mc-forecast-hud .mc-lamma-toolbar .mc-lamma-grid select{min-height:42px!important;font-size:clamp(10px,3vw,16px)!important}}
+
+/* V13 compact LAMMA console */
+:host .mc-forecast-hud .mc-lamma-console{border:0!important;box-shadow:none!important;padding:0!important}
+:host .mc-forecast-hud .mc-lamma-card{border:1px solid #508aa9!important;padding:3px!important}
+:host .mc-forecast-hud .mc-lamma-card .mc-content-title{font-size:clamp(13px,3.5vw,25px)!important}
+
+/* V14: comparison parameter disclosure, scoped to forecast components */
+:host .mc-v14-picker {position:relative;min-width:0;font-family:"Rajdhani","Segoe UI",Arial,sans-serif;color:#dcebf6;font-weight:600;line-height:1.2;}
+:host .mc-v14-picker[open]{z-index:30}
+:host .mc-v14-picker summary,:host .mc-v14-picker .mc-v14-options button {box-sizing:border-box;display:flex;align-items:center;gap:6px;width:100%;min-width:0;min-height:44px;padding:7px 8px!important;border:1px solid #527f98!important;border-radius:6px;background:linear-gradient(145deg,#172f45,#102437)!important;color:#dcebf6!important;font-family:inherit!important;font-size:clamp(11px,2.4vw,16px)!important;font-weight:600!important;text-align:left;cursor:pointer;list-style:none;box-shadow:none!important;}
+:host .mc-v14-picker summary::-webkit-details-marker{display:none}
+:host .mc-v14-picker summary::after{content:"";width:8px;height:8px;flex:none;border-right:2px solid #91d6ee;border-bottom:2px solid #91d6ee;transform:rotate(45deg);margin:0 3px 4px auto}
+:host .mc-v14-picker[open] summary::after{transform:rotate(225deg);margin-bottom:-4px}
+:host .mc-v14-picker .mc-v14-symbol{color:#91d6ee;font-size:1.25em;flex:none}
+:host .mc-v14-picker .mc-v14-label{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:host .mc-v14-picker .mc-v14-options{position:absolute;top:calc(100% + 4px);left:0;right:0;display:grid;gap:4px;padding:4px;background:#102638;border:1px solid #527f98;border-radius:7px;box-shadow:0 8px 18px #0008;z-index:31}
+:host .mc-v14-picker .mc-v14-options button.mc-v14-active{background:#214c64!important;border-color:#83c9e5!important;color:#e5f5ff!important}
+:host .mc-v14-picker summary:focus-visible,:host .mc-v14-picker button:focus-visible{outline:2px solid #91d6ee;outline-offset:2px}
+@media(max-width:440px){:host .mc-v14-picker summary,:host .mc-v14-picker .mc-v14-options button{gap:3px;padding:5px 4px!important;font-size:clamp(9px,2.65vw,12px)!important}:host .mc-v14-picker .mc-v14-options .mc-v14-label{white-space:normal;overflow:visible}}
+
+:host .mc-forecast-hud .mc-lamma-panel > strong{font-family:"Rajdhani","Segoe UI",Arial,sans-serif!important;font-weight:600!important;color:#dcebf6!important;letter-spacing:.015em}
+
+/* V15: readable comparison pickers */
+:host .mc-v14-picker summary,:host .mc-v14-picker .mc-v14-options button{font-size:clamp(16px,2.8vw,23px)!important;min-height:48px!important;font-weight:600!important;}
+@media(max-width:600px){:host .mc-v14-picker summary,:host .mc-v14-picker .mc-v14-options button{font-size:clamp(12px,3.3vw,17px)!important;min-height:44px!important;gap:3px;padding:5px 4px!important;}}
+:host .mc-v14-picker .mc-v14-options .mc-v14-label{white-space:normal;overflow:visible;}
+
+/* V16 mobile comparison controls */
+@media(max-width:600px){
+ :host .mc-v14-picker summary{gap:3px;padding:5px 4px!important;font-size:clamp(11px,3.35vw,17px)!important;}
+ :host .mc-v14-picker summary .mc-v14-label{white-space:nowrap;overflow:visible;text-overflow:clip;letter-spacing:-.25px;}
+ :host .mc-v14-picker summary::after{width:7px;height:7px;margin-right:2px;}
+ :host .mc-v14-picker .mc-v14-options button{font-size:clamp(12px,3.5vw,17px)!important;}
+ :host .mc-v14-picker .mc-v14-options{min-width:min(210px,80vw);right:auto;}
+ :host .mc-v14-picker:last-child .mc-v14-options{left:auto;right:0;}
+ :host .mc-v14-picker .mc-v16-short{display:inline;}
+ :host .mc-v14-picker .mc-v16-long{display:none;}
+}
+@media(min-width:601px){:host .mc-v14-picker .mc-v16-short{display:none;}}
+@media(max-width:360px){:host .mc-v14-picker summary{font-size:10px!important;gap:2px;} :host .mc-v14-picker summary .mc-v14-symbol{display:none;}}
+
+@media(max-width:600px){
+ :host .mc-forecast-hud .mc-lamma-toolbar{padding:5px!important;gap:5px;}
+ :host .mc-forecast-hud .mc-lamma-card{padding:1px!important;}
+ :host .mc-forecast-hud .mc-lamma-card summary.forecast-note-title{font-size:clamp(11px,3.3vw,16px)!important;}
+ :host .mc-forecast-hud .mc-lamma-card .mc-lamma-grid{gap:2px;}
+}
+
+/* V18 mobile typography */
+@media(max-width:600px){
+ :host .mc-v14-picker summary{font-size:clamp(12px,4vw,20px)!important;gap:2px;padding-inline:3px!important;}
+ :host .mc-v14-picker .mc-v14-options button{font-size:clamp(14px,4.2vw,20px)!important;}
+ :host .mc-v14-picker summary .mc-v14-label{letter-spacing:-.3px;}
+ :host .mc-v14-picker .mc-v14-options{min-width:min(240px,85vw);}
+}
+@media(max-width:360px){:host .mc-v14-picker summary{font-size:12px!important;}}
+
+/* MC_LAMMA_V25_START — a single parameter uses the full width of the existing console. */
+:host .mc-forecast-hud .mc-lamma-grid.mc-v25-single {
+  grid-template-columns: minmax(0, 1fr)!important;
+}
+:host .mc-forecast-hud .mc-v25-single .mc-v14-picker summary,
+:host .mc-forecast-hud .mc-v25-single .mc-v14-picker .mc-v14-options button {
+  font-size:clamp(15px,4vw,23px)!important;
+  min-height:44px!important;
+  padding-inline:8px!important;
+}
+:host .mc-forecast-hud .mc-v25-single .mc-v14-picker .mc-v16-long {display:inline!important}
+:host .mc-forecast-hud .mc-v25-single .mc-v14-picker .mc-v16-short {display:none!important}
+:host .mc-forecast-hud .mc-v25-single .mc-v14-picker .mc-v14-options {
+  left:0; right:0; min-width:0;
+}
+:host .mc-forecast-hud .mc-v25-single .mc-lamma-stack {
+  background:#102b3e;
+}
+:host .mc-forecast-hud .mc-v25-single .mc-lamma-stack:not(:has(.mc-lamma-active)) {
+  aspect-ratio:4/3;
+}
+:host .mc-forecast-hud .mc-v25-single .mc-lamma-stack > img {
+  transition:none!important; animation:none!important;
+}
+:host .mc-v25-frame-warning {font-size:.72em;color:#ffe4a3;}
+/* MC_LAMMA_V25_END */
+
+/* V26: visible single-mode parameter controls */
+:host .mc-v26-param-panel {padding:8px; margin-top:5px; background:#0b2335; border:1px solid #477d94; border-radius:5px; min-width:0;}
+:host .mc-v26-param-heading {text-align:center; color:#b5e8f7; font-size:clamp(11px,2.6vw,16px); font-weight:750; letter-spacing:.045em; margin-bottom:7px;}
+:host .mc-v26-param-grid {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px;}
+:host .mc-v26-param-grid button.mc-v26-param {position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-width:0; width:100%; min-height:86px; box-sizing:border-box; padding:7px 2px 10px!important; border:1px solid #4b8199!important; border-radius:4px; background:linear-gradient(155deg,#21465c,#102b3e)!important; color:#e4f3fa!important; cursor:pointer; font-family:inherit; line-height:1.15;}
+:host .mc-v26-param-grid button.mc-v26-active {background:linear-gradient(155deg,#256b80,#153e53)!important; border-color:#76dff4!important; box-shadow:inset 0 -3px #68e4fa,inset 0 0 12px #65d9ee22;}
+:host .mc-v26-icon {font-size:25px; line-height:1; color:#a0e8f7;}
+:host .mc-v26-name {font-size:clamp(10px,2.7vw,17px); font-weight:750; white-space:nowrap; letter-spacing:-.025em;}
+:host .mc-v26-sub {font-size:clamp(10px,2.3vw,13px); color:#c0dbe8; white-space:nowrap;}
+:host .mc-v26-check {position:absolute; top:4px; right:5px; color:#9af0ff; font-size:12px;}
+:host .mc-v26-param:focus-visible {outline:2px solid #fff; outline-offset:2px;}
+@media(max-width:440px){:host .mc-v26-param-panel{padding:4px;} :host .mc-v26-param-grid{gap:3px;} :host .mc-v26-param-grid button.mc-v26-param{min-height:74px;gap:3px;} :host .mc-v26-name{font-size:clamp(8px,2.65vw,11px);} :host .mc-v26-icon{font-size:21px;} }
+
+/* V26.1 — LAMMA single parameter controls only */
+:host .mc-forecast-hud .mc-v26-param-panel {padding:8px; border-color:#5794ad;}
+:host .mc-forecast-hud .mc-v26-param-heading {font-size:clamp(15px,3vw,23px)!important;line-height:1.2!important;margin-bottom:9px;}
+:host .mc-forecast-hud .mc-v26-param-grid button.mc-v26-param {min-height:110px!important;gap:6px!important;padding:10px 2px 12px!important;--param-accent:#76e1fa;}
+:host .mc-forecast-hud .mc-v26-param-grid button:nth-child(2) {--param-accent:#ffc185;}
+:host .mc-forecast-hud .mc-v26-param-grid button:nth-child(3) {--param-accent:#a2e8cc;}
+:host .mc-forecast-hud .mc-v26-param-grid .mc-v26-icon {font-size:40px!important;line-height:1!important;color:var(--param-accent)!important;}
+:host .mc-forecast-hud .mc-v26-param-grid .mc-v26-name {font-size:clamp(14px,3.2vw,23px)!important;line-height:1.15!important;letter-spacing:-.025em;}
+:host .mc-forecast-hud .mc-v26-param-grid .mc-v26-sub {font-size:clamp(12px,2.7vw,18px)!important;line-height:1.2!important;color:var(--param-accent)!important;}
+:host .mc-forecast-hud .mc-v26-param-grid .mc-v26-check {font-size:20px!important;line-height:1!important;top:5px;right:6px;color:var(--param-accent)!important;}
+:host .mc-forecast-hud .mc-v26-param-grid button.mc-v26-active {border-color:var(--param-accent)!important;box-shadow:inset 0 -4px var(--param-accent),inset 0 0 16px #65d9ee33!important;}
+@media(max-width:600px){
+ :host .mc-forecast-hud .mc-v26-param-panel{padding:4px;}
+ :host .mc-forecast-hud .mc-v26-param-grid{gap:3px;}
+ :host .mc-forecast-hud .mc-v26-param-heading{font-size:clamp(12px,3.5vw,17px)!important;}
+ :host .mc-forecast-hud .mc-v26-param-grid button.mc-v26-param{min-height:92px!important;gap:4px!important;}
+ :host .mc-forecast-hud .mc-v26-param-grid .mc-v26-icon{font-size:32px!important;}
+ :host .mc-forecast-hud .mc-v26-param-grid .mc-v26-name{font-size:clamp(9px,2.9vw,16px)!important;}
+ :host .mc-forecast-hud .mc-v26-param-grid .mc-v26-sub{font-size:clamp(10px,2.8vw,15px)!important;}
+ :host .mc-forecast-hud .mc-v26-param-grid .mc-v26-check{font-size:15px!important;right:3px;}
+}
+
+/* V26.2: final single parameter polish; preserve mobile height */
+:host .mc-forecast-hud .mc-v26-param-grid .mc-v26-icon {display:flex;align-items:center;justify-content:center;height:1em;}
+:host .mc-forecast-hud .mc-v26-param-grid .mc-v26-icon svg {width:1em;height:1em;display:block;}
+:host .mc-forecast-hud .mc-v26-param-grid .mc-v26-name {font-size:clamp(16px,3.55vw,26px)!important;}
+:host .mc-forecast-hud .mc-v26-param-grid .mc-v26-sub {font-size:clamp(13px,2.9vw,19px)!important;font-weight:650;}
+:host .mc-forecast-hud .mc-v26-param-grid .mc-v26-check {font-size:23px!important;text-shadow:0 0 5px var(--param-accent);}
+:host .mc-forecast-hud .mc-v26-param-grid button.mc-v26-active {border-color:var(--param-accent)!important;box-shadow:inset 0 -4px var(--param-accent),inset 0 0 12px color-mix(in srgb,var(--param-accent) 20%,transparent)!important;}
+@media(max-width:600px){
+ :host .mc-forecast-hud .mc-v26-param-grid .mc-v26-name {font-size:clamp(9px,3.05vw,17px)!important;letter-spacing:-.04em;}
+ :host .mc-forecast-hud .mc-v26-param-grid .mc-v26-sub {font-size:clamp(10px,2.95vw,16px)!important;}
+ :host .mc-forecast-hud .mc-v26-param-grid .mc-v26-check {font-size:17px!important;}
+ :host .mc-forecast-hud .mc-v26-param-grid button.mc-v26-param {padding-block:7px 9px!important;gap:3px!important;}
+}
+@media(max-width:360px){:host .mc-forecast-hud .mc-v26-param-grid .mc-v26-name {font-size:9px!important;}}
+
+/* V26.3 – comparison digital controls */
+:host .mc-v263-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px;border:1px solid #477d94;border-radius:6px;background:#0b2335;min-width:0;}
+:host .mc-v263-heading {grid-column:1/-1;text-align:center;color:#b5e8f7;font-size:clamp(13px,3vw,20px);font-weight:750;letter-spacing:.035em;}
+:host .mc-v263-grid .mc-v14-picker {--accent:#ffc185;}
+:host .mc-v263-grid .mc-v14-picker.mc-rain {--accent:#76e1fa;}
+:host .mc-v263-grid .mc-v14-picker.mc-wind {--accent:#a2e8cc;}
+:host .mc-v263-grid .mc-v14-picker summary {display:grid;grid-template-columns:minmax(0,1fr) 12px;gap:4px;justify-items:center;min-height:84px!important;padding:7px 4px!important;border-color:var(--accent)!important;box-shadow:inset 0 -3px var(--accent)!important;font-size:clamp(13px,3.2vw,24px)!important;}
+:host .mc-v263-grid .mc-v263-map {grid-column:1/-1;color:var(--accent);font-size:clamp(11px,2.5vw,16px);font-weight:750;}
+:host .mc-v263-grid summary .mc-v14-symbol {grid-column:1/-1;display:flex!important;align-items:center;justify-content:center;color:var(--accent);font-size:30px;line-height:1;height:1em;}
+:host .mc-v263-grid .mc-v14-symbol svg {width:1em;height:1em;display:block;}
+:host .mc-v263-grid summary .mc-v14-label {width:100%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+:host .mc-v263-grid summary::after {width:9px;height:9px;margin:0 2px 4px 0;border-color:var(--accent);}
+:host .mc-v263-grid .mc-v14-options button {min-height:48px!important;font-size:clamp(13px,3.5vw,23px)!important;}
+@media(max-width:600px){:host .mc-v263-grid{gap:4px;padding:3px;} :host .mc-v263-grid .mc-v14-picker summary{min-height:76px!important;font-size:clamp(10px,3.2vw,17px)!important;gap:3px;padding:5px 3px!important;grid-template-columns:minmax(0,1fr) 9px;} :host .mc-v263-grid summary .mc-v14-symbol{font-size:25px;} :host .mc-v263-grid summary::after{width:7px;height:7px;} }
+
+/* V26.4 — comparison control typography and centered disclosure arrow */
+:host .mc-v263-grid .mc-v263-heading {font-size:clamp(14px,3.3vw,22px)!important;line-height:1.2;}
+:host .mc-v263-grid .mc-v14-picker summary {position:relative;grid-template-columns:minmax(0,1fr);gap:5px!important;padding:7px 22px!important;align-content:center;}
+:host .mc-v263-grid .mc-v263-map {font-size:clamp(12px,2.8vw,18px)!important;line-height:1.15;filter:brightness(1.12);}
+:host .mc-v263-grid summary .mc-v14-symbol {font-size:37.5px!important;}
+:host .mc-v263-grid .mc-v14-picker summary::after {position:absolute;right:9px;top:50%;width:13px;height:13px;margin:0!important;transform:translateY(-65%) rotate(45deg);border-width:2px;}
+:host .mc-v263-grid .mc-v14-picker[open] summary::after {transform:translateY(-35%) rotate(225deg);}
+@media(max-width:600px){
+ :host .mc-v263-grid .mc-v14-picker summary {padding:5px 15px!important;gap:4px!important;}
+ :host .mc-v263-grid summary .mc-v14-symbol {font-size:31px!important;}
+ :host .mc-v263-grid .mc-v14-picker summary::after {width:10px;height:10px;right:4px;}
+}
+@media(max-width:360px){:host .mc-v263-grid .mc-v14-picker summary {padding-inline:12px!important;} :host .mc-v263-grid .mc-v14-picker summary::after {width:8px;height:8px;right:3px;}}
+
+:host .mc-lamma-toggle button {font-weight:650!important;}

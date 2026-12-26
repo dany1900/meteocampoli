@@ -563,3 +563,123 @@
  }
  :host .mc-slider-shell .mc-slider-frame .mc-slide-caption {bottom:30px;}
 }
+
+
+/* MC_SLIDER_V22_START */
+/* V22 - aree tattili reali, indicatori visivi V845 conservati.
+   Otto fotografie: 44 px per pulsante quando c'è spazio; >=24 px
+   in una riga sui telefoni stretti, due righe solo sotto 204 px interni. */
+:host .mc-slider-shell .mc-slider-frame .mc-slider-indicators {
+ display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr))!important;
+ width:min(352px,calc(100% - 12px))!important;max-width:calc(100% - 12px)!important;
+ min-width:0!important;gap:0!important;padding:0!important;bottom:3px;right:6px;
+}
+:host .mc-slider-shell .mc-slider-frame .mc-slider-indicators>button {
+ display:block!important;width:100%!important;min-width:0!important;max-width:none!important;
+ height:44px!important;min-height:44px!important;max-height:none!important;
+ border:0!important;padding:0!important;margin:0!important;background:transparent!important;
+ touch-action:manipulation;cursor:pointer;
+}
+:host .mc-slider-shell .mc-slider-frame .mc-slider-indicators>button::after {
+ width:5px!important;height:5px!important;pointer-events:none;
+}
+:host .mc-slider-shell .mc-slider-frame .mc-slider-indicators>button.active::after {
+ width:13px!important;height:5px!important;
+}
+:host .mc-slider-shell .mc-slider-frame .mc-slider-indicators>button:focus-visible {
+ outline:2px solid #d5fcff!important;outline-offset:-3px!important;
+}
+:host .mc-slider-shell .mc-slider-frame .mc-slide-caption {bottom:50px;}
+:host .mc-slider-shell .mc-slider-frame .mc-slider-control {
+ min-width:44px!important;min-height:44px!important;
+}
+:host .mc-slider-shell .mc-slider-frame .mc-slider-toolbar {
+ height:44px!important;min-height:44px!important;top:3px;isolation:isolate;
+ background:transparent!important;border-color:transparent!important;box-shadow:none!important;
+}
+:host .mc-slider-shell .mc-slider-frame .mc-slider-toolbar::before {
+ content:"";position:absolute;inset:9px 0;z-index:-1;pointer-events:none;
+ border:1px solid #c5ebf44d;border-radius:999px;
+ background:linear-gradient(145deg,#102c45cc,#071829c9);box-shadow:0 1px 5px #00132933;
+}
+:host .mc-slider-shell .mc-slider-frame .mc-slider-toolbar .mc-slider-pause {
+ min-width:44px!important;width:auto!important;min-height:44px!important;height:44px!important;
+ max-height:none!important;touch-action:manipulation;
+}
+@media (max-width:600px) and (orientation:portrait) {
+ :host .mc-slider-shell .mc-slider-frame .mc-slider-toolbar .mc-slider-pause {width:44px!important;}
+ :host .mc-slider-shell .mc-slider-frame .mc-future-carousel {min-height:170px!important;}
+}
+@container (max-width:203px) {
+ :host .mc-slider-shell .mc-slider-frame .mc-slider-indicators {
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;width:min(176px,calc(100% - 12px))!important;
+ }
+ :host .mc-slider-shell .mc-slider-frame .mc-slide-caption {bottom:94px;}
+ :host .mc-slider-shell .mc-slider-frame .mc-future-carousel {min-height:230px!important;}
+}
+/* MC_SLIDER_V22_END */
+
+
+/* MC V25 - clearer controls; keep image sizing and V22 hit areas. */
+:host .mc-slider-shell {padding:5px!important;border-radius:17px!important;}
+:host .mc-slider-shell .mc-slider-frame {border-radius:12px!important;}
+:host .mc-slider-shell .mc-slider-frame .mc-slider-control::before {inset:5px!important;border:1px solid #bcefffcc!important;background:linear-gradient(145deg,#225b80d9,#081e36e6)!important;}
+:host .mc-slider-shell .mc-slider-frame .mc-slider-control svg {width:20px!important;height:20px!important;stroke-width:2.6;}
+:host .mc-slider-shell .mc-slider-frame .mc-slider-toolbar::before {inset:5px 0!important;border-color:#a9eaff99!important;}
+:host .mc-slider-shell .mc-slider-frame .mc-slider-toolbar .mc-slider-pause,
+:host .mc-slider-shell .mc-slider-frame .mc-slider-toolbar .mc-slider-counter,
+:host .mc-slider-shell .mc-slider-frame .mc-slider-toolbar .mc-slider-auto {font-size:clamp(12px,2cqi,16px)!important;}
+:host .mc-slider-shell .mc-slider-frame .mc-slider-indicators>button::after {width:7px!important;height:7px!important;}
+:host .mc-slider-shell .mc-slider-frame .mc-slider-indicators>button.active::after {width:17px!important;height:7px!important;}
+:host .mc-slider-shell .mc-slider-frame .mc-slider-progress {height:4px!important;}
+:host .mc-slider-shell .mc-slider-frame .mc-slider-progress-fill {background:#8ee9ff!important;}
+@media (max-width:600px) { :host .mc-slider-shell {padding:3px!important;} }
+
+/* MC V25.1 - separate desktop toolbar labels, retain mobile hit areas */
+@media (min-width:601px) {
+ :host .mc-slider-shell .mc-slider-frame .mc-slider-toolbar {gap:5px!important;padding-inline:8px!important;}
+ :host .mc-slider-shell .mc-slider-frame .mc-slider-toolbar .mc-slider-pause {padding-inline:6px!important;}
+}
+
+/* MC V25.2 - smaller visible controls, unchanged slider hit targets */
+@media (max-width:600px) {
+ :host .mc-slider-shell .mc-slider-frame .mc-slider-control::before {inset:8px!important;}
+ :host .mc-slider-shell .mc-slider-frame .mc-slider-control svg {width:17px!important;height:17px!important;}
+ :host .mc-slider-shell .mc-slider-frame .mc-slider-indicators>button::after {width:5px!important;height:5px!important;}
+ :host .mc-slider-shell .mc-slider-frame .mc-slider-indicators>button.active::after {width:13px!important;height:5px!important;}
+}
+
+/* MC V25.3 - phone-only caption and compact visual controls */
+@media (max-width:600px) {
+ :host .mc-slider-shell {padding:2px!important;}
+ :host .mc-slider-shell .mc-slider-frame .mc-slide-caption {bottom:43px;left:10px;right:10px;gap:3px;}
+ :host .mc-slider-shell .mc-slider-frame .mc-slide-title {font-size:clamp(19px,5.04cqi,34px);line-height:1.12;letter-spacing:-.3px;}
+ :host .mc-slider-shell .mc-slider-frame .mc-slide-kicker {font-size:clamp(11px,2.7cqi,20px);line-height:1.15;letter-spacing:0;gap:4px;}
+ :host .mc-slider-shell .mc-slider-frame .mc-slide-shade {background:linear-gradient(180deg,#06193a16,transparent 23%),linear-gradient(0deg,#03132dbb,#03132d66 24%,transparent 53%);}
+ :host .mc-slider-shell .mc-slider-frame .mc-slider-control {top:43%;}
+ :host .mc-slider-shell .mc-slider-frame .mc-slider-control::before {inset:9px!important;}
+ :host .mc-slider-shell .mc-slider-frame .mc-slider-control svg {width:15px!important;height:15px!important;}
+ :host .mc-slider-shell .mc-slider-frame .mc-slider-toolbar {top:0;right:4px;gap:0!important;padding:0 3px 0 0!important;}
+ :host .mc-slider-shell .mc-slider-frame .mc-slider-toolbar::before {inset:11px 0!important;}
+ :host .mc-slider-shell .mc-slider-frame .mc-slider-toolbar .mc-slider-counter {font-size:11px!important;}
+ :host .mc-slider-shell .mc-slider-frame .mc-slider-indicators {bottom:0;right:6px;}
+ :host .mc-slider-shell .mc-slider-frame .mc-slider-indicators>button::after {top:66%;}
+}
+@media (max-width:600px) {
+ @container (max-width:203px) {
+  :host .mc-slider-shell .mc-slider-frame .mc-slide-caption {bottom:94px;}
+ }
+}
+
+/* MC V25.4 - small visible controls, retain touch targets */
+@media (max-width:600px) {
+ :host .mc-slider-shell .mc-slider-frame .mc-slider-control {top:50%!important;width:44px!important;height:44px!important;background:transparent!important;border:0!important;box-shadow:none!important;}
+ :host .mc-slider-shell .mc-slider-frame .mc-slider-control::before {inset:12px!important;border-radius:50%!important;box-shadow:none!important;background:#102e45b8!important;}
+ :host .mc-slider-shell .mc-slider-frame .mc-slider-control svg {width:12px!important;height:12px!important;stroke-width:2!important;}
+ :host .mc-slider-shell .mc-slider-frame .mc-slider-toolbar::before {inset:14px 0!important;box-shadow:none!important;}
+ :host .mc-slider-shell .mc-slider-frame .mc-slider-toolbar .mc-slider-pause {min-width:36px!important;width:36px!important;background:transparent!important;box-shadow:none!important;border:0!important;}
+ :host .mc-slider-shell .mc-slider-frame .mc-slider-toolbar .mc-slider-pause svg {width:11px!important;height:11px!important;}
+ :host .mc-slider-shell .mc-slider-frame .mc-slider-indicators>button {box-shadow:none!important;border-radius:0!important;background:transparent!important;}
+ :host .mc-slider-shell .mc-slider-frame .mc-slider-indicators>button::after {width:4px!important;height:4px!important;box-shadow:none!important;top:76%!important;}
+ :host .mc-slider-shell .mc-slider-frame .mc-slider-indicators>button.active::after {width:9px!important;height:4px!important;box-shadow:none!important;}
+}

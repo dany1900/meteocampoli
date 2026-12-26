@@ -57,21 +57,8 @@ export function archivioAggregabile() {
       "fonte": "www.campanialive.it",
       "immagine": "https://www.campanialive.it/webcam/montetavola/montevallatrone.jpg"
     },
-    {
-      "id": "campania-002",
-      "luogo": "MONTE TAVOLA - PARTENIO - FAGGETA (AV)",
-      "quota": 1500,
-      "fonte": "www.campanialive.it",
-      "immagine": "https://www.campanialive.it/webcam/montetavola/monteparteniopostazione.jpg"
-    },
-    {
-      "id": "campania-003",
-      "luogo": "MERCOGLIANO - OSSERVATORIO DI MONTEVERGINE (AV)",
-      "quota": 1477,
-      "fonte": "www.campanialive.it",
-      "immagine": "https://images-webcams.windy.com/90/1550494390/current/full/1550494390.jpg",
-      "windyId": "1550494390"
-    },
+    
+    
     {
       "id": "campania-004",
       "luogo": "MONTE VERGINE (AV)",
@@ -144,14 +131,7 @@ export function archivioAggregabile() {
       "fonte": "www.campanialive.it",
       "immagine": "https://www.campanialive.it/webcam/mercogliano/trocchio/cimatrocchio.jpg"
     },
-    {
-      "id": "campania-015",
-      "luogo": "SAN SOSSIO (AV)",
-      "quota": 545,
-      "fonte": "www.autostrade.it",
-      "immagine": "https://images-webcams.windy.com/99/1668236999/current/full/1668236999.jpg",
-      "windyId": "1668236999"
-    },
+    
     {
       "id": "campania-016",
       "luogo": "PATERNOPOLI (AV)",

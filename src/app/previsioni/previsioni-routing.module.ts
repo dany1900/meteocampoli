@@ -26,6 +26,26 @@ import {BollettinoMeteoComponent} from './bollettino-meteo/bollettino-meteo.comp
             component: BollettinoMeteoComponent,
           },
           {
+            path: 'lamma/wrf-ifs',
+            data: { lamma: true, lammaModel: 'wrf' },
+            component: TabModelliConfrontoComponent,
+          },
+          {
+            path: 'lamma/moloch-gfs',
+            data: { lamma: true, lammaModel: 'gfs' },
+            component: TabModelliConfrontoComponent,
+          },
+          {
+            path: 'lamma/moloch-ifs',
+            data: { lamma: true, lammaModel: 'ifs' },
+            component: TabModelliConfrontoComponent,
+          },
+          {
+            path: 'lamma',
+            data: { lamma: true },
+            component: TabModelliConfrontoComponent,
+          },
+          {
             path: 'gfs/500Hpa',
             data: {
               modello: ModelliCostants.GFS,
